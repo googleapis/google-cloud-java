@@ -46,6 +46,7 @@ import com.google.api.core.InternalApi;
 import com.google.api.gax.core.GaxProperties;
 import com.google.api.gax.rpc.ApiClientHeaderProvider;
 import com.google.api.gax.rpc.HeaderProvider;
+import com.google.api.gax.rpc.NoHeaderProvider;
 import com.google.api.services.storage.Storage;
 import com.google.api.services.storage.Storage.BucketAccessControls;
 import com.google.api.services.storage.Storage.Buckets;
@@ -88,9 +89,11 @@ import com.google.cloud.http.HttpTransportOptions;
 import com.google.cloud.storage.HttpStorageRpcHasherHelper;
 import com.google.cloud.storage.StorageException;
 import com.google.cloud.storage.StorageOptions;
+import com.google.cloud.storage.TraceContextPropagation;
 import com.google.common.base.Function;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
+import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Iterables;
 import com.google.common.collect.Lists;
 import com.google.common.hash.HashFunction;
@@ -102,6 +105,7 @@ import io.opencensus.trace.Span;
 import io.opencensus.trace.Status;
 import io.opencensus.trace.Tracer;
 import io.opencensus.trace.Tracing;
+import io.opentelemetry.context.propagation.TextMapPropagator;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -169,12 +173,25 @@ public class HttpStorageRpc implements StorageRpc {
                 ste -> ste.getClassName().startsWith("com.google.cloud.storage.transfermanager"));
     String tm = isTm ? "gccl-gcs-cmd/tm" : null;
 
+    TextMapPropagator tracePropagator = TraceContextPropagation.resolvePropagator(options);
+
     // Open Census initialization
     String applicationName = options.getApplicationName();
     CensusHttpModule censusHttpModule = new CensusHttpModule(tracer, IS_RECORD_EVENTS);
     initializer = censusHttpModule.getHttpRequestInitializer(initializer);
     initializer = new InvocationIdInitializer(initializer, applicationName, tm);
-    batchRequestInitializer = censusHttpModule.getHttpRequestInitializer(null);
+    initializer = TraceContextPropagation.wrapHttpInitializer(initializer, tracePropagator);
+    // Skip empty-string values to match other HTTP paths, which treat empty headers as absent.
+    ImmutableSet<String> batchPresetHeaderNames =
+        options.getMergedHeaderProvider(new NoHeaderProvider()).getHeaders().entrySet().stream()
+            .filter(e -> e.getKey() != null && e.getValue() != null && !e.getValue().isEmpty())
+            .map(Entry::getKey)
+            .collect(ImmutableSet.toImmutableSet());
+    batchRequestInitializer =
+        TraceContextPropagation.wrapHttpInitializer(
+            censusHttpModule.getHttpRequestInitializer(null),
+            tracePropagator,
+            batchPresetHeaderNames);
     String host = options.getHost();
     Storage.Builder storageBuilder =
         new Storage.Builder(transport, jsonFactory, initializer)
@@ -218,10 +235,12 @@ public class HttpStorageRpc implements StorageRpc {
         };
     signedUrlRequestFactory =
         transport.createRequestFactory(
-            new InvocationIdInitializer(
-                censusHttpModule.getHttpRequestInitializer(signedUrlInitializer),
-                applicationName,
-                tm));
+            TraceContextPropagation.wrapHttpInitializer(
+                new InvocationIdInitializer(
+                    censusHttpModule.getHttpRequestInitializer(signedUrlInitializer),
+                    applicationName,
+                    tm),
+                tracePropagator));
   }
 
   /**
@@ -340,7 +359,7 @@ public class HttpStorageRpc implements StorageRpc {
     private DefaultRpcBatch(Storage storage) {
       this.storage = storage;
       batches = new LinkedList<>();
-      // add OpenCensus HttpRequestInitializer
+      // add OpenCensus and OpenTelemetry trace propagation HttpRequestInitializer
       batches.add(storage.batch(batchRequestInitializer));
     }
 
@@ -349,7 +368,7 @@ public class HttpStorageRpc implements StorageRpc {
         StorageObject storageObject, RpcBatch.Callback<Void> callback, Map<Option, ?> options) {
       try {
         if (currentBatchSize == MAX_BATCH_SIZE) {
-          batches.add(storage.batch());
+          batches.add(storage.batch(batchRequestInitializer));
           currentBatchSize = 0;
         }
         Delete call = deleteCall(storageObject, options);
@@ -368,7 +387,7 @@ public class HttpStorageRpc implements StorageRpc {
         Map<Option, ?> options) {
       try {
         if (currentBatchSize == MAX_BATCH_SIZE) {
-          batches.add(storage.batch());
+          batches.add(storage.batch(batchRequestInitializer));
           currentBatchSize = 0;
         }
         Patch call = patchCall(storageObject, options);
@@ -387,7 +406,7 @@ public class HttpStorageRpc implements StorageRpc {
         Map<Option, ?> options) {
       try {
         if (currentBatchSize == MAX_BATCH_SIZE) {
-          batches.add(storage.batch());
+          batches.add(storage.batch(batchRequestInitializer));
           currentBatchSize = 0;
         }
         Get call = getCall(storageObject, options);

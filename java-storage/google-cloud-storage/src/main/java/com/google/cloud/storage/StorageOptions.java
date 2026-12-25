@@ -224,6 +224,15 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
     /**
      * Enable OpenTelemetry Tracing and provide an instance for the client to use.
      *
+     * <p>By default, active OpenTelemetry span contexts (including unsampled spans) are propagated
+     * on outbound requests using W3C Trace Context headers unless already present. When a custom
+     * {@link OpenTelemetry} instance is supplied, its configured text map propagator is used if it
+     * defines at least one field; otherwise propagation falls back to W3C Trace Context. Only span
+     * context is injected (baggage is excluded). Pass {@link OpenTelemetry#noop()} (or an instance
+     * whose propagator and tracer, meter, and log providers are all no-op) to disable propagation;
+     * doing so also disables client tracing and replaces the default {@link MeterProvider} with a
+     * no-op unless {@link #setMeterProvider(MeterProvider)} is set.
+     *
      * @param openTelemetry User defined instance of OpenTelemetry to be used by the library
      * @since 2.47.0 This new api is in preview and is subject to breaking changes.
      */
