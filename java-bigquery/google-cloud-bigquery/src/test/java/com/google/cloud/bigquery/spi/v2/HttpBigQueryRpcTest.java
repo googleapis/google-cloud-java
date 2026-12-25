@@ -947,7 +947,7 @@ public class HttpBigQueryRpcTest {
               + JOB_ID
               + "\"}");
       rpc.getQueryJobSkipExceptionTranslation(PROJECT_ID, JOB_ID, LOCATION);
-      verifyRequest("GET", "/projects/" + PROJECT_ID + "/queries/" + JOB_ID);
+      verifyRequest("GET", "/projects/" + PROJECT_ID + "/jobs/" + JOB_ID);
       Map<String, String> attributes = new HashMap<>();
       attributes.put("bq.rpc.response.job.id", PROJECT_ID + ":" + JOB_ID);
       verifySpan(
