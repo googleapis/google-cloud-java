@@ -222,11 +222,13 @@ public final class PostPolicyV4 {
     private static SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'");
 
     public PostConditionsV4(Builder builder) {
-      this.conditions = builder.conditions;
+      // Copy, so that later changes to the builder don't change these conditions.
+      this.conditions = new LinkedHashSet<>(builder.conditions);
     }
 
     public Builder toBuilder() {
-      return new Builder(conditions);
+      // Copy, so that adding to the new builder doesn't change these conditions.
+      return new Builder(new LinkedHashSet<>(conditions));
     }
 
     public static Builder newBuilder() {
