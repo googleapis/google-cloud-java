@@ -44,6 +44,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -57,7 +58,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SpeechClient speechClient = SpeechClient.create()) {
  *   RecognizerName name = RecognizerName.of("[PROJECT]", "[LOCATION]", "[RECOGNIZER]");
  *   Recognizer response = speechClient.getRecognizer(name);
@@ -82,7 +83,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createRecognizerAsync(CreateRecognizerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createRecognizerAsync(LocationName parent, Recognizer recognizer, String recognizerId)
  *           <li><p> createRecognizerAsync(String parent, Recognizer recognizer, String recognizerId)
@@ -141,7 +142,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateRecognizerAsync(UpdateRecognizerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateRecognizerAsync(Recognizer recognizer, FieldMask updateMask)
  *      </ul>
@@ -160,7 +161,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteRecognizerAsync(DeleteRecognizerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteRecognizerAsync(RecognizerName name)
  *           <li><p> deleteRecognizerAsync(String name)
@@ -180,7 +181,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> undeleteRecognizerAsync(UndeleteRecognizerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> undeleteRecognizerAsync(RecognizerName name)
  *           <li><p> undeleteRecognizerAsync(String name)
@@ -231,7 +232,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> batchRecognizeAsync(BatchRecognizeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> batchRecognizeAsync(RecognizerName recognizer, RecognitionConfig config, FieldMask configMask, List&lt;BatchRecognizeFileMetadata&gt; files)
  *           <li><p> batchRecognizeAsync(String recognizer, RecognitionConfig config, FieldMask configMask, List&lt;BatchRecognizeFileMetadata&gt; files)
@@ -288,7 +289,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createCustomClassAsync(CreateCustomClassRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createCustomClassAsync(LocationName parent, CustomClass customClass, String customClassId)
  *           <li><p> createCustomClassAsync(String parent, CustomClass customClass, String customClassId)
@@ -347,7 +348,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateCustomClassAsync(UpdateCustomClassRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateCustomClassAsync(CustomClass customClass, FieldMask updateMask)
  *      </ul>
@@ -366,7 +367,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteCustomClassAsync(DeleteCustomClassRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteCustomClassAsync(CustomClassName name)
  *           <li><p> deleteCustomClassAsync(String name)
@@ -386,7 +387,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> undeleteCustomClassAsync(UndeleteCustomClassRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> undeleteCustomClassAsync(CustomClassName name)
  *           <li><p> undeleteCustomClassAsync(String name)
@@ -406,7 +407,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createPhraseSetAsync(CreatePhraseSetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createPhraseSetAsync(LocationName parent, PhraseSet phraseSet, String phraseSetId)
  *           <li><p> createPhraseSetAsync(String parent, PhraseSet phraseSet, String phraseSetId)
@@ -465,7 +466,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updatePhraseSetAsync(UpdatePhraseSetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updatePhraseSetAsync(PhraseSet phraseSet, FieldMask updateMask)
  *      </ul>
@@ -484,7 +485,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deletePhraseSetAsync(DeletePhraseSetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deletePhraseSetAsync(PhraseSetName name)
  *           <li><p> deletePhraseSetAsync(String name)
@@ -504,7 +505,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> undeletePhraseSetAsync(UndeletePhraseSetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> undeletePhraseSetAsync(PhraseSetName name)
  *           <li><p> undeletePhraseSetAsync(String name)
@@ -551,8 +552,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of SpeechSettings to create().
  * For example:
@@ -564,12 +566,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SpeechSettings speechSettings =
  *     SpeechSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SpeechClient speechClient = SpeechClient.create(speechSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * speechClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -579,9 +584,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SpeechSettings speechSettings = SpeechSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SpeechClient speechClient = SpeechClient.create(speechSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * speechClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -592,9 +600,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * SpeechSettings speechSettings = SpeechSettings.newHttpJsonBuilder().build();
  * SpeechClient speechClient = SpeechClient.create(speechSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * speechClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -602,7 +612,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class SpeechClient implements BackgroundResource {
-  private final SpeechSettings settings;
+  private final @Nullable SpeechSettings settings;
   private final SpeechStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -648,7 +658,7 @@ public class SpeechClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final SpeechSettings getSettings() {
+  public final @Nullable SpeechSettings getSettings() {
     return settings;
   }
 
@@ -677,6 +687,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Creates a [Recognizer][google.cloud.speech.v2.Recognizer].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -684,7 +704,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Recognizer recognizer = Recognizer.newBuilder().build();
@@ -700,10 +720,9 @@ public class SpeechClient implements BackgroundResource {
    * @param recognizerId The ID to use for the Recognizer, which will become the final component of
    *     the Recognizer's resource name.
    *     <p>This value should be 4-63 characters, and valid characters are /[a-z][0-9]-/.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Recognizer, OperationMetadata> createRecognizerAsync(
-      LocationName parent, Recognizer recognizer, String recognizerId) {
+      @Nullable LocationName parent, Recognizer recognizer, String recognizerId) {
     CreateRecognizerRequest request =
         CreateRecognizerRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -717,6 +736,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Creates a [Recognizer][google.cloud.speech.v2.Recognizer].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -724,7 +753,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Recognizer recognizer = Recognizer.newBuilder().build();
@@ -740,7 +769,6 @@ public class SpeechClient implements BackgroundResource {
    * @param recognizerId The ID to use for the Recognizer, which will become the final component of
    *     the Recognizer's resource name.
    *     <p>This value should be 4-63 characters, and valid characters are /[a-z][0-9]-/.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Recognizer, OperationMetadata> createRecognizerAsync(
       String parent, Recognizer recognizer, String recognizerId) {
@@ -757,6 +785,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Creates a [Recognizer][google.cloud.speech.v2.Recognizer].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -764,7 +802,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   CreateRecognizerRequest request =
    *       CreateRecognizerRequest.newBuilder()
@@ -778,7 +816,6 @@ public class SpeechClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Recognizer, OperationMetadata> createRecognizerAsync(
       CreateRecognizerRequest request) {
@@ -787,7 +824,16 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [Recognizer][google.cloud.speech.v2.Recognizer].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createRecognizerAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SpeechSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a [Recognizer][google.cloud.speech.v2.Recognizer].
    *
    * <p>Sample code:
    *
@@ -796,7 +842,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   CreateRecognizerRequest request =
    *       CreateRecognizerRequest.newBuilder()
@@ -819,7 +865,15 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [Recognizer][google.cloud.speech.v2.Recognizer].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createRecognizerAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SpeechSettings}.
+   *
+   * <p>Creates a [Recognizer][google.cloud.speech.v2.Recognizer].
    *
    * <p>Sample code:
    *
@@ -828,7 +882,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   CreateRecognizerRequest request =
    *       CreateRecognizerRequest.newBuilder()
@@ -858,7 +912,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Recognizer element : speechClient.listRecognizers(parent).iterateAll()) {
@@ -871,7 +925,7 @@ public class SpeechClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListRecognizersPagedResponse listRecognizers(LocationName parent) {
+  public final ListRecognizersPagedResponse listRecognizers(@Nullable LocationName parent) {
     ListRecognizersRequest request =
         ListRecognizersRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -890,7 +944,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Recognizer element : speechClient.listRecognizers(parent).iterateAll()) {
@@ -919,7 +973,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   ListRecognizersRequest request =
    *       ListRecognizersRequest.newBuilder()
@@ -952,7 +1006,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   ListRecognizersRequest request =
    *       ListRecognizersRequest.newBuilder()
@@ -977,7 +1031,14 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Recognizers.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRecognizers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SpeechSettings}.
+   *
+   * <p>Lists Recognizers.
    *
    * <p>Sample code:
    *
@@ -986,7 +1047,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   ListRecognizersRequest request =
    *       ListRecognizersRequest.newBuilder()
@@ -1027,7 +1088,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   RecognizerName name = RecognizerName.of("[PROJECT]", "[LOCATION]", "[RECOGNIZER]");
    *   Recognizer response = speechClient.getRecognizer(name);
@@ -1038,7 +1099,7 @@ public class SpeechClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/recognizers/{recognizer}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Recognizer getRecognizer(RecognizerName name) {
+  public final Recognizer getRecognizer(@Nullable RecognizerName name) {
     GetRecognizerRequest request =
         GetRecognizerRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getRecognizer(request);
@@ -1056,7 +1117,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String name = RecognizerName.of("[PROJECT]", "[LOCATION]", "[RECOGNIZER]").toString();
    *   Recognizer response = speechClient.getRecognizer(name);
@@ -1084,7 +1145,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   GetRecognizerRequest request =
    *       GetRecognizerRequest.newBuilder()
@@ -1103,7 +1164,13 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the requested [Recognizer][google.cloud.speech.v2.Recognizer]. Fails with
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRecognizer(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SpeechSettings}.
+   *
+   * <p>Returns the requested [Recognizer][google.cloud.speech.v2.Recognizer]. Fails with
    * [NOT_FOUND][google.rpc.Code.NOT_FOUND] if the requested Recognizer doesn't exist.
    *
    * <p>Sample code:
@@ -1113,7 +1180,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   GetRecognizerRequest request =
    *       GetRecognizerRequest.newBuilder()
@@ -1133,6 +1200,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Updates the [Recognizer][google.cloud.speech.v2.Recognizer].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1140,7 +1217,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   Recognizer recognizer = Recognizer.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1153,7 +1230,6 @@ public class SpeechClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/recognizers/{recognizer}`.
    * @param updateMask The list of fields to update. If empty, all non-default valued fields are
    *     considered for update. Use `&#42;` to update the entire Recognizer resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Recognizer, OperationMetadata> updateRecognizerAsync(
       Recognizer recognizer, FieldMask updateMask) {
@@ -1169,6 +1245,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Updates the [Recognizer][google.cloud.speech.v2.Recognizer].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1176,7 +1262,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UpdateRecognizerRequest request =
    *       UpdateRecognizerRequest.newBuilder()
@@ -1189,7 +1275,6 @@ public class SpeechClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Recognizer, OperationMetadata> updateRecognizerAsync(
       UpdateRecognizerRequest request) {
@@ -1198,7 +1283,16 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the [Recognizer][google.cloud.speech.v2.Recognizer].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateRecognizerAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SpeechSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the [Recognizer][google.cloud.speech.v2.Recognizer].
    *
    * <p>Sample code:
    *
@@ -1207,7 +1301,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UpdateRecognizerRequest request =
    *       UpdateRecognizerRequest.newBuilder()
@@ -1229,7 +1323,15 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the [Recognizer][google.cloud.speech.v2.Recognizer].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateRecognizerAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SpeechSettings}.
+   *
+   * <p>Updates the [Recognizer][google.cloud.speech.v2.Recognizer].
    *
    * <p>Sample code:
    *
@@ -1238,7 +1340,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UpdateRecognizerRequest request =
    *       UpdateRecognizerRequest.newBuilder()
@@ -1260,6 +1362,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Deletes the [Recognizer][google.cloud.speech.v2.Recognizer].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1267,7 +1379,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   RecognizerName name = RecognizerName.of("[PROJECT]", "[LOCATION]", "[RECOGNIZER]");
    *   Recognizer response = speechClient.deleteRecognizerAsync(name).get();
@@ -1276,10 +1388,9 @@ public class SpeechClient implements BackgroundResource {
    *
    * @param name Required. The name of the Recognizer to delete. Format:
    *     `projects/{project}/locations/{location}/recognizers/{recognizer}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Recognizer, OperationMetadata> deleteRecognizerAsync(
-      RecognizerName name) {
+      @Nullable RecognizerName name) {
     DeleteRecognizerRequest request =
         DeleteRecognizerRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteRecognizerAsync(request);
@@ -1289,6 +1400,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Deletes the [Recognizer][google.cloud.speech.v2.Recognizer].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1296,7 +1417,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String name = RecognizerName.of("[PROJECT]", "[LOCATION]", "[RECOGNIZER]").toString();
    *   Recognizer response = speechClient.deleteRecognizerAsync(name).get();
@@ -1305,7 +1426,6 @@ public class SpeechClient implements BackgroundResource {
    *
    * @param name Required. The name of the Recognizer to delete. Format:
    *     `projects/{project}/locations/{location}/recognizers/{recognizer}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Recognizer, OperationMetadata> deleteRecognizerAsync(String name) {
     DeleteRecognizerRequest request = DeleteRecognizerRequest.newBuilder().setName(name).build();
@@ -1316,6 +1436,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Deletes the [Recognizer][google.cloud.speech.v2.Recognizer].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1323,7 +1453,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   DeleteRecognizerRequest request =
    *       DeleteRecognizerRequest.newBuilder()
@@ -1337,7 +1467,6 @@ public class SpeechClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Recognizer, OperationMetadata> deleteRecognizerAsync(
       DeleteRecognizerRequest request) {
@@ -1346,7 +1475,16 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the [Recognizer][google.cloud.speech.v2.Recognizer].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteRecognizerAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SpeechSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the [Recognizer][google.cloud.speech.v2.Recognizer].
    *
    * <p>Sample code:
    *
@@ -1355,7 +1493,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   DeleteRecognizerRequest request =
    *       DeleteRecognizerRequest.newBuilder()
@@ -1378,7 +1516,15 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the [Recognizer][google.cloud.speech.v2.Recognizer].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteRecognizerAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SpeechSettings}.
+   *
+   * <p>Deletes the [Recognizer][google.cloud.speech.v2.Recognizer].
    *
    * <p>Sample code:
    *
@@ -1387,7 +1533,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   DeleteRecognizerRequest request =
    *       DeleteRecognizerRequest.newBuilder()
@@ -1410,6 +1556,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Undeletes the [Recognizer][google.cloud.speech.v2.Recognizer].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1417,7 +1573,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   RecognizerName name = RecognizerName.of("[PROJECT]", "[LOCATION]", "[RECOGNIZER]");
    *   Recognizer response = speechClient.undeleteRecognizerAsync(name).get();
@@ -1426,10 +1582,9 @@ public class SpeechClient implements BackgroundResource {
    *
    * @param name Required. The name of the Recognizer to undelete. Format:
    *     `projects/{project}/locations/{location}/recognizers/{recognizer}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Recognizer, OperationMetadata> undeleteRecognizerAsync(
-      RecognizerName name) {
+      @Nullable RecognizerName name) {
     UndeleteRecognizerRequest request =
         UndeleteRecognizerRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1441,6 +1596,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Undeletes the [Recognizer][google.cloud.speech.v2.Recognizer].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1448,7 +1613,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String name = RecognizerName.of("[PROJECT]", "[LOCATION]", "[RECOGNIZER]").toString();
    *   Recognizer response = speechClient.undeleteRecognizerAsync(name).get();
@@ -1457,7 +1622,6 @@ public class SpeechClient implements BackgroundResource {
    *
    * @param name Required. The name of the Recognizer to undelete. Format:
    *     `projects/{project}/locations/{location}/recognizers/{recognizer}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Recognizer, OperationMetadata> undeleteRecognizerAsync(String name) {
     UndeleteRecognizerRequest request =
@@ -1469,6 +1633,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Undeletes the [Recognizer][google.cloud.speech.v2.Recognizer].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1476,7 +1650,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UndeleteRecognizerRequest request =
    *       UndeleteRecognizerRequest.newBuilder()
@@ -1489,7 +1663,6 @@ public class SpeechClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Recognizer, OperationMetadata> undeleteRecognizerAsync(
       UndeleteRecognizerRequest request) {
@@ -1498,7 +1671,16 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Undeletes the [Recognizer][google.cloud.speech.v2.Recognizer].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code undeleteRecognizerAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SpeechSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Undeletes the [Recognizer][google.cloud.speech.v2.Recognizer].
    *
    * <p>Sample code:
    *
@@ -1507,7 +1689,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UndeleteRecognizerRequest request =
    *       UndeleteRecognizerRequest.newBuilder()
@@ -1529,7 +1711,15 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Undeletes the [Recognizer][google.cloud.speech.v2.Recognizer].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code undeleteRecognizerAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SpeechSettings}.
+   *
+   * <p>Undeletes the [Recognizer][google.cloud.speech.v2.Recognizer].
    *
    * <p>Sample code:
    *
@@ -1538,7 +1728,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UndeleteRecognizerRequest request =
    *       UndeleteRecognizerRequest.newBuilder()
@@ -1568,7 +1758,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   RecognizerName recognizer = RecognizerName.of("[PROJECT]", "[LOCATION]", "[RECOGNIZER]");
    *   RecognitionConfig config = RecognitionConfig.newBuilder().build();
@@ -1603,7 +1793,7 @@ public class SpeechClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final RecognizeResponse recognize(
-      RecognizerName recognizer,
+      @Nullable RecognizerName recognizer,
       RecognitionConfig config,
       FieldMask configMask,
       ByteString content) {
@@ -1629,7 +1819,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   RecognizerName recognizer = RecognizerName.of("[PROJECT]", "[LOCATION]", "[RECOGNIZER]");
    *   RecognitionConfig config = RecognitionConfig.newBuilder().build();
@@ -1667,7 +1857,10 @@ public class SpeechClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final RecognizeResponse recognize(
-      RecognizerName recognizer, RecognitionConfig config, FieldMask configMask, String uri) {
+      @Nullable RecognizerName recognizer,
+      RecognitionConfig config,
+      FieldMask configMask,
+      String uri) {
     RecognizeRequest request =
         RecognizeRequest.newBuilder()
             .setRecognizer(recognizer == null ? null : recognizer.toString())
@@ -1690,7 +1883,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String recognizer = RecognizerName.of("[PROJECT]", "[LOCATION]", "[RECOGNIZER]").toString();
    *   RecognitionConfig config = RecognitionConfig.newBuilder().build();
@@ -1748,7 +1941,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String recognizer = RecognizerName.of("[PROJECT]", "[LOCATION]", "[RECOGNIZER]").toString();
    *   RecognitionConfig config = RecognitionConfig.newBuilder().build();
@@ -1809,7 +2002,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   RecognizeRequest request =
    *       RecognizeRequest.newBuilder()
@@ -1831,7 +2024,13 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Performs synchronous Speech recognition: receive results after all audio has been sent and
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code recognize(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SpeechSettings}.
+   *
+   * <p>Performs synchronous Speech recognition: receive results after all audio has been sent and
    * processed.
    *
    * <p>Sample code:
@@ -1841,7 +2040,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   RecognizeRequest request =
    *       RecognizeRequest.newBuilder()
@@ -1872,7 +2071,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   BidiStream<StreamingRecognizeRequest, StreamingRecognizeResponse> bidiStream =
    *       speechClient.streamingRecognizeCallable().call();
@@ -1898,6 +2097,16 @@ public class SpeechClient implements BackgroundResource {
    * Performs batch asynchronous speech recognition: send a request with N audio files and receive a
    * long running operation that can be polled to see when the transcriptions are finished.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1905,7 +2114,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   RecognizerName recognizer = RecognizerName.of("[PROJECT]", "[LOCATION]", "[RECOGNIZER]");
    *   RecognitionConfig config = RecognitionConfig.newBuilder().build();
@@ -1938,10 +2147,9 @@ public class SpeechClient implements BackgroundResource {
    *     request.
    * @param files Audio files with file metadata for ASR. The maximum number of files allowed to be
    *     specified is 15.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BatchRecognizeResponse, OperationMetadata> batchRecognizeAsync(
-      RecognizerName recognizer,
+      @Nullable RecognizerName recognizer,
       RecognitionConfig config,
       FieldMask configMask,
       List<BatchRecognizeFileMetadata> files) {
@@ -1960,6 +2168,16 @@ public class SpeechClient implements BackgroundResource {
    * Performs batch asynchronous speech recognition: send a request with N audio files and receive a
    * long running operation that can be polled to see when the transcriptions are finished.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1967,7 +2185,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String recognizer = RecognizerName.of("[PROJECT]", "[LOCATION]", "[RECOGNIZER]").toString();
    *   RecognitionConfig config = RecognitionConfig.newBuilder().build();
@@ -2000,7 +2218,6 @@ public class SpeechClient implements BackgroundResource {
    *     request.
    * @param files Audio files with file metadata for ASR. The maximum number of files allowed to be
    *     specified is 15.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BatchRecognizeResponse, OperationMetadata> batchRecognizeAsync(
       String recognizer,
@@ -2022,6 +2239,16 @@ public class SpeechClient implements BackgroundResource {
    * Performs batch asynchronous speech recognition: send a request with N audio files and receive a
    * long running operation that can be polled to see when the transcriptions are finished.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2029,7 +2256,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   BatchRecognizeRequest request =
    *       BatchRecognizeRequest.newBuilder()
@@ -2045,7 +2272,6 @@ public class SpeechClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BatchRecognizeResponse, OperationMetadata> batchRecognizeAsync(
       BatchRecognizeRequest request) {
@@ -2054,8 +2280,18 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Performs batch asynchronous speech recognition: send a request with N audio files and receive a
-   * long running operation that can be polled to see when the transcriptions are finished.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code batchRecognizeAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SpeechSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Performs batch asynchronous speech recognition: send a request with N audio files and
+   * receive a long running operation that can be polled to see when the transcriptions are
+   * finished.
    *
    * <p>Sample code:
    *
@@ -2064,7 +2300,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   BatchRecognizeRequest request =
    *       BatchRecognizeRequest.newBuilder()
@@ -2089,8 +2325,17 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Performs batch asynchronous speech recognition: send a request with N audio files and receive a
-   * long running operation that can be polled to see when the transcriptions are finished.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code batchRecognizeAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SpeechSettings}.
+   *
+   * <p>Performs batch asynchronous speech recognition: send a request with N audio files and
+   * receive a long running operation that can be polled to see when the transcriptions are
+   * finished.
    *
    * <p>Sample code:
    *
@@ -2099,7 +2344,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   BatchRecognizeRequest request =
    *       BatchRecognizeRequest.newBuilder()
@@ -2131,7 +2376,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   ConfigName name = ConfigName.of("[PROJECT]", "[LOCATION]");
    *   Config response = speechClient.getConfig(name);
@@ -2143,7 +2388,7 @@ public class SpeechClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/config`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Config getConfig(ConfigName name) {
+  public final Config getConfig(@Nullable ConfigName name) {
     GetConfigRequest request =
         GetConfigRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getConfig(request);
@@ -2160,7 +2405,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String name = ConfigName.of("[PROJECT]", "[LOCATION]").toString();
    *   Config response = speechClient.getConfig(name);
@@ -2188,7 +2433,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   GetConfigRequest request =
    *       GetConfigRequest.newBuilder()
@@ -2207,7 +2452,13 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the requested [Config][google.cloud.speech.v2.Config].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getConfig(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SpeechSettings}.
+   *
+   * <p>Returns the requested [Config][google.cloud.speech.v2.Config].
    *
    * <p>Sample code:
    *
@@ -2216,7 +2467,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   GetConfigRequest request =
    *       GetConfigRequest.newBuilder()
@@ -2243,7 +2494,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   Config config = Config.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2274,7 +2525,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UpdateConfigRequest request =
    *       UpdateConfigRequest.newBuilder()
@@ -2294,7 +2545,13 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the [Config][google.cloud.speech.v2.Config].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateConfig(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SpeechSettings}.
+   *
+   * <p>Updates the [Config][google.cloud.speech.v2.Config].
    *
    * <p>Sample code:
    *
@@ -2303,7 +2560,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UpdateConfigRequest request =
    *       UpdateConfigRequest.newBuilder()
@@ -2324,6 +2581,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Creates a [CustomClass][google.cloud.speech.v2.CustomClass].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2331,7 +2598,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   CustomClass customClass = CustomClass.newBuilder().build();
@@ -2347,10 +2614,9 @@ public class SpeechClient implements BackgroundResource {
    * @param customClassId The ID to use for the CustomClass, which will become the final component
    *     of the CustomClass's resource name.
    *     <p>This value should be 4-63 characters, and valid characters are /[a-z][0-9]-/.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CustomClass, OperationMetadata> createCustomClassAsync(
-      LocationName parent, CustomClass customClass, String customClassId) {
+      @Nullable LocationName parent, CustomClass customClass, String customClassId) {
     CreateCustomClassRequest request =
         CreateCustomClassRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2364,6 +2630,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Creates a [CustomClass][google.cloud.speech.v2.CustomClass].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2371,7 +2647,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   CustomClass customClass = CustomClass.newBuilder().build();
@@ -2387,7 +2663,6 @@ public class SpeechClient implements BackgroundResource {
    * @param customClassId The ID to use for the CustomClass, which will become the final component
    *     of the CustomClass's resource name.
    *     <p>This value should be 4-63 characters, and valid characters are /[a-z][0-9]-/.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CustomClass, OperationMetadata> createCustomClassAsync(
       String parent, CustomClass customClass, String customClassId) {
@@ -2404,6 +2679,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Creates a [CustomClass][google.cloud.speech.v2.CustomClass].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2411,7 +2696,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   CreateCustomClassRequest request =
    *       CreateCustomClassRequest.newBuilder()
@@ -2425,7 +2710,6 @@ public class SpeechClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CustomClass, OperationMetadata> createCustomClassAsync(
       CreateCustomClassRequest request) {
@@ -2434,7 +2718,16 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [CustomClass][google.cloud.speech.v2.CustomClass].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createCustomClassAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SpeechSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a [CustomClass][google.cloud.speech.v2.CustomClass].
    *
    * <p>Sample code:
    *
@@ -2443,7 +2736,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   CreateCustomClassRequest request =
    *       CreateCustomClassRequest.newBuilder()
@@ -2466,7 +2759,15 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [CustomClass][google.cloud.speech.v2.CustomClass].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createCustomClassAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SpeechSettings}.
+   *
+   * <p>Creates a [CustomClass][google.cloud.speech.v2.CustomClass].
    *
    * <p>Sample code:
    *
@@ -2475,7 +2776,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   CreateCustomClassRequest request =
    *       CreateCustomClassRequest.newBuilder()
@@ -2505,7 +2806,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (CustomClass element : speechClient.listCustomClasses(parent).iterateAll()) {
@@ -2518,7 +2819,7 @@ public class SpeechClient implements BackgroundResource {
    *     format is `projects/{project}/locations/{location}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListCustomClassesPagedResponse listCustomClasses(LocationName parent) {
+  public final ListCustomClassesPagedResponse listCustomClasses(@Nullable LocationName parent) {
     ListCustomClassesRequest request =
         ListCustomClassesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2537,7 +2838,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (CustomClass element : speechClient.listCustomClasses(parent).iterateAll()) {
@@ -2567,7 +2868,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   ListCustomClassesRequest request =
    *       ListCustomClassesRequest.newBuilder()
@@ -2600,7 +2901,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   ListCustomClassesRequest request =
    *       ListCustomClassesRequest.newBuilder()
@@ -2625,7 +2926,14 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists CustomClasses.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCustomClasses(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SpeechSettings}.
+   *
+   * <p>Lists CustomClasses.
    *
    * <p>Sample code:
    *
@@ -2634,7 +2942,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   ListCustomClassesRequest request =
    *       ListCustomClassesRequest.newBuilder()
@@ -2674,7 +2982,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   CustomClassName name = CustomClassName.of("[PROJECT]", "[LOCATION]", "[CUSTOM_CLASS]");
    *   CustomClass response = speechClient.getCustomClass(name);
@@ -2685,7 +2993,7 @@ public class SpeechClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/customClasses/{custom_class}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final CustomClass getCustomClass(CustomClassName name) {
+  public final CustomClass getCustomClass(@Nullable CustomClassName name) {
     GetCustomClassRequest request =
         GetCustomClassRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getCustomClass(request);
@@ -2702,7 +3010,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String name = CustomClassName.of("[PROJECT]", "[LOCATION]", "[CUSTOM_CLASS]").toString();
    *   CustomClass response = speechClient.getCustomClass(name);
@@ -2729,7 +3037,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   GetCustomClassRequest request =
    *       GetCustomClassRequest.newBuilder()
@@ -2748,7 +3056,13 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the requested [CustomClass][google.cloud.speech.v2.CustomClass].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCustomClass(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SpeechSettings}.
+   *
+   * <p>Returns the requested [CustomClass][google.cloud.speech.v2.CustomClass].
    *
    * <p>Sample code:
    *
@@ -2757,7 +3071,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   GetCustomClassRequest request =
    *       GetCustomClassRequest.newBuilder()
@@ -2777,6 +3091,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Updates the [CustomClass][google.cloud.speech.v2.CustomClass].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2784,7 +3108,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   CustomClass customClass = CustomClass.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2797,7 +3121,6 @@ public class SpeechClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/customClasses/{custom_class}`.
    * @param updateMask The list of fields to be updated. If empty, all fields are considered for
    *     update.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CustomClass, OperationMetadata> updateCustomClassAsync(
       CustomClass customClass, FieldMask updateMask) {
@@ -2813,6 +3136,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Updates the [CustomClass][google.cloud.speech.v2.CustomClass].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2820,7 +3153,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UpdateCustomClassRequest request =
    *       UpdateCustomClassRequest.newBuilder()
@@ -2833,7 +3166,6 @@ public class SpeechClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CustomClass, OperationMetadata> updateCustomClassAsync(
       UpdateCustomClassRequest request) {
@@ -2842,7 +3174,16 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the [CustomClass][google.cloud.speech.v2.CustomClass].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateCustomClassAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SpeechSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the [CustomClass][google.cloud.speech.v2.CustomClass].
    *
    * <p>Sample code:
    *
@@ -2851,7 +3192,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UpdateCustomClassRequest request =
    *       UpdateCustomClassRequest.newBuilder()
@@ -2873,7 +3214,15 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the [CustomClass][google.cloud.speech.v2.CustomClass].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateCustomClassAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SpeechSettings}.
+   *
+   * <p>Updates the [CustomClass][google.cloud.speech.v2.CustomClass].
    *
    * <p>Sample code:
    *
@@ -2882,7 +3231,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UpdateCustomClassRequest request =
    *       UpdateCustomClassRequest.newBuilder()
@@ -2904,6 +3253,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Deletes the [CustomClass][google.cloud.speech.v2.CustomClass].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2911,7 +3270,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   CustomClassName name = CustomClassName.of("[PROJECT]", "[LOCATION]", "[CUSTOM_CLASS]");
    *   CustomClass response = speechClient.deleteCustomClassAsync(name).get();
@@ -2920,10 +3279,9 @@ public class SpeechClient implements BackgroundResource {
    *
    * @param name Required. The name of the CustomClass to delete. Format:
    *     `projects/{project}/locations/{location}/customClasses/{custom_class}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CustomClass, OperationMetadata> deleteCustomClassAsync(
-      CustomClassName name) {
+      @Nullable CustomClassName name) {
     DeleteCustomClassRequest request =
         DeleteCustomClassRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2935,6 +3293,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Deletes the [CustomClass][google.cloud.speech.v2.CustomClass].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2942,7 +3310,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String name = CustomClassName.of("[PROJECT]", "[LOCATION]", "[CUSTOM_CLASS]").toString();
    *   CustomClass response = speechClient.deleteCustomClassAsync(name).get();
@@ -2951,7 +3319,6 @@ public class SpeechClient implements BackgroundResource {
    *
    * @param name Required. The name of the CustomClass to delete. Format:
    *     `projects/{project}/locations/{location}/customClasses/{custom_class}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CustomClass, OperationMetadata> deleteCustomClassAsync(String name) {
     DeleteCustomClassRequest request = DeleteCustomClassRequest.newBuilder().setName(name).build();
@@ -2962,6 +3329,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Deletes the [CustomClass][google.cloud.speech.v2.CustomClass].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2969,7 +3346,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   DeleteCustomClassRequest request =
    *       DeleteCustomClassRequest.newBuilder()
@@ -2983,7 +3360,6 @@ public class SpeechClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CustomClass, OperationMetadata> deleteCustomClassAsync(
       DeleteCustomClassRequest request) {
@@ -2992,7 +3368,16 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the [CustomClass][google.cloud.speech.v2.CustomClass].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteCustomClassAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SpeechSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the [CustomClass][google.cloud.speech.v2.CustomClass].
    *
    * <p>Sample code:
    *
@@ -3001,7 +3386,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   DeleteCustomClassRequest request =
    *       DeleteCustomClassRequest.newBuilder()
@@ -3024,7 +3409,15 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the [CustomClass][google.cloud.speech.v2.CustomClass].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteCustomClassAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SpeechSettings}.
+   *
+   * <p>Deletes the [CustomClass][google.cloud.speech.v2.CustomClass].
    *
    * <p>Sample code:
    *
@@ -3033,7 +3426,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   DeleteCustomClassRequest request =
    *       DeleteCustomClassRequest.newBuilder()
@@ -3056,6 +3449,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Undeletes the [CustomClass][google.cloud.speech.v2.CustomClass].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3063,7 +3466,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   CustomClassName name = CustomClassName.of("[PROJECT]", "[LOCATION]", "[CUSTOM_CLASS]");
    *   CustomClass response = speechClient.undeleteCustomClassAsync(name).get();
@@ -3072,10 +3475,9 @@ public class SpeechClient implements BackgroundResource {
    *
    * @param name Required. The name of the CustomClass to undelete. Format:
    *     `projects/{project}/locations/{location}/customClasses/{custom_class}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CustomClass, OperationMetadata> undeleteCustomClassAsync(
-      CustomClassName name) {
+      @Nullable CustomClassName name) {
     UndeleteCustomClassRequest request =
         UndeleteCustomClassRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -3087,6 +3489,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Undeletes the [CustomClass][google.cloud.speech.v2.CustomClass].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3094,7 +3506,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String name = CustomClassName.of("[PROJECT]", "[LOCATION]", "[CUSTOM_CLASS]").toString();
    *   CustomClass response = speechClient.undeleteCustomClassAsync(name).get();
@@ -3103,7 +3515,6 @@ public class SpeechClient implements BackgroundResource {
    *
    * @param name Required. The name of the CustomClass to undelete. Format:
    *     `projects/{project}/locations/{location}/customClasses/{custom_class}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CustomClass, OperationMetadata> undeleteCustomClassAsync(
       String name) {
@@ -3116,6 +3527,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Undeletes the [CustomClass][google.cloud.speech.v2.CustomClass].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3123,7 +3544,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UndeleteCustomClassRequest request =
    *       UndeleteCustomClassRequest.newBuilder()
@@ -3136,7 +3557,6 @@ public class SpeechClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CustomClass, OperationMetadata> undeleteCustomClassAsync(
       UndeleteCustomClassRequest request) {
@@ -3145,7 +3565,16 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Undeletes the [CustomClass][google.cloud.speech.v2.CustomClass].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code undeleteCustomClassAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SpeechSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Undeletes the [CustomClass][google.cloud.speech.v2.CustomClass].
    *
    * <p>Sample code:
    *
@@ -3154,7 +3583,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UndeleteCustomClassRequest request =
    *       UndeleteCustomClassRequest.newBuilder()
@@ -3176,7 +3605,15 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Undeletes the [CustomClass][google.cloud.speech.v2.CustomClass].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code undeleteCustomClassAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SpeechSettings}.
+   *
+   * <p>Undeletes the [CustomClass][google.cloud.speech.v2.CustomClass].
    *
    * <p>Sample code:
    *
@@ -3185,7 +3622,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UndeleteCustomClassRequest request =
    *       UndeleteCustomClassRequest.newBuilder()
@@ -3207,6 +3644,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Creates a [PhraseSet][google.cloud.speech.v2.PhraseSet].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3214,7 +3661,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   PhraseSet phraseSet = PhraseSet.newBuilder().build();
@@ -3229,10 +3676,9 @@ public class SpeechClient implements BackgroundResource {
    * @param phraseSetId The ID to use for the PhraseSet, which will become the final component of
    *     the PhraseSet's resource name.
    *     <p>This value should be 4-63 characters, and valid characters are /[a-z][0-9]-/.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PhraseSet, OperationMetadata> createPhraseSetAsync(
-      LocationName parent, PhraseSet phraseSet, String phraseSetId) {
+      @Nullable LocationName parent, PhraseSet phraseSet, String phraseSetId) {
     CreatePhraseSetRequest request =
         CreatePhraseSetRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3246,6 +3692,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Creates a [PhraseSet][google.cloud.speech.v2.PhraseSet].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3253,7 +3709,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   PhraseSet phraseSet = PhraseSet.newBuilder().build();
@@ -3268,7 +3724,6 @@ public class SpeechClient implements BackgroundResource {
    * @param phraseSetId The ID to use for the PhraseSet, which will become the final component of
    *     the PhraseSet's resource name.
    *     <p>This value should be 4-63 characters, and valid characters are /[a-z][0-9]-/.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PhraseSet, OperationMetadata> createPhraseSetAsync(
       String parent, PhraseSet phraseSet, String phraseSetId) {
@@ -3285,6 +3740,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Creates a [PhraseSet][google.cloud.speech.v2.PhraseSet].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3292,7 +3757,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   CreatePhraseSetRequest request =
    *       CreatePhraseSetRequest.newBuilder()
@@ -3306,7 +3771,6 @@ public class SpeechClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PhraseSet, OperationMetadata> createPhraseSetAsync(
       CreatePhraseSetRequest request) {
@@ -3315,7 +3779,16 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [PhraseSet][google.cloud.speech.v2.PhraseSet].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createPhraseSetAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SpeechSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a [PhraseSet][google.cloud.speech.v2.PhraseSet].
    *
    * <p>Sample code:
    *
@@ -3324,7 +3797,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   CreatePhraseSetRequest request =
    *       CreatePhraseSetRequest.newBuilder()
@@ -3347,7 +3820,15 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [PhraseSet][google.cloud.speech.v2.PhraseSet].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createPhraseSetAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SpeechSettings}.
+   *
+   * <p>Creates a [PhraseSet][google.cloud.speech.v2.PhraseSet].
    *
    * <p>Sample code:
    *
@@ -3356,7 +3837,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   CreatePhraseSetRequest request =
    *       CreatePhraseSetRequest.newBuilder()
@@ -3386,7 +3867,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (PhraseSet element : speechClient.listPhraseSets(parent).iterateAll()) {
@@ -3399,7 +3880,7 @@ public class SpeechClient implements BackgroundResource {
    *     format is `projects/{project}/locations/{location}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListPhraseSetsPagedResponse listPhraseSets(LocationName parent) {
+  public final ListPhraseSetsPagedResponse listPhraseSets(@Nullable LocationName parent) {
     ListPhraseSetsRequest request =
         ListPhraseSetsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3418,7 +3899,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (PhraseSet element : speechClient.listPhraseSets(parent).iterateAll()) {
@@ -3447,7 +3928,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   ListPhraseSetsRequest request =
    *       ListPhraseSetsRequest.newBuilder()
@@ -3480,7 +3961,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   ListPhraseSetsRequest request =
    *       ListPhraseSetsRequest.newBuilder()
@@ -3504,7 +3985,14 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists PhraseSets.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPhraseSets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SpeechSettings}.
+   *
+   * <p>Lists PhraseSets.
    *
    * <p>Sample code:
    *
@@ -3513,7 +4001,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   ListPhraseSetsRequest request =
    *       ListPhraseSetsRequest.newBuilder()
@@ -3553,7 +4041,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   PhraseSetName name = PhraseSetName.of("[PROJECT]", "[LOCATION]", "[PHRASE_SET]");
    *   PhraseSet response = speechClient.getPhraseSet(name);
@@ -3564,7 +4052,7 @@ public class SpeechClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/phraseSets/{phrase_set}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final PhraseSet getPhraseSet(PhraseSetName name) {
+  public final PhraseSet getPhraseSet(@Nullable PhraseSetName name) {
     GetPhraseSetRequest request =
         GetPhraseSetRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getPhraseSet(request);
@@ -3581,7 +4069,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String name = PhraseSetName.of("[PROJECT]", "[LOCATION]", "[PHRASE_SET]").toString();
    *   PhraseSet response = speechClient.getPhraseSet(name);
@@ -3608,7 +4096,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   GetPhraseSetRequest request =
    *       GetPhraseSetRequest.newBuilder()
@@ -3627,7 +4115,13 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the requested [PhraseSet][google.cloud.speech.v2.PhraseSet].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPhraseSet(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SpeechSettings}.
+   *
+   * <p>Returns the requested [PhraseSet][google.cloud.speech.v2.PhraseSet].
    *
    * <p>Sample code:
    *
@@ -3636,7 +4130,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   GetPhraseSetRequest request =
    *       GetPhraseSetRequest.newBuilder()
@@ -3656,6 +4150,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Updates the [PhraseSet][google.cloud.speech.v2.PhraseSet].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3663,7 +4167,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   PhraseSet phraseSet = PhraseSet.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3676,7 +4180,6 @@ public class SpeechClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/phraseSets/{phrase_set}`.
    * @param updateMask The list of fields to update. If empty, all non-default valued fields are
    *     considered for update. Use `&#42;` to update the entire PhraseSet resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PhraseSet, OperationMetadata> updatePhraseSetAsync(
       PhraseSet phraseSet, FieldMask updateMask) {
@@ -3692,6 +4195,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Updates the [PhraseSet][google.cloud.speech.v2.PhraseSet].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3699,7 +4212,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UpdatePhraseSetRequest request =
    *       UpdatePhraseSetRequest.newBuilder()
@@ -3712,7 +4225,6 @@ public class SpeechClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PhraseSet, OperationMetadata> updatePhraseSetAsync(
       UpdatePhraseSetRequest request) {
@@ -3721,7 +4233,16 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the [PhraseSet][google.cloud.speech.v2.PhraseSet].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updatePhraseSetAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SpeechSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the [PhraseSet][google.cloud.speech.v2.PhraseSet].
    *
    * <p>Sample code:
    *
@@ -3730,7 +4251,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UpdatePhraseSetRequest request =
    *       UpdatePhraseSetRequest.newBuilder()
@@ -3752,7 +4273,15 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the [PhraseSet][google.cloud.speech.v2.PhraseSet].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updatePhraseSetAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SpeechSettings}.
+   *
+   * <p>Updates the [PhraseSet][google.cloud.speech.v2.PhraseSet].
    *
    * <p>Sample code:
    *
@@ -3761,7 +4290,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UpdatePhraseSetRequest request =
    *       UpdatePhraseSetRequest.newBuilder()
@@ -3783,6 +4312,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Deletes the [PhraseSet][google.cloud.speech.v2.PhraseSet].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3790,7 +4329,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   PhraseSetName name = PhraseSetName.of("[PROJECT]", "[LOCATION]", "[PHRASE_SET]");
    *   PhraseSet response = speechClient.deletePhraseSetAsync(name).get();
@@ -3799,10 +4338,9 @@ public class SpeechClient implements BackgroundResource {
    *
    * @param name Required. The name of the PhraseSet to delete. Format:
    *     `projects/{project}/locations/{location}/phraseSets/{phrase_set}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PhraseSet, OperationMetadata> deletePhraseSetAsync(
-      PhraseSetName name) {
+      @Nullable PhraseSetName name) {
     DeletePhraseSetRequest request =
         DeletePhraseSetRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deletePhraseSetAsync(request);
@@ -3812,6 +4350,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Deletes the [PhraseSet][google.cloud.speech.v2.PhraseSet].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3819,7 +4367,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String name = PhraseSetName.of("[PROJECT]", "[LOCATION]", "[PHRASE_SET]").toString();
    *   PhraseSet response = speechClient.deletePhraseSetAsync(name).get();
@@ -3828,7 +4376,6 @@ public class SpeechClient implements BackgroundResource {
    *
    * @param name Required. The name of the PhraseSet to delete. Format:
    *     `projects/{project}/locations/{location}/phraseSets/{phrase_set}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PhraseSet, OperationMetadata> deletePhraseSetAsync(String name) {
     DeletePhraseSetRequest request = DeletePhraseSetRequest.newBuilder().setName(name).build();
@@ -3839,6 +4386,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Deletes the [PhraseSet][google.cloud.speech.v2.PhraseSet].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3846,7 +4403,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   DeletePhraseSetRequest request =
    *       DeletePhraseSetRequest.newBuilder()
@@ -3860,7 +4417,6 @@ public class SpeechClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PhraseSet, OperationMetadata> deletePhraseSetAsync(
       DeletePhraseSetRequest request) {
@@ -3869,7 +4425,16 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the [PhraseSet][google.cloud.speech.v2.PhraseSet].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deletePhraseSetAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SpeechSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the [PhraseSet][google.cloud.speech.v2.PhraseSet].
    *
    * <p>Sample code:
    *
@@ -3878,7 +4443,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   DeletePhraseSetRequest request =
    *       DeletePhraseSetRequest.newBuilder()
@@ -3901,7 +4466,15 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the [PhraseSet][google.cloud.speech.v2.PhraseSet].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deletePhraseSetAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SpeechSettings}.
+   *
+   * <p>Deletes the [PhraseSet][google.cloud.speech.v2.PhraseSet].
    *
    * <p>Sample code:
    *
@@ -3910,7 +4483,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   DeletePhraseSetRequest request =
    *       DeletePhraseSetRequest.newBuilder()
@@ -3933,6 +4506,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Undeletes the [PhraseSet][google.cloud.speech.v2.PhraseSet].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3940,7 +4523,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   PhraseSetName name = PhraseSetName.of("[PROJECT]", "[LOCATION]", "[PHRASE_SET]");
    *   PhraseSet response = speechClient.undeletePhraseSetAsync(name).get();
@@ -3949,10 +4532,9 @@ public class SpeechClient implements BackgroundResource {
    *
    * @param name Required. The name of the PhraseSet to undelete. Format:
    *     `projects/{project}/locations/{location}/phraseSets/{phrase_set}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PhraseSet, OperationMetadata> undeletePhraseSetAsync(
-      PhraseSetName name) {
+      @Nullable PhraseSetName name) {
     UndeletePhraseSetRequest request =
         UndeletePhraseSetRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -3964,6 +4546,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Undeletes the [PhraseSet][google.cloud.speech.v2.PhraseSet].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3971,7 +4563,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   String name = PhraseSetName.of("[PROJECT]", "[LOCATION]", "[PHRASE_SET]").toString();
    *   PhraseSet response = speechClient.undeletePhraseSetAsync(name).get();
@@ -3980,7 +4572,6 @@ public class SpeechClient implements BackgroundResource {
    *
    * @param name Required. The name of the PhraseSet to undelete. Format:
    *     `projects/{project}/locations/{location}/phraseSets/{phrase_set}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PhraseSet, OperationMetadata> undeletePhraseSetAsync(String name) {
     UndeletePhraseSetRequest request = UndeletePhraseSetRequest.newBuilder().setName(name).build();
@@ -3991,6 +4582,16 @@ public class SpeechClient implements BackgroundResource {
   /**
    * Undeletes the [PhraseSet][google.cloud.speech.v2.PhraseSet].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3998,7 +4599,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UndeletePhraseSetRequest request =
    *       UndeletePhraseSetRequest.newBuilder()
@@ -4011,7 +4612,6 @@ public class SpeechClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PhraseSet, OperationMetadata> undeletePhraseSetAsync(
       UndeletePhraseSetRequest request) {
@@ -4020,7 +4620,16 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Undeletes the [PhraseSet][google.cloud.speech.v2.PhraseSet].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code undeletePhraseSetAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SpeechSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Undeletes the [PhraseSet][google.cloud.speech.v2.PhraseSet].
    *
    * <p>Sample code:
    *
@@ -4029,7 +4638,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UndeletePhraseSetRequest request =
    *       UndeletePhraseSetRequest.newBuilder()
@@ -4051,7 +4660,15 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Undeletes the [PhraseSet][google.cloud.speech.v2.PhraseSet].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code undeletePhraseSetAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SpeechSettings}.
+   *
+   * <p>Undeletes the [PhraseSet][google.cloud.speech.v2.PhraseSet].
    *
    * <p>Sample code:
    *
@@ -4060,7 +4677,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   UndeletePhraseSetRequest request =
    *       UndeletePhraseSetRequest.newBuilder()
@@ -4095,7 +4712,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -4134,7 +4751,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -4158,8 +4775,15 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.This method can be called in
-   * two ways:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SpeechSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.This method can be called
+   * in two ways:
    *
    * <p>&#42; &#42;&#42;List all public locations:&#42;&#42; Use the path `GET /v1/locations`.&#42;
    * &#42;&#42;List project-visible locations:&#42;&#42; Use the path`GET
@@ -4173,7 +4797,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -4212,7 +4836,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = speechClient.getLocation(request);
@@ -4228,7 +4852,13 @@ public class SpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SpeechSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -4237,7 +4867,7 @@ public class SpeechClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpeechClient speechClient = SpeechClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = speechClient.getLocationCallable().futureCall(request);
@@ -4309,8 +4939,8 @@ public class SpeechClient implements BackgroundResource {
           ListRecognizersRequest, ListRecognizersResponse, Recognizer, ListRecognizersPage> {
 
     private ListRecognizersPage(
-        PageContext<ListRecognizersRequest, ListRecognizersResponse, Recognizer> context,
-        ListRecognizersResponse response) {
+        @Nullable PageContext<ListRecognizersRequest, ListRecognizersResponse, Recognizer> context,
+        @Nullable ListRecognizersResponse response) {
       super(context, response);
     }
 
@@ -4320,14 +4950,14 @@ public class SpeechClient implements BackgroundResource {
 
     @Override
     protected ListRecognizersPage createPage(
-        PageContext<ListRecognizersRequest, ListRecognizersResponse, Recognizer> context,
-        ListRecognizersResponse response) {
+        @Nullable PageContext<ListRecognizersRequest, ListRecognizersResponse, Recognizer> context,
+        @Nullable ListRecognizersResponse response) {
       return new ListRecognizersPage(context, response);
     }
 
     @Override
     public ApiFuture<ListRecognizersPage> createPageAsync(
-        PageContext<ListRecognizersRequest, ListRecognizersResponse, Recognizer> context,
+        @Nullable PageContext<ListRecognizersRequest, ListRecognizersResponse, Recognizer> context,
         ApiFuture<ListRecognizersResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -4342,7 +4972,7 @@ public class SpeechClient implements BackgroundResource {
           ListRecognizersFixedSizeCollection> {
 
     private ListRecognizersFixedSizeCollection(
-        List<ListRecognizersPage> pages, int collectionSize) {
+        @Nullable List<ListRecognizersPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4352,7 +4982,7 @@ public class SpeechClient implements BackgroundResource {
 
     @Override
     protected ListRecognizersFixedSizeCollection createCollection(
-        List<ListRecognizersPage> pages, int collectionSize) {
+        @Nullable List<ListRecognizersPage> pages, int collectionSize) {
       return new ListRecognizersFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4386,8 +5016,9 @@ public class SpeechClient implements BackgroundResource {
           ListCustomClassesRequest, ListCustomClassesResponse, CustomClass, ListCustomClassesPage> {
 
     private ListCustomClassesPage(
-        PageContext<ListCustomClassesRequest, ListCustomClassesResponse, CustomClass> context,
-        ListCustomClassesResponse response) {
+        @Nullable PageContext<ListCustomClassesRequest, ListCustomClassesResponse, CustomClass>
+            context,
+        @Nullable ListCustomClassesResponse response) {
       super(context, response);
     }
 
@@ -4397,14 +5028,16 @@ public class SpeechClient implements BackgroundResource {
 
     @Override
     protected ListCustomClassesPage createPage(
-        PageContext<ListCustomClassesRequest, ListCustomClassesResponse, CustomClass> context,
-        ListCustomClassesResponse response) {
+        @Nullable PageContext<ListCustomClassesRequest, ListCustomClassesResponse, CustomClass>
+            context,
+        @Nullable ListCustomClassesResponse response) {
       return new ListCustomClassesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListCustomClassesPage> createPageAsync(
-        PageContext<ListCustomClassesRequest, ListCustomClassesResponse, CustomClass> context,
+        @Nullable PageContext<ListCustomClassesRequest, ListCustomClassesResponse, CustomClass>
+            context,
         ApiFuture<ListCustomClassesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -4419,7 +5052,7 @@ public class SpeechClient implements BackgroundResource {
           ListCustomClassesFixedSizeCollection> {
 
     private ListCustomClassesFixedSizeCollection(
-        List<ListCustomClassesPage> pages, int collectionSize) {
+        @Nullable List<ListCustomClassesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4429,7 +5062,7 @@ public class SpeechClient implements BackgroundResource {
 
     @Override
     protected ListCustomClassesFixedSizeCollection createCollection(
-        List<ListCustomClassesPage> pages, int collectionSize) {
+        @Nullable List<ListCustomClassesPage> pages, int collectionSize) {
       return new ListCustomClassesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4463,8 +5096,8 @@ public class SpeechClient implements BackgroundResource {
           ListPhraseSetsRequest, ListPhraseSetsResponse, PhraseSet, ListPhraseSetsPage> {
 
     private ListPhraseSetsPage(
-        PageContext<ListPhraseSetsRequest, ListPhraseSetsResponse, PhraseSet> context,
-        ListPhraseSetsResponse response) {
+        @Nullable PageContext<ListPhraseSetsRequest, ListPhraseSetsResponse, PhraseSet> context,
+        @Nullable ListPhraseSetsResponse response) {
       super(context, response);
     }
 
@@ -4474,14 +5107,14 @@ public class SpeechClient implements BackgroundResource {
 
     @Override
     protected ListPhraseSetsPage createPage(
-        PageContext<ListPhraseSetsRequest, ListPhraseSetsResponse, PhraseSet> context,
-        ListPhraseSetsResponse response) {
+        @Nullable PageContext<ListPhraseSetsRequest, ListPhraseSetsResponse, PhraseSet> context,
+        @Nullable ListPhraseSetsResponse response) {
       return new ListPhraseSetsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPhraseSetsPage> createPageAsync(
-        PageContext<ListPhraseSetsRequest, ListPhraseSetsResponse, PhraseSet> context,
+        @Nullable PageContext<ListPhraseSetsRequest, ListPhraseSetsResponse, PhraseSet> context,
         ApiFuture<ListPhraseSetsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -4495,7 +5128,8 @@ public class SpeechClient implements BackgroundResource {
           ListPhraseSetsPage,
           ListPhraseSetsFixedSizeCollection> {
 
-    private ListPhraseSetsFixedSizeCollection(List<ListPhraseSetsPage> pages, int collectionSize) {
+    private ListPhraseSetsFixedSizeCollection(
+        @Nullable List<ListPhraseSetsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4505,7 +5139,7 @@ public class SpeechClient implements BackgroundResource {
 
     @Override
     protected ListPhraseSetsFixedSizeCollection createCollection(
-        List<ListPhraseSetsPage> pages, int collectionSize) {
+        @Nullable List<ListPhraseSetsPage> pages, int collectionSize) {
       return new ListPhraseSetsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4539,8 +5173,8 @@ public class SpeechClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -4550,14 +5184,14 @@ public class SpeechClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -4571,7 +5205,8 @@ public class SpeechClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4581,7 +5216,7 @@ public class SpeechClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

@@ -16,6 +16,8 @@
 
 package com.google.cloud.devtools.cloudbuild.v1;
 
+import static com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient.ListBitbucketServerConfigsPagedResponse;
+import static com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient.ListBitbucketServerRepositoriesPagedResponse;
 import static com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient.ListBuildTriggersPagedResponse;
 import static com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient.ListBuildsPagedResponse;
 import static com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient.ListWorkerPoolsPagedResponse;
@@ -31,8 +33,17 @@ import com.google.api.gax.rpc.InvalidArgumentException;
 import com.google.api.gax.rpc.StatusCode;
 import com.google.api.gax.rpc.testing.FakeStatusCode;
 import com.google.cloud.devtools.cloudbuild.v1.stub.HttpJsonCloudBuildStub;
+import com.google.cloudbuild.v1.ApprovalConfig;
 import com.google.cloudbuild.v1.ApprovalResult;
 import com.google.cloudbuild.v1.Artifacts;
+import com.google.cloudbuild.v1.BatchCreateBitbucketServerConnectedRepositoriesResponse;
+import com.google.cloudbuild.v1.BitbucketServerConfig;
+import com.google.cloudbuild.v1.BitbucketServerConfigName;
+import com.google.cloudbuild.v1.BitbucketServerConnectedRepository;
+import com.google.cloudbuild.v1.BitbucketServerRepository;
+import com.google.cloudbuild.v1.BitbucketServerRepositoryId;
+import com.google.cloudbuild.v1.BitbucketServerSecrets;
+import com.google.cloudbuild.v1.BitbucketServerTriggerConfig;
 import com.google.cloudbuild.v1.Build;
 import com.google.cloudbuild.v1.BuildApproval;
 import com.google.cloudbuild.v1.BuildName;
@@ -43,17 +54,26 @@ import com.google.cloudbuild.v1.BuildTriggerName;
 import com.google.cloudbuild.v1.DefaultServiceAccount;
 import com.google.cloudbuild.v1.DefaultServiceAccountName;
 import com.google.cloudbuild.v1.Dependency;
+import com.google.cloudbuild.v1.DeveloperConnectEventConfig;
+import com.google.cloudbuild.v1.EventType;
 import com.google.cloudbuild.v1.GitConfig;
+import com.google.cloudbuild.v1.GitHubEnterpriseConfig;
+import com.google.cloudbuild.v1.GitHubEnterpriseSecrets;
 import com.google.cloudbuild.v1.GitHubEventsConfig;
 import com.google.cloudbuild.v1.GitRepoSource;
+import com.google.cloudbuild.v1.ListBitbucketServerConfigsResponse;
+import com.google.cloudbuild.v1.ListBitbucketServerRepositoriesResponse;
 import com.google.cloudbuild.v1.ListBuildTriggersResponse;
 import com.google.cloudbuild.v1.ListBuildsResponse;
+import com.google.cloudbuild.v1.ListGithubEnterpriseConfigsResponse;
 import com.google.cloudbuild.v1.ListWorkerPoolsResponse;
 import com.google.cloudbuild.v1.LocationName;
 import com.google.cloudbuild.v1.ProjectName;
 import com.google.cloudbuild.v1.PubsubConfig;
 import com.google.cloudbuild.v1.ReceiveTriggerWebhookRequest;
 import com.google.cloudbuild.v1.ReceiveTriggerWebhookResponse;
+import com.google.cloudbuild.v1.RegionalWebhookRequest;
+import com.google.cloudbuild.v1.RemoveBitbucketServerConnectedRepositoryRequest;
 import com.google.cloudbuild.v1.RepoSource;
 import com.google.cloudbuild.v1.RepositoryEventConfig;
 import com.google.cloudbuild.v1.Results;
@@ -63,6 +83,7 @@ import com.google.cloudbuild.v1.Source;
 import com.google.cloudbuild.v1.SourceProvenance;
 import com.google.cloudbuild.v1.TimeSpan;
 import com.google.cloudbuild.v1.WebhookConfig;
+import com.google.cloudbuild.v1.WebhookRequest;
 import com.google.cloudbuild.v1.WorkerPool;
 import com.google.cloudbuild.v1.WorkerPoolName;
 import com.google.common.collect.Lists;
@@ -1257,15 +1278,19 @@ public class CloudBuildClientHttpJsonTest {
             .setGithub(GitHubEventsConfig.newBuilder().build())
             .setPubsubConfig(PubsubConfig.newBuilder().build())
             .setWebhookConfig(WebhookConfig.newBuilder().build())
+            .setBitbucketServerTriggerConfig(BitbucketServerTriggerConfig.newBuilder().build())
             .setCreateTime(Timestamp.newBuilder().build())
             .setDisabled(true)
             .putAllSubstitutions(new HashMap<String, String>())
             .addAllIgnoredFiles(new ArrayList<String>())
             .addAllIncludedFiles(new ArrayList<String>())
-            .setFilter("filter-1274492040")
             .setSourceToBuild(GitRepoSource.newBuilder().build())
+            .setApprovalConfig(ApprovalConfig.newBuilder().build())
+            .setFilter("filter-1274492040")
             .setServiceAccount("serviceAccount1079137720")
+            .setEventType(EventType.forNumber(0))
             .setRepositoryEventConfig(RepositoryEventConfig.newBuilder().build())
+            .setDeveloperConnectEventConfig(DeveloperConnectEventConfig.newBuilder().build())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -1318,15 +1343,19 @@ public class CloudBuildClientHttpJsonTest {
             .setGithub(GitHubEventsConfig.newBuilder().build())
             .setPubsubConfig(PubsubConfig.newBuilder().build())
             .setWebhookConfig(WebhookConfig.newBuilder().build())
+            .setBitbucketServerTriggerConfig(BitbucketServerTriggerConfig.newBuilder().build())
             .setCreateTime(Timestamp.newBuilder().build())
             .setDisabled(true)
             .putAllSubstitutions(new HashMap<String, String>())
             .addAllIgnoredFiles(new ArrayList<String>())
             .addAllIncludedFiles(new ArrayList<String>())
-            .setFilter("filter-1274492040")
             .setSourceToBuild(GitRepoSource.newBuilder().build())
+            .setApprovalConfig(ApprovalConfig.newBuilder().build())
+            .setFilter("filter-1274492040")
             .setServiceAccount("serviceAccount1079137720")
+            .setEventType(EventType.forNumber(0))
             .setRepositoryEventConfig(RepositoryEventConfig.newBuilder().build())
+            .setDeveloperConnectEventConfig(DeveloperConnectEventConfig.newBuilder().build())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -1379,15 +1408,19 @@ public class CloudBuildClientHttpJsonTest {
             .setGithub(GitHubEventsConfig.newBuilder().build())
             .setPubsubConfig(PubsubConfig.newBuilder().build())
             .setWebhookConfig(WebhookConfig.newBuilder().build())
+            .setBitbucketServerTriggerConfig(BitbucketServerTriggerConfig.newBuilder().build())
             .setCreateTime(Timestamp.newBuilder().build())
             .setDisabled(true)
             .putAllSubstitutions(new HashMap<String, String>())
             .addAllIgnoredFiles(new ArrayList<String>())
             .addAllIncludedFiles(new ArrayList<String>())
-            .setFilter("filter-1274492040")
             .setSourceToBuild(GitRepoSource.newBuilder().build())
+            .setApprovalConfig(ApprovalConfig.newBuilder().build())
+            .setFilter("filter-1274492040")
             .setServiceAccount("serviceAccount1079137720")
+            .setEventType(EventType.forNumber(0))
             .setRepositoryEventConfig(RepositoryEventConfig.newBuilder().build())
+            .setDeveloperConnectEventConfig(DeveloperConnectEventConfig.newBuilder().build())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -1440,15 +1473,19 @@ public class CloudBuildClientHttpJsonTest {
             .setGithub(GitHubEventsConfig.newBuilder().build())
             .setPubsubConfig(PubsubConfig.newBuilder().build())
             .setWebhookConfig(WebhookConfig.newBuilder().build())
+            .setBitbucketServerTriggerConfig(BitbucketServerTriggerConfig.newBuilder().build())
             .setCreateTime(Timestamp.newBuilder().build())
             .setDisabled(true)
             .putAllSubstitutions(new HashMap<String, String>())
             .addAllIgnoredFiles(new ArrayList<String>())
             .addAllIncludedFiles(new ArrayList<String>())
-            .setFilter("filter-1274492040")
             .setSourceToBuild(GitRepoSource.newBuilder().build())
+            .setApprovalConfig(ApprovalConfig.newBuilder().build())
+            .setFilter("filter-1274492040")
             .setServiceAccount("serviceAccount1079137720")
+            .setEventType(EventType.forNumber(0))
             .setRepositoryEventConfig(RepositoryEventConfig.newBuilder().build())
+            .setDeveloperConnectEventConfig(DeveloperConnectEventConfig.newBuilder().build())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -1503,15 +1540,19 @@ public class CloudBuildClientHttpJsonTest {
             .setGithub(GitHubEventsConfig.newBuilder().build())
             .setPubsubConfig(PubsubConfig.newBuilder().build())
             .setWebhookConfig(WebhookConfig.newBuilder().build())
+            .setBitbucketServerTriggerConfig(BitbucketServerTriggerConfig.newBuilder().build())
             .setCreateTime(Timestamp.newBuilder().build())
             .setDisabled(true)
             .putAllSubstitutions(new HashMap<String, String>())
             .addAllIgnoredFiles(new ArrayList<String>())
             .addAllIncludedFiles(new ArrayList<String>())
-            .setFilter("filter-1274492040")
             .setSourceToBuild(GitRepoSource.newBuilder().build())
+            .setApprovalConfig(ApprovalConfig.newBuilder().build())
+            .setFilter("filter-1274492040")
             .setServiceAccount("serviceAccount1079137720")
+            .setEventType(EventType.forNumber(0))
             .setRepositoryEventConfig(RepositoryEventConfig.newBuilder().build())
+            .setDeveloperConnectEventConfig(DeveloperConnectEventConfig.newBuilder().build())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -1564,15 +1605,19 @@ public class CloudBuildClientHttpJsonTest {
             .setGithub(GitHubEventsConfig.newBuilder().build())
             .setPubsubConfig(PubsubConfig.newBuilder().build())
             .setWebhookConfig(WebhookConfig.newBuilder().build())
+            .setBitbucketServerTriggerConfig(BitbucketServerTriggerConfig.newBuilder().build())
             .setCreateTime(Timestamp.newBuilder().build())
             .setDisabled(true)
             .putAllSubstitutions(new HashMap<String, String>())
             .addAllIgnoredFiles(new ArrayList<String>())
             .addAllIncludedFiles(new ArrayList<String>())
-            .setFilter("filter-1274492040")
             .setSourceToBuild(GitRepoSource.newBuilder().build())
+            .setApprovalConfig(ApprovalConfig.newBuilder().build())
+            .setFilter("filter-1274492040")
             .setServiceAccount("serviceAccount1079137720")
+            .setEventType(EventType.forNumber(0))
             .setRepositoryEventConfig(RepositoryEventConfig.newBuilder().build())
+            .setDeveloperConnectEventConfig(DeveloperConnectEventConfig.newBuilder().build())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -1625,15 +1670,19 @@ public class CloudBuildClientHttpJsonTest {
             .setGithub(GitHubEventsConfig.newBuilder().build())
             .setPubsubConfig(PubsubConfig.newBuilder().build())
             .setWebhookConfig(WebhookConfig.newBuilder().build())
+            .setBitbucketServerTriggerConfig(BitbucketServerTriggerConfig.newBuilder().build())
             .setCreateTime(Timestamp.newBuilder().build())
             .setDisabled(true)
             .putAllSubstitutions(new HashMap<String, String>())
             .addAllIgnoredFiles(new ArrayList<String>())
             .addAllIncludedFiles(new ArrayList<String>())
-            .setFilter("filter-1274492040")
             .setSourceToBuild(GitRepoSource.newBuilder().build())
+            .setApprovalConfig(ApprovalConfig.newBuilder().build())
+            .setFilter("filter-1274492040")
             .setServiceAccount("serviceAccount1079137720")
+            .setEventType(EventType.forNumber(0))
             .setRepositoryEventConfig(RepositoryEventConfig.newBuilder().build())
+            .setDeveloperConnectEventConfig(DeveloperConnectEventConfig.newBuilder().build())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -1860,15 +1909,19 @@ public class CloudBuildClientHttpJsonTest {
             .setGithub(GitHubEventsConfig.newBuilder().build())
             .setPubsubConfig(PubsubConfig.newBuilder().build())
             .setWebhookConfig(WebhookConfig.newBuilder().build())
+            .setBitbucketServerTriggerConfig(BitbucketServerTriggerConfig.newBuilder().build())
             .setCreateTime(Timestamp.newBuilder().build())
             .setDisabled(true)
             .putAllSubstitutions(new HashMap<String, String>())
             .addAllIgnoredFiles(new ArrayList<String>())
             .addAllIncludedFiles(new ArrayList<String>())
-            .setFilter("filter-1274492040")
             .setSourceToBuild(GitRepoSource.newBuilder().build())
+            .setApprovalConfig(ApprovalConfig.newBuilder().build())
+            .setFilter("filter-1274492040")
             .setServiceAccount("serviceAccount1079137720")
+            .setEventType(EventType.forNumber(0))
             .setRepositoryEventConfig(RepositoryEventConfig.newBuilder().build())
+            .setDeveloperConnectEventConfig(DeveloperConnectEventConfig.newBuilder().build())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -1885,15 +1938,19 @@ public class CloudBuildClientHttpJsonTest {
             .setGithub(GitHubEventsConfig.newBuilder().build())
             .setPubsubConfig(PubsubConfig.newBuilder().build())
             .setWebhookConfig(WebhookConfig.newBuilder().build())
+            .setBitbucketServerTriggerConfig(BitbucketServerTriggerConfig.newBuilder().build())
             .setCreateTime(Timestamp.newBuilder().build())
             .setDisabled(true)
             .putAllSubstitutions(new HashMap<String, String>())
             .addAllIgnoredFiles(new ArrayList<String>())
             .addAllIncludedFiles(new ArrayList<String>())
-            .setFilter("filter-1274492040")
             .setSourceToBuild(GitRepoSource.newBuilder().build())
+            .setApprovalConfig(ApprovalConfig.newBuilder().build())
+            .setFilter("filter-1274492040")
             .setServiceAccount("serviceAccount1079137720")
+            .setEventType(EventType.forNumber(0))
             .setRepositoryEventConfig(RepositoryEventConfig.newBuilder().build())
+            .setDeveloperConnectEventConfig(DeveloperConnectEventConfig.newBuilder().build())
             .build();
 
     BuildTrigger actualResponse = client.updateBuildTrigger(projectId, triggerId, trigger);
@@ -1935,15 +1992,19 @@ public class CloudBuildClientHttpJsonTest {
               .setGithub(GitHubEventsConfig.newBuilder().build())
               .setPubsubConfig(PubsubConfig.newBuilder().build())
               .setWebhookConfig(WebhookConfig.newBuilder().build())
+              .setBitbucketServerTriggerConfig(BitbucketServerTriggerConfig.newBuilder().build())
               .setCreateTime(Timestamp.newBuilder().build())
               .setDisabled(true)
               .putAllSubstitutions(new HashMap<String, String>())
               .addAllIgnoredFiles(new ArrayList<String>())
               .addAllIncludedFiles(new ArrayList<String>())
-              .setFilter("filter-1274492040")
               .setSourceToBuild(GitRepoSource.newBuilder().build())
+              .setApprovalConfig(ApprovalConfig.newBuilder().build())
+              .setFilter("filter-1274492040")
               .setServiceAccount("serviceAccount1079137720")
+              .setEventType(EventType.forNumber(0))
               .setRepositoryEventConfig(RepositoryEventConfig.newBuilder().build())
+              .setDeveloperConnectEventConfig(DeveloperConnectEventConfig.newBuilder().build())
               .build();
       client.updateBuildTrigger(projectId, triggerId, trigger);
       Assert.fail("No exception raised");
@@ -2035,6 +2096,152 @@ public class CloudBuildClientHttpJsonTest {
   }
 
   @Test
+  public void receiveGitHubDotComWebhookTest() throws Exception {
+    Empty expectedResponse = Empty.newBuilder().build();
+    mockService.addResponse(expectedResponse);
+
+    WebhookRequest request =
+        WebhookRequest.newBuilder()
+            .setBody(HttpBody.newBuilder().build())
+            .setWebhookKey("webhookKey311855208")
+            .build();
+
+    client.receiveGitHubDotComWebhook(request);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void receiveGitHubDotComWebhookExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      WebhookRequest request =
+          WebhookRequest.newBuilder()
+              .setBody(HttpBody.newBuilder().build())
+              .setWebhookKey("webhookKey311855208")
+              .build();
+      client.receiveGitHubDotComWebhook(request);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void receiveRegionalWebhookTest() throws Exception {
+    Empty expectedResponse = Empty.newBuilder().build();
+    mockService.addResponse(expectedResponse);
+
+    RegionalWebhookRequest request =
+        RegionalWebhookRequest.newBuilder()
+            .setLocation("locations/location-172")
+            .setBody(HttpBody.newBuilder().build())
+            .setWebhookKey("webhookKey311855208")
+            .build();
+
+    client.receiveRegionalWebhook(request);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void receiveRegionalWebhookExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      RegionalWebhookRequest request =
+          RegionalWebhookRequest.newBuilder()
+              .setLocation("locations/location-172")
+              .setBody(HttpBody.newBuilder().build())
+              .setWebhookKey("webhookKey311855208")
+              .build();
+      client.receiveRegionalWebhook(request);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void receiveWebhookTest() throws Exception {
+    Empty expectedResponse = Empty.newBuilder().build();
+    mockService.addResponse(expectedResponse);
+
+    WebhookRequest request =
+        WebhookRequest.newBuilder()
+            .setBody(HttpBody.newBuilder().build())
+            .setWebhookKey("webhookKey311855208")
+            .build();
+
+    client.receiveWebhook(request);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void receiveWebhookExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      WebhookRequest request =
+          WebhookRequest.newBuilder()
+              .setBody(HttpBody.newBuilder().build())
+              .setWebhookKey("webhookKey311855208")
+              .build();
+      client.receiveWebhook(request);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
   public void receiveTriggerWebhookTest() throws Exception {
     ReceiveTriggerWebhookResponse expectedResponse =
         ReceiveTriggerWebhookResponse.newBuilder().build();
@@ -2087,6 +2294,1150 @@ public class CloudBuildClientHttpJsonTest {
       Assert.fail("No exception raised");
     } catch (InvalidArgumentException e) {
       // Expected exception.
+    }
+  }
+
+  @Test
+  public void createBitbucketServerConfigTest() throws Exception {
+    BitbucketServerConfig expectedResponse =
+        BitbucketServerConfig.newBuilder()
+            .setName(BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]").toString())
+            .setHostUri("hostUri1098684068")
+            .setSecrets(BitbucketServerSecrets.newBuilder().build())
+            .setCreateTime(Timestamp.newBuilder().build())
+            .setUsername("username-265713450")
+            .setWebhookKey("webhookKey311855208")
+            .setApiKey("apiKey-1411301915")
+            .addAllConnectedRepositories(new ArrayList<BitbucketServerRepositoryId>())
+            .setPeeredNetwork("peeredNetwork-848871059")
+            .setSslCa("sslCa109736842")
+            .setPeeredNetworkIpRange("peeredNetworkIpRange-512446935")
+            .build();
+    Operation resultOperation =
+        Operation.newBuilder()
+            .setName("createBitbucketServerConfigTest")
+            .setDone(true)
+            .setResponse(Any.pack(expectedResponse))
+            .build();
+    mockService.addResponse(resultOperation);
+
+    LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
+    BitbucketServerConfig bitbucketServerConfig = BitbucketServerConfig.newBuilder().build();
+    String bitbucketServerConfigId = "bitbucketServerConfigId288640375";
+
+    BitbucketServerConfig actualResponse =
+        client
+            .createBitbucketServerConfigAsync(
+                parent, bitbucketServerConfig, bitbucketServerConfigId)
+            .get();
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void createBitbucketServerConfigExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
+      BitbucketServerConfig bitbucketServerConfig = BitbucketServerConfig.newBuilder().build();
+      String bitbucketServerConfigId = "bitbucketServerConfigId288640375";
+      client
+          .createBitbucketServerConfigAsync(parent, bitbucketServerConfig, bitbucketServerConfigId)
+          .get();
+      Assert.fail("No exception raised");
+    } catch (ExecutionException e) {
+    }
+  }
+
+  @Test
+  public void createBitbucketServerConfigTest2() throws Exception {
+    BitbucketServerConfig expectedResponse =
+        BitbucketServerConfig.newBuilder()
+            .setName(BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]").toString())
+            .setHostUri("hostUri1098684068")
+            .setSecrets(BitbucketServerSecrets.newBuilder().build())
+            .setCreateTime(Timestamp.newBuilder().build())
+            .setUsername("username-265713450")
+            .setWebhookKey("webhookKey311855208")
+            .setApiKey("apiKey-1411301915")
+            .addAllConnectedRepositories(new ArrayList<BitbucketServerRepositoryId>())
+            .setPeeredNetwork("peeredNetwork-848871059")
+            .setSslCa("sslCa109736842")
+            .setPeeredNetworkIpRange("peeredNetworkIpRange-512446935")
+            .build();
+    Operation resultOperation =
+        Operation.newBuilder()
+            .setName("createBitbucketServerConfigTest")
+            .setDone(true)
+            .setResponse(Any.pack(expectedResponse))
+            .build();
+    mockService.addResponse(resultOperation);
+
+    String parent = "projects/project-5833/locations/location-5833";
+    BitbucketServerConfig bitbucketServerConfig = BitbucketServerConfig.newBuilder().build();
+    String bitbucketServerConfigId = "bitbucketServerConfigId288640375";
+
+    BitbucketServerConfig actualResponse =
+        client
+            .createBitbucketServerConfigAsync(
+                parent, bitbucketServerConfig, bitbucketServerConfigId)
+            .get();
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void createBitbucketServerConfigExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String parent = "projects/project-5833/locations/location-5833";
+      BitbucketServerConfig bitbucketServerConfig = BitbucketServerConfig.newBuilder().build();
+      String bitbucketServerConfigId = "bitbucketServerConfigId288640375";
+      client
+          .createBitbucketServerConfigAsync(parent, bitbucketServerConfig, bitbucketServerConfigId)
+          .get();
+      Assert.fail("No exception raised");
+    } catch (ExecutionException e) {
+    }
+  }
+
+  @Test
+  public void updateBitbucketServerConfigTest() throws Exception {
+    BitbucketServerConfig expectedResponse =
+        BitbucketServerConfig.newBuilder()
+            .setName(BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]").toString())
+            .setHostUri("hostUri1098684068")
+            .setSecrets(BitbucketServerSecrets.newBuilder().build())
+            .setCreateTime(Timestamp.newBuilder().build())
+            .setUsername("username-265713450")
+            .setWebhookKey("webhookKey311855208")
+            .setApiKey("apiKey-1411301915")
+            .addAllConnectedRepositories(new ArrayList<BitbucketServerRepositoryId>())
+            .setPeeredNetwork("peeredNetwork-848871059")
+            .setSslCa("sslCa109736842")
+            .setPeeredNetworkIpRange("peeredNetworkIpRange-512446935")
+            .build();
+    Operation resultOperation =
+        Operation.newBuilder()
+            .setName("updateBitbucketServerConfigTest")
+            .setDone(true)
+            .setResponse(Any.pack(expectedResponse))
+            .build();
+    mockService.addResponse(resultOperation);
+
+    BitbucketServerConfig bitbucketServerConfig =
+        BitbucketServerConfig.newBuilder()
+            .setName(BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]").toString())
+            .setHostUri("hostUri1098684068")
+            .setSecrets(BitbucketServerSecrets.newBuilder().build())
+            .setCreateTime(Timestamp.newBuilder().build())
+            .setUsername("username-265713450")
+            .setWebhookKey("webhookKey311855208")
+            .setApiKey("apiKey-1411301915")
+            .addAllConnectedRepositories(new ArrayList<BitbucketServerRepositoryId>())
+            .setPeeredNetwork("peeredNetwork-848871059")
+            .setSslCa("sslCa109736842")
+            .setPeeredNetworkIpRange("peeredNetworkIpRange-512446935")
+            .build();
+    FieldMask updateMask = FieldMask.newBuilder().build();
+
+    BitbucketServerConfig actualResponse =
+        client.updateBitbucketServerConfigAsync(bitbucketServerConfig, updateMask).get();
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void updateBitbucketServerConfigExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      BitbucketServerConfig bitbucketServerConfig =
+          BitbucketServerConfig.newBuilder()
+              .setName(
+                  BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]").toString())
+              .setHostUri("hostUri1098684068")
+              .setSecrets(BitbucketServerSecrets.newBuilder().build())
+              .setCreateTime(Timestamp.newBuilder().build())
+              .setUsername("username-265713450")
+              .setWebhookKey("webhookKey311855208")
+              .setApiKey("apiKey-1411301915")
+              .addAllConnectedRepositories(new ArrayList<BitbucketServerRepositoryId>())
+              .setPeeredNetwork("peeredNetwork-848871059")
+              .setSslCa("sslCa109736842")
+              .setPeeredNetworkIpRange("peeredNetworkIpRange-512446935")
+              .build();
+      FieldMask updateMask = FieldMask.newBuilder().build();
+      client.updateBitbucketServerConfigAsync(bitbucketServerConfig, updateMask).get();
+      Assert.fail("No exception raised");
+    } catch (ExecutionException e) {
+    }
+  }
+
+  @Test
+  public void getBitbucketServerConfigTest() throws Exception {
+    BitbucketServerConfig expectedResponse =
+        BitbucketServerConfig.newBuilder()
+            .setName(BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]").toString())
+            .setHostUri("hostUri1098684068")
+            .setSecrets(BitbucketServerSecrets.newBuilder().build())
+            .setCreateTime(Timestamp.newBuilder().build())
+            .setUsername("username-265713450")
+            .setWebhookKey("webhookKey311855208")
+            .setApiKey("apiKey-1411301915")
+            .addAllConnectedRepositories(new ArrayList<BitbucketServerRepositoryId>())
+            .setPeeredNetwork("peeredNetwork-848871059")
+            .setSslCa("sslCa109736842")
+            .setPeeredNetworkIpRange("peeredNetworkIpRange-512446935")
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    BitbucketServerConfigName name =
+        BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]");
+
+    BitbucketServerConfig actualResponse = client.getBitbucketServerConfig(name);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void getBitbucketServerConfigExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      BitbucketServerConfigName name =
+          BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]");
+      client.getBitbucketServerConfig(name);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void getBitbucketServerConfigTest2() throws Exception {
+    BitbucketServerConfig expectedResponse =
+        BitbucketServerConfig.newBuilder()
+            .setName(BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]").toString())
+            .setHostUri("hostUri1098684068")
+            .setSecrets(BitbucketServerSecrets.newBuilder().build())
+            .setCreateTime(Timestamp.newBuilder().build())
+            .setUsername("username-265713450")
+            .setWebhookKey("webhookKey311855208")
+            .setApiKey("apiKey-1411301915")
+            .addAllConnectedRepositories(new ArrayList<BitbucketServerRepositoryId>())
+            .setPeeredNetwork("peeredNetwork-848871059")
+            .setSslCa("sslCa109736842")
+            .setPeeredNetworkIpRange("peeredNetworkIpRange-512446935")
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-3575/locations/location-3575/bitbucketServerConfigs/bitbucketServerConfig-3575";
+
+    BitbucketServerConfig actualResponse = client.getBitbucketServerConfig(name);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void getBitbucketServerConfigExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-3575/locations/location-3575/bitbucketServerConfigs/bitbucketServerConfig-3575";
+      client.getBitbucketServerConfig(name);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void listBitbucketServerConfigsTest() throws Exception {
+    BitbucketServerConfig responsesElement = BitbucketServerConfig.newBuilder().build();
+    ListBitbucketServerConfigsResponse expectedResponse =
+        ListBitbucketServerConfigsResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllBitbucketServerConfigs(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
+
+    ListBitbucketServerConfigsPagedResponse pagedListResponse =
+        client.listBitbucketServerConfigs(parent);
+
+    List<BitbucketServerConfig> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(expectedResponse.getBitbucketServerConfigsList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void listBitbucketServerConfigsExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
+      client.listBitbucketServerConfigs(parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void listBitbucketServerConfigsTest2() throws Exception {
+    BitbucketServerConfig responsesElement = BitbucketServerConfig.newBuilder().build();
+    ListBitbucketServerConfigsResponse expectedResponse =
+        ListBitbucketServerConfigsResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllBitbucketServerConfigs(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String parent = "projects/project-5833/locations/location-5833";
+
+    ListBitbucketServerConfigsPagedResponse pagedListResponse =
+        client.listBitbucketServerConfigs(parent);
+
+    List<BitbucketServerConfig> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(expectedResponse.getBitbucketServerConfigsList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void listBitbucketServerConfigsExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String parent = "projects/project-5833/locations/location-5833";
+      client.listBitbucketServerConfigs(parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void deleteBitbucketServerConfigTest() throws Exception {
+    Empty expectedResponse = Empty.newBuilder().build();
+    Operation resultOperation =
+        Operation.newBuilder()
+            .setName("deleteBitbucketServerConfigTest")
+            .setDone(true)
+            .setResponse(Any.pack(expectedResponse))
+            .build();
+    mockService.addResponse(resultOperation);
+
+    BitbucketServerConfigName name =
+        BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]");
+
+    client.deleteBitbucketServerConfigAsync(name).get();
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void deleteBitbucketServerConfigExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      BitbucketServerConfigName name =
+          BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]");
+      client.deleteBitbucketServerConfigAsync(name).get();
+      Assert.fail("No exception raised");
+    } catch (ExecutionException e) {
+    }
+  }
+
+  @Test
+  public void deleteBitbucketServerConfigTest2() throws Exception {
+    Empty expectedResponse = Empty.newBuilder().build();
+    Operation resultOperation =
+        Operation.newBuilder()
+            .setName("deleteBitbucketServerConfigTest")
+            .setDone(true)
+            .setResponse(Any.pack(expectedResponse))
+            .build();
+    mockService.addResponse(resultOperation);
+
+    String name =
+        "projects/project-3575/locations/location-3575/bitbucketServerConfigs/bitbucketServerConfig-3575";
+
+    client.deleteBitbucketServerConfigAsync(name).get();
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void deleteBitbucketServerConfigExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-3575/locations/location-3575/bitbucketServerConfigs/bitbucketServerConfig-3575";
+      client.deleteBitbucketServerConfigAsync(name).get();
+      Assert.fail("No exception raised");
+    } catch (ExecutionException e) {
+    }
+  }
+
+  @Test
+  public void listBitbucketServerRepositoriesTest() throws Exception {
+    BitbucketServerRepository responsesElement = BitbucketServerRepository.newBuilder().build();
+    ListBitbucketServerRepositoriesResponse expectedResponse =
+        ListBitbucketServerRepositoriesResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllBitbucketServerRepositories(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    BitbucketServerConfigName parent =
+        BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]");
+
+    ListBitbucketServerRepositoriesPagedResponse pagedListResponse =
+        client.listBitbucketServerRepositories(parent);
+
+    List<BitbucketServerRepository> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(
+        expectedResponse.getBitbucketServerRepositoriesList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void listBitbucketServerRepositoriesExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      BitbucketServerConfigName parent =
+          BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]");
+      client.listBitbucketServerRepositories(parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void listBitbucketServerRepositoriesTest2() throws Exception {
+    BitbucketServerRepository responsesElement = BitbucketServerRepository.newBuilder().build();
+    ListBitbucketServerRepositoriesResponse expectedResponse =
+        ListBitbucketServerRepositoriesResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllBitbucketServerRepositories(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String parent =
+        "projects/project-3672/locations/location-3672/bitbucketServerConfigs/bitbucketServerConfig-3672";
+
+    ListBitbucketServerRepositoriesPagedResponse pagedListResponse =
+        client.listBitbucketServerRepositories(parent);
+
+    List<BitbucketServerRepository> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(
+        expectedResponse.getBitbucketServerRepositoriesList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void listBitbucketServerRepositoriesExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String parent =
+          "projects/project-3672/locations/location-3672/bitbucketServerConfigs/bitbucketServerConfig-3672";
+      client.listBitbucketServerRepositories(parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void removeBitbucketServerConnectedRepositoryTest() throws Exception {
+    Empty expectedResponse = Empty.newBuilder().build();
+    mockService.addResponse(expectedResponse);
+
+    RemoveBitbucketServerConnectedRepositoryRequest request =
+        RemoveBitbucketServerConnectedRepositoryRequest.newBuilder()
+            .setConfig(
+                BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]").toString())
+            .setConnectedRepository(BitbucketServerRepositoryId.newBuilder().build())
+            .build();
+
+    client.removeBitbucketServerConnectedRepository(request);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void removeBitbucketServerConnectedRepositoryExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      RemoveBitbucketServerConnectedRepositoryRequest request =
+          RemoveBitbucketServerConnectedRepositoryRequest.newBuilder()
+              .setConfig(
+                  BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]").toString())
+              .setConnectedRepository(BitbucketServerRepositoryId.newBuilder().build())
+              .build();
+      client.removeBitbucketServerConnectedRepository(request);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void batchCreateBitbucketServerConnectedRepositoriesTest() throws Exception {
+    BatchCreateBitbucketServerConnectedRepositoriesResponse expectedResponse =
+        BatchCreateBitbucketServerConnectedRepositoriesResponse.newBuilder()
+            .addAllBitbucketServerConnectedRepositories(
+                new ArrayList<BitbucketServerConnectedRepository>())
+            .build();
+    Operation resultOperation =
+        Operation.newBuilder()
+            .setName("batchCreateBitbucketServerConnectedRepositoriesTest")
+            .setDone(true)
+            .setResponse(Any.pack(expectedResponse))
+            .build();
+    mockService.addResponse(resultOperation);
+
+    BitbucketServerConfigName parent =
+        BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]");
+
+    BatchCreateBitbucketServerConnectedRepositoriesResponse actualResponse =
+        client.batchCreateBitbucketServerConnectedRepositoriesAsync(parent).get();
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void batchCreateBitbucketServerConnectedRepositoriesExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      BitbucketServerConfigName parent =
+          BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]");
+      client.batchCreateBitbucketServerConnectedRepositoriesAsync(parent).get();
+      Assert.fail("No exception raised");
+    } catch (ExecutionException e) {
+    }
+  }
+
+  @Test
+  public void batchCreateBitbucketServerConnectedRepositoriesTest2() throws Exception {
+    BatchCreateBitbucketServerConnectedRepositoriesResponse expectedResponse =
+        BatchCreateBitbucketServerConnectedRepositoriesResponse.newBuilder()
+            .addAllBitbucketServerConnectedRepositories(
+                new ArrayList<BitbucketServerConnectedRepository>())
+            .build();
+    Operation resultOperation =
+        Operation.newBuilder()
+            .setName("batchCreateBitbucketServerConnectedRepositoriesTest")
+            .setDone(true)
+            .setResponse(Any.pack(expectedResponse))
+            .build();
+    mockService.addResponse(resultOperation);
+
+    String parent =
+        "projects/project-3672/locations/location-3672/bitbucketServerConfigs/bitbucketServerConfig-3672";
+
+    BatchCreateBitbucketServerConnectedRepositoriesResponse actualResponse =
+        client.batchCreateBitbucketServerConnectedRepositoriesAsync(parent).get();
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void batchCreateBitbucketServerConnectedRepositoriesExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String parent =
+          "projects/project-3672/locations/location-3672/bitbucketServerConfigs/bitbucketServerConfig-3672";
+      client.batchCreateBitbucketServerConnectedRepositoriesAsync(parent).get();
+      Assert.fail("No exception raised");
+    } catch (ExecutionException e) {
+    }
+  }
+
+  @Test
+  public void createGitHubEnterpriseConfigTest() throws Exception {
+    GitHubEnterpriseConfig expectedResponse =
+        GitHubEnterpriseConfig.newBuilder()
+            .setName("name3373707")
+            .setHostUrl("hostUrl1098684071")
+            .setAppId(-1411074055)
+            .setCreateTime(Timestamp.newBuilder().build())
+            .setWebhookKey("webhookKey311855208")
+            .setPeeredNetwork("peeredNetwork-848871059")
+            .setSecrets(GitHubEnterpriseSecrets.newBuilder().build())
+            .setDisplayName("displayName1714148973")
+            .setSslCa("sslCa109736842")
+            .build();
+    Operation resultOperation =
+        Operation.newBuilder()
+            .setName("createGitHubEnterpriseConfigTest")
+            .setDone(true)
+            .setResponse(Any.pack(expectedResponse))
+            .build();
+    mockService.addResponse(resultOperation);
+
+    String parent = "projects/project-2353";
+    GitHubEnterpriseConfig config = GitHubEnterpriseConfig.newBuilder().build();
+
+    GitHubEnterpriseConfig actualResponse =
+        client.createGitHubEnterpriseConfigAsync(parent, config).get();
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void createGitHubEnterpriseConfigExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String parent = "projects/project-2353";
+      GitHubEnterpriseConfig config = GitHubEnterpriseConfig.newBuilder().build();
+      client.createGitHubEnterpriseConfigAsync(parent, config).get();
+      Assert.fail("No exception raised");
+    } catch (ExecutionException e) {
+    }
+  }
+
+  @Test
+  public void createGitHubEnterpriseConfigTest2() throws Exception {
+    GitHubEnterpriseConfig expectedResponse =
+        GitHubEnterpriseConfig.newBuilder()
+            .setName("name3373707")
+            .setHostUrl("hostUrl1098684071")
+            .setAppId(-1411074055)
+            .setCreateTime(Timestamp.newBuilder().build())
+            .setWebhookKey("webhookKey311855208")
+            .setPeeredNetwork("peeredNetwork-848871059")
+            .setSecrets(GitHubEnterpriseSecrets.newBuilder().build())
+            .setDisplayName("displayName1714148973")
+            .setSslCa("sslCa109736842")
+            .build();
+    Operation resultOperation =
+        Operation.newBuilder()
+            .setName("createGitHubEnterpriseConfigTest")
+            .setDone(true)
+            .setResponse(Any.pack(expectedResponse))
+            .build();
+    mockService.addResponse(resultOperation);
+
+    String parent = "projects/project-2353";
+    GitHubEnterpriseConfig config = GitHubEnterpriseConfig.newBuilder().build();
+    String gheConfigId = "gheConfigId-2044734527";
+
+    GitHubEnterpriseConfig actualResponse =
+        client.createGitHubEnterpriseConfigAsync(parent, config, gheConfigId).get();
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void createGitHubEnterpriseConfigExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String parent = "projects/project-2353";
+      GitHubEnterpriseConfig config = GitHubEnterpriseConfig.newBuilder().build();
+      String gheConfigId = "gheConfigId-2044734527";
+      client.createGitHubEnterpriseConfigAsync(parent, config, gheConfigId).get();
+      Assert.fail("No exception raised");
+    } catch (ExecutionException e) {
+    }
+  }
+
+  @Test
+  public void updateGitHubEnterpriseConfigTest() throws Exception {
+    GitHubEnterpriseConfig expectedResponse =
+        GitHubEnterpriseConfig.newBuilder()
+            .setName("name3373707")
+            .setHostUrl("hostUrl1098684071")
+            .setAppId(-1411074055)
+            .setCreateTime(Timestamp.newBuilder().build())
+            .setWebhookKey("webhookKey311855208")
+            .setPeeredNetwork("peeredNetwork-848871059")
+            .setSecrets(GitHubEnterpriseSecrets.newBuilder().build())
+            .setDisplayName("displayName1714148973")
+            .setSslCa("sslCa109736842")
+            .build();
+    Operation resultOperation =
+        Operation.newBuilder()
+            .setName("updateGitHubEnterpriseConfigTest")
+            .setDone(true)
+            .setResponse(Any.pack(expectedResponse))
+            .build();
+    mockService.addResponse(resultOperation);
+
+    GitHubEnterpriseConfig githubEnterpriseConfig =
+        GitHubEnterpriseConfig.newBuilder()
+            .setName("projects/project-8121/githubEnterpriseConfigs/githubEnterpriseConfig-8121")
+            .setHostUrl("hostUrl1098684071")
+            .setAppId(-1411074055)
+            .setCreateTime(Timestamp.newBuilder().build())
+            .setWebhookKey("webhookKey311855208")
+            .setPeeredNetwork("peeredNetwork-848871059")
+            .setSecrets(GitHubEnterpriseSecrets.newBuilder().build())
+            .setDisplayName("displayName1714148973")
+            .setSslCa("sslCa109736842")
+            .build();
+    FieldMask updateMask = FieldMask.newBuilder().build();
+
+    GitHubEnterpriseConfig actualResponse =
+        client.updateGitHubEnterpriseConfigAsync(githubEnterpriseConfig, updateMask).get();
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void updateGitHubEnterpriseConfigExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      GitHubEnterpriseConfig githubEnterpriseConfig =
+          GitHubEnterpriseConfig.newBuilder()
+              .setName("projects/project-8121/githubEnterpriseConfigs/githubEnterpriseConfig-8121")
+              .setHostUrl("hostUrl1098684071")
+              .setAppId(-1411074055)
+              .setCreateTime(Timestamp.newBuilder().build())
+              .setWebhookKey("webhookKey311855208")
+              .setPeeredNetwork("peeredNetwork-848871059")
+              .setSecrets(GitHubEnterpriseSecrets.newBuilder().build())
+              .setDisplayName("displayName1714148973")
+              .setSslCa("sslCa109736842")
+              .build();
+      FieldMask updateMask = FieldMask.newBuilder().build();
+      client.updateGitHubEnterpriseConfigAsync(githubEnterpriseConfig, updateMask).get();
+      Assert.fail("No exception raised");
+    } catch (ExecutionException e) {
+    }
+  }
+
+  @Test
+  public void getGitHubEnterpriseConfigTest() throws Exception {
+    GitHubEnterpriseConfig expectedResponse =
+        GitHubEnterpriseConfig.newBuilder()
+            .setName("name3373707")
+            .setHostUrl("hostUrl1098684071")
+            .setAppId(-1411074055)
+            .setCreateTime(Timestamp.newBuilder().build())
+            .setWebhookKey("webhookKey311855208")
+            .setPeeredNetwork("peeredNetwork-848871059")
+            .setSecrets(GitHubEnterpriseSecrets.newBuilder().build())
+            .setDisplayName("displayName1714148973")
+            .setSslCa("sslCa109736842")
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name = "projects/project-8121/githubEnterpriseConfigs/githubEnterpriseConfig-8121";
+
+    GitHubEnterpriseConfig actualResponse = client.getGitHubEnterpriseConfig(name);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void getGitHubEnterpriseConfigExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name = "projects/project-8121/githubEnterpriseConfigs/githubEnterpriseConfig-8121";
+      client.getGitHubEnterpriseConfig(name);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void listGitHubEnterpriseConfigsTest() throws Exception {
+    ListGithubEnterpriseConfigsResponse expectedResponse =
+        ListGithubEnterpriseConfigsResponse.newBuilder()
+            .addAllConfigs(new ArrayList<GitHubEnterpriseConfig>())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String parent = "projects/project-2353";
+
+    ListGithubEnterpriseConfigsResponse actualResponse = client.listGitHubEnterpriseConfigs(parent);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void listGitHubEnterpriseConfigsExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String parent = "projects/project-2353";
+      client.listGitHubEnterpriseConfigs(parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void deleteGitHubEnterpriseConfigTest() throws Exception {
+    Empty expectedResponse = Empty.newBuilder().build();
+    Operation resultOperation =
+        Operation.newBuilder()
+            .setName("deleteGitHubEnterpriseConfigTest")
+            .setDone(true)
+            .setResponse(Any.pack(expectedResponse))
+            .build();
+    mockService.addResponse(resultOperation);
+
+    String name = "projects/project-8121/githubEnterpriseConfigs/githubEnterpriseConfig-8121";
+
+    client.deleteGitHubEnterpriseConfigAsync(name).get();
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void deleteGitHubEnterpriseConfigExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name = "projects/project-8121/githubEnterpriseConfigs/githubEnterpriseConfig-8121";
+      client.deleteGitHubEnterpriseConfigAsync(name).get();
+      Assert.fail("No exception raised");
+    } catch (ExecutionException e) {
     }
   }
 

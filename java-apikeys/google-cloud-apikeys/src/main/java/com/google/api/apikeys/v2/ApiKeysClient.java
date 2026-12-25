@@ -39,6 +39,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -52,7 +53,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
  *   KeyName name = KeyName.of("[PROJECT]", "[LOCATION]", "[KEY]");
  *   Key response = apiKeysClient.getKey(name);
@@ -78,7 +79,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createKeyAsync(CreateKeyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createKeyAsync(LocationName parent, Key key, String keyId)
  *           <li><p> createKeyAsync(String parent, Key key, String keyId)
@@ -160,7 +161,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateKeyAsync(UpdateKeyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateKeyAsync(Key key, FieldMask updateMask)
  *      </ul>
@@ -180,7 +181,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteKeyAsync(DeleteKeyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteKeyAsync(KeyName name)
  *           <li><p> deleteKeyAsync(String name)
@@ -227,8 +228,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ApiKeysSettings to create().
  * For example:
@@ -240,12 +242,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ApiKeysSettings apiKeysSettings =
  *     ApiKeysSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ApiKeysClient apiKeysClient = ApiKeysClient.create(apiKeysSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * apiKeysClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -255,9 +260,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ApiKeysSettings apiKeysSettings = ApiKeysSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ApiKeysClient apiKeysClient = ApiKeysClient.create(apiKeysSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * apiKeysClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -268,9 +276,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ApiKeysSettings apiKeysSettings = ApiKeysSettings.newHttpJsonBuilder().build();
  * ApiKeysClient apiKeysClient = ApiKeysClient.create(apiKeysSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * apiKeysClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -278,7 +288,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class ApiKeysClient implements BackgroundResource {
-  private final ApiKeysSettings settings;
+  private final @Nullable ApiKeysSettings settings;
   private final ApiKeysStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -324,7 +334,7 @@ public class ApiKeysClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final ApiKeysSettings getSettings() {
+  public final @Nullable ApiKeysSettings getSettings() {
     return settings;
   }
 
@@ -355,6 +365,16 @@ public class ApiKeysClient implements BackgroundResource {
    *
    * <p>NOTE: Key is a global resource; hence the only supported value for location is `global`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -362,7 +382,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Key key = Key.newBuilder().build();
@@ -380,10 +400,9 @@ public class ApiKeysClient implements BackgroundResource {
    *     lower-cased letters, and has a maximum length of 63 characters. In another word, the id
    *     must match the regular expression: `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`.
    *     <p>The id must NOT be a UUID-like string.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Key, Empty> createKeyAsync(
-      LocationName parent, Key key, String keyId) {
+      @Nullable LocationName parent, Key key, String keyId) {
     CreateKeyRequest request =
         CreateKeyRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -399,6 +418,16 @@ public class ApiKeysClient implements BackgroundResource {
    *
    * <p>NOTE: Key is a global resource; hence the only supported value for location is `global`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -406,7 +435,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Key key = Key.newBuilder().build();
@@ -424,7 +453,6 @@ public class ApiKeysClient implements BackgroundResource {
    *     lower-cased letters, and has a maximum length of 63 characters. In another word, the id
    *     must match the regular expression: `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`.
    *     <p>The id must NOT be a UUID-like string.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Key, Empty> createKeyAsync(String parent, Key key, String keyId) {
     CreateKeyRequest request =
@@ -438,6 +466,16 @@ public class ApiKeysClient implements BackgroundResource {
    *
    * <p>NOTE: Key is a global resource; hence the only supported value for location is `global`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -445,7 +483,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   CreateKeyRequest request =
    *       CreateKeyRequest.newBuilder()
@@ -458,7 +496,6 @@ public class ApiKeysClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Key, Empty> createKeyAsync(CreateKeyRequest request) {
     return createKeyOperationCallable().futureCall(request);
@@ -466,7 +503,16 @@ public class ApiKeysClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new API key.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createKeyAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ApiKeysSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new API key.
    *
    * <p>NOTE: Key is a global resource; hence the only supported value for location is `global`.
    *
@@ -477,7 +523,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   CreateKeyRequest request =
    *       CreateKeyRequest.newBuilder()
@@ -498,7 +544,15 @@ public class ApiKeysClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new API key.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createKeyAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ApiKeysSettings}.
+   *
+   * <p>Creates a new API key.
    *
    * <p>NOTE: Key is a global resource; hence the only supported value for location is `global`.
    *
@@ -509,7 +563,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   CreateKeyRequest request =
    *       CreateKeyRequest.newBuilder()
@@ -541,7 +595,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Key element : apiKeysClient.listKeys(parent).iterateAll()) {
@@ -553,7 +607,7 @@ public class ApiKeysClient implements BackgroundResource {
    * @param parent Required. Lists all API keys associated with this project.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListKeysPagedResponse listKeys(LocationName parent) {
+  public final ListKeysPagedResponse listKeys(@Nullable LocationName parent) {
     ListKeysRequest request =
         ListKeysRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listKeys(request);
@@ -573,7 +627,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Key element : apiKeysClient.listKeys(parent).iterateAll()) {
@@ -604,7 +658,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   ListKeysRequest request =
    *       ListKeysRequest.newBuilder()
@@ -640,7 +694,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   ListKeysRequest request =
    *       ListKeysRequest.newBuilder()
@@ -663,7 +717,14 @@ public class ApiKeysClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the API keys owned by a project. The key string of the API key isn't included in the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listKeys(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ApiKeysSettings}.
+   *
+   * <p>Lists the API keys owned by a project. The key string of the API key isn't included in the
    * response.
    *
    * <p>NOTE: Key is a global resource; hence the only supported value for location is `global`.
@@ -675,7 +736,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   ListKeysRequest request =
    *       ListKeysRequest.newBuilder()
@@ -716,7 +777,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   KeyName name = KeyName.of("[PROJECT]", "[LOCATION]", "[KEY]");
    *   Key response = apiKeysClient.getKey(name);
@@ -726,7 +787,7 @@ public class ApiKeysClient implements BackgroundResource {
    * @param name Required. The resource name of the API key to get.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Key getKey(KeyName name) {
+  public final Key getKey(@Nullable KeyName name) {
     GetKeyRequest request =
         GetKeyRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getKey(request);
@@ -745,7 +806,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   String name = KeyName.of("[PROJECT]", "[LOCATION]", "[KEY]").toString();
    *   Key response = apiKeysClient.getKey(name);
@@ -773,7 +834,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   GetKeyRequest request =
    *       GetKeyRequest.newBuilder()
@@ -792,7 +853,14 @@ public class ApiKeysClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the metadata for an API key. The key string of the API key isn't included in the response.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getKey(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link ApiKeysSettings}.
+   *
+   * <p>Gets the metadata for an API key. The key string of the API key isn't included in the
+   * response.
    *
    * <p>NOTE: Key is a global resource; hence the only supported value for location is `global`.
    *
@@ -803,7 +871,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   GetKeyRequest request =
    *       GetKeyRequest.newBuilder()
@@ -832,7 +900,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   KeyName name = KeyName.of("[PROJECT]", "[LOCATION]", "[KEY]");
    *   GetKeyStringResponse response = apiKeysClient.getKeyString(name);
@@ -842,7 +910,7 @@ public class ApiKeysClient implements BackgroundResource {
    * @param name Required. The resource name of the API key to be retrieved.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final GetKeyStringResponse getKeyString(KeyName name) {
+  public final GetKeyStringResponse getKeyString(@Nullable KeyName name) {
     GetKeyStringRequest request =
         GetKeyStringRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getKeyString(request);
@@ -861,7 +929,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   String name = KeyName.of("[PROJECT]", "[LOCATION]", "[KEY]").toString();
    *   GetKeyStringResponse response = apiKeysClient.getKeyString(name);
@@ -889,7 +957,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   GetKeyStringRequest request =
    *       GetKeyStringRequest.newBuilder()
@@ -908,7 +976,13 @@ public class ApiKeysClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get the key string for an API key.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getKeyString(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ApiKeysSettings}.
+   *
+   * <p>Get the key string for an API key.
    *
    * <p>NOTE: Key is a global resource; hence the only supported value for location is `global`.
    *
@@ -919,7 +993,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   GetKeyStringRequest request =
    *       GetKeyStringRequest.newBuilder()
@@ -943,6 +1017,16 @@ public class ApiKeysClient implements BackgroundResource {
    *
    * <p>NOTE: Key is a global resource; hence the only supported value for location is `global`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -950,7 +1034,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   Key key = Key.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -965,7 +1049,6 @@ public class ApiKeysClient implements BackgroundResource {
    *     `annotations`. If an update mask is not provided, the service treats it as an implied mask
    *     equivalent to all allowed fields that are set on the wire. If the field mask has a special
    *     value "&#42;", the service treats it equivalent to replace all allowed mutable fields.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Key, Empty> updateKeyAsync(Key key, FieldMask updateMask) {
     UpdateKeyRequest request =
@@ -980,6 +1063,16 @@ public class ApiKeysClient implements BackgroundResource {
    *
    * <p>NOTE: Key is a global resource; hence the only supported value for location is `global`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -987,7 +1080,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   UpdateKeyRequest request =
    *       UpdateKeyRequest.newBuilder()
@@ -999,7 +1092,6 @@ public class ApiKeysClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Key, Empty> updateKeyAsync(UpdateKeyRequest request) {
     return updateKeyOperationCallable().futureCall(request);
@@ -1007,7 +1099,16 @@ public class ApiKeysClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Patches the modifiable fields of an API key. The key string of the API key isn't included in
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateKeyAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ApiKeysSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Patches the modifiable fields of an API key. The key string of the API key isn't included in
    * the response.
    *
    * <p>NOTE: Key is a global resource; hence the only supported value for location is `global`.
@@ -1019,7 +1120,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   UpdateKeyRequest request =
    *       UpdateKeyRequest.newBuilder()
@@ -1039,7 +1140,15 @@ public class ApiKeysClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Patches the modifiable fields of an API key. The key string of the API key isn't included in
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateKeyAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ApiKeysSettings}.
+   *
+   * <p>Patches the modifiable fields of an API key. The key string of the API key isn't included in
    * the response.
    *
    * <p>NOTE: Key is a global resource; hence the only supported value for location is `global`.
@@ -1051,7 +1160,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   UpdateKeyRequest request =
    *       UpdateKeyRequest.newBuilder()
@@ -1075,6 +1184,16 @@ public class ApiKeysClient implements BackgroundResource {
    *
    * <p>NOTE: Key is a global resource; hence the only supported value for location is `global`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1082,7 +1201,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   KeyName name = KeyName.of("[PROJECT]", "[LOCATION]", "[KEY]");
    *   Key response = apiKeysClient.deleteKeyAsync(name).get();
@@ -1090,9 +1209,8 @@ public class ApiKeysClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The resource name of the API key to be deleted.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Key, Empty> deleteKeyAsync(KeyName name) {
+  public final OperationFuture<Key, Empty> deleteKeyAsync(@Nullable KeyName name) {
     DeleteKeyRequest request =
         DeleteKeyRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteKeyAsync(request);
@@ -1105,6 +1223,16 @@ public class ApiKeysClient implements BackgroundResource {
    *
    * <p>NOTE: Key is a global resource; hence the only supported value for location is `global`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1112,7 +1240,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   String name = KeyName.of("[PROJECT]", "[LOCATION]", "[KEY]").toString();
    *   Key response = apiKeysClient.deleteKeyAsync(name).get();
@@ -1120,7 +1248,6 @@ public class ApiKeysClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The resource name of the API key to be deleted.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Key, Empty> deleteKeyAsync(String name) {
     DeleteKeyRequest request = DeleteKeyRequest.newBuilder().setName(name).build();
@@ -1134,6 +1261,16 @@ public class ApiKeysClient implements BackgroundResource {
    *
    * <p>NOTE: Key is a global resource; hence the only supported value for location is `global`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1141,7 +1278,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   DeleteKeyRequest request =
    *       DeleteKeyRequest.newBuilder()
@@ -1153,7 +1290,6 @@ public class ApiKeysClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Key, Empty> deleteKeyAsync(DeleteKeyRequest request) {
     return deleteKeyOperationCallable().futureCall(request);
@@ -1161,7 +1297,16 @@ public class ApiKeysClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an API key. Deleted key can be retrieved within 30 days of deletion. Afterward, key
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteKeyAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ApiKeysSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes an API key. Deleted key can be retrieved within 30 days of deletion. Afterward, key
    * will be purged from the project.
    *
    * <p>NOTE: Key is a global resource; hence the only supported value for location is `global`.
@@ -1173,7 +1318,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   DeleteKeyRequest request =
    *       DeleteKeyRequest.newBuilder()
@@ -1193,7 +1338,15 @@ public class ApiKeysClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an API key. Deleted key can be retrieved within 30 days of deletion. Afterward, key
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteKeyAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ApiKeysSettings}.
+   *
+   * <p>Deletes an API key. Deleted key can be retrieved within 30 days of deletion. Afterward, key
    * will be purged from the project.
    *
    * <p>NOTE: Key is a global resource; hence the only supported value for location is `global`.
@@ -1205,7 +1358,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   DeleteKeyRequest request =
    *       DeleteKeyRequest.newBuilder()
@@ -1228,6 +1381,16 @@ public class ApiKeysClient implements BackgroundResource {
    *
    * <p>NOTE: Key is a global resource; hence the only supported value for location is `global`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1235,7 +1398,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   UndeleteKeyRequest request =
    *       UndeleteKeyRequest.newBuilder()
@@ -1246,7 +1409,6 @@ public class ApiKeysClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Key, Empty> undeleteKeyAsync(UndeleteKeyRequest request) {
     return undeleteKeyOperationCallable().futureCall(request);
@@ -1254,7 +1416,16 @@ public class ApiKeysClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Undeletes an API key which was deleted within 30 days.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code undeleteKeyAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ApiKeysSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Undeletes an API key which was deleted within 30 days.
    *
    * <p>NOTE: Key is a global resource; hence the only supported value for location is `global`.
    *
@@ -1265,7 +1436,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   UndeleteKeyRequest request =
    *       UndeleteKeyRequest.newBuilder()
@@ -1284,7 +1455,15 @@ public class ApiKeysClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Undeletes an API key which was deleted within 30 days.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code undeleteKeyAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ApiKeysSettings}.
+   *
+   * <p>Undeletes an API key which was deleted within 30 days.
    *
    * <p>NOTE: Key is a global resource; hence the only supported value for location is `global`.
    *
@@ -1295,7 +1474,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   UndeleteKeyRequest request =
    *       UndeleteKeyRequest.newBuilder()
@@ -1324,7 +1503,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   LookupKeyRequest request =
    *       LookupKeyRequest.newBuilder().setKeyString("keyString-1988270256").build();
@@ -1341,7 +1520,13 @@ public class ApiKeysClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Find the parent project and resource name of the API key that matches the key string in the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code lookupKey(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ApiKeysSettings}.
+   *
+   * <p>Find the parent project and resource name of the API key that matches the key string in the
    * request. If the API key has been purged, resource name will not be set. The service account
    * must have the `apikeys.keys.lookup` permission on the parent project.
    *
@@ -1352,7 +1537,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   LookupKeyRequest request =
    *       LookupKeyRequest.newBuilder().setKeyString("keyString-1988270256").build();
@@ -1418,7 +1603,8 @@ public class ApiKeysClient implements BackgroundResource {
       extends AbstractPage<ListKeysRequest, ListKeysResponse, Key, ListKeysPage> {
 
     private ListKeysPage(
-        PageContext<ListKeysRequest, ListKeysResponse, Key> context, ListKeysResponse response) {
+        @Nullable PageContext<ListKeysRequest, ListKeysResponse, Key> context,
+        @Nullable ListKeysResponse response) {
       super(context, response);
     }
 
@@ -1428,13 +1614,14 @@ public class ApiKeysClient implements BackgroundResource {
 
     @Override
     protected ListKeysPage createPage(
-        PageContext<ListKeysRequest, ListKeysResponse, Key> context, ListKeysResponse response) {
+        @Nullable PageContext<ListKeysRequest, ListKeysResponse, Key> context,
+        @Nullable ListKeysResponse response) {
       return new ListKeysPage(context, response);
     }
 
     @Override
     public ApiFuture<ListKeysPage> createPageAsync(
-        PageContext<ListKeysRequest, ListKeysResponse, Key> context,
+        @Nullable PageContext<ListKeysRequest, ListKeysResponse, Key> context,
         ApiFuture<ListKeysResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1444,7 +1631,7 @@ public class ApiKeysClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListKeysRequest, ListKeysResponse, Key, ListKeysPage, ListKeysFixedSizeCollection> {
 
-    private ListKeysFixedSizeCollection(List<ListKeysPage> pages, int collectionSize) {
+    private ListKeysFixedSizeCollection(@Nullable List<ListKeysPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1454,7 +1641,7 @@ public class ApiKeysClient implements BackgroundResource {
 
     @Override
     protected ListKeysFixedSizeCollection createCollection(
-        List<ListKeysPage> pages, int collectionSize) {
+        @Nullable List<ListKeysPage> pages, int collectionSize) {
       return new ListKeysFixedSizeCollection(pages, collectionSize);
     }
   }

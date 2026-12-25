@@ -78,6 +78,26 @@ public class SessionImpl implements Session, VRpcSessionApi {
           .setDescription("missed heartbeat")
           .build();
 
+  @VisibleForTesting
+  // Upper bound on how long a session may remain STARTING before we give up on the open handshake
+  // and force-close it. Without this, a stream that connects but never delivers the OpenSession
+  // response (or a GoAway) leaves the session wedged in STARTING forever, holding the
+  // session-creation-budget slot it reserved and never firing the terminal callback that would
+  // release it. Force-closing routes STARTING -> WAIT_SERVER_CLOSE -> onSessionClose, which frees
+  // the budget.
+  static final Duration OPEN_SESSION_TIMEOUT = Duration.ofSeconds(30);
+
+  private static final CloseSessionRequest OPEN_TIMEOUT_CLOSE_REQUEST =
+      CloseSessionRequest.newBuilder()
+          .setReason(CloseSessionReason.CLOSE_SESSION_REASON_ERROR)
+          .setDescription("session open timeout")
+          .build();
+
+  @VisibleForTesting
+  // Upper bound on how long a session may remain in WAIT_SERVER_CLOSE waiting for the server to
+  // close the stream after CloseSessionRequest is sent.
+  static final Duration CLOSE_SESSION_TIMEOUT = Duration.ofMinutes(5);
+
   private final Clock clock;
   private final BigtableTimer timer;
   // Serializes all session state mutations. Stream callbacks and the heartbeat tick dispatch
@@ -93,8 +113,6 @@ public class SessionImpl implements Session, VRpcSessionApi {
 
   private volatile SessionState state = SessionState.NEW;
 
-  private volatile Instant lastStateChangedAt;
-
   // All fields below are owned by sessionSyncContext: every writer runs inside a
   // sessionSyncContext task, and the in-class readers do too (handlers, scheduled heartbeat
   // tick). They lost their volatile / lock guards when synchronized(lock) was removed;
@@ -104,6 +122,8 @@ public class SessionImpl implements Session, VRpcSessionApi {
   // either run on sessionSyncContext themselves (e.g. via a Session.Listener callback, which is
   // dispatched from inside the context) or accept a possibly-stale snapshot. There are no
   // off-context production readers today.
+  private Instant lastStateChangedAt;
+
   private Listener sessionListener;
 
   private OpenParams openParams;
@@ -129,6 +149,14 @@ public class SessionImpl implements Session, VRpcSessionApi {
   // Handle for the in-flight heartbeat tick (one outstanding at a time). Cancelled on terminal
   // transitions so the wheel doesn't carry a no-op entry until the next fire.
   @Nullable private BigtableTimer.Timeout heartbeatTimeout;
+
+  // Handle for the open-handshake deadline (armed while STARTING). Cancelled the moment the
+  // session leaves STARTING so a session that opens normally never trips it.
+  @Nullable private BigtableTimer.Timeout openTimeout;
+
+  // Handle for the graceful-close deadline (armed while WAIT_SERVER_CLOSE). Cancelled the moment
+  // the session leaves WAIT_SERVER_CLOSE.
+  @Nullable private BigtableTimer.Timeout closeTimeout;
 
   // Set by the global SyncContext handler when an uncaught exception triggers an abort. Read on
   // re-entry to break out instead of looping. Only accessed inside sessionSyncContext.
@@ -237,11 +265,6 @@ public class SessionImpl implements Session, VRpcSessionApi {
   }
 
   @Override
-  public Instant getLastStateChange() {
-    return lastStateChangedAt;
-  }
-
-  @Override
   public OpenParams getOpenParams() {
     return openParams;
   }
@@ -281,12 +304,30 @@ public class SessionImpl implements Session, VRpcSessionApi {
             return;
           }
 
-          updateState(SessionState.WAIT_SERVER_CLOSE);
+          SessionState prevState = state;
           this.closeReason = closeReason;
+          VRpcImpl<?, ?, ?> localRpc = currentRpc;
+          currentRpc = null;
+          updateState(SessionState.CLOSED);
+          debugTagTracer.record(TelemetryConfiguration.Level.WARN, "session_abnormal_close");
 
           // Not sending the CloseSessionRequest because cancel() will just drop it
-          stream.forceClose(closeReason.getDescription(), null);
-          // Listeners will be notified by dispatchStreamClosed
+          try {
+            stream.forceClose(closeReason.getDescription(), null);
+          } catch (Throwable t) {
+            debugTagTracer.record(TelemetryConfiguration.Level.WARN, "session_force_close_failed");
+            logger.log(
+                Level.WARNING,
+                String.format(
+                    "Session error: %s Exception while force-closing stream", info.getLogName()),
+                t);
+          }
+
+          notifyTerminalClose(
+              Status.UNAVAILABLE.withDescription(closeReason.getDescription()),
+              new Metadata(),
+              localRpc,
+              prevState);
         });
   }
 
@@ -310,6 +351,9 @@ public class SessionImpl implements Session, VRpcSessionApi {
           tracer.onStart();
 
           updateState(SessionState.STARTING);
+          // Bound the open handshake: if we're still STARTING when this fires, force-close so the
+          // reserved session-creation-budget slot is released instead of leaking forever.
+          scheduleOpenTimeoutCheck();
           openParams = OpenParams.create(headers, req);
 
           SessionRequest wrappedReq = SessionRequest.newBuilder().setOpenSession(req).build();
@@ -361,6 +405,10 @@ public class SessionImpl implements Session, VRpcSessionApi {
           closeReason = req;
           updateState(SessionState.CLOSING);
 
+          // If a vRPC is still in flight on the wire (even if cancelled locally via cancelRpc),
+          // wait in CLOSING for the server's vRPC response before sending CloseSessionRequest:
+          // the protocol has no wire cancel-vRPC message yet, and sending CloseSessionRequest while
+          // the server still has an active vRPC logs a server-side blackholed-response error.
           if (currentRpc == null) {
             startGracefulClose();
           }
@@ -379,6 +427,7 @@ public class SessionImpl implements Session, VRpcSessionApi {
 
     // TODO: send metrics
     updateState(SessionState.WAIT_SERVER_CLOSE);
+    scheduleCloseTimeoutCheck();
 
     // Should never happen
     if (closeReason == null) {
@@ -448,6 +497,17 @@ public class SessionImpl implements Session, VRpcSessionApi {
   public void cancelRpc(long rpcId, @Nullable String message, @Nullable Throwable cause) {
     sessionSyncContext.execute(
         () -> {
+          // The Session protocol does not yet have a wire cancel-vRPC message, so the server
+          // continues executing the vRPC until it finishes or hits the server-enforced
+          // VirtualRpcRequest.deadline. We record currentCancel here while keeping currentRpc set
+          // until handleVRpcResponse / handleVRpcErrorResponse arrives so that:
+          //   1. A READY session is not returned to the pool while the server still has an active
+          //      vRPC on it (which would violate the single-in-flight-vRPC limit on the next call).
+          //   2. A CLOSING session waits for the server to finish the vRPC before sending
+          //      CloseSessionRequest (sending CloseSessionRequest while a vRPC is still active on
+          //      the server is treated as a blackholed-response error by the server).
+          // Note: the caller's operation future is already completed immediately by
+          // RetryingVRpc.cancel().
           if (currentRpc != null && rpcId == currentRpc.rpcId) {
             currentCancel =
                 VRpcResult.createRejectedError(
@@ -455,6 +515,91 @@ public class SessionImpl implements Session, VRpcSessionApi {
           }
           // do nothing if the rpc is already finished
         });
+  }
+
+  private void scheduleOpenTimeoutCheck() {
+    openTimeout =
+        timer.newTimeout(
+            this::checkOpenTimeout,
+            sessionSyncContext,
+            OPEN_SESSION_TIMEOUT.toMillis(),
+            TimeUnit.MILLISECONDS);
+  }
+
+  private void cancelOpenTimeout() {
+    if (openTimeout != null) {
+      openTimeout.cancel();
+      openTimeout = null;
+    }
+  }
+
+  // Runs on sessionSyncContext (dispatched from the wheel-timer tick body). If the session is
+  // still STARTING, the open handshake never completed; force-close so the reserved
+  // session-creation-budget slot is released via the STARTING -> WAIT_SERVER_CLOSE ->
+  // onSessionClose
+  // path. Any transition out of STARTING cancels this timer, so reaching here in another state is a
+  // benign race (tick already dispatched) and is ignored.
+  private void checkOpenTimeout() {
+    sessionSyncContext.throwIfNotInThisSynchronizationContext();
+    if (state != SessionState.STARTING) {
+      return;
+    }
+    logger.warning(
+        String.format(
+            "Session %s did not complete the open handshake within %s, forcing session close",
+            info.getLogName(), OPEN_SESSION_TIMEOUT));
+    debugTagTracer.record(TelemetryConfiguration.Level.WARN, "session_open_timeout");
+    forceClose(OPEN_TIMEOUT_CLOSE_REQUEST);
+  }
+
+  private void scheduleCloseTimeoutCheck() {
+    closeTimeout =
+        timer.newTimeout(
+            this::checkCloseTimeout,
+            sessionSyncContext,
+            CLOSE_SESSION_TIMEOUT.toMillis(),
+            TimeUnit.MILLISECONDS);
+  }
+
+  private void cancelCloseTimeout() {
+    if (closeTimeout != null) {
+      closeTimeout.cancel();
+      closeTimeout = null;
+    }
+  }
+
+  // Runs on sessionSyncContext (dispatched from the wheel-timer tick body). If the session is
+  // still in WAIT_SERVER_CLOSE, the server never closed the stream after CloseSessionRequest;
+  // force-close so the session reaches CLOSED.
+  //
+  // Why this only covers WAIT_SERVER_CLOSE and not CLOSING:
+  //   - A session only stays in CLOSING while currentRpc != null (an active vRPC is on the wire).
+  //   - Server invariant: the server only sends HeartbeatResponse while a vRPC is actively
+  //     running on the server, and enforces VirtualRpcRequest.deadline on every vRPC.
+  //   - Therefore, CLOSING is already bounded by checkHeartbeat() (if the server dies/stalls) and
+  //     the server-enforced vRPC deadline (if the server is alive and sending heartbeats).
+  //   - Once the vRPC finishes and the session enters WAIT_SERVER_CLOSE, no vRPC is active so
+  //     server heartbeats stop, and closeTimeout takes over to bound waiting for stream closure.
+  private void checkCloseTimeout() {
+    sessionSyncContext.throwIfNotInThisSynchronizationContext();
+    if (state != SessionState.WAIT_SERVER_CLOSE) {
+      return;
+    }
+    debugTagTracer.record(TelemetryConfiguration.Level.WARN, "watchdog_close_session");
+    logger.fine(
+        String.format(
+            "Found session %s that lingered too long in WAIT_SERVER_CLOSE state, canceling"
+                + " session",
+            info.getLogName()));
+    forceClose(
+        CloseSessionRequest.newBuilder()
+            .setReason(CloseSessionReason.CLOSE_SESSION_REASON_ERROR)
+            .setDescription(
+                String.format(
+                    "Watchdog found session %s in awaiting close for too long. Last"
+                        + " activity was %s ago.",
+                    info.getLogName(), Duration.between(lastStateChangedAt, clock.instant())))
+            .build());
   }
 
   private void scheduleHeartbeatCheck() {
@@ -481,8 +626,6 @@ public class SessionImpl implements Session, VRpcSessionApi {
       return;
     }
     if (clock.instant().isAfter(nextHeartbeat)) {
-      logger.warning(
-          String.format("Missed heartbeat for %s, forcing session close", info.getLogName()));
       forceClose(MISSED_HEARTBEAT_CLOSE_REQUEST);
       return;
     }
@@ -539,6 +682,7 @@ public class SessionImpl implements Session, VRpcSessionApi {
     }
     PeerInfo localPeerInfo = stream.getPeerInfo();
     updateState(SessionState.READY);
+    stream.afterSessionStart();
     tracer.onOpen(localPeerInfo);
     sessionListener.onReady(openSession);
   }
@@ -723,6 +867,9 @@ public class SessionImpl implements Session, VRpcSessionApi {
 
   private void dispatchStreamClosed(Status status, Metadata trailers) {
     sessionSyncContext.throwIfNotInThisSynchronizationContext();
+    if (state == SessionState.CLOSED) {
+      return;
+    }
     SessionState prevState = state;
 
     if (!status.isOk()) {
@@ -745,15 +892,13 @@ public class SessionImpl implements Session, VRpcSessionApi {
               info.getLogName(), state, status);
       logger.warning(msg);
 
-      if (state == SessionState.CLOSED) {
-        return;
+      if (closeReason == null) {
+        closeReason =
+            CloseSessionRequest.newBuilder()
+                .setReason(CloseSessionReason.CLOSE_SESSION_REASON_ERROR)
+                .setDescription("Unexpected session close with status: " + status.getCode())
+                .build();
       }
-
-      closeReason =
-          CloseSessionRequest.newBuilder()
-              .setReason(CloseSessionReason.CLOSE_SESSION_REASON_ERROR)
-              .setDescription("Unexpected session close with status: " + status.getCode())
-              .build();
     }
 
     VRpcImpl<?, ?, ?> localVRpc = currentRpc;
@@ -849,11 +994,20 @@ public class SessionImpl implements Session, VRpcSessionApi {
   private void updateState(SessionState newState) {
     this.state = newState;
     this.lastStateChangedAt = clock.instant();
+    // The open deadline only applies while STARTING. Any other transition (READY on success, or a
+    // terminal state) means the handshake resolved, so drop the pending tick. NEW -> STARTING keeps
+    // it, since start() arms the timer right after this call.
+    if (newState != SessionState.STARTING) {
+      cancelOpenTimeout();
+    }
     // Once we're past READY, no further heartbeat checks are useful: checkHeartbeat short-circuits
     // on state.phase >= WAIT_SERVER_CLOSE. Cancel any pending tick to keep the wheel clean during
     // session churn.
     if (newState.phase >= SessionState.WAIT_SERVER_CLOSE.phase) {
       cancelHeartbeatTimeout();
+    }
+    if (newState.phase > SessionState.WAIT_SERVER_CLOSE.phase) {
+      cancelCloseTimeout();
     }
   }
 

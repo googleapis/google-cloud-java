@@ -36,18 +36,25 @@ import static com.google.common.base.Preconditions.checkNotNull;
 
 import com.google.api.client.json.GenericJson;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
-import javax.annotation.Nullable;
+import java.util.Objects;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Defines an upper bound of permissions available for a GCP credential via {@link
  * AccessBoundaryRule}s.
  *
- * <p>See <a href='https://cloud.google.com/iam/docs/downscoping-short-lived-credentials'>for more
- * information.</a>
+ * <p>See <a
+ * href="https://docs.cloud.google.com/iam/docs/downscoping-short-lived-credentials">Downscoping
+ * with Credential Access Boundaries</a> for more information.
  */
-public final class CredentialAccessBoundary {
+@NullMarked
+public final class CredentialAccessBoundary implements Serializable {
+
+  private static final long serialVersionUID = 1L;
 
   private static final int RULES_SIZE_LIMIT = 10;
 
@@ -61,7 +68,7 @@ public final class CredentialAccessBoundary {
         accessBoundaryRules.size() < RULES_SIZE_LIMIT,
         String.format(
             "The provided list has more than %s access boundary rules.", RULES_SIZE_LIMIT));
-    this.accessBoundaryRules = accessBoundaryRules;
+    this.accessBoundaryRules = new ArrayList<>(accessBoundaryRules);
   }
 
   /**
@@ -106,6 +113,20 @@ public final class CredentialAccessBoundary {
 
   public List<AccessBoundaryRule> getAccessBoundaryRules() {
     return accessBoundaryRules;
+  }
+
+  @Override
+  public boolean equals(@Nullable Object obj) {
+    if (!(obj instanceof CredentialAccessBoundary)) {
+      return false;
+    }
+    CredentialAccessBoundary other = (CredentialAccessBoundary) obj;
+    return Objects.equals(this.accessBoundaryRules, other.accessBoundaryRules);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hashCode(accessBoundaryRules);
   }
 
   public static Builder newBuilder() {
@@ -159,7 +180,9 @@ public final class CredentialAccessBoundary {
    *   .build();
    * </code></pre>
    */
-  public static final class AccessBoundaryRule {
+  public static final class AccessBoundaryRule implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private final String availableResource;
     private final List<String> availablePermissions;
@@ -198,6 +221,22 @@ public final class CredentialAccessBoundary {
     @Nullable
     public AvailabilityCondition getAvailabilityCondition() {
       return availabilityCondition;
+    }
+
+    @Override
+    public boolean equals(@Nullable Object obj) {
+      if (!(obj instanceof AccessBoundaryRule)) {
+        return false;
+      }
+      AccessBoundaryRule other = (AccessBoundaryRule) obj;
+      return Objects.equals(this.availableResource, other.availableResource)
+          && Objects.equals(this.availablePermissions, other.availablePermissions)
+          && Objects.equals(this.availabilityCondition, other.availabilityCondition);
+    }
+
+    @Override
+    public int hashCode() {
+      return Objects.hash(availableResource, availablePermissions, availabilityCondition);
     }
 
     public static Builder newBuilder() {
@@ -279,8 +318,8 @@ public final class CredentialAccessBoundary {
     }
 
     /**
-     * An optional condition that can be used as part of a {@link AccessBoundaryRule} to further
-     * restrict permissions.
+     * An optional condition that can be used as part of a {@link
+     * CredentialAccessBoundary.AccessBoundaryRule} to further restrict permissions.
      *
      * <p>For example, you can define an AvailabilityCondition that applies to a set of Cloud
      * Storage objects whose names start with auth:
@@ -291,7 +330,10 @@ public final class CredentialAccessBoundary {
      *   .build();
      * </code></pre>
      */
-    public static final class AvailabilityCondition {
+    public static final class AvailabilityCondition implements Serializable {
+
+      private static final long serialVersionUID = 1L;
+
       private final String expression;
 
       @Nullable private final String title;
@@ -320,6 +362,22 @@ public final class CredentialAccessBoundary {
         return description;
       }
 
+      @Override
+      public boolean equals(@Nullable Object obj) {
+        if (!(obj instanceof AvailabilityCondition)) {
+          return false;
+        }
+        AvailabilityCondition other = (AvailabilityCondition) obj;
+        return Objects.equals(this.expression, other.expression)
+            && Objects.equals(this.title, other.title)
+            && Objects.equals(this.description, other.description);
+      }
+
+      @Override
+      public int hashCode() {
+        return Objects.hash(expression, title, description);
+      }
+
       public static Builder newBuilder() {
         return new Builder();
       }
@@ -337,8 +395,8 @@ public final class CredentialAccessBoundary {
          * format.
          *
          * <p>This expression specifies the Cloud Storage object where permissions are available.
-         * See <a href='https://cloud.google.com/iam/docs/conditions-overview#cel'>for more
-         * information.</a>
+         * See <a href="https://docs.cloud.google.com/iam/docs/conditions-overview#cel">IAM
+         * Conditions Overview</a> for more information.
          *
          * @param expression the expression to set
          * @return this {@code Builder} object

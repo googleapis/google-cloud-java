@@ -35,10 +35,13 @@ import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: The NetworkAttachments API.
+ *
+ * <p>This client uses NetworkAttachments version 2026-11-01.
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -48,7 +51,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
  *   String project = "project-309310695";
  *   String region = "region-934795532";
@@ -96,7 +99,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteAsync(DeleteNetworkAttachmentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String region, String networkAttachment)
  *      </ul>
@@ -151,7 +154,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> insertAsync(InsertNetworkAttachmentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, String region, NetworkAttachment networkAttachmentResource)
  *      </ul>
@@ -189,7 +192,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> patchAsync(PatchNetworkAttachmentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> patchAsync(String project, String region, String networkAttachment, NetworkAttachment networkAttachmentResource)
  *      </ul>
@@ -241,8 +244,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of NetworkAttachmentsSettings to
  * create(). For example:
@@ -254,13 +258,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * NetworkAttachmentsSettings networkAttachmentsSettings =
  *     NetworkAttachmentsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * NetworkAttachmentsClient networkAttachmentsClient =
  *     NetworkAttachmentsClient.create(networkAttachmentsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * networkAttachmentsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -270,11 +277,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * NetworkAttachmentsSettings networkAttachmentsSettings =
  *     NetworkAttachmentsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * NetworkAttachmentsClient networkAttachmentsClient =
  *     NetworkAttachmentsClient.create(networkAttachmentsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * networkAttachmentsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -282,7 +292,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class NetworkAttachmentsClient implements BackgroundResource {
-  private final NetworkAttachmentsSettings settings;
+  private final @Nullable NetworkAttachmentsSettings settings;
   private final NetworkAttachmentsStub stub;
 
   /** Constructs an instance of NetworkAttachmentsClient with default settings. */
@@ -322,7 +332,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final NetworkAttachmentsSettings getSettings() {
+  public final @Nullable NetworkAttachmentsSettings getSettings() {
     return settings;
   }
 
@@ -345,7 +355,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
    *   String project = "project-309310695";
    *   for (Map.Entry<String, NetworkAttachmentsScopedList> element :
@@ -379,7 +389,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
    *   AggregatedListNetworkAttachmentsRequest request =
    *       AggregatedListNetworkAttachmentsRequest.newBuilder()
@@ -389,7 +399,6 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   for (Map.Entry<String, NetworkAttachmentsScopedList> element :
@@ -422,7 +431,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
    *   AggregatedListNetworkAttachmentsRequest request =
    *       AggregatedListNetworkAttachmentsRequest.newBuilder()
@@ -432,7 +441,6 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   ApiFuture<Map.Entry<String, NetworkAttachmentsScopedList>> future =
@@ -451,7 +459,14 @@ public class NetworkAttachmentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the list of all NetworkAttachment resources, regional and global, available to the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code aggregatedList(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NetworkAttachmentsSettings}.
+   *
+   * <p>Retrieves the list of all NetworkAttachment resources, regional and global, available to the
    * specified project.
    *
    * <p>To prevent failure, Google recommends that you set the `returnPartialSuccess` parameter to
@@ -464,7 +479,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
    *   AggregatedListNetworkAttachmentsRequest request =
    *       AggregatedListNetworkAttachmentsRequest.newBuilder()
@@ -474,7 +489,6 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   while (true) {
@@ -503,6 +517,16 @@ public class NetworkAttachmentsClient implements BackgroundResource {
   /**
    * Deletes the specified NetworkAttachment in the given scope
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -510,7 +534,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -523,7 +547,6 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param region Name of the region of this request.
    * @param networkAttachment Name of the NetworkAttachment resource to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       String project, String region, String networkAttachment) {
@@ -540,6 +563,16 @@ public class NetworkAttachmentsClient implements BackgroundResource {
   /**
    * Deletes the specified NetworkAttachment in the given scope
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -547,7 +580,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
    *   DeleteNetworkAttachmentRequest request =
    *       DeleteNetworkAttachmentRequest.newBuilder()
@@ -561,7 +594,6 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       DeleteNetworkAttachmentRequest request) {
@@ -570,7 +602,16 @@ public class NetworkAttachmentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified NetworkAttachment in the given scope
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetworkAttachmentsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the specified NetworkAttachment in the given scope
    *
    * <p>Sample code:
    *
@@ -579,7 +620,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
    *   DeleteNetworkAttachmentRequest request =
    *       DeleteNetworkAttachmentRequest.newBuilder()
@@ -602,7 +643,15 @@ public class NetworkAttachmentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified NetworkAttachment in the given scope
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetworkAttachmentsSettings}.
+   *
+   * <p>Deletes the specified NetworkAttachment in the given scope
    *
    * <p>Sample code:
    *
@@ -611,7 +660,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
    *   DeleteNetworkAttachmentRequest request =
    *       DeleteNetworkAttachmentRequest.newBuilder()
@@ -641,7 +690,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -676,7 +725,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
    *   GetNetworkAttachmentRequest request =
    *       GetNetworkAttachmentRequest.newBuilder()
@@ -697,7 +746,13 @@ public class NetworkAttachmentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified NetworkAttachment resource in the given scope.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link NetworkAttachmentsSettings}.
+   *
+   * <p>Returns the specified NetworkAttachment resource in the given scope.
    *
    * <p>Sample code:
    *
@@ -706,7 +761,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
    *   GetNetworkAttachmentRequest request =
    *       GetNetworkAttachmentRequest.newBuilder()
@@ -737,7 +792,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -773,7 +828,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
    *   GetIamPolicyNetworkAttachmentRequest request =
    *       GetIamPolicyNetworkAttachmentRequest.newBuilder()
@@ -795,7 +850,13 @@ public class NetworkAttachmentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. May be empty if no such policy or resource
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link NetworkAttachmentsSettings}.
+   *
+   * <p>Gets the access control policy for a resource. May be empty if no such policy or resource
    * exists.
    *
    * <p>Sample code:
@@ -805,7 +866,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
    *   GetIamPolicyNetworkAttachmentRequest request =
    *       GetIamPolicyNetworkAttachmentRequest.newBuilder()
@@ -830,6 +891,16 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * Creates a NetworkAttachment in the specified project in the given scope using the parameters
    * that are included in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -837,7 +908,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -850,7 +921,6 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param region Name of the region of this request.
    * @param networkAttachmentResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       String project, String region, NetworkAttachment networkAttachmentResource) {
@@ -868,6 +938,16 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * Creates a NetworkAttachment in the specified project in the given scope using the parameters
    * that are included in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -875,7 +955,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
    *   InsertNetworkAttachmentRequest request =
    *       InsertNetworkAttachmentRequest.newBuilder()
@@ -889,7 +969,6 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       InsertNetworkAttachmentRequest request) {
@@ -898,7 +977,16 @@ public class NetworkAttachmentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a NetworkAttachment in the specified project in the given scope using the parameters
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code insertAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetworkAttachmentsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a NetworkAttachment in the specified project in the given scope using the parameters
    * that are included in the request.
    *
    * <p>Sample code:
@@ -908,7 +996,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
    *   InsertNetworkAttachmentRequest request =
    *       InsertNetworkAttachmentRequest.newBuilder()
@@ -931,7 +1019,15 @@ public class NetworkAttachmentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a NetworkAttachment in the specified project in the given scope using the parameters
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code insertAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetworkAttachmentsSettings}.
+   *
+   * <p>Creates a NetworkAttachment in the specified project in the given scope using the parameters
    * that are included in the request.
    *
    * <p>Sample code:
@@ -941,7 +1037,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
    *   InsertNetworkAttachmentRequest request =
    *       InsertNetworkAttachmentRequest.newBuilder()
@@ -971,7 +1067,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1003,7 +1099,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
    *   ListNetworkAttachmentsRequest request =
    *       ListNetworkAttachmentsRequest.newBuilder()
@@ -1013,7 +1109,6 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   for (NetworkAttachment element : networkAttachmentsClient.list(request).iterateAll()) {
    *     // doThingsWith(element);
@@ -1039,7 +1134,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
    *   ListNetworkAttachmentsRequest request =
    *       ListNetworkAttachmentsRequest.newBuilder()
@@ -1049,7 +1144,6 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   ApiFuture<NetworkAttachment> future =
    *       networkAttachmentsClient.listPagedCallable().futureCall(request);
@@ -1066,7 +1160,14 @@ public class NetworkAttachmentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the NetworkAttachments for a project in the given scope.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NetworkAttachmentsSettings}.
+   *
+   * <p>Lists the NetworkAttachments for a project in the given scope.
    *
    * <p>Sample code:
    *
@@ -1075,7 +1176,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
    *   ListNetworkAttachmentsRequest request =
    *       ListNetworkAttachmentsRequest.newBuilder()
@@ -1085,7 +1186,6 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   while (true) {
    *     NetworkAttachmentList response = networkAttachmentsClient.listCallable().call(request);
@@ -1111,6 +1211,16 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * Patches the specified NetworkAttachment resource with the data included in the request. This
    * method supports PATCH semantics and usesJSON merge patch format and processing rules.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1118,7 +1228,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1135,7 +1245,6 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * @param region Name of the region for this request.
    * @param networkAttachment Name of the NetworkAttachment resource to patch.
    * @param networkAttachmentResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> patchAsync(
       String project,
@@ -1157,6 +1266,16 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * Patches the specified NetworkAttachment resource with the data included in the request. This
    * method supports PATCH semantics and usesJSON merge patch format and processing rules.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1164,7 +1283,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
    *   PatchNetworkAttachmentRequest request =
    *       PatchNetworkAttachmentRequest.newBuilder()
@@ -1179,7 +1298,6 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> patchAsync(
       PatchNetworkAttachmentRequest request) {
@@ -1188,7 +1306,16 @@ public class NetworkAttachmentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Patches the specified NetworkAttachment resource with the data included in the request. This
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code patchAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetworkAttachmentsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Patches the specified NetworkAttachment resource with the data included in the request. This
    * method supports PATCH semantics and usesJSON merge patch format and processing rules.
    *
    * <p>Sample code:
@@ -1198,7 +1325,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
    *   PatchNetworkAttachmentRequest request =
    *       PatchNetworkAttachmentRequest.newBuilder()
@@ -1222,7 +1349,15 @@ public class NetworkAttachmentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Patches the specified NetworkAttachment resource with the data included in the request. This
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code patchAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetworkAttachmentsSettings}.
+   *
+   * <p>Patches the specified NetworkAttachment resource with the data included in the request. This
    * method supports PATCH semantics and usesJSON merge patch format and processing rules.
    *
    * <p>Sample code:
@@ -1232,7 +1367,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
    *   PatchNetworkAttachmentRequest request =
    *       PatchNetworkAttachmentRequest.newBuilder()
@@ -1263,7 +1398,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1308,7 +1443,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
    *   SetIamPolicyNetworkAttachmentRequest request =
    *       SetIamPolicyNetworkAttachmentRequest.newBuilder()
@@ -1330,7 +1465,13 @@ public class NetworkAttachmentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replaces any existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link NetworkAttachmentsSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replaces any existing policy.
    *
    * <p>Sample code:
    *
@@ -1339,7 +1480,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
    *   SetIamPolicyNetworkAttachmentRequest request =
    *       SetIamPolicyNetworkAttachmentRequest.newBuilder()
@@ -1370,7 +1511,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1415,7 +1556,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
    *   TestIamPermissionsNetworkAttachmentRequest request =
    *       TestIamPermissionsNetworkAttachmentRequest.newBuilder()
@@ -1438,7 +1579,14 @@ public class NetworkAttachmentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NetworkAttachmentsSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource.
    *
    * <p>Sample code:
    *
@@ -1447,7 +1595,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkAttachmentsClient networkAttachmentsClient = NetworkAttachmentsClient.create()) {
    *   TestIamPermissionsNetworkAttachmentRequest request =
    *       TestIamPermissionsNetworkAttachmentRequest.newBuilder()
@@ -1534,12 +1682,13 @@ public class NetworkAttachmentsClient implements BackgroundResource {
           AggregatedListPage> {
 
     private AggregatedListPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListNetworkAttachmentsRequest,
                 NetworkAttachmentAggregatedList,
                 Map.Entry<String, NetworkAttachmentsScopedList>>
             context,
-        NetworkAttachmentAggregatedList response) {
+        @Nullable NetworkAttachmentAggregatedList response) {
       super(context, response);
     }
 
@@ -1549,18 +1698,20 @@ public class NetworkAttachmentsClient implements BackgroundResource {
 
     @Override
     protected AggregatedListPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListNetworkAttachmentsRequest,
                 NetworkAttachmentAggregatedList,
                 Map.Entry<String, NetworkAttachmentsScopedList>>
             context,
-        NetworkAttachmentAggregatedList response) {
+        @Nullable NetworkAttachmentAggregatedList response) {
       return new AggregatedListPage(context, response);
     }
 
     @Override
     public ApiFuture<AggregatedListPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListNetworkAttachmentsRequest,
                 NetworkAttachmentAggregatedList,
                 Map.Entry<String, NetworkAttachmentsScopedList>>
@@ -1578,7 +1729,8 @@ public class NetworkAttachmentsClient implements BackgroundResource {
           AggregatedListPage,
           AggregatedListFixedSizeCollection> {
 
-    private AggregatedListFixedSizeCollection(List<AggregatedListPage> pages, int collectionSize) {
+    private AggregatedListFixedSizeCollection(
+        @Nullable List<AggregatedListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1588,7 +1740,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
 
     @Override
     protected AggregatedListFixedSizeCollection createCollection(
-        List<AggregatedListPage> pages, int collectionSize) {
+        @Nullable List<AggregatedListPage> pages, int collectionSize) {
       return new AggregatedListFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1621,9 +1773,10 @@ public class NetworkAttachmentsClient implements BackgroundResource {
           ListNetworkAttachmentsRequest, NetworkAttachmentList, NetworkAttachment, ListPage> {
 
     private ListPage(
-        PageContext<ListNetworkAttachmentsRequest, NetworkAttachmentList, NetworkAttachment>
+        @Nullable
+            PageContext<ListNetworkAttachmentsRequest, NetworkAttachmentList, NetworkAttachment>
             context,
-        NetworkAttachmentList response) {
+        @Nullable NetworkAttachmentList response) {
       super(context, response);
     }
 
@@ -1633,15 +1786,17 @@ public class NetworkAttachmentsClient implements BackgroundResource {
 
     @Override
     protected ListPage createPage(
-        PageContext<ListNetworkAttachmentsRequest, NetworkAttachmentList, NetworkAttachment>
+        @Nullable
+            PageContext<ListNetworkAttachmentsRequest, NetworkAttachmentList, NetworkAttachment>
             context,
-        NetworkAttachmentList response) {
+        @Nullable NetworkAttachmentList response) {
       return new ListPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPage> createPageAsync(
-        PageContext<ListNetworkAttachmentsRequest, NetworkAttachmentList, NetworkAttachment>
+        @Nullable
+            PageContext<ListNetworkAttachmentsRequest, NetworkAttachmentList, NetworkAttachment>
             context,
         ApiFuture<NetworkAttachmentList> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -1656,7 +1811,7 @@ public class NetworkAttachmentsClient implements BackgroundResource {
           ListPage,
           ListFixedSizeCollection> {
 
-    private ListFixedSizeCollection(List<ListPage> pages, int collectionSize) {
+    private ListFixedSizeCollection(@Nullable List<ListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1665,7 +1820,8 @@ public class NetworkAttachmentsClient implements BackgroundResource {
     }
 
     @Override
-    protected ListFixedSizeCollection createCollection(List<ListPage> pages, int collectionSize) {
+    protected ListFixedSizeCollection createCollection(
+        @Nullable List<ListPage> pages, int collectionSize) {
       return new ListFixedSizeCollection(pages, collectionSize);
     }
   }

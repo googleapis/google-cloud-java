@@ -41,6 +41,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -54,7 +55,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
  *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
  *   DeviceRegistry deviceRegistry = DeviceRegistry.newBuilder().build();
@@ -440,8 +441,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of DeviceManagerSettings to
  * create(). For example:
@@ -453,12 +455,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DeviceManagerSettings deviceManagerSettings =
  *     DeviceManagerSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DeviceManagerClient deviceManagerClient = DeviceManagerClient.create(deviceManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * deviceManagerClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -468,10 +473,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DeviceManagerSettings deviceManagerSettings =
  *     DeviceManagerSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DeviceManagerClient deviceManagerClient = DeviceManagerClient.create(deviceManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * deviceManagerClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -482,10 +490,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DeviceManagerSettings deviceManagerSettings =
  *     DeviceManagerSettings.newHttpJsonBuilder().build();
  * DeviceManagerClient deviceManagerClient = DeviceManagerClient.create(deviceManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * deviceManagerClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -493,7 +503,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class DeviceManagerClient implements BackgroundResource {
-  private final DeviceManagerSettings settings;
+  private final @Nullable DeviceManagerSettings settings;
   private final DeviceManagerStub stub;
 
   /** Constructs an instance of DeviceManagerClient with default settings. */
@@ -533,7 +543,7 @@ public class DeviceManagerClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final DeviceManagerSettings getSettings() {
+  public final @Nullable DeviceManagerSettings getSettings() {
     return settings;
   }
 
@@ -552,7 +562,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   DeviceRegistry deviceRegistry = DeviceRegistry.newBuilder().build();
@@ -567,7 +577,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final DeviceRegistry createDeviceRegistry(
-      LocationName parent, DeviceRegistry deviceRegistry) {
+      @Nullable LocationName parent, DeviceRegistry deviceRegistry) {
     CreateDeviceRegistryRequest request =
         CreateDeviceRegistryRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -587,7 +597,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   DeviceRegistry deviceRegistry = DeviceRegistry.newBuilder().build();
@@ -621,7 +631,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   CreateDeviceRegistryRequest request =
    *       CreateDeviceRegistryRequest.newBuilder()
@@ -641,7 +651,14 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a device registry that contains devices.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDeviceRegistry(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeviceManagerSettings}.
+   *
+   * <p>Creates a device registry that contains devices.
    *
    * <p>Sample code:
    *
@@ -650,7 +667,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   CreateDeviceRegistryRequest request =
    *       CreateDeviceRegistryRequest.newBuilder()
@@ -680,7 +697,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   RegistryName name = RegistryName.of("[PROJECT]", "[LOCATION]", "[REGISTRY]");
    *   DeviceRegistry response = deviceManagerClient.getDeviceRegistry(name);
@@ -691,7 +708,7 @@ public class DeviceManagerClient implements BackgroundResource {
    *     `projects/example-project/locations/us-central1/registries/my-registry`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DeviceRegistry getDeviceRegistry(RegistryName name) {
+  public final DeviceRegistry getDeviceRegistry(@Nullable RegistryName name) {
     GetDeviceRegistryRequest request =
         GetDeviceRegistryRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -710,7 +727,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   String name = RegistryName.of("[PROJECT]", "[LOCATION]", "[REGISTRY]").toString();
    *   DeviceRegistry response = deviceManagerClient.getDeviceRegistry(name);
@@ -737,7 +754,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   GetDeviceRegistryRequest request =
    *       GetDeviceRegistryRequest.newBuilder()
@@ -756,7 +773,14 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a device registry configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDeviceRegistry(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeviceManagerSettings}.
+   *
+   * <p>Gets a device registry configuration.
    *
    * <p>Sample code:
    *
@@ -765,7 +789,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   GetDeviceRegistryRequest request =
    *       GetDeviceRegistryRequest.newBuilder()
@@ -793,7 +817,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   DeviceRegistry deviceRegistry = DeviceRegistry.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -832,7 +856,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   UpdateDeviceRegistryRequest request =
    *       UpdateDeviceRegistryRequest.newBuilder()
@@ -852,7 +876,14 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a device registry configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateDeviceRegistry(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeviceManagerSettings}.
+   *
+   * <p>Updates a device registry configuration.
    *
    * <p>Sample code:
    *
@@ -861,7 +892,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   UpdateDeviceRegistryRequest request =
    *       UpdateDeviceRegistryRequest.newBuilder()
@@ -891,7 +922,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   RegistryName name = RegistryName.of("[PROJECT]", "[LOCATION]", "[REGISTRY]");
    *   deviceManagerClient.deleteDeviceRegistry(name);
@@ -902,7 +933,7 @@ public class DeviceManagerClient implements BackgroundResource {
    *     `projects/example-project/locations/us-central1/registries/my-registry`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteDeviceRegistry(RegistryName name) {
+  public final void deleteDeviceRegistry(@Nullable RegistryName name) {
     DeleteDeviceRegistryRequest request =
         DeleteDeviceRegistryRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -921,7 +952,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   String name = RegistryName.of("[PROJECT]", "[LOCATION]", "[REGISTRY]").toString();
    *   deviceManagerClient.deleteDeviceRegistry(name);
@@ -949,7 +980,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   DeleteDeviceRegistryRequest request =
    *       DeleteDeviceRegistryRequest.newBuilder()
@@ -968,7 +999,14 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a device registry configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteDeviceRegistry(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeviceManagerSettings}.
+   *
+   * <p>Deletes a device registry configuration.
    *
    * <p>Sample code:
    *
@@ -977,7 +1015,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   DeleteDeviceRegistryRequest request =
    *       DeleteDeviceRegistryRequest.newBuilder()
@@ -1005,7 +1043,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DeviceRegistry element : deviceManagerClient.listDeviceRegistries(parent).iterateAll()) {
@@ -1018,7 +1056,8 @@ public class DeviceManagerClient implements BackgroundResource {
    *     `projects/example-project/locations/us-central1`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListDeviceRegistriesPagedResponse listDeviceRegistries(LocationName parent) {
+  public final ListDeviceRegistriesPagedResponse listDeviceRegistries(
+      @Nullable LocationName parent) {
     ListDeviceRegistriesRequest request =
         ListDeviceRegistriesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1037,7 +1076,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (DeviceRegistry element : deviceManagerClient.listDeviceRegistries(parent).iterateAll()) {
@@ -1067,7 +1106,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   ListDeviceRegistriesRequest request =
    *       ListDeviceRegistriesRequest.newBuilder()
@@ -1101,7 +1140,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   ListDeviceRegistriesRequest request =
    *       ListDeviceRegistriesRequest.newBuilder()
@@ -1125,7 +1164,14 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists device registries.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDeviceRegistries(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeviceManagerSettings}.
+   *
+   * <p>Lists device registries.
    *
    * <p>Sample code:
    *
@@ -1134,7 +1180,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   ListDeviceRegistriesRequest request =
    *       ListDeviceRegistriesRequest.newBuilder()
@@ -1174,7 +1220,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   RegistryName parent = RegistryName.of("[PROJECT]", "[LOCATION]", "[REGISTRY]");
    *   Device device = Device.newBuilder().build();
@@ -1188,7 +1234,7 @@ public class DeviceManagerClient implements BackgroundResource {
    *     server generates `name` from the device registry `id` and the `parent` field.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Device createDevice(RegistryName parent, Device device) {
+  public final Device createDevice(@Nullable RegistryName parent, Device device) {
     CreateDeviceRequest request =
         CreateDeviceRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1208,7 +1254,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   String parent = RegistryName.of("[PROJECT]", "[LOCATION]", "[REGISTRY]").toString();
    *   Device device = Device.newBuilder().build();
@@ -1239,7 +1285,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   CreateDeviceRequest request =
    *       CreateDeviceRequest.newBuilder()
@@ -1259,7 +1305,13 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a device in a device registry.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDevice(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DeviceManagerSettings}.
+   *
+   * <p>Creates a device in a device registry.
    *
    * <p>Sample code:
    *
@@ -1268,7 +1320,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   CreateDeviceRequest request =
    *       CreateDeviceRequest.newBuilder()
@@ -1296,7 +1348,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   DeviceName name = DeviceName.of("[PROJECT]", "[LOCATION]", "[REGISTRY]", "[DEVICE]");
    *   Device response = deviceManagerClient.getDevice(name);
@@ -1308,7 +1360,7 @@ public class DeviceManagerClient implements BackgroundResource {
    *     `projects/p0/locations/us-central1/registries/registry0/devices/{num_id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Device getDevice(DeviceName name) {
+  public final Device getDevice(@Nullable DeviceName name) {
     GetDeviceRequest request =
         GetDeviceRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getDevice(request);
@@ -1325,7 +1377,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   String name = DeviceName.of("[PROJECT]", "[LOCATION]", "[REGISTRY]", "[DEVICE]").toString();
    *   Device response = deviceManagerClient.getDevice(name);
@@ -1353,7 +1405,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   GetDeviceRequest request =
    *       GetDeviceRequest.newBuilder()
@@ -1374,7 +1426,13 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details about a device.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDevice(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DeviceManagerSettings}.
+   *
+   * <p>Gets details about a device.
    *
    * <p>Sample code:
    *
@@ -1383,7 +1441,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   GetDeviceRequest request =
    *       GetDeviceRequest.newBuilder()
@@ -1412,7 +1470,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   Device device = Device.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1446,7 +1504,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   UpdateDeviceRequest request =
    *       UpdateDeviceRequest.newBuilder()
@@ -1466,7 +1524,13 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a device.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateDevice(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DeviceManagerSettings}.
+   *
+   * <p>Updates a device.
    *
    * <p>Sample code:
    *
@@ -1475,7 +1539,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   UpdateDeviceRequest request =
    *       UpdateDeviceRequest.newBuilder()
@@ -1503,7 +1567,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   DeviceName name = DeviceName.of("[PROJECT]", "[LOCATION]", "[REGISTRY]", "[DEVICE]");
    *   deviceManagerClient.deleteDevice(name);
@@ -1515,7 +1579,7 @@ public class DeviceManagerClient implements BackgroundResource {
    *     `projects/p0/locations/us-central1/registries/registry0/devices/{num_id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteDevice(DeviceName name) {
+  public final void deleteDevice(@Nullable DeviceName name) {
     DeleteDeviceRequest request =
         DeleteDeviceRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteDevice(request);
@@ -1532,7 +1596,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   String name = DeviceName.of("[PROJECT]", "[LOCATION]", "[REGISTRY]", "[DEVICE]").toString();
    *   deviceManagerClient.deleteDevice(name);
@@ -1560,7 +1624,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   DeleteDeviceRequest request =
    *       DeleteDeviceRequest.newBuilder()
@@ -1580,7 +1644,13 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a device.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteDevice(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DeviceManagerSettings}.
+   *
+   * <p>Deletes a device.
    *
    * <p>Sample code:
    *
@@ -1589,7 +1659,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   DeleteDeviceRequest request =
    *       DeleteDeviceRequest.newBuilder()
@@ -1617,7 +1687,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   RegistryName parent = RegistryName.of("[PROJECT]", "[LOCATION]", "[REGISTRY]");
    *   for (Device element : deviceManagerClient.listDevices(parent).iterateAll()) {
@@ -1630,7 +1700,7 @@ public class DeviceManagerClient implements BackgroundResource {
    *     `projects/my-project/locations/us-central1/registries/my-registry`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListDevicesPagedResponse listDevices(RegistryName parent) {
+  public final ListDevicesPagedResponse listDevices(@Nullable RegistryName parent) {
     ListDevicesRequest request =
         ListDevicesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1649,7 +1719,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   String parent = RegistryName.of("[PROJECT]", "[LOCATION]", "[REGISTRY]").toString();
    *   for (Device element : deviceManagerClient.listDevices(parent).iterateAll()) {
@@ -1678,7 +1748,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   ListDevicesRequest request =
    *       ListDevicesRequest.newBuilder()
@@ -1714,7 +1784,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   ListDevicesRequest request =
    *       ListDevicesRequest.newBuilder()
@@ -1741,7 +1811,14 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List devices in a device registry.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDevices(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeviceManagerSettings}.
+   *
+   * <p>List devices in a device registry.
    *
    * <p>Sample code:
    *
@@ -1750,7 +1827,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   ListDevicesRequest request =
    *       ListDevicesRequest.newBuilder()
@@ -1793,7 +1870,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   DeviceName name = DeviceName.of("[PROJECT]", "[LOCATION]", "[REGISTRY]", "[DEVICE]");
    *   ByteString binaryData = ByteString.EMPTY;
@@ -1807,7 +1884,8 @@ public class DeviceManagerClient implements BackgroundResource {
    * @param binaryData Required. The configuration data for the device.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DeviceConfig modifyCloudToDeviceConfig(DeviceName name, ByteString binaryData) {
+  public final DeviceConfig modifyCloudToDeviceConfig(
+      @Nullable DeviceName name, ByteString binaryData) {
     ModifyCloudToDeviceConfigRequest request =
         ModifyCloudToDeviceConfigRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1828,7 +1906,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   String name = DeviceName.of("[PROJECT]", "[LOCATION]", "[REGISTRY]", "[DEVICE]").toString();
    *   ByteString binaryData = ByteString.EMPTY;
@@ -1863,7 +1941,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   ModifyCloudToDeviceConfigRequest request =
    *       ModifyCloudToDeviceConfigRequest.newBuilder()
@@ -1885,7 +1963,14 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Modifies the configuration for the device, which is eventually sent from the Cloud IoT Core
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * modifyCloudToDeviceConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeviceManagerSettings}.
+   *
+   * <p>Modifies the configuration for the device, which is eventually sent from the Cloud IoT Core
    * servers. Returns the modified configuration version and its metadata.
    *
    * <p>Sample code:
@@ -1895,7 +1980,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   ModifyCloudToDeviceConfigRequest request =
    *       ModifyCloudToDeviceConfigRequest.newBuilder()
@@ -1928,7 +2013,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   DeviceName name = DeviceName.of("[PROJECT]", "[LOCATION]", "[REGISTRY]", "[DEVICE]");
    *   ListDeviceConfigVersionsResponse response =
@@ -1941,7 +2026,8 @@ public class DeviceManagerClient implements BackgroundResource {
    *     `projects/p0/locations/us-central1/registries/registry0/devices/{num_id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListDeviceConfigVersionsResponse listDeviceConfigVersions(DeviceName name) {
+  public final ListDeviceConfigVersionsResponse listDeviceConfigVersions(
+      @Nullable DeviceName name) {
     ListDeviceConfigVersionsRequest request =
         ListDeviceConfigVersionsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1961,7 +2047,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   String name = DeviceName.of("[PROJECT]", "[LOCATION]", "[REGISTRY]", "[DEVICE]").toString();
    *   ListDeviceConfigVersionsResponse response =
@@ -1992,7 +2078,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   ListDeviceConfigVersionsRequest request =
    *       ListDeviceConfigVersionsRequest.newBuilder()
@@ -2015,7 +2101,14 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the last few versions of the device configuration in descending order (i.e.: newest
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * listDeviceConfigVersions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeviceManagerSettings}.
+   *
+   * <p>Lists the last few versions of the device configuration in descending order (i.e.: newest
    * first).
    *
    * <p>Sample code:
@@ -2025,7 +2118,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   ListDeviceConfigVersionsRequest request =
    *       ListDeviceConfigVersionsRequest.newBuilder()
@@ -2056,7 +2149,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   DeviceName name = DeviceName.of("[PROJECT]", "[LOCATION]", "[REGISTRY]", "[DEVICE]");
    *   ListDeviceStatesResponse response = deviceManagerClient.listDeviceStates(name);
@@ -2068,7 +2161,7 @@ public class DeviceManagerClient implements BackgroundResource {
    *     `projects/p0/locations/us-central1/registries/registry0/devices/{num_id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListDeviceStatesResponse listDeviceStates(DeviceName name) {
+  public final ListDeviceStatesResponse listDeviceStates(@Nullable DeviceName name) {
     ListDeviceStatesRequest request =
         ListDeviceStatesRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return listDeviceStates(request);
@@ -2085,7 +2178,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   String name = DeviceName.of("[PROJECT]", "[LOCATION]", "[REGISTRY]", "[DEVICE]").toString();
    *   ListDeviceStatesResponse response = deviceManagerClient.listDeviceStates(name);
@@ -2113,7 +2206,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   ListDeviceStatesRequest request =
    *       ListDeviceStatesRequest.newBuilder()
@@ -2134,7 +2227,14 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the last few versions of the device state in descending order (i.e.: newest first).
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listDeviceStates(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeviceManagerSettings}.
+   *
+   * <p>Lists the last few versions of the device state in descending order (i.e.: newest first).
    *
    * <p>Sample code:
    *
@@ -2143,7 +2243,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   ListDeviceStatesRequest request =
    *       ListDeviceStatesRequest.newBuilder()
@@ -2174,7 +2274,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   ResourceName resource = RegistryName.of("[PROJECT]", "[LOCATION]", "[REGISTRY]");
    *   Policy policy = Policy.newBuilder().build();
@@ -2189,7 +2289,7 @@ public class DeviceManagerClient implements BackgroundResource {
    *     Platform services (such as Projects) might reject them.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Policy setIamPolicy(ResourceName resource, Policy policy) {
+  public final Policy setIamPolicy(@Nullable ResourceName resource, Policy policy) {
     SetIamPolicyRequest request =
         SetIamPolicyRequest.newBuilder()
             .setResource(resource == null ? null : resource.toString())
@@ -2209,7 +2309,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   String resource =
    *       DeviceName.of("[PROJECT]", "[LOCATION]", "[REGISTRY]", "[DEVICE]").toString();
@@ -2242,7 +2342,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -2263,7 +2363,13 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replaces any existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DeviceManagerSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replaces any existing policy.
    *
    * <p>Sample code:
    *
@@ -2272,7 +2378,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -2302,7 +2408,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   ResourceName resource = RegistryName.of("[PROJECT]", "[LOCATION]", "[REGISTRY]");
    *   Policy response = deviceManagerClient.getIamPolicy(resource);
@@ -2313,7 +2419,7 @@ public class DeviceManagerClient implements BackgroundResource {
    *     operation documentation for the appropriate value for this field.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Policy getIamPolicy(ResourceName resource) {
+  public final Policy getIamPolicy(@Nullable ResourceName resource) {
     GetIamPolicyRequest request =
         GetIamPolicyRequest.newBuilder()
             .setResource(resource == null ? null : resource.toString())
@@ -2333,7 +2439,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   String resource =
    *       DeviceName.of("[PROJECT]", "[LOCATION]", "[REGISTRY]", "[DEVICE]").toString();
@@ -2362,7 +2468,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -2382,8 +2488,14 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policy if the resource exists
-   * and does not have a policy set.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DeviceManagerSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policy if the resource
+   * exists and does not have a policy set.
    *
    * <p>Sample code:
    *
@@ -2392,7 +2504,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -2421,7 +2533,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   ResourceName resource = RegistryName.of("[PROJECT]", "[LOCATION]", "[REGISTRY]");
    *   List<String> permissions = new ArrayList<>();
@@ -2438,7 +2550,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final TestIamPermissionsResponse testIamPermissions(
-      ResourceName resource, List<String> permissions) {
+      @Nullable ResourceName resource, List<String> permissions) {
     TestIamPermissionsRequest request =
         TestIamPermissionsRequest.newBuilder()
             .setResource(resource == null ? null : resource.toString())
@@ -2459,7 +2571,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   String resource =
    *       DeviceName.of("[PROJECT]", "[LOCATION]", "[REGISTRY]", "[DEVICE]").toString();
@@ -2498,7 +2610,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -2518,7 +2630,14 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If the resource does not
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeviceManagerSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If the resource does not
    * exist, this will return an empty set of permissions, not a NOT_FOUND error.
    *
    * <p>Sample code:
@@ -2528,7 +2647,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -2567,7 +2686,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   DeviceName name = DeviceName.of("[PROJECT]", "[LOCATION]", "[REGISTRY]", "[DEVICE]");
    *   ByteString binaryData = ByteString.EMPTY;
@@ -2583,7 +2702,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SendCommandToDeviceResponse sendCommandToDevice(
-      DeviceName name, ByteString binaryData) {
+      @Nullable DeviceName name, ByteString binaryData) {
     SendCommandToDeviceRequest request =
         SendCommandToDeviceRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2612,7 +2731,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   String name = DeviceName.of("[PROJECT]", "[LOCATION]", "[REGISTRY]", "[DEVICE]").toString();
    *   ByteString binaryData = ByteString.EMPTY;
@@ -2653,7 +2772,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   DeviceName name = DeviceName.of("[PROJECT]", "[LOCATION]", "[REGISTRY]", "[DEVICE]");
    *   ByteString binaryData = ByteString.EMPTY;
@@ -2675,7 +2794,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SendCommandToDeviceResponse sendCommandToDevice(
-      DeviceName name, ByteString binaryData, String subfolder) {
+      @Nullable DeviceName name, ByteString binaryData, String subfolder) {
     SendCommandToDeviceRequest request =
         SendCommandToDeviceRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2705,7 +2824,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   String name = DeviceName.of("[PROJECT]", "[LOCATION]", "[REGISTRY]", "[DEVICE]").toString();
    *   ByteString binaryData = ByteString.EMPTY;
@@ -2757,7 +2876,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   SendCommandToDeviceRequest request =
    *       SendCommandToDeviceRequest.newBuilder()
@@ -2779,16 +2898,23 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sends a command to the specified device. In order for a device to be able to receive commands,
-   * it must: 1) be connected to Cloud IoT Core using the MQTT protocol, and 2) be subscribed to the
-   * group of MQTT topics specified by /devices/{device-id}/commands/#. This subscription will
-   * receive commands at the top-level topic /devices/{device-id}/commands as well as commands for
-   * subfolders, like /devices/{device-id}/commands/subfolder. Note that subscribing to specific
-   * subfolders is not supported. If the command could not be delivered to the device, this method
-   * will return an error; in particular, if the device is not subscribed, this method will return
-   * FAILED_PRECONDITION. Otherwise, this method will return OK. If the subscription is QoS 1, at
-   * least once delivery will be guaranteed; for QoS 0, no acknowledgment will be expected from the
-   * device.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code sendCommandToDevice(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeviceManagerSettings}.
+   *
+   * <p>Sends a command to the specified device. In order for a device to be able to receive
+   * commands, it must: 1) be connected to Cloud IoT Core using the MQTT protocol, and 2) be
+   * subscribed to the group of MQTT topics specified by /devices/{device-id}/commands/#. This
+   * subscription will receive commands at the top-level topic /devices/{device-id}/commands as well
+   * as commands for subfolders, like /devices/{device-id}/commands/subfolder. Note that subscribing
+   * to specific subfolders is not supported. If the command could not be delivered to the device,
+   * this method will return an error; in particular, if the device is not subscribed, this method
+   * will return FAILED_PRECONDITION. Otherwise, this method will return OK. If the subscription is
+   * QoS 1, at least once delivery will be guaranteed; for QoS 0, no acknowledgment will be expected
+   * from the device.
    *
    * <p>Sample code:
    *
@@ -2797,7 +2923,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   SendCommandToDeviceRequest request =
    *       SendCommandToDeviceRequest.newBuilder()
@@ -2829,7 +2955,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   RegistryName parent = RegistryName.of("[PROJECT]", "[LOCATION]", "[REGISTRY]");
    *   String gatewayId = "gatewayId-1354641793";
@@ -2848,7 +2974,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BindDeviceToGatewayResponse bindDeviceToGateway(
-      RegistryName parent, String gatewayId, String deviceId) {
+      @Nullable RegistryName parent, String gatewayId, String deviceId) {
     BindDeviceToGatewayRequest request =
         BindDeviceToGatewayRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2869,7 +2995,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   String parent = RegistryName.of("[PROJECT]", "[LOCATION]", "[REGISTRY]").toString();
    *   String gatewayId = "gatewayId-1354641793";
@@ -2909,7 +3035,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   BindDeviceToGatewayRequest request =
    *       BindDeviceToGatewayRequest.newBuilder()
@@ -2930,7 +3056,14 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Associates the device with the gateway.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code bindDeviceToGateway(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeviceManagerSettings}.
+   *
+   * <p>Associates the device with the gateway.
    *
    * <p>Sample code:
    *
@@ -2939,7 +3072,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   BindDeviceToGatewayRequest request =
    *       BindDeviceToGatewayRequest.newBuilder()
@@ -2970,7 +3103,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   RegistryName parent = RegistryName.of("[PROJECT]", "[LOCATION]", "[REGISTRY]");
    *   String gatewayId = "gatewayId-1354641793";
@@ -2989,7 +3122,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final UnbindDeviceFromGatewayResponse unbindDeviceFromGateway(
-      RegistryName parent, String gatewayId, String deviceId) {
+      @Nullable RegistryName parent, String gatewayId, String deviceId) {
     UnbindDeviceFromGatewayRequest request =
         UnbindDeviceFromGatewayRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3010,7 +3143,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   String parent = RegistryName.of("[PROJECT]", "[LOCATION]", "[REGISTRY]").toString();
    *   String gatewayId = "gatewayId-1354641793";
@@ -3050,7 +3183,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   UnbindDeviceFromGatewayRequest request =
    *       UnbindDeviceFromGatewayRequest.newBuilder()
@@ -3073,7 +3206,14 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the association between the device and the gateway.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code unbindDeviceFromGateway(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeviceManagerSettings}.
+   *
+   * <p>Deletes the association between the device and the gateway.
    *
    * <p>Sample code:
    *
@@ -3082,7 +3222,7 @@ public class DeviceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManagerClient deviceManagerClient = DeviceManagerClient.create()) {
    *   UnbindDeviceFromGatewayRequest request =
    *       UnbindDeviceFromGatewayRequest.newBuilder()
@@ -3165,9 +3305,10 @@ public class DeviceManagerClient implements BackgroundResource {
           ListDeviceRegistriesPage> {
 
     private ListDeviceRegistriesPage(
-        PageContext<ListDeviceRegistriesRequest, ListDeviceRegistriesResponse, DeviceRegistry>
+        @Nullable
+            PageContext<ListDeviceRegistriesRequest, ListDeviceRegistriesResponse, DeviceRegistry>
             context,
-        ListDeviceRegistriesResponse response) {
+        @Nullable ListDeviceRegistriesResponse response) {
       super(context, response);
     }
 
@@ -3177,15 +3318,17 @@ public class DeviceManagerClient implements BackgroundResource {
 
     @Override
     protected ListDeviceRegistriesPage createPage(
-        PageContext<ListDeviceRegistriesRequest, ListDeviceRegistriesResponse, DeviceRegistry>
+        @Nullable
+            PageContext<ListDeviceRegistriesRequest, ListDeviceRegistriesResponse, DeviceRegistry>
             context,
-        ListDeviceRegistriesResponse response) {
+        @Nullable ListDeviceRegistriesResponse response) {
       return new ListDeviceRegistriesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDeviceRegistriesPage> createPageAsync(
-        PageContext<ListDeviceRegistriesRequest, ListDeviceRegistriesResponse, DeviceRegistry>
+        @Nullable
+            PageContext<ListDeviceRegistriesRequest, ListDeviceRegistriesResponse, DeviceRegistry>
             context,
         ApiFuture<ListDeviceRegistriesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -3201,7 +3344,7 @@ public class DeviceManagerClient implements BackgroundResource {
           ListDeviceRegistriesFixedSizeCollection> {
 
     private ListDeviceRegistriesFixedSizeCollection(
-        List<ListDeviceRegistriesPage> pages, int collectionSize) {
+        @Nullable List<ListDeviceRegistriesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -3211,7 +3354,7 @@ public class DeviceManagerClient implements BackgroundResource {
 
     @Override
     protected ListDeviceRegistriesFixedSizeCollection createCollection(
-        List<ListDeviceRegistriesPage> pages, int collectionSize) {
+        @Nullable List<ListDeviceRegistriesPage> pages, int collectionSize) {
       return new ListDeviceRegistriesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -3242,8 +3385,8 @@ public class DeviceManagerClient implements BackgroundResource {
       extends AbstractPage<ListDevicesRequest, ListDevicesResponse, Device, ListDevicesPage> {
 
     private ListDevicesPage(
-        PageContext<ListDevicesRequest, ListDevicesResponse, Device> context,
-        ListDevicesResponse response) {
+        @Nullable PageContext<ListDevicesRequest, ListDevicesResponse, Device> context,
+        @Nullable ListDevicesResponse response) {
       super(context, response);
     }
 
@@ -3253,14 +3396,14 @@ public class DeviceManagerClient implements BackgroundResource {
 
     @Override
     protected ListDevicesPage createPage(
-        PageContext<ListDevicesRequest, ListDevicesResponse, Device> context,
-        ListDevicesResponse response) {
+        @Nullable PageContext<ListDevicesRequest, ListDevicesResponse, Device> context,
+        @Nullable ListDevicesResponse response) {
       return new ListDevicesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDevicesPage> createPageAsync(
-        PageContext<ListDevicesRequest, ListDevicesResponse, Device> context,
+        @Nullable PageContext<ListDevicesRequest, ListDevicesResponse, Device> context,
         ApiFuture<ListDevicesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -3274,7 +3417,8 @@ public class DeviceManagerClient implements BackgroundResource {
           ListDevicesPage,
           ListDevicesFixedSizeCollection> {
 
-    private ListDevicesFixedSizeCollection(List<ListDevicesPage> pages, int collectionSize) {
+    private ListDevicesFixedSizeCollection(
+        @Nullable List<ListDevicesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -3284,7 +3428,7 @@ public class DeviceManagerClient implements BackgroundResource {
 
     @Override
     protected ListDevicesFixedSizeCollection createCollection(
-        List<ListDevicesPage> pages, int collectionSize) {
+        @Nullable List<ListDevicesPage> pages, int collectionSize) {
       return new ListDevicesFixedSizeCollection(pages, collectionSize);
     }
   }

@@ -16,12 +16,14 @@
 
 package com.google.cloud.pubsub.v1;
 
+import static org.awaitility.Awaitility.await;
 import static org.junit.Assert.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.Mockito.*;
 
 import com.google.api.core.ApiFutures;
+import com.google.api.core.ApiService;
 import com.google.api.core.SettableApiFuture;
 import com.google.api.gax.batching.FlowControlSettings;
 import com.google.api.gax.batching.FlowController;
@@ -33,9 +35,11 @@ import com.google.api.gax.rpc.ClientStream;
 import com.google.api.gax.rpc.ResponseObserver;
 import com.google.api.gax.rpc.StatusCode;
 import com.google.api.gax.rpc.StreamController;
+import com.google.api.gax.rpc.UnaryCallable;
 import com.google.cloud.pubsub.v1.stub.SubscriberStub;
 import com.google.common.collect.Lists;
 import com.google.protobuf.Any;
+import com.google.protobuf.Empty;
 import com.google.pubsub.v1.AcknowledgeRequest;
 import com.google.pubsub.v1.ModifyAckDeadlineRequest;
 import com.google.pubsub.v1.StreamingPullRequest;
@@ -66,6 +70,9 @@ public class StreamingSubscriberConnectionTest {
   private FakeScheduledExecutorService executor;
   private FakeClock clock;
   private SubscriberStub mockSubscriberStub;
+  private BidiStreamingCallable<StreamingPullRequest, StreamingPullResponse> mockStreamingCallable;
+  private UnaryCallable<AcknowledgeRequest, Empty> mockAcknowledgeCallable;
+  private UnaryCallable<ModifyAckDeadlineRequest, Empty> mockModifyAckDeadlineCallable;
 
   private static final String MOCK_SUBSCRIPTION_NAME =
       "projects/MOCK-PROJECT/subscriptions/MOCK-SUBSCRIPTION";
@@ -99,14 +106,28 @@ public class StreamingSubscriberConnectionTest {
   private static final Duration MAX_ACK_EXTENSION_PERIOD = Duration.ofMinutes(60);
 
   @Before
-  public void setUp() {
+  public void setUp() throws Exception {
     systemExecutor = new FakeScheduledExecutorService();
     executor = new FakeScheduledExecutorService();
     clock = systemExecutor.getClock();
-    mockSubscriberStub =
-        mock(
-            SubscriberStub.class,
-            withSettings().withoutAnnotations().defaultAnswer(RETURNS_DEEP_STUBS));
+
+    mockStreamingCallable = mock(BidiStreamingCallable.class, withSettings().withoutAnnotations());
+    mockAcknowledgeCallable = mock(UnaryCallable.class, withSettings().withoutAnnotations());
+    mockModifyAckDeadlineCallable = mock(UnaryCallable.class, withSettings().withoutAnnotations());
+
+    mockSubscriberStub = mock(SubscriberStub.class, withSettings().withoutAnnotations());
+    when(mockSubscriberStub.streamingPullCallable()).thenReturn(mockStreamingCallable);
+    when(mockSubscriberStub.acknowledgeCallable()).thenReturn(mockAcknowledgeCallable);
+    when(mockSubscriberStub.modifyAckDeadlineCallable()).thenReturn(mockModifyAckDeadlineCallable);
+
+    ClientStream<StreamingPullRequest> defaultMockClientStream =
+        mock(ClientStream.class, withSettings().withoutAnnotations());
+    when(mockStreamingCallable.splitCall(any(), any())).thenReturn(defaultMockClientStream);
+
+    when(mockAcknowledgeCallable.futureCall(any()))
+        .thenAnswer(invocation -> SettableApiFuture.create());
+    when(mockModifyAckDeadlineCallable.futureCall(any()))
+        .thenAnswer(invocation -> SettableApiFuture.create());
   }
 
   @After
@@ -151,7 +172,7 @@ public class StreamingSubscriberConnectionTest {
         .thenReturn(ackFuture);
 
     SubscriberShutdownSettings shutdownSettings =
-        SubscriberShutdownSettings.newBuilder().setTimeout(Duration.ofSeconds(2)).build();
+        SubscriberShutdownSettings.newBuilder().setTimeout(Duration.ofMillis(500)).build();
     StreamingSubscriberConnection.Builder builder =
         StreamingSubscriberConnection.newBuilder(
             mock(MessageReceiverWithAckResponse.class, withSettings().withoutAnnotations()));
@@ -174,25 +195,30 @@ public class StreamingSubscriberConnectionTest {
             });
     t.start();
 
-    Thread t2 =
-        new Thread(
-            () -> {
-              try {
-                streamingSubscriberConnection.awaitTerminated(1, TimeUnit.SECONDS);
-                fail("Should have timed out");
-              } catch (TimeoutException e) {
-                // expected
-              }
-            });
-    t2.start();
-    t2.join();
+    // Wait until the stop thread is blocked in tryWait (waiting for pending operations).
+    await()
+        .atMost(Duration.ofSeconds(5))
+        .pollInterval(Duration.ofMillis(10))
+        .until(() -> t.getState() == Thread.State.TIMED_WAITING);
+
+    // Connection should be in STOPPING state, not TERMINATED yet.
+    assertEquals(ApiService.State.STOPPING, streamingSubscriberConnection.state());
+
+    // Verify awaitTerminated times out since the shutdown timeout has not elapsed yet.
+    try {
+      streamingSubscriberConnection.awaitTerminated(10, TimeUnit.MILLISECONDS);
+      fail("Should have timed out");
+    } catch (TimeoutException e) {
+      // expected
+    }
 
     // Advance the clock past the shutdown timeout.
-    clock.advance(3, TimeUnit.SECONDS);
-    t.join();
+    clock.advance(1, TimeUnit.SECONDS);
+    t.join(5000);
+    assertFalse("Stop thread should have finished", t.isAlive());
 
     // Now it should terminate.
-    streamingSubscriberConnection.awaitTerminated();
+    streamingSubscriberConnection.awaitTerminated(5, TimeUnit.SECONDS);
     assertFalse(streamingSubscriberConnection.isRunning());
     assertFalse(messageFuture.isDone());
   }
@@ -391,12 +417,9 @@ public class StreamingSubscriberConnectionTest {
     systemExecutor.advanceTime(Duration.ofSeconds(200));
 
     // Assert expected behavior
-    verify(mockSubscriberStub.modifyAckDeadlineCallable(), times(1))
-        .futureCall(modifyAckDeadlineRequestNack);
-    verify(mockSubscriberStub.modifyAckDeadlineCallable(), times(1))
-        .futureCall(modifyAckDeadlineRequestInitial);
-    verify(mockSubscriberStub.modifyAckDeadlineCallable(), times(1))
-        .futureCall(modifyAckDeadlineRequestRetry);
+    verify(mockModifyAckDeadlineCallable, times(1)).futureCall(modifyAckDeadlineRequestNack);
+    verify(mockModifyAckDeadlineCallable, times(1)).futureCall(modifyAckDeadlineRequestInitial);
+    verify(mockModifyAckDeadlineCallable, times(1)).futureCall(modifyAckDeadlineRequestRetry);
     verify(mockSubscriberStub, never()).acknowledgeCallable();
 
     try {
@@ -511,9 +534,8 @@ public class StreamingSubscriberConnectionTest {
     systemExecutor.advanceTime(Duration.ofMillis(200));
 
     // Assert expected behavior;
-    verify(mockSubscriberStub.acknowledgeCallable(), times(1))
-        .futureCall(acknowledgeRequestInitial);
-    verify(mockSubscriberStub.acknowledgeCallable(), times(1))
+    verify(mockAcknowledgeCallable, times(1)).futureCall(acknowledgeRequestInitial);
+    verify(mockAcknowledgeCallable, times(1))
         .futureCall(
             argThat(new CustomArgumentMatchers.AcknowledgeRequestMatcher(acknowledgeRequestRetry)));
     verify(mockSubscriberStub, never()).modifyAckDeadlineCallable();
@@ -577,7 +599,7 @@ public class StreamingSubscriberConnectionTest {
     systemExecutor.advanceTime(Duration.ofMillis(200));
 
     // Assert expected behavior;
-    verify(mockSubscriberStub.acknowledgeCallable(), times(2)).futureCall(acknowledgeRequest);
+    verify(mockAcknowledgeCallable, times(2)).futureCall(acknowledgeRequest);
     verify(mockSubscriberStub, never()).modifyAckDeadlineCallable();
 
     try {
@@ -677,8 +699,7 @@ public class StreamingSubscriberConnectionTest {
               .setSubscription(MOCK_SUBSCRIPTION_NAME)
               .addAllAckIds(mockAckIdsInRequest)
               .build();
-      verify(mockSubscriberStub.acknowledgeCallable(), times(1))
-          .futureCall(expectedAcknowledgeRequest);
+      verify(mockAcknowledgeCallable, times(1)).futureCall(expectedAcknowledgeRequest);
 
       ModifyAckDeadlineRequest expectedModifyAckDeadlineRequest =
           ModifyAckDeadlineRequest.newBuilder()
@@ -686,18 +707,14 @@ public class StreamingSubscriberConnectionTest {
               .addAllAckIds(mockAckIdsInRequest)
               .setAckDeadlineSeconds(MOCK_ACK_EXTENSION_DEFAULT_SECONDS)
               .build();
-      verify(mockSubscriberStub.modifyAckDeadlineCallable(), times(1))
-          .futureCall(expectedModifyAckDeadlineRequest);
+      verify(mockModifyAckDeadlineCallable, times(1)).futureCall(expectedModifyAckDeadlineRequest);
     }
   }
 
   @Test
   public void testClientPinger_pingSent() {
-    BidiStreamingCallable<StreamingPullRequest, StreamingPullResponse> mockStreamingCallable =
-        mock(BidiStreamingCallable.class, withSettings().withoutAnnotations());
     ClientStream<StreamingPullRequest> mockClientStream =
         mock(ClientStream.class, withSettings().withoutAnnotations());
-    when(mockSubscriberStub.streamingPullCallable()).thenReturn(mockStreamingCallable);
     when(mockStreamingCallable.splitCall(any(ResponseObserver.class), any()))
         .thenReturn(mockClientStream);
 
@@ -736,12 +753,9 @@ public class StreamingSubscriberConnectionTest {
   }
 
   @Test
-  public void testClientPinger_pingsNotSentWhenDisabled() {
-    BidiStreamingCallable<StreamingPullRequest, StreamingPullResponse> mockStreamingCallable =
-        mock(BidiStreamingCallable.class, withSettings().withoutAnnotations());
+  public void testClientPinger_pingsNotSentWhenDisabled() throws TimeoutException {
     ClientStream<StreamingPullRequest> mockClientStream =
         mock(ClientStream.class, withSettings().withoutAnnotations());
-    when(mockSubscriberStub.streamingPullCallable()).thenReturn(mockStreamingCallable);
     when(mockStreamingCallable.splitCall(any(ResponseObserver.class), any()))
         .thenReturn(mockClientStream);
 
@@ -759,17 +773,17 @@ public class StreamingSubscriberConnectionTest {
     systemExecutor.advanceTime(CLIENT_PING_INTERVAL);
 
     verify(mockClientStream, times(1)).send(any(StreamingPullRequest.class));
+
+    streamingSubscriberConnection.stopAsync();
+    streamingSubscriberConnection.awaitTerminated(5, TimeUnit.SECONDS);
   }
 
   @Test
-  public void testServerMonitor_timesOut() {
-    BidiStreamingCallable<StreamingPullRequest, StreamingPullResponse> mockStreamingCallable =
-        mock(BidiStreamingCallable.class, withSettings().withoutAnnotations());
+  public void testServerMonitor_timesOut() throws TimeoutException {
     ClientStream<StreamingPullRequest> mockClientStream =
         mock(ClientStream.class, withSettings().withoutAnnotations());
     ArgumentCaptor<ResponseObserver<StreamingPullResponse>> observerCaptor =
         ArgumentCaptor.forClass(ResponseObserver.class);
-    when(mockSubscriberStub.streamingPullCallable()).thenReturn(mockStreamingCallable);
     when(mockStreamingCallable.splitCall(observerCaptor.capture(), any()))
         .thenReturn(mockClientStream);
 
@@ -809,17 +823,17 @@ public class StreamingSubscriberConnectionTest {
     StatusException exception = (StatusException) exceptionCaptor.getValue();
     assertEquals(Code.UNAVAILABLE, exception.getStatus().getCode());
     assertEquals("Keepalive timeout with server", exception.getStatus().getDescription());
+
+    streamingSubscriberConnection.stopAsync();
+    streamingSubscriberConnection.awaitTerminated(5, TimeUnit.SECONDS);
   }
 
   @Test
-  public void testServerMonitor_doesNotTimeOutIfResponseReceived() {
-    BidiStreamingCallable<StreamingPullRequest, StreamingPullResponse> mockStreamingCallable =
-        mock(BidiStreamingCallable.class, withSettings().withoutAnnotations());
+  public void testServerMonitor_doesNotTimeOutIfResponseReceived() throws TimeoutException {
     ClientStream<StreamingPullRequest> mockClientStream =
         mock(ClientStream.class, withSettings().withoutAnnotations());
     ArgumentCaptor<ResponseObserver<StreamingPullResponse>> observerCaptor =
         ArgumentCaptor.forClass(ResponseObserver.class);
-    when(mockSubscriberStub.streamingPullCallable()).thenReturn(mockStreamingCallable);
     when(mockStreamingCallable.splitCall(observerCaptor.capture(), any()))
         .thenReturn(mockClientStream);
 
@@ -844,6 +858,9 @@ public class StreamingSubscriberConnectionTest {
     observer.onResponse(StreamingPullResponse.getDefaultInstance());
 
     verify(mockClientStream, never()).closeSendWithError(any(Exception.class));
+
+    streamingSubscriberConnection.stopAsync();
+    streamingSubscriberConnection.awaitTerminated(5, TimeUnit.SECONDS);
   }
 
   private StreamingSubscriberConnection getStreamingSubscriberConnection(

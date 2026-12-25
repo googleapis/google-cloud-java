@@ -39,6 +39,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -53,7 +54,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
  *   PolicyBindingName name =
  *       PolicyBindingName.ofProjectLocationPolicyBindingName(
@@ -74,13 +75,13 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> CreatePolicyBinding</td>
- *      <td><p> Creates a policy binding and returns a long-running operation. Callers will need the IAM permissions on both the policy and target. Once the binding is created, the policy is applied to the target.</td>
+ *      <td><p> Creates a policy binding and returns a long-running operation. Callers will need the IAM permissions on both the policy and target. After the binding is created, the policy is applied to the target.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
  *           <li><p> createPolicyBindingAsync(CreatePolicyBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createPolicyBindingAsync(FolderLocationName parent, PolicyBinding policyBinding, String policyBindingId)
  *           <li><p> createPolicyBindingAsync(LocationName parent, PolicyBinding policyBinding, String policyBindingId)
@@ -115,13 +116,13 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> UpdatePolicyBinding</td>
- *      <td><p> Updates a policy binding and returns a long-running operation. Callers will need the IAM permissions on the policy and target in the binding to update, and the IAM permission to remove the existing policy from the binding. Target is immutable and cannot be updated. Once the binding is updated, the new policy is applied to the target.</td>
+ *      <td><p> Updates a policy binding and returns a long-running operation. Callers will need the IAM permissions on the policy and target in the binding to update. Target and policy are immutable and cannot be updated.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
  *           <li><p> updatePolicyBindingAsync(UpdatePolicyBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updatePolicyBindingAsync(PolicyBinding policyBinding, FieldMask updateMask)
  *      </ul>
@@ -134,13 +135,13 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> DeletePolicyBinding</td>
- *      <td><p> Deletes a policy binding and returns a long-running operation. Callers will need the IAM permissions on both the policy and target. Once the binding is deleted, the policy no longer applies to the target.</td>
+ *      <td><p> Deletes a policy binding and returns a long-running operation. Callers will need the IAM permissions on both the policy and target. After the binding is deleted, the policy no longer applies to the target.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
  *           <li><p> deletePolicyBindingAsync(DeletePolicyBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deletePolicyBindingAsync(PolicyBindingName name)
  *           <li><p> deletePolicyBindingAsync(String name)
@@ -201,8 +202,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of PolicyBindingsSettings to
  * create(). For example:
@@ -214,12 +216,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * PolicyBindingsSettings policyBindingsSettings =
  *     PolicyBindingsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create(policyBindingsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * policyBindingsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -229,10 +234,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * PolicyBindingsSettings policyBindingsSettings =
  *     PolicyBindingsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create(policyBindingsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * policyBindingsClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -243,10 +251,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * PolicyBindingsSettings policyBindingsSettings =
  *     PolicyBindingsSettings.newHttpJsonBuilder().build();
  * PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create(policyBindingsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * policyBindingsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -254,7 +264,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class PolicyBindingsClient implements BackgroundResource {
-  private final PolicyBindingsSettings settings;
+  private final @Nullable PolicyBindingsSettings settings;
   private final PolicyBindingsStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -302,7 +312,7 @@ public class PolicyBindingsClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final PolicyBindingsSettings getSettings() {
+  public final @Nullable PolicyBindingsSettings getSettings() {
     return settings;
   }
 
@@ -330,8 +340,18 @@ public class PolicyBindingsClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates a policy binding and returns a long-running operation. Callers will need the IAM
-   * permissions on both the policy and target. Once the binding is created, the policy is applied
+   * permissions on both the policy and target. After the binding is created, the policy is applied
    * to the target.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -340,7 +360,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
    *   PolicyBinding policyBinding = PolicyBinding.newBuilder().build();
@@ -368,10 +388,9 @@ public class PolicyBindingsClient implements BackgroundResource {
    *     final component of the policy binding's resource name.
    *     <p>This value must start with a lowercase letter followed by up to 62 lowercase letters,
    *     numbers, hyphens, or dots. Pattern, /[a-z][a-z0-9-\\.]{2,62}/.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PolicyBinding, OperationMetadata> createPolicyBindingAsync(
-      FolderLocationName parent, PolicyBinding policyBinding, String policyBindingId) {
+      @Nullable FolderLocationName parent, PolicyBinding policyBinding, String policyBindingId) {
     CreatePolicyBindingRequest request =
         CreatePolicyBindingRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -384,8 +403,18 @@ public class PolicyBindingsClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates a policy binding and returns a long-running operation. Callers will need the IAM
-   * permissions on both the policy and target. Once the binding is created, the policy is applied
+   * permissions on both the policy and target. After the binding is created, the policy is applied
    * to the target.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -394,7 +423,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   PolicyBinding policyBinding = PolicyBinding.newBuilder().build();
@@ -422,10 +451,9 @@ public class PolicyBindingsClient implements BackgroundResource {
    *     final component of the policy binding's resource name.
    *     <p>This value must start with a lowercase letter followed by up to 62 lowercase letters,
    *     numbers, hyphens, or dots. Pattern, /[a-z][a-z0-9-\\.]{2,62}/.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PolicyBinding, OperationMetadata> createPolicyBindingAsync(
-      LocationName parent, PolicyBinding policyBinding, String policyBindingId) {
+      @Nullable LocationName parent, PolicyBinding policyBinding, String policyBindingId) {
     CreatePolicyBindingRequest request =
         CreatePolicyBindingRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -438,8 +466,18 @@ public class PolicyBindingsClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates a policy binding and returns a long-running operation. Callers will need the IAM
-   * permissions on both the policy and target. Once the binding is created, the policy is applied
+   * permissions on both the policy and target. After the binding is created, the policy is applied
    * to the target.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -448,7 +486,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   PolicyBinding policyBinding = PolicyBinding.newBuilder().build();
@@ -476,10 +514,11 @@ public class PolicyBindingsClient implements BackgroundResource {
    *     final component of the policy binding's resource name.
    *     <p>This value must start with a lowercase letter followed by up to 62 lowercase letters,
    *     numbers, hyphens, or dots. Pattern, /[a-z][a-z0-9-\\.]{2,62}/.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PolicyBinding, OperationMetadata> createPolicyBindingAsync(
-      OrganizationLocationName parent, PolicyBinding policyBinding, String policyBindingId) {
+      @Nullable OrganizationLocationName parent,
+      PolicyBinding policyBinding,
+      String policyBindingId) {
     CreatePolicyBindingRequest request =
         CreatePolicyBindingRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -492,8 +531,18 @@ public class PolicyBindingsClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates a policy binding and returns a long-running operation. Callers will need the IAM
-   * permissions on both the policy and target. Once the binding is created, the policy is applied
+   * permissions on both the policy and target. After the binding is created, the policy is applied
    * to the target.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -502,7 +551,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   PolicyBinding policyBinding = PolicyBinding.newBuilder().build();
@@ -530,7 +579,6 @@ public class PolicyBindingsClient implements BackgroundResource {
    *     final component of the policy binding's resource name.
    *     <p>This value must start with a lowercase letter followed by up to 62 lowercase letters,
    *     numbers, hyphens, or dots. Pattern, /[a-z][a-z0-9-\\.]{2,62}/.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PolicyBinding, OperationMetadata> createPolicyBindingAsync(
       String parent, PolicyBinding policyBinding, String policyBindingId) {
@@ -546,8 +594,18 @@ public class PolicyBindingsClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates a policy binding and returns a long-running operation. Callers will need the IAM
-   * permissions on both the policy and target. Once the binding is created, the policy is applied
+   * permissions on both the policy and target. After the binding is created, the policy is applied
    * to the target.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -556,7 +614,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   CreatePolicyBindingRequest request =
    *       CreatePolicyBindingRequest.newBuilder()
@@ -570,7 +628,6 @@ public class PolicyBindingsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PolicyBinding, OperationMetadata> createPolicyBindingAsync(
       CreatePolicyBindingRequest request) {
@@ -579,8 +636,17 @@ public class PolicyBindingsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a policy binding and returns a long-running operation. Callers will need the IAM
-   * permissions on both the policy and target. Once the binding is created, the policy is applied
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createPolicyBindingAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PolicyBindingsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a policy binding and returns a long-running operation. Callers will need the IAM
+   * permissions on both the policy and target. After the binding is created, the policy is applied
    * to the target.
    *
    * <p>Sample code:
@@ -590,7 +656,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   CreatePolicyBindingRequest request =
    *       CreatePolicyBindingRequest.newBuilder()
@@ -613,8 +679,16 @@ public class PolicyBindingsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a policy binding and returns a long-running operation. Callers will need the IAM
-   * permissions on both the policy and target. Once the binding is created, the policy is applied
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createPolicyBindingAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PolicyBindingsSettings}.
+   *
+   * <p>Creates a policy binding and returns a long-running operation. Callers will need the IAM
+   * permissions on both the policy and target. After the binding is created, the policy is applied
    * to the target.
    *
    * <p>Sample code:
@@ -624,7 +698,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   CreatePolicyBindingRequest request =
    *       CreatePolicyBindingRequest.newBuilder()
@@ -655,7 +729,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   PolicyBindingName name =
    *       PolicyBindingName.ofProjectLocationPolicyBindingName(
@@ -675,7 +749,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    *
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final PolicyBinding getPolicyBinding(PolicyBindingName name) {
+  public final PolicyBinding getPolicyBinding(@Nullable PolicyBindingName name) {
     GetPolicyBindingRequest request =
         GetPolicyBindingRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getPolicyBinding(request);
@@ -692,7 +766,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   String name =
    *       PolicyBindingName.ofOrganizationLocationPolicyBindingName(
@@ -729,7 +803,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   GetPolicyBindingRequest request =
    *       GetPolicyBindingRequest.newBuilder()
@@ -751,7 +825,14 @@ public class PolicyBindingsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a policy binding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPolicyBinding(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PolicyBindingsSettings}.
+   *
+   * <p>Gets a policy binding.
    *
    * <p>Sample code:
    *
@@ -760,7 +841,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   GetPolicyBindingRequest request =
    *       GetPolicyBindingRequest.newBuilder()
@@ -783,9 +864,18 @@ public class PolicyBindingsClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Updates a policy binding and returns a long-running operation. Callers will need the IAM
-   * permissions on the policy and target in the binding to update, and the IAM permission to remove
-   * the existing policy from the binding. Target is immutable and cannot be updated. Once the
-   * binding is updated, the new policy is applied to the target.
+   * permissions on the policy and target in the binding to update. Target and policy are immutable
+   * and cannot be updated.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -794,7 +884,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   PolicyBinding policyBinding = PolicyBinding.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -806,7 +896,6 @@ public class PolicyBindingsClient implements BackgroundResource {
    * @param policyBinding Required. The policy binding to update.
    *     <p>The policy binding's `name` field is used to identify the policy binding to update.
    * @param updateMask Optional. The list of fields to update
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PolicyBinding, OperationMetadata> updatePolicyBindingAsync(
       PolicyBinding policyBinding, FieldMask updateMask) {
@@ -821,9 +910,18 @@ public class PolicyBindingsClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Updates a policy binding and returns a long-running operation. Callers will need the IAM
-   * permissions on the policy and target in the binding to update, and the IAM permission to remove
-   * the existing policy from the binding. Target is immutable and cannot be updated. Once the
-   * binding is updated, the new policy is applied to the target.
+   * permissions on the policy and target in the binding to update. Target and policy are immutable
+   * and cannot be updated.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -832,7 +930,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   UpdatePolicyBindingRequest request =
    *       UpdatePolicyBindingRequest.newBuilder()
@@ -845,7 +943,6 @@ public class PolicyBindingsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PolicyBinding, OperationMetadata> updatePolicyBindingAsync(
       UpdatePolicyBindingRequest request) {
@@ -854,10 +951,18 @@ public class PolicyBindingsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a policy binding and returns a long-running operation. Callers will need the IAM
-   * permissions on the policy and target in the binding to update, and the IAM permission to remove
-   * the existing policy from the binding. Target is immutable and cannot be updated. Once the
-   * binding is updated, the new policy is applied to the target.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updatePolicyBindingAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PolicyBindingsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a policy binding and returns a long-running operation. Callers will need the IAM
+   * permissions on the policy and target in the binding to update. Target and policy are immutable
+   * and cannot be updated.
    *
    * <p>Sample code:
    *
@@ -866,7 +971,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   UpdatePolicyBindingRequest request =
    *       UpdatePolicyBindingRequest.newBuilder()
@@ -888,10 +993,17 @@ public class PolicyBindingsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a policy binding and returns a long-running operation. Callers will need the IAM
-   * permissions on the policy and target in the binding to update, and the IAM permission to remove
-   * the existing policy from the binding. Target is immutable and cannot be updated. Once the
-   * binding is updated, the new policy is applied to the target.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updatePolicyBindingAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PolicyBindingsSettings}.
+   *
+   * <p>Updates a policy binding and returns a long-running operation. Callers will need the IAM
+   * permissions on the policy and target in the binding to update. Target and policy are immutable
+   * and cannot be updated.
    *
    * <p>Sample code:
    *
@@ -900,7 +1012,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   UpdatePolicyBindingRequest request =
    *       UpdatePolicyBindingRequest.newBuilder()
@@ -922,8 +1034,18 @@ public class PolicyBindingsClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes a policy binding and returns a long-running operation. Callers will need the IAM
-   * permissions on both the policy and target. Once the binding is deleted, the policy no longer
+   * permissions on both the policy and target. After the binding is deleted, the policy no longer
    * applies to the target.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -932,7 +1054,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   PolicyBindingName name =
    *       PolicyBindingName.ofProjectLocationPolicyBindingName(
@@ -949,11 +1071,9 @@ public class PolicyBindingsClient implements BackgroundResource {
    *       <li>`folders/{folder_id}/locations/{location}/policyBindings/{policy_binding_id}`
    *       <li>`organizations/{organization_id}/locations/{location}/policyBindings/{policy_binding_id}`
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePolicyBindingAsync(
-      PolicyBindingName name) {
+      @Nullable PolicyBindingName name) {
     DeletePolicyBindingRequest request =
         DeletePolicyBindingRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -964,8 +1084,18 @@ public class PolicyBindingsClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes a policy binding and returns a long-running operation. Callers will need the IAM
-   * permissions on both the policy and target. Once the binding is deleted, the policy no longer
+   * permissions on both the policy and target. After the binding is deleted, the policy no longer
    * applies to the target.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -974,7 +1104,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   String name =
    *       PolicyBindingName.ofOrganizationLocationPolicyBindingName(
@@ -992,8 +1122,6 @@ public class PolicyBindingsClient implements BackgroundResource {
    *       <li>`folders/{folder_id}/locations/{location}/policyBindings/{policy_binding_id}`
    *       <li>`organizations/{organization_id}/locations/{location}/policyBindings/{policy_binding_id}`
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePolicyBindingAsync(String name) {
     DeletePolicyBindingRequest request =
@@ -1004,8 +1132,18 @@ public class PolicyBindingsClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes a policy binding and returns a long-running operation. Callers will need the IAM
-   * permissions on both the policy and target. Once the binding is deleted, the policy no longer
+   * permissions on both the policy and target. After the binding is deleted, the policy no longer
    * applies to the target.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1014,7 +1152,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   DeletePolicyBindingRequest request =
    *       DeletePolicyBindingRequest.newBuilder()
@@ -1030,7 +1168,6 @@ public class PolicyBindingsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePolicyBindingAsync(
       DeletePolicyBindingRequest request) {
@@ -1039,8 +1176,17 @@ public class PolicyBindingsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a policy binding and returns a long-running operation. Callers will need the IAM
-   * permissions on both the policy and target. Once the binding is deleted, the policy no longer
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deletePolicyBindingAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PolicyBindingsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a policy binding and returns a long-running operation. Callers will need the IAM
+   * permissions on both the policy and target. After the binding is deleted, the policy no longer
    * applies to the target.
    *
    * <p>Sample code:
@@ -1050,7 +1196,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   DeletePolicyBindingRequest request =
    *       DeletePolicyBindingRequest.newBuilder()
@@ -1075,8 +1221,16 @@ public class PolicyBindingsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a policy binding and returns a long-running operation. Callers will need the IAM
-   * permissions on both the policy and target. Once the binding is deleted, the policy no longer
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deletePolicyBindingAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PolicyBindingsSettings}.
+   *
+   * <p>Deletes a policy binding and returns a long-running operation. Callers will need the IAM
+   * permissions on both the policy and target. After the binding is deleted, the policy no longer
    * applies to the target.
    *
    * <p>Sample code:
@@ -1086,7 +1240,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   DeletePolicyBindingRequest request =
    *       DeletePolicyBindingRequest.newBuilder()
@@ -1119,7 +1273,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
    *   for (PolicyBinding element : policyBindingsClient.listPolicyBindings(parent).iterateAll()) {
@@ -1139,7 +1293,8 @@ public class PolicyBindingsClient implements BackgroundResource {
    *
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListPolicyBindingsPagedResponse listPolicyBindings(FolderLocationName parent) {
+  public final ListPolicyBindingsPagedResponse listPolicyBindings(
+      @Nullable FolderLocationName parent) {
     ListPolicyBindingsRequest request =
         ListPolicyBindingsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1158,7 +1313,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (PolicyBinding element : policyBindingsClient.listPolicyBindings(parent).iterateAll()) {
@@ -1178,7 +1333,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    *
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListPolicyBindingsPagedResponse listPolicyBindings(LocationName parent) {
+  public final ListPolicyBindingsPagedResponse listPolicyBindings(@Nullable LocationName parent) {
     ListPolicyBindingsRequest request =
         ListPolicyBindingsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1197,7 +1352,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   for (PolicyBinding element : policyBindingsClient.listPolicyBindings(parent).iterateAll()) {
@@ -1217,7 +1372,8 @@ public class PolicyBindingsClient implements BackgroundResource {
    *
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListPolicyBindingsPagedResponse listPolicyBindings(OrganizationLocationName parent) {
+  public final ListPolicyBindingsPagedResponse listPolicyBindings(
+      @Nullable OrganizationLocationName parent) {
     ListPolicyBindingsRequest request =
         ListPolicyBindingsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1236,7 +1392,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   for (PolicyBinding element : policyBindingsClient.listPolicyBindings(parent).iterateAll()) {
@@ -1273,7 +1429,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   ListPolicyBindingsRequest request =
    *       ListPolicyBindingsRequest.newBuilder()
@@ -1307,7 +1463,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   ListPolicyBindingsRequest request =
    *       ListPolicyBindingsRequest.newBuilder()
@@ -1332,7 +1488,14 @@ public class PolicyBindingsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists policy bindings.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPolicyBindings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PolicyBindingsSettings}.
+   *
+   * <p>Lists policy bindings.
    *
    * <p>Sample code:
    *
@@ -1341,7 +1504,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   ListPolicyBindingsRequest request =
    *       ListPolicyBindingsRequest.newBuilder()
@@ -1382,7 +1545,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
    *   String target = "target-880905839";
@@ -1417,7 +1580,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SearchTargetPolicyBindingsPagedResponse searchTargetPolicyBindings(
-      FolderLocationName parent, String target) {
+      @Nullable FolderLocationName parent, String target) {
     SearchTargetPolicyBindingsRequest request =
         SearchTargetPolicyBindingsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1437,7 +1600,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   String target = "target-880905839";
@@ -1472,7 +1635,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SearchTargetPolicyBindingsPagedResponse searchTargetPolicyBindings(
-      LocationName parent, String target) {
+      @Nullable LocationName parent, String target) {
     SearchTargetPolicyBindingsRequest request =
         SearchTargetPolicyBindingsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1492,7 +1655,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   String target = "target-880905839";
@@ -1527,7 +1690,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SearchTargetPolicyBindingsPagedResponse searchTargetPolicyBindings(
-      OrganizationLocationName parent, String target) {
+      @Nullable OrganizationLocationName parent, String target) {
     SearchTargetPolicyBindingsRequest request =
         SearchTargetPolicyBindingsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1547,7 +1710,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   String target = "target-880905839";
@@ -1599,7 +1762,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   SearchTargetPolicyBindingsRequest request =
    *       SearchTargetPolicyBindingsRequest.newBuilder()
@@ -1607,6 +1770,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    *           .setPageSize(883849137)
    *           .setPageToken("pageToken873572522")
    *           .setParent(OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString())
+   *           .setFilter("filter-1274492040")
    *           .build();
    *   for (PolicyBinding element :
    *       policyBindingsClient.searchTargetPolicyBindings(request).iterateAll()) {
@@ -1634,7 +1798,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   SearchTargetPolicyBindingsRequest request =
    *       SearchTargetPolicyBindingsRequest.newBuilder()
@@ -1642,6 +1806,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    *           .setPageSize(883849137)
    *           .setPageToken("pageToken873572522")
    *           .setParent(OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString())
+   *           .setFilter("filter-1274492040")
    *           .build();
    *   ApiFuture<PolicyBinding> future =
    *       policyBindingsClient.searchTargetPolicyBindingsPagedCallable().futureCall(request);
@@ -1660,7 +1825,15 @@ public class PolicyBindingsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Search policy bindings by target. Returns all policy binding objects bound directly to target.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchTargetPolicyBindings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PolicyBindingsSettings}.
+   *
+   * <p>Search policy bindings by target. Returns all policy binding objects bound directly to
+   * target.
    *
    * <p>Sample code:
    *
@@ -1669,7 +1842,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBindingsClient policyBindingsClient = PolicyBindingsClient.create()) {
    *   SearchTargetPolicyBindingsRequest request =
    *       SearchTargetPolicyBindingsRequest.newBuilder()
@@ -1677,6 +1850,7 @@ public class PolicyBindingsClient implements BackgroundResource {
    *           .setPageSize(883849137)
    *           .setPageToken("pageToken873572522")
    *           .setParent(OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString())
+   *           .setFilter("filter-1274492040")
    *           .build();
    *   while (true) {
    *     SearchTargetPolicyBindingsResponse response =
@@ -1761,8 +1935,9 @@ public class PolicyBindingsClient implements BackgroundResource {
           ListPolicyBindingsPage> {
 
     private ListPolicyBindingsPage(
-        PageContext<ListPolicyBindingsRequest, ListPolicyBindingsResponse, PolicyBinding> context,
-        ListPolicyBindingsResponse response) {
+        @Nullable PageContext<ListPolicyBindingsRequest, ListPolicyBindingsResponse, PolicyBinding>
+            context,
+        @Nullable ListPolicyBindingsResponse response) {
       super(context, response);
     }
 
@@ -1772,14 +1947,16 @@ public class PolicyBindingsClient implements BackgroundResource {
 
     @Override
     protected ListPolicyBindingsPage createPage(
-        PageContext<ListPolicyBindingsRequest, ListPolicyBindingsResponse, PolicyBinding> context,
-        ListPolicyBindingsResponse response) {
+        @Nullable PageContext<ListPolicyBindingsRequest, ListPolicyBindingsResponse, PolicyBinding>
+            context,
+        @Nullable ListPolicyBindingsResponse response) {
       return new ListPolicyBindingsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPolicyBindingsPage> createPageAsync(
-        PageContext<ListPolicyBindingsRequest, ListPolicyBindingsResponse, PolicyBinding> context,
+        @Nullable PageContext<ListPolicyBindingsRequest, ListPolicyBindingsResponse, PolicyBinding>
+            context,
         ApiFuture<ListPolicyBindingsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1794,7 +1971,7 @@ public class PolicyBindingsClient implements BackgroundResource {
           ListPolicyBindingsFixedSizeCollection> {
 
     private ListPolicyBindingsFixedSizeCollection(
-        List<ListPolicyBindingsPage> pages, int collectionSize) {
+        @Nullable List<ListPolicyBindingsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1804,7 +1981,7 @@ public class PolicyBindingsClient implements BackgroundResource {
 
     @Override
     protected ListPolicyBindingsFixedSizeCollection createCollection(
-        List<ListPolicyBindingsPage> pages, int collectionSize) {
+        @Nullable List<ListPolicyBindingsPage> pages, int collectionSize) {
       return new ListPolicyBindingsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1845,12 +2022,13 @@ public class PolicyBindingsClient implements BackgroundResource {
           SearchTargetPolicyBindingsPage> {
 
     private SearchTargetPolicyBindingsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 SearchTargetPolicyBindingsRequest,
                 SearchTargetPolicyBindingsResponse,
                 PolicyBinding>
             context,
-        SearchTargetPolicyBindingsResponse response) {
+        @Nullable SearchTargetPolicyBindingsResponse response) {
       super(context, response);
     }
 
@@ -1860,18 +2038,20 @@ public class PolicyBindingsClient implements BackgroundResource {
 
     @Override
     protected SearchTargetPolicyBindingsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 SearchTargetPolicyBindingsRequest,
                 SearchTargetPolicyBindingsResponse,
                 PolicyBinding>
             context,
-        SearchTargetPolicyBindingsResponse response) {
+        @Nullable SearchTargetPolicyBindingsResponse response) {
       return new SearchTargetPolicyBindingsPage(context, response);
     }
 
     @Override
     public ApiFuture<SearchTargetPolicyBindingsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 SearchTargetPolicyBindingsRequest,
                 SearchTargetPolicyBindingsResponse,
                 PolicyBinding>
@@ -1890,7 +2070,7 @@ public class PolicyBindingsClient implements BackgroundResource {
           SearchTargetPolicyBindingsFixedSizeCollection> {
 
     private SearchTargetPolicyBindingsFixedSizeCollection(
-        List<SearchTargetPolicyBindingsPage> pages, int collectionSize) {
+        @Nullable List<SearchTargetPolicyBindingsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1900,7 +2080,7 @@ public class PolicyBindingsClient implements BackgroundResource {
 
     @Override
     protected SearchTargetPolicyBindingsFixedSizeCollection createCollection(
-        List<SearchTargetPolicyBindingsPage> pages, int collectionSize) {
+        @Nullable List<SearchTargetPolicyBindingsPage> pages, int collectionSize) {
       return new SearchTargetPolicyBindingsFixedSizeCollection(pages, collectionSize);
     }
   }

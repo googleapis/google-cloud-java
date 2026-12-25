@@ -12,5 +12,5 @@
   "distribution_name": "com.google.shopping:google-shopping-css",
   "api_id": "css.googleapis.com",
   "library_type": "GAPIC_AUTO",
-  "requires_billing": true
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=826068\u0026template=1564577"
 }

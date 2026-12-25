@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -61,7 +62,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
  *   PolicyName name = PolicyName.ofProjectPolicyName("[PROJECT]", "[POLICY]");
  *   Policy response = orgPolicyClient.getPolicy(name);
@@ -328,8 +329,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of OrgPolicySettings to create().
  * For example:
@@ -341,12 +343,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * OrgPolicySettings orgPolicySettings =
  *     OrgPolicySettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * OrgPolicyClient orgPolicyClient = OrgPolicyClient.create(orgPolicySettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * orgPolicyClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -356,10 +361,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * OrgPolicySettings orgPolicySettings =
  *     OrgPolicySettings.newBuilder().setEndpoint(myEndpoint).build();
  * OrgPolicyClient orgPolicyClient = OrgPolicyClient.create(orgPolicySettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * orgPolicyClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -370,9 +378,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * OrgPolicySettings orgPolicySettings = OrgPolicySettings.newHttpJsonBuilder().build();
  * OrgPolicyClient orgPolicyClient = OrgPolicyClient.create(orgPolicySettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * orgPolicyClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -380,7 +390,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class OrgPolicyClient implements BackgroundResource {
-  private final OrgPolicySettings settings;
+  private final @Nullable OrgPolicySettings settings;
   private final OrgPolicyStub stub;
 
   /** Constructs an instance of OrgPolicyClient with default settings. */
@@ -418,7 +428,7 @@ public class OrgPolicyClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final OrgPolicySettings getSettings() {
+  public final @Nullable OrgPolicySettings getSettings() {
     return settings;
   }
 
@@ -437,7 +447,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   FolderName parent = FolderName.of("[FOLDER]");
    *   for (Constraint element : orgPolicyClient.listConstraints(parent).iterateAll()) {
@@ -457,7 +467,7 @@ public class OrgPolicyClient implements BackgroundResource {
    *
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListConstraintsPagedResponse listConstraints(FolderName parent) {
+  public final ListConstraintsPagedResponse listConstraints(@Nullable FolderName parent) {
     ListConstraintsRequest request =
         ListConstraintsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -476,7 +486,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
    *   for (Constraint element : orgPolicyClient.listConstraints(parent).iterateAll()) {
@@ -496,7 +506,7 @@ public class OrgPolicyClient implements BackgroundResource {
    *
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListConstraintsPagedResponse listConstraints(OrganizationName parent) {
+  public final ListConstraintsPagedResponse listConstraints(@Nullable OrganizationName parent) {
     ListConstraintsRequest request =
         ListConstraintsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -515,7 +525,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   for (Constraint element : orgPolicyClient.listConstraints(parent).iterateAll()) {
@@ -535,7 +545,7 @@ public class OrgPolicyClient implements BackgroundResource {
    *
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListConstraintsPagedResponse listConstraints(ProjectName parent) {
+  public final ListConstraintsPagedResponse listConstraints(@Nullable ProjectName parent) {
     ListConstraintsRequest request =
         ListConstraintsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -554,7 +564,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   for (Constraint element : orgPolicyClient.listConstraints(parent).iterateAll()) {
@@ -590,7 +600,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   ListConstraintsRequest request =
    *       ListConstraintsRequest.newBuilder()
@@ -622,7 +632,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   ListConstraintsRequest request =
    *       ListConstraintsRequest.newBuilder()
@@ -646,7 +656,14 @@ public class OrgPolicyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists constraints that could be applied on the specified resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listConstraints(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrgPolicySettings}.
+   *
+   * <p>Lists constraints that could be applied on the specified resource.
    *
    * <p>Sample code:
    *
@@ -655,7 +672,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   ListConstraintsRequest request =
    *       ListConstraintsRequest.newBuilder()
@@ -694,7 +711,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   FolderName parent = FolderName.of("[FOLDER]");
    *   for (Policy element : orgPolicyClient.listPolicies(parent).iterateAll()) {
@@ -714,7 +731,7 @@ public class OrgPolicyClient implements BackgroundResource {
    *
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListPoliciesPagedResponse listPolicies(FolderName parent) {
+  public final ListPoliciesPagedResponse listPolicies(@Nullable FolderName parent) {
     ListPoliciesRequest request =
         ListPoliciesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -733,7 +750,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
    *   for (Policy element : orgPolicyClient.listPolicies(parent).iterateAll()) {
@@ -753,7 +770,7 @@ public class OrgPolicyClient implements BackgroundResource {
    *
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListPoliciesPagedResponse listPolicies(OrganizationName parent) {
+  public final ListPoliciesPagedResponse listPolicies(@Nullable OrganizationName parent) {
     ListPoliciesRequest request =
         ListPoliciesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -772,7 +789,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   for (Policy element : orgPolicyClient.listPolicies(parent).iterateAll()) {
@@ -792,7 +809,7 @@ public class OrgPolicyClient implements BackgroundResource {
    *
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListPoliciesPagedResponse listPolicies(ProjectName parent) {
+  public final ListPoliciesPagedResponse listPolicies(@Nullable ProjectName parent) {
     ListPoliciesRequest request =
         ListPoliciesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -811,7 +828,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   for (Policy element : orgPolicyClient.listPolicies(parent).iterateAll()) {
@@ -847,7 +864,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   ListPoliciesRequest request =
    *       ListPoliciesRequest.newBuilder()
@@ -879,7 +896,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   ListPoliciesRequest request =
    *       ListPoliciesRequest.newBuilder()
@@ -902,7 +919,14 @@ public class OrgPolicyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves all of the policies that exist on a particular resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPolicies(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrgPolicySettings}.
+   *
+   * <p>Retrieves all of the policies that exist on a particular resource.
    *
    * <p>Sample code:
    *
@@ -911,7 +935,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   ListPoliciesRequest request =
    *       ListPoliciesRequest.newBuilder()
@@ -952,7 +976,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   PolicyName name = PolicyName.ofProjectPolicyName("[PROJECT]", "[POLICY]");
    *   Policy response = orgPolicyClient.getPolicy(name);
@@ -963,7 +987,7 @@ public class OrgPolicyClient implements BackgroundResource {
    *     [Policy][google.cloud.orgpolicy.v2.Policy] for naming requirements.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Policy getPolicy(PolicyName name) {
+  public final Policy getPolicy(@Nullable PolicyName name) {
     GetPolicyRequest request =
         GetPolicyRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getPolicy(request);
@@ -983,7 +1007,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   String name = PolicyName.ofProjectPolicyName("[PROJECT]", "[POLICY]").toString();
    *   Policy response = orgPolicyClient.getPolicy(name);
@@ -1013,7 +1037,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   GetPolicyRequest request =
    *       GetPolicyRequest.newBuilder()
@@ -1032,7 +1056,13 @@ public class OrgPolicyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a policy on a resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OrgPolicySettings}.
+   *
+   * <p>Gets a policy on a resource.
    *
    * <p>If no policy is set on the resource, `NOT_FOUND` is returned. The `etag` value can be used
    * with `UpdatePolicy()` to update a policy during read-modify-write.
@@ -1044,7 +1074,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   GetPolicyRequest request =
    *       GetPolicyRequest.newBuilder()
@@ -1074,7 +1104,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   PolicyName name = PolicyName.ofProjectPolicyName("[PROJECT]", "[POLICY]");
    *   Policy response = orgPolicyClient.getEffectivePolicy(name);
@@ -1085,7 +1115,7 @@ public class OrgPolicyClient implements BackgroundResource {
    *     [Policy][google.cloud.orgpolicy.v2.Policy] for naming requirements.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Policy getEffectivePolicy(PolicyName name) {
+  public final Policy getEffectivePolicy(@Nullable PolicyName name) {
     GetEffectivePolicyRequest request =
         GetEffectivePolicyRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1107,7 +1137,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   String name = PolicyName.ofProjectPolicyName("[PROJECT]", "[POLICY]").toString();
    *   Policy response = orgPolicyClient.getEffectivePolicy(name);
@@ -1138,7 +1168,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   GetEffectivePolicyRequest request =
    *       GetEffectivePolicyRequest.newBuilder()
@@ -1157,10 +1187,17 @@ public class OrgPolicyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the effective policy on a resource. This is the result of merging policies in the resource
-   * hierarchy and evaluating conditions. The returned policy will not have an `etag` or `condition`
-   * set because it is an evaluated policy across multiple resources. Subtrees of Resource Manager
-   * resource hierarchy with 'under:' prefix will not be expanded.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getEffectivePolicy(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrgPolicySettings}.
+   *
+   * <p>Gets the effective policy on a resource. This is the result of merging policies in the
+   * resource hierarchy and evaluating conditions. The returned policy will not have an `etag` or
+   * `condition` set because it is an evaluated policy across multiple resources. Subtrees of
+   * Resource Manager resource hierarchy with 'under:' prefix will not be expanded.
    *
    * <p>Sample code:
    *
@@ -1169,7 +1206,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   GetEffectivePolicyRequest request =
    *       GetEffectivePolicyRequest.newBuilder()
@@ -1200,7 +1237,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   FolderName parent = FolderName.of("[FOLDER]");
    *   Policy policy = Policy.newBuilder().build();
@@ -1220,7 +1257,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * @param policy Required. Policy to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Policy createPolicy(FolderName parent, Policy policy) {
+  public final Policy createPolicy(@Nullable FolderName parent, Policy policy) {
     CreatePolicyRequest request =
         CreatePolicyRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1244,7 +1281,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
    *   Policy policy = Policy.newBuilder().build();
@@ -1264,7 +1301,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * @param policy Required. Policy to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Policy createPolicy(OrganizationName parent, Policy policy) {
+  public final Policy createPolicy(@Nullable OrganizationName parent, Policy policy) {
     CreatePolicyRequest request =
         CreatePolicyRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1288,7 +1325,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   Policy policy = Policy.newBuilder().build();
@@ -1308,7 +1345,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * @param policy Required. Policy to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Policy createPolicy(ProjectName parent, Policy policy) {
+  public final Policy createPolicy(@Nullable ProjectName parent, Policy policy) {
     CreatePolicyRequest request =
         CreatePolicyRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1332,7 +1369,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   Policy policy = Policy.newBuilder().build();
@@ -1373,7 +1410,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   CreatePolicyRequest request =
    *       CreatePolicyRequest.newBuilder()
@@ -1393,7 +1430,13 @@ public class OrgPolicyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OrgPolicySettings}.
+   *
+   * <p>Creates a policy.
    *
    * <p>Returns a `google.rpc.Status` with `google.rpc.Code.NOT_FOUND` if the constraint does not
    * exist. Returns a `google.rpc.Status` with `google.rpc.Code.ALREADY_EXISTS` if the policy
@@ -1406,7 +1449,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   CreatePolicyRequest request =
    *       CreatePolicyRequest.newBuilder()
@@ -1440,7 +1483,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   Policy policy = Policy.newBuilder().build();
    *   Policy response = orgPolicyClient.updatePolicy(policy);
@@ -1472,7 +1515,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   UpdatePolicyRequest request =
    *       UpdatePolicyRequest.newBuilder()
@@ -1492,7 +1535,13 @@ public class OrgPolicyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updatePolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OrgPolicySettings}.
+   *
+   * <p>Updates a policy.
    *
    * <p>Returns a `google.rpc.Status` with `google.rpc.Code.NOT_FOUND` if the constraint or the
    * policy do not exist. Returns a `google.rpc.Status` with `google.rpc.Code.ABORTED` if the etag
@@ -1507,7 +1556,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   UpdatePolicyRequest request =
    *       UpdatePolicyRequest.newBuilder()
@@ -1538,7 +1587,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   PolicyName name = PolicyName.ofProjectPolicyName("[PROJECT]", "[POLICY]");
    *   orgPolicyClient.deletePolicy(name);
@@ -1548,7 +1597,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * @param name Required. Name of the policy to delete. See the policy entry for naming rules.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deletePolicy(PolicyName name) {
+  public final void deletePolicy(@Nullable PolicyName name) {
     DeletePolicyRequest request =
         DeletePolicyRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deletePolicy(request);
@@ -1568,7 +1617,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   String name = PolicyName.ofProjectPolicyName("[PROJECT]", "[POLICY]").toString();
    *   orgPolicyClient.deletePolicy(name);
@@ -1597,7 +1646,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   DeletePolicyRequest request =
    *       DeletePolicyRequest.newBuilder()
@@ -1617,7 +1666,13 @@ public class OrgPolicyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deletePolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OrgPolicySettings}.
+   *
+   * <p>Deletes a policy.
    *
    * <p>Returns a `google.rpc.Status` with `google.rpc.Code.NOT_FOUND` if the constraint or
    * organization policy does not exist.
@@ -1629,7 +1684,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   DeletePolicyRequest request =
    *       DeletePolicyRequest.newBuilder()
@@ -1661,7 +1716,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
    *   CustomConstraint customConstraint = CustomConstraint.newBuilder().build();
@@ -1678,7 +1733,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final CustomConstraint createCustomConstraint(
-      OrganizationName parent, CustomConstraint customConstraint) {
+      @Nullable OrganizationName parent, CustomConstraint customConstraint) {
     CreateCustomConstraintRequest request =
         CreateCustomConstraintRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1702,7 +1757,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]").toString();
    *   CustomConstraint customConstraint = CustomConstraint.newBuilder().build();
@@ -1743,7 +1798,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   CreateCustomConstraintRequest request =
    *       CreateCustomConstraintRequest.newBuilder()
@@ -1763,7 +1818,14 @@ public class OrgPolicyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a custom constraint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createCustomConstraint(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrgPolicySettings}.
+   *
+   * <p>Creates a custom constraint.
    *
    * <p>Returns a `google.rpc.Status` with `google.rpc.Code.NOT_FOUND` if the organization does not
    * exist. Returns a `google.rpc.Status` with `google.rpc.Code.ALREADY_EXISTS` if the constraint
@@ -1776,7 +1838,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   CreateCustomConstraintRequest request =
    *       CreateCustomConstraintRequest.newBuilder()
@@ -1811,7 +1873,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   CustomConstraint customConstraint = CustomConstraint.newBuilder().build();
    *   CustomConstraint response = orgPolicyClient.updateCustomConstraint(customConstraint);
@@ -1843,7 +1905,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   UpdateCustomConstraintRequest request =
    *       UpdateCustomConstraintRequest.newBuilder()
@@ -1862,7 +1924,14 @@ public class OrgPolicyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a custom constraint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCustomConstraint(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrgPolicySettings}.
+   *
+   * <p>Updates a custom constraint.
    *
    * <p>Returns a `google.rpc.Status` with `google.rpc.Code.NOT_FOUND` if the constraint does not
    * exist.
@@ -1876,7 +1945,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   UpdateCustomConstraintRequest request =
    *       UpdateCustomConstraintRequest.newBuilder()
@@ -1908,7 +1977,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   CustomConstraintName name = CustomConstraintName.of("[ORGANIZATION]", "[CUSTOM_CONSTRAINT]");
    *   CustomConstraint response = orgPolicyClient.getCustomConstraint(name);
@@ -1919,7 +1988,7 @@ public class OrgPolicyClient implements BackgroundResource {
    *     constraint entry for naming requirements.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final CustomConstraint getCustomConstraint(CustomConstraintName name) {
+  public final CustomConstraint getCustomConstraint(@Nullable CustomConstraintName name) {
     GetCustomConstraintRequest request =
         GetCustomConstraintRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1941,7 +2010,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   String name = CustomConstraintName.of("[ORGANIZATION]", "[CUSTOM_CONSTRAINT]").toString();
    *   CustomConstraint response = orgPolicyClient.getCustomConstraint(name);
@@ -1972,7 +2041,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   GetCustomConstraintRequest request =
    *       GetCustomConstraintRequest.newBuilder()
@@ -1991,7 +2060,14 @@ public class OrgPolicyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a custom or managed constraint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCustomConstraint(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrgPolicySettings}.
+   *
+   * <p>Gets a custom or managed constraint.
    *
    * <p>Returns a `google.rpc.Status` with `google.rpc.Code.NOT_FOUND` if the custom or managed
    * constraint does not exist.
@@ -2003,7 +2079,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   GetCustomConstraintRequest request =
    *       GetCustomConstraintRequest.newBuilder()
@@ -2032,7 +2108,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
    *   for (CustomConstraint element : orgPolicyClient.listCustomConstraints(parent).iterateAll()) {
@@ -2049,7 +2125,8 @@ public class OrgPolicyClient implements BackgroundResource {
    *
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListCustomConstraintsPagedResponse listCustomConstraints(OrganizationName parent) {
+  public final ListCustomConstraintsPagedResponse listCustomConstraints(
+      @Nullable OrganizationName parent) {
     ListCustomConstraintsRequest request =
         ListCustomConstraintsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2068,7 +2145,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]").toString();
    *   for (CustomConstraint element : orgPolicyClient.listCustomConstraints(parent).iterateAll()) {
@@ -2102,7 +2179,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   ListCustomConstraintsRequest request =
    *       ListCustomConstraintsRequest.newBuilder()
@@ -2135,7 +2212,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   ListCustomConstraintsRequest request =
    *       ListCustomConstraintsRequest.newBuilder()
@@ -2159,7 +2236,14 @@ public class OrgPolicyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves all of the custom constraints that exist on a particular organization resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCustomConstraints(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrgPolicySettings}.
+   *
+   * <p>Retrieves all of the custom constraints that exist on a particular organization resource.
    *
    * <p>Sample code:
    *
@@ -2168,7 +2252,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   ListCustomConstraintsRequest request =
    *       ListCustomConstraintsRequest.newBuilder()
@@ -2211,7 +2295,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   CustomConstraintName name = CustomConstraintName.of("[ORGANIZATION]", "[CUSTOM_CONSTRAINT]");
    *   orgPolicyClient.deleteCustomConstraint(name);
@@ -2222,7 +2306,7 @@ public class OrgPolicyClient implements BackgroundResource {
    *     for naming rules.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteCustomConstraint(CustomConstraintName name) {
+  public final void deleteCustomConstraint(@Nullable CustomConstraintName name) {
     DeleteCustomConstraintRequest request =
         DeleteCustomConstraintRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2244,7 +2328,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   String name = CustomConstraintName.of("[ORGANIZATION]", "[CUSTOM_CONSTRAINT]").toString();
    *   orgPolicyClient.deleteCustomConstraint(name);
@@ -2275,7 +2359,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   DeleteCustomConstraintRequest request =
    *       DeleteCustomConstraintRequest.newBuilder()
@@ -2294,7 +2378,14 @@ public class OrgPolicyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a custom constraint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteCustomConstraint(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrgPolicySettings}.
+   *
+   * <p>Deletes a custom constraint.
    *
    * <p>Returns a `google.rpc.Status` with `google.rpc.Code.NOT_FOUND` if the constraint does not
    * exist.
@@ -2306,7 +2397,7 @@ public class OrgPolicyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyClient orgPolicyClient = OrgPolicyClient.create()) {
    *   DeleteCustomConstraintRequest request =
    *       DeleteCustomConstraintRequest.newBuilder()
@@ -2383,8 +2474,8 @@ public class OrgPolicyClient implements BackgroundResource {
           ListConstraintsRequest, ListConstraintsResponse, Constraint, ListConstraintsPage> {
 
     private ListConstraintsPage(
-        PageContext<ListConstraintsRequest, ListConstraintsResponse, Constraint> context,
-        ListConstraintsResponse response) {
+        @Nullable PageContext<ListConstraintsRequest, ListConstraintsResponse, Constraint> context,
+        @Nullable ListConstraintsResponse response) {
       super(context, response);
     }
 
@@ -2394,14 +2485,14 @@ public class OrgPolicyClient implements BackgroundResource {
 
     @Override
     protected ListConstraintsPage createPage(
-        PageContext<ListConstraintsRequest, ListConstraintsResponse, Constraint> context,
-        ListConstraintsResponse response) {
+        @Nullable PageContext<ListConstraintsRequest, ListConstraintsResponse, Constraint> context,
+        @Nullable ListConstraintsResponse response) {
       return new ListConstraintsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListConstraintsPage> createPageAsync(
-        PageContext<ListConstraintsRequest, ListConstraintsResponse, Constraint> context,
+        @Nullable PageContext<ListConstraintsRequest, ListConstraintsResponse, Constraint> context,
         ApiFuture<ListConstraintsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2416,7 +2507,7 @@ public class OrgPolicyClient implements BackgroundResource {
           ListConstraintsFixedSizeCollection> {
 
     private ListConstraintsFixedSizeCollection(
-        List<ListConstraintsPage> pages, int collectionSize) {
+        @Nullable List<ListConstraintsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2426,7 +2517,7 @@ public class OrgPolicyClient implements BackgroundResource {
 
     @Override
     protected ListConstraintsFixedSizeCollection createCollection(
-        List<ListConstraintsPage> pages, int collectionSize) {
+        @Nullable List<ListConstraintsPage> pages, int collectionSize) {
       return new ListConstraintsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2459,8 +2550,8 @@ public class OrgPolicyClient implements BackgroundResource {
       extends AbstractPage<ListPoliciesRequest, ListPoliciesResponse, Policy, ListPoliciesPage> {
 
     private ListPoliciesPage(
-        PageContext<ListPoliciesRequest, ListPoliciesResponse, Policy> context,
-        ListPoliciesResponse response) {
+        @Nullable PageContext<ListPoliciesRequest, ListPoliciesResponse, Policy> context,
+        @Nullable ListPoliciesResponse response) {
       super(context, response);
     }
 
@@ -2470,14 +2561,14 @@ public class OrgPolicyClient implements BackgroundResource {
 
     @Override
     protected ListPoliciesPage createPage(
-        PageContext<ListPoliciesRequest, ListPoliciesResponse, Policy> context,
-        ListPoliciesResponse response) {
+        @Nullable PageContext<ListPoliciesRequest, ListPoliciesResponse, Policy> context,
+        @Nullable ListPoliciesResponse response) {
       return new ListPoliciesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPoliciesPage> createPageAsync(
-        PageContext<ListPoliciesRequest, ListPoliciesResponse, Policy> context,
+        @Nullable PageContext<ListPoliciesRequest, ListPoliciesResponse, Policy> context,
         ApiFuture<ListPoliciesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2491,7 +2582,8 @@ public class OrgPolicyClient implements BackgroundResource {
           ListPoliciesPage,
           ListPoliciesFixedSizeCollection> {
 
-    private ListPoliciesFixedSizeCollection(List<ListPoliciesPage> pages, int collectionSize) {
+    private ListPoliciesFixedSizeCollection(
+        @Nullable List<ListPoliciesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2501,7 +2593,7 @@ public class OrgPolicyClient implements BackgroundResource {
 
     @Override
     protected ListPoliciesFixedSizeCollection createCollection(
-        List<ListPoliciesPage> pages, int collectionSize) {
+        @Nullable List<ListPoliciesPage> pages, int collectionSize) {
       return new ListPoliciesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2539,9 +2631,11 @@ public class OrgPolicyClient implements BackgroundResource {
           ListCustomConstraintsPage> {
 
     private ListCustomConstraintsPage(
-        PageContext<ListCustomConstraintsRequest, ListCustomConstraintsResponse, CustomConstraint>
+        @Nullable
+            PageContext<
+                ListCustomConstraintsRequest, ListCustomConstraintsResponse, CustomConstraint>
             context,
-        ListCustomConstraintsResponse response) {
+        @Nullable ListCustomConstraintsResponse response) {
       super(context, response);
     }
 
@@ -2551,15 +2645,19 @@ public class OrgPolicyClient implements BackgroundResource {
 
     @Override
     protected ListCustomConstraintsPage createPage(
-        PageContext<ListCustomConstraintsRequest, ListCustomConstraintsResponse, CustomConstraint>
+        @Nullable
+            PageContext<
+                ListCustomConstraintsRequest, ListCustomConstraintsResponse, CustomConstraint>
             context,
-        ListCustomConstraintsResponse response) {
+        @Nullable ListCustomConstraintsResponse response) {
       return new ListCustomConstraintsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListCustomConstraintsPage> createPageAsync(
-        PageContext<ListCustomConstraintsRequest, ListCustomConstraintsResponse, CustomConstraint>
+        @Nullable
+            PageContext<
+                ListCustomConstraintsRequest, ListCustomConstraintsResponse, CustomConstraint>
             context,
         ApiFuture<ListCustomConstraintsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -2575,7 +2673,7 @@ public class OrgPolicyClient implements BackgroundResource {
           ListCustomConstraintsFixedSizeCollection> {
 
     private ListCustomConstraintsFixedSizeCollection(
-        List<ListCustomConstraintsPage> pages, int collectionSize) {
+        @Nullable List<ListCustomConstraintsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2585,7 +2683,7 @@ public class OrgPolicyClient implements BackgroundResource {
 
     @Override
     protected ListCustomConstraintsFixedSizeCollection createCollection(
-        List<ListCustomConstraintsPage> pages, int collectionSize) {
+        @Nullable List<ListCustomConstraintsPage> pages, int collectionSize) {
       return new ListCustomConstraintsFixedSizeCollection(pages, collectionSize);
     }
   }

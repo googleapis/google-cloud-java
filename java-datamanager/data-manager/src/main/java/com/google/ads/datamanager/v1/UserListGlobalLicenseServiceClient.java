@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -50,7 +51,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (UserListGlobalLicenseServiceClient userListGlobalLicenseServiceClient =
  *     UserListGlobalLicenseServiceClient.create()) {
  *   AccountName parent = AccountName.of("[ACCOUNT_TYPE]", "[ACCOUNT]");
@@ -178,8 +179,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * UserListGlobalLicenseServiceSettings to create(). For example:
@@ -191,13 +193,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * UserListGlobalLicenseServiceSettings userListGlobalLicenseServiceSettings =
  *     UserListGlobalLicenseServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * UserListGlobalLicenseServiceClient userListGlobalLicenseServiceClient =
  *     UserListGlobalLicenseServiceClient.create(userListGlobalLicenseServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * userListGlobalLicenseServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -207,11 +212,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * UserListGlobalLicenseServiceSettings userListGlobalLicenseServiceSettings =
  *     UserListGlobalLicenseServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * UserListGlobalLicenseServiceClient userListGlobalLicenseServiceClient =
  *     UserListGlobalLicenseServiceClient.create(userListGlobalLicenseServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * userListGlobalLicenseServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -222,11 +230,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * UserListGlobalLicenseServiceSettings userListGlobalLicenseServiceSettings =
  *     UserListGlobalLicenseServiceSettings.newHttpJsonBuilder().build();
  * UserListGlobalLicenseServiceClient userListGlobalLicenseServiceClient =
  *     UserListGlobalLicenseServiceClient.create(userListGlobalLicenseServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * userListGlobalLicenseServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -234,7 +244,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class UserListGlobalLicenseServiceClient implements BackgroundResource {
-  private final UserListGlobalLicenseServiceSettings settings;
+  private final @Nullable UserListGlobalLicenseServiceSettings settings;
   private final UserListGlobalLicenseServiceStub stub;
 
   /** Constructs an instance of UserListGlobalLicenseServiceClient with default settings. */
@@ -278,7 +288,7 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final UserListGlobalLicenseServiceSettings getSettings() {
+  public final @Nullable UserListGlobalLicenseServiceSettings getSettings() {
     return settings;
   }
 
@@ -299,7 +309,7 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListGlobalLicenseServiceClient userListGlobalLicenseServiceClient =
    *     UserListGlobalLicenseServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT_TYPE]", "[ACCOUNT]");
@@ -316,7 +326,7 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final UserListGlobalLicense createUserListGlobalLicense(
-      AccountName parent, UserListGlobalLicense userListGlobalLicense) {
+      @Nullable AccountName parent, UserListGlobalLicense userListGlobalLicense) {
     CreateUserListGlobalLicenseRequest request =
         CreateUserListGlobalLicenseRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -338,7 +348,7 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListGlobalLicenseServiceClient userListGlobalLicenseServiceClient =
    *     UserListGlobalLicenseServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT_TYPE]", "[ACCOUNT]").toString();
@@ -377,7 +387,7 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListGlobalLicenseServiceClient userListGlobalLicenseServiceClient =
    *     UserListGlobalLicenseServiceClient.create()) {
    *   CreateUserListGlobalLicenseRequest request =
@@ -400,7 +410,14 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a user list global license.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createUserListGlobalLicense(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UserListGlobalLicenseServiceSettings}.
+   *
+   * <p>Creates a user list global license.
    *
    * <p>This feature is only available to data partners.
    *
@@ -411,7 +428,7 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListGlobalLicenseServiceClient userListGlobalLicenseServiceClient =
    *     UserListGlobalLicenseServiceClient.create()) {
    *   CreateUserListGlobalLicenseRequest request =
@@ -446,7 +463,7 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListGlobalLicenseServiceClient userListGlobalLicenseServiceClient =
    *     UserListGlobalLicenseServiceClient.create()) {
    *   UserListGlobalLicense userListGlobalLicense = UserListGlobalLicense.newBuilder().build();
@@ -486,7 +503,7 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListGlobalLicenseServiceClient userListGlobalLicenseServiceClient =
    *     UserListGlobalLicenseServiceClient.create()) {
    *   UpdateUserListGlobalLicenseRequest request =
@@ -509,7 +526,14 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a user list global license.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateUserListGlobalLicense(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UserListGlobalLicenseServiceSettings}.
+   *
+   * <p>Updates a user list global license.
    *
    * <p>This feature is only available to data partners.
    *
@@ -520,7 +544,7 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListGlobalLicenseServiceClient userListGlobalLicenseServiceClient =
    *     UserListGlobalLicenseServiceClient.create()) {
    *   UpdateUserListGlobalLicenseRequest request =
@@ -555,7 +579,7 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListGlobalLicenseServiceClient userListGlobalLicenseServiceClient =
    *     UserListGlobalLicenseServiceClient.create()) {
    *   UserListGlobalLicenseName name =
@@ -568,7 +592,8 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
    * @param name Required. The resource name of the user list global license.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final UserListGlobalLicense getUserListGlobalLicense(UserListGlobalLicenseName name) {
+  public final UserListGlobalLicense getUserListGlobalLicense(
+      @Nullable UserListGlobalLicenseName name) {
     GetUserListGlobalLicenseRequest request =
         GetUserListGlobalLicenseRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -589,7 +614,7 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListGlobalLicenseServiceClient userListGlobalLicenseServiceClient =
    *     UserListGlobalLicenseServiceClient.create()) {
    *   String name =
@@ -622,7 +647,7 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListGlobalLicenseServiceClient userListGlobalLicenseServiceClient =
    *     UserListGlobalLicenseServiceClient.create()) {
    *   GetUserListGlobalLicenseRequest request =
@@ -647,7 +672,14 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a user list global license.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getUserListGlobalLicense(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UserListGlobalLicenseServiceSettings}.
+   *
+   * <p>Retrieves a user list global license.
    *
    * <p>This feature is only available to data partners.
    *
@@ -658,7 +690,7 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListGlobalLicenseServiceClient userListGlobalLicenseServiceClient =
    *     UserListGlobalLicenseServiceClient.create()) {
    *   GetUserListGlobalLicenseRequest request =
@@ -693,7 +725,7 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListGlobalLicenseServiceClient userListGlobalLicenseServiceClient =
    *     UserListGlobalLicenseServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT_TYPE]", "[ACCOUNT]");
@@ -709,7 +741,7 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListUserListGlobalLicensesPagedResponse listUserListGlobalLicenses(
-      AccountName parent) {
+      @Nullable AccountName parent) {
     ListUserListGlobalLicensesRequest request =
         ListUserListGlobalLicensesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -730,7 +762,7 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListGlobalLicenseServiceClient userListGlobalLicenseServiceClient =
    *     UserListGlobalLicenseServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT_TYPE]", "[ACCOUNT]").toString();
@@ -764,7 +796,7 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListGlobalLicenseServiceClient userListGlobalLicenseServiceClient =
    *     UserListGlobalLicenseServiceClient.create()) {
    *   ListUserListGlobalLicensesRequest request =
@@ -802,7 +834,7 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListGlobalLicenseServiceClient userListGlobalLicenseServiceClient =
    *     UserListGlobalLicenseServiceClient.create()) {
    *   ListUserListGlobalLicensesRequest request =
@@ -831,7 +863,14 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all user list global licenses owned by the parent account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listUserListGlobalLicenses(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UserListGlobalLicenseServiceSettings}.
+   *
+   * <p>Lists all user list global licenses owned by the parent account.
    *
    * <p>This feature is only available to data partners.
    *
@@ -842,7 +881,7 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListGlobalLicenseServiceClient userListGlobalLicenseServiceClient =
    *     UserListGlobalLicenseServiceClient.create()) {
    *   ListUserListGlobalLicensesRequest request =
@@ -886,7 +925,7 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListGlobalLicenseServiceClient userListGlobalLicenseServiceClient =
    *     UserListGlobalLicenseServiceClient.create()) {
    *   UserListGlobalLicenseName parent =
@@ -909,7 +948,7 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListUserListGlobalLicenseCustomerInfosPagedResponse
-      listUserListGlobalLicenseCustomerInfos(UserListGlobalLicenseName parent) {
+      listUserListGlobalLicenseCustomerInfos(@Nullable UserListGlobalLicenseName parent) {
     ListUserListGlobalLicenseCustomerInfosRequest request =
         ListUserListGlobalLicenseCustomerInfosRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -930,7 +969,7 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListGlobalLicenseServiceClient userListGlobalLicenseServiceClient =
    *     UserListGlobalLicenseServiceClient.create()) {
    *   String parent =
@@ -973,7 +1012,7 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListGlobalLicenseServiceClient userListGlobalLicenseServiceClient =
    *     UserListGlobalLicenseServiceClient.create()) {
    *   ListUserListGlobalLicenseCustomerInfosRequest request =
@@ -1017,7 +1056,7 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListGlobalLicenseServiceClient userListGlobalLicenseServiceClient =
    *     UserListGlobalLicenseServiceClient.create()) {
    *   ListUserListGlobalLicenseCustomerInfosRequest request =
@@ -1050,7 +1089,14 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all customer info for a user list global license.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listUserListGlobalLicenseCustomerInfos(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UserListGlobalLicenseServiceSettings}.
+   *
+   * <p>Lists all customer info for a user list global license.
    *
    * <p>This feature is only available to data partners.
    *
@@ -1061,7 +1107,7 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListGlobalLicenseServiceClient userListGlobalLicenseServiceClient =
    *     UserListGlobalLicenseServiceClient.create()) {
    *   ListUserListGlobalLicenseCustomerInfosRequest request =
@@ -1166,12 +1212,13 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
           ListUserListGlobalLicensesPage> {
 
     private ListUserListGlobalLicensesPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListUserListGlobalLicensesRequest,
                 ListUserListGlobalLicensesResponse,
                 UserListGlobalLicense>
             context,
-        ListUserListGlobalLicensesResponse response) {
+        @Nullable ListUserListGlobalLicensesResponse response) {
       super(context, response);
     }
 
@@ -1181,18 +1228,20 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
 
     @Override
     protected ListUserListGlobalLicensesPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListUserListGlobalLicensesRequest,
                 ListUserListGlobalLicensesResponse,
                 UserListGlobalLicense>
             context,
-        ListUserListGlobalLicensesResponse response) {
+        @Nullable ListUserListGlobalLicensesResponse response) {
       return new ListUserListGlobalLicensesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListUserListGlobalLicensesPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListUserListGlobalLicensesRequest,
                 ListUserListGlobalLicensesResponse,
                 UserListGlobalLicense>
@@ -1211,7 +1260,7 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
           ListUserListGlobalLicensesFixedSizeCollection> {
 
     private ListUserListGlobalLicensesFixedSizeCollection(
-        List<ListUserListGlobalLicensesPage> pages, int collectionSize) {
+        @Nullable List<ListUserListGlobalLicensesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1221,7 +1270,7 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
 
     @Override
     protected ListUserListGlobalLicensesFixedSizeCollection createCollection(
-        List<ListUserListGlobalLicensesPage> pages, int collectionSize) {
+        @Nullable List<ListUserListGlobalLicensesPage> pages, int collectionSize) {
       return new ListUserListGlobalLicensesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1265,12 +1314,13 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
           ListUserListGlobalLicenseCustomerInfosPage> {
 
     private ListUserListGlobalLicenseCustomerInfosPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListUserListGlobalLicenseCustomerInfosRequest,
                 ListUserListGlobalLicenseCustomerInfosResponse,
                 UserListGlobalLicenseCustomerInfo>
             context,
-        ListUserListGlobalLicenseCustomerInfosResponse response) {
+        @Nullable ListUserListGlobalLicenseCustomerInfosResponse response) {
       super(context, response);
     }
 
@@ -1280,18 +1330,20 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
 
     @Override
     protected ListUserListGlobalLicenseCustomerInfosPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListUserListGlobalLicenseCustomerInfosRequest,
                 ListUserListGlobalLicenseCustomerInfosResponse,
                 UserListGlobalLicenseCustomerInfo>
             context,
-        ListUserListGlobalLicenseCustomerInfosResponse response) {
+        @Nullable ListUserListGlobalLicenseCustomerInfosResponse response) {
       return new ListUserListGlobalLicenseCustomerInfosPage(context, response);
     }
 
     @Override
     public ApiFuture<ListUserListGlobalLicenseCustomerInfosPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListUserListGlobalLicenseCustomerInfosRequest,
                 ListUserListGlobalLicenseCustomerInfosResponse,
                 UserListGlobalLicenseCustomerInfo>
@@ -1310,7 +1362,7 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
           ListUserListGlobalLicenseCustomerInfosFixedSizeCollection> {
 
     private ListUserListGlobalLicenseCustomerInfosFixedSizeCollection(
-        List<ListUserListGlobalLicenseCustomerInfosPage> pages, int collectionSize) {
+        @Nullable List<ListUserListGlobalLicenseCustomerInfosPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1321,7 +1373,7 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
 
     @Override
     protected ListUserListGlobalLicenseCustomerInfosFixedSizeCollection createCollection(
-        List<ListUserListGlobalLicenseCustomerInfosPage> pages, int collectionSize) {
+        @Nullable List<ListUserListGlobalLicenseCustomerInfosPage> pages, int collectionSize) {
       return new ListUserListGlobalLicenseCustomerInfosFixedSizeCollection(pages, collectionSize);
     }
   }

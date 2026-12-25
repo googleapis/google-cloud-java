@@ -32,9 +32,9 @@ package com.google.api.gax.rpc;
 import com.google.api.core.InternalApi;
 import com.google.api.gax.rpc.internal.EnvironmentProvider;
 import com.google.api.gax.rpc.mtls.CertificateBasedAccess;
+import com.google.auth.ApiKeyCredentials;
 import com.google.auth.Credentials;
 import com.google.auth.mtls.CertificateSourceUnavailableException;
-import com.google.auth.mtls.DefaultMtlsProviderFactory;
 import com.google.auth.mtls.MtlsProvider;
 import com.google.auth.oauth2.ComputeEngineCredentials;
 import com.google.auto.value.AutoValue;
@@ -42,9 +42,10 @@ import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Strings;
 import com.google.common.net.HostAndPort;
 import java.io.IOException;
-import java.util.logging.Level;
+import java.util.Locale;
 import java.util.logging.Logger;
-import javax.annotation.Nullable;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 /**
  * EndpointContext is an internal class used by the client library to resolve the endpoint. It is
@@ -52,6 +53,7 @@ import javax.annotation.Nullable;
  *
  * <p>Contains the fields required to resolve the endpoint and Universe Domain
  */
+@NullMarked
 @InternalApi
 @AutoValue
 public abstract class EndpointContext {
@@ -63,7 +65,11 @@ public abstract class EndpointContext {
   // static block initialization for exception handling
   static {
     try {
-      INSTANCE = EndpointContext.newBuilder().setServiceName("").build();
+      INSTANCE =
+          EndpointContext.newBuilder()
+              .setServiceName("")
+              .setCertificateBasedAccess(new CertificateBasedAccess(name -> "false"))
+              .build();
     } catch (IOException e) {
       throw new RuntimeException("Unable to create a default empty EndpointContext", e);
     }
@@ -71,7 +77,9 @@ public abstract class EndpointContext {
 
   public static final String GOOGLE_CLOUD_UNIVERSE_DOMAIN = "GOOGLE_CLOUD_UNIVERSE_DOMAIN";
   public static final String INVALID_UNIVERSE_DOMAIN_ERROR_TEMPLATE =
-      "The configured universe domain (%s) does not match the universe domain found in the credentials (%s). If you haven't configured the universe domain explicitly, `googleapis.com` is the default.";
+      "The configured universe domain (%s) does not match the universe domain found in the"
+          + " credentials (%s). If you haven't configured the universe domain explicitly,"
+          + " `googleapis.com` is the default.";
   public static final String UNABLE_TO_RETRIEVE_CREDENTIALS_ERROR_MESSAGE =
       "Unable to retrieve the Universe Domain from the Credentials.";
   // This environment variable is a temporary measure. It will be removed when the feature is
@@ -83,50 +91,42 @@ public abstract class EndpointContext {
   }
 
   /**
-   * ServiceName is host URI for Google Cloud Services. It follows the format of
-   * `{ServiceName}.googleapis.com`. For example, speech.googleapis.com would have a ServiceName of
+   * ServiceName is host URI for Google Cloud Services. It follows the format of {@code
+   * {ServiceName}.googleapis.com}. For example, speech.googleapis.com would have a ServiceName of
    * speech and cloudasset.googleapis.com would have a ServiceName of cloudasset.
    */
-  @Nullable
-  public abstract String serviceName();
+  public abstract @Nullable String serviceName();
 
   /**
-   * Universe Domain is the domain for Google Cloud Services. It follows the format of
-   * `{ServiceName}.{UniverseDomain}`. For example, speech.googleapis.com would have a Universe
-   * Domain value of `googleapis.com` and cloudasset.test.com would have a Universe Domain of
-   * `test.com`. If this value is not set, this will default to `googleapis.com`.
+   * Universe Domain is the domain for Google Cloud Services. It follows the format of {@code
+   * {ServiceName}.{UniverseDomain}}. For example, speech.googleapis.com would have a Universe
+   * Domain value of {@code googleapis.com} and cloudasset.test.com would have a Universe Domain of
+   * {@code test.com}. If this value is not set, this will default to {@code googleapis.com}.
    */
-  @Nullable
-  public abstract String universeDomain();
+  public abstract @Nullable String universeDomain();
 
   /**
    * ClientSettingsEndpoint is the endpoint value set via the ClientSettings/StubSettings classes.
    */
-  @Nullable
-  public abstract String clientSettingsEndpoint();
+  public abstract @Nullable String clientSettingsEndpoint();
 
   /**
    * TransportChannelProviderEndpoint is the endpoint value set via the TransportChannelProvider
    * class.
    */
-  @Nullable
-  public abstract String transportChannelProviderEndpoint();
+  public abstract @Nullable String transportChannelProviderEndpoint();
 
   abstract boolean useS2A();
 
-  @Nullable
-  abstract EnvironmentProvider envProvider();
+  abstract @Nullable EnvironmentProvider envProvider();
 
-  @Nullable
-  public abstract String mtlsEndpoint();
+  public abstract @Nullable String mtlsEndpoint();
 
   public abstract boolean switchToMtlsEndpointAllowed();
 
-  @Nullable
-  public abstract MtlsProvider mtlsProvider();
+  public abstract @Nullable MtlsProvider mtlsProvider();
 
-  @Nullable
-  abstract CertificateBasedAccess certificateBasedAccess();
+  abstract @Nullable CertificateBasedAccess certificateBasedAccess();
 
   public abstract boolean usingGDCH();
 
@@ -134,14 +134,11 @@ public abstract class EndpointContext {
 
   public abstract String resolvedEndpoint();
 
-  @Nullable
-  public abstract String resolvedServerAddress();
+  public abstract @Nullable String resolvedServerAddress();
 
-  @Nullable
-  public abstract Integer resolvedServerPort();
+  public abstract @Nullable Integer resolvedServerPort();
 
-  @Nullable
-  String getUrlDomain() {
+  @Nullable String getUrlDomain() {
     if (!Strings.isNullOrEmpty(serviceName()) && !Strings.isNullOrEmpty(resolvedUniverseDomain())) {
       return serviceName() + "." + resolvedUniverseDomain();
     }
@@ -169,6 +166,9 @@ public abstract class EndpointContext {
    * implementation of the StatusCode). This method is scoped to be internal and should be not be
    * accessed by users.
    *
+   * <p>Universe domain validation is skipped for {@link ApiKeyCredentials} because API keys do not
+   * carry universe domain metadata and are expected to match the configured universe domain.
+   *
    * @param credentials Auth Library Credentials
    * @param invalidUniverseDomainStatusCode Transport-specific Status Code to be returned if the
    *     Universe Domain is invalid. For both transports, this is defined to be Unauthorized.
@@ -176,9 +176,16 @@ public abstract class EndpointContext {
    *     whether the RPC should be retried or not.
    */
   public void validateUniverseDomain(
-      Credentials credentials, StatusCode invalidUniverseDomainStatusCode) throws IOException {
+      @Nullable Credentials credentials, StatusCode invalidUniverseDomainStatusCode)
+      throws IOException {
     if (usingGDCH()) {
       // GDC-H has no universe domain, return
+      return;
+    }
+    // Client-side universe domain configuration is already validated in Builder#build().
+    // API keys carry no universe domain metadata, so callers are responsible for ensuring the
+    // API key belongs to the configured universe domain.
+    if (credentials instanceof ApiKeyCredentials) {
       return;
     }
     // (TODO: b/349488459) - Disable automatic requests to MDS until 01/2025
@@ -206,17 +213,17 @@ public abstract class EndpointContext {
   @AutoValue.Builder
   public abstract static class Builder {
     /**
-     * ServiceName is host URI for Google Cloud Services. It follows the format of
-     * `{ServiceName}.googleapis.com`. For example, speech.googleapis.com would have a ServiceName
-     * of speech and cloudasset.googleapis.com would have a ServiceName of cloudasset.
+     * ServiceName is host URI for Google Cloud Services. It follows the format of {@code
+     * {ServiceName}.googleapis.com}. For example, speech.googleapis.com would have a ServiceName of
+     * speech and cloudasset.googleapis.com would have a ServiceName of cloudasset.
      */
     public abstract Builder setServiceName(String serviceName);
 
     /**
-     * Universe Domain is the domain for Google Cloud Services. It follows the format of
-     * `{ServiceName}.{UniverseDomain}`. For example, speech.googleapis.com would have a Universe
-     * Domain value of `googleapis.com` and cloudasset.test.com would have a Universe Domain of
-     * `test.com`. If this value is not set, this will default to `googleapis.com`.
+     * Universe Domain is the domain for Google Cloud Services. It follows the format of {@code
+     * {ServiceName}.{UniverseDomain}}. For example, speech.googleapis.com would have a Universe
+     * Domain value of {@code googleapis.com} and cloudasset.test.com would have a Universe Domain
+     * of {@code test.com}. If this value is not set, this will default to {@code googleapis.com}.
      */
     public abstract Builder setUniverseDomain(String universeDomain);
 
@@ -235,7 +242,7 @@ public abstract class EndpointContext {
 
     public abstract Builder setSwitchToMtlsEndpointAllowed(boolean switchToMtlsEndpointAllowed);
 
-    public abstract Builder setMtlsProvider(MtlsProvider mtlsProvider);
+    public abstract Builder setMtlsProvider(@Nullable MtlsProvider mtlsProvider);
 
     abstract Builder setCertificateBasedAccess(CertificateBasedAccess certificateBasedAccess);
 
@@ -243,9 +250,9 @@ public abstract class EndpointContext {
 
     public abstract Builder setResolvedEndpoint(String resolvedEndpoint);
 
-    public abstract Builder setResolvedServerAddress(String serverAddress);
+    public abstract Builder setResolvedServerAddress(@Nullable String serverAddress);
 
-    public abstract Builder setResolvedServerPort(Integer serverPort);
+    public abstract Builder setResolvedServerPort(@Nullable Integer serverPort);
 
     public abstract Builder setResolvedUniverseDomain(String resolvedUniverseDomain);
 
@@ -269,8 +276,7 @@ public abstract class EndpointContext {
 
     abstract boolean switchToMtlsEndpointAllowed();
 
-    @Nullable
-    abstract MtlsProvider mtlsProvider();
+    abstract @Nullable MtlsProvider mtlsProvider();
 
     abstract CertificateBasedAccess certificateBasedAccess();
 
@@ -318,16 +324,9 @@ public abstract class EndpointContext {
       if (certificateBasedAccess.useMtlsClientCertificate()) {
         if (mtlsProvider == null) {
           try {
-            mtlsProvider = DefaultMtlsProviderFactory.create();
+            mtlsProvider = certificateBasedAccess.createDefaultMtlsProvider();
           } catch (CertificateSourceUnavailableException e) {
             // This is okay. Leave mtlsProvider as null;
-          } catch (IOException e) {
-            LOG.log(
-                Level.WARNING,
-                "DefaultMtlsProviderFactory encountered unexpected IOException: " + e.getMessage());
-            LOG.log(
-                Level.WARNING,
-                "mTLS configuration was detected on the device, but mTLS failed to initialize. Falling back to non-mTLS channel.");
           }
         }
       }
@@ -399,11 +398,30 @@ public abstract class EndpointContext {
         return false;
       }
 
-      // mTLS via S2A is not supported in any universe other than googleapis.com.
-      return mtlsEndpoint().contains(Credentials.GOOGLE_DEFAULT_UNIVERSE);
+      // mTLS via S2A is not supported in any universe other than googleapis.com. Check
+      // resolvedUniverseDomain() first because generated StubSettings keep mtlsEndpoint set to
+      // <service>.mtls.googleapis.com:443 even when configured for another universe.
+      if (!Credentials.GOOGLE_DEFAULT_UNIVERSE.equals(resolvedUniverseDomain())) {
+        throw new IllegalArgumentException(
+            "S2A is not supported in any universe other than googleapis.com");
+      }
+
+      return isGoogleDefaultUniverseEndpoint(mtlsEndpoint());
     }
 
-    private String parseServerAddress(String endpoint) {
+    /**
+     * Checks that {@code endpoint}'s parsed host is a {@code .googleapis.com} subdomain, rather
+     * than a substring match on the raw endpoint string.
+     */
+    private boolean isGoogleDefaultUniverseEndpoint(String endpoint) {
+      String host = parseServerAddress(endpoint);
+      if (Strings.isNullOrEmpty(host)) {
+        return false;
+      }
+      return host.toLowerCase(Locale.ROOT).endsWith("." + Credentials.GOOGLE_DEFAULT_UNIVERSE);
+    }
+
+    private @Nullable String parseServerAddress(String endpoint) {
       if (endpoint.isEmpty()) {
         return endpoint;
       }
@@ -414,7 +432,7 @@ public abstract class EndpointContext {
       return hostAndPort.getHost();
     }
 
-    private Integer parseServerPort(String endpoint) {
+    private @Nullable Integer parseServerPort(String endpoint) {
       if (endpoint.isEmpty()) {
         return null;
       }
@@ -425,7 +443,7 @@ public abstract class EndpointContext {
       return hostAndPort.getPort();
     }
 
-    private HostAndPort parseServerHostAndPort(String endpoint) {
+    private @Nullable HostAndPort parseServerHostAndPort(String endpoint) {
       String hostPort = endpoint;
       if (hostPort.contains("://")) {
         // Strip the scheme if present. HostAndPort doesn't support schemes.
@@ -450,7 +468,7 @@ public abstract class EndpointContext {
         String endpoint,
         String mtlsEndpoint,
         boolean switchToMtlsEndpointAllowed,
-        MtlsProvider mtlsProvider,
+        @Nullable MtlsProvider mtlsProvider,
         CertificateBasedAccess certificateBasedAccess)
         throws IOException {
       if (switchToMtlsEndpointAllowed && certificateBasedAccess != null && mtlsProvider != null) {

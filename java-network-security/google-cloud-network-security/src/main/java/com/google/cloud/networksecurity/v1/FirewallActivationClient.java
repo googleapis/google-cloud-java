@@ -47,6 +47,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -60,7 +61,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
  *   FirewallEndpointName name =
  *       FirewallEndpointName.ofOrganizationLocationFirewallEndpointName(
@@ -168,7 +169,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createFirewallEndpointAsync(CreateFirewallEndpointRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createFirewallEndpointAsync(LocationName parent, FirewallEndpoint firewallEndpoint, String firewallEndpointId)
  *           <li><p> createFirewallEndpointAsync(OrganizationLocationName parent, FirewallEndpoint firewallEndpoint, String firewallEndpointId)
@@ -189,7 +190,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createProjectFirewallEndpointAsync(CreateFirewallEndpointRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createProjectFirewallEndpointAsync(LocationName parent, FirewallEndpoint firewallEndpoint, String firewallEndpointId)
  *           <li><p> createProjectFirewallEndpointAsync(OrganizationLocationName parent, FirewallEndpoint firewallEndpoint, String firewallEndpointId)
@@ -210,7 +211,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteFirewallEndpointAsync(DeleteFirewallEndpointRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteFirewallEndpointAsync(FirewallEndpointName name)
  *           <li><p> deleteFirewallEndpointAsync(String name)
@@ -230,7 +231,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteProjectFirewallEndpointAsync(DeleteFirewallEndpointRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteProjectFirewallEndpointAsync(FirewallEndpointName name)
  *           <li><p> deleteProjectFirewallEndpointAsync(String name)
@@ -250,7 +251,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateFirewallEndpointAsync(UpdateFirewallEndpointRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateFirewallEndpointAsync(FirewallEndpoint firewallEndpoint, FieldMask updateMask)
  *      </ul>
@@ -269,7 +270,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateProjectFirewallEndpointAsync(UpdateFirewallEndpointRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateProjectFirewallEndpointAsync(FirewallEndpoint firewallEndpoint, FieldMask updateMask)
  *      </ul>
@@ -327,7 +328,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createFirewallEndpointAssociationAsync(CreateFirewallEndpointAssociationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createFirewallEndpointAssociationAsync(LocationName parent, FirewallEndpointAssociation firewallEndpointAssociation, String firewallEndpointAssociationId)
  *           <li><p> createFirewallEndpointAssociationAsync(String parent, FirewallEndpointAssociation firewallEndpointAssociation, String firewallEndpointAssociationId)
@@ -347,7 +348,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteFirewallEndpointAssociationAsync(DeleteFirewallEndpointAssociationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteFirewallEndpointAssociationAsync(FirewallEndpointAssociationName name)
  *           <li><p> deleteFirewallEndpointAssociationAsync(String name)
@@ -367,7 +368,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateFirewallEndpointAssociationAsync(UpdateFirewallEndpointAssociationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateFirewallEndpointAssociationAsync(FirewallEndpointAssociation firewallEndpointAssociation, FieldMask updateMask)
  *      </ul>
@@ -458,8 +459,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of FirewallActivationSettings to
  * create(). For example:
@@ -471,13 +473,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * FirewallActivationSettings firewallActivationSettings =
  *     FirewallActivationSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * FirewallActivationClient firewallActivationClient =
  *     FirewallActivationClient.create(firewallActivationSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * firewallActivationClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -487,11 +492,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * FirewallActivationSettings firewallActivationSettings =
  *     FirewallActivationSettings.newBuilder().setEndpoint(myEndpoint).build();
  * FirewallActivationClient firewallActivationClient =
  *     FirewallActivationClient.create(firewallActivationSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * firewallActivationClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -499,7 +507,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class FirewallActivationClient implements BackgroundResource {
-  private final FirewallActivationSettings settings;
+  private final @Nullable FirewallActivationSettings settings;
   private final FirewallActivationStub stub;
   private final OperationsClient operationsClient;
 
@@ -542,7 +550,7 @@ public class FirewallActivationClient implements BackgroundResource {
     this.operationsClient = OperationsClient.create(this.stub.getOperationsStub());
   }
 
-  public final FirewallActivationSettings getSettings() {
+  public final @Nullable FirewallActivationSettings getSettings() {
     return settings;
   }
 
@@ -569,7 +577,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (FirewallEndpoint element :
@@ -582,7 +590,8 @@ public class FirewallActivationClient implements BackgroundResource {
    * @param parent Required. Parent value for ListEndpointsRequest
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListFirewallEndpointsPagedResponse listFirewallEndpoints(LocationName parent) {
+  public final ListFirewallEndpointsPagedResponse listFirewallEndpoints(
+      @Nullable LocationName parent) {
     ListFirewallEndpointsRequest request =
         ListFirewallEndpointsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -601,7 +610,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   for (FirewallEndpoint element :
@@ -615,7 +624,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListFirewallEndpointsPagedResponse listFirewallEndpoints(
-      OrganizationLocationName parent) {
+      @Nullable OrganizationLocationName parent) {
     ListFirewallEndpointsRequest request =
         ListFirewallEndpointsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -634,7 +643,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   for (FirewallEndpoint element :
@@ -664,7 +673,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   ListFirewallEndpointsRequest request =
    *       ListFirewallEndpointsRequest.newBuilder()
@@ -700,7 +709,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   ListFirewallEndpointsRequest request =
    *       ListFirewallEndpointsRequest.newBuilder()
@@ -726,7 +735,14 @@ public class FirewallActivationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists FirewallEndpoints in a given organization and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFirewallEndpoints(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FirewallActivationSettings}.
+   *
+   * <p>Lists FirewallEndpoints in a given organization and location.
    *
    * <p>Sample code:
    *
@@ -735,7 +751,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   ListFirewallEndpointsRequest request =
    *       ListFirewallEndpointsRequest.newBuilder()
@@ -777,7 +793,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (FirewallEndpoint element :
@@ -791,7 +807,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListProjectFirewallEndpointsPagedResponse listProjectFirewallEndpoints(
-      LocationName parent) {
+      @Nullable LocationName parent) {
     ListFirewallEndpointsRequest request =
         ListFirewallEndpointsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -810,7 +826,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   for (FirewallEndpoint element :
@@ -824,7 +840,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListProjectFirewallEndpointsPagedResponse listProjectFirewallEndpoints(
-      OrganizationLocationName parent) {
+      @Nullable OrganizationLocationName parent) {
     ListFirewallEndpointsRequest request =
         ListFirewallEndpointsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -843,7 +859,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   for (FirewallEndpoint element :
@@ -874,7 +890,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   ListFirewallEndpointsRequest request =
    *       ListFirewallEndpointsRequest.newBuilder()
@@ -910,7 +926,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   ListFirewallEndpointsRequest request =
    *       ListFirewallEndpointsRequest.newBuilder()
@@ -937,7 +953,14 @@ public class FirewallActivationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists FirewallEndpoints in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listProjectFirewallEndpoints(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FirewallActivationSettings}.
+   *
+   * <p>Lists FirewallEndpoints in a given project and location.
    *
    * <p>Sample code:
    *
@@ -946,7 +969,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   ListFirewallEndpointsRequest request =
    *       ListFirewallEndpointsRequest.newBuilder()
@@ -988,7 +1011,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   FirewallEndpointName name =
    *       FirewallEndpointName.ofOrganizationLocationFirewallEndpointName(
@@ -1000,7 +1023,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * @param name Required. Name of the resource
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final FirewallEndpoint getFirewallEndpoint(FirewallEndpointName name) {
+  public final FirewallEndpoint getFirewallEndpoint(@Nullable FirewallEndpointName name) {
     GetFirewallEndpointRequest request =
         GetFirewallEndpointRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1019,7 +1042,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   String name =
    *       FirewallEndpointName.ofOrganizationLocationFirewallEndpointName(
@@ -1049,7 +1072,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   GetFirewallEndpointRequest request =
    *       GetFirewallEndpointRequest.newBuilder()
@@ -1071,7 +1094,14 @@ public class FirewallActivationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single org Endpoint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getFirewallEndpoint(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FirewallActivationSettings}.
+   *
+   * <p>Gets details of a single org Endpoint.
    *
    * <p>Sample code:
    *
@@ -1080,7 +1110,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   GetFirewallEndpointRequest request =
    *       GetFirewallEndpointRequest.newBuilder()
@@ -1112,7 +1142,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   FirewallEndpointName name =
    *       FirewallEndpointName.ofProjectLocationFirewallEndpointName(
@@ -1124,7 +1154,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * @param name Required. Name of the resource
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final FirewallEndpoint getProjectFirewallEndpoint(FirewallEndpointName name) {
+  public final FirewallEndpoint getProjectFirewallEndpoint(@Nullable FirewallEndpointName name) {
     GetFirewallEndpointRequest request =
         GetFirewallEndpointRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1143,7 +1173,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   String name =
    *       FirewallEndpointName.ofOrganizationLocationFirewallEndpointName(
@@ -1173,7 +1203,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   GetFirewallEndpointRequest request =
    *       GetFirewallEndpointRequest.newBuilder()
@@ -1195,7 +1225,14 @@ public class FirewallActivationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single project Endpoint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getProjectFirewallEndpoint(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FirewallActivationSettings}.
+   *
+   * <p>Gets details of a single project Endpoint.
    *
    * <p>Sample code:
    *
@@ -1204,7 +1241,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   GetFirewallEndpointRequest request =
    *       GetFirewallEndpointRequest.newBuilder()
@@ -1229,6 +1266,16 @@ public class FirewallActivationClient implements BackgroundResource {
   /**
    * Creates a new FirewallEndpoint in a given organization and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1236,7 +1283,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   FirewallEndpoint firewallEndpoint = FirewallEndpoint.newBuilder().build();
@@ -1253,10 +1300,9 @@ public class FirewallActivationClient implements BackgroundResource {
    * @param firewallEndpointId Required. Id of the requesting object. If auto-generating Id
    *     server-side, remove this field and firewall_endpoint_id from the method_signature of Create
    *     RPC.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FirewallEndpoint, OperationMetadata> createFirewallEndpointAsync(
-      LocationName parent, FirewallEndpoint firewallEndpoint, String firewallEndpointId) {
+      @Nullable LocationName parent, FirewallEndpoint firewallEndpoint, String firewallEndpointId) {
     CreateFirewallEndpointRequest request =
         CreateFirewallEndpointRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1270,6 +1316,16 @@ public class FirewallActivationClient implements BackgroundResource {
   /**
    * Creates a new FirewallEndpoint in a given organization and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1277,7 +1333,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   FirewallEndpoint firewallEndpoint = FirewallEndpoint.newBuilder().build();
@@ -1294,10 +1350,9 @@ public class FirewallActivationClient implements BackgroundResource {
    * @param firewallEndpointId Required. Id of the requesting object. If auto-generating Id
    *     server-side, remove this field and firewall_endpoint_id from the method_signature of Create
    *     RPC.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FirewallEndpoint, OperationMetadata> createFirewallEndpointAsync(
-      OrganizationLocationName parent,
+      @Nullable OrganizationLocationName parent,
       FirewallEndpoint firewallEndpoint,
       String firewallEndpointId) {
     CreateFirewallEndpointRequest request =
@@ -1313,6 +1368,16 @@ public class FirewallActivationClient implements BackgroundResource {
   /**
    * Creates a new FirewallEndpoint in a given organization and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1320,7 +1385,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   FirewallEndpoint firewallEndpoint = FirewallEndpoint.newBuilder().build();
@@ -1337,7 +1402,6 @@ public class FirewallActivationClient implements BackgroundResource {
    * @param firewallEndpointId Required. Id of the requesting object. If auto-generating Id
    *     server-side, remove this field and firewall_endpoint_id from the method_signature of Create
    *     RPC.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FirewallEndpoint, OperationMetadata> createFirewallEndpointAsync(
       String parent, FirewallEndpoint firewallEndpoint, String firewallEndpointId) {
@@ -1354,6 +1418,16 @@ public class FirewallActivationClient implements BackgroundResource {
   /**
    * Creates a new FirewallEndpoint in a given organization and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1361,7 +1435,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   CreateFirewallEndpointRequest request =
    *       CreateFirewallEndpointRequest.newBuilder()
@@ -1376,7 +1450,6 @@ public class FirewallActivationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FirewallEndpoint, OperationMetadata> createFirewallEndpointAsync(
       CreateFirewallEndpointRequest request) {
@@ -1385,7 +1458,16 @@ public class FirewallActivationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new FirewallEndpoint in a given organization and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createFirewallEndpointAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirewallActivationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new FirewallEndpoint in a given organization and location.
    *
    * <p>Sample code:
    *
@@ -1394,7 +1476,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   CreateFirewallEndpointRequest request =
    *       CreateFirewallEndpointRequest.newBuilder()
@@ -1417,7 +1499,15 @@ public class FirewallActivationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new FirewallEndpoint in a given organization and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createFirewallEndpointAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirewallActivationSettings}.
+   *
+   * <p>Creates a new FirewallEndpoint in a given organization and location.
    *
    * <p>Sample code:
    *
@@ -1426,7 +1516,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   CreateFirewallEndpointRequest request =
    *       CreateFirewallEndpointRequest.newBuilder()
@@ -1451,6 +1541,16 @@ public class FirewallActivationClient implements BackgroundResource {
   /**
    * Creates a new FirewallEndpoint in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1458,7 +1558,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   FirewallEndpoint firewallEndpoint = FirewallEndpoint.newBuilder().build();
@@ -1475,11 +1575,12 @@ public class FirewallActivationClient implements BackgroundResource {
    * @param firewallEndpointId Required. Id of the requesting object. If auto-generating Id
    *     server-side, remove this field and firewall_endpoint_id from the method_signature of Create
    *     RPC.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FirewallEndpoint, OperationMetadata>
       createProjectFirewallEndpointAsync(
-          LocationName parent, FirewallEndpoint firewallEndpoint, String firewallEndpointId) {
+          @Nullable LocationName parent,
+          FirewallEndpoint firewallEndpoint,
+          String firewallEndpointId) {
     CreateFirewallEndpointRequest request =
         CreateFirewallEndpointRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1493,6 +1594,16 @@ public class FirewallActivationClient implements BackgroundResource {
   /**
    * Creates a new FirewallEndpoint in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1500,7 +1611,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   FirewallEndpoint firewallEndpoint = FirewallEndpoint.newBuilder().build();
@@ -1517,11 +1628,10 @@ public class FirewallActivationClient implements BackgroundResource {
    * @param firewallEndpointId Required. Id of the requesting object. If auto-generating Id
    *     server-side, remove this field and firewall_endpoint_id from the method_signature of Create
    *     RPC.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FirewallEndpoint, OperationMetadata>
       createProjectFirewallEndpointAsync(
-          OrganizationLocationName parent,
+          @Nullable OrganizationLocationName parent,
           FirewallEndpoint firewallEndpoint,
           String firewallEndpointId) {
     CreateFirewallEndpointRequest request =
@@ -1537,6 +1647,16 @@ public class FirewallActivationClient implements BackgroundResource {
   /**
    * Creates a new FirewallEndpoint in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1544,7 +1664,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   FirewallEndpoint firewallEndpoint = FirewallEndpoint.newBuilder().build();
@@ -1561,7 +1681,6 @@ public class FirewallActivationClient implements BackgroundResource {
    * @param firewallEndpointId Required. Id of the requesting object. If auto-generating Id
    *     server-side, remove this field and firewall_endpoint_id from the method_signature of Create
    *     RPC.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FirewallEndpoint, OperationMetadata>
       createProjectFirewallEndpointAsync(
@@ -1579,6 +1698,16 @@ public class FirewallActivationClient implements BackgroundResource {
   /**
    * Creates a new FirewallEndpoint in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1586,7 +1715,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   CreateFirewallEndpointRequest request =
    *       CreateFirewallEndpointRequest.newBuilder()
@@ -1601,7 +1730,6 @@ public class FirewallActivationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FirewallEndpoint, OperationMetadata>
       createProjectFirewallEndpointAsync(CreateFirewallEndpointRequest request) {
@@ -1610,7 +1738,16 @@ public class FirewallActivationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new FirewallEndpoint in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createProjectFirewallEndpointAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirewallActivationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new FirewallEndpoint in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1619,7 +1756,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   CreateFirewallEndpointRequest request =
    *       CreateFirewallEndpointRequest.newBuilder()
@@ -1644,7 +1781,16 @@ public class FirewallActivationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new FirewallEndpoint in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createProjectFirewallEndpointAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirewallActivationSettings}.
+   *
+   * <p>Creates a new FirewallEndpoint in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1653,7 +1799,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   CreateFirewallEndpointRequest request =
    *       CreateFirewallEndpointRequest.newBuilder()
@@ -1678,6 +1824,16 @@ public class FirewallActivationClient implements BackgroundResource {
   /**
    * Deletes a single org Endpoint.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1685,7 +1841,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   FirewallEndpointName name =
    *       FirewallEndpointName.ofOrganizationLocationFirewallEndpointName(
@@ -1695,10 +1851,9 @@ public class FirewallActivationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteFirewallEndpointAsync(
-      FirewallEndpointName name) {
+      @Nullable FirewallEndpointName name) {
     DeleteFirewallEndpointRequest request =
         DeleteFirewallEndpointRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1710,6 +1865,16 @@ public class FirewallActivationClient implements BackgroundResource {
   /**
    * Deletes a single org Endpoint.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1717,7 +1882,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   String name =
    *       FirewallEndpointName.ofOrganizationLocationFirewallEndpointName(
@@ -1728,7 +1893,6 @@ public class FirewallActivationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteFirewallEndpointAsync(String name) {
     DeleteFirewallEndpointRequest request =
@@ -1740,6 +1904,16 @@ public class FirewallActivationClient implements BackgroundResource {
   /**
    * Deletes a single org Endpoint.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1747,7 +1921,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   DeleteFirewallEndpointRequest request =
    *       DeleteFirewallEndpointRequest.newBuilder()
@@ -1762,7 +1936,6 @@ public class FirewallActivationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteFirewallEndpointAsync(
       DeleteFirewallEndpointRequest request) {
@@ -1771,7 +1944,16 @@ public class FirewallActivationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single org Endpoint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteFirewallEndpointAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirewallActivationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single org Endpoint.
    *
    * <p>Sample code:
    *
@@ -1780,7 +1962,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   DeleteFirewallEndpointRequest request =
    *       DeleteFirewallEndpointRequest.newBuilder()
@@ -1804,7 +1986,15 @@ public class FirewallActivationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single org Endpoint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteFirewallEndpointAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirewallActivationSettings}.
+   *
+   * <p>Deletes a single org Endpoint.
    *
    * <p>Sample code:
    *
@@ -1813,7 +2003,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   DeleteFirewallEndpointRequest request =
    *       DeleteFirewallEndpointRequest.newBuilder()
@@ -1839,6 +2029,16 @@ public class FirewallActivationClient implements BackgroundResource {
   /**
    * Deletes a single project Endpoint.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1846,7 +2046,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   FirewallEndpointName name =
    *       FirewallEndpointName.ofProjectLocationFirewallEndpointName(
@@ -1856,10 +2056,9 @@ public class FirewallActivationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteProjectFirewallEndpointAsync(
-      FirewallEndpointName name) {
+      @Nullable FirewallEndpointName name) {
     DeleteFirewallEndpointRequest request =
         DeleteFirewallEndpointRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1871,6 +2070,16 @@ public class FirewallActivationClient implements BackgroundResource {
   /**
    * Deletes a single project Endpoint.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1878,7 +2087,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   String name =
    *       FirewallEndpointName.ofOrganizationLocationFirewallEndpointName(
@@ -1889,7 +2098,6 @@ public class FirewallActivationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteProjectFirewallEndpointAsync(
       String name) {
@@ -1902,6 +2110,16 @@ public class FirewallActivationClient implements BackgroundResource {
   /**
    * Deletes a single project Endpoint.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1909,7 +2127,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   DeleteFirewallEndpointRequest request =
    *       DeleteFirewallEndpointRequest.newBuilder()
@@ -1924,7 +2142,6 @@ public class FirewallActivationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteProjectFirewallEndpointAsync(
       DeleteFirewallEndpointRequest request) {
@@ -1933,7 +2150,16 @@ public class FirewallActivationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single project Endpoint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteProjectFirewallEndpointAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirewallActivationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single project Endpoint.
    *
    * <p>Sample code:
    *
@@ -1942,7 +2168,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   DeleteFirewallEndpointRequest request =
    *       DeleteFirewallEndpointRequest.newBuilder()
@@ -1968,7 +2194,16 @@ public class FirewallActivationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single project Endpoint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteProjectFirewallEndpointAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirewallActivationSettings}.
+   *
+   * <p>Deletes a single project Endpoint.
    *
    * <p>Sample code:
    *
@@ -1977,7 +2212,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   DeleteFirewallEndpointRequest request =
    *       DeleteFirewallEndpointRequest.newBuilder()
@@ -2003,6 +2238,16 @@ public class FirewallActivationClient implements BackgroundResource {
   /**
    * Update a single org Endpoint.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2010,7 +2255,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   FirewallEndpoint firewallEndpoint = FirewallEndpoint.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2024,7 +2269,6 @@ public class FirewallActivationClient implements BackgroundResource {
    *     Endpoint resource by the update. The fields specified in the update_mask are relative to
    *     the resource, not the full request. A field will be overwritten if it is in the mask. If
    *     the user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FirewallEndpoint, OperationMetadata> updateFirewallEndpointAsync(
       FirewallEndpoint firewallEndpoint, FieldMask updateMask) {
@@ -2040,6 +2284,16 @@ public class FirewallActivationClient implements BackgroundResource {
   /**
    * Update a single org Endpoint.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2047,7 +2301,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   UpdateFirewallEndpointRequest request =
    *       UpdateFirewallEndpointRequest.newBuilder()
@@ -2061,7 +2315,6 @@ public class FirewallActivationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FirewallEndpoint, OperationMetadata> updateFirewallEndpointAsync(
       UpdateFirewallEndpointRequest request) {
@@ -2070,7 +2323,16 @@ public class FirewallActivationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a single org Endpoint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateFirewallEndpointAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirewallActivationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Update a single org Endpoint.
    *
    * <p>Sample code:
    *
@@ -2079,7 +2341,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   UpdateFirewallEndpointRequest request =
    *       UpdateFirewallEndpointRequest.newBuilder()
@@ -2101,7 +2363,15 @@ public class FirewallActivationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a single org Endpoint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateFirewallEndpointAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirewallActivationSettings}.
+   *
+   * <p>Update a single org Endpoint.
    *
    * <p>Sample code:
    *
@@ -2110,7 +2380,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   UpdateFirewallEndpointRequest request =
    *       UpdateFirewallEndpointRequest.newBuilder()
@@ -2134,6 +2404,16 @@ public class FirewallActivationClient implements BackgroundResource {
   /**
    * Update a single project Endpoint.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2141,7 +2421,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   FirewallEndpoint firewallEndpoint = FirewallEndpoint.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2157,7 +2437,6 @@ public class FirewallActivationClient implements BackgroundResource {
    *     Endpoint resource by the update. The fields specified in the update_mask are relative to
    *     the resource, not the full request. A field will be overwritten if it is in the mask. If
    *     the user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FirewallEndpoint, OperationMetadata>
       updateProjectFirewallEndpointAsync(FirewallEndpoint firewallEndpoint, FieldMask updateMask) {
@@ -2173,6 +2452,16 @@ public class FirewallActivationClient implements BackgroundResource {
   /**
    * Update a single project Endpoint.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2180,7 +2469,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   UpdateFirewallEndpointRequest request =
    *       UpdateFirewallEndpointRequest.newBuilder()
@@ -2194,7 +2483,6 @@ public class FirewallActivationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FirewallEndpoint, OperationMetadata>
       updateProjectFirewallEndpointAsync(UpdateFirewallEndpointRequest request) {
@@ -2203,7 +2491,16 @@ public class FirewallActivationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a single project Endpoint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateProjectFirewallEndpointAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirewallActivationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Update a single project Endpoint.
    *
    * <p>Sample code:
    *
@@ -2212,7 +2509,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   UpdateFirewallEndpointRequest request =
    *       UpdateFirewallEndpointRequest.newBuilder()
@@ -2236,7 +2533,16 @@ public class FirewallActivationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a single project Endpoint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateProjectFirewallEndpointAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirewallActivationSettings}.
+   *
+   * <p>Update a single project Endpoint.
    *
    * <p>Sample code:
    *
@@ -2245,7 +2551,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   UpdateFirewallEndpointRequest request =
    *       UpdateFirewallEndpointRequest.newBuilder()
@@ -2276,7 +2582,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (FirewallEndpointAssociation element :
@@ -2290,7 +2596,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListFirewallEndpointAssociationsPagedResponse listFirewallEndpointAssociations(
-      LocationName parent) {
+      @Nullable LocationName parent) {
     ListFirewallEndpointAssociationsRequest request =
         ListFirewallEndpointAssociationsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2309,7 +2615,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (FirewallEndpointAssociation element :
@@ -2340,7 +2646,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   ListFirewallEndpointAssociationsRequest request =
    *       ListFirewallEndpointAssociationsRequest.newBuilder()
@@ -2376,7 +2682,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   ListFirewallEndpointAssociationsRequest request =
    *       ListFirewallEndpointAssociationsRequest.newBuilder()
@@ -2405,7 +2711,14 @@ public class FirewallActivationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Associations in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFirewallEndpointAssociations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FirewallActivationSettings}.
+   *
+   * <p>Lists Associations in a given project and location.
    *
    * <p>Sample code:
    *
@@ -2414,7 +2727,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   ListFirewallEndpointAssociationsRequest request =
    *       ListFirewallEndpointAssociationsRequest.newBuilder()
@@ -2457,7 +2770,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   FirewallEndpointAssociationName name =
    *       FirewallEndpointAssociationName.of(
@@ -2471,7 +2784,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final FirewallEndpointAssociation getFirewallEndpointAssociation(
-      FirewallEndpointAssociationName name) {
+      @Nullable FirewallEndpointAssociationName name) {
     GetFirewallEndpointAssociationRequest request =
         GetFirewallEndpointAssociationRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2490,7 +2803,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   String name =
    *       FirewallEndpointAssociationName.of(
@@ -2521,7 +2834,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   GetFirewallEndpointAssociationRequest request =
    *       GetFirewallEndpointAssociationRequest.newBuilder()
@@ -2545,7 +2858,14 @@ public class FirewallActivationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single FirewallEndpointAssociation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getFirewallEndpointAssociation(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FirewallActivationSettings}.
+   *
+   * <p>Gets details of a single FirewallEndpointAssociation.
    *
    * <p>Sample code:
    *
@@ -2554,7 +2874,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   GetFirewallEndpointAssociationRequest request =
    *       GetFirewallEndpointAssociationRequest.newBuilder()
@@ -2579,6 +2899,16 @@ public class FirewallActivationClient implements BackgroundResource {
   /**
    * Creates a new FirewallEndpointAssociation in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2586,7 +2916,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   FirewallEndpointAssociation firewallEndpointAssociation =
@@ -2605,11 +2935,10 @@ public class FirewallActivationClient implements BackgroundResource {
    * @param firewallEndpointAssociationId Optional. Id of the requesting object. If auto-generating
    *     Id server-side, remove this field and firewall_endpoint_association_id from the
    *     method_signature of Create RPC.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FirewallEndpointAssociation, OperationMetadata>
       createFirewallEndpointAssociationAsync(
-          LocationName parent,
+          @Nullable LocationName parent,
           FirewallEndpointAssociation firewallEndpointAssociation,
           String firewallEndpointAssociationId) {
     CreateFirewallEndpointAssociationRequest request =
@@ -2625,6 +2954,16 @@ public class FirewallActivationClient implements BackgroundResource {
   /**
    * Creates a new FirewallEndpointAssociation in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2632,7 +2971,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   FirewallEndpointAssociation firewallEndpointAssociation =
@@ -2651,7 +2990,6 @@ public class FirewallActivationClient implements BackgroundResource {
    * @param firewallEndpointAssociationId Optional. Id of the requesting object. If auto-generating
    *     Id server-side, remove this field and firewall_endpoint_association_id from the
    *     method_signature of Create RPC.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FirewallEndpointAssociation, OperationMetadata>
       createFirewallEndpointAssociationAsync(
@@ -2671,6 +3009,16 @@ public class FirewallActivationClient implements BackgroundResource {
   /**
    * Creates a new FirewallEndpointAssociation in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2678,7 +3026,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   CreateFirewallEndpointAssociationRequest request =
    *       CreateFirewallEndpointAssociationRequest.newBuilder()
@@ -2693,7 +3041,6 @@ public class FirewallActivationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FirewallEndpointAssociation, OperationMetadata>
       createFirewallEndpointAssociationAsync(CreateFirewallEndpointAssociationRequest request) {
@@ -2702,7 +3049,16 @@ public class FirewallActivationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new FirewallEndpointAssociation in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createFirewallEndpointAssociationAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirewallActivationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new FirewallEndpointAssociation in a given project and location.
    *
    * <p>Sample code:
    *
@@ -2711,7 +3067,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   CreateFirewallEndpointAssociationRequest request =
    *       CreateFirewallEndpointAssociationRequest.newBuilder()
@@ -2737,7 +3093,16 @@ public class FirewallActivationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new FirewallEndpointAssociation in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createFirewallEndpointAssociationAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirewallActivationSettings}.
+   *
+   * <p>Creates a new FirewallEndpointAssociation in a given project and location.
    *
    * <p>Sample code:
    *
@@ -2746,7 +3111,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   CreateFirewallEndpointAssociationRequest request =
    *       CreateFirewallEndpointAssociationRequest.newBuilder()
@@ -2771,6 +3136,16 @@ public class FirewallActivationClient implements BackgroundResource {
   /**
    * Deletes a single FirewallEndpointAssociation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2778,7 +3153,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   FirewallEndpointAssociationName name =
    *       FirewallEndpointAssociationName.of(
@@ -2788,10 +3163,9 @@ public class FirewallActivationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteFirewallEndpointAssociationAsync(
-      FirewallEndpointAssociationName name) {
+      @Nullable FirewallEndpointAssociationName name) {
     DeleteFirewallEndpointAssociationRequest request =
         DeleteFirewallEndpointAssociationRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2803,6 +3177,16 @@ public class FirewallActivationClient implements BackgroundResource {
   /**
    * Deletes a single FirewallEndpointAssociation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2810,7 +3194,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   String name =
    *       FirewallEndpointAssociationName.of(
@@ -2821,7 +3205,6 @@ public class FirewallActivationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteFirewallEndpointAssociationAsync(
       String name) {
@@ -2834,6 +3217,16 @@ public class FirewallActivationClient implements BackgroundResource {
   /**
    * Deletes a single FirewallEndpointAssociation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2841,7 +3234,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   DeleteFirewallEndpointAssociationRequest request =
    *       DeleteFirewallEndpointAssociationRequest.newBuilder()
@@ -2856,7 +3249,6 @@ public class FirewallActivationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteFirewallEndpointAssociationAsync(
       DeleteFirewallEndpointAssociationRequest request) {
@@ -2865,7 +3257,16 @@ public class FirewallActivationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single FirewallEndpointAssociation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteFirewallEndpointAssociationAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirewallActivationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single FirewallEndpointAssociation.
    *
    * <p>Sample code:
    *
@@ -2874,7 +3275,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   DeleteFirewallEndpointAssociationRequest request =
    *       DeleteFirewallEndpointAssociationRequest.newBuilder()
@@ -2900,7 +3301,16 @@ public class FirewallActivationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single FirewallEndpointAssociation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteFirewallEndpointAssociationAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirewallActivationSettings}.
+   *
+   * <p>Deletes a single FirewallEndpointAssociation.
    *
    * <p>Sample code:
    *
@@ -2909,7 +3319,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   DeleteFirewallEndpointAssociationRequest request =
    *       DeleteFirewallEndpointAssociationRequest.newBuilder()
@@ -2935,6 +3345,16 @@ public class FirewallActivationClient implements BackgroundResource {
   /**
    * Update a single FirewallEndpointAssociation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2942,7 +3362,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   FirewallEndpointAssociation firewallEndpointAssociation =
    *       FirewallEndpointAssociation.newBuilder().build();
@@ -2959,7 +3379,6 @@ public class FirewallActivationClient implements BackgroundResource {
    *     Association resource by the update. The fields specified in the update_mask are relative to
    *     the resource, not the full request. A field will be overwritten if it is in the mask. If
    *     the user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FirewallEndpointAssociation, OperationMetadata>
       updateFirewallEndpointAssociationAsync(
@@ -2976,6 +3395,16 @@ public class FirewallActivationClient implements BackgroundResource {
   /**
    * Update a single FirewallEndpointAssociation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2983,7 +3412,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   UpdateFirewallEndpointAssociationRequest request =
    *       UpdateFirewallEndpointAssociationRequest.newBuilder()
@@ -2997,7 +3426,6 @@ public class FirewallActivationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FirewallEndpointAssociation, OperationMetadata>
       updateFirewallEndpointAssociationAsync(UpdateFirewallEndpointAssociationRequest request) {
@@ -3006,7 +3434,16 @@ public class FirewallActivationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a single FirewallEndpointAssociation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateFirewallEndpointAssociationAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirewallActivationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Update a single FirewallEndpointAssociation.
    *
    * <p>Sample code:
    *
@@ -3015,7 +3452,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   UpdateFirewallEndpointAssociationRequest request =
    *       UpdateFirewallEndpointAssociationRequest.newBuilder()
@@ -3040,7 +3477,16 @@ public class FirewallActivationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a single FirewallEndpointAssociation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateFirewallEndpointAssociationAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirewallActivationSettings}.
+   *
+   * <p>Update a single FirewallEndpointAssociation.
    *
    * <p>Sample code:
    *
@@ -3049,7 +3495,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   UpdateFirewallEndpointAssociationRequest request =
    *       UpdateFirewallEndpointAssociationRequest.newBuilder()
@@ -3092,7 +3538,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -3137,7 +3583,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -3162,7 +3608,14 @@ public class FirewallActivationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FirewallActivationSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -3183,7 +3636,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -3223,7 +3676,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = firewallActivationClient.getLocation(request);
@@ -3239,7 +3692,13 @@ public class FirewallActivationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FirewallActivationSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -3248,7 +3707,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future =
@@ -3275,7 +3734,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -3299,7 +3758,13 @@ public class FirewallActivationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FirewallActivationSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -3310,7 +3775,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -3344,7 +3809,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -3367,7 +3832,13 @@ public class FirewallActivationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FirewallActivationSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -3377,7 +3848,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -3414,7 +3885,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -3437,8 +3908,15 @@ public class FirewallActivationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FirewallActivationSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
@@ -3451,7 +3929,7 @@ public class FirewallActivationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirewallActivationClient firewallActivationClient = FirewallActivationClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -3536,9 +4014,11 @@ public class FirewallActivationClient implements BackgroundResource {
           ListFirewallEndpointsPage> {
 
     private ListFirewallEndpointsPage(
-        PageContext<ListFirewallEndpointsRequest, ListFirewallEndpointsResponse, FirewallEndpoint>
+        @Nullable
+            PageContext<
+                ListFirewallEndpointsRequest, ListFirewallEndpointsResponse, FirewallEndpoint>
             context,
-        ListFirewallEndpointsResponse response) {
+        @Nullable ListFirewallEndpointsResponse response) {
       super(context, response);
     }
 
@@ -3548,15 +4028,19 @@ public class FirewallActivationClient implements BackgroundResource {
 
     @Override
     protected ListFirewallEndpointsPage createPage(
-        PageContext<ListFirewallEndpointsRequest, ListFirewallEndpointsResponse, FirewallEndpoint>
+        @Nullable
+            PageContext<
+                ListFirewallEndpointsRequest, ListFirewallEndpointsResponse, FirewallEndpoint>
             context,
-        ListFirewallEndpointsResponse response) {
+        @Nullable ListFirewallEndpointsResponse response) {
       return new ListFirewallEndpointsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListFirewallEndpointsPage> createPageAsync(
-        PageContext<ListFirewallEndpointsRequest, ListFirewallEndpointsResponse, FirewallEndpoint>
+        @Nullable
+            PageContext<
+                ListFirewallEndpointsRequest, ListFirewallEndpointsResponse, FirewallEndpoint>
             context,
         ApiFuture<ListFirewallEndpointsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -3572,7 +4056,7 @@ public class FirewallActivationClient implements BackgroundResource {
           ListFirewallEndpointsFixedSizeCollection> {
 
     private ListFirewallEndpointsFixedSizeCollection(
-        List<ListFirewallEndpointsPage> pages, int collectionSize) {
+        @Nullable List<ListFirewallEndpointsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -3582,7 +4066,7 @@ public class FirewallActivationClient implements BackgroundResource {
 
     @Override
     protected ListFirewallEndpointsFixedSizeCollection createCollection(
-        List<ListFirewallEndpointsPage> pages, int collectionSize) {
+        @Nullable List<ListFirewallEndpointsPage> pages, int collectionSize) {
       return new ListFirewallEndpointsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -3621,9 +4105,11 @@ public class FirewallActivationClient implements BackgroundResource {
           ListProjectFirewallEndpointsPage> {
 
     private ListProjectFirewallEndpointsPage(
-        PageContext<ListFirewallEndpointsRequest, ListFirewallEndpointsResponse, FirewallEndpoint>
+        @Nullable
+            PageContext<
+                ListFirewallEndpointsRequest, ListFirewallEndpointsResponse, FirewallEndpoint>
             context,
-        ListFirewallEndpointsResponse response) {
+        @Nullable ListFirewallEndpointsResponse response) {
       super(context, response);
     }
 
@@ -3633,15 +4119,19 @@ public class FirewallActivationClient implements BackgroundResource {
 
     @Override
     protected ListProjectFirewallEndpointsPage createPage(
-        PageContext<ListFirewallEndpointsRequest, ListFirewallEndpointsResponse, FirewallEndpoint>
+        @Nullable
+            PageContext<
+                ListFirewallEndpointsRequest, ListFirewallEndpointsResponse, FirewallEndpoint>
             context,
-        ListFirewallEndpointsResponse response) {
+        @Nullable ListFirewallEndpointsResponse response) {
       return new ListProjectFirewallEndpointsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListProjectFirewallEndpointsPage> createPageAsync(
-        PageContext<ListFirewallEndpointsRequest, ListFirewallEndpointsResponse, FirewallEndpoint>
+        @Nullable
+            PageContext<
+                ListFirewallEndpointsRequest, ListFirewallEndpointsResponse, FirewallEndpoint>
             context,
         ApiFuture<ListFirewallEndpointsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -3657,7 +4147,7 @@ public class FirewallActivationClient implements BackgroundResource {
           ListProjectFirewallEndpointsFixedSizeCollection> {
 
     private ListProjectFirewallEndpointsFixedSizeCollection(
-        List<ListProjectFirewallEndpointsPage> pages, int collectionSize) {
+        @Nullable List<ListProjectFirewallEndpointsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -3667,7 +4157,7 @@ public class FirewallActivationClient implements BackgroundResource {
 
     @Override
     protected ListProjectFirewallEndpointsFixedSizeCollection createCollection(
-        List<ListProjectFirewallEndpointsPage> pages, int collectionSize) {
+        @Nullable List<ListProjectFirewallEndpointsPage> pages, int collectionSize) {
       return new ListProjectFirewallEndpointsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -3710,12 +4200,13 @@ public class FirewallActivationClient implements BackgroundResource {
           ListFirewallEndpointAssociationsPage> {
 
     private ListFirewallEndpointAssociationsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListFirewallEndpointAssociationsRequest,
                 ListFirewallEndpointAssociationsResponse,
                 FirewallEndpointAssociation>
             context,
-        ListFirewallEndpointAssociationsResponse response) {
+        @Nullable ListFirewallEndpointAssociationsResponse response) {
       super(context, response);
     }
 
@@ -3725,18 +4216,20 @@ public class FirewallActivationClient implements BackgroundResource {
 
     @Override
     protected ListFirewallEndpointAssociationsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListFirewallEndpointAssociationsRequest,
                 ListFirewallEndpointAssociationsResponse,
                 FirewallEndpointAssociation>
             context,
-        ListFirewallEndpointAssociationsResponse response) {
+        @Nullable ListFirewallEndpointAssociationsResponse response) {
       return new ListFirewallEndpointAssociationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListFirewallEndpointAssociationsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListFirewallEndpointAssociationsRequest,
                 ListFirewallEndpointAssociationsResponse,
                 FirewallEndpointAssociation>
@@ -3755,7 +4248,7 @@ public class FirewallActivationClient implements BackgroundResource {
           ListFirewallEndpointAssociationsFixedSizeCollection> {
 
     private ListFirewallEndpointAssociationsFixedSizeCollection(
-        List<ListFirewallEndpointAssociationsPage> pages, int collectionSize) {
+        @Nullable List<ListFirewallEndpointAssociationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -3765,7 +4258,7 @@ public class FirewallActivationClient implements BackgroundResource {
 
     @Override
     protected ListFirewallEndpointAssociationsFixedSizeCollection createCollection(
-        List<ListFirewallEndpointAssociationsPage> pages, int collectionSize) {
+        @Nullable List<ListFirewallEndpointAssociationsPage> pages, int collectionSize) {
       return new ListFirewallEndpointAssociationsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -3799,8 +4292,8 @@ public class FirewallActivationClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -3810,14 +4303,14 @@ public class FirewallActivationClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -3831,7 +4324,8 @@ public class FirewallActivationClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -3841,7 +4335,7 @@ public class FirewallActivationClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

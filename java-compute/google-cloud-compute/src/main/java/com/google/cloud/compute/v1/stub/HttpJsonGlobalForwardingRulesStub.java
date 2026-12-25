@@ -140,6 +140,9 @@ public class HttpJsonGlobalForwardingRulesStub extends GlobalForwardingRulesStub
                             Map<String, List<String>> fields = new HashMap<>();
                             ProtoRestSerializer<GetGlobalForwardingRuleRequest> serializer =
                                 ProtoRestSerializer.create();
+                            if (request.hasView()) {
+                              serializer.putQueryParam(fields, "view", request.getView());
+                            }
                             return fields;
                           })
                       .setRequestBodyExtractor(request -> null)
@@ -239,12 +242,6 @@ public class HttpJsonGlobalForwardingRulesStub extends GlobalForwardingRulesStub
                             }
                             if (request.hasPageToken()) {
                               serializer.putQueryParam(fields, "pageToken", request.getPageToken());
-                            }
-                            if (request.hasReturnPartialSuccess()) {
-                              serializer.putQueryParam(
-                                  fields,
-                                  "returnPartialSuccess",
-                                  request.getReturnPartialSuccess());
                             }
                             return fields;
                           })

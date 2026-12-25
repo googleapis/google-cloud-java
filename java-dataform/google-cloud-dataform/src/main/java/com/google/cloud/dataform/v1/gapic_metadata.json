@@ -25,6 +25,9 @@
             "CreateCompilationResult": {
               "methods": ["createCompilationResult", "createCompilationResult", "createCompilationResult", "createCompilationResultCallable"]
             },
+            "CreateCompilationResultLongRunning": {
+              "methods": ["createCompilationResultLongRunningAsync", "createCompilationResultLongRunningAsync", "createCompilationResultLongRunningAsync", "createCompilationResultLongRunningOperationCallable", "createCompilationResultLongRunningCallable"]
+            },
             "CreateFolder": {
               "methods": ["createFolder", "createFolder", "createFolder", "createFolderCallable"]
             },
@@ -45,6 +48,9 @@
             },
             "CreateWorkspace": {
               "methods": ["createWorkspace", "createWorkspace", "createWorkspace", "createWorkspaceCallable"]
+            },
+            "CreateWorkspaceLongRunning": {
+              "methods": ["createWorkspaceLongRunningAsync", "createWorkspaceLongRunningAsync", "createWorkspaceLongRunningAsync", "createWorkspaceLongRunningOperationCallable", "createWorkspaceLongRunningCallable"]
             },
             "DeleteFolder": {
               "methods": ["deleteFolder", "deleteFolder", "deleteFolder", "deleteFolderCallable"]

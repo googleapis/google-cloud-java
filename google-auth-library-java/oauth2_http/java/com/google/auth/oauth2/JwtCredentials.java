@@ -40,6 +40,7 @@ import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Preconditions;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.io.IOException;
+import java.io.ObjectInputStream;
 import java.net.URI;
 import java.security.GeneralSecurityException;
 import java.security.PrivateKey;
@@ -48,6 +49,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Credentials class for calling Google APIs using a JWT with custom claims.
@@ -60,14 +63,18 @@ import java.util.concurrent.TimeUnit;
  *     .setIssuer("some-issuer@example.com")
  *     .setSubject("some-subject@example.com")
  *     .build();
- * Credentials = JwtCredentials.newBuilder()
+ * JwtCredentials credentials = JwtCredentials.newBuilder()
  *     .setPrivateKey(privateKey)
  *     .setPrivateKeyId("private-key-id")
  *     .setJwtClaims(claims)
  *     .build();
  * </code></pre>
  */
+@NullMarked
 public class JwtCredentials extends Credentials implements JwtProvider {
+  // Matches the default computed serialVersionUID from released versions before universeDomain was
+  // added, so previously serialized JwtCredentials instances still deserialize.
+  private static final long serialVersionUID = 287345113251030847L;
   private static final String JWT_ACCESS_PREFIX = OAuth2Utils.BEARER_PREFIX;
   private static final String JWT_INCOMPLETE_ERROR_MESSAGE =
       "JWT claims must contain audience, " + "issuer, and subject.";
@@ -79,6 +86,7 @@ public class JwtCredentials extends Credentials implements JwtProvider {
   private final String privateKeyId;
   private final JwtClaims jwtClaims;
   private final Long lifeSpanSeconds;
+  @VisibleForTesting String universeDomain;
   @VisibleForTesting transient Clock clock;
 
   private transient String jwt;
@@ -92,6 +100,11 @@ public class JwtCredentials extends Credentials implements JwtProvider {
     Preconditions.checkState(jwtClaims.isComplete(), JWT_INCOMPLETE_ERROR_MESSAGE);
     this.lifeSpanSeconds = Preconditions.checkNotNull(builder.getLifeSpanSeconds());
     this.clock = Preconditions.checkNotNull(builder.getClock());
+    if (builder.universeDomain == null || builder.universeDomain.trim().isEmpty()) {
+      this.universeDomain = Credentials.GOOGLE_DEFAULT_UNIVERSE;
+    } else {
+      this.universeDomain = builder.universeDomain;
+    }
   }
 
   public static Builder newBuilder() {
@@ -149,7 +162,20 @@ public class JwtCredentials extends Credentials implements JwtProvider {
         .setPrivateKey(privateKey)
         .setPrivateKeyId(privateKeyId)
         .setJwtClaims(jwtClaims.merge(newClaims))
+        .setUniverseDomain(this.universeDomain)
         .build();
+  }
+
+  /**
+   * Returns the universe domain for the credential.
+   *
+   * @return the configured universe domain, or {@link Credentials#GOOGLE_DEFAULT_UNIVERSE} if none
+   *     was explicitly configured
+   * @throws IOException if retrieving the universe domain fails
+   */
+  @Override
+  public String getUniverseDomain() throws IOException {
+    return this.universeDomain;
   }
 
   @Override
@@ -158,7 +184,7 @@ public class JwtCredentials extends Credentials implements JwtProvider {
   }
 
   @Override
-  public Map<String, List<String>> getRequestMetadata(URI uri) throws IOException {
+  public Map<String, List<String>> getRequestMetadata(@Nullable URI uri) throws IOException {
     synchronized (lock) {
       if (shouldRefresh()) {
         refresh();
@@ -179,7 +205,7 @@ public class JwtCredentials extends Credentials implements JwtProvider {
   }
 
   @Override
-  public boolean equals(Object obj) {
+  public boolean equals(@Nullable Object obj) {
     if (!(obj instanceof JwtCredentials)) {
       return false;
     }
@@ -187,12 +213,18 @@ public class JwtCredentials extends Credentials implements JwtProvider {
     return Objects.equals(this.privateKey, other.privateKey)
         && Objects.equals(this.privateKeyId, other.privateKeyId)
         && Objects.equals(this.jwtClaims, other.jwtClaims)
-        && Objects.equals(this.lifeSpanSeconds, other.lifeSpanSeconds);
+        && Objects.equals(this.lifeSpanSeconds, other.lifeSpanSeconds)
+        && Objects.equals(this.universeDomain, other.universeDomain);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(this.privateKey, this.privateKeyId, this.jwtClaims, this.lifeSpanSeconds);
+    return Objects.hash(
+        this.privateKey,
+        this.privateKeyId,
+        this.jwtClaims,
+        this.lifeSpanSeconds,
+        this.universeDomain);
   }
 
   Clock getClock() {
@@ -202,12 +234,24 @@ public class JwtCredentials extends Credentials implements JwtProvider {
     return clock;
   }
 
+  private void readObject(ObjectInputStream input) throws IOException, ClassNotFoundException {
+    input.defaultReadObject();
+    clock = Clock.SYSTEM;
+    // Java deserialization bypasses the constructor and leaves fields absent from older serialized
+    // streams as null. Normalize universeDomain here so getUniverseDomain(), equals(), and
+    // hashCode() stay consistent with newly constructed default instances.
+    if (this.universeDomain == null || this.universeDomain.trim().isEmpty()) {
+      this.universeDomain = Credentials.GOOGLE_DEFAULT_UNIVERSE;
+    }
+  }
+
   public static class Builder {
     private PrivateKey privateKey;
     private String privateKeyId;
     private JwtClaims jwtClaims;
     private Clock clock = Clock.SYSTEM;
     private Long lifeSpanSeconds = TimeUnit.HOURS.toSeconds(1);
+    private @Nullable String universeDomain;
 
     protected Builder() {}
 
@@ -249,6 +293,24 @@ public class JwtCredentials extends Credentials implements JwtProvider {
 
     public Long getLifeSpanSeconds() {
       return lifeSpanSeconds;
+    }
+
+    /**
+     * Sets the universe domain for the credential. If null or blank, defaults to {@link
+     * Credentials#GOOGLE_DEFAULT_UNIVERSE}.
+     *
+     * @param universeDomain the universe domain (for example, {@code googleapis.com})
+     * @return this builder
+     */
+    @CanIgnoreReturnValue
+    public Builder setUniverseDomain(@Nullable String universeDomain) {
+      this.universeDomain = universeDomain;
+      return this;
+    }
+
+    /** Returns the configured universe domain, or {@code null} if not explicitly set. */
+    public @Nullable String getUniverseDomain() {
+      return universeDomain;
     }
 
     @CanIgnoreReturnValue

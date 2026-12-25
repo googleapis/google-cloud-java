@@ -77,6 +77,24 @@ class SessionList {
     return h;
   }
 
+  /**
+   * Unwinds a handle produced by {@link #newHandle} whose session never started, i.e. a synchronous
+   * failure in {@code SessionPoolImpl.createSession} between {@code newHandle} and {@code
+   * session.start}. Such a session stays in {@link SessionState#NEW}, so it never receives a
+   * terminal {@link SessionHandle#onSessionClosed} callback (which additionally rejects NEW
+   * sessions). This reverses exactly the bookkeeping {@code newHandle} performed so the handle
+   * doesn't strand {@link #allSessions} (blocking pool drain) or skew the pool stats.
+   */
+  void removeUnstartedHandle(SessionHandle handle) {
+    if (allSessions.remove(handle)) {
+      poolStats.startingCount--;
+      if (!handle.closing) {
+        poolStats.expectedCapacity--;
+        handle.closing = true;
+      }
+    }
+  }
+
   /** Get {@link PoolStats} */
   PoolStats getStats() {
     return poolStats;
@@ -142,7 +160,7 @@ class SessionList {
   @NotThreadSafe
   class SessionHandle {
     private final Session session;
-    private boolean inExpectedCount = true;
+    private boolean closing = false;
 
     @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
     private Optional<AfeHandle> afe = Optional.empty();
@@ -162,15 +180,17 @@ class SessionList {
       AfeHandle afeHandle =
           afeHandles.computeIfAbsent(AfeId.extract(peerInfo), (ignored) -> new AfeHandle());
       this.afe = Optional.of(afeHandle);
-      afeHandle.sessions.add(this);
       afeHandle.refCount++;
       afeHandle.lastConnected = Instant.now();
-      if (afeHandle.sessions.size() == 1) {
-        afesWithReadySessions.add(afeHandle);
-      }
 
       poolStats.startingCount--;
-      poolStats.readyCount++;
+      if (!closing) {
+        afeHandle.sessions.add(this);
+        if (afeHandle.sessions.size() == 1) {
+          afesWithReadySessions.add(afeHandle);
+        }
+        poolStats.readyCount++;
+      }
     }
 
     /**
@@ -203,7 +223,7 @@ class SessionList {
       poolStats.inUseCount--;
       inUseSessions.remove(this);
 
-      if (session.getState() == SessionState.READY) {
+      if (!closing && session.getState() == SessionState.READY) {
         poolStats.readyCount++;
         afeHandle.sessions.add(this);
         afeHandle.lastConnected = Instant.now();
@@ -238,52 +258,42 @@ class SessionList {
         poolStats.readyCount--;
       }
       // eagerly decrement expected count and make sure to avoid double counting in onSessionClosed
-      poolStats.expectedCapacity--;
-      inExpectedCount = false;
+      if (!closing) {
+        poolStats.expectedCapacity--;
+        closing = true;
+      }
     }
 
     void onSessionClosed(SessionState prevState) {
+      if (prevState == SessionState.NEW) {
+        throw new IllegalStateException("NEW session was closed");
+      }
+      if (prevState == SessionState.CLOSED) {
+        throw new IllegalStateException("double close");
+      }
       // Always drop from allSessions on the way out, even if the branch below throws — otherwise a
       // stranded handle blocks drainedFuture and pool.awaitTerminated hangs until the shared close
       // deadline elapses.
       try {
-        if (inExpectedCount) {
+        if (!closing) {
           poolStats.expectedCapacity--;
-          inExpectedCount = false;
+          closing = true;
         }
         // only update counts after the session started and has an afe associated
         afe.ifPresent(afeHandle -> afeHandle.refCount--);
 
         // NOTE: don't need to update vRpc counters, onVRpcFinish will have been invoked already
-        switch (prevState) {
-          case NEW:
-            throw new IllegalStateException("NEW session was closed");
-          case STARTING:
-            poolStats.startingCount--;
-            break;
-          case READY:
-            {
-              // afe may be empty if SessionPoolImpl.onSessionReady early-returned on poolState !=
-              // STARTED (pool closed after SessionImpl transitioned to READY but before
-              // handle.onSessionStarted ran). Skip the AFE bookkeeping cleanly rather than NPE.
-              if (afe.isPresent()) {
-                AfeHandle afeHandle = afe.get();
-                // If the session was available & idle, then we need to remove it
-                if (afeHandle.sessions.remove(this)) {
-                  poolStats.readyCount--;
-                  if (afeHandle.sessions.isEmpty()) {
-                    afesWithReadySessions.remove(afeHandle);
-                  }
-                }
-              }
-              break;
+        if (!afe.isPresent()) {
+          poolStats.startingCount--;
+        } else {
+          AfeHandle afeHandle = afe.get();
+          // If the session was available & idle, then we need to remove it
+          if (afeHandle.sessions.remove(this)) {
+            poolStats.readyCount--;
+            if (afeHandle.sessions.isEmpty()) {
+              afesWithReadySessions.remove(afeHandle);
             }
-          case CLOSING:
-          case WAIT_SERVER_CLOSE:
-            // noop
-            break;
-          case CLOSED:
-            throw new IllegalStateException("double close");
+          }
         }
       } finally {
         allSessions.remove(this);

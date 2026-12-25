@@ -54,6 +54,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -68,7 +69,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (NotificationChannelServiceClient notificationChannelServiceClient =
  *     NotificationChannelServiceClient.create()) {
  *   NotificationChannelDescriptorName name =
@@ -296,8 +297,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * NotificationChannelServiceSettings to create(). For example:
@@ -309,13 +311,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * NotificationChannelServiceSettings notificationChannelServiceSettings =
  *     NotificationChannelServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * NotificationChannelServiceClient notificationChannelServiceClient =
  *     NotificationChannelServiceClient.create(notificationChannelServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * notificationChannelServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -325,11 +330,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * NotificationChannelServiceSettings notificationChannelServiceSettings =
  *     NotificationChannelServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * NotificationChannelServiceClient notificationChannelServiceClient =
  *     NotificationChannelServiceClient.create(notificationChannelServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * notificationChannelServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -337,7 +345,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class NotificationChannelServiceClient implements BackgroundResource {
-  private final NotificationChannelServiceSettings settings;
+  private final @Nullable NotificationChannelServiceSettings settings;
   private final NotificationChannelServiceStub stub;
 
   /** Constructs an instance of NotificationChannelServiceClient with default settings. */
@@ -379,7 +387,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final NotificationChannelServiceSettings getSettings() {
+  public final @Nullable NotificationChannelServiceSettings getSettings() {
     return settings;
   }
 
@@ -399,7 +407,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   ResourceName name = ResourceName.of("[FOLDER]");
@@ -421,7 +429,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListNotificationChannelDescriptorsPagedResponse listNotificationChannelDescriptors(
-      ResourceName name) {
+      @Nullable ResourceName name) {
     ListNotificationChannelDescriptorsRequest request =
         ListNotificationChannelDescriptorsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -441,7 +449,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   OrganizationName name = OrganizationName.of("[ORGANIZATION]");
@@ -463,7 +471,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListNotificationChannelDescriptorsPagedResponse listNotificationChannelDescriptors(
-      OrganizationName name) {
+      @Nullable OrganizationName name) {
     ListNotificationChannelDescriptorsRequest request =
         ListNotificationChannelDescriptorsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -483,7 +491,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   ProjectName name = ProjectName.of("[PROJECT]");
@@ -505,7 +513,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListNotificationChannelDescriptorsPagedResponse listNotificationChannelDescriptors(
-      ProjectName name) {
+      @Nullable ProjectName name) {
     ListNotificationChannelDescriptorsRequest request =
         ListNotificationChannelDescriptorsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -525,7 +533,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   String name = ProjectName.of("[PROJECT]").toString();
@@ -565,7 +573,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   ListNotificationChannelDescriptorsRequest request =
@@ -603,7 +611,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   ListNotificationChannelDescriptorsRequest request =
@@ -632,8 +640,15 @@ public class NotificationChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the descriptors for supported channel types. The use of descriptors makes it possible for
-   * new channel types to be dynamically added.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listNotificationChannelDescriptors(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NotificationChannelServiceSettings}.
+   *
+   * <p>Lists the descriptors for supported channel types. The use of descriptors makes it possible
+   * for new channel types to be dynamically added.
    *
    * <p>Sample code:
    *
@@ -642,7 +657,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   ListNotificationChannelDescriptorsRequest request =
@@ -687,7 +702,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   NotificationChannelDescriptorName name =
@@ -703,7 +718,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final NotificationChannelDescriptor getNotificationChannelDescriptor(
-      NotificationChannelDescriptorName name) {
+      @Nullable NotificationChannelDescriptorName name) {
     GetNotificationChannelDescriptorRequest request =
         GetNotificationChannelDescriptorRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -723,7 +738,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   String name =
@@ -757,7 +772,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   GetNotificationChannelDescriptorRequest request =
@@ -782,7 +797,14 @@ public class NotificationChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a single channel descriptor. The descriptor indicates which fields are expected /
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getNotificationChannelDescriptor(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NotificationChannelServiceSettings}.
+   *
+   * <p>Gets a single channel descriptor. The descriptor indicates which fields are expected /
    * permitted for a notification channel of the given type.
    *
    * <p>Sample code:
@@ -792,7 +814,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   GetNotificationChannelDescriptorRequest request =
@@ -828,7 +850,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   ResourceName name = ResourceName.of("[FOLDER]");
@@ -848,7 +870,8 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    *     operation.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListNotificationChannelsPagedResponse listNotificationChannels(ResourceName name) {
+  public final ListNotificationChannelsPagedResponse listNotificationChannels(
+      @Nullable ResourceName name) {
     ListNotificationChannelsRequest request =
         ListNotificationChannelsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -868,7 +891,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   OrganizationName name = OrganizationName.of("[ORGANIZATION]");
@@ -889,7 +912,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListNotificationChannelsPagedResponse listNotificationChannels(
-      OrganizationName name) {
+      @Nullable OrganizationName name) {
     ListNotificationChannelsRequest request =
         ListNotificationChannelsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -909,7 +932,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   ProjectName name = ProjectName.of("[PROJECT]");
@@ -929,7 +952,8 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    *     operation.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListNotificationChannelsPagedResponse listNotificationChannels(ProjectName name) {
+  public final ListNotificationChannelsPagedResponse listNotificationChannels(
+      @Nullable ProjectName name) {
     ListNotificationChannelsRequest request =
         ListNotificationChannelsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -949,7 +973,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   String name = ProjectName.of("[PROJECT]").toString();
@@ -987,7 +1011,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   ListNotificationChannelsRequest request =
@@ -1025,7 +1049,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   ListNotificationChannelsRequest request =
@@ -1054,7 +1078,14 @@ public class NotificationChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the notification channels that have been created for the project. To list the types of
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listNotificationChannels(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NotificationChannelServiceSettings}.
+   *
+   * <p>Lists the notification channels that have been created for the project. To list the types of
    * notification channels that are supported, use the `ListNotificationChannelDescriptors` method.
    *
    * <p>Sample code:
@@ -1064,7 +1095,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   ListNotificationChannelsRequest request =
@@ -1110,7 +1141,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   NotificationChannelName name =
@@ -1124,7 +1155,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    *     <p>projects/[PROJECT_ID_OR_NUMBER]/notificationChannels/[CHANNEL_ID]
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final NotificationChannel getNotificationChannel(NotificationChannelName name) {
+  public final NotificationChannel getNotificationChannel(@Nullable NotificationChannelName name) {
     GetNotificationChannelRequest request =
         GetNotificationChannelRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1146,7 +1177,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   String name =
@@ -1181,7 +1212,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   GetNotificationChannelRequest request =
@@ -1205,7 +1236,14 @@ public class NotificationChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a single notification channel. The channel includes the relevant configuration details
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getNotificationChannel(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NotificationChannelServiceSettings}.
+   *
+   * <p>Gets a single notification channel. The channel includes the relevant configuration details
    * with which the channel was created. However, the response may truncate or omit passwords, API
    * keys, or other private key matter and thus the response may not be 100% identical to the
    * information that was supplied in the call to the create method.
@@ -1217,7 +1255,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   GetNotificationChannelRequest request =
@@ -1255,7 +1293,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   ResourceName name = ResourceName.of("[FOLDER]");
@@ -1276,7 +1314,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final NotificationChannel createNotificationChannel(
-      ResourceName name, NotificationChannel notificationChannel) {
+      @Nullable ResourceName name, NotificationChannel notificationChannel) {
     CreateNotificationChannelRequest request =
         CreateNotificationChannelRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1301,7 +1339,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   OrganizationName name = OrganizationName.of("[ORGANIZATION]");
@@ -1322,7 +1360,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final NotificationChannel createNotificationChannel(
-      OrganizationName name, NotificationChannel notificationChannel) {
+      @Nullable OrganizationName name, NotificationChannel notificationChannel) {
     CreateNotificationChannelRequest request =
         CreateNotificationChannelRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1347,7 +1385,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   ProjectName name = ProjectName.of("[PROJECT]");
@@ -1368,7 +1406,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final NotificationChannel createNotificationChannel(
-      ProjectName name, NotificationChannel notificationChannel) {
+      @Nullable ProjectName name, NotificationChannel notificationChannel) {
     CreateNotificationChannelRequest request =
         CreateNotificationChannelRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1393,7 +1431,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   String name = ProjectName.of("[PROJECT]").toString();
@@ -1439,7 +1477,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   CreateNotificationChannelRequest request =
@@ -1462,7 +1500,14 @@ public class NotificationChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new notification channel, representing a single notification endpoint such as an
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createNotificationChannel(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NotificationChannelServiceSettings}.
+   *
+   * <p>Creates a new notification channel, representing a single notification endpoint such as an
    * email address, SMS number, or PagerDuty service.
    *
    * <p>Design your application to single-thread API calls that modify the state of notification
@@ -1476,7 +1521,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   CreateNotificationChannelRequest request =
@@ -1511,7 +1556,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1553,7 +1598,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   UpdateNotificationChannelRequest request =
@@ -1576,7 +1621,14 @@ public class NotificationChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a notification channel. Fields not specified in the field mask remain unchanged.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateNotificationChannel(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NotificationChannelServiceSettings}.
+   *
+   * <p>Updates a notification channel. Fields not specified in the field mask remain unchanged.
    *
    * <p>Design your application to single-thread API calls that modify the state of notification
    * channels in a single project. This includes calls to CreateNotificationChannel,
@@ -1589,7 +1641,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   UpdateNotificationChannelRequest request =
@@ -1624,7 +1676,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   NotificationChannelName name =
@@ -1642,7 +1694,8 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    *     will fail if the notification channel is referenced by existing alerting policies.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteNotificationChannel(NotificationChannelName name, boolean force) {
+  public final void deleteNotificationChannel(
+      @Nullable NotificationChannelName name, boolean force) {
     DeleteNotificationChannelRequest request =
         DeleteNotificationChannelRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1666,7 +1719,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   String name =
@@ -1706,7 +1759,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   DeleteNotificationChannelRequest request =
@@ -1730,7 +1783,14 @@ public class NotificationChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a notification channel.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteNotificationChannel(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NotificationChannelServiceSettings}.
+   *
+   * <p>Deletes a notification channel.
    *
    * <p>Design your application to single-thread API calls that modify the state of notification
    * channels in a single project. This includes calls to CreateNotificationChannel,
@@ -1743,7 +1803,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   DeleteNotificationChannelRequest request =
@@ -1778,7 +1838,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   NotificationChannelName name =
@@ -1791,7 +1851,8 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * @param name Required. The notification channel to which to send a verification code.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void sendNotificationChannelVerificationCode(NotificationChannelName name) {
+  public final void sendNotificationChannelVerificationCode(
+      @Nullable NotificationChannelName name) {
     SendNotificationChannelVerificationCodeRequest request =
         SendNotificationChannelVerificationCodeRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1811,7 +1872,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   String name =
@@ -1843,7 +1904,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   SendNotificationChannelVerificationCodeRequest request =
@@ -1867,7 +1928,14 @@ public class NotificationChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Causes a verification code to be delivered to the channel. The code can then be supplied in
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * sendNotificationChannelVerificationCode(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NotificationChannelServiceSettings}.
+   *
+   * <p>Causes a verification code to be delivered to the channel. The code can then be supplied in
    * `VerifyNotificationChannel` to verify the channel.
    *
    * <p>Sample code:
@@ -1877,7 +1945,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   SendNotificationChannelVerificationCodeRequest request =
@@ -1927,7 +1995,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   NotificationChannelName name =
@@ -1944,7 +2012,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final GetNotificationChannelVerificationCodeResponse
-      getNotificationChannelVerificationCode(NotificationChannelName name) {
+      getNotificationChannelVerificationCode(@Nullable NotificationChannelName name) {
     GetNotificationChannelVerificationCodeRequest request =
         GetNotificationChannelVerificationCodeRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1978,7 +2046,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   String name =
@@ -2028,7 +2096,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   GetNotificationChannelVerificationCodeRequest request =
@@ -2055,9 +2123,16 @@ public class NotificationChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Requests a verification code for an already verified channel that can then be used in a call to
-   * VerifyNotificationChannel() on a different channel with an equivalent identity in the same or
-   * in a different project. This makes it possible to copy a channel between projects without
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getNotificationChannelVerificationCode(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NotificationChannelServiceSettings}.
+   *
+   * <p>Requests a verification code for an already verified channel that can then be used in a call
+   * to VerifyNotificationChannel() on a different channel with an equivalent identity in the same
+   * or in a different project. This makes it possible to copy a channel between projects without
    * requiring manual reverification of the channel. If the channel is not in the verified state,
    * this method will fail (in other words, this may only be used if the
    * SendNotificationChannelVerificationCode and VerifyNotificationChannel paths have already been
@@ -2079,7 +2154,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   GetNotificationChannelVerificationCodeRequest request =
@@ -2118,7 +2193,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   NotificationChannelName name =
@@ -2140,7 +2215,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final NotificationChannel verifyNotificationChannel(
-      NotificationChannelName name, String code) {
+      @Nullable NotificationChannelName name, String code) {
     VerifyNotificationChannelRequest request =
         VerifyNotificationChannelRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2161,7 +2236,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   String name =
@@ -2201,7 +2276,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   VerifyNotificationChannelRequest request =
@@ -2227,8 +2302,15 @@ public class NotificationChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Verifies a `NotificationChannel` by proving receipt of the code delivered to the channel as a
-   * result of calling `SendNotificationChannelVerificationCode`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * verifyNotificationChannel(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NotificationChannelServiceSettings}.
+   *
+   * <p>Verifies a `NotificationChannel` by proving receipt of the code delivered to the channel as
+   * a result of calling `SendNotificationChannelVerificationCode`.
    *
    * <p>Sample code:
    *
@@ -2237,7 +2319,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationChannelServiceClient notificationChannelServiceClient =
    *     NotificationChannelServiceClient.create()) {
    *   VerifyNotificationChannelRequest request =
@@ -2328,12 +2410,13 @@ public class NotificationChannelServiceClient implements BackgroundResource {
           ListNotificationChannelDescriptorsPage> {
 
     private ListNotificationChannelDescriptorsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListNotificationChannelDescriptorsRequest,
                 ListNotificationChannelDescriptorsResponse,
                 NotificationChannelDescriptor>
             context,
-        ListNotificationChannelDescriptorsResponse response) {
+        @Nullable ListNotificationChannelDescriptorsResponse response) {
       super(context, response);
     }
 
@@ -2343,18 +2426,20 @@ public class NotificationChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListNotificationChannelDescriptorsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListNotificationChannelDescriptorsRequest,
                 ListNotificationChannelDescriptorsResponse,
                 NotificationChannelDescriptor>
             context,
-        ListNotificationChannelDescriptorsResponse response) {
+        @Nullable ListNotificationChannelDescriptorsResponse response) {
       return new ListNotificationChannelDescriptorsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListNotificationChannelDescriptorsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListNotificationChannelDescriptorsRequest,
                 ListNotificationChannelDescriptorsResponse,
                 NotificationChannelDescriptor>
@@ -2373,7 +2458,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
           ListNotificationChannelDescriptorsFixedSizeCollection> {
 
     private ListNotificationChannelDescriptorsFixedSizeCollection(
-        List<ListNotificationChannelDescriptorsPage> pages, int collectionSize) {
+        @Nullable List<ListNotificationChannelDescriptorsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2383,7 +2468,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListNotificationChannelDescriptorsFixedSizeCollection createCollection(
-        List<ListNotificationChannelDescriptorsPage> pages, int collectionSize) {
+        @Nullable List<ListNotificationChannelDescriptorsPage> pages, int collectionSize) {
       return new ListNotificationChannelDescriptorsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2424,12 +2509,13 @@ public class NotificationChannelServiceClient implements BackgroundResource {
           ListNotificationChannelsPage> {
 
     private ListNotificationChannelsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListNotificationChannelsRequest,
                 ListNotificationChannelsResponse,
                 NotificationChannel>
             context,
-        ListNotificationChannelsResponse response) {
+        @Nullable ListNotificationChannelsResponse response) {
       super(context, response);
     }
 
@@ -2439,18 +2525,20 @@ public class NotificationChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListNotificationChannelsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListNotificationChannelsRequest,
                 ListNotificationChannelsResponse,
                 NotificationChannel>
             context,
-        ListNotificationChannelsResponse response) {
+        @Nullable ListNotificationChannelsResponse response) {
       return new ListNotificationChannelsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListNotificationChannelsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListNotificationChannelsRequest,
                 ListNotificationChannelsResponse,
                 NotificationChannel>
@@ -2469,7 +2557,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
           ListNotificationChannelsFixedSizeCollection> {
 
     private ListNotificationChannelsFixedSizeCollection(
-        List<ListNotificationChannelsPage> pages, int collectionSize) {
+        @Nullable List<ListNotificationChannelsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2479,7 +2567,7 @@ public class NotificationChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListNotificationChannelsFixedSizeCollection createCollection(
-        List<ListNotificationChannelsPage> pages, int collectionSize) {
+        @Nullable List<ListNotificationChannelsPage> pages, int collectionSize) {
       return new ListNotificationChannelsFixedSizeCollection(pages, collectionSize);
     }
   }

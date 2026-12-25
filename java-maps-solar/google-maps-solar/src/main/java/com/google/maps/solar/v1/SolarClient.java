@@ -25,6 +25,7 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -38,7 +39,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SolarClient solarClient = SolarClient.create()) {
  *   FindClosestBuildingInsightsRequest request =
  *       FindClosestBuildingInsightsRequest.newBuilder()
@@ -46,6 +47,7 @@ import org.jspecify.annotations.NullMarked;
  *           .setRequiredQuality(ImageryQuality.forNumber(0))
  *           .setExactQualityRequired(true)
  *           .addAllExperiments(new ArrayList<Experiment>())
+ *           .addAllAdditionalInsights(new ArrayList<AdditionalInsights>())
  *           .build();
  *   BuildingInsights response = solarClient.findClosestBuildingInsights(request);
  * }
@@ -108,8 +110,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of SolarSettings to create(). For
  * example:
@@ -121,12 +124,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SolarSettings solarSettings =
  *     SolarSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SolarClient solarClient = SolarClient.create(solarSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * solarClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -136,9 +142,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SolarSettings solarSettings = SolarSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SolarClient solarClient = SolarClient.create(solarSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * solarClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -149,9 +158,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * SolarSettings solarSettings = SolarSettings.newHttpJsonBuilder().build();
  * SolarClient solarClient = SolarClient.create(solarSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * solarClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -159,7 +170,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class SolarClient implements BackgroundResource {
-  private final SolarSettings settings;
+  private final @Nullable SolarSettings settings;
   private final SolarStub stub;
 
   /** Constructs an instance of SolarClient with default settings. */
@@ -197,7 +208,7 @@ public class SolarClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final SolarSettings getSettings() {
+  public final @Nullable SolarSettings getSettings() {
     return settings;
   }
 
@@ -217,7 +228,7 @@ public class SolarClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SolarClient solarClient = SolarClient.create()) {
    *   FindClosestBuildingInsightsRequest request =
    *       FindClosestBuildingInsightsRequest.newBuilder()
@@ -225,6 +236,7 @@ public class SolarClient implements BackgroundResource {
    *           .setRequiredQuality(ImageryQuality.forNumber(0))
    *           .setExactQualityRequired(true)
    *           .addAllExperiments(new ArrayList<Experiment>())
+   *           .addAllAdditionalInsights(new ArrayList<AdditionalInsights>())
    *           .build();
    *   BuildingInsights response = solarClient.findClosestBuildingInsights(request);
    * }
@@ -240,7 +252,14 @@ public class SolarClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Locates the building whose centroid is closest to a query point. Returns an error with code
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * findClosestBuildingInsights(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SolarSettings}.
+   *
+   * <p>Locates the building whose centroid is closest to a query point. Returns an error with code
    * `NOT_FOUND` if there are no buildings within approximately 50m of the query point.
    *
    * <p>Sample code:
@@ -250,7 +269,7 @@ public class SolarClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SolarClient solarClient = SolarClient.create()) {
    *   FindClosestBuildingInsightsRequest request =
    *       FindClosestBuildingInsightsRequest.newBuilder()
@@ -258,6 +277,7 @@ public class SolarClient implements BackgroundResource {
    *           .setRequiredQuality(ImageryQuality.forNumber(0))
    *           .setExactQualityRequired(true)
    *           .addAllExperiments(new ArrayList<Experiment>())
+   *           .addAllAdditionalInsights(new ArrayList<AdditionalInsights>())
    *           .build();
    *   ApiFuture<BuildingInsights> future =
    *       solarClient.findClosestBuildingInsightsCallable().futureCall(request);
@@ -283,7 +303,7 @@ public class SolarClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SolarClient solarClient = SolarClient.create()) {
    *   GetDataLayersRequest request =
    *       GetDataLayersRequest.newBuilder()
@@ -308,7 +328,13 @@ public class SolarClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets solar information for a region surrounding a location. Returns an error with code
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDataLayers(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SolarSettings}.
+   *
+   * <p>Gets solar information for a region surrounding a location. Returns an error with code
    * `NOT_FOUND` if the location is outside the coverage area.
    *
    * <p>Sample code:
@@ -318,7 +344,7 @@ public class SolarClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SolarClient solarClient = SolarClient.create()) {
    *   GetDataLayersRequest request =
    *       GetDataLayersRequest.newBuilder()
@@ -351,7 +377,7 @@ public class SolarClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SolarClient solarClient = SolarClient.create()) {
    *   GetGeoTiffRequest request = GetGeoTiffRequest.newBuilder().setId("id3355").build();
    *   HttpBody response = solarClient.getGeoTiff(request);
@@ -367,7 +393,13 @@ public class SolarClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns an image by its ID.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getGeoTiff(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SolarSettings}.
+   *
+   * <p>Returns an image by its ID.
    *
    * <p>Sample code:
    *
@@ -376,7 +408,7 @@ public class SolarClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SolarClient solarClient = SolarClient.create()) {
    *   GetGeoTiffRequest request = GetGeoTiffRequest.newBuilder().setId("id3355").build();
    *   ApiFuture<HttpBody> future = solarClient.getGeoTiffCallable().futureCall(request);

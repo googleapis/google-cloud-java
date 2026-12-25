@@ -25,6 +25,7 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -39,7 +40,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ImageServiceClient imageServiceClient = ImageServiceClient.create()) {
  *   String name = "name3373707";
  *   GenerateProductImageBackgroundResponse response =
@@ -116,8 +117,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ImageServiceSettings to
  * create(). For example:
@@ -129,12 +131,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ImageServiceSettings imageServiceSettings =
  *     ImageServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ImageServiceClient imageServiceClient = ImageServiceClient.create(imageServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * imageServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -144,10 +149,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ImageServiceSettings imageServiceSettings =
  *     ImageServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ImageServiceClient imageServiceClient = ImageServiceClient.create(imageServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * imageServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -158,9 +166,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ImageServiceSettings imageServiceSettings = ImageServiceSettings.newHttpJsonBuilder().build();
  * ImageServiceClient imageServiceClient = ImageServiceClient.create(imageServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * imageServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -169,7 +179,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class ImageServiceClient implements BackgroundResource {
-  private final ImageServiceSettings settings;
+  private final @Nullable ImageServiceSettings settings;
   private final ImageServiceStub stub;
 
   /** Constructs an instance of ImageServiceClient with default settings. */
@@ -208,7 +218,7 @@ public class ImageServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final ImageServiceSettings getSettings() {
+  public final @Nullable ImageServiceSettings getSettings() {
     return settings;
   }
 
@@ -228,7 +238,7 @@ public class ImageServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ImageServiceClient imageServiceClient = ImageServiceClient.create()) {
    *   String name = "name3373707";
    *   GenerateProductImageBackgroundResponse response =
@@ -258,7 +268,7 @@ public class ImageServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ImageServiceClient imageServiceClient = ImageServiceClient.create()) {
    *   GenerateProductImageBackgroundRequest request =
    *       GenerateProductImageBackgroundRequest.newBuilder()
@@ -282,8 +292,16 @@ public class ImageServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * GenerateProductImageBackground generates a new image where the background of the original image
-   * is replaced by an AI generated scene based on provided product information and a text prompt.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * generateProductImageBackground(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ImageServiceSettings}.
+   *
+   * <p>GenerateProductImageBackground generates a new image where the background of the original
+   * image is replaced by an AI generated scene based on provided product information and a text
+   * prompt.
    *
    * <p>Sample code:
    *
@@ -292,7 +310,7 @@ public class ImageServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ImageServiceClient imageServiceClient = ImageServiceClient.create()) {
    *   GenerateProductImageBackgroundRequest request =
    *       GenerateProductImageBackgroundRequest.newBuilder()
@@ -326,7 +344,7 @@ public class ImageServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ImageServiceClient imageServiceClient = ImageServiceClient.create()) {
    *   String name = "name3373707";
    *   RemoveProductImageBackgroundResponse response =
@@ -356,7 +374,7 @@ public class ImageServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ImageServiceClient imageServiceClient = ImageServiceClient.create()) {
    *   RemoveProductImageBackgroundRequest request =
    *       RemoveProductImageBackgroundRequest.newBuilder()
@@ -380,8 +398,15 @@ public class ImageServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * RemoveProductImageBackground generates a new image where the background of the original image
-   * is removed.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * removeProductImageBackground(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ImageServiceSettings}.
+   *
+   * <p>RemoveProductImageBackground generates a new image where the background of the original
+   * image is removed.
    *
    * <p>Sample code:
    *
@@ -390,7 +415,7 @@ public class ImageServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ImageServiceClient imageServiceClient = ImageServiceClient.create()) {
    *   RemoveProductImageBackgroundRequest request =
    *       RemoveProductImageBackgroundRequest.newBuilder()
@@ -424,7 +449,7 @@ public class ImageServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ImageServiceClient imageServiceClient = ImageServiceClient.create()) {
    *   String name = "name3373707";
    *   UpscaleProductImageResponse response = imageServiceClient.upscaleProductImage(name);
@@ -453,7 +478,7 @@ public class ImageServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ImageServiceClient imageServiceClient = ImageServiceClient.create()) {
    *   UpscaleProductImageRequest request =
    *       UpscaleProductImageRequest.newBuilder()
@@ -474,7 +499,14 @@ public class ImageServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * UpscaleProductImage generates a new image where the resolution of the original image is
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code upscaleProductImage(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ImageServiceSettings}.
+   *
+   * <p>UpscaleProductImage generates a new image where the resolution of the original image is
    * enhanced.
    *
    * <p>Sample code:
@@ -484,7 +516,7 @@ public class ImageServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ImageServiceClient imageServiceClient = ImageServiceClient.create()) {
    *   UpscaleProductImageRequest request =
    *       UpscaleProductImageRequest.newBuilder()

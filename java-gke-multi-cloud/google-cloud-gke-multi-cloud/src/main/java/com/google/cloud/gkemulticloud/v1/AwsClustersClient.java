@@ -39,6 +39,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -53,7 +54,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
  *   AwsClusterName name = AwsClusterName.of("[PROJECT]", "[LOCATION]", "[AWS_CLUSTER]");
  *   AwsCluster response = awsClustersClient.getAwsCluster(name);
@@ -79,7 +80,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createAwsClusterAsync(CreateAwsClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAwsClusterAsync(LocationName parent, AwsCluster awsCluster, String awsClusterId)
  *           <li><p> createAwsClusterAsync(String parent, AwsCluster awsCluster, String awsClusterId)
@@ -99,7 +100,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateAwsClusterAsync(UpdateAwsClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAwsClusterAsync(AwsCluster awsCluster, FieldMask updateMask)
  *      </ul>
@@ -159,7 +160,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteAwsClusterAsync(DeleteAwsClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAwsClusterAsync(AwsClusterName name)
  *           <li><p> deleteAwsClusterAsync(String name)
@@ -208,7 +209,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createAwsNodePoolAsync(CreateAwsNodePoolRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAwsNodePoolAsync(AwsClusterName parent, AwsNodePool awsNodePool, String awsNodePoolId)
  *           <li><p> createAwsNodePoolAsync(String parent, AwsNodePool awsNodePool, String awsNodePoolId)
@@ -228,7 +229,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateAwsNodePoolAsync(UpdateAwsNodePoolRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAwsNodePoolAsync(AwsNodePool awsNodePool, FieldMask updateMask)
  *      </ul>
@@ -247,7 +248,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> rollbackAwsNodePoolUpdateAsync(RollbackAwsNodePoolUpdateRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> rollbackAwsNodePoolUpdateAsync(AwsNodePoolName name)
  *           <li><p> rollbackAwsNodePoolUpdateAsync(String name)
@@ -307,7 +308,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteAwsNodePoolAsync(DeleteAwsNodePoolRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAwsNodePoolAsync(AwsNodePoolName name)
  *           <li><p> deleteAwsNodePoolAsync(String name)
@@ -371,8 +372,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AwsClustersSettings to
  * create(). For example:
@@ -384,12 +386,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AwsClustersSettings awsClustersSettings =
  *     AwsClustersSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AwsClustersClient awsClustersClient = AwsClustersClient.create(awsClustersSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * awsClustersClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -399,10 +404,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AwsClustersSettings awsClustersSettings =
  *     AwsClustersSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AwsClustersClient awsClustersClient = AwsClustersClient.create(awsClustersSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * awsClustersClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -413,9 +421,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AwsClustersSettings awsClustersSettings = AwsClustersSettings.newHttpJsonBuilder().build();
  * AwsClustersClient awsClustersClient = AwsClustersClient.create(awsClustersSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * awsClustersClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -426,7 +436,7 @@ import org.jspecify.annotations.NullMarked;
 @Deprecated
 @Generated("by gapic-generator-java")
 public class AwsClustersClient implements BackgroundResource {
-  private final AwsClustersSettings settings;
+  private final @Nullable AwsClustersSettings settings;
   private final AwsClustersStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -473,7 +483,7 @@ public class AwsClustersClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final AwsClustersSettings getSettings() {
+  public final @Nullable AwsClustersSettings getSettings() {
     return settings;
   }
 
@@ -507,6 +517,16 @@ public class AwsClustersClient implements BackgroundResource {
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -514,7 +534,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   AwsCluster awsCluster = AwsCluster.newBuilder().build();
@@ -537,12 +557,11 @@ public class AwsClustersClient implements BackgroundResource {
    *     [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster] resource name formatted as
    *     `projects/&lt;project-id&gt;/locations/&lt;region&gt;/awsClusters/&lt;cluster-id&gt;`.
    *     <p>Valid characters are `/[a-z][0-9]-/`. Cannot be longer than 63 characters.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
   public final OperationFuture<AwsCluster, OperationMetadata> createAwsClusterAsync(
-      LocationName parent, AwsCluster awsCluster, String awsClusterId) {
+      @Nullable LocationName parent, AwsCluster awsCluster, String awsClusterId) {
     CreateAwsClusterRequest request =
         CreateAwsClusterRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -561,6 +580,16 @@ public class AwsClustersClient implements BackgroundResource {
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -568,7 +597,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   AwsCluster awsCluster = AwsCluster.newBuilder().build();
@@ -591,7 +620,6 @@ public class AwsClustersClient implements BackgroundResource {
    *     [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster] resource name formatted as
    *     `projects/&lt;project-id&gt;/locations/&lt;region&gt;/awsClusters/&lt;cluster-id&gt;`.
    *     <p>Valid characters are `/[a-z][0-9]-/`. Cannot be longer than 63 characters.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -615,6 +643,16 @@ public class AwsClustersClient implements BackgroundResource {
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -622,7 +660,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   CreateAwsClusterRequest request =
    *       CreateAwsClusterRequest.newBuilder()
@@ -636,7 +674,6 @@ public class AwsClustersClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -647,8 +684,17 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster] resource on a given Google
-   * Cloud Platform project and region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createAwsClusterAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AwsClustersSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster] resource on a given
+   * Google Cloud Platform project and region.
    *
    * <p>If successful, the response contains a newly created
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
@@ -661,7 +707,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   CreateAwsClusterRequest request =
    *       CreateAwsClusterRequest.newBuilder()
@@ -687,8 +733,16 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster] resource on a given Google
-   * Cloud Platform project and region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createAwsClusterAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AwsClustersSettings}.
+   *
+   * <p>Creates a new [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster] resource on a given
+   * Google Cloud Platform project and region.
    *
    * <p>If successful, the response contains a newly created
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
@@ -701,7 +755,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   CreateAwsClusterRequest request =
    *       CreateAwsClusterRequest.newBuilder()
@@ -728,6 +782,16 @@ public class AwsClustersClient implements BackgroundResource {
   /**
    * Updates an [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -735,7 +799,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   AwsCluster awsCluster = AwsCluster.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -764,7 +828,6 @@ public class AwsClustersClient implements BackgroundResource {
    *     `logging_config.component_config.enable_components`. &#42; `control_plane.tags`. &#42;
    *     `monitoring_config.managed_prometheus_config.enabled`. &#42;
    *     `networking.per_node_pool_sg_rules_disabled`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -782,6 +845,16 @@ public class AwsClustersClient implements BackgroundResource {
   /**
    * Updates an [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -789,7 +862,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   UpdateAwsClusterRequest request =
    *       UpdateAwsClusterRequest.newBuilder()
@@ -802,7 +875,6 @@ public class AwsClustersClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -813,7 +885,16 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateAwsClusterAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AwsClustersSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates an [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster].
    *
    * <p>Sample code:
    *
@@ -822,7 +903,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   UpdateAwsClusterRequest request =
    *       UpdateAwsClusterRequest.newBuilder()
@@ -847,7 +928,15 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateAwsClusterAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AwsClustersSettings}.
+   *
+   * <p>Updates an [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster].
    *
    * <p>Sample code:
    *
@@ -856,7 +945,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   UpdateAwsClusterRequest request =
    *       UpdateAwsClusterRequest.newBuilder()
@@ -889,7 +978,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   AwsClusterName name = AwsClusterName.of("[PROJECT]", "[LOCATION]", "[AWS_CLUSTER]");
    *   AwsCluster response = awsClustersClient.getAwsCluster(name);
@@ -906,7 +995,7 @@ public class AwsClustersClient implements BackgroundResource {
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
-  public final AwsCluster getAwsCluster(AwsClusterName name) {
+  public final AwsCluster getAwsCluster(@Nullable AwsClusterName name) {
     GetAwsClusterRequest request =
         GetAwsClusterRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getAwsCluster(request);
@@ -923,7 +1012,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   String name = AwsClusterName.of("[PROJECT]", "[LOCATION]", "[AWS_CLUSTER]").toString();
    *   AwsCluster response = awsClustersClient.getAwsCluster(name);
@@ -956,7 +1045,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   GetAwsClusterRequest request =
    *       GetAwsClusterRequest.newBuilder()
@@ -977,7 +1066,13 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Describes a specific [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster] resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAwsCluster(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AwsClustersSettings}.
+   *
+   * <p>Describes a specific [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster] resource.
    *
    * <p>Sample code:
    *
@@ -986,7 +1081,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   GetAwsClusterRequest request =
    *       GetAwsClusterRequest.newBuilder()
@@ -1017,7 +1112,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (AwsCluster element : awsClustersClient.listAwsClusters(parent).iterateAll()) {
@@ -1035,7 +1130,7 @@ public class AwsClustersClient implements BackgroundResource {
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
-  public final ListAwsClustersPagedResponse listAwsClusters(LocationName parent) {
+  public final ListAwsClustersPagedResponse listAwsClusters(@Nullable LocationName parent) {
     ListAwsClustersRequest request =
         ListAwsClustersRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1055,7 +1150,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (AwsCluster element : awsClustersClient.listAwsClusters(parent).iterateAll()) {
@@ -1090,7 +1185,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   ListAwsClustersRequest request =
    *       ListAwsClustersRequest.newBuilder()
@@ -1125,7 +1220,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   ListAwsClustersRequest request =
    *       ListAwsClustersRequest.newBuilder()
@@ -1152,7 +1247,14 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster] resources on a given Google
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAwsClusters(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AwsClustersSettings}.
+   *
+   * <p>Lists all [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster] resources on a given Google
    * Cloud project and region.
    *
    * <p>Sample code:
@@ -1162,7 +1264,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   ListAwsClustersRequest request =
    *       ListAwsClustersRequest.newBuilder()
@@ -1205,6 +1307,16 @@ public class AwsClustersClient implements BackgroundResource {
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1212,7 +1324,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   AwsClusterName name = AwsClusterName.of("[PROJECT]", "[LOCATION]", "[AWS_CLUSTER]");
    *   awsClustersClient.deleteAwsClusterAsync(name).get();
@@ -1225,12 +1337,11 @@ public class AwsClustersClient implements BackgroundResource {
    *     `projects/&lt;project-id&gt;/locations/&lt;region&gt;/awsClusters/&lt;cluster-id&gt;`.
    *     <p>See [Resource Names](https://cloud.google.com/apis/design/resource_names) for more
    *     details on Google Cloud Platform resource names.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
   public final OperationFuture<Empty, OperationMetadata> deleteAwsClusterAsync(
-      AwsClusterName name) {
+      @Nullable AwsClusterName name) {
     DeleteAwsClusterRequest request =
         DeleteAwsClusterRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteAwsClusterAsync(request);
@@ -1247,6 +1358,16 @@ public class AwsClustersClient implements BackgroundResource {
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1254,7 +1375,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   String name = AwsClusterName.of("[PROJECT]", "[LOCATION]", "[AWS_CLUSTER]").toString();
    *   awsClustersClient.deleteAwsClusterAsync(name).get();
@@ -1267,7 +1388,6 @@ public class AwsClustersClient implements BackgroundResource {
    *     `projects/&lt;project-id&gt;/locations/&lt;region&gt;/awsClusters/&lt;cluster-id&gt;`.
    *     <p>See [Resource Names](https://cloud.google.com/apis/design/resource_names) for more
    *     details on Google Cloud Platform resource names.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -1287,6 +1407,16 @@ public class AwsClustersClient implements BackgroundResource {
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1294,7 +1424,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   DeleteAwsClusterRequest request =
    *       DeleteAwsClusterRequest.newBuilder()
@@ -1309,7 +1439,6 @@ public class AwsClustersClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -1320,7 +1449,16 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a specific [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster] resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAwsClusterAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AwsClustersSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a specific [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster] resource.
    *
    * <p>Fails if the cluster has one or more associated
    * [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool] resources.
@@ -1336,7 +1474,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   DeleteAwsClusterRequest request =
    *       DeleteAwsClusterRequest.newBuilder()
@@ -1363,7 +1501,15 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a specific [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster] resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAwsClusterAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AwsClustersSettings}.
+   *
+   * <p>Deletes a specific [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster] resource.
    *
    * <p>Fails if the cluster has one or more associated
    * [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool] resources.
@@ -1379,7 +1525,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   DeleteAwsClusterRequest request =
    *       DeleteAwsClusterRequest.newBuilder()
@@ -1414,7 +1560,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   GenerateAwsClusterAgentTokenRequest request =
    *       GenerateAwsClusterAgentTokenRequest.newBuilder()
@@ -1447,7 +1593,14 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generates an access token for a cluster agent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * generateAwsClusterAgentToken(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AwsClustersSettings}.
+   *
+   * <p>Generates an access token for a cluster agent.
    *
    * <p>Sample code:
    *
@@ -1456,7 +1609,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   GenerateAwsClusterAgentTokenRequest request =
    *       GenerateAwsClusterAgentTokenRequest.newBuilder()
@@ -1500,7 +1653,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   GenerateAwsAccessTokenRequest request =
    *       GenerateAwsAccessTokenRequest.newBuilder()
@@ -1523,7 +1676,14 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generates a short-lived access token to authenticate to a given
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code generateAwsAccessToken(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AwsClustersSettings}.
+   *
+   * <p>Generates a short-lived access token to authenticate to a given
    * [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster] resource.
    *
    * <p>Sample code:
@@ -1533,7 +1693,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   GenerateAwsAccessTokenRequest request =
    *       GenerateAwsAccessTokenRequest.newBuilder()
@@ -1564,6 +1724,16 @@ public class AwsClustersClient implements BackgroundResource {
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1571,7 +1741,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   AwsClusterName parent = AwsClusterName.of("[PROJECT]", "[LOCATION]", "[AWS_CLUSTER]");
    *   AwsNodePool awsNodePool = AwsNodePool.newBuilder().build();
@@ -1595,12 +1765,11 @@ public class AwsClustersClient implements BackgroundResource {
    *     [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool] resource name formatted as
    *     `projects/&lt;project-id&gt;/locations/&lt;region&gt;/awsClusters/&lt;cluster-id&gt;/awsNodePools/&lt;node-pool-id&gt;`.
    *     <p>Valid characters are `/[a-z][0-9]-/`. Cannot be longer than 63 characters.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
   public final OperationFuture<AwsNodePool, OperationMetadata> createAwsNodePoolAsync(
-      AwsClusterName parent, AwsNodePool awsNodePool, String awsNodePoolId) {
+      @Nullable AwsClusterName parent, AwsNodePool awsNodePool, String awsNodePoolId) {
     CreateAwsNodePoolRequest request =
         CreateAwsNodePoolRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1619,6 +1788,16 @@ public class AwsClustersClient implements BackgroundResource {
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1626,7 +1805,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   String parent = AwsClusterName.of("[PROJECT]", "[LOCATION]", "[AWS_CLUSTER]").toString();
    *   AwsNodePool awsNodePool = AwsNodePool.newBuilder().build();
@@ -1650,7 +1829,6 @@ public class AwsClustersClient implements BackgroundResource {
    *     [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool] resource name formatted as
    *     `projects/&lt;project-id&gt;/locations/&lt;region&gt;/awsClusters/&lt;cluster-id&gt;/awsNodePools/&lt;node-pool-id&gt;`.
    *     <p>Valid characters are `/[a-z][0-9]-/`. Cannot be longer than 63 characters.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -1674,6 +1852,16 @@ public class AwsClustersClient implements BackgroundResource {
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1681,7 +1869,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   CreateAwsNodePoolRequest request =
    *       CreateAwsNodePoolRequest.newBuilder()
@@ -1695,7 +1883,6 @@ public class AwsClustersClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -1706,7 +1893,16 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool], attached to a given
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createAwsNodePoolAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AwsClustersSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool], attached to a given
    * [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster].
    *
    * <p>If successful, the response contains a newly created
@@ -1720,7 +1916,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   CreateAwsNodePoolRequest request =
    *       CreateAwsNodePoolRequest.newBuilder()
@@ -1746,7 +1942,15 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool], attached to a given
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createAwsNodePoolAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AwsClustersSettings}.
+   *
+   * <p>Creates a new [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool], attached to a given
    * [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster].
    *
    * <p>If successful, the response contains a newly created
@@ -1760,7 +1964,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   CreateAwsNodePoolRequest request =
    *       CreateAwsNodePoolRequest.newBuilder()
@@ -1787,6 +1991,16 @@ public class AwsClustersClient implements BackgroundResource {
   /**
    * Updates an [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1794,7 +2008,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   AwsNodePool awsNodePool = AwsNodePool.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1823,7 +2037,6 @@ public class AwsClustersClient implements BackgroundResource {
    *     `management.auto_repair`. &#42; `management`. &#42; `update_settings`. &#42;
    *     `update_settings.surge_settings`. &#42; `update_settings.surge_settings.max_surge`. &#42;
    *     `update_settings.surge_settings.max_unavailable`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -1841,6 +2054,16 @@ public class AwsClustersClient implements BackgroundResource {
   /**
    * Updates an [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1848,7 +2071,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   UpdateAwsNodePoolRequest request =
    *       UpdateAwsNodePoolRequest.newBuilder()
@@ -1861,7 +2084,6 @@ public class AwsClustersClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -1872,7 +2094,16 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateAwsNodePoolAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AwsClustersSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates an [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool].
    *
    * <p>Sample code:
    *
@@ -1881,7 +2112,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   UpdateAwsNodePoolRequest request =
    *       UpdateAwsNodePoolRequest.newBuilder()
@@ -1906,7 +2137,15 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateAwsNodePoolAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AwsClustersSettings}.
+   *
+   * <p>Updates an [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool].
    *
    * <p>Sample code:
    *
@@ -1915,7 +2154,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   UpdateAwsNodePoolRequest request =
    *       UpdateAwsNodePoolRequest.newBuilder()
@@ -1945,6 +2184,16 @@ public class AwsClustersClient implements BackgroundResource {
    * rollback the update. You must first cancel or let it finish unsuccessfully before you can
    * rollback.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1952,7 +2201,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   AwsNodePoolName name =
    *       AwsNodePoolName.of("[PROJECT]", "[LOCATION]", "[AWS_CLUSTER]", "[AWS_NODE_POOL]");
@@ -1966,12 +2215,11 @@ public class AwsClustersClient implements BackgroundResource {
    *     `projects/&lt;project-id&gt;/locations/&lt;region&gt;/awsClusters/&lt;cluster-id&gt;/awsNodePools/&lt;node-pool-id&gt;`.
    *     <p>See [Resource Names](https://cloud.google.com/apis/design/resource_names) for more
    *     details on Google Cloud resource names.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
   public final OperationFuture<AwsNodePool, OperationMetadata> rollbackAwsNodePoolUpdateAsync(
-      AwsNodePoolName name) {
+      @Nullable AwsNodePoolName name) {
     RollbackAwsNodePoolUpdateRequest request =
         RollbackAwsNodePoolUpdateRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1987,6 +2235,16 @@ public class AwsClustersClient implements BackgroundResource {
    * rollback the update. You must first cancel or let it finish unsuccessfully before you can
    * rollback.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1994,7 +2252,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   String name =
    *       AwsNodePoolName.of("[PROJECT]", "[LOCATION]", "[AWS_CLUSTER]", "[AWS_NODE_POOL]")
@@ -2009,7 +2267,6 @@ public class AwsClustersClient implements BackgroundResource {
    *     `projects/&lt;project-id&gt;/locations/&lt;region&gt;/awsClusters/&lt;cluster-id&gt;/awsNodePools/&lt;node-pool-id&gt;`.
    *     <p>See [Resource Names](https://cloud.google.com/apis/design/resource_names) for more
    *     details on Google Cloud resource names.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -2028,6 +2285,16 @@ public class AwsClustersClient implements BackgroundResource {
    * rollback the update. You must first cancel or let it finish unsuccessfully before you can
    * rollback.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2035,7 +2302,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   RollbackAwsNodePoolUpdateRequest request =
    *       RollbackAwsNodePoolUpdateRequest.newBuilder()
@@ -2049,7 +2316,6 @@ public class AwsClustersClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -2060,7 +2326,16 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Rolls back a previously aborted or failed
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code rollbackAwsNodePoolUpdateAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AwsClustersSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Rolls back a previously aborted or failed
    * [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool] update request. Makes no changes if
    * the last update request successfully finished. If an update request is in progress, you cannot
    * rollback the update. You must first cancel or let it finish unsuccessfully before you can
@@ -2073,7 +2348,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   RollbackAwsNodePoolUpdateRequest request =
    *       RollbackAwsNodePoolUpdateRequest.newBuilder()
@@ -2099,7 +2374,16 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Rolls back a previously aborted or failed
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code rollbackAwsNodePoolUpdateAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AwsClustersSettings}.
+   *
+   * <p>Rolls back a previously aborted or failed
    * [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool] update request. Makes no changes if
    * the last update request successfully finished. If an update request is in progress, you cannot
    * rollback the update. You must first cancel or let it finish unsuccessfully before you can
@@ -2112,7 +2396,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   RollbackAwsNodePoolUpdateRequest request =
    *       RollbackAwsNodePoolUpdateRequest.newBuilder()
@@ -2147,7 +2431,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   AwsNodePoolName name =
    *       AwsNodePoolName.of("[PROJECT]", "[LOCATION]", "[AWS_CLUSTER]", "[AWS_NODE_POOL]");
@@ -2165,7 +2449,7 @@ public class AwsClustersClient implements BackgroundResource {
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
-  public final AwsNodePool getAwsNodePool(AwsNodePoolName name) {
+  public final AwsNodePool getAwsNodePool(@Nullable AwsNodePoolName name) {
     GetAwsNodePoolRequest request =
         GetAwsNodePoolRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getAwsNodePool(request);
@@ -2182,7 +2466,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   String name =
    *       AwsNodePoolName.of("[PROJECT]", "[LOCATION]", "[AWS_CLUSTER]", "[AWS_NODE_POOL]")
@@ -2217,7 +2501,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   GetAwsNodePoolRequest request =
    *       GetAwsNodePoolRequest.newBuilder()
@@ -2240,7 +2524,13 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Describes a specific [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool] resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAwsNodePool(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AwsClustersSettings}.
+   *
+   * <p>Describes a specific [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool] resource.
    *
    * <p>Sample code:
    *
@@ -2249,7 +2539,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   GetAwsNodePoolRequest request =
    *       GetAwsNodePoolRequest.newBuilder()
@@ -2283,7 +2573,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   AwsClusterName parent = AwsClusterName.of("[PROJECT]", "[LOCATION]", "[AWS_CLUSTER]");
    *   for (AwsNodePool element : awsClustersClient.listAwsNodePools(parent).iterateAll()) {
@@ -2302,7 +2592,7 @@ public class AwsClustersClient implements BackgroundResource {
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
-  public final ListAwsNodePoolsPagedResponse listAwsNodePools(AwsClusterName parent) {
+  public final ListAwsNodePoolsPagedResponse listAwsNodePools(@Nullable AwsClusterName parent) {
     ListAwsNodePoolsRequest request =
         ListAwsNodePoolsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2322,7 +2612,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   String parent = AwsClusterName.of("[PROJECT]", "[LOCATION]", "[AWS_CLUSTER]").toString();
    *   for (AwsNodePool element : awsClustersClient.listAwsNodePools(parent).iterateAll()) {
@@ -2359,7 +2649,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   ListAwsNodePoolsRequest request =
    *       ListAwsNodePoolsRequest.newBuilder()
@@ -2394,7 +2684,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   ListAwsNodePoolsRequest request =
    *       ListAwsNodePoolsRequest.newBuilder()
@@ -2421,7 +2711,14 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool] resources on a given
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAwsNodePools(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AwsClustersSettings}.
+   *
+   * <p>Lists all [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool] resources on a given
    * [AwsCluster][google.cloud.gkemulticloud.v1.AwsCluster].
    *
    * <p>Sample code:
@@ -2431,7 +2728,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   ListAwsNodePoolsRequest request =
    *       ListAwsNodePoolsRequest.newBuilder()
@@ -2471,6 +2768,16 @@ public class AwsClustersClient implements BackgroundResource {
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2478,7 +2785,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   AwsNodePoolName name =
    *       AwsNodePoolName.of("[PROJECT]", "[LOCATION]", "[AWS_CLUSTER]", "[AWS_NODE_POOL]");
@@ -2492,12 +2799,11 @@ public class AwsClustersClient implements BackgroundResource {
    *     `projects/&lt;project-id&gt;/locations/&lt;region&gt;/awsClusters/&lt;cluster-id&gt;/awsNodePools/&lt;node-pool-id&gt;`.
    *     <p>See [Resource Names](https://cloud.google.com/apis/design/resource_names) for more
    *     details on Google Cloud resource names.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
   public final OperationFuture<Empty, OperationMetadata> deleteAwsNodePoolAsync(
-      AwsNodePoolName name) {
+      @Nullable AwsNodePoolName name) {
     DeleteAwsNodePoolRequest request =
         DeleteAwsNodePoolRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2513,6 +2819,16 @@ public class AwsClustersClient implements BackgroundResource {
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2520,7 +2836,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   String name =
    *       AwsNodePoolName.of("[PROJECT]", "[LOCATION]", "[AWS_CLUSTER]", "[AWS_NODE_POOL]")
@@ -2535,7 +2851,6 @@ public class AwsClustersClient implements BackgroundResource {
    *     `projects/&lt;project-id&gt;/locations/&lt;region&gt;/awsClusters/&lt;cluster-id&gt;/awsNodePools/&lt;node-pool-id&gt;`.
    *     <p>See [Resource Names](https://cloud.google.com/apis/design/resource_names) for more
    *     details on Google Cloud resource names.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -2552,6 +2867,16 @@ public class AwsClustersClient implements BackgroundResource {
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2559,7 +2884,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   DeleteAwsNodePoolRequest request =
    *       DeleteAwsNodePoolRequest.newBuilder()
@@ -2576,7 +2901,6 @@ public class AwsClustersClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -2587,7 +2911,16 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a specific [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool] resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAwsNodePoolAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AwsClustersSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a specific [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool] resource.
    *
    * <p>If successful, the response contains a newly created
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
@@ -2600,7 +2933,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   DeleteAwsNodePoolRequest request =
    *       DeleteAwsNodePoolRequest.newBuilder()
@@ -2629,7 +2962,15 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a specific [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool] resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAwsNodePoolAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AwsClustersSettings}.
+   *
+   * <p>Deletes a specific [AwsNodePool][google.cloud.gkemulticloud.v1.AwsNodePool] resource.
    *
    * <p>If successful, the response contains a newly created
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
@@ -2642,7 +2983,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   DeleteAwsNodePoolRequest request =
    *       DeleteAwsNodePoolRequest.newBuilder()
@@ -2680,7 +3021,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   GetAwsOpenIdConfigRequest request =
    *       GetAwsOpenIdConfigRequest.newBuilder()
@@ -2702,7 +3043,14 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the OIDC discovery document for the cluster. See the [OpenID Connect Discovery 1.0
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAwsOpenIdConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AwsClustersSettings}.
+   *
+   * <p>Gets the OIDC discovery document for the cluster. See the [OpenID Connect Discovery 1.0
    * specification](https://openid.net/specs/openid-connect-discovery-1_0.html) for details.
    *
    * <p>Sample code:
@@ -2712,7 +3060,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   GetAwsOpenIdConfigRequest request =
    *       GetAwsOpenIdConfigRequest.newBuilder()
@@ -2745,7 +3093,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   GetAwsJsonWebKeysRequest request =
    *       GetAwsJsonWebKeysRequest.newBuilder()
@@ -2767,7 +3115,14 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the public component of the cluster signing keys in JSON Web Key format.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAwsJsonWebKeys(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AwsClustersSettings}.
+   *
+   * <p>Gets the public component of the cluster signing keys in JSON Web Key format.
    *
    * <p>Sample code:
    *
@@ -2776,7 +3131,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   GetAwsJsonWebKeysRequest request =
    *       GetAwsJsonWebKeysRequest.newBuilder()
@@ -2809,7 +3164,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   AwsServerConfigName name = AwsServerConfigName.of("[PROJECT]", "[LOCATION]");
    *   AwsServerConfig response = awsClustersClient.getAwsServerConfig(name);
@@ -2826,7 +3181,7 @@ public class AwsClustersClient implements BackgroundResource {
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
-  public final AwsServerConfig getAwsServerConfig(AwsServerConfigName name) {
+  public final AwsServerConfig getAwsServerConfig(@Nullable AwsServerConfigName name) {
     GetAwsServerConfigRequest request =
         GetAwsServerConfigRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2846,7 +3201,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   String name = AwsServerConfigName.of("[PROJECT]", "[LOCATION]").toString();
    *   AwsServerConfig response = awsClustersClient.getAwsServerConfig(name);
@@ -2881,7 +3236,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   GetAwsServerConfigRequest request =
    *       GetAwsServerConfigRequest.newBuilder()
@@ -2902,8 +3257,15 @@ public class AwsClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns information, such as supported AWS regions and Kubernetes versions, on a given Google
-   * Cloud location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAwsServerConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AwsClustersSettings}.
+   *
+   * <p>Returns information, such as supported AWS regions and Kubernetes versions, on a given
+   * Google Cloud location.
    *
    * <p>Sample code:
    *
@@ -2912,7 +3274,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   GetAwsServerConfigRequest request =
    *       GetAwsServerConfigRequest.newBuilder()
@@ -2992,8 +3354,8 @@ public class AwsClustersClient implements BackgroundResource {
           ListAwsClustersRequest, ListAwsClustersResponse, AwsCluster, ListAwsClustersPage> {
 
     private ListAwsClustersPage(
-        PageContext<ListAwsClustersRequest, ListAwsClustersResponse, AwsCluster> context,
-        ListAwsClustersResponse response) {
+        @Nullable PageContext<ListAwsClustersRequest, ListAwsClustersResponse, AwsCluster> context,
+        @Nullable ListAwsClustersResponse response) {
       super(context, response);
     }
 
@@ -3003,14 +3365,14 @@ public class AwsClustersClient implements BackgroundResource {
 
     @Override
     protected ListAwsClustersPage createPage(
-        PageContext<ListAwsClustersRequest, ListAwsClustersResponse, AwsCluster> context,
-        ListAwsClustersResponse response) {
+        @Nullable PageContext<ListAwsClustersRequest, ListAwsClustersResponse, AwsCluster> context,
+        @Nullable ListAwsClustersResponse response) {
       return new ListAwsClustersPage(context, response);
     }
 
     @Override
     public ApiFuture<ListAwsClustersPage> createPageAsync(
-        PageContext<ListAwsClustersRequest, ListAwsClustersResponse, AwsCluster> context,
+        @Nullable PageContext<ListAwsClustersRequest, ListAwsClustersResponse, AwsCluster> context,
         ApiFuture<ListAwsClustersResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -3025,7 +3387,7 @@ public class AwsClustersClient implements BackgroundResource {
           ListAwsClustersFixedSizeCollection> {
 
     private ListAwsClustersFixedSizeCollection(
-        List<ListAwsClustersPage> pages, int collectionSize) {
+        @Nullable List<ListAwsClustersPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -3035,7 +3397,7 @@ public class AwsClustersClient implements BackgroundResource {
 
     @Override
     protected ListAwsClustersFixedSizeCollection createCollection(
-        List<ListAwsClustersPage> pages, int collectionSize) {
+        @Nullable List<ListAwsClustersPage> pages, int collectionSize) {
       return new ListAwsClustersFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -3069,8 +3431,9 @@ public class AwsClustersClient implements BackgroundResource {
           ListAwsNodePoolsRequest, ListAwsNodePoolsResponse, AwsNodePool, ListAwsNodePoolsPage> {
 
     private ListAwsNodePoolsPage(
-        PageContext<ListAwsNodePoolsRequest, ListAwsNodePoolsResponse, AwsNodePool> context,
-        ListAwsNodePoolsResponse response) {
+        @Nullable PageContext<ListAwsNodePoolsRequest, ListAwsNodePoolsResponse, AwsNodePool>
+            context,
+        @Nullable ListAwsNodePoolsResponse response) {
       super(context, response);
     }
 
@@ -3080,14 +3443,16 @@ public class AwsClustersClient implements BackgroundResource {
 
     @Override
     protected ListAwsNodePoolsPage createPage(
-        PageContext<ListAwsNodePoolsRequest, ListAwsNodePoolsResponse, AwsNodePool> context,
-        ListAwsNodePoolsResponse response) {
+        @Nullable PageContext<ListAwsNodePoolsRequest, ListAwsNodePoolsResponse, AwsNodePool>
+            context,
+        @Nullable ListAwsNodePoolsResponse response) {
       return new ListAwsNodePoolsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListAwsNodePoolsPage> createPageAsync(
-        PageContext<ListAwsNodePoolsRequest, ListAwsNodePoolsResponse, AwsNodePool> context,
+        @Nullable PageContext<ListAwsNodePoolsRequest, ListAwsNodePoolsResponse, AwsNodePool>
+            context,
         ApiFuture<ListAwsNodePoolsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -3102,7 +3467,7 @@ public class AwsClustersClient implements BackgroundResource {
           ListAwsNodePoolsFixedSizeCollection> {
 
     private ListAwsNodePoolsFixedSizeCollection(
-        List<ListAwsNodePoolsPage> pages, int collectionSize) {
+        @Nullable List<ListAwsNodePoolsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -3112,7 +3477,7 @@ public class AwsClustersClient implements BackgroundResource {
 
     @Override
     protected ListAwsNodePoolsFixedSizeCollection createCollection(
-        List<ListAwsNodePoolsPage> pages, int collectionSize) {
+        @Nullable List<ListAwsNodePoolsPage> pages, int collectionSize) {
       return new ListAwsNodePoolsFixedSizeCollection(pages, collectionSize);
     }
   }

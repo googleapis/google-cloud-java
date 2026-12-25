@@ -47,6 +47,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -60,7 +61,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (OrganizationSecurityProfileGroupServiceClient
  *     organizationSecurityProfileGroupServiceClient =
  *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -131,7 +132,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createSecurityProfileGroupAsync(CreateSecurityProfileGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createSecurityProfileGroupAsync(LocationName parent, SecurityProfileGroup securityProfileGroup, String securityProfileGroupId)
  *           <li><p> createSecurityProfileGroupAsync(OrganizationLocationName parent, SecurityProfileGroup securityProfileGroup, String securityProfileGroupId)
@@ -152,7 +153,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateSecurityProfileGroupAsync(UpdateSecurityProfileGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateSecurityProfileGroupAsync(SecurityProfileGroup securityProfileGroup, FieldMask updateMask)
  *      </ul>
@@ -171,7 +172,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteSecurityProfileGroupAsync(DeleteSecurityProfileGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteSecurityProfileGroupAsync(SecurityProfileGroupName name)
  *           <li><p> deleteSecurityProfileGroupAsync(String name)
@@ -231,7 +232,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createSecurityProfileAsync(CreateSecurityProfileRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createSecurityProfileAsync(LocationName parent, SecurityProfile securityProfile, String securityProfileId)
  *           <li><p> createSecurityProfileAsync(OrganizationLocationName parent, SecurityProfile securityProfile, String securityProfileId)
@@ -252,7 +253,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateSecurityProfileAsync(UpdateSecurityProfileRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateSecurityProfileAsync(SecurityProfile securityProfile, FieldMask updateMask)
  *      </ul>
@@ -271,7 +272,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteSecurityProfileAsync(DeleteSecurityProfileRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteSecurityProfileAsync(SecurityProfileName name)
  *           <li><p> deleteSecurityProfileAsync(String name)
@@ -363,8 +364,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * OrganizationSecurityProfileGroupServiceSettings to create(). For example:
@@ -376,7 +378,8 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * OrganizationSecurityProfileGroupServiceSettings
  *     organizationSecurityProfileGroupServiceSettings =
  *         OrganizationSecurityProfileGroupServiceSettings.newBuilder()
@@ -385,6 +388,8 @@ import org.jspecify.annotations.NullMarked;
  * OrganizationSecurityProfileGroupServiceClient organizationSecurityProfileGroupServiceClient =
  *     OrganizationSecurityProfileGroupServiceClient.create(
  *         organizationSecurityProfileGroupServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * organizationSecurityProfileGroupServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -394,7 +399,8 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * OrganizationSecurityProfileGroupServiceSettings
  *     organizationSecurityProfileGroupServiceSettings =
  *         OrganizationSecurityProfileGroupServiceSettings.newBuilder()
@@ -403,6 +409,8 @@ import org.jspecify.annotations.NullMarked;
  * OrganizationSecurityProfileGroupServiceClient organizationSecurityProfileGroupServiceClient =
  *     OrganizationSecurityProfileGroupServiceClient.create(
  *         organizationSecurityProfileGroupServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * organizationSecurityProfileGroupServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -410,7 +418,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class OrganizationSecurityProfileGroupServiceClient implements BackgroundResource {
-  private final OrganizationSecurityProfileGroupServiceSettings settings;
+  private final @Nullable OrganizationSecurityProfileGroupServiceSettings settings;
   private final OrganizationSecurityProfileGroupServiceStub stub;
   private final OperationsClient operationsClient;
 
@@ -462,7 +470,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
     this.operationsClient = OperationsClient.create(this.stub.getOperationsStub());
   }
 
-  public final OrganizationSecurityProfileGroupServiceSettings getSettings() {
+  public final @Nullable OrganizationSecurityProfileGroupServiceSettings getSettings() {
     return settings;
   }
 
@@ -489,7 +497,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -509,7 +517,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListSecurityProfileGroupsPagedResponse listSecurityProfileGroups(
-      LocationName parent) {
+      @Nullable LocationName parent) {
     ListSecurityProfileGroupsRequest request =
         ListSecurityProfileGroupsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -528,7 +536,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -548,7 +556,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListSecurityProfileGroupsPagedResponse listSecurityProfileGroups(
-      OrganizationLocationName parent) {
+      @Nullable OrganizationLocationName parent) {
     ListSecurityProfileGroupsRequest request =
         ListSecurityProfileGroupsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -567,7 +575,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -603,7 +611,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -641,7 +649,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -670,7 +678,14 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists SecurityProfileGroups in a given organization and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSecurityProfileGroups(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrganizationSecurityProfileGroupServiceSettings}.
+   *
+   * <p>Lists SecurityProfileGroups in a given organization and location.
    *
    * <p>Sample code:
    *
@@ -679,7 +694,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -723,7 +738,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -739,7 +754,8 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    *     `projects|organizations/&#42;/locations/{location}/securityProfileGroups/{security_profile_group}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final SecurityProfileGroup getSecurityProfileGroup(SecurityProfileGroupName name) {
+  public final SecurityProfileGroup getSecurityProfileGroup(
+      @Nullable SecurityProfileGroupName name) {
     GetSecurityProfileGroupRequest request =
         GetSecurityProfileGroupRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -758,7 +774,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -792,7 +808,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -818,7 +834,14 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single SecurityProfileGroup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSecurityProfileGroup(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrganizationSecurityProfileGroupServiceSettings}.
+   *
+   * <p>Gets details of a single SecurityProfileGroup.
    *
    * <p>Sample code:
    *
@@ -827,7 +850,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -856,6 +879,16 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
   /**
    * Creates a new SecurityProfileGroup in a given organization and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -863,7 +896,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -884,11 +917,10 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    *     created. This value should be 1-63 characters long, containing only letters, numbers,
    *     hyphens, and underscores, and should not start with a number. E.g.
    *     "security_profile_group1".
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<SecurityProfileGroup, OperationMetadata>
       createSecurityProfileGroupAsync(
-          LocationName parent,
+          @Nullable LocationName parent,
           SecurityProfileGroup securityProfileGroup,
           String securityProfileGroupId) {
     CreateSecurityProfileGroupRequest request =
@@ -904,6 +936,16 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
   /**
    * Creates a new SecurityProfileGroup in a given organization and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -911,7 +953,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -932,11 +974,10 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    *     created. This value should be 1-63 characters long, containing only letters, numbers,
    *     hyphens, and underscores, and should not start with a number. E.g.
    *     "security_profile_group1".
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<SecurityProfileGroup, OperationMetadata>
       createSecurityProfileGroupAsync(
-          OrganizationLocationName parent,
+          @Nullable OrganizationLocationName parent,
           SecurityProfileGroup securityProfileGroup,
           String securityProfileGroupId) {
     CreateSecurityProfileGroupRequest request =
@@ -952,6 +993,16 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
   /**
    * Creates a new SecurityProfileGroup in a given organization and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -959,7 +1010,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -980,7 +1031,6 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    *     created. This value should be 1-63 characters long, containing only letters, numbers,
    *     hyphens, and underscores, and should not start with a number. E.g.
    *     "security_profile_group1".
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<SecurityProfileGroup, OperationMetadata>
       createSecurityProfileGroupAsync(
@@ -998,6 +1048,16 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
   /**
    * Creates a new SecurityProfileGroup in a given organization and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1005,7 +1065,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1023,7 +1083,6 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<SecurityProfileGroup, OperationMetadata>
       createSecurityProfileGroupAsync(CreateSecurityProfileGroupRequest request) {
@@ -1032,7 +1091,17 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new SecurityProfileGroup in a given organization and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createSecurityProfileGroupAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationSecurityProfileGroupServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Creates a new SecurityProfileGroup in a given organization and location.
    *
    * <p>Sample code:
    *
@@ -1041,7 +1110,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1068,7 +1137,16 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new SecurityProfileGroup in a given organization and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createSecurityProfileGroupAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationSecurityProfileGroupServiceSettings}.
+   *
+   * <p>Creates a new SecurityProfileGroup in a given organization and location.
    *
    * <p>Sample code:
    *
@@ -1077,7 +1155,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1105,6 +1183,16 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
   /**
    * Updates the parameters of a single SecurityProfileGroup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1112,7 +1200,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1130,7 +1218,6 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    *     SecurityProfileGroup resource by the update. The fields specified in the update_mask are
    *     relative to the resource, not the full request. A field will be overwritten if it is in the
    *     mask.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<SecurityProfileGroup, OperationMetadata>
       updateSecurityProfileGroupAsync(
@@ -1147,6 +1234,16 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
   /**
    * Updates the parameters of a single SecurityProfileGroup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1154,7 +1251,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1171,7 +1268,6 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<SecurityProfileGroup, OperationMetadata>
       updateSecurityProfileGroupAsync(UpdateSecurityProfileGroupRequest request) {
@@ -1180,7 +1276,17 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single SecurityProfileGroup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateSecurityProfileGroupAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationSecurityProfileGroupServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Updates the parameters of a single SecurityProfileGroup.
    *
    * <p>Sample code:
    *
@@ -1189,7 +1295,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1215,7 +1321,16 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single SecurityProfileGroup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateSecurityProfileGroupAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationSecurityProfileGroupServiceSettings}.
+   *
+   * <p>Updates the parameters of a single SecurityProfileGroup.
    *
    * <p>Sample code:
    *
@@ -1224,7 +1339,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1251,6 +1366,16 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
   /**
    * Deletes a single SecurityProfileGroup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1258,7 +1383,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1271,10 +1396,9 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    *
    * @param name Required. A name of the SecurityProfileGroup to delete. Must be in the format
    *     `projects|organizations/&#42;/locations/{location}/securityProfileGroups/{security_profile_group}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteSecurityProfileGroupAsync(
-      SecurityProfileGroupName name) {
+      @Nullable SecurityProfileGroupName name) {
     DeleteSecurityProfileGroupRequest request =
         DeleteSecurityProfileGroupRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1286,6 +1410,16 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
   /**
    * Deletes a single SecurityProfileGroup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1293,7 +1427,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1307,7 +1441,6 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    *
    * @param name Required. A name of the SecurityProfileGroup to delete. Must be in the format
    *     `projects|organizations/&#42;/locations/{location}/securityProfileGroups/{security_profile_group}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteSecurityProfileGroupAsync(
       String name) {
@@ -1320,6 +1453,16 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
   /**
    * Deletes a single SecurityProfileGroup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1327,7 +1470,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1344,7 +1487,6 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteSecurityProfileGroupAsync(
       DeleteSecurityProfileGroupRequest request) {
@@ -1353,7 +1495,17 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single SecurityProfileGroup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteSecurityProfileGroupAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationSecurityProfileGroupServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Deletes a single SecurityProfileGroup.
    *
    * <p>Sample code:
    *
@@ -1362,7 +1514,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1390,7 +1542,16 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single SecurityProfileGroup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteSecurityProfileGroupAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationSecurityProfileGroupServiceSettings}.
+   *
+   * <p>Deletes a single SecurityProfileGroup.
    *
    * <p>Sample code:
    *
@@ -1399,7 +1560,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1436,7 +1597,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1453,7 +1614,8 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    *     `projects|organizations/&#42;/locations/{location}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListSecurityProfilesPagedResponse listSecurityProfiles(LocationName parent) {
+  public final ListSecurityProfilesPagedResponse listSecurityProfiles(
+      @Nullable LocationName parent) {
     ListSecurityProfilesRequest request =
         ListSecurityProfilesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1472,7 +1634,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1490,7 +1652,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListSecurityProfilesPagedResponse listSecurityProfiles(
-      OrganizationLocationName parent) {
+      @Nullable OrganizationLocationName parent) {
     ListSecurityProfilesRequest request =
         ListSecurityProfilesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1509,7 +1671,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1543,7 +1705,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1581,7 +1743,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1609,7 +1771,14 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists SecurityProfiles in a given organization and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSecurityProfiles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrganizationSecurityProfileGroupServiceSettings}.
+   *
+   * <p>Lists SecurityProfiles in a given organization and location.
    *
    * <p>Sample code:
    *
@@ -1618,7 +1787,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1662,7 +1831,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1678,7 +1847,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    *     `projects|organizations/&#42;/locations/{location}/securityProfiles/{security_profile_id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final SecurityProfile getSecurityProfile(SecurityProfileName name) {
+  public final SecurityProfile getSecurityProfile(@Nullable SecurityProfileName name) {
     GetSecurityProfileRequest request =
         GetSecurityProfileRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1697,7 +1866,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1731,7 +1900,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1756,7 +1925,14 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single SecurityProfile.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSecurityProfile(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrganizationSecurityProfileGroupServiceSettings}.
+   *
+   * <p>Gets details of a single SecurityProfile.
    *
    * <p>Sample code:
    *
@@ -1765,7 +1941,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1794,6 +1970,16 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
   /**
    * Creates a new SecurityProfile in a given organization and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1801,7 +1987,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1821,10 +2007,9 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * @param securityProfileId Required. Short name of the SecurityProfile resource to be created.
    *     This value should be 1-63 characters long, containing only letters, numbers, hyphens, and
    *     underscores, and should not start with a number. E.g. "security_profile1".
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<SecurityProfile, OperationMetadata> createSecurityProfileAsync(
-      LocationName parent, SecurityProfile securityProfile, String securityProfileId) {
+      @Nullable LocationName parent, SecurityProfile securityProfile, String securityProfileId) {
     CreateSecurityProfileRequest request =
         CreateSecurityProfileRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1838,6 +2023,16 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
   /**
    * Creates a new SecurityProfile in a given organization and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1845,7 +2040,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1865,10 +2060,11 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * @param securityProfileId Required. Short name of the SecurityProfile resource to be created.
    *     This value should be 1-63 characters long, containing only letters, numbers, hyphens, and
    *     underscores, and should not start with a number. E.g. "security_profile1".
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<SecurityProfile, OperationMetadata> createSecurityProfileAsync(
-      OrganizationLocationName parent, SecurityProfile securityProfile, String securityProfileId) {
+      @Nullable OrganizationLocationName parent,
+      SecurityProfile securityProfile,
+      String securityProfileId) {
     CreateSecurityProfileRequest request =
         CreateSecurityProfileRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1882,6 +2078,16 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
   /**
    * Creates a new SecurityProfile in a given organization and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1889,7 +2095,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1909,7 +2115,6 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * @param securityProfileId Required. Short name of the SecurityProfile resource to be created.
    *     This value should be 1-63 characters long, containing only letters, numbers, hyphens, and
    *     underscores, and should not start with a number. E.g. "security_profile1".
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<SecurityProfile, OperationMetadata> createSecurityProfileAsync(
       String parent, SecurityProfile securityProfile, String securityProfileId) {
@@ -1926,6 +2131,16 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
   /**
    * Creates a new SecurityProfile in a given organization and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1933,7 +2148,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1949,7 +2164,6 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<SecurityProfile, OperationMetadata> createSecurityProfileAsync(
       CreateSecurityProfileRequest request) {
@@ -1958,7 +2172,17 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new SecurityProfile in a given organization and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createSecurityProfileAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationSecurityProfileGroupServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Creates a new SecurityProfile in a given organization and location.
    *
    * <p>Sample code:
    *
@@ -1967,7 +2191,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -1993,7 +2217,15 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new SecurityProfile in a given organization and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createSecurityProfileAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationSecurityProfileGroupServiceSettings}.
+   *
+   * <p>Creates a new SecurityProfile in a given organization and location.
    *
    * <p>Sample code:
    *
@@ -2002,7 +2234,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2030,6 +2262,16 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
   /**
    * Updates the parameters of a single SecurityProfile.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2037,7 +2279,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2055,7 +2297,6 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    *     SecurityProfile resource by the update. The fields specified in the update_mask are
    *     relative to the resource, not the full request. A field will be overwritten if it is in the
    *     mask.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<SecurityProfile, OperationMetadata> updateSecurityProfileAsync(
       SecurityProfile securityProfile, FieldMask updateMask) {
@@ -2071,6 +2312,16 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
   /**
    * Updates the parameters of a single SecurityProfile.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2078,7 +2329,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2093,7 +2344,6 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<SecurityProfile, OperationMetadata> updateSecurityProfileAsync(
       UpdateSecurityProfileRequest request) {
@@ -2102,7 +2352,17 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single SecurityProfile.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateSecurityProfileAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationSecurityProfileGroupServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Updates the parameters of a single SecurityProfile.
    *
    * <p>Sample code:
    *
@@ -2111,7 +2371,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2136,7 +2396,15 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single SecurityProfile.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateSecurityProfileAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationSecurityProfileGroupServiceSettings}.
+   *
+   * <p>Updates the parameters of a single SecurityProfile.
    *
    * <p>Sample code:
    *
@@ -2145,7 +2413,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2172,6 +2440,16 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
   /**
    * Deletes a single SecurityProfile.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2179,7 +2457,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2192,10 +2470,9 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    *
    * @param name Required. A name of the SecurityProfile to delete. Must be in the format
    *     `projects|organizations/&#42;/locations/{location}/securityProfiles/{security_profile_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteSecurityProfileAsync(
-      SecurityProfileName name) {
+      @Nullable SecurityProfileName name) {
     DeleteSecurityProfileRequest request =
         DeleteSecurityProfileRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2207,6 +2484,16 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
   /**
    * Deletes a single SecurityProfile.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2214,7 +2501,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2228,7 +2515,6 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    *
    * @param name Required. A name of the SecurityProfile to delete. Must be in the format
    *     `projects|organizations/&#42;/locations/{location}/securityProfiles/{security_profile_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteSecurityProfileAsync(String name) {
     DeleteSecurityProfileRequest request =
@@ -2240,6 +2526,16 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
   /**
    * Deletes a single SecurityProfile.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2247,7 +2543,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2264,7 +2560,6 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteSecurityProfileAsync(
       DeleteSecurityProfileRequest request) {
@@ -2273,7 +2568,17 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single SecurityProfile.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteSecurityProfileAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationSecurityProfileGroupServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Deletes a single SecurityProfile.
    *
    * <p>Sample code:
    *
@@ -2282,7 +2587,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2310,7 +2615,15 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single SecurityProfile.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteSecurityProfileAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationSecurityProfileGroupServiceSettings}.
+   *
+   * <p>Deletes a single SecurityProfile.
    *
    * <p>Sample code:
    *
@@ -2319,7 +2632,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2368,7 +2681,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2416,7 +2729,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2445,7 +2758,14 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrganizationSecurityProfileGroupServiceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -2466,7 +2786,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2508,7 +2828,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2526,7 +2846,13 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OrganizationSecurityProfileGroupServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -2535,7 +2861,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2564,7 +2890,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2590,7 +2916,13 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OrganizationSecurityProfileGroupServiceSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -2601,7 +2933,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2637,7 +2969,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2662,7 +2994,13 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OrganizationSecurityProfileGroupServiceSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -2672,7 +3010,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2711,7 +3049,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2737,8 +3075,15 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrganizationSecurityProfileGroupServiceSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
@@ -2751,7 +3096,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityProfileGroupServiceClient
    *     organizationSecurityProfileGroupServiceClient =
    *         OrganizationSecurityProfileGroupServiceClient.create()) {
@@ -2843,12 +3188,13 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
           ListSecurityProfileGroupsPage> {
 
     private ListSecurityProfileGroupsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListSecurityProfileGroupsRequest,
                 ListSecurityProfileGroupsResponse,
                 SecurityProfileGroup>
             context,
-        ListSecurityProfileGroupsResponse response) {
+        @Nullable ListSecurityProfileGroupsResponse response) {
       super(context, response);
     }
 
@@ -2858,18 +3204,20 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
 
     @Override
     protected ListSecurityProfileGroupsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListSecurityProfileGroupsRequest,
                 ListSecurityProfileGroupsResponse,
                 SecurityProfileGroup>
             context,
-        ListSecurityProfileGroupsResponse response) {
+        @Nullable ListSecurityProfileGroupsResponse response) {
       return new ListSecurityProfileGroupsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListSecurityProfileGroupsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListSecurityProfileGroupsRequest,
                 ListSecurityProfileGroupsResponse,
                 SecurityProfileGroup>
@@ -2888,7 +3236,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
           ListSecurityProfileGroupsFixedSizeCollection> {
 
     private ListSecurityProfileGroupsFixedSizeCollection(
-        List<ListSecurityProfileGroupsPage> pages, int collectionSize) {
+        @Nullable List<ListSecurityProfileGroupsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2898,7 +3246,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
 
     @Override
     protected ListSecurityProfileGroupsFixedSizeCollection createCollection(
-        List<ListSecurityProfileGroupsPage> pages, int collectionSize) {
+        @Nullable List<ListSecurityProfileGroupsPage> pages, int collectionSize) {
       return new ListSecurityProfileGroupsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2936,9 +3284,10 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
           ListSecurityProfilesPage> {
 
     private ListSecurityProfilesPage(
-        PageContext<ListSecurityProfilesRequest, ListSecurityProfilesResponse, SecurityProfile>
+        @Nullable
+            PageContext<ListSecurityProfilesRequest, ListSecurityProfilesResponse, SecurityProfile>
             context,
-        ListSecurityProfilesResponse response) {
+        @Nullable ListSecurityProfilesResponse response) {
       super(context, response);
     }
 
@@ -2948,15 +3297,17 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
 
     @Override
     protected ListSecurityProfilesPage createPage(
-        PageContext<ListSecurityProfilesRequest, ListSecurityProfilesResponse, SecurityProfile>
+        @Nullable
+            PageContext<ListSecurityProfilesRequest, ListSecurityProfilesResponse, SecurityProfile>
             context,
-        ListSecurityProfilesResponse response) {
+        @Nullable ListSecurityProfilesResponse response) {
       return new ListSecurityProfilesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListSecurityProfilesPage> createPageAsync(
-        PageContext<ListSecurityProfilesRequest, ListSecurityProfilesResponse, SecurityProfile>
+        @Nullable
+            PageContext<ListSecurityProfilesRequest, ListSecurityProfilesResponse, SecurityProfile>
             context,
         ApiFuture<ListSecurityProfilesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -2972,7 +3323,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
           ListSecurityProfilesFixedSizeCollection> {
 
     private ListSecurityProfilesFixedSizeCollection(
-        List<ListSecurityProfilesPage> pages, int collectionSize) {
+        @Nullable List<ListSecurityProfilesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2982,7 +3333,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
 
     @Override
     protected ListSecurityProfilesFixedSizeCollection createCollection(
-        List<ListSecurityProfilesPage> pages, int collectionSize) {
+        @Nullable List<ListSecurityProfilesPage> pages, int collectionSize) {
       return new ListSecurityProfilesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -3016,8 +3367,8 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -3027,14 +3378,14 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -3048,7 +3399,8 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -3058,7 +3410,7 @@ public class OrganizationSecurityProfileGroupServiceClient implements Background
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

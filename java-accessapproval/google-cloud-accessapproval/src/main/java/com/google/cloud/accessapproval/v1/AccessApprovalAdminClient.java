@@ -34,6 +34,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -75,7 +76,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AccessApprovalAdminClient accessApprovalAdminClient = AccessApprovalAdminClient.create()) {
  *   ApprovalRequestName name =
  *       ApprovalRequestName.ofProjectApprovalRequestName("[PROJECT]", "[APPROVAL_REQUEST]");
@@ -262,8 +263,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AccessApprovalAdminSettings to
  * create(). For example:
@@ -275,13 +277,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AccessApprovalAdminSettings accessApprovalAdminSettings =
  *     AccessApprovalAdminSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AccessApprovalAdminClient accessApprovalAdminClient =
  *     AccessApprovalAdminClient.create(accessApprovalAdminSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * accessApprovalAdminClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -291,11 +296,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AccessApprovalAdminSettings accessApprovalAdminSettings =
  *     AccessApprovalAdminSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AccessApprovalAdminClient accessApprovalAdminClient =
  *     AccessApprovalAdminClient.create(accessApprovalAdminSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * accessApprovalAdminClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -306,11 +314,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AccessApprovalAdminSettings accessApprovalAdminSettings =
  *     AccessApprovalAdminSettings.newHttpJsonBuilder().build();
  * AccessApprovalAdminClient accessApprovalAdminClient =
  *     AccessApprovalAdminClient.create(accessApprovalAdminSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * accessApprovalAdminClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -318,7 +328,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class AccessApprovalAdminClient implements BackgroundResource {
-  private final AccessApprovalAdminSettings settings;
+  private final @Nullable AccessApprovalAdminSettings settings;
   private final AccessApprovalStub stub;
 
   /** Constructs an instance of AccessApprovalAdminClient with default settings. */
@@ -358,7 +368,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final AccessApprovalAdminSettings getSettings() {
+  public final @Nullable AccessApprovalAdminSettings getSettings() {
     return settings;
   }
 
@@ -378,7 +388,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessApprovalAdminClient accessApprovalAdminClient = AccessApprovalAdminClient.create()) {
    *   FolderName parent = FolderName.of("[FOLDER]");
    *   for (ApprovalRequest element :
@@ -392,7 +402,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    *     "organizations/{organization}".
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListApprovalRequestsPagedResponse listApprovalRequests(FolderName parent) {
+  public final ListApprovalRequestsPagedResponse listApprovalRequests(@Nullable FolderName parent) {
     ListApprovalRequestsMessage request =
         ListApprovalRequestsMessage.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -412,7 +422,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessApprovalAdminClient accessApprovalAdminClient = AccessApprovalAdminClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
    *   for (ApprovalRequest element :
@@ -426,7 +436,8 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    *     "organizations/{organization}".
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListApprovalRequestsPagedResponse listApprovalRequests(OrganizationName parent) {
+  public final ListApprovalRequestsPagedResponse listApprovalRequests(
+      @Nullable OrganizationName parent) {
     ListApprovalRequestsMessage request =
         ListApprovalRequestsMessage.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -446,7 +457,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessApprovalAdminClient accessApprovalAdminClient = AccessApprovalAdminClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   for (ApprovalRequest element :
@@ -460,7 +471,8 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    *     "organizations/{organization}".
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListApprovalRequestsPagedResponse listApprovalRequests(ProjectName parent) {
+  public final ListApprovalRequestsPagedResponse listApprovalRequests(
+      @Nullable ProjectName parent) {
     ListApprovalRequestsMessage request =
         ListApprovalRequestsMessage.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -480,7 +492,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessApprovalAdminClient accessApprovalAdminClient = AccessApprovalAdminClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   for (ApprovalRequest element :
@@ -512,7 +524,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessApprovalAdminClient accessApprovalAdminClient = AccessApprovalAdminClient.create()) {
    *   ListApprovalRequestsMessage request =
    *       ListApprovalRequestsMessage.newBuilder()
@@ -548,7 +560,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessApprovalAdminClient accessApprovalAdminClient = AccessApprovalAdminClient.create()) {
    *   ListApprovalRequestsMessage request =
    *       ListApprovalRequestsMessage.newBuilder()
@@ -573,8 +585,16 @@ public class AccessApprovalAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists approval requests associated with a project, folder, or organization. Approval requests
-   * can be filtered by state (pending, active, dismissed). The order is reverse chronological.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listApprovalRequests(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccessApprovalAdminSettings}.
+   *
+   * <p>Lists approval requests associated with a project, folder, or organization. Approval
+   * requests can be filtered by state (pending, active, dismissed). The order is reverse
+   * chronological.
    *
    * <p>Sample code:
    *
@@ -583,7 +603,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessApprovalAdminClient accessApprovalAdminClient = AccessApprovalAdminClient.create()) {
    *   ListApprovalRequestsMessage request =
    *       ListApprovalRequestsMessage.newBuilder()
@@ -624,7 +644,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessApprovalAdminClient accessApprovalAdminClient = AccessApprovalAdminClient.create()) {
    *   ApprovalRequestName name =
    *       ApprovalRequestName.ofProjectApprovalRequestName("[PROJECT]", "[APPROVAL_REQUEST]");
@@ -636,7 +656,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    *     "{projects|folders|organizations}/{id}/approvalRequests/{approval_request}"
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ApprovalRequest getApprovalRequest(ApprovalRequestName name) {
+  public final ApprovalRequest getApprovalRequest(@Nullable ApprovalRequestName name) {
     GetApprovalRequestMessage request =
         GetApprovalRequestMessage.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -655,7 +675,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessApprovalAdminClient accessApprovalAdminClient = AccessApprovalAdminClient.create()) {
    *   String name =
    *       ApprovalRequestName.ofProjectApprovalRequestName("[PROJECT]", "[APPROVAL_REQUEST]")
@@ -685,7 +705,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessApprovalAdminClient accessApprovalAdminClient = AccessApprovalAdminClient.create()) {
    *   GetApprovalRequestMessage request =
    *       GetApprovalRequestMessage.newBuilder()
@@ -707,7 +727,14 @@ public class AccessApprovalAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an approval request. Returns NOT_FOUND if the request does not exist.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getApprovalRequest(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccessApprovalAdminSettings}.
+   *
+   * <p>Gets an approval request. Returns NOT_FOUND if the request does not exist.
    *
    * <p>Sample code:
    *
@@ -716,7 +743,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessApprovalAdminClient accessApprovalAdminClient = AccessApprovalAdminClient.create()) {
    *   GetApprovalRequestMessage request =
    *       GetApprovalRequestMessage.newBuilder()
@@ -751,7 +778,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessApprovalAdminClient accessApprovalAdminClient = AccessApprovalAdminClient.create()) {
    *   ApproveApprovalRequestMessage request =
    *       ApproveApprovalRequestMessage.newBuilder()
@@ -774,7 +801,14 @@ public class AccessApprovalAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Approves a request and returns the updated ApprovalRequest.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code approveApprovalRequest(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccessApprovalAdminSettings}.
+   *
+   * <p>Approves a request and returns the updated ApprovalRequest.
    *
    * <p>Returns NOT_FOUND if the request does not exist. Returns FAILED_PRECONDITION if the request
    * exists but is not in a pending state.
@@ -786,7 +820,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessApprovalAdminClient accessApprovalAdminClient = AccessApprovalAdminClient.create()) {
    *   ApproveApprovalRequestMessage request =
    *       ApproveApprovalRequestMessage.newBuilder()
@@ -826,7 +860,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessApprovalAdminClient accessApprovalAdminClient = AccessApprovalAdminClient.create()) {
    *   DismissApprovalRequestMessage request =
    *       DismissApprovalRequestMessage.newBuilder()
@@ -848,7 +882,14 @@ public class AccessApprovalAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Dismisses a request. Returns the updated ApprovalRequest.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code dismissApprovalRequest(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccessApprovalAdminSettings}.
+   *
+   * <p>Dismisses a request. Returns the updated ApprovalRequest.
    *
    * <p>NOTE: This does not deny access to the resource if another request has been made and
    * approved. It is equivalent in effect to ignoring the request altogether.
@@ -864,7 +905,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessApprovalAdminClient accessApprovalAdminClient = AccessApprovalAdminClient.create()) {
    *   DismissApprovalRequestMessage request =
    *       DismissApprovalRequestMessage.newBuilder()
@@ -901,7 +942,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessApprovalAdminClient accessApprovalAdminClient = AccessApprovalAdminClient.create()) {
    *   InvalidateApprovalRequestMessage request =
    *       InvalidateApprovalRequestMessage.newBuilder()
@@ -923,7 +964,14 @@ public class AccessApprovalAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Invalidates an existing ApprovalRequest. Returns the updated ApprovalRequest.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * invalidateApprovalRequest(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccessApprovalAdminSettings}.
+   *
+   * <p>Invalidates an existing ApprovalRequest. Returns the updated ApprovalRequest.
    *
    * <p>NOTE: This does not deny access to the resource if another request has been made and
    * approved. It only invalidates a single approval.
@@ -937,7 +985,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessApprovalAdminClient accessApprovalAdminClient = AccessApprovalAdminClient.create()) {
    *   InvalidateApprovalRequestMessage request =
    *       InvalidateApprovalRequestMessage.newBuilder()
@@ -969,7 +1017,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessApprovalAdminClient accessApprovalAdminClient = AccessApprovalAdminClient.create()) {
    *   AccessApprovalSettingsName name = AccessApprovalSettingsName.ofProjectName("[PROJECT]");
    *   AccessApprovalSettings response = accessApprovalAdminClient.getAccessApprovalSettings(name);
@@ -980,7 +1028,8 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    *     "{projects|folders|organizations}/{id}/accessApprovalSettings"
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final AccessApprovalSettings getAccessApprovalSettings(AccessApprovalSettingsName name) {
+  public final AccessApprovalSettings getAccessApprovalSettings(
+      @Nullable AccessApprovalSettingsName name) {
     GetAccessApprovalSettingsMessage request =
         GetAccessApprovalSettingsMessage.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -999,7 +1048,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessApprovalAdminClient accessApprovalAdminClient = AccessApprovalAdminClient.create()) {
    *   String name = AccessApprovalSettingsName.ofProjectName("[PROJECT]").toString();
    *   AccessApprovalSettings response = accessApprovalAdminClient.getAccessApprovalSettings(name);
@@ -1027,7 +1076,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessApprovalAdminClient accessApprovalAdminClient = AccessApprovalAdminClient.create()) {
    *   GetAccessApprovalSettingsMessage request =
    *       GetAccessApprovalSettingsMessage.newBuilder()
@@ -1048,7 +1097,14 @@ public class AccessApprovalAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the settings associated with a project, folder, or organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getAccessApprovalSettings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccessApprovalAdminSettings}.
+   *
+   * <p>Gets the settings associated with a project, folder, or organization.
    *
    * <p>Sample code:
    *
@@ -1057,7 +1113,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessApprovalAdminClient accessApprovalAdminClient = AccessApprovalAdminClient.create()) {
    *   GetAccessApprovalSettingsMessage request =
    *       GetAccessApprovalSettingsMessage.newBuilder()
@@ -1087,7 +1143,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessApprovalAdminClient accessApprovalAdminClient = AccessApprovalAdminClient.create()) {
    *   AccessApprovalSettings settings = AccessApprovalSettings.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1128,7 +1184,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessApprovalAdminClient accessApprovalAdminClient = AccessApprovalAdminClient.create()) {
    *   UpdateAccessApprovalSettingsMessage request =
    *       UpdateAccessApprovalSettingsMessage.newBuilder()
@@ -1150,8 +1206,15 @@ public class AccessApprovalAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the settings associated with a project, folder, or organization. Settings to update are
-   * determined by the value of field_mask.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateAccessApprovalSettings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccessApprovalAdminSettings}.
+   *
+   * <p>Updates the settings associated with a project, folder, or organization. Settings to update
+   * are determined by the value of field_mask.
    *
    * <p>Sample code:
    *
@@ -1160,7 +1223,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessApprovalAdminClient accessApprovalAdminClient = AccessApprovalAdminClient.create()) {
    *   UpdateAccessApprovalSettingsMessage request =
    *       UpdateAccessApprovalSettingsMessage.newBuilder()
@@ -1194,7 +1257,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessApprovalAdminClient accessApprovalAdminClient = AccessApprovalAdminClient.create()) {
    *   AccessApprovalSettingsName name = AccessApprovalSettingsName.ofProjectName("[PROJECT]");
    *   accessApprovalAdminClient.deleteAccessApprovalSettings(name);
@@ -1204,7 +1267,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    * @param name Name of the AccessApprovalSettings to delete.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteAccessApprovalSettings(AccessApprovalSettingsName name) {
+  public final void deleteAccessApprovalSettings(@Nullable AccessApprovalSettingsName name) {
     DeleteAccessApprovalSettingsMessage request =
         DeleteAccessApprovalSettingsMessage.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1227,7 +1290,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessApprovalAdminClient accessApprovalAdminClient = AccessApprovalAdminClient.create()) {
    *   String name = AccessApprovalSettingsName.ofProjectName("[PROJECT]").toString();
    *   accessApprovalAdminClient.deleteAccessApprovalSettings(name);
@@ -1258,7 +1321,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessApprovalAdminClient accessApprovalAdminClient = AccessApprovalAdminClient.create()) {
    *   DeleteAccessApprovalSettingsMessage request =
    *       DeleteAccessApprovalSettingsMessage.newBuilder()
@@ -1277,7 +1340,14 @@ public class AccessApprovalAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the settings associated with a project, folder, or organization. This will have the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteAccessApprovalSettings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccessApprovalAdminSettings}.
+   *
+   * <p>Deletes the settings associated with a project, folder, or organization. This will have the
    * effect of disabling Access Approval for the project, folder, or organization, but only if all
    * ancestors also have Access Approval disabled. If Access Approval is enabled at a higher level
    * of the hierarchy, then Access Approval will still be enabled at this level as the settings are
@@ -1290,7 +1360,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessApprovalAdminClient accessApprovalAdminClient = AccessApprovalAdminClient.create()) {
    *   DeleteAccessApprovalSettingsMessage request =
    *       DeleteAccessApprovalSettingsMessage.newBuilder()
@@ -1320,7 +1390,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessApprovalAdminClient accessApprovalAdminClient = AccessApprovalAdminClient.create()) {
    *   String name = "name3373707";
    *   AccessApprovalServiceAccount response =
@@ -1349,7 +1419,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessApprovalAdminClient accessApprovalAdminClient = AccessApprovalAdminClient.create()) {
    *   GetAccessApprovalServiceAccountMessage request =
    *       GetAccessApprovalServiceAccountMessage.newBuilder().setName("name3373707").build();
@@ -1368,7 +1438,14 @@ public class AccessApprovalAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the service account that is used by Access Approval to access KMS keys for signing
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getAccessApprovalServiceAccount(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccessApprovalAdminSettings}.
+   *
+   * <p>Retrieves the service account that is used by Access Approval to access KMS keys for signing
    * approved approval requests.
    *
    * <p>Sample code:
@@ -1378,7 +1455,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessApprovalAdminClient accessApprovalAdminClient = AccessApprovalAdminClient.create()) {
    *   GetAccessApprovalServiceAccountMessage request =
    *       GetAccessApprovalServiceAccountMessage.newBuilder().setName("name3373707").build();
@@ -1457,9 +1534,10 @@ public class AccessApprovalAdminClient implements BackgroundResource {
           ListApprovalRequestsPage> {
 
     private ListApprovalRequestsPage(
-        PageContext<ListApprovalRequestsMessage, ListApprovalRequestsResponse, ApprovalRequest>
+        @Nullable
+            PageContext<ListApprovalRequestsMessage, ListApprovalRequestsResponse, ApprovalRequest>
             context,
-        ListApprovalRequestsResponse response) {
+        @Nullable ListApprovalRequestsResponse response) {
       super(context, response);
     }
 
@@ -1469,15 +1547,17 @@ public class AccessApprovalAdminClient implements BackgroundResource {
 
     @Override
     protected ListApprovalRequestsPage createPage(
-        PageContext<ListApprovalRequestsMessage, ListApprovalRequestsResponse, ApprovalRequest>
+        @Nullable
+            PageContext<ListApprovalRequestsMessage, ListApprovalRequestsResponse, ApprovalRequest>
             context,
-        ListApprovalRequestsResponse response) {
+        @Nullable ListApprovalRequestsResponse response) {
       return new ListApprovalRequestsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListApprovalRequestsPage> createPageAsync(
-        PageContext<ListApprovalRequestsMessage, ListApprovalRequestsResponse, ApprovalRequest>
+        @Nullable
+            PageContext<ListApprovalRequestsMessage, ListApprovalRequestsResponse, ApprovalRequest>
             context,
         ApiFuture<ListApprovalRequestsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -1493,7 +1573,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
           ListApprovalRequestsFixedSizeCollection> {
 
     private ListApprovalRequestsFixedSizeCollection(
-        List<ListApprovalRequestsPage> pages, int collectionSize) {
+        @Nullable List<ListApprovalRequestsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1503,7 +1583,7 @@ public class AccessApprovalAdminClient implements BackgroundResource {
 
     @Override
     protected ListApprovalRequestsFixedSizeCollection createCollection(
-        List<ListApprovalRequestsPage> pages, int collectionSize) {
+        @Nullable List<ListApprovalRequestsPage> pages, int collectionSize) {
       return new ListApprovalRequestsFixedSizeCollection(pages, collectionSize);
     }
   }

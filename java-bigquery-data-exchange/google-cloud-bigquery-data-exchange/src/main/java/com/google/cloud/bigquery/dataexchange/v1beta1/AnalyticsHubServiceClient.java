@@ -44,6 +44,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -61,7 +62,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
  *   DataExchangeName name = DataExchangeName.of("[PROJECT]", "[LOCATION]", "[DATA_EXCHANGE]");
  *   DataExchange response = analyticsHubServiceClient.getDataExchange(name);
@@ -384,8 +385,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AnalyticsHubServiceSettings to
  * create(). For example:
@@ -397,13 +399,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AnalyticsHubServiceSettings analyticsHubServiceSettings =
  *     AnalyticsHubServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AnalyticsHubServiceClient analyticsHubServiceClient =
  *     AnalyticsHubServiceClient.create(analyticsHubServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * analyticsHubServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -413,11 +418,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AnalyticsHubServiceSettings analyticsHubServiceSettings =
  *     AnalyticsHubServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AnalyticsHubServiceClient analyticsHubServiceClient =
  *     AnalyticsHubServiceClient.create(analyticsHubServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * analyticsHubServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -428,11 +436,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AnalyticsHubServiceSettings analyticsHubServiceSettings =
  *     AnalyticsHubServiceSettings.newHttpJsonBuilder().build();
  * AnalyticsHubServiceClient analyticsHubServiceClient =
  *     AnalyticsHubServiceClient.create(analyticsHubServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * analyticsHubServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -441,7 +451,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class AnalyticsHubServiceClient implements BackgroundResource {
-  private final AnalyticsHubServiceSettings settings;
+  private final @Nullable AnalyticsHubServiceSettings settings;
   private final AnalyticsHubServiceStub stub;
 
   /** Constructs an instance of AnalyticsHubServiceClient with default settings. */
@@ -481,7 +491,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final AnalyticsHubServiceSettings getSettings() {
+  public final @Nullable AnalyticsHubServiceSettings getSettings() {
     return settings;
   }
 
@@ -500,7 +510,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DataExchange element :
@@ -514,7 +524,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    *     `projects/myproject/locations/US`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListDataExchangesPagedResponse listDataExchanges(LocationName parent) {
+  public final ListDataExchangesPagedResponse listDataExchanges(@Nullable LocationName parent) {
     ListDataExchangesRequest request =
         ListDataExchangesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -533,7 +543,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (DataExchange element :
@@ -564,7 +574,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   ListDataExchangesRequest request =
    *       ListDataExchangesRequest.newBuilder()
@@ -597,7 +607,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   ListDataExchangesRequest request =
    *       ListDataExchangesRequest.newBuilder()
@@ -621,7 +631,14 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all data exchanges in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDataExchanges(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsHubServiceSettings}.
+   *
+   * <p>Lists all data exchanges in a given project and location.
    *
    * <p>Sample code:
    *
@@ -630,7 +647,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   ListDataExchangesRequest request =
    *       ListDataExchangesRequest.newBuilder()
@@ -670,7 +687,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   String organization = "organization1178922291";
    *   for (DataExchange element :
@@ -701,7 +718,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   ListOrgDataExchangesRequest request =
    *       ListOrgDataExchangesRequest.newBuilder()
@@ -735,7 +752,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   ListOrgDataExchangesRequest request =
    *       ListOrgDataExchangesRequest.newBuilder()
@@ -759,7 +776,14 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all data exchanges from projects in a given organization and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listOrgDataExchanges(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsHubServiceSettings}.
+   *
+   * <p>Lists all data exchanges from projects in a given organization and location.
    *
    * <p>Sample code:
    *
@@ -768,7 +792,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   ListOrgDataExchangesRequest request =
    *       ListOrgDataExchangesRequest.newBuilder()
@@ -808,7 +832,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   DataExchangeName name = DataExchangeName.of("[PROJECT]", "[LOCATION]", "[DATA_EXCHANGE]");
    *   DataExchange response = analyticsHubServiceClient.getDataExchange(name);
@@ -819,7 +843,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    *     `projects/myproject/locations/US/dataExchanges/123`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DataExchange getDataExchange(DataExchangeName name) {
+  public final DataExchange getDataExchange(@Nullable DataExchangeName name) {
     GetDataExchangeRequest request =
         GetDataExchangeRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getDataExchange(request);
@@ -836,7 +860,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   String name = DataExchangeName.of("[PROJECT]", "[LOCATION]", "[DATA_EXCHANGE]").toString();
    *   DataExchange response = analyticsHubServiceClient.getDataExchange(name);
@@ -863,7 +887,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   GetDataExchangeRequest request =
    *       GetDataExchangeRequest.newBuilder()
@@ -882,7 +906,13 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of a data exchange.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDataExchange(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AnalyticsHubServiceSettings}.
+   *
+   * <p>Gets the details of a data exchange.
    *
    * <p>Sample code:
    *
@@ -891,7 +921,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   GetDataExchangeRequest request =
    *       GetDataExchangeRequest.newBuilder()
@@ -919,7 +949,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   DataExchange dataExchange = DataExchange.newBuilder().build();
@@ -932,7 +962,8 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * @param dataExchange Required. The data exchange to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DataExchange createDataExchange(LocationName parent, DataExchange dataExchange) {
+  public final DataExchange createDataExchange(
+      @Nullable LocationName parent, DataExchange dataExchange) {
     CreateDataExchangeRequest request =
         CreateDataExchangeRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -952,7 +983,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   DataExchange dataExchange = DataExchange.newBuilder().build();
@@ -985,7 +1016,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   CreateDataExchangeRequest request =
    *       CreateDataExchangeRequest.newBuilder()
@@ -1006,7 +1037,14 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new data exchange.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDataExchange(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsHubServiceSettings}.
+   *
+   * <p>Creates a new data exchange.
    *
    * <p>Sample code:
    *
@@ -1015,7 +1053,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   CreateDataExchangeRequest request =
    *       CreateDataExchangeRequest.newBuilder()
@@ -1045,7 +1083,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   DataExchange dataExchange = DataExchange.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1080,7 +1118,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   UpdateDataExchangeRequest request =
    *       UpdateDataExchangeRequest.newBuilder()
@@ -1100,7 +1138,14 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing data exchange.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateDataExchange(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsHubServiceSettings}.
+   *
+   * <p>Updates an existing data exchange.
    *
    * <p>Sample code:
    *
@@ -1109,7 +1154,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   UpdateDataExchangeRequest request =
    *       UpdateDataExchangeRequest.newBuilder()
@@ -1138,7 +1183,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   DataExchangeName name = DataExchangeName.of("[PROJECT]", "[LOCATION]", "[DATA_EXCHANGE]");
    *   analyticsHubServiceClient.deleteDataExchange(name);
@@ -1149,7 +1194,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    *     example, `projects/myproject/locations/US/dataExchanges/123`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteDataExchange(DataExchangeName name) {
+  public final void deleteDataExchange(@Nullable DataExchangeName name) {
     DeleteDataExchangeRequest request =
         DeleteDataExchangeRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1168,7 +1213,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   String name = DataExchangeName.of("[PROJECT]", "[LOCATION]", "[DATA_EXCHANGE]").toString();
    *   analyticsHubServiceClient.deleteDataExchange(name);
@@ -1196,7 +1241,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   DeleteDataExchangeRequest request =
    *       DeleteDataExchangeRequest.newBuilder()
@@ -1215,7 +1260,14 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an existing data exchange.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteDataExchange(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsHubServiceSettings}.
+   *
+   * <p>Deletes an existing data exchange.
    *
    * <p>Sample code:
    *
@@ -1224,7 +1276,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   DeleteDataExchangeRequest request =
    *       DeleteDataExchangeRequest.newBuilder()
@@ -1252,7 +1304,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   DataExchangeName parent = DataExchangeName.of("[PROJECT]", "[LOCATION]", "[DATA_EXCHANGE]");
    *   for (Listing element : analyticsHubServiceClient.listListings(parent).iterateAll()) {
@@ -1265,7 +1317,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    *     `projects/myproject/locations/US/dataExchanges/123`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListListingsPagedResponse listListings(DataExchangeName parent) {
+  public final ListListingsPagedResponse listListings(@Nullable DataExchangeName parent) {
     ListListingsRequest request =
         ListListingsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1284,7 +1336,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   String parent = DataExchangeName.of("[PROJECT]", "[LOCATION]", "[DATA_EXCHANGE]").toString();
    *   for (Listing element : analyticsHubServiceClient.listListings(parent).iterateAll()) {
@@ -1313,7 +1365,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   ListListingsRequest request =
    *       ListListingsRequest.newBuilder()
@@ -1346,7 +1398,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   ListListingsRequest request =
    *       ListListingsRequest.newBuilder()
@@ -1371,7 +1423,14 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all listings in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listListings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsHubServiceSettings}.
+   *
+   * <p>Lists all listings in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1380,7 +1439,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   ListListingsRequest request =
    *       ListListingsRequest.newBuilder()
@@ -1420,7 +1479,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   ListingName name = ListingName.of("[PROJECT]", "[LOCATION]", "[DATA_EXCHANGE]", "[LISTING]");
    *   Listing response = analyticsHubServiceClient.getListing(name);
@@ -1431,7 +1490,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    *     `projects/myproject/locations/US/dataExchanges/123/listings/456`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Listing getListing(ListingName name) {
+  public final Listing getListing(@Nullable ListingName name) {
     GetListingRequest request =
         GetListingRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getListing(request);
@@ -1448,7 +1507,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   String name =
    *       ListingName.of("[PROJECT]", "[LOCATION]", "[DATA_EXCHANGE]", "[LISTING]").toString();
@@ -1476,7 +1535,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   GetListingRequest request =
    *       GetListingRequest.newBuilder()
@@ -1497,7 +1556,13 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of a listing.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getListing(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AnalyticsHubServiceSettings}.
+   *
+   * <p>Gets the details of a listing.
    *
    * <p>Sample code:
    *
@@ -1506,7 +1571,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   GetListingRequest request =
    *       GetListingRequest.newBuilder()
@@ -1536,7 +1601,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   DataExchangeName parent = DataExchangeName.of("[PROJECT]", "[LOCATION]", "[DATA_EXCHANGE]");
    *   Listing listing = Listing.newBuilder().build();
@@ -1549,7 +1614,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * @param listing Required. The listing to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Listing createListing(DataExchangeName parent, Listing listing) {
+  public final Listing createListing(@Nullable DataExchangeName parent, Listing listing) {
     CreateListingRequest request =
         CreateListingRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1569,7 +1634,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   String parent = DataExchangeName.of("[PROJECT]", "[LOCATION]", "[DATA_EXCHANGE]").toString();
    *   Listing listing = Listing.newBuilder().build();
@@ -1599,7 +1664,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   CreateListingRequest request =
    *       CreateListingRequest.newBuilder()
@@ -1621,7 +1686,13 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new listing.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createListing(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AnalyticsHubServiceSettings}.
+   *
+   * <p>Creates a new listing.
    *
    * <p>Sample code:
    *
@@ -1630,7 +1701,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   CreateListingRequest request =
    *       CreateListingRequest.newBuilder()
@@ -1661,7 +1732,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   Listing listing = Listing.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1692,7 +1763,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   UpdateListingRequest request =
    *       UpdateListingRequest.newBuilder()
@@ -1712,7 +1783,13 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing listing.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateListing(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AnalyticsHubServiceSettings}.
+   *
+   * <p>Updates an existing listing.
    *
    * <p>Sample code:
    *
@@ -1721,7 +1798,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   UpdateListingRequest request =
    *       UpdateListingRequest.newBuilder()
@@ -1750,7 +1827,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   ListingName name = ListingName.of("[PROJECT]", "[LOCATION]", "[DATA_EXCHANGE]", "[LISTING]");
    *   analyticsHubServiceClient.deleteListing(name);
@@ -1761,7 +1838,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    *     `projects/myproject/locations/US/dataExchanges/123/listings/456`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteListing(ListingName name) {
+  public final void deleteListing(@Nullable ListingName name) {
     DeleteListingRequest request =
         DeleteListingRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteListing(request);
@@ -1778,7 +1855,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   String name =
    *       ListingName.of("[PROJECT]", "[LOCATION]", "[DATA_EXCHANGE]", "[LISTING]").toString();
@@ -1806,7 +1883,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   DeleteListingRequest request =
    *       DeleteListingRequest.newBuilder()
@@ -1827,7 +1904,13 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a listing.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteListing(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AnalyticsHubServiceSettings}.
+   *
+   * <p>Deletes a listing.
    *
    * <p>Sample code:
    *
@@ -1836,7 +1919,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   DeleteListingRequest request =
    *       DeleteListingRequest.newBuilder()
@@ -1870,7 +1953,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   ListingName name = ListingName.of("[PROJECT]", "[LOCATION]", "[DATA_EXCHANGE]", "[LISTING]");
    *   SubscribeListingResponse response = analyticsHubServiceClient.subscribeListing(name);
@@ -1881,7 +1964,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    *     `projects/myproject/locations/US/dataExchanges/123/listings/456`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final SubscribeListingResponse subscribeListing(ListingName name) {
+  public final SubscribeListingResponse subscribeListing(@Nullable ListingName name) {
     SubscribeListingRequest request =
         SubscribeListingRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return subscribeListing(request);
@@ -1902,7 +1985,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   String name =
    *       ListingName.of("[PROJECT]", "[LOCATION]", "[DATA_EXCHANGE]", "[LISTING]").toString();
@@ -1934,7 +2017,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   SubscribeListingRequest request =
    *       SubscribeListingRequest.newBuilder()
@@ -1955,7 +2038,14 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Subscribes to a listing.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code subscribeListing(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsHubServiceSettings}.
+   *
+   * <p>Subscribes to a listing.
    *
    * <p>Currently, with Analytics Hub, you can create listings that reference only BigQuery
    * datasets. Upon subscription to a listing for a BigQuery dataset, Analytics Hub creates a linked
@@ -1968,7 +2058,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   SubscribeListingRequest request =
    *       SubscribeListingRequest.newBuilder()
@@ -1999,7 +2089,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -2020,7 +2110,13 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the IAM policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AnalyticsHubServiceSettings}.
+   *
+   * <p>Gets the IAM policy.
    *
    * <p>Sample code:
    *
@@ -2029,7 +2125,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -2059,7 +2155,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -2081,7 +2177,13 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the IAM policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AnalyticsHubServiceSettings}.
+   *
+   * <p>Sets the IAM policy.
    *
    * <p>Sample code:
    *
@@ -2090,7 +2192,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -2121,7 +2223,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -2142,7 +2244,14 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the permissions that a caller has.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsHubServiceSettings}.
+   *
+   * <p>Returns the permissions that a caller has.
    *
    * <p>Sample code:
    *
@@ -2151,7 +2260,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -2182,7 +2291,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2215,7 +2324,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2240,7 +2349,14 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsHubServiceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -2249,7 +2365,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2289,7 +2405,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = analyticsHubServiceClient.getLocation(request);
@@ -2305,7 +2421,13 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AnalyticsHubServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -2314,7 +2436,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsHubServiceClient analyticsHubServiceClient = AnalyticsHubServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future =
@@ -2390,8 +2512,9 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
           ListDataExchangesPage> {
 
     private ListDataExchangesPage(
-        PageContext<ListDataExchangesRequest, ListDataExchangesResponse, DataExchange> context,
-        ListDataExchangesResponse response) {
+        @Nullable PageContext<ListDataExchangesRequest, ListDataExchangesResponse, DataExchange>
+            context,
+        @Nullable ListDataExchangesResponse response) {
       super(context, response);
     }
 
@@ -2401,14 +2524,16 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
 
     @Override
     protected ListDataExchangesPage createPage(
-        PageContext<ListDataExchangesRequest, ListDataExchangesResponse, DataExchange> context,
-        ListDataExchangesResponse response) {
+        @Nullable PageContext<ListDataExchangesRequest, ListDataExchangesResponse, DataExchange>
+            context,
+        @Nullable ListDataExchangesResponse response) {
       return new ListDataExchangesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDataExchangesPage> createPageAsync(
-        PageContext<ListDataExchangesRequest, ListDataExchangesResponse, DataExchange> context,
+        @Nullable PageContext<ListDataExchangesRequest, ListDataExchangesResponse, DataExchange>
+            context,
         ApiFuture<ListDataExchangesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2423,7 +2548,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
           ListDataExchangesFixedSizeCollection> {
 
     private ListDataExchangesFixedSizeCollection(
-        List<ListDataExchangesPage> pages, int collectionSize) {
+        @Nullable List<ListDataExchangesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2433,7 +2558,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
 
     @Override
     protected ListDataExchangesFixedSizeCollection createCollection(
-        List<ListDataExchangesPage> pages, int collectionSize) {
+        @Nullable List<ListDataExchangesPage> pages, int collectionSize) {
       return new ListDataExchangesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2471,9 +2596,10 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
           ListOrgDataExchangesPage> {
 
     private ListOrgDataExchangesPage(
-        PageContext<ListOrgDataExchangesRequest, ListOrgDataExchangesResponse, DataExchange>
+        @Nullable
+            PageContext<ListOrgDataExchangesRequest, ListOrgDataExchangesResponse, DataExchange>
             context,
-        ListOrgDataExchangesResponse response) {
+        @Nullable ListOrgDataExchangesResponse response) {
       super(context, response);
     }
 
@@ -2483,15 +2609,17 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
 
     @Override
     protected ListOrgDataExchangesPage createPage(
-        PageContext<ListOrgDataExchangesRequest, ListOrgDataExchangesResponse, DataExchange>
+        @Nullable
+            PageContext<ListOrgDataExchangesRequest, ListOrgDataExchangesResponse, DataExchange>
             context,
-        ListOrgDataExchangesResponse response) {
+        @Nullable ListOrgDataExchangesResponse response) {
       return new ListOrgDataExchangesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListOrgDataExchangesPage> createPageAsync(
-        PageContext<ListOrgDataExchangesRequest, ListOrgDataExchangesResponse, DataExchange>
+        @Nullable
+            PageContext<ListOrgDataExchangesRequest, ListOrgDataExchangesResponse, DataExchange>
             context,
         ApiFuture<ListOrgDataExchangesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -2507,7 +2635,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
           ListOrgDataExchangesFixedSizeCollection> {
 
     private ListOrgDataExchangesFixedSizeCollection(
-        List<ListOrgDataExchangesPage> pages, int collectionSize) {
+        @Nullable List<ListOrgDataExchangesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2517,7 +2645,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
 
     @Override
     protected ListOrgDataExchangesFixedSizeCollection createCollection(
-        List<ListOrgDataExchangesPage> pages, int collectionSize) {
+        @Nullable List<ListOrgDataExchangesPage> pages, int collectionSize) {
       return new ListOrgDataExchangesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2550,8 +2678,8 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
       extends AbstractPage<ListListingsRequest, ListListingsResponse, Listing, ListListingsPage> {
 
     private ListListingsPage(
-        PageContext<ListListingsRequest, ListListingsResponse, Listing> context,
-        ListListingsResponse response) {
+        @Nullable PageContext<ListListingsRequest, ListListingsResponse, Listing> context,
+        @Nullable ListListingsResponse response) {
       super(context, response);
     }
 
@@ -2561,14 +2689,14 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
 
     @Override
     protected ListListingsPage createPage(
-        PageContext<ListListingsRequest, ListListingsResponse, Listing> context,
-        ListListingsResponse response) {
+        @Nullable PageContext<ListListingsRequest, ListListingsResponse, Listing> context,
+        @Nullable ListListingsResponse response) {
       return new ListListingsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListListingsPage> createPageAsync(
-        PageContext<ListListingsRequest, ListListingsResponse, Listing> context,
+        @Nullable PageContext<ListListingsRequest, ListListingsResponse, Listing> context,
         ApiFuture<ListListingsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2582,7 +2710,8 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
           ListListingsPage,
           ListListingsFixedSizeCollection> {
 
-    private ListListingsFixedSizeCollection(List<ListListingsPage> pages, int collectionSize) {
+    private ListListingsFixedSizeCollection(
+        @Nullable List<ListListingsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2592,7 +2721,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
 
     @Override
     protected ListListingsFixedSizeCollection createCollection(
-        List<ListListingsPage> pages, int collectionSize) {
+        @Nullable List<ListListingsPage> pages, int collectionSize) {
       return new ListListingsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2626,8 +2755,8 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -2637,14 +2766,14 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2658,7 +2787,8 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2668,7 +2798,7 @@ public class AnalyticsHubServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

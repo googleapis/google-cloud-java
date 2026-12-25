@@ -31,12 +31,14 @@
 package com.google.api.gax.retrying;
 
 import java.util.concurrent.CancellationException;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * Same as {@link TimedRetryAlgorithmWithContext}, but without methods that accept a {@link
  * RetryingContext}. Use {@link TimedRetryAlgorithmWithContext} instead of this interface when
  * possible.
  */
+@NullMarked
 public interface TimedRetryAlgorithm {
 
   /**
@@ -49,20 +51,23 @@ public interface TimedRetryAlgorithm {
   TimedAttemptSettings createFirstAttempt();
 
   /**
-   * Same as {@link TimedRetryAlgorithmWithContext#createNextAttempt(RetryingContext,
-   * TimedAttemptSettings)}, but without a {@link RetryingContext}.
+   * Same as {@link
+   * TimedRetryAlgorithmWithContext#createNextAttempt(RetryingContext,TimedAttemptSettings)}, but
+   * without a {@link RetryingContext}.
    *
-   * <p>Use {@link TimedRetryAlgorithmWithContext#createNextAttempt(RetryingContext,
-   * TimedAttemptSettings)} instead of this method when possible.
+   * <p>Use {@link
+   * TimedRetryAlgorithmWithContext#createNextAttempt(RetryingContext,TimedAttemptSettings)} instead
+   * of this method when possible.
    */
   TimedAttemptSettings createNextAttempt(TimedAttemptSettings prevSettings);
 
   /**
-   * Same as {@link TimedRetryAlgorithmWithContext#shouldRetry(RetryingContext,
-   * TimedAttemptSettings)}, but without a {@link RetryingContext}.
+   * Same as {@link
+   * TimedRetryAlgorithmWithContext#shouldRetry(RetryingContext,TimedAttemptSettings)}, but without
+   * a {@link RetryingContext}.
    *
-   * <p>Use {@link TimedRetryAlgorithmWithContext#shouldRetry(RetryingContext,
-   * TimedAttemptSettings)} instead of this method when possible.
+   * <p>Use {@link TimedRetryAlgorithmWithContext#shouldRetry(RetryingContext,TimedAttemptSettings)}
+   * instead of this method when possible.
    */
   boolean shouldRetry(TimedAttemptSettings nextAttemptSettings) throws CancellationException;
 }

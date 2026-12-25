@@ -23,9 +23,11 @@ import static com.google.cloud.oracledatabase.v1.OracleDatabaseClient.ListAutono
 import static com.google.cloud.oracledatabase.v1.OracleDatabaseClient.ListCloudExadataInfrastructuresPagedResponse;
 import static com.google.cloud.oracledatabase.v1.OracleDatabaseClient.ListCloudVmClustersPagedResponse;
 import static com.google.cloud.oracledatabase.v1.OracleDatabaseClient.ListDatabaseCharacterSetsPagedResponse;
+import static com.google.cloud.oracledatabase.v1.OracleDatabaseClient.ListDatabaseConnectionsPagedResponse;
 import static com.google.cloud.oracledatabase.v1.OracleDatabaseClient.ListDatabasesPagedResponse;
 import static com.google.cloud.oracledatabase.v1.OracleDatabaseClient.ListDbNodesPagedResponse;
 import static com.google.cloud.oracledatabase.v1.OracleDatabaseClient.ListDbServersPagedResponse;
+import static com.google.cloud.oracledatabase.v1.OracleDatabaseClient.ListDbSystemComputePerformancesPagedResponse;
 import static com.google.cloud.oracledatabase.v1.OracleDatabaseClient.ListDbSystemInitialStorageSizesPagedResponse;
 import static com.google.cloud.oracledatabase.v1.OracleDatabaseClient.ListDbSystemShapesPagedResponse;
 import static com.google.cloud.oracledatabase.v1.OracleDatabaseClient.ListDbSystemsPagedResponse;
@@ -33,6 +35,7 @@ import static com.google.cloud.oracledatabase.v1.OracleDatabaseClient.ListDbVers
 import static com.google.cloud.oracledatabase.v1.OracleDatabaseClient.ListEntitlementsPagedResponse;
 import static com.google.cloud.oracledatabase.v1.OracleDatabaseClient.ListExadbVmClustersPagedResponse;
 import static com.google.cloud.oracledatabase.v1.OracleDatabaseClient.ListExascaleDbStorageVaultsPagedResponse;
+import static com.google.cloud.oracledatabase.v1.OracleDatabaseClient.ListFlexComponentsPagedResponse;
 import static com.google.cloud.oracledatabase.v1.OracleDatabaseClient.ListGiVersionsPagedResponse;
 import static com.google.cloud.oracledatabase.v1.OracleDatabaseClient.ListGoldengateConnectionAssignmentsPagedResponse;
 import static com.google.cloud.oracledatabase.v1.OracleDatabaseClient.ListGoldengateConnectionTypesPagedResponse;
@@ -43,6 +46,7 @@ import static com.google.cloud.oracledatabase.v1.OracleDatabaseClient.ListGolden
 import static com.google.cloud.oracledatabase.v1.OracleDatabaseClient.ListGoldengateDeploymentsPagedResponse;
 import static com.google.cloud.oracledatabase.v1.OracleDatabaseClient.ListLocationsPagedResponse;
 import static com.google.cloud.oracledatabase.v1.OracleDatabaseClient.ListMinorVersionsPagedResponse;
+import static com.google.cloud.oracledatabase.v1.OracleDatabaseClient.ListOdbDnsZonesPagedResponse;
 import static com.google.cloud.oracledatabase.v1.OracleDatabaseClient.ListOdbNetworksPagedResponse;
 import static com.google.cloud.oracledatabase.v1.OracleDatabaseClient.ListOdbSubnetsPagedResponse;
 import static com.google.cloud.oracledatabase.v1.OracleDatabaseClient.ListPluggableDatabasesPagedResponse;
@@ -71,6 +75,7 @@ import java.io.IOException;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -88,8 +93,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of getCloudExadataInfrastructure:
  *
  * <pre>{@code
@@ -97,7 +102,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * OracleDatabaseSettings.Builder oracleDatabaseSettingsBuilder =
  *     OracleDatabaseSettings.newBuilder();
  * oracleDatabaseSettingsBuilder
@@ -119,20 +124,22 @@ import org.jspecify.annotations.NullMarked;
  * OracleDatabaseSettings oracleDatabaseSettings = oracleDatabaseSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for createCloudExadataInfrastructure:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * createCloudExadataInfrastructure:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * OracleDatabaseSettings.Builder oracleDatabaseSettingsBuilder =
  *     OracleDatabaseSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
@@ -182,6 +189,21 @@ public class OracleDatabaseSettings extends ClientSettings<OracleDatabaseSetting
       createCloudExadataInfrastructureOperationSettings() {
     return ((OracleDatabaseStubSettings) getStubSettings())
         .createCloudExadataInfrastructureOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateCloudExadataInfrastructure. */
+  public UnaryCallSettings<UpdateCloudExadataInfrastructureRequest, Operation>
+      updateCloudExadataInfrastructureSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings())
+        .updateCloudExadataInfrastructureSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateCloudExadataInfrastructure. */
+  public OperationCallSettings<
+          UpdateCloudExadataInfrastructureRequest, CloudExadataInfrastructure, OperationMetadata>
+      updateCloudExadataInfrastructureOperationSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings())
+        .updateCloudExadataInfrastructureOperationSettings();
   }
 
   /** Returns the object with the settings used for calls to deleteCloudExadataInfrastructure. */
@@ -244,6 +266,17 @@ public class OracleDatabaseSettings extends ClientSettings<OracleDatabaseSetting
     return ((OracleDatabaseStubSettings) getStubSettings()).createCloudVmClusterOperationSettings();
   }
 
+  /** Returns the object with the settings used for calls to updateCloudVmCluster. */
+  public UnaryCallSettings<UpdateCloudVmClusterRequest, Operation> updateCloudVmClusterSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings()).updateCloudVmClusterSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateCloudVmCluster. */
+  public OperationCallSettings<UpdateCloudVmClusterRequest, CloudVmCluster, OperationMetadata>
+      updateCloudVmClusterOperationSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings()).updateCloudVmClusterOperationSettings();
+  }
+
   /** Returns the object with the settings used for calls to deleteCloudVmCluster. */
   public UnaryCallSettings<DeleteCloudVmClusterRequest, Operation> deleteCloudVmClusterSettings() {
     return ((OracleDatabaseStubSettings) getStubSettings()).deleteCloudVmClusterSettings();
@@ -255,11 +288,94 @@ public class OracleDatabaseSettings extends ClientSettings<OracleDatabaseSetting
     return ((OracleDatabaseStubSettings) getStubSettings()).deleteCloudVmClusterOperationSettings();
   }
 
+  /**
+   * Returns the object with the settings used for calls to enableCloudVmClusterIdentityConnector.
+   */
+  public UnaryCallSettings<EnableCloudVmClusterIdentityConnectorRequest, Operation>
+      enableCloudVmClusterIdentityConnectorSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings())
+        .enableCloudVmClusterIdentityConnectorSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to enableCloudVmClusterIdentityConnector.
+   */
+  public OperationCallSettings<
+          EnableCloudVmClusterIdentityConnectorRequest, CloudVmCluster, OperationMetadata>
+      enableCloudVmClusterIdentityConnectorOperationSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings())
+        .enableCloudVmClusterIdentityConnectorOperationSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to disableCloudVmClusterIdentityConnector.
+   */
+  public UnaryCallSettings<DisableCloudVmClusterIdentityConnectorRequest, Operation>
+      disableCloudVmClusterIdentityConnectorSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings())
+        .disableCloudVmClusterIdentityConnectorSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to disableCloudVmClusterIdentityConnector.
+   */
+  public OperationCallSettings<
+          DisableCloudVmClusterIdentityConnectorRequest, CloudVmCluster, OperationMetadata>
+      disableCloudVmClusterIdentityConnectorOperationSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings())
+        .disableCloudVmClusterIdentityConnectorOperationSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to enableExadbVmClusterIdentityConnector.
+   */
+  public UnaryCallSettings<EnableExadbVmClusterIdentityConnectorRequest, Operation>
+      enableExadbVmClusterIdentityConnectorSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings())
+        .enableExadbVmClusterIdentityConnectorSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to enableExadbVmClusterIdentityConnector.
+   */
+  public OperationCallSettings<
+          EnableExadbVmClusterIdentityConnectorRequest, ExadbVmCluster, OperationMetadata>
+      enableExadbVmClusterIdentityConnectorOperationSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings())
+        .enableExadbVmClusterIdentityConnectorOperationSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to disableExadbVmClusterIdentityConnector.
+   */
+  public UnaryCallSettings<DisableExadbVmClusterIdentityConnectorRequest, Operation>
+      disableExadbVmClusterIdentityConnectorSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings())
+        .disableExadbVmClusterIdentityConnectorSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to disableExadbVmClusterIdentityConnector.
+   */
+  public OperationCallSettings<
+          DisableExadbVmClusterIdentityConnectorRequest, ExadbVmCluster, OperationMetadata>
+      disableExadbVmClusterIdentityConnectorOperationSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings())
+        .disableExadbVmClusterIdentityConnectorOperationSettings();
+  }
+
   /** Returns the object with the settings used for calls to listEntitlements. */
   public PagedCallSettings<
           ListEntitlementsRequest, ListEntitlementsResponse, ListEntitlementsPagedResponse>
       listEntitlementsSettings() {
     return ((OracleDatabaseStubSettings) getStubSettings()).listEntitlementsSettings();
+  }
+
+  /** Returns the object with the settings used for calls to listFlexComponents. */
+  public PagedCallSettings<
+          ListFlexComponentsRequest, ListFlexComponentsResponse, ListFlexComponentsPagedResponse>
+      listFlexComponentsSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings()).listFlexComponentsSettings();
   }
 
   /** Returns the object with the settings used for calls to listDbServers. */
@@ -470,6 +586,30 @@ public class OracleDatabaseSettings extends ClientSettings<OracleDatabaseSetting
         .failoverAutonomousDatabaseOperationSettings();
   }
 
+  /** Returns the object with the settings used for calls to refreshAutonomousDatabase. */
+  public UnaryCallSettings<RefreshAutonomousDatabaseRequest, Operation>
+      refreshAutonomousDatabaseSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings()).refreshAutonomousDatabaseSettings();
+  }
+
+  /** Returns the object with the settings used for calls to refreshAutonomousDatabase. */
+  public OperationCallSettings<
+          RefreshAutonomousDatabaseRequest, AutonomousDatabase, OperationMetadata>
+      refreshAutonomousDatabaseOperationSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings())
+        .refreshAutonomousDatabaseOperationSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to getAutonomousDatabaseRefreshableClones.
+   */
+  public UnaryCallSettings<
+          GetAutonomousDatabaseRefreshableClonesRequest, AutonomousDatabaseRefreshableClones>
+      getAutonomousDatabaseRefreshableClonesSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings())
+        .getAutonomousDatabaseRefreshableClonesSettings();
+  }
+
   /** Returns the object with the settings used for calls to listOdbNetworks. */
   public PagedCallSettings<
           ListOdbNetworksRequest, ListOdbNetworksResponse, ListOdbNetworksPagedResponse>
@@ -491,6 +631,17 @@ public class OracleDatabaseSettings extends ClientSettings<OracleDatabaseSetting
   public OperationCallSettings<CreateOdbNetworkRequest, OdbNetwork, OperationMetadata>
       createOdbNetworkOperationSettings() {
     return ((OracleDatabaseStubSettings) getStubSettings()).createOdbNetworkOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateOdbNetwork. */
+  public UnaryCallSettings<UpdateOdbNetworkRequest, Operation> updateOdbNetworkSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings()).updateOdbNetworkSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateOdbNetwork. */
+  public OperationCallSettings<UpdateOdbNetworkRequest, OdbNetwork, OperationMetadata>
+      updateOdbNetworkOperationSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings()).updateOdbNetworkOperationSettings();
   }
 
   /** Returns the object with the settings used for calls to deleteOdbNetwork. */
@@ -527,6 +678,17 @@ public class OracleDatabaseSettings extends ClientSettings<OracleDatabaseSetting
     return ((OracleDatabaseStubSettings) getStubSettings()).createOdbSubnetOperationSettings();
   }
 
+  /** Returns the object with the settings used for calls to updateOdbSubnet. */
+  public UnaryCallSettings<UpdateOdbSubnetRequest, Operation> updateOdbSubnetSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings()).updateOdbSubnetSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateOdbSubnet. */
+  public OperationCallSettings<UpdateOdbSubnetRequest, OdbSubnet, OperationMetadata>
+      updateOdbSubnetOperationSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings()).updateOdbSubnetOperationSettings();
+  }
+
   /** Returns the object with the settings used for calls to deleteOdbSubnet. */
   public UnaryCallSettings<DeleteOdbSubnetRequest, Operation> deleteOdbSubnetSettings() {
     return ((OracleDatabaseStubSettings) getStubSettings()).deleteOdbSubnetSettings();
@@ -536,6 +698,51 @@ public class OracleDatabaseSettings extends ClientSettings<OracleDatabaseSetting
   public OperationCallSettings<DeleteOdbSubnetRequest, Empty, OperationMetadata>
       deleteOdbSubnetOperationSettings() {
     return ((OracleDatabaseStubSettings) getStubSettings()).deleteOdbSubnetOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to listOdbDnsZones. */
+  public PagedCallSettings<
+          ListOdbDnsZonesRequest, ListOdbDnsZonesResponse, ListOdbDnsZonesPagedResponse>
+      listOdbDnsZonesSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings()).listOdbDnsZonesSettings();
+  }
+
+  /** Returns the object with the settings used for calls to getOdbDnsZone. */
+  public UnaryCallSettings<GetOdbDnsZoneRequest, OdbDnsZone> getOdbDnsZoneSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings()).getOdbDnsZoneSettings();
+  }
+
+  /** Returns the object with the settings used for calls to createOdbDnsZone. */
+  public UnaryCallSettings<CreateOdbDnsZoneRequest, Operation> createOdbDnsZoneSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings()).createOdbDnsZoneSettings();
+  }
+
+  /** Returns the object with the settings used for calls to createOdbDnsZone. */
+  public OperationCallSettings<CreateOdbDnsZoneRequest, OdbDnsZone, OperationMetadata>
+      createOdbDnsZoneOperationSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings()).createOdbDnsZoneOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateOdbDnsZone. */
+  public UnaryCallSettings<UpdateOdbDnsZoneRequest, Operation> updateOdbDnsZoneSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings()).updateOdbDnsZoneSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateOdbDnsZone. */
+  public OperationCallSettings<UpdateOdbDnsZoneRequest, OdbDnsZone, OperationMetadata>
+      updateOdbDnsZoneOperationSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings()).updateOdbDnsZoneOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteOdbDnsZone. */
+  public UnaryCallSettings<DeleteOdbDnsZoneRequest, Operation> deleteOdbDnsZoneSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings()).deleteOdbDnsZoneSettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteOdbDnsZone. */
+  public OperationCallSettings<DeleteOdbDnsZoneRequest, Empty, OperationMetadata>
+      deleteOdbDnsZoneOperationSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings()).deleteOdbDnsZoneOperationSettings();
   }
 
   /** Returns the object with the settings used for calls to listExadbVmClusters. */
@@ -627,6 +834,20 @@ public class OracleDatabaseSettings extends ClientSettings<OracleDatabaseSetting
         .createExascaleDbStorageVaultOperationSettings();
   }
 
+  /** Returns the object with the settings used for calls to updateExascaleDbStorageVault. */
+  public UnaryCallSettings<UpdateExascaleDbStorageVaultRequest, Operation>
+      updateExascaleDbStorageVaultSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings()).updateExascaleDbStorageVaultSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateExascaleDbStorageVault. */
+  public OperationCallSettings<
+          UpdateExascaleDbStorageVaultRequest, ExascaleDbStorageVault, OperationMetadata>
+      updateExascaleDbStorageVaultOperationSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings())
+        .updateExascaleDbStorageVaultOperationSettings();
+  }
+
   /** Returns the object with the settings used for calls to deleteExascaleDbStorageVault. */
   public UnaryCallSettings<DeleteExascaleDbStorageVaultRequest, Operation>
       deleteExascaleDbStorageVaultSettings() {
@@ -648,6 +869,16 @@ public class OracleDatabaseSettings extends ClientSettings<OracleDatabaseSetting
       listDbSystemInitialStorageSizesSettings() {
     return ((OracleDatabaseStubSettings) getStubSettings())
         .listDbSystemInitialStorageSizesSettings();
+  }
+
+  /** Returns the object with the settings used for calls to listDbSystemComputePerformances. */
+  public PagedCallSettings<
+          ListDbSystemComputePerformancesRequest,
+          ListDbSystemComputePerformancesResponse,
+          ListDbSystemComputePerformancesPagedResponse>
+      listDbSystemComputePerformancesSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings())
+        .listDbSystemComputePerformancesSettings();
   }
 
   /** Returns the object with the settings used for calls to listDatabases. */
@@ -698,6 +929,17 @@ public class OracleDatabaseSettings extends ClientSettings<OracleDatabaseSetting
     return ((OracleDatabaseStubSettings) getStubSettings()).createDbSystemOperationSettings();
   }
 
+  /** Returns the object with the settings used for calls to updateDbSystem. */
+  public UnaryCallSettings<UpdateDbSystemRequest, Operation> updateDbSystemSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings()).updateDbSystemSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateDbSystem. */
+  public OperationCallSettings<UpdateDbSystemRequest, DbSystem, OperationMetadata>
+      updateDbSystemOperationSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings()).updateDbSystemOperationSettings();
+  }
+
   /** Returns the object with the settings used for calls to deleteDbSystem. */
   public UnaryCallSettings<DeleteDbSystemRequest, Operation> deleteDbSystemSettings() {
     return ((OracleDatabaseStubSettings) getStubSettings()).deleteDbSystemSettings();
@@ -736,6 +978,20 @@ public class OracleDatabaseSettings extends ClientSettings<OracleDatabaseSetting
       createGoldengateDeploymentOperationSettings() {
     return ((OracleDatabaseStubSettings) getStubSettings())
         .createGoldengateDeploymentOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateGoldengateDeployment. */
+  public UnaryCallSettings<UpdateGoldengateDeploymentRequest, Operation>
+      updateGoldengateDeploymentSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings()).updateGoldengateDeploymentSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateGoldengateDeployment. */
+  public OperationCallSettings<
+          UpdateGoldengateDeploymentRequest, GoldengateDeployment, OperationMetadata>
+      updateGoldengateDeploymentOperationSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings())
+        .updateGoldengateDeploymentOperationSettings();
   }
 
   /** Returns the object with the settings used for calls to deleteGoldengateDeployment. */
@@ -806,6 +1062,20 @@ public class OracleDatabaseSettings extends ClientSettings<OracleDatabaseSetting
       createGoldengateConnectionOperationSettings() {
     return ((OracleDatabaseStubSettings) getStubSettings())
         .createGoldengateConnectionOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateGoldengateConnection. */
+  public UnaryCallSettings<UpdateGoldengateConnectionRequest, Operation>
+      updateGoldengateConnectionSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings()).updateGoldengateConnectionSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateGoldengateConnection. */
+  public OperationCallSettings<
+          UpdateGoldengateConnectionRequest, GoldengateConnection, OperationMetadata>
+      updateGoldengateConnectionOperationSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings())
+        .updateGoldengateConnectionOperationSettings();
   }
 
   /** Returns the object with the settings used for calls to deleteGoldengateConnection. */
@@ -916,6 +1186,27 @@ public class OracleDatabaseSettings extends ClientSettings<OracleDatabaseSetting
   }
 
   /**
+   * Returns the object with the settings used for calls to updateGoldengateConnectionAssignment.
+   */
+  public UnaryCallSettings<UpdateGoldengateConnectionAssignmentRequest, Operation>
+      updateGoldengateConnectionAssignmentSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings())
+        .updateGoldengateConnectionAssignmentSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to updateGoldengateConnectionAssignment.
+   */
+  public OperationCallSettings<
+          UpdateGoldengateConnectionAssignmentRequest,
+          GoldengateConnectionAssignment,
+          OperationMetadata>
+      updateGoldengateConnectionAssignmentOperationSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings())
+        .updateGoldengateConnectionAssignmentOperationSettings();
+  }
+
+  /**
    * Returns the object with the settings used for calls to deleteGoldengateConnectionAssignment.
    */
   public UnaryCallSettings<DeleteGoldengateConnectionAssignmentRequest, Operation>
@@ -940,6 +1231,73 @@ public class OracleDatabaseSettings extends ClientSettings<OracleDatabaseSetting
       testGoldengateConnectionAssignmentSettings() {
     return ((OracleDatabaseStubSettings) getStubSettings())
         .testGoldengateConnectionAssignmentSettings();
+  }
+
+  /** Returns the object with the settings used for calls to listDatabaseConnections. */
+  public PagedCallSettings<
+          ListDatabaseConnectionsRequest,
+          ListDatabaseConnectionsResponse,
+          ListDatabaseConnectionsPagedResponse>
+      listDatabaseConnectionsSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings()).listDatabaseConnectionsSettings();
+  }
+
+  /** Returns the object with the settings used for calls to getDatabaseConnection. */
+  public UnaryCallSettings<GetDatabaseConnectionRequest, DatabaseConnection>
+      getDatabaseConnectionSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings()).getDatabaseConnectionSettings();
+  }
+
+  /** Returns the object with the settings used for calls to createDatabaseConnection. */
+  public UnaryCallSettings<CreateDatabaseConnectionRequest, Operation>
+      createDatabaseConnectionSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings()).createDatabaseConnectionSettings();
+  }
+
+  /** Returns the object with the settings used for calls to createDatabaseConnection. */
+  public OperationCallSettings<
+          CreateDatabaseConnectionRequest, DatabaseConnection, OperationMetadata>
+      createDatabaseConnectionOperationSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings())
+        .createDatabaseConnectionOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateDatabaseConnection. */
+  public UnaryCallSettings<UpdateDatabaseConnectionRequest, Operation>
+      updateDatabaseConnectionSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings()).updateDatabaseConnectionSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateDatabaseConnection. */
+  public OperationCallSettings<
+          UpdateDatabaseConnectionRequest, DatabaseConnection, OperationMetadata>
+      updateDatabaseConnectionOperationSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings())
+        .updateDatabaseConnectionOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteDatabaseConnection. */
+  public UnaryCallSettings<DeleteDatabaseConnectionRequest, Operation>
+      deleteDatabaseConnectionSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings()).deleteDatabaseConnectionSettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteDatabaseConnection. */
+  public OperationCallSettings<DeleteDatabaseConnectionRequest, Empty, OperationMetadata>
+      deleteDatabaseConnectionOperationSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings())
+        .deleteDatabaseConnectionOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to testDatabaseConnection. */
+  public UnaryCallSettings<TestDatabaseConnectionRequest, TestDatabaseConnectionResponse>
+      testDatabaseConnectionSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings()).testDatabaseConnectionSettings();
+  }
+
+  /** Returns the object with the settings used for calls to executeSql. */
+  public UnaryCallSettings<ExecuteSqlRequest, ExecuteSqlResponse> executeSqlSettings() {
+    return ((OracleDatabaseStubSettings) getStubSettings()).executeSqlSettings();
   }
 
   /** Returns the object with the settings used for calls to listLocations. */
@@ -1009,7 +1367,7 @@ public class OracleDatabaseSettings extends ClientSettings<OracleDatabaseSetting
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -1029,7 +1387,7 @@ public class OracleDatabaseSettings extends ClientSettings<OracleDatabaseSetting
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(OracleDatabaseStubSettings.newBuilder(clientContext));
     }
 
@@ -1092,6 +1450,19 @@ public class OracleDatabaseSettings extends ClientSettings<OracleDatabaseSetting
             CreateCloudExadataInfrastructureRequest, CloudExadataInfrastructure, OperationMetadata>
         createCloudExadataInfrastructureOperationSettings() {
       return getStubSettingsBuilder().createCloudExadataInfrastructureOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateCloudExadataInfrastructure. */
+    public UnaryCallSettings.Builder<UpdateCloudExadataInfrastructureRequest, Operation>
+        updateCloudExadataInfrastructureSettings() {
+      return getStubSettingsBuilder().updateCloudExadataInfrastructureSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateCloudExadataInfrastructure. */
+    public OperationCallSettings.Builder<
+            UpdateCloudExadataInfrastructureRequest, CloudExadataInfrastructure, OperationMetadata>
+        updateCloudExadataInfrastructureOperationSettings() {
+      return getStubSettingsBuilder().updateCloudExadataInfrastructureOperationSettings();
     }
 
     /** Returns the builder for the settings used for calls to deleteCloudExadataInfrastructure. */
@@ -1157,6 +1528,19 @@ public class OracleDatabaseSettings extends ClientSettings<OracleDatabaseSetting
       return getStubSettingsBuilder().createCloudVmClusterOperationSettings();
     }
 
+    /** Returns the builder for the settings used for calls to updateCloudVmCluster. */
+    public UnaryCallSettings.Builder<UpdateCloudVmClusterRequest, Operation>
+        updateCloudVmClusterSettings() {
+      return getStubSettingsBuilder().updateCloudVmClusterSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateCloudVmCluster. */
+    public OperationCallSettings.Builder<
+            UpdateCloudVmClusterRequest, CloudVmCluster, OperationMetadata>
+        updateCloudVmClusterOperationSettings() {
+      return getStubSettingsBuilder().updateCloudVmClusterOperationSettings();
+    }
+
     /** Returns the builder for the settings used for calls to deleteCloudVmCluster. */
     public UnaryCallSettings.Builder<DeleteCloudVmClusterRequest, Operation>
         deleteCloudVmClusterSettings() {
@@ -1169,11 +1553,90 @@ public class OracleDatabaseSettings extends ClientSettings<OracleDatabaseSetting
       return getStubSettingsBuilder().deleteCloudVmClusterOperationSettings();
     }
 
+    /**
+     * Returns the builder for the settings used for calls to enableCloudVmClusterIdentityConnector.
+     */
+    public UnaryCallSettings.Builder<EnableCloudVmClusterIdentityConnectorRequest, Operation>
+        enableCloudVmClusterIdentityConnectorSettings() {
+      return getStubSettingsBuilder().enableCloudVmClusterIdentityConnectorSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to enableCloudVmClusterIdentityConnector.
+     */
+    public OperationCallSettings.Builder<
+            EnableCloudVmClusterIdentityConnectorRequest, CloudVmCluster, OperationMetadata>
+        enableCloudVmClusterIdentityConnectorOperationSettings() {
+      return getStubSettingsBuilder().enableCloudVmClusterIdentityConnectorOperationSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * disableCloudVmClusterIdentityConnector.
+     */
+    public UnaryCallSettings.Builder<DisableCloudVmClusterIdentityConnectorRequest, Operation>
+        disableCloudVmClusterIdentityConnectorSettings() {
+      return getStubSettingsBuilder().disableCloudVmClusterIdentityConnectorSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * disableCloudVmClusterIdentityConnector.
+     */
+    public OperationCallSettings.Builder<
+            DisableCloudVmClusterIdentityConnectorRequest, CloudVmCluster, OperationMetadata>
+        disableCloudVmClusterIdentityConnectorOperationSettings() {
+      return getStubSettingsBuilder().disableCloudVmClusterIdentityConnectorOperationSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to enableExadbVmClusterIdentityConnector.
+     */
+    public UnaryCallSettings.Builder<EnableExadbVmClusterIdentityConnectorRequest, Operation>
+        enableExadbVmClusterIdentityConnectorSettings() {
+      return getStubSettingsBuilder().enableExadbVmClusterIdentityConnectorSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to enableExadbVmClusterIdentityConnector.
+     */
+    public OperationCallSettings.Builder<
+            EnableExadbVmClusterIdentityConnectorRequest, ExadbVmCluster, OperationMetadata>
+        enableExadbVmClusterIdentityConnectorOperationSettings() {
+      return getStubSettingsBuilder().enableExadbVmClusterIdentityConnectorOperationSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * disableExadbVmClusterIdentityConnector.
+     */
+    public UnaryCallSettings.Builder<DisableExadbVmClusterIdentityConnectorRequest, Operation>
+        disableExadbVmClusterIdentityConnectorSettings() {
+      return getStubSettingsBuilder().disableExadbVmClusterIdentityConnectorSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * disableExadbVmClusterIdentityConnector.
+     */
+    public OperationCallSettings.Builder<
+            DisableExadbVmClusterIdentityConnectorRequest, ExadbVmCluster, OperationMetadata>
+        disableExadbVmClusterIdentityConnectorOperationSettings() {
+      return getStubSettingsBuilder().disableExadbVmClusterIdentityConnectorOperationSettings();
+    }
+
     /** Returns the builder for the settings used for calls to listEntitlements. */
     public PagedCallSettings.Builder<
             ListEntitlementsRequest, ListEntitlementsResponse, ListEntitlementsPagedResponse>
         listEntitlementsSettings() {
       return getStubSettingsBuilder().listEntitlementsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to listFlexComponents. */
+    public PagedCallSettings.Builder<
+            ListFlexComponentsRequest, ListFlexComponentsResponse, ListFlexComponentsPagedResponse>
+        listFlexComponentsSettings() {
+      return getStubSettingsBuilder().listFlexComponentsSettings();
     }
 
     /** Returns the builder for the settings used for calls to listDbServers. */
@@ -1378,6 +1841,29 @@ public class OracleDatabaseSettings extends ClientSettings<OracleDatabaseSetting
       return getStubSettingsBuilder().failoverAutonomousDatabaseOperationSettings();
     }
 
+    /** Returns the builder for the settings used for calls to refreshAutonomousDatabase. */
+    public UnaryCallSettings.Builder<RefreshAutonomousDatabaseRequest, Operation>
+        refreshAutonomousDatabaseSettings() {
+      return getStubSettingsBuilder().refreshAutonomousDatabaseSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to refreshAutonomousDatabase. */
+    public OperationCallSettings.Builder<
+            RefreshAutonomousDatabaseRequest, AutonomousDatabase, OperationMetadata>
+        refreshAutonomousDatabaseOperationSettings() {
+      return getStubSettingsBuilder().refreshAutonomousDatabaseOperationSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * getAutonomousDatabaseRefreshableClones.
+     */
+    public UnaryCallSettings.Builder<
+            GetAutonomousDatabaseRefreshableClonesRequest, AutonomousDatabaseRefreshableClones>
+        getAutonomousDatabaseRefreshableClonesSettings() {
+      return getStubSettingsBuilder().getAutonomousDatabaseRefreshableClonesSettings();
+    }
+
     /** Returns the builder for the settings used for calls to listOdbNetworks. */
     public PagedCallSettings.Builder<
             ListOdbNetworksRequest, ListOdbNetworksResponse, ListOdbNetworksPagedResponse>
@@ -1400,6 +1886,18 @@ public class OracleDatabaseSettings extends ClientSettings<OracleDatabaseSetting
     public OperationCallSettings.Builder<CreateOdbNetworkRequest, OdbNetwork, OperationMetadata>
         createOdbNetworkOperationSettings() {
       return getStubSettingsBuilder().createOdbNetworkOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateOdbNetwork. */
+    public UnaryCallSettings.Builder<UpdateOdbNetworkRequest, Operation>
+        updateOdbNetworkSettings() {
+      return getStubSettingsBuilder().updateOdbNetworkSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateOdbNetwork. */
+    public OperationCallSettings.Builder<UpdateOdbNetworkRequest, OdbNetwork, OperationMetadata>
+        updateOdbNetworkOperationSettings() {
+      return getStubSettingsBuilder().updateOdbNetworkOperationSettings();
     }
 
     /** Returns the builder for the settings used for calls to deleteOdbNetwork. */
@@ -1437,6 +1935,17 @@ public class OracleDatabaseSettings extends ClientSettings<OracleDatabaseSetting
       return getStubSettingsBuilder().createOdbSubnetOperationSettings();
     }
 
+    /** Returns the builder for the settings used for calls to updateOdbSubnet. */
+    public UnaryCallSettings.Builder<UpdateOdbSubnetRequest, Operation> updateOdbSubnetSettings() {
+      return getStubSettingsBuilder().updateOdbSubnetSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateOdbSubnet. */
+    public OperationCallSettings.Builder<UpdateOdbSubnetRequest, OdbSubnet, OperationMetadata>
+        updateOdbSubnetOperationSettings() {
+      return getStubSettingsBuilder().updateOdbSubnetOperationSettings();
+    }
+
     /** Returns the builder for the settings used for calls to deleteOdbSubnet. */
     public UnaryCallSettings.Builder<DeleteOdbSubnetRequest, Operation> deleteOdbSubnetSettings() {
       return getStubSettingsBuilder().deleteOdbSubnetSettings();
@@ -1446,6 +1955,54 @@ public class OracleDatabaseSettings extends ClientSettings<OracleDatabaseSetting
     public OperationCallSettings.Builder<DeleteOdbSubnetRequest, Empty, OperationMetadata>
         deleteOdbSubnetOperationSettings() {
       return getStubSettingsBuilder().deleteOdbSubnetOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to listOdbDnsZones. */
+    public PagedCallSettings.Builder<
+            ListOdbDnsZonesRequest, ListOdbDnsZonesResponse, ListOdbDnsZonesPagedResponse>
+        listOdbDnsZonesSettings() {
+      return getStubSettingsBuilder().listOdbDnsZonesSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to getOdbDnsZone. */
+    public UnaryCallSettings.Builder<GetOdbDnsZoneRequest, OdbDnsZone> getOdbDnsZoneSettings() {
+      return getStubSettingsBuilder().getOdbDnsZoneSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to createOdbDnsZone. */
+    public UnaryCallSettings.Builder<CreateOdbDnsZoneRequest, Operation>
+        createOdbDnsZoneSettings() {
+      return getStubSettingsBuilder().createOdbDnsZoneSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to createOdbDnsZone. */
+    public OperationCallSettings.Builder<CreateOdbDnsZoneRequest, OdbDnsZone, OperationMetadata>
+        createOdbDnsZoneOperationSettings() {
+      return getStubSettingsBuilder().createOdbDnsZoneOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateOdbDnsZone. */
+    public UnaryCallSettings.Builder<UpdateOdbDnsZoneRequest, Operation>
+        updateOdbDnsZoneSettings() {
+      return getStubSettingsBuilder().updateOdbDnsZoneSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateOdbDnsZone. */
+    public OperationCallSettings.Builder<UpdateOdbDnsZoneRequest, OdbDnsZone, OperationMetadata>
+        updateOdbDnsZoneOperationSettings() {
+      return getStubSettingsBuilder().updateOdbDnsZoneOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteOdbDnsZone. */
+    public UnaryCallSettings.Builder<DeleteOdbDnsZoneRequest, Operation>
+        deleteOdbDnsZoneSettings() {
+      return getStubSettingsBuilder().deleteOdbDnsZoneSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteOdbDnsZone. */
+    public OperationCallSettings.Builder<DeleteOdbDnsZoneRequest, Empty, OperationMetadata>
+        deleteOdbDnsZoneOperationSettings() {
+      return getStubSettingsBuilder().deleteOdbDnsZoneOperationSettings();
     }
 
     /** Returns the builder for the settings used for calls to listExadbVmClusters. */
@@ -1546,6 +2103,19 @@ public class OracleDatabaseSettings extends ClientSettings<OracleDatabaseSetting
       return getStubSettingsBuilder().createExascaleDbStorageVaultOperationSettings();
     }
 
+    /** Returns the builder for the settings used for calls to updateExascaleDbStorageVault. */
+    public UnaryCallSettings.Builder<UpdateExascaleDbStorageVaultRequest, Operation>
+        updateExascaleDbStorageVaultSettings() {
+      return getStubSettingsBuilder().updateExascaleDbStorageVaultSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateExascaleDbStorageVault. */
+    public OperationCallSettings.Builder<
+            UpdateExascaleDbStorageVaultRequest, ExascaleDbStorageVault, OperationMetadata>
+        updateExascaleDbStorageVaultOperationSettings() {
+      return getStubSettingsBuilder().updateExascaleDbStorageVaultOperationSettings();
+    }
+
     /** Returns the builder for the settings used for calls to deleteExascaleDbStorageVault. */
     public UnaryCallSettings.Builder<DeleteExascaleDbStorageVaultRequest, Operation>
         deleteExascaleDbStorageVaultSettings() {
@@ -1566,6 +2136,15 @@ public class OracleDatabaseSettings extends ClientSettings<OracleDatabaseSetting
             ListDbSystemInitialStorageSizesPagedResponse>
         listDbSystemInitialStorageSizesSettings() {
       return getStubSettingsBuilder().listDbSystemInitialStorageSizesSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to listDbSystemComputePerformances. */
+    public PagedCallSettings.Builder<
+            ListDbSystemComputePerformancesRequest,
+            ListDbSystemComputePerformancesResponse,
+            ListDbSystemComputePerformancesPagedResponse>
+        listDbSystemComputePerformancesSettings() {
+      return getStubSettingsBuilder().listDbSystemComputePerformancesSettings();
     }
 
     /** Returns the builder for the settings used for calls to listDatabases. */
@@ -1618,6 +2197,17 @@ public class OracleDatabaseSettings extends ClientSettings<OracleDatabaseSetting
       return getStubSettingsBuilder().createDbSystemOperationSettings();
     }
 
+    /** Returns the builder for the settings used for calls to updateDbSystem. */
+    public UnaryCallSettings.Builder<UpdateDbSystemRequest, Operation> updateDbSystemSettings() {
+      return getStubSettingsBuilder().updateDbSystemSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateDbSystem. */
+    public OperationCallSettings.Builder<UpdateDbSystemRequest, DbSystem, OperationMetadata>
+        updateDbSystemOperationSettings() {
+      return getStubSettingsBuilder().updateDbSystemOperationSettings();
+    }
+
     /** Returns the builder for the settings used for calls to deleteDbSystem. */
     public UnaryCallSettings.Builder<DeleteDbSystemRequest, Operation> deleteDbSystemSettings() {
       return getStubSettingsBuilder().deleteDbSystemSettings();
@@ -1655,6 +2245,19 @@ public class OracleDatabaseSettings extends ClientSettings<OracleDatabaseSetting
             CreateGoldengateDeploymentRequest, GoldengateDeployment, OperationMetadata>
         createGoldengateDeploymentOperationSettings() {
       return getStubSettingsBuilder().createGoldengateDeploymentOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateGoldengateDeployment. */
+    public UnaryCallSettings.Builder<UpdateGoldengateDeploymentRequest, Operation>
+        updateGoldengateDeploymentSettings() {
+      return getStubSettingsBuilder().updateGoldengateDeploymentSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateGoldengateDeployment. */
+    public OperationCallSettings.Builder<
+            UpdateGoldengateDeploymentRequest, GoldengateDeployment, OperationMetadata>
+        updateGoldengateDeploymentOperationSettings() {
+      return getStubSettingsBuilder().updateGoldengateDeploymentOperationSettings();
     }
 
     /** Returns the builder for the settings used for calls to deleteGoldengateDeployment. */
@@ -1722,6 +2325,19 @@ public class OracleDatabaseSettings extends ClientSettings<OracleDatabaseSetting
             CreateGoldengateConnectionRequest, GoldengateConnection, OperationMetadata>
         createGoldengateConnectionOperationSettings() {
       return getStubSettingsBuilder().createGoldengateConnectionOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateGoldengateConnection. */
+    public UnaryCallSettings.Builder<UpdateGoldengateConnectionRequest, Operation>
+        updateGoldengateConnectionSettings() {
+      return getStubSettingsBuilder().updateGoldengateConnectionSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateGoldengateConnection. */
+    public OperationCallSettings.Builder<
+            UpdateGoldengateConnectionRequest, GoldengateConnection, OperationMetadata>
+        updateGoldengateConnectionOperationSettings() {
+      return getStubSettingsBuilder().updateGoldengateConnectionOperationSettings();
     }
 
     /** Returns the builder for the settings used for calls to deleteGoldengateConnection. */
@@ -1829,6 +2445,25 @@ public class OracleDatabaseSettings extends ClientSettings<OracleDatabaseSetting
     }
 
     /**
+     * Returns the builder for the settings used for calls to updateGoldengateConnectionAssignment.
+     */
+    public UnaryCallSettings.Builder<UpdateGoldengateConnectionAssignmentRequest, Operation>
+        updateGoldengateConnectionAssignmentSettings() {
+      return getStubSettingsBuilder().updateGoldengateConnectionAssignmentSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to updateGoldengateConnectionAssignment.
+     */
+    public OperationCallSettings.Builder<
+            UpdateGoldengateConnectionAssignmentRequest,
+            GoldengateConnectionAssignment,
+            OperationMetadata>
+        updateGoldengateConnectionAssignmentOperationSettings() {
+      return getStubSettingsBuilder().updateGoldengateConnectionAssignmentOperationSettings();
+    }
+
+    /**
      * Returns the builder for the settings used for calls to deleteGoldengateConnectionAssignment.
      */
     public UnaryCallSettings.Builder<DeleteGoldengateConnectionAssignmentRequest, Operation>
@@ -1852,6 +2487,70 @@ public class OracleDatabaseSettings extends ClientSettings<OracleDatabaseSetting
             TestGoldengateConnectionAssignmentRequest, TestGoldengateConnectionAssignmentResponse>
         testGoldengateConnectionAssignmentSettings() {
       return getStubSettingsBuilder().testGoldengateConnectionAssignmentSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to listDatabaseConnections. */
+    public PagedCallSettings.Builder<
+            ListDatabaseConnectionsRequest,
+            ListDatabaseConnectionsResponse,
+            ListDatabaseConnectionsPagedResponse>
+        listDatabaseConnectionsSettings() {
+      return getStubSettingsBuilder().listDatabaseConnectionsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to getDatabaseConnection. */
+    public UnaryCallSettings.Builder<GetDatabaseConnectionRequest, DatabaseConnection>
+        getDatabaseConnectionSettings() {
+      return getStubSettingsBuilder().getDatabaseConnectionSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to createDatabaseConnection. */
+    public UnaryCallSettings.Builder<CreateDatabaseConnectionRequest, Operation>
+        createDatabaseConnectionSettings() {
+      return getStubSettingsBuilder().createDatabaseConnectionSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to createDatabaseConnection. */
+    public OperationCallSettings.Builder<
+            CreateDatabaseConnectionRequest, DatabaseConnection, OperationMetadata>
+        createDatabaseConnectionOperationSettings() {
+      return getStubSettingsBuilder().createDatabaseConnectionOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateDatabaseConnection. */
+    public UnaryCallSettings.Builder<UpdateDatabaseConnectionRequest, Operation>
+        updateDatabaseConnectionSettings() {
+      return getStubSettingsBuilder().updateDatabaseConnectionSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateDatabaseConnection. */
+    public OperationCallSettings.Builder<
+            UpdateDatabaseConnectionRequest, DatabaseConnection, OperationMetadata>
+        updateDatabaseConnectionOperationSettings() {
+      return getStubSettingsBuilder().updateDatabaseConnectionOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteDatabaseConnection. */
+    public UnaryCallSettings.Builder<DeleteDatabaseConnectionRequest, Operation>
+        deleteDatabaseConnectionSettings() {
+      return getStubSettingsBuilder().deleteDatabaseConnectionSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteDatabaseConnection. */
+    public OperationCallSettings.Builder<DeleteDatabaseConnectionRequest, Empty, OperationMetadata>
+        deleteDatabaseConnectionOperationSettings() {
+      return getStubSettingsBuilder().deleteDatabaseConnectionOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to testDatabaseConnection. */
+    public UnaryCallSettings.Builder<TestDatabaseConnectionRequest, TestDatabaseConnectionResponse>
+        testDatabaseConnectionSettings() {
+      return getStubSettingsBuilder().testDatabaseConnectionSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to executeSql. */
+    public UnaryCallSettings.Builder<ExecuteSqlRequest, ExecuteSqlResponse> executeSqlSettings() {
+      return getStubSettingsBuilder().executeSqlSettings();
     }
 
     /** Returns the builder for the settings used for calls to listLocations. */

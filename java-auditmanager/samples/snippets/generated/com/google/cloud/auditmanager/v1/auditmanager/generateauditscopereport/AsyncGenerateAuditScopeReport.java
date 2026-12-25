@@ -21,6 +21,8 @@ import com.google.api.core.ApiFuture;
 import com.google.cloud.auditmanager.v1.AuditManagerClient;
 import com.google.cloud.auditmanager.v1.AuditScopeReport;
 import com.google.cloud.auditmanager.v1.GenerateAuditScopeReportRequest;
+import com.google.cloud.auditmanager.v1.ParameterOverrides;
+import java.util.HashMap;
 
 public class AsyncGenerateAuditScopeReport {
 
@@ -33,13 +35,15 @@ public class AsyncGenerateAuditScopeReport {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
       GenerateAuditScopeReportRequest request =
           GenerateAuditScopeReportRequest.newBuilder()
               .setScope("scope109264468")
               .setComplianceStandard("complianceStandard-1534269448")
               .setComplianceFramework("complianceFramework-1808314333")
+              .setValidateOnly(true)
+              .putAllParameterOverrides(new HashMap<String, ParameterOverrides>())
               .build();
       ApiFuture<AuditScopeReport> future =
           auditManagerClient.generateAuditScopeReportCallable().futureCall(request);

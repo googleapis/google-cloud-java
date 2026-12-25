@@ -21,7 +21,9 @@ import static org.hamcrest.CoreMatchers.equalTo;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertThrows;
+import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
 import com.google.cloud.Timestamp;
@@ -45,6 +47,7 @@ import com.google.spanner.v1.ExecuteBatchDmlRequest;
 import com.google.spanner.v1.ExecuteSqlRequest;
 import com.google.spanner.v1.ExecuteSqlRequest.QueryMode;
 import com.google.spanner.v1.ResultSetMetadata;
+import com.google.spanner.v1.ResultSetStats;
 import com.google.spanner.v1.StructType;
 import com.google.spanner.v1.StructType.Field;
 import com.google.spanner.v1.Type;
@@ -547,6 +550,56 @@ public class AbortedTest extends AbstractMockServerTest {
 
     assertEquals(QueryMode.NORMAL, requests.get(3).getQueryMode());
     assertEquals(QueryMode.NORMAL, requests.get(4).getQueryMode());
+  }
+
+  @Test
+  public void testCommitAbortedAfterRepeatedNextCallsPastEof() {
+    Statement emptyQuery = Statement.of("SELECT n FROM EMPTY_TABLE_POST_EOF");
+    ResultSetStats expectedStats = ResultSetStats.newBuilder().setRowCountExact(0L).build();
+    mockSpanner.putStatementResult(StatementResult.update(INSERT_STATEMENT, UPDATE_COUNT));
+    mockSpanner.putStatementResult(
+        StatementResult.query(
+            emptyQuery,
+            com.google.spanner.v1.ResultSet.newBuilder()
+                .setMetadata(
+                    ResultSetMetadata.newBuilder()
+                        .setRowType(
+                            StructType.newBuilder()
+                                .addFields(
+                                    Field.newBuilder()
+                                        .setName("n")
+                                        .setType(Type.newBuilder().setCode(TypeCode.INT64).build())
+                                        .build())
+                                .build())
+                        .build())
+                .setStats(expectedStats)
+                .build()));
+
+    try (ITConnection connection = createConnection()) {
+      try (ResultSet resultSet = connection.executeQuery(SELECT1_STATEMENT)) {
+        assertTrue(resultSet.next());
+        assertEquals(1L, resultSet.getLong(0));
+        assertFalse(resultSet.next());
+        assertFalse(resultSet.next());
+      }
+      try (ResultSet emptyResultSet = connection.executeQuery(emptyQuery)) {
+        assertFalse(emptyResultSet.next());
+        assertFalse(emptyResultSet.next());
+        assertEquals(expectedStats, emptyResultSet.getStats());
+
+        mockSpanner.abortNextStatement();
+        assertEquals(1L, connection.executeUpdate(INSERT_STATEMENT));
+
+        // Verify the replaced delegate is still at EOF with stats intact.
+        assertEquals(expectedStats, emptyResultSet.getStats());
+        assertFalse(emptyResultSet.next());
+      }
+      mockSpanner.abortNextStatement();
+      connection.commit();
+    }
+    assertEquals(2, mockSpanner.countRequestsOfType(CommitRequest.class));
+    // 3 statements (SELECT 1, emptyQuery, INSERT) x 3 attempts (initial + 2 retries).
+    assertEquals(9, mockSpanner.countRequestsOfType(ExecuteSqlRequest.class));
   }
 
   @Test
