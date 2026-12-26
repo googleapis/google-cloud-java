@@ -3061,8 +3061,13 @@ public class BucketInfo implements Serializable {
     public Builder setLabels(@Nullable Map<@NonNull String, @Nullable String> labels) {
       Map<String, String> left = this.labels;
       Map<String, String> right = labels;
-      if (!Objects.equals(left, right)) {
-        diffMaps(BucketField.LABELS, left, right, modifiedFields::add);
+      boolean clearWithoutBase = left == null && (right == null || right.isEmpty());
+      if (!Objects.equals(left, right) || clearWithoutBase) {
+        if (clearWithoutBase) {
+          modifiedFields.add(BucketField.LABELS);
+        } else {
+          diffMaps(BucketField.LABELS, left, right, modifiedFields::add);
+        }
         if (right != null) {
           this.labels = new HashMap<>(right);
         } else {
