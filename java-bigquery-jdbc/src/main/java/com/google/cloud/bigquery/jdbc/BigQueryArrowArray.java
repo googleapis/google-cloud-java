@@ -68,31 +68,18 @@ class BigQueryArrowArray extends BigQueryBaseArray {
 
   @Override
   public ResultSet getResultSet() throws SQLException {
-    LOG.finestTrace("getResultSet");
-    ensureValid();
-    if (values == null) {
-      return new BigQueryArrowResultSet();
-    }
-    BigQueryArrowBatchWrapper arrowBatchWrapper =
-        BigQueryArrowBatchWrapper.getNestedFieldValueListWrapper(values);
-    return BigQueryArrowResultSet.getNestedResultSet(
-        Schema.of(singleElementSchema()),
-        arrowBatchWrapper,
-        0,
-        this.values.size(),
-        this.enableTimestampPicos);
+    return getResultSet(1, values == null ? 0 : values.size());
   }
 
   @Override
   public ResultSet getResultSet(long index, int count) throws SQLException {
     LOG.finestTrace("getResultSet");
     ensureValid();
-    if (values == null) {
-      return new BigQueryArrowResultSet();
-    }
-    Tuple<Integer, Integer> range = createRange(index, count, this.values.size());
+    Tuple<Integer, Integer> range =
+        values == null ? Tuple.of(0, 0) : createRange(index, count, values.size());
     BigQueryArrowBatchWrapper arrowBatchWrapper =
-        BigQueryArrowBatchWrapper.getNestedFieldValueListWrapper(values);
+        BigQueryArrowBatchWrapper.getNestedFieldValueListWrapper(
+            values == null ? new JsonStringArrayList<>() : values);
     return BigQueryArrowResultSet.getNestedResultSet(
         Schema.of(singleElementSchema()),
         arrowBatchWrapper,
