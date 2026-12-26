@@ -24,9 +24,17 @@ import io.grpc.ForwardingClientCallListener.SimpleForwardingClientCallListener;
 import io.grpc.Metadata;
 import io.grpc.MethodDescriptor;
 import io.opentelemetry.api.OpenTelemetry;
+import io.opentelemetry.api.common.Attributes;
+import io.opentelemetry.api.trace.Span;
+import io.opentelemetry.api.trace.SpanContext;
+import io.opentelemetry.api.trace.SpanKind;
 import io.opentelemetry.context.Context;
 import io.opentelemetry.context.propagation.TextMapPropagator;
 import io.opentelemetry.context.propagation.TextMapSetter;
+import io.opentelemetry.sdk.trace.samplers.Sampler;
+import io.opentelemetry.sdk.trace.samplers.SamplingDecision;
+import java.util.Collections;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Intercepts all gRPC calls and injects trace context related headers to propagate trace context to
@@ -34,11 +42,23 @@ import io.opentelemetry.context.propagation.TextMapSetter;
  * https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/9ecf7965aa455d41ea8cc0761b6c6b6eeb106324/instrumentation/grpc-1.6/library/src/main/java/io/opentelemetry/instrumentation/grpc/v1_6/TracingClientInterceptor.java#L27
  */
 public class TraceContextInterceptor implements ClientInterceptor {
+  private static final Metadata.Key<String> END_TO_END_TRACING_HEADER_KEY =
+      Metadata.Key.of("x-goog-spanner-end-to-end-tracing", Metadata.ASCII_STRING_MARSHALLER);
 
   private final TextMapPropagator textMapPropagator;
+  @Nullable private final Sampler endToEndTracingSampler;
 
   public TraceContextInterceptor(OpenTelemetry openTelemetry) {
+    this(openTelemetry, null);
+  }
+
+  /**
+   * Creates an interceptor that also adds the end to end tracing header to requests of sampled
+   * spans that {@code endToEndTracingSampler} samples as well.
+   */
+  TraceContextInterceptor(OpenTelemetry openTelemetry, @Nullable Sampler endToEndTracingSampler) {
     this.textMapPropagator = openTelemetry.getPropagators().getTextMapPropagator();
+    this.endToEndTracingSampler = endToEndTracingSampler;
   }
 
   enum MetadataSetter implements TextMapSetter<Metadata> {
@@ -66,8 +86,29 @@ public class TraceContextInterceptor implements ClientInterceptor {
       public void start(Listener<RespT> responseListener, Metadata headers) {
         Context parentContext = Context.current();
         textMapPropagator.inject(parentContext, headers, MetadataSetter.INSTANCE);
+        if (shouldRequestEndToEndTracing(parentContext)) {
+          headers.put(END_TO_END_TRACING_HEADER_KEY, "true");
+        }
         super.start(new NoopSimpleForwardingClientCallListener<RespT>(responseListener), headers);
       }
     };
+  }
+
+  private boolean shouldRequestEndToEndTracing(Context context) {
+    if (endToEndTracingSampler == null) {
+      return false;
+    }
+    SpanContext spanContext = Span.fromContext(context).getSpanContext();
+    return spanContext.isSampled()
+        && endToEndTracingSampler
+                .shouldSample(
+                    context,
+                    spanContext.getTraceId(),
+                    "",
+                    SpanKind.CLIENT,
+                    Attributes.empty(),
+                    Collections.emptyList())
+                .getDecision()
+            == SamplingDecision.RECORD_AND_SAMPLE;
   }
 }
