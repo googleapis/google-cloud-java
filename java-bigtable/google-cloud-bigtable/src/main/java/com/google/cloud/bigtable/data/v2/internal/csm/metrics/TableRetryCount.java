@@ -80,5 +80,9 @@ public class TableRetryCount extends MetricWrapper<TableSchema> {
               .build();
       instrument.add(amount, attributes);
     }
+
+    public void record(Attributes attributes, long amount) {
+      instrument.add(amount, attributes);
+    }
   }
 }

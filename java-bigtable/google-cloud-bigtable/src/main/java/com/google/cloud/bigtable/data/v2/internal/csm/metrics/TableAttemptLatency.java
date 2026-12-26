@@ -85,5 +85,9 @@ public class TableAttemptLatency extends MetricWrapper<TableSchema> {
 
       instrument.record(toMillis(latency), attributes);
     }
+
+    public void record(Attributes attributes, long latencyNanos) {
+      instrument.record(nanosToMillis(latencyNanos), attributes);
+    }
   }
 }
