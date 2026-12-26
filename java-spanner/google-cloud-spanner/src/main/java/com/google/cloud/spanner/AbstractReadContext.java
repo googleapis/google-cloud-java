@@ -428,9 +428,8 @@ abstract class AbstractReadContext
   }
 
   ExecuteSqlRequest.Builder getExecuteSqlRequestBuilder(
-      Statement statement, QueryMode queryMode, Options options, boolean withTransactionSelector) {
-    return getExecuteSqlRequest(
-            statement, queryMode, options, /* partitionToken= */ null, withTransactionSelector)
+      Statement statement, QueryMode queryMode, Options options) {
+    return getExecuteSqlRequest(statement, queryMode, options, /* partitionToken= */ null)
         .getBuilder();
   }
 
@@ -438,19 +437,9 @@ abstract class AbstractReadContext
       Statement statement,
       QueryMode queryMode,
       Options options,
-      @Nullable ByteString partitionToken,
-      boolean withTransactionSelector) {
+      @Nullable ByteString partitionToken) {
     ExecuteSqlRequest.Builder builder =
         statement.toExecuteSqlRequestBuilder().setQueryMode(queryMode);
-    if (withTransactionSelector) {
-      TransactionSelector selector = getTransactionSelector();
-      if (selector != null) {
-        builder.setTransaction(selector);
-      }
-    }
-    if (!isReadOnly()) {
-      builder.setSeqno(getSeqNo());
-    }
     if (options.hasLastStatement()) {
       builder.setLastStatement(options.isLastStatement());
     }
@@ -494,14 +483,9 @@ abstract class AbstractReadContext
       idx++;
     }
 
-    TransactionSelector selector = getTransactionSelector();
-    if (selector != null) {
-      builder.setTransaction(selector);
-    }
     if (options.hasLastStatement()) {
       builder.setLastStatements(options.isLastStatement());
     }
-    builder.setSeqno(getSeqNo());
     builder.setRequestOptions(buildRequestOptions(options));
     return builder;
   }
@@ -594,6 +578,9 @@ abstract class AbstractReadContext
               onClosedBeforeStreamStarted(withBeginTransaction);
               return stream;
             }
+            if (!isReadOnly()) {
+              request.setSeqnoIfUnset(AbstractReadContext.this::getSeqNo);
+            }
             SpannerRpc.StreamingCall call;
             try {
               call =
@@ -642,8 +629,7 @@ abstract class AbstractReadContext
       final ByteString partitionToken) {
     beforeReadOrQuery();
     return createStreamingResultSet(
-        getExecuteSqlRequest(
-            statement, queryMode, options, partitionToken, /* withTransactionSelector= */ false),
+        getExecuteSqlRequest(statement, queryMode, options, partitionToken),
         this.tracer.createStatementAttributes(statement, options),
         options);
   }
