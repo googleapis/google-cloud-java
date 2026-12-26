@@ -32,6 +32,7 @@ import com.google.cloud.bigquery.DatasetId;
 import com.google.cloud.bigquery.Job;
 import com.google.cloud.bigquery.JobInfo;
 import com.google.cloud.bigquery.QueryJobConfiguration;
+import com.google.cloud.bigquery.TableId;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.exception.BigQueryJdbcSqlFeatureNotSupportedException;
 import com.google.cloud.bigquery.exception.BigQueryJdbcSqlSyntaxErrorException;
@@ -39,6 +40,7 @@ import com.google.cloud.bigquery.jdbc.BigQueryConnection;
 import com.google.cloud.bigquery.jdbc.BigQueryDriver;
 import com.google.cloud.bigquery.jdbc.DataSource;
 import com.google.cloud.bigquery.jdbc.OpenTelemetryJulHandler;
+import com.google.cloud.bigquery.jdbc.utils.URIBuilder;
 import com.google.common.collect.ImmutableMap;
 import io.opentelemetry.sdk.OpenTelemetrySdk;
 import io.opentelemetry.sdk.logs.SdkLoggerProvider;
@@ -75,6 +77,7 @@ import java.util.List;
 import java.util.Properties;
 import java.util.Random;
 import java.util.TimeZone;
+import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.TimeUnit;
 import java.util.function.BiFunction;
@@ -1869,31 +1872,29 @@ public class ITBigQueryJDBCTest extends ITBase {
   @Tag("disable_universe_domain")
   public void testValidDestinationTableSavesQueriesWithLegacySQL() throws SQLException {
     // setup
+    String destinationTable = "destination_table_test_legacy_" + randomNumber;
     String connection_uri =
-        ITBigQueryJDBCTest.connection_uri
-            + "QueryDialect=BIG_QUERY;"
-            + "AllowLargeResults=1;"
-            + "LargeResultTable=destination_table_test_legacy;"
-            + "LargeResultDataset=INTEGRATION_TESTS;";
+        new URIBuilder(ITBigQueryJDBCTest.connection_uri)
+            .append("QueryDialect", "BIG_QUERY")
+            .append("AllowLargeResults", 1)
+            .append("LargeResultTable", destinationTable)
+            .append("LargeResultDataset", DATASET)
+            .toString();
     String selectLegacyQuery =
         "SELECT * FROM [bigquery-public-data.deepmind_alphafold.metadata] LIMIT 200;";
     Driver driver = BigQueryDriver.getRegisteredDriver();
-    Connection connection = driver.connect(connection_uri, new Properties());
-    Statement statement = connection.createStatement();
-
-    // act
-    ResultSet resultSet = statement.executeQuery(selectLegacyQuery);
-
-    // assertion
-    assertNotNull(resultSet);
-    String selectQuery = "SELECT * FROM `INTEGRATION_TESTS.destination_table_test_legacy`;";
-    ResultSet actualResultSet = bigQueryStatement.executeQuery(selectQuery);
-    assertTrue(0 < resultSetRowCount(actualResultSet));
-
-    // clean up
-    String deleteRows = "DELETE FROM `INTEGRATION_TESTS.destination_table_test_legacy` WHERE 1=1;";
-    bigQueryStatement.execute(deleteRows);
-    connection.close();
+    try (TableCleanup deleteTable =
+            deleteTableOnClose(TableId.of(PROJECT_ID, DATASET, destinationTable));
+        Connection connection = driver.connect(connection_uri, new Properties());
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(selectLegacyQuery)) {
+      // assertion
+      assertNotNull(resultSet);
+      String selectQuery = String.format("SELECT * FROM `%s.%s`;", DATASET, destinationTable);
+      try (ResultSet actualResultSet = bigQueryStatement.executeQuery(selectQuery)) {
+        assertTrue(0 < resultSetRowCount(actualResultSet));
+      }
+    }
   }
 
   @Test
@@ -1933,30 +1934,28 @@ public class ITBigQueryJDBCTest extends ITBase {
   @Tag("disable_universe_domain")
   public void testValidDestinationTableSavesQueriesWithStandardSQL() throws SQLException {
     // setup
+    String destinationTable = "destination_table_test_standard_" + randomNumber;
     String connection_uri =
-        ITBigQueryJDBCTest.connection_uri
-            + "QueryDialect=SQL;"
-            + "LargeResultTable=destination_table_test;"
-            + "LargeResultDataset=INTEGRATION_TESTS;";
+        new URIBuilder(ITBigQueryJDBCTest.connection_uri)
+            .append("QueryDialect", "SQL")
+            .append("LargeResultTable", destinationTable)
+            .append("LargeResultDataset", DATASET)
+            .toString();
     String selectLegacyQuery =
         "SELECT * FROM `bigquery-public-data.deepmind_alphafold.metadata` LIMIT 200;";
     Driver driver = BigQueryDriver.getRegisteredDriver();
-    Connection connection = driver.connect(connection_uri, new Properties());
-    Statement statement = connection.createStatement();
-
-    // act
-    ResultSet resultSet = statement.executeQuery(selectLegacyQuery);
-
-    // assertion
-    assertNotNull(resultSet);
-    String selectQuery = "SELECT * FROM INTEGRATION_TESTS.destination_table_test;";
-    ResultSet actualResultSet = bigQueryStatement.executeQuery(selectQuery);
-    assertEquals(200, resultSetRowCount(actualResultSet));
-
-    // clean up
-    String deleteRows = "DELETE FROM `INTEGRATION_TESTS.destination_table_test` WHERE 1=1;";
-    bigQueryStatement.execute(deleteRows);
-    connection.close();
+    try (TableCleanup deleteTable =
+            deleteTableOnClose(TableId.of(PROJECT_ID, DATASET, destinationTable));
+        Connection connection = driver.connect(connection_uri, new Properties());
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(selectLegacyQuery)) {
+      // assertion
+      assertNotNull(resultSet);
+      String selectQuery = String.format("SELECT * FROM `%s.%s`;", DATASET, destinationTable);
+      try (ResultSet actualResultSet = bigQueryStatement.executeQuery(selectQuery)) {
+        assertEquals(200, resultSetRowCount(actualResultSet));
+      }
+    }
   }
 
   @Test
@@ -2018,72 +2017,79 @@ public class ITBigQueryJDBCTest extends ITBase {
   @Tag("disable_universe_domain")
   public void testDestinationTableWithMissingDestinationDatasetDefaults() throws SQLException {
     // setup
+    String destinationTable = "FakeTable_" + UUID.randomUUID().toString().replace("-", "_");
     String connection_uri =
-        ITBigQueryJDBCTest.connection_uri
-            + "QueryDialect=BIG_QUERY;"
-            + "AllowLargeResults=1;"
-            + "LargeResultTable=FakeTable;";
+        new URIBuilder(ITBigQueryJDBCTest.connection_uri)
+            .append("QueryDialect", "BIG_QUERY")
+            .append("AllowLargeResults", 1)
+            .append("LargeResultTable", destinationTable)
+            .toString();
     String selectLegacyQuery =
         "SELECT * FROM [bigquery-public-data.deepmind_alphafold.metadata] LIMIT 200;";
     Driver driver = BigQueryDriver.getRegisteredDriver();
-    Connection connection = driver.connect(connection_uri, new Properties());
-    Statement statement = connection.createStatement();
-
-    // act
-    ResultSet resultSet = statement.executeQuery(selectLegacyQuery);
-
-    // assertion
-    assertNotNull(resultSet);
-    String separateQuery = "SELECT * FROM _google_jdbc.FakeTable;";
-    boolean result = bigQueryStatement.execute(separateQuery);
-    assertTrue(result);
-    connection.close();
+    try (TableCleanup deleteTable =
+            deleteTableOnClose(TableId.of(PROJECT_ID, "_google_jdbc", destinationTable));
+        Connection connection = driver.connect(connection_uri, new Properties());
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(selectLegacyQuery)) {
+      // assertion
+      assertNotNull(resultSet);
+      String separateQuery = String.format("SELECT * FROM `_google_jdbc.%s`;", destinationTable);
+      assertTrue(bigQueryStatement.execute(separateQuery));
+      try (ResultSet separateResultSet = bigQueryStatement.getResultSet()) {
+        assertNotNull(separateResultSet);
+      }
+    }
   }
 
   @Test
   public void testNonSelectForLegacyDestinationTableThrows() throws SQLException {
     // setup
-    String TRANSACTION_TABLE = "JDBC_TRANSACTION_TABLE" + random.nextInt(99);
+    String transactionTable = "JDBC_NON_SELECT_LEGACY_TABLE_" + randomNumber;
+    String destinationTable = "destination_table_test_non_select_legacy_" + randomNumber;
     String createTransactionTable =
         String.format(
             "CREATE OR REPLACE TABLE %s.%s (`id` INTEGER, `name` STRING, `age` INTEGER);",
-            DATASET, TRANSACTION_TABLE);
+            DATASET, transactionTable);
     String connection_uri =
-        ITBigQueryJDBCTest.connection_uri
-            + "QueryDialect=BIG_QUERY;"
-            + "AllowLargeResults=1;"
-            + "LargeResultTable=destination_table_test;"
-            + "LargeResultDataset=INTEGRATION_TESTS;";
+        new URIBuilder(ITBigQueryJDBCTest.connection_uri)
+            .append("QueryDialect", "BIG_QUERY")
+            .append("AllowLargeResults", 1)
+            .append("LargeResultTable", destinationTable)
+            .append("LargeResultDataset", DATASET)
+            .toString();
     Driver driver = BigQueryDriver.getRegisteredDriver();
-    Connection connection = driver.connect(connection_uri, new Properties());
-    Statement statement = connection.createStatement();
-
-    // act & assertion
-    assertThrows(BigQueryJdbcException.class, () -> statement.execute(createTransactionTable));
-    connection.close();
+    try (Connection connection = driver.connect(connection_uri, new Properties());
+        Statement statement = connection.createStatement()) {
+      // act & assertion
+      assertThrows(BigQueryJdbcException.class, () -> statement.execute(createTransactionTable));
+    }
   }
 
   @Test
   public void testNonSelectForStandardDestinationTableDoesNotThrow() throws SQLException {
     // setup
-    String TRANSACTION_TABLE = "JDBC_TRANSACTION_TABLE" + random.nextInt(99);
+    String transactionTable = "JDBC_NON_SELECT_STANDARD_TABLE_" + randomNumber;
+    String destinationTable = "destination_table_test_non_select_standard_" + randomNumber;
     String createTransactionTable =
         String.format(
             "CREATE OR REPLACE TABLE %s.%s (`id` INTEGER, `name` STRING, `age` INTEGER);",
-            DATASET, TRANSACTION_TABLE);
+            DATASET, transactionTable);
     String connection_uri =
-        ITBigQueryJDBCTest.connection_uri
-            + "QueryDialect=SQL;"
-            + "AllowLargeResults=1;"
-            + "LargeResultTable=destination_table_test;"
-            + "LargeResultDataset=INTEGRATION_TESTS;";
+        new URIBuilder(ITBigQueryJDBCTest.connection_uri)
+            .append("QueryDialect", "SQL")
+            .append("AllowLargeResults", 1)
+            .append("LargeResultTable", destinationTable)
+            .append("LargeResultDataset", DATASET)
+            .toString();
     Driver driver = BigQueryDriver.getRegisteredDriver();
-    Connection connection = driver.connect(connection_uri, new Properties());
-    Statement statement = connection.createStatement();
-
-    // act & assertion
-    statement.execute(createTransactionTable);
-    connection.close();
+    try (TableCleanup deleteTable =
+            deleteTableOnClose(TableId.of(PROJECT_ID, DATASET, transactionTable));
+        Connection connection = driver.connect(connection_uri, new Properties());
+        Statement statement = connection.createStatement()) {
+      // act & assertion
+      statement.execute(createTransactionTable);
+    }
   }
 
   @Test
@@ -2289,27 +2295,32 @@ public class ITBigQueryJDBCTest extends ITBase {
   @Tag("disable_universe_domain")
   public void testQueryPropertySessionIdSetsStatementSession()
       throws SQLException, InterruptedException {
-    String sessionId = getSessionId();
-    String connection_uri =
-        ITBigQueryJDBCTest.connection_uri + "QueryProperties=session_id=" + sessionId + ";";
-    String selectQuery =
-        "INSERT INTO `bigquery-devtools-drivers.JDBC_INTEGRATION_DATASET.No_KMS_Test_table` (id,"
-            + " name, age) VALUES (132, 'Batman', 531);";
-    Driver driver = BigQueryDriver.getRegisteredDriver();
-    Connection connection = driver.connect(connection_uri, new Properties());
-    Statement statement = connection.createStatement();
+    String sessionTable = "JDBC_SESSION_PROP_TABLE_" + randomNumber;
+    try (TableCleanup deleteTable =
+        deleteTableOnClose(TableId.of(PROJECT_ID, DATASET, sessionTable))) {
+      bigQueryStatement.execute(
+          String.format(
+              "CREATE OR REPLACE TABLE `%s.%s.%s` (id INT64, name STRING, age INT64);",
+              PROJECT_ID, DATASET, sessionTable));
+      String sessionId = getSessionId();
+      String connection_uri =
+          new URIBuilder(ITBigQueryJDBCTest.connection_uri)
+              .append("QueryProperties", "session_id=" + sessionId)
+              .toString();
+      String insertQuery =
+          String.format(
+              "INSERT INTO `%s.%s.%s` (id, name, age) VALUES (132, 'Batman', 531);",
+              PROJECT_ID, DATASET, sessionTable);
+      Driver driver = BigQueryDriver.getRegisteredDriver();
+      try (Connection connection = driver.connect(connection_uri, new Properties());
+          Statement statement = connection.createStatement()) {
+        // act
+        boolean resultSet = statement.execute(insertQuery);
 
-    // act
-    boolean resultSet = statement.execute(selectQuery);
-
-    // assertions
-    assertFalse(resultSet);
-
-    // clean up
-    String deleteQuery =
-        String.format("DELETE FROM %s.%s WHERE age=25", "INTEGRATION_TESTS", "Test_Table");
-    statement.execute(deleteQuery);
-    connection.close();
+        // assertions
+        assertFalse(resultSet);
+      }
+    }
   }
 
   @Test
