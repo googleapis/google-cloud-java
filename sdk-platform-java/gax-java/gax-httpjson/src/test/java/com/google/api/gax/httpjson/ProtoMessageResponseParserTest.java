@@ -83,6 +83,12 @@ class ProtoMessageResponseParserTest {
   }
 
   @Test
+  void parse_emptyBody_returnsDefaultInstance() {
+    Field actualField = parser.parse(new ByteArrayInputStream(new byte[0]));
+    Truth.assertThat(actualField).isEqualTo(Field.getDefaultInstance());
+  }
+
+  @Test
   void parseWithTypeRegistry() {
     Field actualField =
         parser.parse(
