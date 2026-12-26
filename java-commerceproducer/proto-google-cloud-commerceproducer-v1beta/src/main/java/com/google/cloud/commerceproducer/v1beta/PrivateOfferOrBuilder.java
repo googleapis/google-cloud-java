@@ -381,6 +381,52 @@ public interface PrivateOfferOrBuilder
    *
    *
    * <pre>
+   * Output only. The time when the offer took effect (e.g. subscription booked
+   * or discount started). Only populated for accepted offers that are currently
+   * active or ended.
+   * </pre>
+   *
+   * <code>.google.protobuf.Timestamp start_time = 23 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return Whether the startTime field is set.
+   */
+  boolean hasStartTime();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The time when the offer took effect (e.g. subscription booked
+   * or discount started). Only populated for accepted offers that are currently
+   * active or ended.
+   * </pre>
+   *
+   * <code>.google.protobuf.Timestamp start_time = 23 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The startTime.
+   */
+  com.google.protobuf.Timestamp getStartTime();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The time when the offer took effect (e.g. subscription booked
+   * or discount started). Only populated for accepted offers that are currently
+   * active or ended.
+   * </pre>
+   *
+   * <code>.google.protobuf.Timestamp start_time = 23 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  com.google.protobuf.TimestampOrBuilder getStartTimeOrBuilder();
+
+  /**
+   *
+   *
+   * <pre>
    * Output only. The time when the offer ended. This can only be set for offers
    * with `ENDED` state.
    * </pre>
@@ -598,7 +644,7 @@ public interface PrivateOfferOrBuilder
    *
    * <pre>
    * Optional. Unstructured text content that is visible to the customer.
-   * Maximum length: 120 characters.
+   * Maximum length: 200 characters.
    * </pre>
    *
    * <code>string customer_note = 17 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -612,7 +658,7 @@ public interface PrivateOfferOrBuilder
    *
    * <pre>
    * Optional. Unstructured text content that is visible to the customer.
-   * Maximum length: 120 characters.
+   * Maximum length: 200 characters.
    * </pre>
    *
    * <code>string customer_note = 17 [(.google.api.field_behavior) = OPTIONAL];</code>
