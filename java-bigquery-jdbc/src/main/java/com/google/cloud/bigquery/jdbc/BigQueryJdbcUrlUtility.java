@@ -23,6 +23,7 @@ import com.google.cloud.bigquery.exception.BigQueryJdbcRuntimeException;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryPropertyUtility;
 import com.google.common.base.Splitter;
 import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableSet;
 import java.security.KeyStore;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -93,7 +94,6 @@ final class BigQueryJdbcUrlUtility {
   static final String OAUTH2_TOKEN_URI_PROPERTY_NAME = "OAUTH2";
   static final String HTAPI_ENDPOINT_OVERRIDE_PROPERTY_NAME = "READ_API";
   static final String BIGQUERY_ENDPOINT_OVERRIDE_PROPERTY_NAME = "BIGQUERY";
-  static final String STS_ENDPOINT_OVERRIDE_PROPERTY_NAME = "STS";
   static final String OAUTH_ACCESS_TOKEN_PROPERTY_NAME = "OAuthAccessToken";
   static final String GCP_TELEMETRY_PROJECT_ID_PROPERTY_NAME = "gcpTelemetryProjectId";
   static final String GCP_TELEMETRY_CREDENTIALS_PROPERTY_NAME = "gcpTelemetryCredentials";
@@ -191,12 +191,11 @@ final class BigQueryJdbcUrlUtility {
   static final String LABELS_PROPERTY_NAME = "Labels";
   static final String ENABLE_GRAPH_METADATA_PROPERTY_NAME = "EnableGraphMetadata";
   static final boolean DEFAULT_ENABLE_GRAPH_METADATA_VALUE = false;
-  static final List<String> OVERRIDE_PROPERTIES =
-      Arrays.asList(
+  static final ImmutableSet<String> OVERRIDE_PROPERTIES =
+      ImmutableSet.of(
           BIGQUERY_ENDPOINT_OVERRIDE_PROPERTY_NAME,
           OAUTH2_TOKEN_URI_PROPERTY_NAME,
-          HTAPI_ENDPOINT_OVERRIDE_PROPERTY_NAME,
-          STS_ENDPOINT_OVERRIDE_PROPERTY_NAME);
+          HTAPI_ENDPOINT_OVERRIDE_PROPERTY_NAME);
   static final String REQUEST_REASON_PROPERTY_NAME = "RequestReason";
   static final List<String> BYOID_PROPERTIES =
       Arrays.asList(
@@ -722,9 +721,6 @@ final class BigQueryJdbcUrlUtility {
     }
     for (BigQueryConnectionProperty p : PROXY_PROPERTIES) {
       map.put(p.getName().toUpperCase(Locale.ROOT), p.getName());
-    }
-    for (String p : OVERRIDE_PROPERTIES) {
-      map.put(p.toUpperCase(Locale.ROOT), p);
     }
     for (String p : BYOID_PROPERTIES) {
       map.put(p.toUpperCase(Locale.ROOT), p);

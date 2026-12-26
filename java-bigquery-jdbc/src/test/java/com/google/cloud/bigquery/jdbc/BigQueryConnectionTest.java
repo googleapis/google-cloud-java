@@ -2154,7 +2154,6 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
     dataSource.setGcpTelemetryProjectId("telemetry-proj");
     dataSource.setGcpTelemetryCredentials("raw-telemetry-secret");
     dataSource.setOAuthP12Password("raw-p12-secret");
-    dataSource.setOAuth2TokenUri("https://oauth2.internal/token");
     dataSource.setByoidCredentialSource("{\"headers\":{\"Authorization\":\"Bearer secret\"}}");
 
     Map<String, String> maskedProperties = dataSource.toMaskedLogMap();
@@ -2172,8 +2171,6 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
         maskedProperties.get(BigQueryJdbcUrlUtility.GCP_TELEMETRY_CREDENTIALS_PROPERTY_NAME));
     assertEquals(
         "*****", maskedProperties.get(BigQueryJdbcUrlUtility.OAUTH_P12_PASSWORD_PROPERTY_NAME));
-    assertEquals(
-        "*****", maskedProperties.get(BigQueryJdbcUrlUtility.OAUTH2_TOKEN_URI_PROPERTY_NAME));
     assertEquals(
         "*****",
         maskedProperties.get(BigQueryJdbcUrlUtility.BYOID_CREDENTIAL_SOURCE_PROPERTY_NAME));
