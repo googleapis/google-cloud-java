@@ -22,13 +22,15 @@ import com.google.cloud.bigtable.data.v2.internal.channels.SessionStream;
 import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry.BuiltinRecorderRegistry;
 import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry.PublicRecorderRegistry;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.MethodInfo;
+import com.google.cloud.bigtable.data.v2.internal.csm.metrics.MetricAttributes;
+import com.google.cloud.bigtable.data.v2.internal.csm.metrics.MetricAttributes.TransportInfo;
 import com.google.cloud.bigtable.data.v2.internal.middleware.VRpc.VRpcResult;
 import com.google.cloud.bigtable.data.v2.internal.middleware.VRpc.VRpcResult.State;
 import com.google.cloud.bigtable.data.v2.internal.session.SessionPoolInfo;
 import com.google.common.base.Stopwatch;
 import io.grpc.Deadline;
+import io.grpc.Status;
 import java.time.Duration;
-import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Nullable;
 
@@ -52,13 +54,12 @@ import javax.annotation.Nullable;
  * </pre>
  */
 public class VRpcTracerImpl implements VRpcTracer {
-  private static final ClusterInformation UNKNOWN_CLUSTER =
-      ClusterInformation.newBuilder().setZoneId("global").setClusterId("<unspecified>").build();
-
   private final PublicRecorderRegistry metricRegistry;
   @Nullable private final BuiltinRecorderRegistry builtinMetricRegistry;
   private final SessionPoolInfo poolInfo;
   private final MethodInfo methodInfo;
+  private final MetricAttributes tableAttrs;
+  @Nullable private final MetricAttributes transportAttrs;
   private final Deadline originalDeadline;
 
   private final Stopwatch attemptTimer = Stopwatch.createStarted(); // per attempt
@@ -68,8 +69,7 @@ public class VRpcTracerImpl implements VRpcTracer {
   private Duration applicationBlockingLatency = Duration.ZERO; // per operation
   private long remainingDeadline; // per attempt
 
-  private final Stopwatch applicationBlockingTimer = Stopwatch.createUnstarted();
-  private ClusterInformation lastClusterInfo;
+  @Nullable private MetricAttributes lastClusterAttrs;
   private PeerInfo lastPeerInfo = SessionStream.DISCONNECTED_PEER_INFO;
 
   private int numAttempts = 0;
@@ -80,14 +80,8 @@ public class VRpcTracerImpl implements VRpcTracer {
       PublicRecorderRegistry metricRegistry,
       SessionPoolInfo poolInfo,
       MethodInfo methodInfo,
-      Deadline deadline) {
-    this(metricRegistry, poolInfo, methodInfo, deadline, false);
-  }
-
-  public VRpcTracerImpl(
-      PublicRecorderRegistry metricRegistry,
-      SessionPoolInfo poolInfo,
-      MethodInfo methodInfo,
+      MetricAttributes tableAttrs,
+      @Nullable MetricAttributes transportAttrs,
       Deadline deadline,
       boolean enableCustomMetric) {
     this.metricRegistry = metricRegistry;
@@ -97,8 +91,9 @@ public class VRpcTracerImpl implements VRpcTracer {
             : null;
     this.poolInfo = poolInfo;
     this.methodInfo = methodInfo;
+    this.tableAttrs = tableAttrs;
+    this.transportAttrs = transportAttrs;
     this.originalDeadline = deadline;
-    this.lastClusterInfo = UNKNOWN_CLUSTER;
     this.enableCustomMetric = enableCustomMetric;
   }
 
@@ -130,9 +125,6 @@ public class VRpcTracerImpl implements VRpcTracer {
     if (firstResponsePerOpTimer.isRunning()) {
       firstResponsePerOpTimer.stop();
     }
-    if (!applicationBlockingTimer.isRunning()) {
-      applicationBlockingTimer.reset().start();
-    }
   }
 
   @Override
@@ -144,29 +136,24 @@ public class VRpcTracerImpl implements VRpcTracer {
   public void onAttemptFinish(VRpcResult result) {
     attemptTimer.stop();
 
-    @SuppressWarnings("AssignmentExpression")
-    ClusterInformation clusterInfo =
-        lastClusterInfo = Optional.ofNullable(result.getClusterInfo()).orElse(UNKNOWN_CLUSTER);
+    ClusterInformation clusterInfo = result.getClusterInfo();
+    MetricAttributes clusterAttrs = tableAttrs.with(MetricAttributes.CLUSTER, clusterInfo);
+    lastClusterAttrs = clusterAttrs;
+    Status.Code code = result.getStatus().getCode();
+    MetricAttributes statusAttrs = clusterAttrs.with(MetricAttributes.STATUS, code);
+    MetricAttributes statusStreamingAttrs =
+        statusAttrs.with(MetricAttributes.STREAMING, methodInfo.getStreaming());
 
-    Duration attemptLatency = attemptTimer.elapsed();
+    long attemptLatencyNanos = attemptTimer.elapsed(TimeUnit.NANOSECONDS);
+    long clientBlockingNanos = clientBlockingTimer.elapsed(TimeUnit.NANOSECONDS);
 
-    metricRegistry.attemptLatency.record(
-        poolInfo.getClientInfo(),
-        poolInfo.getName(),
-        clusterInfo,
-        methodInfo,
-        result.getStatus().getCode(),
-        attemptLatency);
+    metricRegistry.attemptLatency.record(statusStreamingAttrs.get(), attemptLatencyNanos);
 
     if (builtinMetricRegistry != null) {
+      TransportInfo transportInfo = TransportInfo.from(lastPeerInfo);
       builtinMetricRegistry.attemptLatency2.record(
-          poolInfo.getClientInfo(),
-          poolInfo.getName(),
-          lastPeerInfo,
-          clusterInfo,
-          methodInfo,
-          result.getStatus().getCode(),
-          attemptLatency);
+          statusStreamingAttrs.with(MetricAttributes.TRANSPORT, transportInfo).get(),
+          attemptLatencyNanos);
 
       if (enableCustomMetric) {
         builtinMetricRegistry.customAttemptLatency.record(
@@ -175,9 +162,16 @@ public class VRpcTracerImpl implements VRpcTracer {
             lastPeerInfo,
             clusterInfo,
             methodInfo,
-            result.getStatus().getCode(),
-            attemptLatency);
+            code,
+            Duration.ofNanos(attemptLatencyNanos));
       }
+
+      builtinMetricRegistry.remainingDeadline.record(
+          statusStreamingAttrs.get(), TimeUnit.MILLISECONDS.toNanos(remainingDeadline));
+
+      builtinMetricRegistry.transportLatency.record(
+          transportAttrs.with(MetricAttributes.SESSION_TRANSPORT, transportInfo).get(),
+          attemptLatencyNanos - result.getBackendLatency().toNanos());
     }
 
     // TODO: what should be server latency?
@@ -187,62 +181,27 @@ public class VRpcTracerImpl implements VRpcTracer {
     // If the result state is not SERVER_RESULT that means the vrpc failed before
     // reaching the AFE and we increment the connectivity error counter.
     metricRegistry.connectivityErrorCount.record(
-        poolInfo.getClientInfo(),
-        poolInfo.getName(),
-        methodInfo,
-        clusterInfo,
-        result.getStatus().getCode(),
-        (result.getState() != State.SERVER_RESULT) ? 1 : 0);
+        statusAttrs.get(), (result.getState() != State.SERVER_RESULT) ? 1 : 0);
 
-    metricRegistry.clientBlockingLatency.record(
-        poolInfo.getClientInfo(),
-        poolInfo.getName(),
-        methodInfo,
-        clusterInfo,
-        clientBlockingTimer.elapsed());
-
-    if (builtinMetricRegistry != null) {
-      builtinMetricRegistry.remainingDeadline.record(
-          poolInfo.getClientInfo(),
-          poolInfo.getName(),
-          methodInfo,
-          clusterInfo,
-          result.getStatus().getCode(),
-          Duration.ofMillis(remainingDeadline));
-
-      builtinMetricRegistry.transportLatency.record(
-          poolInfo, lastPeerInfo, methodInfo, attemptLatency.minus(result.getBackendLatency()));
-    }
+    metricRegistry.clientBlockingLatency.record(clusterAttrs.get(), clientBlockingNanos);
   }
 
   @Override
   public void onOperationFinish(VRpcResult result) {
+    MetricAttributes clusterAttrs =
+        lastClusterAttrs != null
+            ? lastClusterAttrs
+            : tableAttrs.with(MetricAttributes.CLUSTER, null);
+    MetricAttributes statusAttrs =
+        clusterAttrs.with(MetricAttributes.STATUS, result.getStatus().getCode());
+
     metricRegistry.operationLatency.record(
-        poolInfo.getClientInfo(),
-        poolInfo.getName(),
-        methodInfo,
-        lastClusterInfo,
-        result.getStatus().getCode(),
-        operationTimer.elapsed());
+        statusAttrs.with(MetricAttributes.STREAMING, methodInfo.getStreaming()).get(),
+        operationTimer.elapsed(TimeUnit.NANOSECONDS));
     metricRegistry.applicationBlockingLatency.record(
-        poolInfo.getClientInfo(),
-        poolInfo.getName(),
-        methodInfo,
-        lastClusterInfo,
-        applicationBlockingLatency);
+        clusterAttrs.get(), applicationBlockingLatency.toNanos());
     metricRegistry.firstResponseLantency.record(
-        poolInfo.getClientInfo(),
-        poolInfo.getName(),
-        methodInfo,
-        lastClusterInfo,
-        result.getStatus().getCode(),
-        firstResponsePerOpTimer.elapsed());
-    metricRegistry.retryCount.record(
-        poolInfo.getClientInfo(),
-        poolInfo.getName(),
-        methodInfo,
-        lastClusterInfo,
-        result.getStatus().getCode(),
-        numAttempts - 1);
+        statusAttrs.get(), firstResponsePerOpTimer.elapsed(TimeUnit.NANOSECONDS));
+    metricRegistry.retryCount.record(statusAttrs.get(), numAttempts - 1);
   }
 }
