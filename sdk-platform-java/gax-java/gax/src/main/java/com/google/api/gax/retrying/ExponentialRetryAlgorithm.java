@@ -37,10 +37,25 @@ import java.util.concurrent.ThreadLocalRandom;
 import org.jspecify.annotations.NullMarked;
 
 /**
- * The timed retry algorithm which uses jittered exponential backoff factor for calculating the next
- * attempt execution time.
+ * Timed retry algorithm that computes jittered exponential backoff delays and per-attempt RPC
+ * timeouts from a {@link RetrySettings} configuration.
+ *
+ * <p>The first attempt executes immediately with an RPC timeout of {@code min(initialRpcTimeout,
+ * totalTimeout)} when {@code totalTimeout} is positive, or {@code initialRpcTimeout} otherwise.
+ * Each retry waits for a randomly jittered delay (starting at {@code initialRetryDelay} on the
+ * first retry and scaling by {@code retryDelayMultiplier} on subsequent retries, up to {@code
+ * maxRetryDelay}) and scales the previous RPC timeout by {@code rpcTimeoutMultiplier} (capped at
+ * {@code maxRpcTimeout} and the remaining {@code totalTimeout} minus the jittered delay).
+ *
+ * <p>Retrying stops when both {@code totalTimeout} and {@code maxAttempts} are zero, when the
+ * remaining {@code totalTimeout} after the scheduled delay is exhausted, or when {@code maxAttempts
+ * > 0} and total attempts (including the initial call) reach {@code maxAttempts}.
  *
  * <p>This class is thread-safe.
+ *
+ * @see RetrySettings
+ * @see <a href="https://docs.cloud.google.com/java/docs/client-retries">Configure client-side
+ *     retries</a>
  */
 @NullMarked
 public class ExponentialRetryAlgorithm implements TimedRetryAlgorithmWithContext {
@@ -111,8 +126,9 @@ public class ExponentialRetryAlgorithm implements TimedRetryAlgorithmWithContext
 
   /**
    * Creates a next attempt {@link TimedAttemptSettings}. The implementation increments the current
-   * attempt count and uses randomized exponential backoff factor for calculating next attempt
-   * execution time.
+   * attempt count, computes the randomized exponential backoff delay, and scales the previous
+   * attempt's RPC timeout by {@code rpcTimeoutMultiplier} (capped at {@code maxRpcTimeoutDuration}
+   * and the remaining {@code totalTimeoutDuration} minus the jittered delay).
    *
    * @param previousSettings previous attempt settings
    * @return next attempt settings
@@ -195,10 +211,15 @@ public class ExponentialRetryAlgorithm implements TimedRetryAlgorithmWithContext
   /**
    * Returns {@code true} if another attempt should be made, or {@code false} otherwise.
    *
+   * <p>Returns {@code false} when both {@code totalTimeout} and {@code maxAttempts} are zero, when
+   * a positive {@code totalTimeout} has no time remaining after the scheduled retry delay, or when
+   * {@code maxAttempts > 0} and {@code nextAttemptSettings.getAttemptCount() >= maxAttempts} (since
+   * {@code maxAttempts} counts total attempts including the initial call).
+   *
    * @param nextAttemptSettings attempt settings, which will be used for the next attempt, if
    *     accepted
-   * @return {@code true} if {@code nextAttemptSettings} does not exceed either maxAttempts limit or
-   *     totalTimeout limit, or {@code false} otherwise
+   * @return {@code true} if {@code nextAttemptSettings} does not exceed either {@code maxAttempts}
+   *     or {@code totalTimeout}, or {@code false} otherwise
    */
   @Override
   public boolean shouldRetry(TimedAttemptSettings nextAttemptSettings) {
