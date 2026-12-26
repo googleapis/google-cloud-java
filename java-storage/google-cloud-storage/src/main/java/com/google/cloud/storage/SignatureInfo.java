@@ -76,7 +76,10 @@ public class SignatureInfo {
     this.contentType = builder.contentType;
     this.expiration = builder.expiration;
     this.canonicalizedResource = builder.canonicalizedResource;
-    this.signatureVersion = builder.signatureVersion;
+    this.signatureVersion =
+        builder.signatureVersion != null
+            ? builder.signatureVersion
+            : Storage.SignUrlOption.SignatureVersion.V4;
     this.accountEmail = builder.accountEmail;
     this.timestamp = builder.timestamp;
 
@@ -84,7 +87,7 @@ public class SignatureInfo {
         new ImmutableMap.Builder<String, String>().putAll(builder.canonicalizedExtensionHeaders);
     // The "host" header only needs to be present and signed if using V4.
     if (Storage.SignUrlOption.SignatureVersion.V4.equals(signatureVersion)
-        && (!builder.canonicalizedExtensionHeaders.containsKey("host"))) {
+        && !containsHeaderIgnoreCase(builder.canonicalizedExtensionHeaders, "host")) {
       headerBuilder.put("host", "storage.googleapis.com");
     }
     canonicalizedExtensionHeaders = headerBuilder.build();
@@ -110,11 +113,10 @@ public class SignatureInfo {
    * @see <a href="https://cloud.google.com/storage/docs/access-control#Signed-URLs">Signed URLs</a>
    */
   public String constructUnsignedPayload() {
-    // TODO reverse order when V4 becomes default
-    if (Storage.SignUrlOption.SignatureVersion.V4.equals(signatureVersion)) {
-      return constructV4UnsignedPayload();
+    if (Storage.SignUrlOption.SignatureVersion.V2.equals(signatureVersion)) {
+      return constructV2UnsignedPayload();
     }
-    return constructV2UnsignedPayload();
+    return constructV4UnsignedPayload();
   }
 
   private String constructV2UnsignedPayload() {
@@ -300,6 +302,15 @@ public class SignatureInfo {
     return accountEmail;
   }
 
+  static boolean containsHeaderIgnoreCase(Map<String, String> headers, String headerName) {
+    for (String key : headers.keySet()) {
+      if (headerName.equalsIgnoreCase(key)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   public static final class Builder {
 
     private final HttpMethod httpVerb;
@@ -389,7 +400,7 @@ public class SignatureInfo {
       checkArgument(canonicalizedResource != null, "Required canonicalized resource");
       checkArgument(expiration >= 0, "Expiration must be greater than or equal to zero");
 
-      if (Storage.SignUrlOption.SignatureVersion.V4.equals(signatureVersion)) {
+      if (!Storage.SignUrlOption.SignatureVersion.V2.equals(signatureVersion)) {
         checkArgument(accountEmail != null, "Account email required to use V4 signing");
         checkArgument(timestamp > 0, "Timestamp required to use V4 signing");
         checkArgument(

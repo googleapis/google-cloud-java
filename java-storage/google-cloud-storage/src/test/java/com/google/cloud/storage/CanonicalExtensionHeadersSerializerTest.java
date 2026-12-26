@@ -94,4 +94,18 @@ public class CanonicalExtensionHeadersSerializerTest {
             + "\nx-goog-meta-owner:myself and others\n",
         sb.toString());
   }
+
+  @Test
+  public void defaultConstructorUsesV4Serialization() {
+    Map<String, String> encryptionHeaders = new HashMap<>();
+    encryptionHeaders.put("x-goog-encryption-key", "key");
+    encryptionHeaders.put("x-goog-encryption-key-sha256", "sha");
+    encryptionHeaders.put("x-goog-acl", "public-read");
+
+    StringBuilder sb = new CanonicalExtensionHeadersSerializer().serialize(encryptionHeaders);
+
+    assertEquals(
+        "x-goog-acl:public-read\nx-goog-encryption-key:key\nx-goog-encryption-key-sha256:sha\n",
+        sb.toString());
+  }
 }

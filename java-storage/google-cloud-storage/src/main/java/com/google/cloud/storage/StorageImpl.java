@@ -885,10 +885,9 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
       optionMap.put(option.getOption(), option.getValue());
     }
 
-    boolean isV2 =
-        getPreferredSignatureVersion(optionMap).equals(SignUrlOption.SignatureVersion.V2);
-    boolean isV4 =
-        getPreferredSignatureVersion(optionMap).equals(SignUrlOption.SignatureVersion.V4);
+    SignUrlOption.SignatureVersion signatureVersion = getPreferredSignatureVersion(optionMap);
+    boolean isV2 = signatureVersion.equals(SignUrlOption.SignatureVersion.V2);
+    boolean isV4 = signatureVersion.equals(SignUrlOption.SignatureVersion.V4);
 
     ServiceAccountSigner credentials =
         (ServiceAccountSigner) optionMap.get(SignUrlOption.Option.SERVICE_ACCOUNT_CRED);
@@ -1181,16 +1180,14 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
   }
 
   private SignUrlOption.SignatureVersion getPreferredSignatureVersion(
-      EnumMap<SignUrlOption.Option, Object> optionMap) {
+      Map<SignUrlOption.Option, Object> optionMap) {
     // Check for an explicitly specified version in the map.
     for (SignUrlOption.SignatureVersion version : SignUrlOption.SignatureVersion.values()) {
       if (version.equals(optionMap.get(SignUrlOption.Option.SIGNATURE_VERSION))) {
         return version;
       }
     }
-    // TODO(#6362): V2 is the default, and thus can be specified either explicitly or implicitly
-    // Change this to V4 once we make it the default.
-    return SignUrlOption.SignatureVersion.V2;
+    return SignUrlOption.SignatureVersion.V4;
   }
 
   private boolean shouldUsePathStyleForSignedUrl(EnumMap<SignUrlOption.Option, Object> optionMap) {
@@ -1228,44 +1225,56 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
     SignatureInfo.Builder signatureInfoBuilder =
         new SignatureInfo.Builder(httpVerb, expiration, path);
 
-    if (firstNonNull((Boolean) optionMap.get(SignUrlOption.Option.MD5), false)) {
+    boolean withMd5 = firstNonNull((Boolean) optionMap.get(SignUrlOption.Option.MD5), false);
+    if (withMd5) {
       checkArgument(blobInfo.getMd5() != null, "Blob is missing a value for md5");
       signatureInfoBuilder.setContentMd5(blobInfo.getMd5());
     }
 
-    if (firstNonNull((Boolean) optionMap.get(SignUrlOption.Option.CONTENT_TYPE), false)) {
+    boolean withContentType =
+        firstNonNull((Boolean) optionMap.get(SignUrlOption.Option.CONTENT_TYPE), false);
+    if (withContentType) {
       checkArgument(blobInfo.getContentType() != null, "Blob is missing a value for content-type");
       signatureInfoBuilder.setContentType(blobInfo.getContentType());
     }
 
-    signatureInfoBuilder.setSignatureVersion(
-        (SignUrlOption.SignatureVersion) optionMap.get(SignUrlOption.Option.SIGNATURE_VERSION));
+    SignUrlOption.SignatureVersion signatureVersion = getPreferredSignatureVersion(optionMap);
+    signatureInfoBuilder.setSignatureVersion(signatureVersion);
 
     signatureInfoBuilder.setAccountEmail(accountEmail);
 
     signatureInfoBuilder.setTimestamp(getOptions().getClock().millisTime());
 
+    @SuppressWarnings("unchecked")
+    Map<String, String> userExtHeaders =
+        firstNonNull(
+            (Map<String, String>) optionMap.get(SignUrlOption.Option.EXT_HEADERS),
+            Collections.emptyMap());
     Map<String, String> extHeaders = new LinkedHashMap<>();
 
-    boolean isV4 =
-        SignUrlOption.SignatureVersion.V4.equals(
-            optionMap.get(SignUrlOption.Option.SIGNATURE_VERSION));
-    if (isV4) { // We don't sign the host header for V2 signed URLs; only do this for V4.
-      // Add the host here first, allowing it to be overridden in the EXT_HEADERS option below.
-      if (optionMap.containsKey(SignUrlOption.Option.VIRTUAL_HOSTED_STYLE)) {
-        extHeaders.put(
-            "host",
-            slashlessBucketNameFromBlobInfo(blobInfo) + "." + getBaseStorageHostName(optionMap));
-      } else if (optionMap.containsKey(SignUrlOption.Option.HOST_NAME)
-          || optionMap.containsKey(SignUrlOption.Option.BUCKET_BOUND_HOST_NAME)
-          || getOptions().getConfiguredUniverseDomain() != null) {
-        extHeaders.put("host", getBaseStorageHostName(optionMap));
+    boolean isV4 = SignUrlOption.SignatureVersion.V4.equals(signatureVersion);
+    if (isV4) { // V2 does not sign host or place content headers in extension headers.
+      if (!SignatureInfo.containsHeaderIgnoreCase(userExtHeaders, "host")) {
+        if (optionMap.containsKey(SignUrlOption.Option.VIRTUAL_HOSTED_STYLE)) {
+          extHeaders.put(
+              "host",
+              slashlessBucketNameFromBlobInfo(blobInfo) + "." + getBaseStorageHostName(optionMap));
+        } else if (optionMap.containsKey(SignUrlOption.Option.HOST_NAME)
+            || optionMap.containsKey(SignUrlOption.Option.BUCKET_BOUND_HOST_NAME)
+            || getOptions().getConfiguredUniverseDomain() != null) {
+          extHeaders.put("host", getBaseStorageHostName(optionMap));
+        }
+      }
+      if (withMd5 && !SignatureInfo.containsHeaderIgnoreCase(userExtHeaders, "content-md5")) {
+        extHeaders.put("content-md5", blobInfo.getMd5());
+      }
+      if (withContentType
+          && !SignatureInfo.containsHeaderIgnoreCase(userExtHeaders, "content-type")) {
+        extHeaders.put("content-type", blobInfo.getContentType());
       }
     }
 
-    if (optionMap.containsKey(SignUrlOption.Option.EXT_HEADERS)) {
-      extHeaders.putAll((Map<String, String>) optionMap.get(SignUrlOption.Option.EXT_HEADERS));
-    }
+    extHeaders.putAll(userExtHeaders);
 
     ImmutableMap.Builder<String, String> queryParamsBuilder = new ImmutableMap.Builder<>();
     if (optionMap.containsKey(SignUrlOption.Option.QUERY_PARAMS)) {

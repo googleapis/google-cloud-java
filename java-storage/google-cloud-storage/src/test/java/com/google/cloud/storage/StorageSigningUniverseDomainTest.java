@@ -101,18 +101,34 @@ public final class StorageSigningUniverseDomainTest {
     ServiceAccountCredentials customSigner = createServiceAccountCredentials(CUSTOM_UNIVERSE);
     Storage storage = createStorage(customSigner, null);
 
-    assertThat(storage.signUrl(BLOB_INFO, 15, TimeUnit.MINUTES).getHost())
-        .isEqualTo("storage.custom.example.com");
-    assertThat(
-            storage
-                .signUrl(BLOB_INFO, 15, TimeUnit.MINUTES, SignUrlOption.withVirtualHostedStyle())
-                .getHost())
-        .isEqualTo("my-bucket.storage.custom.example.com");
+    URL defaultPathUrl = storage.signUrl(BLOB_INFO, 15, TimeUnit.MINUTES);
+    assertThat(defaultPathUrl.getHost()).isEqualTo("storage.custom.example.com");
+    assertThat(defaultPathUrl.getQuery()).contains("X-Goog-Algorithm=GOOG4-RSA-SHA256");
+    assertThat(defaultPathUrl.toString()).isEqualTo(signV4(storage).toString());
 
-    assertThat(signV4(storage).getHost()).isEqualTo("storage.custom.example.com");
-
-    assertThat(signV4(storage, SignUrlOption.withVirtualHostedStyle()).getHost())
+    URL defaultVirtualHostedUrl =
+        storage.signUrl(BLOB_INFO, 15, TimeUnit.MINUTES, SignUrlOption.withVirtualHostedStyle());
+    assertThat(defaultVirtualHostedUrl.getHost())
         .isEqualTo("my-bucket.storage.custom.example.com");
+    assertThat(defaultVirtualHostedUrl.getQuery()).contains("X-Goog-Algorithm=GOOG4-RSA-SHA256");
+    assertThat(defaultVirtualHostedUrl.toString())
+        .isEqualTo(signV4(storage, SignUrlOption.withVirtualHostedStyle()).toString());
+
+    URL v2PathUrl =
+        storage.signUrl(BLOB_INFO, 15, TimeUnit.MINUTES, SignUrlOption.withV2Signature());
+    assertThat(v2PathUrl.getHost()).isEqualTo("storage.custom.example.com");
+    assertThat(v2PathUrl.getQuery()).contains("GoogleAccessId=");
+
+    URL v2VirtualHostedUrl =
+        storage.signUrl(
+            BLOB_INFO,
+            15,
+            TimeUnit.MINUTES,
+            SignUrlOption.withV2Signature(),
+            SignUrlOption.withVirtualHostedStyle());
+    assertThat(v2VirtualHostedUrl.getHost()).isEqualTo("my-bucket.storage.custom.example.com");
+    assertThat(v2VirtualHostedUrl.getQuery()).contains("GoogleAccessId=");
+
     assertThat(
             signV4(storage, SignUrlOption.withHostName("https://override.example.com")).getHost())
         .isEqualTo("override.example.com");

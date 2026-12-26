@@ -17,6 +17,7 @@
 package com.google.cloud.storage;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
 import com.google.cloud.storage.SignatureInfo.Builder;
@@ -46,7 +47,9 @@ public class SignatureInfoTest {
   @Test
   public void constructUnsignedPayload() {
 
-    Builder builder = new SignatureInfo.Builder(HttpMethod.PUT, 0L, URI.create(RESOURCE));
+    Builder builder =
+        new SignatureInfo.Builder(HttpMethod.PUT, 0L, URI.create(RESOURCE))
+            .setSignatureVersion(Storage.SignUrlOption.SignatureVersion.V2);
 
     String unsignedPayload = builder.build().constructUnsignedPayload();
 
@@ -56,7 +59,9 @@ public class SignatureInfoTest {
   @Test
   public void constructUnsignedPayloadWithExtensionHeaders() {
 
-    Builder builder = new SignatureInfo.Builder(HttpMethod.PUT, 0L, URI.create(RESOURCE));
+    Builder builder =
+        new SignatureInfo.Builder(HttpMethod.PUT, 0L, URI.create(RESOURCE))
+            .setSignatureVersion(Storage.SignUrlOption.SignatureVersion.V2);
 
     Map<String, String> extensionHeaders = new HashMap<>();
     extensionHeaders.put("x-goog-acl", "public-read");
@@ -134,5 +139,99 @@ public class SignatureInfoTest {
     String generatedPayloadHash = parts[parts.length - 1];
 
     assertEquals(expectedPayloadHash, generatedPayloadHash);
+  }
+
+  @Test
+  public void defaultSignatureVersionUsesV4() {
+    SignatureInfo defaultInfo =
+        new SignatureInfo.Builder(HttpMethod.PUT, 604800L, URI.create(RESOURCE))
+            .setAccountEmail("me@google.com")
+            .setTimestamp(1000000000000L)
+            .build();
+    SignatureInfo explicitV4Info =
+        new SignatureInfo.Builder(HttpMethod.PUT, 604800L, URI.create(RESOURCE))
+            .setSignatureVersion(Storage.SignUrlOption.SignatureVersion.V4)
+            .setAccountEmail("me@google.com")
+            .setTimestamp(1000000000000L)
+            .build();
+
+    assertEquals(Storage.SignUrlOption.SignatureVersion.V4, defaultInfo.getSignatureVersion());
+    assertEquals(
+        explicitV4Info.constructUnsignedPayload(), defaultInfo.constructUnsignedPayload());
+    assertEquals(explicitV4Info.constructV4QueryString(), defaultInfo.constructV4QueryString());
+    assertEquals(
+        "storage.googleapis.com", defaultInfo.getCanonicalizedExtensionHeaders().get("host"));
+
+    SignatureInfo copiedInfo = new SignatureInfo.Builder(defaultInfo).build();
+    assertEquals(Storage.SignUrlOption.SignatureVersion.V4, copiedInfo.getSignatureVersion());
+    assertEquals(explicitV4Info.constructUnsignedPayload(), copiedInfo.constructUnsignedPayload());
+  }
+
+  @Test
+  public void defaultSignatureVersionRequiresAccountEmail() {
+    IllegalArgumentException thrown =
+        assertThrows(
+            IllegalArgumentException.class,
+            () ->
+                new SignatureInfo.Builder(HttpMethod.GET, 10L, URI.create(RESOURCE))
+                    .setTimestamp(1000000000000L)
+                    .build());
+    assertTrue(thrown.getMessage().contains("Account email"));
+  }
+
+  @Test
+  public void defaultSignatureVersionRequiresPositiveTimestamp() {
+    IllegalArgumentException thrown =
+        assertThrows(
+            IllegalArgumentException.class,
+            () ->
+                new SignatureInfo.Builder(HttpMethod.GET, 10L, URI.create(RESOURCE))
+                    .setAccountEmail("me@google.com")
+                    .build());
+    assertTrue(thrown.getMessage().contains("Timestamp"));
+  }
+
+  @Test
+  public void defaultSignatureVersionRejectsExpirationOverSevenDays() {
+    IllegalArgumentException thrown =
+        assertThrows(
+            IllegalArgumentException.class,
+            () ->
+                new SignatureInfo.Builder(HttpMethod.GET, 604801L, URI.create(RESOURCE))
+                    .setAccountEmail("me@google.com")
+                    .setTimestamp(1000000000000L)
+                    .build());
+    assertTrue(thrown.getMessage().contains("7 days"));
+  }
+
+  @Test
+  public void v4PreservesMixedCaseHostHeaderWithoutAppendingDefaultHost() {
+    Map<String, String> extensionHeaders = new HashMap<>();
+    extensionHeaders.put("Host", "custom.example.com");
+
+    SignatureInfo defaultInfo =
+        new SignatureInfo.Builder(HttpMethod.GET, 10L, URI.create(RESOURCE))
+            .setAccountEmail("me@google.com")
+            .setTimestamp(1000000000000L)
+            .setCanonicalizedExtensionHeaders(extensionHeaders)
+            .build();
+
+    assertEquals(1, defaultInfo.getCanonicalizedExtensionHeaders().size());
+    assertEquals("custom.example.com", defaultInfo.getCanonicalizedExtensionHeaders().get("Host"));
+
+    String expectedCanonicalRequest =
+        "GET\n"
+            + RESOURCE
+            + "\n"
+            + "X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=me%40google.com%2F20010909%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20010909T014640Z&X-Goog-Expires=10&X-Goog-SignedHeaders=host\n"
+            + "host:custom.example.com\n"
+            + "\n"
+            + "host\n"
+            + "UNSIGNED-PAYLOAD";
+    String expectedPayloadHash =
+        Hashing.sha256().hashString(expectedCanonicalRequest, StandardCharsets.UTF_8).toString();
+
+    String[] parts = defaultInfo.constructUnsignedPayload().split("\n");
+    assertEquals(expectedPayloadHash, parts[parts.length - 1]);
   }
 }
