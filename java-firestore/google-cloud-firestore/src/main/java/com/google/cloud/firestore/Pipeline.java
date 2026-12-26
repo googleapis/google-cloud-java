@@ -1690,6 +1690,10 @@ public final class Pipeline {
       request.setReadTime(readTime);
     }
 
+    RequestOptionsHelper.setRequestOptions(
+        rpcContext != null ? rpcContext.getFirestore().getOptions() : null,
+        request::setRequestOptions);
+
     return request.build();
   }
 

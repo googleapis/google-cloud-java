@@ -62,7 +62,11 @@ import com.google.cloud.firestore.TransactionOptions.ReadWriteOptionsBuilder;
 import com.google.cloud.firestore.TransactionOptions.TransactionOptionsType;
 import com.google.cloud.firestore.spi.v1.FirestoreRpc;
 import com.google.firestore.v1.BatchGetDocumentsRequest;
+import com.google.firestore.v1.BeginTransactionRequest;
+import com.google.firestore.v1.CommitRequest;
 import com.google.firestore.v1.DocumentMask;
+import com.google.firestore.v1.RollbackRequest;
+import com.google.firestore.v1.RunQueryRequest;
 import com.google.firestore.v1.Write;
 import com.google.protobuf.Message;
 import io.grpc.Status;
@@ -1024,5 +1028,80 @@ public class TransactionTest {
 
   private ApiException exception(Status.Code code, String message, boolean shouldRetry) {
     return new ApiException(new Exception(message), GrpcStatusCode.of(code), shouldRetry);
+  }
+
+  @Test
+  public void transactionRequestsSendClientLevelRequestTags() throws Exception {
+    doReturn(
+            firestoreMock.getOptions().toBuilder()
+                .setRequestTags(Collections.singletonList("client-tag"))
+                .build())
+        .when(firestoreMock)
+        .getOptions();
+    doReturn(beginResponse())
+        .doReturn(commitResponse(0, 0))
+        .when(firestoreMock)
+        .sendRequest(
+            requestCapture.capture(), ArgumentMatchers.<UnaryCallable<Message, Message>>any());
+    doAnswer(getAllResponse(SINGLE_FIELD_PROTO))
+        .doAnswer(queryResponse())
+        .when(firestoreMock)
+        .streamRequest(
+            requestCapture.capture(), streamObserverCapture.capture(), ArgumentMatchers.any());
+
+    firestoreMock
+        .runTransaction(
+            t -> {
+              t.get(documentReference).get();
+              return t.get(queryReference).get();
+            },
+            options)
+        .get();
+
+    List<Message> requests = requestCapture.getAllValues();
+    assertEquals(4, requests.size());
+    List<String> clientTags = Collections.singletonList("client-tag");
+    assertEquals(
+        clientTags,
+        ((BeginTransactionRequest) requests.get(0)).getRequestOptions().getRequestTagsList());
+    assertEquals(
+        clientTags,
+        ((BatchGetDocumentsRequest) requests.get(1)).getRequestOptions().getRequestTagsList());
+    assertEquals(
+        clientTags, ((RunQueryRequest) requests.get(2)).getRequestOptions().getRequestTagsList());
+    assertEquals(
+        clientTags, ((CommitRequest) requests.get(3)).getRequestOptions().getRequestTagsList());
+  }
+
+  @Test
+  public void rollbackSendsClientLevelRequestTags() {
+    doReturn(
+            firestoreMock.getOptions().toBuilder()
+                .setRequestTags(Collections.singletonList("client-tag"))
+                .build())
+        .when(firestoreMock)
+        .getOptions();
+    doReturn(beginResponse())
+        .doReturn(rollbackResponse())
+        .when(firestoreMock)
+        .sendRequest(
+            requestCapture.capture(), ArgumentMatchers.<UnaryCallable<Message, Message>>any());
+
+    ApiFuture<String> transaction =
+        firestoreMock.runAsyncTransaction(
+            t -> ApiFutures.immediateFailedFuture(new Exception("Expected exception")), options);
+
+    try {
+      transaction.get();
+      fail();
+    } catch (Exception e) {
+      assertTrue(e.getMessage().endsWith("Expected exception"));
+    }
+
+    List<Message> requests = requestCapture.getAllValues();
+    assertEquals(2, requests.size());
+    assertEquals(
+        Collections.singletonList("client-tag"),
+        ((RollbackRequest) requests.get(1)).getRequestOptions().getRequestTagsList());
   }
 }
