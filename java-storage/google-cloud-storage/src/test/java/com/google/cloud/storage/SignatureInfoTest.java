@@ -16,6 +16,7 @@
 
 package com.google.cloud.storage;
 
+import static com.google.common.truth.Truth.assertWithMessage;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
@@ -134,5 +135,49 @@ public class SignatureInfoTest {
     String generatedPayloadHash = parts[parts.length - 1];
 
     assertEquals(expectedPayloadHash, generatedPayloadHash);
+  }
+
+  @Test
+  public void constructUnsignedPayload_withStringResourcePath_preservesLeadingSlashes() {
+    for (String resourcePath : new String[] {"//object", "///object", "//"}) {
+      Builder v2Builder =
+          SignatureInfo.Builder.fromCanonicalizedResourceString(HttpMethod.GET, 0L, resourcePath);
+      assertWithMessage("V2 payload for resourcePath=%s", resourcePath)
+          .that(v2Builder.build().constructUnsignedPayload())
+          .isEqualTo("GET\n\n\n0\n" + resourcePath);
+
+      Builder v4Builder =
+          SignatureInfo.Builder.fromCanonicalizedResourceString(HttpMethod.GET, 10L, resourcePath)
+              .setSignatureVersion(Storage.SignUrlOption.SignatureVersion.V4)
+              .setAccountEmail("test@example.com")
+              .setTimestamp(1000000000000L);
+      String expectedCanonicalRequest =
+          "GET\n"
+              + resourcePath
+              + "\n"
+              + "X-Goog-Algorithm=GOOG4-RSA-SHA256"
+              + "&X-Goog-Credential=test%40example.com%2F20010909%2Fauto%2Fstorage%2Fgoog4_request"
+              + "&X-Goog-Date=20010909T014640Z"
+              + "&X-Goog-Expires=10"
+              + "&X-Goog-SignedHeaders=host\n"
+              + "host:storage.googleapis.com\n"
+              + "\n"
+              + "host\n"
+              + "UNSIGNED-PAYLOAD";
+      String expectedPayloadHash =
+          Hashing.sha256().hashString(expectedCanonicalRequest, StandardCharsets.UTF_8).toString();
+      String expectedV4Payload =
+          "GOOG4-RSA-SHA256\n"
+              + "20010909T014640Z\n"
+              + "20010909/auto/storage/goog4_request\n"
+              + expectedPayloadHash;
+      SignatureInfo v4Info = v4Builder.build();
+      assertWithMessage("V4 payload for resourcePath=%s", resourcePath)
+          .that(v4Info.constructUnsignedPayload())
+          .isEqualTo(expectedV4Payload);
+      assertWithMessage("V4 copy-builder payload for resourcePath=%s", resourcePath)
+          .that(new Builder(v4Info).build().constructUnsignedPayload())
+          .isEqualTo(expectedV4Payload);
+    }
   }
 }
