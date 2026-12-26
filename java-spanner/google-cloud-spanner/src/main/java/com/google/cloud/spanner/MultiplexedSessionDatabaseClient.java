@@ -20,7 +20,15 @@ import static com.google.cloud.spanner.SessionImpl.NO_CHANNEL_HINT;
 
 import com.google.api.core.ApiFuture;
 import com.google.api.core.ApiFutures;
+import com.google.api.core.NanoClock;
 import com.google.api.core.SettableApiFuture;
+import com.google.api.gax.retrying.BasicResultRetryAlgorithm;
+import com.google.api.gax.retrying.ExponentialRetryAlgorithm;
+import com.google.api.gax.retrying.RetryAlgorithm;
+import com.google.api.gax.retrying.RetrySettings;
+import com.google.api.gax.retrying.RetryingExecutor;
+import com.google.api.gax.retrying.RetryingFuture;
+import com.google.api.gax.retrying.ScheduledRetryingExecutor;
 import com.google.api.gax.rpc.ServerStream;
 import com.google.cloud.Timestamp;
 import com.google.cloud.spanner.Options.ReadOnlyTransactionOption;
@@ -34,6 +42,7 @@ import com.google.common.base.Preconditions;
 import com.google.common.util.concurrent.Futures;
 import com.google.spanner.v1.BatchWriteResponse;
 import com.google.spanner.v1.TransactionOptions.IsolationLevel;
+import com.google.spanner.v1.TransactionOptions.ReadWrite.ReadLockMode;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -221,6 +230,19 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
   private final AtomicReference<ResourceNotFoundException> resourceNotFoundException =
       new AtomicReference<>();
 
+  /**
+   * The retries of a failed background load of the database metadata: at most six retries, with a
+   * delay that doubles from one second. Tests can replace these settings.
+   */
+  @VisibleForTesting
+  static volatile RetrySettings databaseMetadataRetrySettings =
+      RetrySettings.newBuilder()
+          .setInitialRetryDelayDuration(Duration.ofSeconds(1L))
+          .setRetryDelayMultiplier(2.0)
+          .setMaxRetryDelayDuration(Duration.ofSeconds(32L))
+          .setMaxAttempts(7)
+          .build();
+
   private final AtomicLong numSessionsAcquired = new AtomicLong();
 
   private final AtomicLong numSessionsReleased = new AtomicLong();
@@ -299,14 +321,9 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
               // place. Starting it under the lock guarantees that a concurrent close() stops it.
               maintainer.start();
             }
-            sessionReferenceFuture.set(session.getSessionReference());
-            if (sessionClient
-                .getSpanner()
-                .getOptions()
-                .getSessionPoolOptions()
-                .isAutoDetectDialect()) {
-              MAINTAINER_SERVICE.submit(() -> getDialect());
-            }
+            SessionReference sessionReference = session.getSessionReference();
+            sessionReferenceFuture.set(sessionReference);
+            attachDatabaseMetadataInBackground(sessionReference);
           }
 
           @Override
@@ -580,22 +597,31 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
   /**
    * Reads the {@link DatabaseMetadata} with a single query the first time that it is needed, and
    * caches it for the lifetime of this client. The metadata is not refreshed when the multiplexed
-   * session is replaced.
+   * session is replaced. The supplier is replaced when a background load fails, so the next attempt
+   * loads the metadata again.
    */
-  private final AbstractLazyInitializer<DatabaseMetadata> databaseMetadataSupplier =
-      new AbstractLazyInitializer<DatabaseMetadata>() {
-        @Override
-        protected DatabaseMetadata initialize() {
-          try (ResultSet resultSet = singleUse().executeQuery(DatabaseMetadata.STATEMENT)) {
-            return DatabaseMetadata.fromResultSet(resultSet);
-          }
-        }
+  private volatile AbstractLazyInitializer<DatabaseMetadata> databaseMetadataSupplier =
+      newDatabaseMetadataSupplier();
 
-        @Override
-        protected boolean shouldCacheError(Exception e) {
-          return shouldCacheDialectError(e);
+  private AbstractLazyInitializer<DatabaseMetadata> newDatabaseMetadataSupplier() {
+    return new AbstractLazyInitializer<DatabaseMetadata>() {
+      @Override
+      protected DatabaseMetadata initialize() {
+        try (ResultSet resultSet = singleUse().executeQuery(DatabaseMetadata.STATEMENT)) {
+          DatabaseMetadata databaseMetadata = DatabaseMetadata.fromResultSet(resultSet);
+          // Also attach the metadata to the session here, so the session receives it when the
+          // background load failed and a later call loads it.
+          getCurrentSessionReference().setDatabaseMetadata(databaseMetadata);
+          return databaseMetadata;
         }
-      };
+      }
+
+      @Override
+      protected boolean shouldCacheError(Exception e) {
+        return shouldCacheDialectError(e);
+      }
+    };
+  }
 
   @Override
   public Dialect getDialect() {
@@ -630,6 +656,58 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
       return databaseMetadataSupplier.get().getDefaultIsolationLevelValue();
     } catch (Exception exception) {
       throw SpannerExceptionFactory.asSpannerException(exception);
+    }
+  }
+
+  @Override
+  public ReadLockMode getDatabaseDefaultReadLockMode() {
+    try {
+      return databaseMetadataSupplier.get().getDefaultReadLockMode();
+    } catch (Exception exception) {
+      throw SpannerExceptionFactory.asSpannerException(exception);
+    }
+  }
+
+  /**
+   * Reads the {@link DatabaseMetadata} in the background and attaches it to the given multiplexed
+   * session, so the database defaults for the isolation level and the read lock mode are available
+   * to the transactions on that session. Runs when a multiplexed session is created or replaced,
+   * and only if dialect auto-detection is enabled. Errors are ignored here. A failed load is
+   * retried in the background with {@link #databaseMetadataRetrySettings}, and a later call to
+   * {@link #getDialect()} or similar loads the metadata again.
+   */
+  private void attachDatabaseMetadataInBackground(SessionReference sessionReference) {
+    if (sessionClient.getSpanner().getOptions().getSessionPoolOptions().isAutoDetectDialect()) {
+      // Errors that are normally cached for the lifetime of the client are also retried, as their
+      // cause can be fixed while the client is running.
+      RetryingExecutor<DatabaseMetadata> executor =
+          new ScheduledRetryingExecutor<>(
+              new RetryAlgorithm<>(
+                  new BasicResultRetryAlgorithm<DatabaseMetadata>() {
+                    @Override
+                    public boolean shouldRetry(Throwable error, DatabaseMetadata metadata) {
+                      return error != null && !isClosed;
+                    }
+                  },
+                  new ExponentialRetryAlgorithm(
+                      databaseMetadataRetrySettings, NanoClock.getDefaultClock())),
+              MAINTAINER_SERVICE);
+      RetryingFuture<DatabaseMetadata> future =
+          executor.createFuture(() -> attachDatabaseMetadata(sessionReference));
+      future.setAttemptFuture(executor.submit(future));
+    }
+  }
+
+  private DatabaseMetadata attachDatabaseMetadata(SessionReference sessionReference)
+      throws Exception {
+    try {
+      DatabaseMetadata databaseMetadata = databaseMetadataSupplier.get();
+      sessionReference.setDatabaseMetadata(databaseMetadata);
+      return databaseMetadata;
+    } catch (Exception exception) {
+      // Do not keep a cached error, so the next attempt loads the metadata again.
+      databaseMetadataSupplier = newDatabaseMetadataSupplier();
+      throw exception;
     }
   }
 
@@ -829,8 +907,9 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
                     // session belongs to a client that no longer exists and is ignored.
                     return;
                   }
-                  multiplexedSessionReference.set(
-                      ApiFutures.immediateFuture(session.getSessionReference()));
+                  SessionReference sessionReference = session.getSessionReference();
+                  multiplexedSessionReference.set(ApiFutures.immediateFuture(sessionReference));
+                  attachDatabaseMetadataInBackground(sessionReference);
                   expirationDate.set(
                       clock
                           .instant()
