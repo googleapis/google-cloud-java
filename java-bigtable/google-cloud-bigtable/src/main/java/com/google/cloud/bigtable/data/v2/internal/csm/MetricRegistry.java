@@ -194,26 +194,49 @@ public class MetricRegistry {
     return metrics.get(name);
   }
 
-  public RecorderRegistry newInternalRecorderRegistry(MeterProvider meterProvider) {
-    return new RecorderRegistry(meterProvider.get(METER_NAME), false);
+  public BuiltinRecorderRegistry newBuiltinRecorderRegistry(MeterProvider meterProvider) {
+    return new BuiltinRecorderRegistry(meterProvider.get(METER_NAME));
   }
 
-  public RecorderRegistry newUserRecorderRegistry(MeterProvider meterProvider) {
-    return new RecorderRegistry(meterProvider.get(METER_NAME), true);
+  public PublicRecorderRegistry newUserRecorderRegistry(MeterProvider meterProvider) {
+    return new PublicRecorderRegistry(meterProvider.get(METER_NAME));
   }
 
-  public class RecorderRegistry {
+  /**
+   * Recorders for the public client metrics. Used directly for a user-supplied OpenTelemetry
+   * instance, where internal-only metrics are not exported.
+   */
+  public class PublicRecorderRegistry {
     public final TableOperationLatency.Recorder operationLatency;
     public final TableAttemptLatency.Recorder attemptLatency;
-    public final TableAttemptLatency2.Recorder attemptLatency2;
     public final TableRetryCount.Recorder retryCount;
     public final TableFirstResponseLatency.Recorder firstResponseLantency;
     public final TableServerLatency.Recorder serverLatency;
-    public final ClientChannelPoolOutstandingRpcs.Recorder channelPoolOutstandingRpcs;
     public final TableConnectivityErrorCount.Recorder connectivityErrorCount;
-    public final ClientDpCompatGuage.Recorder dpCompatGuage;
     public final TableApplicationBlockingLatency.Recorder applicationBlockingLatency;
     public final TableClientBlockingLatency.Recorder clientBlockingLatency;
+
+    PublicRecorderRegistry(Meter meter) {
+      operationLatency = operationLatencyMetric.newRecorder(meter);
+      attemptLatency = attemptLatencyMetric.newRecorder(meter);
+      retryCount = retryCountMetric.newRecorder(meter);
+      firstResponseLantency = firstResponseLantencyMetric.newRecorder(meter);
+      serverLatency = serverLatencyMetric.newRecorder(meter);
+      connectivityErrorCount = connectivityErrorCountMetric.newRecorder(meter);
+      applicationBlockingLatency = applicationBlockingLatencyMetric.newRecorder(meter);
+      clientBlockingLatency = clientBlockingLatencyMetric.newRecorder(meter);
+    }
+  }
+
+  /**
+   * Recorders for Bigtable's built-in OpenTelemetry pipeline. Extends {@link
+   * PublicRecorderRegistry} with internal diagnostic metrics that are only exported to Cloud
+   * Monitoring.
+   */
+  public class BuiltinRecorderRegistry extends PublicRecorderRegistry {
+    public final TableAttemptLatency2.Recorder attemptLatency2;
+    public final ClientChannelPoolOutstandingRpcs.Recorder channelPoolOutstandingRpcs;
+    public final ClientDpCompatGuage.Recorder dpCompatGuage;
     public final ClientPerConnectionErrorCount.Recorder perConnectionErrorCount;
     public final TableRemainingDeadline.Recorder remainingDeadline;
     public final ClientBatchWriteFlowControlTargetQps.Recorder batchWriteFlowControlTargetQps;
@@ -233,22 +256,8 @@ public class MetricRegistry {
 
     public final CustomAttemptLatency.Recorder customAttemptLatency;
 
-    private RecorderRegistry(Meter meter, boolean disableInternalMetrics) {
-      // Public metrics
-      operationLatency = operationLatencyMetric.newRecorder(meter);
-      attemptLatency = attemptLatencyMetric.newRecorder(meter);
-      retryCount = retryCountMetric.newRecorder(meter);
-      firstResponseLantency = firstResponseLantencyMetric.newRecorder(meter);
-      serverLatency = serverLatencyMetric.newRecorder(meter);
-      connectivityErrorCount = connectivityErrorCountMetric.newRecorder(meter);
-      applicationBlockingLatency = applicationBlockingLatencyMetric.newRecorder(meter);
-      clientBlockingLatency = clientBlockingLatencyMetric.newRecorder(meter);
-
-      // Internal Metrics - only recorded by internalOtel, when configuring userOtel instances,
-      // internal metrics get registered on a noop provider
-      if (disableInternalMetrics) {
-        meter = MeterProvider.noop().get(METER_NAME);
-      }
+    BuiltinRecorderRegistry(Meter meter) {
+      super(meter);
       attemptLatency2 = attemptLatency2Metric.newRecorder(meter);
       channelPoolOutstandingRpcs = channelPoolOutstandingRpcsMetric.newRecorder(meter);
       dpCompatGuage = dpCompatGuageMetric.newRecorder(meter);
