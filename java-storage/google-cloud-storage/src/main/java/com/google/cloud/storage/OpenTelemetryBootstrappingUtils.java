@@ -43,6 +43,9 @@ import io.grpc.opentelemetry.GrpcOpenTelemetry;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.api.common.AttributesBuilder;
+import io.opentelemetry.api.metrics.DoubleHistogram;
+import io.opentelemetry.api.metrics.Meter;
+import io.opentelemetry.api.metrics.MeterProvider;
 import io.opentelemetry.contrib.gcp.resource.GCPResourceProvider;
 import io.opentelemetry.sdk.OpenTelemetrySdk;
 import io.opentelemetry.sdk.common.CompletableResultCode;
@@ -72,12 +75,25 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.BiConsumer;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 final class OpenTelemetryBootstrappingUtils {
+  static final String CHANNEL_CREATION_LATENCY_INSTRUMENT =
+      "internal/client/channel_creation_latency";
+  static final String CHANNEL_CREATION_LATENCY_VIEW_NAME =
+      "storage.googleapis.com/internal/client/channel_creation_latency";
+  static final String CHANNEL_CREATION_LATENCY_DESCRIPTION =
+      "Time from client construction until the first gRPC channel became ready.";
+  static final String CHANNEL_CREATION_LATENCY_UNIT = "s";
+  static final AttributeKey<String> TRANSPORT_TYPE_KEY = AttributeKey.stringKey("transport_type");
+
+  private static final String C2P_PREFIX = "google-c2p:///";
+  private static final String C2P_EXPERIMENTAL_PREFIX = "google-c2p-experimental:///";
+
   private static final Collection<String> METRICS_TO_ENABLE =
       ImmutableList.of(
           "grpc.lb.wrr.rr_fallback",
@@ -115,20 +131,49 @@ final class OpenTelemetryBootstrappingUtils {
       @Nullable String universeDomain,
       @Nullable Credentials credentials,
       boolean shouldSuppressExceptions) {
-    ChannelConfigurator unchanged =
-        channelConfigurator != null ? channelConfigurator : ChannelConfigurator.identity();
+    return bootstrapGrpcMetrics(
+            channelConfigurator,
+            endpoint,
+            projectId,
+            universeDomain,
+            credentials,
+            shouldSuppressExceptions)
+        .getChannelConfigurator();
+  }
+
+  static GrpcMetricsBootstrapResult bootstrapGrpcMetrics(
+      @Nullable ChannelConfigurator channelConfigurator,
+      @Nullable String endpoint,
+      @Nullable String projectId,
+      @Nullable String universeDomain,
+      @Nullable Credentials credentials,
+      boolean shouldSuppressExceptions) {
     MetricServiceSettings metricServiceSettings =
         createMetricServiceSettings(endpoint, universeDomain, credentials);
     if (metricServiceSettings == null) {
-      return unchanged;
+      return GrpcMetricsBootstrapResult.disabled(channelConfigurator);
     }
     GCPResourceProvider resourceProvider = new GCPResourceProvider();
     Attributes detectedAttributes = resourceProvider.getAttributes();
+    return bootstrapGrpcMetrics(
+        channelConfigurator,
+        metricServiceSettings,
+        projectId,
+        shouldSuppressExceptions,
+        detectedAttributes);
+  }
 
+  @VisibleForTesting
+  static GrpcMetricsBootstrapResult bootstrapGrpcMetrics(
+      @Nullable ChannelConfigurator channelConfigurator,
+      MetricServiceSettings metricServiceSettings,
+      @Nullable String projectId,
+      boolean shouldSuppressExceptions,
+      Attributes detectedAttributes) {
     String projectIdToUse =
         resolveProjectIdForMetrics(detectedAttributes, projectId, "gRPC client metrics");
     if (projectIdToUse == null) {
-      return unchanged;
+      return GrpcMetricsBootstrapResult.disabled(channelConfigurator);
     }
 
     SdkMeterProvider provider =
@@ -148,7 +193,31 @@ final class OpenTelemetryBootstrappingUtils {
           grpcOpenTelemetry.configureChannelBuilder(b);
           return b;
         };
-    return otelConfigurator.andThen(channelConfigurator);
+    return new GrpcMetricsBootstrapResult(otelConfigurator.andThen(channelConfigurator), provider);
+  }
+
+  static final class GrpcMetricsBootstrapResult {
+    private final ChannelConfigurator channelConfigurator;
+    @Nullable private final MeterProvider meterProvider;
+
+    GrpcMetricsBootstrapResult(
+        ChannelConfigurator channelConfigurator, @Nullable MeterProvider meterProvider) {
+      this.channelConfigurator = channelConfigurator;
+      this.meterProvider = meterProvider;
+    }
+
+    static GrpcMetricsBootstrapResult disabled(@Nullable ChannelConfigurator channelConfigurator) {
+      return new GrpcMetricsBootstrapResult(
+          channelConfigurator != null ? channelConfigurator : ChannelConfigurator.identity(), null);
+    }
+
+    ChannelConfigurator getChannelConfigurator() {
+      return channelConfigurator;
+    }
+
+    @Nullable MeterProvider getMeterProvider() {
+      return meterProvider;
+    }
   }
 
   @SuppressWarnings("rawtypes") // ManagedChannelBuilder
@@ -323,8 +392,10 @@ final class OpenTelemetryBootstrappingUtils {
       return null;
     }
     String s = host.trim();
-    if (s.startsWith("google-c2p:///")) {
-      s = s.substring("google-c2p:///".length());
+    if (s.startsWith(C2P_PREFIX)) {
+      s = s.substring(C2P_PREFIX.length());
+    } else if (s.startsWith(C2P_EXPERIMENTAL_PREFIX)) {
+      s = s.substring(C2P_EXPERIMENTAL_PREFIX.length());
     } else if (s.startsWith("https://")) {
       s = s.substring("https://".length());
     } else if (s.startsWith("http://")) {
@@ -531,6 +602,7 @@ final class OpenTelemetryBootstrappingUtils {
         "By",
         "A view of grpc/client/attempt/sent_total_compressed_message_size with histogram boundaries"
             + " more appropriate for Google Cloud Storage RPCs");
+    registerGrpcChannelViews(providerBuilder);
 
     return buildMeterProvider(
         cloudMonitoringExporter,
@@ -683,6 +755,42 @@ final class OpenTelemetryBootstrappingUtils {
         .setResource(Resource.create(attributesBuilder.build()));
 
     return providerBuilder.build();
+  }
+
+  @VisibleForTesting
+  static SdkMeterProviderBuilder registerGrpcChannelViews(SdkMeterProviderBuilder providerBuilder) {
+    addHistogramView(
+        providerBuilder,
+        latencyHistogramBoundaries(),
+        CHANNEL_CREATION_LATENCY_INSTRUMENT,
+        CHANNEL_CREATION_LATENCY_VIEW_NAME,
+        StorageClientMetrics.METER_NAME,
+        CHANNEL_CREATION_LATENCY_UNIT,
+        CHANNEL_CREATION_LATENCY_DESCRIPTION);
+    return providerBuilder;
+  }
+
+  static BiConsumer<String, Duration> createChannelCreationLatencyRecorder(
+      @Nullable MeterProvider meterProvider) {
+    if (meterProvider == null) {
+      return (transportType, latency) -> {};
+    }
+    Meter meter =
+        meterProvider
+            .meterBuilder(StorageClientMetrics.METER_NAME)
+            .setInstrumentationVersion(StorageOptions.version())
+            .build();
+    DoubleHistogram histogram =
+        meter
+            .histogramBuilder(CHANNEL_CREATION_LATENCY_INSTRUMENT)
+            .setDescription(CHANNEL_CREATION_LATENCY_DESCRIPTION)
+            .setUnit(CHANNEL_CREATION_LATENCY_UNIT)
+            .setExplicitBucketBoundariesAdvice(latencyHistogramBoundaries())
+            .build();
+    return (transportType, latency) -> {
+      double seconds = latency.toNanos() / 1_000_000_000.0;
+      histogram.record(seconds, Attributes.of(TRANSPORT_TYPE_KEY, transportType));
+    };
   }
 
   @VisibleForTesting
