@@ -30,6 +30,7 @@ import com.google.auth.oauth2.GoogleCredentials;
 import com.google.auth.oauth2.ServiceAccountCredentials;
 import com.google.cloud.RetryOption;
 import com.google.cloud.bigquery.BigQuery;
+import com.google.cloud.bigquery.BigQueryError;
 import com.google.cloud.bigquery.BigQueryException;
 import com.google.cloud.bigquery.BigQueryOptions;
 import com.google.cloud.bigquery.ConnectionProperty;
@@ -63,6 +64,7 @@ import io.opentelemetry.api.trace.Tracer;
 import io.opentelemetry.context.Context;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.HttpURLConnection;
 import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
@@ -106,6 +108,8 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
   private static final String DEFAULT_VERSION = "0.0.0";
   // Canonical spelling of the BigQuery session_id connection property key.
   static final String SESSION_ID_KEY = "session_id";
+  private static final String SESSION_EXPIRED_REASON = "resourcesExceeded";
+  private static final String SESSION_NOT_FOUND_REASON = "notFound";
   private static final Set<String> SAFE_TO_LOG_PROPERTIES =
       ImmutableSortedSet.orderedBy(String.CASE_INSENSITIVE_ORDER)
           .add(
@@ -1929,6 +1933,14 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
       Thread.currentThread().interrupt();
       throw new BigQueryJdbcException("Interrupted during session abort", ex);
     } catch (BigQueryException ex) {
+      // Keep failing when rollback failed so closeImpl() still retries rollback.
+      if (throwOnError
+          && !this.transactionStarted
+          && isSessionAlreadyEnded(ex, snapshot.sessionInfo.getValue())) {
+        LOG.fine("Session already ended during abort.");
+        clearLocalSession = true;
+        return;
+      }
       if (throwOnError) {
         throw new BigQueryJdbcException("Failed to abort session", ex);
       }
@@ -1943,6 +1955,24 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
         this.transactionStarted = false;
       }
     }
+  }
+
+  private static boolean isSessionAlreadyEnded(BigQueryException ex, String sessionId) {
+    BigQueryError error = ex.getError();
+    if (error == null || ex.getErrors().size() != 1) {
+      return false;
+    }
+    // BigQueryException(List<BigQueryError>) uses code 0 for job/query-response errors.
+    int code = ex.getCode();
+    String reason = error.getReason();
+    String message = error.getMessage();
+    if (SESSION_EXPIRED_REASON.equals(reason)
+        && (code == HttpURLConnection.HTTP_BAD_REQUEST || code == 0)) {
+      return ("Session " + sessionId + " has expired and is no longer available.").equals(message);
+    }
+    return SESSION_NOT_FOUND_REASON.equals(reason)
+        && (code == HttpURLConnection.HTTP_NOT_FOUND || code == 0)
+        && ("Not found: Session " + sessionId).equals(message);
   }
 
   @Override

@@ -56,6 +56,7 @@ import com.google.cloud.RetryOption;
 import com.google.cloud.bigquery.BigQuery;
 import com.google.cloud.bigquery.BigQueryError;
 import com.google.cloud.bigquery.BigQueryException;
+import com.google.cloud.bigquery.ConnectionProperty;
 import com.google.cloud.bigquery.DataFormatOptions;
 import com.google.cloud.bigquery.Job;
 import com.google.cloud.bigquery.JobInfo;
@@ -135,7 +136,9 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.mockito.ArgumentCaptor;
 import org.mockito.MockedStatic;
 
@@ -1517,17 +1520,40 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
     }
   }
 
-  @Test
-  public void testResetForReuse_abortsDriverCreatedSessionAndPreservesQueryProperties()
-      throws Exception {
+  private static Stream<Arguments> cleanAbortSessionOutcomes() {
+    String sessionId = "driver_query_session_1";
+    String expiredMsg = "Session " + sessionId + " has expired and is no longer available.";
+    String notFoundMsg = "Not found: Session " + sessionId;
+    BigQueryError expired = new BigQueryError("resourcesExceeded", null, expiredMsg);
+    BigQueryError notFound = new BigQueryError("notFound", null, notFoundMsg);
+    return Stream.of(
+        Arguments.of("abort succeeds", null),
+        Arguments.of(
+            "400 resourcesExceeded expired", new BigQueryException(400, expiredMsg, expired)),
+        Arguments.of("404 notFound missing", new BigQueryException(404, notFoundMsg, notFound)),
+        Arguments.of(
+            "code 0 singleton expired", new BigQueryException(Collections.singletonList(expired))),
+        Arguments.of(
+            "code 0 singleton missing",
+            new BigQueryException(Collections.singletonList(notFound))));
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("cleanAbortSessionOutcomes")
+  public void testResetForReuse_abortsDriverCreatedSessionAndPreservesQueryProperties(
+      String label, BigQueryException abortError) throws Exception {
     String url =
         sessionEnabledUri().append("QueryProperties", "time_zone=America/Los_Angeles").toString();
-    try (BigQueryConnection conn = new BigQueryConnection(url)) {
-      BigQuery mockBigQuery = mock(BigQuery.class);
-      conn.bigQuery = mockBigQuery;
+    BigQuery mockBigQuery = mock(BigQuery.class);
+    if (abortError == null) {
       when(mockBigQuery.query(any(QueryJobConfiguration.class)))
           .thenReturn(mock(TableResult.class));
+    } else {
+      when(mockBigQuery.query(any(QueryJobConfiguration.class))).thenThrow(abortError);
+    }
 
+    try (BigQueryConnection conn = new BigQueryConnection(url)) {
+      conn.bigQuery = mockBigQuery;
       conn.markSessionCreatedByDriver();
       conn.initSessionInfo("driver_query_session_1");
       assertEquals("driver_query_session_1", conn.getSessionInfoConnectionProperty().getValue());
@@ -1535,23 +1561,15 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
 
       conn.resetForReuse();
 
-      assertNull(conn.getSessionInfoConnectionProperty());
-      assertFalse(conn.isSessionCreatedByDriver());
-      assertTrue(
-          conn.getQueryProperties().stream()
-              .anyMatch(
-                  cp ->
-                      "time_zone".equals(cp.getKey())
-                          && "America/Los_Angeles".equals(cp.getValue())));
-      assertFalse(
-          conn.getQueryProperties().stream()
-              .anyMatch(cp -> "session_id".equalsIgnoreCase(cp.getKey())));
-
-      ArgumentCaptor<QueryJobConfiguration> queryCaptor =
-          ArgumentCaptor.forClass(QueryJobConfiguration.class);
-      verify(mockBigQuery).query(queryCaptor.capture());
-      assertEquals("CALL BQ.ABORT_SESSION();", queryCaptor.getValue().getQuery());
+      assertNull(conn.getSessionInfoConnectionProperty(), label);
+      assertFalse(conn.isSessionCreatedByDriver(), label);
+      assertSingleQueryProperty(conn, "time_zone", "America/Los_Angeles");
     }
+
+    ArgumentCaptor<QueryJobConfiguration> queryCaptor =
+        ArgumentCaptor.forClass(QueryJobConfiguration.class);
+    verify(mockBigQuery, times(1)).query(queryCaptor.capture());
+    assertEquals("CALL BQ.ABORT_SESSION();", queryCaptor.getValue().getQuery(), label);
   }
 
   @Test
@@ -1938,23 +1956,65 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
     }
   }
 
-  @Test
-  public void testResetForReuse_surfacesBigQueryExceptionFromAbortSessionAndPreservesStateForClose()
-      throws Exception {
+  private static Stream<Arguments> nonTerminalAbortSessionErrors() {
+    String sessionId = "driver_session_503";
+    String expiredMsg = "Session " + sessionId + " has expired and is no longer available.";
+    String notFoundMsg = "Not found: Session " + sessionId;
+    String genericMsg = "Resources exceeded during query execution: cpu";
+    String otherExpiredMsg = "Session other_session has expired and is no longer available.";
+    String otherNotFoundMsg = "Not found: Session other_session";
+    String projectNotFoundMsg = "Not found: Project test-project";
+    BigQueryError expired = new BigQueryError("resourcesExceeded", null, expiredMsg);
+    BigQueryError notFound = new BigQueryError("notFound", null, notFoundMsg);
+    return Stream.of(
+        Arguments.of("503 unavailable", new BigQueryException(503, "session abort unavailable")),
+        Arguments.of(
+            "generic 400 resourcesExceeded",
+            new BigQueryException(
+                400, genericMsg, new BigQueryError("resourcesExceeded", null, genericMsg))),
+        Arguments.of(
+            "400 resourcesExceeded wrong session",
+            new BigQueryException(
+                400,
+                otherExpiredMsg,
+                new BigQueryError("resourcesExceeded", null, otherExpiredMsg))),
+        Arguments.of(
+            "404 notFound non-session project",
+            new BigQueryException(
+                404, projectNotFoundMsg, new BigQueryError("notFound", null, projectNotFoundMsg))),
+        Arguments.of(
+            "404 notFound wrong session",
+            new BigQueryException(
+                404, otherNotFoundMsg, new BigQueryError("notFound", null, otherNotFoundMsg))),
+        Arguments.of("404 with resourcesExceeded", new BigQueryException(404, expiredMsg, expired)),
+        Arguments.of("400 with notFound", new BigQueryException(400, notFoundMsg, notFound)),
+        Arguments.of(
+            "400 invalid reason",
+            new BigQueryException(400, expiredMsg, new BigQueryError("invalid", null, expiredMsg))),
+        Arguments.of("400 null errors", new BigQueryException(400, expiredMsg)),
+        Arguments.of(
+            "code 0 mixed error list",
+            new BigQueryException(
+                Arrays.asList(expired, new BigQueryError("accessDenied", null, "Access Denied")))));
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("nonTerminalAbortSessionErrors")
+  public void testResetForReuse_surfacesBigQueryExceptionFromAbortSessionAndPreservesStateForClose(
+      String label, BigQueryException abortError) throws Exception {
     BigQueryConnection conn = new BigQueryConnection(sessionEnabledUri().toString());
     BigQuery mockBigQuery = mock(BigQuery.class);
     conn.bigQuery = mockBigQuery;
-    when(mockBigQuery.query(any(QueryJobConfiguration.class)))
-        .thenThrow(new BigQueryException(503, "session abort unavailable"));
+    when(mockBigQuery.query(any(QueryJobConfiguration.class))).thenThrow(abortError);
 
     conn.markSessionCreatedByDriver();
     conn.initSessionInfo("driver_session_503");
 
     BigQueryJdbcException resetEx = assertThrows(BigQueryJdbcException.class, conn::resetForReuse);
-    assertTrue(resetEx.getCause() instanceof BigQueryException);
-    assertNotNull(conn.getSessionInfoConnectionProperty());
-    assertEquals("driver_session_503", conn.getSessionInfoConnectionProperty().getValue());
-    assertTrue(conn.isSessionCreatedByDriver());
+    assertSame(abortError, resetEx.getCause(), label);
+    assertNotNull(conn.getSessionInfoConnectionProperty(), label);
+    assertEquals("driver_session_503", conn.getSessionInfoConnectionProperty().getValue(), label);
+    assertTrue(conn.isSessionCreatedByDriver(), label);
 
     // Physical close retries session abort with throwOnError=false, logs warning, and clears state.
     try (BigQueryJdbcMdc.MdcCloseable outerMdc =
@@ -1965,6 +2025,51 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
     assertTrue(conn.isClosed());
     assertNull(conn.getSessionInfoConnectionProperty());
     verify(mockBigQuery, times(2)).query(any(QueryJobConfiguration.class));
+  }
+
+  @Test
+  public void testResetForReuse_preservesRollbackRetryWhenAbortReportsExpiredAfterRollbackFailure()
+      throws Exception {
+    String sessionId = "driver_tx_expired_session";
+    String expiredMsg = "Session " + sessionId + " has expired and is no longer available.";
+    BigQuery mockBigQuery = mock(BigQuery.class);
+    SessionInfo sessionInfo = mock(SessionInfo.class);
+    when(sessionInfo.getSessionId()).thenReturn(sessionId);
+    TableResult beginResult = mock(TableResult.class);
+    when(beginResult.getSessionInfo()).thenReturn(sessionInfo);
+    when(mockBigQuery.query(any(QueryJobConfiguration.class)))
+        .thenReturn(beginResult)
+        .thenThrow(
+            new BigQueryException(
+                400, expiredMsg, new BigQueryError("resourcesExceeded", null, expiredMsg)));
+
+    Job rollbackJob = mock(Job.class);
+    when(rollbackJob.waitFor()).thenReturn(rollbackJob);
+    when(mockBigQuery.create(any(JobInfo.class)))
+        .thenThrow(new BigQueryException(503, "rollback unavailable"))
+        .thenReturn(rollbackJob);
+
+    try (BigQueryConnection conn = new BigQueryConnection(sessionEnabledUri().toString())) {
+      conn.bigQuery = mockBigQuery;
+      conn.setAutoCommit(false);
+
+      BigQueryJdbcException resetEx =
+          assertThrows(BigQueryJdbcException.class, conn::resetForReuse);
+      assertEquals(1, resetEx.getSuppressed().length);
+      assertTrue(resetEx.getSuppressed()[0] instanceof BigQueryJdbcException);
+      assertTrue(conn.isTransactionStarted());
+      assertEquals(sessionId, conn.getSessionInfoConnectionProperty().getValue());
+    }
+
+    ArgumentCaptor<JobInfo> jobCaptor = ArgumentCaptor.forClass(JobInfo.class);
+    verify(mockBigQuery, times(2)).create(jobCaptor.capture());
+    for (JobInfo submitted : jobCaptor.getAllValues()) {
+      QueryJobConfiguration cfg = submitted.getConfiguration();
+      assertEquals("ROLLBACK TRANSACTION;", cfg.getQuery());
+      assertEquals(
+          Collections.singletonList(ConnectionProperty.of("session_id", sessionId)),
+          cfg.getConnectionProperties());
+    }
   }
 
   @Test
