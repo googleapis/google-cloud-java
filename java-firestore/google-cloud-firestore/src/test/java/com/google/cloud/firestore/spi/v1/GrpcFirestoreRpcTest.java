@@ -19,6 +19,8 @@ package com.google.cloud.firestore.spi.v1;
 import static com.google.common.truth.Truth.assertThat;
 import static org.junit.Assert.assertThrows;
 
+import com.google.api.gax.core.BackgroundResource;
+import com.google.api.gax.core.ExecutorAsBackgroundResource;
 import com.google.api.gax.grpc.GrpcCallContext;
 import com.google.api.gax.grpc.GrpcTransportChannel;
 import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
@@ -26,10 +28,14 @@ import com.google.api.gax.retrying.ExponentialRetryAlgorithm;
 import com.google.api.gax.retrying.RetryAlgorithm;
 import com.google.api.gax.retrying.RetrySettings;
 import com.google.api.gax.retrying.ScheduledRetryingExecutor;
+import com.google.api.gax.rpc.ApiCallContext;
 import com.google.api.gax.rpc.ClientContext;
 import com.google.api.gax.rpc.PagedCallSettings;
+import com.google.api.gax.rpc.ResponseObserver;
 import com.google.api.gax.rpc.ServerStreamingCallSettings;
 import com.google.api.gax.rpc.StatusCode.Code;
+import com.google.api.gax.rpc.StreamController;
+import com.google.api.gax.rpc.TransportChannel;
 import com.google.api.gax.rpc.UnaryCallSettings;
 import com.google.api.gax.rpc.UnauthenticatedException;
 import com.google.auth.Credentials;
@@ -38,6 +44,7 @@ import com.google.cloud.firestore.FirestoreOptions;
 import com.google.cloud.firestore.v1.FirestoreClient.ListDocumentsPagedResponse;
 import com.google.cloud.firestore.v1.FirestoreClient.PartitionQueryPagedResponse;
 import com.google.cloud.firestore.v1.FirestoreSettings;
+import com.google.cloud.firestore.v1.stub.FirestoreStub;
 import com.google.cloud.firestore.v1.stub.FirestoreStubSettings;
 import com.google.cloud.grpc.GrpcTransportOptions;
 import com.google.cloud.grpc.GrpcTransportOptions.ExecutorFactory;
@@ -51,6 +58,7 @@ import com.google.firestore.v1.CommitRequest;
 import com.google.firestore.v1.CommitResponse;
 import com.google.firestore.v1.ExecutePipelineRequest;
 import com.google.firestore.v1.ExecutePipelineResponse;
+import com.google.firestore.v1.FirestoreGrpc;
 import com.google.firestore.v1.ListDocumentsRequest;
 import com.google.firestore.v1.ListDocumentsResponse;
 import com.google.firestore.v1.PartitionQueryRequest;
@@ -61,19 +69,32 @@ import com.google.firestore.v1.RunAggregationQueryResponse;
 import com.google.firestore.v1.RunQueryRequest;
 import com.google.firestore.v1.RunQueryResponse;
 import com.google.protobuf.Empty;
+import io.grpc.Server;
+import io.grpc.Status;
+import io.grpc.inprocess.InProcessChannelBuilder;
+import io.grpc.inprocess.InProcessServerBuilder;
+import io.grpc.stub.StreamObserver;
 import io.opentelemetry.sdk.OpenTelemetrySdk;
 import io.opentelemetry.sdk.trace.SdkTracerProvider;
 import java.io.IOException;
 import java.lang.reflect.Field;
 import java.net.URI;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
+import javax.annotation.Nullable;
 import org.junit.Assume;
 import org.junit.BeforeClass;
 import org.junit.Test;
@@ -716,6 +737,687 @@ public class GrpcFirestoreRpcTest {
     }
   }
 
+  @Test
+  public void shutdownNowCompletesInFlightStreamingRpcWithoutHanging() throws Exception {
+    assumeNoEmulatorHostEnv();
+    for (int i = 0; i < 30; i++) {
+      String serverName = InProcessServerBuilder.generateName();
+      CountDownLatch rpcReceived = new CountDownLatch(1);
+      AtomicReference<StreamObserver<RunAggregationQueryResponse>> heldObserver =
+          new AtomicReference<>();
+      Server server =
+          InProcessServerBuilder.forName(serverName)
+              .addService(
+                  new FirestoreGrpc.FirestoreImplBase() {
+                    @Override
+                    public void runAggregationQuery(
+                        RunAggregationQueryRequest request,
+                        StreamObserver<RunAggregationQueryResponse> responseObserver) {
+                      heldObserver.set(responseObserver);
+                      rpcReceived.countDown();
+                    }
+                  })
+              .build()
+              .start();
+      GrpcFirestoreRpc rpc = null;
+      try {
+        rpc = new GrpcFirestoreRpc(createInProcessOptions(serverName, null, null));
+        CountDownLatch rpcFinished = new CountDownLatch(1);
+        AtomicReference<Throwable> receivedError = new AtomicReference<>();
+        rpc.runAggregationQueryCallable()
+            .call(
+                RunAggregationQueryRequest.getDefaultInstance(),
+                completionObserver(rpcFinished, receivedError));
+
+        assertThat(rpcReceived.await(5, TimeUnit.SECONDS)).isTrue();
+
+        rpc.shutdownNow();
+
+        assertThat(rpcFinished.await(5, TimeUnit.SECONDS)).isTrue();
+        assertThat(receivedError.get()).isNotNull();
+      } finally {
+        try {
+          if (rpc != null) {
+            rpc.shutdownNow();
+          }
+        } finally {
+          server.shutdownNow();
+          try {
+            if (rpc != null) {
+              awaitBackgroundResourcesTerminated(rpc);
+            }
+          } finally {
+            server.awaitTermination(5, TimeUnit.SECONDS);
+          }
+        }
+      }
+    }
+  }
+
+  @Test
+  public void shutdownNowCompletesQueuedRetryRpcWithoutHanging() throws Exception {
+    assumeNoEmulatorHostEnv();
+    RetrySettings retrySettings =
+        RetrySettings.newBuilder()
+            .setMaxAttempts(5)
+            .setInitialRetryDelayDuration(Duration.ofMillis(100))
+            .setMaxRetryDelayDuration(Duration.ofMillis(100))
+            .setRetryDelayMultiplier(1.0)
+            .setInitialRpcTimeoutDuration(Duration.ofSeconds(5))
+            .setMaxRpcTimeoutDuration(Duration.ofSeconds(5))
+            .setRpcTimeoutMultiplier(1.0)
+            .setTotalTimeoutDuration(Duration.ofSeconds(30))
+            .build();
+    int queuedBeforeShutdownCount = 0;
+
+    for (int i = 0; i < 30; i++) {
+      String serverName = InProcessServerBuilder.generateName();
+      CountDownLatch firstAttemptReceived = new CountDownLatch(1);
+      Server server =
+          InProcessServerBuilder.forName(serverName)
+              .addService(
+                  new FirestoreGrpc.FirestoreImplBase() {
+                    @Override
+                    public void runAggregationQuery(
+                        RunAggregationQueryRequest request,
+                        StreamObserver<RunAggregationQueryResponse> responseObserver) {
+                      responseObserver.onError(
+                          Status.UNAVAILABLE.withDescription("transient").asRuntimeException());
+                      firstAttemptReceived.countDown();
+                    }
+                  })
+              .build()
+              .start();
+      GrpcFirestoreRpc rpc = null;
+      try {
+        rpc = new GrpcFirestoreRpc(createInProcessOptions(serverName, retrySettings, null));
+        ScheduledThreadPoolExecutor scheduler =
+            (ScheduledThreadPoolExecutor) rpc.getClientContext().getExecutor();
+        int baselineQueueSize = scheduler.getQueue().size();
+
+        CountDownLatch rpcFinished = new CountDownLatch(1);
+        AtomicReference<Throwable> receivedError = new AtomicReference<>();
+        rpc.runAggregationQueryCallable()
+            .call(
+                RunAggregationQueryRequest.getDefaultInstance(),
+                completionObserver(rpcFinished, receivedError));
+
+        assertThat(firstAttemptReceived.await(5, TimeUnit.SECONDS)).isTrue();
+        long waitDeadlineNanos = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(500);
+        while (rpcFinished.getCount() > 0
+            && scheduler.getQueue().size() <= baselineQueueSize
+            && System.nanoTime() < waitDeadlineNanos) {
+          Thread.sleep(1);
+        }
+        if (rpcFinished.getCount() > 0 && scheduler.getQueue().size() > baselineQueueSize) {
+          queuedBeforeShutdownCount++;
+        }
+
+        rpc.shutdownNow();
+
+        assertThat(rpcFinished.await(5, TimeUnit.SECONDS)).isTrue();
+        assertThat(receivedError.get()).isNotNull();
+      } finally {
+        try {
+          if (rpc != null) {
+            rpc.shutdownNow();
+          }
+        } finally {
+          server.shutdownNow();
+          try {
+            if (rpc != null) {
+              awaitBackgroundResourcesTerminated(rpc);
+            }
+          } finally {
+            server.awaitTermination(5, TimeUnit.SECONDS);
+          }
+        }
+      }
+    }
+
+    assertThat(queuedBeforeShutdownCount).isGreaterThan(0);
+  }
+
+  @Test
+  public void shutdownThenShutdownNowEscalatesForceShutdownAndReleasesExecutorOnce()
+      throws Exception {
+    assumeNoEmulatorHostEnv();
+    ScheduledExecutorService backingExecutor = Executors.newSingleThreadScheduledExecutor();
+    AtomicInteger releaseCount = new AtomicInteger();
+    ExecutorFactory<ScheduledExecutorService> spyFactory =
+        createSpyExecutorFactory(backingExecutor, releaseCount);
+    String serverName = InProcessServerBuilder.generateName();
+    CountDownLatch rpcReceived = new CountDownLatch(1);
+    AtomicReference<StreamObserver<RunAggregationQueryResponse>> heldObserver =
+        new AtomicReference<>();
+    Server server =
+        InProcessServerBuilder.forName(serverName)
+            .addService(
+                new FirestoreGrpc.FirestoreImplBase() {
+                  @Override
+                  public void runAggregationQuery(
+                      RunAggregationQueryRequest request,
+                      StreamObserver<RunAggregationQueryResponse> responseObserver) {
+                    heldObserver.set(responseObserver);
+                    rpcReceived.countDown();
+                  }
+                })
+            .build()
+            .start();
+    GrpcFirestoreRpc rpc = null;
+    try {
+      rpc = new GrpcFirestoreRpc(createInProcessOptions(serverName, null, spyFactory));
+      CountDownLatch rpcFinished = new CountDownLatch(1);
+      AtomicReference<Throwable> receivedError = new AtomicReference<>();
+      rpc.runAggregationQueryCallable()
+          .call(
+              RunAggregationQueryRequest.getDefaultInstance(),
+              completionObserver(rpcFinished, receivedError));
+
+      assertThat(rpcReceived.await(5, TimeUnit.SECONDS)).isTrue();
+
+      rpc.shutdown();
+      assertThat(releaseCount.get()).isEqualTo(1);
+      assertThat(rpcFinished.await(50, TimeUnit.MILLISECONDS)).isFalse();
+
+      rpc.shutdownNow();
+      assertThat(rpcFinished.await(5, TimeUnit.SECONDS)).isTrue();
+      assertThat(receivedError.get()).isNotNull();
+      assertThat(releaseCount.get()).isEqualTo(1);
+
+      rpc.shutdownNow();
+      rpc.shutdown();
+      rpc.close();
+      assertThat(releaseCount.get()).isEqualTo(1);
+    } finally {
+      if (rpc != null) {
+        rpc.shutdownNow();
+      }
+      server.shutdownNow();
+      server.awaitTermination(5, TimeUnit.SECONDS);
+      backingExecutor.shutdownNow();
+    }
+  }
+
+  @Test
+  public void shutdownNowIsIdempotentAndReleasesExecutorOnce() throws Exception {
+    assumeNoEmulatorHostEnv();
+    ScheduledExecutorService backingExecutor = Executors.newSingleThreadScheduledExecutor();
+    AtomicInteger releaseCount = new AtomicInteger();
+    ExecutorFactory<ScheduledExecutorService> spyFactory =
+        createSpyExecutorFactory(backingExecutor, releaseCount);
+    FirestoreOptions options =
+        FirestoreOptions.newBuilder()
+            .setProjectId(PROJECT_ID)
+            .setCredentials(new FakeUniverseCredentials(CUSTOM_UNIVERSE_DOMAIN))
+            .setUniverseDomain(CUSTOM_UNIVERSE_DOMAIN)
+            .setTransportOptions(
+                GrpcTransportOptions.newBuilder().setExecutorFactory(spyFactory).build())
+            .build();
+    GrpcFirestoreRpc rpc = null;
+    int threadCount = 8;
+    CountDownLatch ready = new CountDownLatch(threadCount);
+    CountDownLatch start = new CountDownLatch(1);
+    CountDownLatch done = new CountDownLatch(threadCount);
+    AtomicReference<Throwable> threadError = new AtomicReference<>();
+    Thread[] threads = new Thread[threadCount];
+    try {
+      final GrpcFirestoreRpc rpcInstance = new GrpcFirestoreRpc(options);
+      rpc = rpcInstance;
+      for (int i = 0; i < threadCount; i++) {
+        final boolean forceShutdown = (i % 2 == 0);
+        threads[i] =
+            new Thread(
+                () -> {
+                  ready.countDown();
+                  try {
+                    if (!start.await(5, TimeUnit.SECONDS)) {
+                      threadError.compareAndSet(
+                          null, new AssertionError("Timed out waiting for start barrier"));
+                      return;
+                    }
+                    if (forceShutdown) {
+                      rpcInstance.shutdownNow();
+                    } else {
+                      rpcInstance.shutdown();
+                    }
+                  } catch (Throwable t) {
+                    threadError.compareAndSet(null, t);
+                  } finally {
+                    done.countDown();
+                  }
+                });
+        threads[i].start();
+      }
+
+      assertThat(ready.await(5, TimeUnit.SECONDS)).isTrue();
+      start.countDown();
+      assertThat(done.await(5, TimeUnit.SECONDS)).isTrue();
+      assertThat(threadError.get()).isNull();
+      assertThat(releaseCount.get()).isEqualTo(1);
+
+      rpcInstance.shutdown();
+      rpcInstance.shutdownNow();
+      rpcInstance.close();
+      assertThat(releaseCount.get()).isEqualTo(1);
+    } finally {
+      start.countDown();
+      for (Thread thread : threads) {
+        if (thread != null) {
+          thread.join(5_000);
+        }
+      }
+      if (rpc != null) {
+        rpc.shutdownNow();
+      }
+      backingExecutor.shutdownNow();
+    }
+  }
+
+  @Test
+  public void closeThenShutdownNowEscalatesForceShutdownAndReleasesExecutorOnce() throws Exception {
+    assumeNoEmulatorHostEnv();
+    ScheduledExecutorService backingExecutor = Executors.newSingleThreadScheduledExecutor();
+    AtomicInteger releaseCount = new AtomicInteger();
+    ExecutorFactory<ScheduledExecutorService> spyFactory =
+        createSpyExecutorFactory(backingExecutor, releaseCount);
+    String serverName = InProcessServerBuilder.generateName();
+    CountDownLatch rpcReceived = new CountDownLatch(1);
+    AtomicReference<StreamObserver<RunAggregationQueryResponse>> heldObserver =
+        new AtomicReference<>();
+    Server server =
+        InProcessServerBuilder.forName(serverName)
+            .addService(
+                new FirestoreGrpc.FirestoreImplBase() {
+                  @Override
+                  public void runAggregationQuery(
+                      RunAggregationQueryRequest request,
+                      StreamObserver<RunAggregationQueryResponse> responseObserver) {
+                    heldObserver.set(responseObserver);
+                    rpcReceived.countDown();
+                  }
+                })
+            .build()
+            .start();
+    GrpcFirestoreRpc rpc = null;
+    Thread closeThread = null;
+    try {
+      final GrpcFirestoreRpc rpcInstance =
+          new GrpcFirestoreRpc(createInProcessOptions(serverName, null, spyFactory));
+      rpc = rpcInstance;
+      CountDownLatch rpcFinished = new CountDownLatch(1);
+      AtomicReference<Throwable> receivedError = new AtomicReference<>();
+      rpcInstance
+          .runAggregationQueryCallable()
+          .call(
+              RunAggregationQueryRequest.getDefaultInstance(),
+              completionObserver(rpcFinished, receivedError));
+
+      assertThat(rpcReceived.await(5, TimeUnit.SECONDS)).isTrue();
+
+      // GrpcTransportChannel.close() blocks waiting for active RPCs; run close() on another thread
+      // and escalate via shutdownNow() once graceful shutdown has begun.
+      CountDownLatch closeFinished = new CountDownLatch(1);
+      AtomicReference<Throwable> closeError = new AtomicReference<>();
+      closeThread =
+          new Thread(
+              () -> {
+                try {
+                  rpcInstance.close();
+                } catch (Throwable t) {
+                  closeError.set(t);
+                } finally {
+                  closeFinished.countDown();
+                }
+              });
+      closeThread.start();
+
+      long shutdownDeadlineNanos = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
+      while (!rpcInstance.getClientContext().getTransportChannel().isShutdown()
+          && System.nanoTime() < shutdownDeadlineNanos) {
+        Thread.sleep(1);
+      }
+      assertThat(rpcInstance.getClientContext().getTransportChannel().isShutdown()).isTrue();
+      assertThat(closeFinished.await(50, TimeUnit.MILLISECONDS)).isFalse();
+      assertThat(rpcFinished.getCount()).isEqualTo(1);
+
+      rpcInstance.shutdownNow();
+      assertThat(rpcFinished.await(5, TimeUnit.SECONDS)).isTrue();
+      assertThat(receivedError.get()).isNotNull();
+      assertThat(closeFinished.await(5, TimeUnit.SECONDS)).isTrue();
+      assertThat(closeError.get()).isNull();
+      assertThat(releaseCount.get()).isEqualTo(1);
+
+      rpcInstance.shutdownNow();
+      rpcInstance.shutdown();
+      rpcInstance.close();
+      assertThat(releaseCount.get()).isEqualTo(1);
+    } finally {
+      try {
+        try {
+          if (rpc != null) {
+            rpc.shutdownNow();
+          }
+        } finally {
+          server.shutdownNow();
+          try {
+            if (closeThread != null) {
+              closeThread.join(5_000);
+            }
+            if (rpc != null) {
+              awaitBackgroundResourcesTerminated(rpc);
+            }
+          } finally {
+            server.awaitTermination(5, TimeUnit.SECONDS);
+          }
+        }
+      } finally {
+        backingExecutor.shutdownNow();
+      }
+    }
+  }
+
+  @Test
+  public void shutdownNowIsolatesPhase1ExceptionsAndCompletesPhase2AndRelease() {
+    ScheduledExecutorService backingExecutor = Executors.newSingleThreadScheduledExecutor();
+    ScheduledExecutorService bgExecutor = Executors.newSingleThreadScheduledExecutor();
+    AtomicInteger releaseCount = new AtomicInteger();
+    ExecutorFactory<ScheduledExecutorService> spyFactory =
+        createSpyExecutorFactory(backingExecutor, releaseCount);
+    List<String> callLog = new ArrayList<>();
+    RuntimeException phase1Failure = new RuntimeException("phase1-failure");
+    RuntimeException stubFailure = new RuntimeException("stub-failure");
+    BackgroundResource failingPhase1Resource =
+        new RecordingBackgroundResource("phase1", callLog).onShutdownNowThrow(phase1Failure);
+    ExecutorAsBackgroundResource executorResource =
+        new RecordingExecutorAsBackgroundResource("executor", callLog, bgExecutor);
+    FirestoreStub firestoreStub =
+        new RecordingFirestoreStub("stub", callLog).onShutdownNowThrow(stubFailure);
+    TransportChannel transportChannel = new RecordingTransportChannel("transport", callLog);
+
+    ClientContext clientContext =
+        ClientContext.newBuilder()
+            .setExecutor(backingExecutor)
+            .setDefaultCallContext(GrpcCallContext.createDefault())
+            .setBackgroundResources(
+                Arrays.asList(transportChannel, failingPhase1Resource, executorResource))
+            .build();
+    GrpcFirestoreRpc rpc =
+        new GrpcFirestoreRpc(firestoreStub, backingExecutor, spyFactory, clientContext);
+
+    try {
+      RuntimeException thrown = assertThrows(RuntimeException.class, rpc::shutdownNow);
+      assertThat(thrown).isSameInstanceAs(phase1Failure);
+      assertThat(thrown).hasMessageThat().isEqualTo("phase1-failure");
+      assertThat(thrown.getSuppressed()).asList().containsExactly(stubFailure);
+
+      assertThat(callLog)
+          .containsExactly(
+              "phase1.shutdownNow",
+              "executor.shutdown",
+              "stub.shutdownNow",
+              "transport.shutdownNow")
+          .inOrder();
+      assertThat(bgExecutor.isShutdown()).isTrue();
+      assertThat(releaseCount.get()).isEqualTo(1);
+    } finally {
+      bgExecutor.shutdownNow();
+      backingExecutor.shutdownNow();
+    }
+  }
+
+  @Test
+  public void shutdownIsolatesResourceFailuresAndReleasesExecutorOnce() {
+    ScheduledExecutorService backingExecutor = Executors.newSingleThreadScheduledExecutor();
+    AtomicInteger releaseCount = new AtomicInteger();
+    RuntimeException releaseFailure = new RuntimeException("release-failure");
+    ExecutorFactory<ScheduledExecutorService> failingReleaseFactory =
+        new ExecutorFactory<ScheduledExecutorService>() {
+          @Override
+          public ScheduledExecutorService get() {
+            return backingExecutor;
+          }
+
+          @Override
+          public void release(ScheduledExecutorService executor) {
+            releaseCount.incrementAndGet();
+            throw releaseFailure;
+          }
+        };
+    List<String> callLog = new ArrayList<>();
+    RuntimeException stubFailure = new RuntimeException("stub-shutdown-failure");
+    RuntimeException resourceFailure = new RuntimeException("resource-shutdown-failure");
+    FirestoreStub firestoreStub =
+        new RecordingFirestoreStub("stub", callLog).onShutdownThrow(stubFailure);
+    BackgroundResource failingResource =
+        new RecordingBackgroundResource("failing", callLog).onShutdownThrow(resourceFailure);
+    BackgroundResource healthyResource = new RecordingBackgroundResource("healthy", callLog);
+
+    ClientContext clientContext =
+        ClientContext.newBuilder()
+            .setExecutor(backingExecutor)
+            .setDefaultCallContext(GrpcCallContext.createDefault())
+            .setBackgroundResources(Arrays.asList(failingResource, healthyResource))
+            .build();
+    GrpcFirestoreRpc rpc =
+        new GrpcFirestoreRpc(firestoreStub, backingExecutor, failingReleaseFactory, clientContext);
+
+    try {
+      RuntimeException thrown = assertThrows(RuntimeException.class, rpc::shutdown);
+      assertThat(thrown).isSameInstanceAs(stubFailure);
+      assertThat(thrown.getSuppressed())
+          .asList()
+          .containsExactly(resourceFailure, releaseFailure)
+          .inOrder();
+
+      assertThat(callLog)
+          .containsExactly("stub.shutdown", "failing.shutdown", "healthy.shutdown")
+          .inOrder();
+      assertThat(releaseCount.get()).isEqualTo(1);
+
+      rpc.shutdown();
+      assertThat(releaseCount.get()).isEqualTo(1);
+    } finally {
+      backingExecutor.shutdownNow();
+    }
+  }
+
+  @Test
+  public void closeIsolatesResourceFailuresAndReleasesExecutorOnce() {
+    ScheduledExecutorService backingExecutor = Executors.newSingleThreadScheduledExecutor();
+    AtomicInteger releaseCount = new AtomicInteger();
+    ExecutorFactory<ScheduledExecutorService> spyFactory =
+        createSpyExecutorFactory(backingExecutor, releaseCount);
+    List<String> callLog = new ArrayList<>();
+    RuntimeException stubFailure = new RuntimeException("stub-close-failure");
+    IOException resourceFailure = new IOException("resource-close-failure");
+    RuntimeException awaitFailure = new RuntimeException("await-failure");
+    FirestoreStub firestoreStub =
+        new RecordingFirestoreStub("stub", callLog).onCloseThrow(stubFailure);
+    BackgroundResource failingResource =
+        new RecordingBackgroundResource("failing", callLog)
+            .onCloseThrow(resourceFailure)
+            .onAwaitThrow(awaitFailure);
+    BackgroundResource healthyResource = new RecordingBackgroundResource("healthy", callLog);
+
+    ClientContext clientContext =
+        ClientContext.newBuilder()
+            .setExecutor(backingExecutor)
+            .setDefaultCallContext(GrpcCallContext.createDefault())
+            .setBackgroundResources(Arrays.asList(failingResource, healthyResource))
+            .build();
+    GrpcFirestoreRpc rpc =
+        new GrpcFirestoreRpc(firestoreStub, backingExecutor, spyFactory, clientContext);
+
+    try {
+      RuntimeException thrown = assertThrows(RuntimeException.class, rpc::close);
+      assertThat(thrown).isSameInstanceAs(stubFailure);
+      assertThat(thrown.getSuppressed())
+          .asList()
+          .containsExactly(resourceFailure, awaitFailure)
+          .inOrder();
+
+      assertThat(callLog)
+          .containsExactly(
+              "stub.close",
+              "failing.close",
+              "healthy.close",
+              "failing.awaitTermination",
+              "healthy.awaitTermination")
+          .inOrder();
+      assertThat(releaseCount.get()).isEqualTo(1);
+    } finally {
+      backingExecutor.shutdownNow();
+    }
+  }
+
+  @Test
+  public void closeRestoresInterruptStatusWhenInterruptedAfterPriorFailure() {
+    ScheduledExecutorService backingExecutor = Executors.newSingleThreadScheduledExecutor();
+    AtomicInteger releaseCount = new AtomicInteger();
+    ExecutorFactory<ScheduledExecutorService> spyFactory =
+        createSpyExecutorFactory(backingExecutor, releaseCount);
+    List<String> callLog = new ArrayList<>();
+    IOException closeFailure = new IOException("resource-close-failure");
+    InterruptedException interrupted = new InterruptedException("await-interrupted");
+    FirestoreStub firestoreStub = new RecordingFirestoreStub("stub", callLog);
+    BackgroundResource failingResource =
+        new RecordingBackgroundResource("failing", callLog)
+            .onCloseThrow(closeFailure)
+            .onAwaitThrow(interrupted);
+    BackgroundResource secondResource = new RecordingBackgroundResource("second", callLog);
+
+    ClientContext clientContext =
+        ClientContext.newBuilder()
+            .setExecutor(backingExecutor)
+            .setDefaultCallContext(GrpcCallContext.createDefault())
+            .setBackgroundResources(Arrays.asList(failingResource, secondResource))
+            .build();
+    GrpcFirestoreRpc rpc =
+        new GrpcFirestoreRpc(firestoreStub, backingExecutor, spyFactory, clientContext);
+
+    try {
+      IOException thrown = assertThrows(IOException.class, rpc::close);
+      assertThat(thrown).isSameInstanceAs(closeFailure);
+      assertThat(thrown.getSuppressed()).asList().containsExactly(interrupted);
+      assertThat(Thread.interrupted()).isTrue();
+      assertThat(callLog)
+          .containsExactly(
+              "stub.close", "failing.close", "second.close", "failing.awaitTermination")
+          .inOrder();
+      assertThat(releaseCount.get()).isEqualTo(1);
+    } finally {
+      Thread.interrupted();
+      backingExecutor.shutdownNow();
+    }
+  }
+
+  @Test
+  public void closeRestoresInterruptStatusWhenResourceCloseThrowsInterruptedAfterPriorFailure() {
+    ScheduledExecutorService backingExecutor = Executors.newSingleThreadScheduledExecutor();
+    AtomicInteger releaseCount = new AtomicInteger();
+    ExecutorFactory<ScheduledExecutorService> spyFactory =
+        createSpyExecutorFactory(backingExecutor, releaseCount);
+    List<String> callLog = new ArrayList<>();
+    RuntimeException stubFailure = new RuntimeException("stub-close-failure");
+    InterruptedException interrupted = new InterruptedException("resource-close-interrupted");
+    FirestoreStub firestoreStub =
+        new RecordingFirestoreStub("stub", callLog).onCloseThrow(stubFailure);
+    BackgroundResource failingResource =
+        new RecordingBackgroundResource("failing", callLog).onCloseThrow(interrupted);
+
+    ClientContext clientContext =
+        ClientContext.newBuilder()
+            .setExecutor(backingExecutor)
+            .setDefaultCallContext(GrpcCallContext.createDefault())
+            .setBackgroundResources(Collections.singletonList(failingResource))
+            .build();
+    GrpcFirestoreRpc rpc =
+        new GrpcFirestoreRpc(firestoreStub, backingExecutor, spyFactory, clientContext);
+
+    try {
+      RuntimeException thrown = assertThrows(RuntimeException.class, rpc::close);
+      assertThat(thrown).isSameInstanceAs(stubFailure);
+      assertThat(thrown.getSuppressed()).asList().containsExactly(interrupted);
+      assertThat(Thread.interrupted()).isTrue();
+      assertThat(callLog)
+          .containsExactly("stub.close", "failing.close", "failing.awaitTermination")
+          .inOrder();
+      assertThat(releaseCount.get()).isEqualTo(1);
+    } finally {
+      Thread.interrupted();
+      backingExecutor.shutdownNow();
+    }
+  }
+
+  private static void awaitBackgroundResourcesTerminated(GrpcFirestoreRpc rpc)
+      throws InterruptedException {
+    for (BackgroundResource resource : rpc.getClientContext().getBackgroundResources()) {
+      resource.awaitTermination(5, TimeUnit.SECONDS);
+    }
+  }
+
+  private static FirestoreOptions createInProcessOptions(
+      String serverName,
+      RetrySettings retrySettings,
+      ExecutorFactory<ScheduledExecutorService> executorFactory) {
+    InstantiatingGrpcChannelProvider channelProvider =
+        FirestoreSettings.defaultGrpcTransportProviderBuilder()
+            .setChannelConfigurator(ignored -> InProcessChannelBuilder.forName(serverName))
+            .build();
+    FirestoreOptions.Builder builder =
+        FirestoreOptions.newBuilder()
+            .setProjectId(PROJECT_ID)
+            .setCredentials(new FakeUniverseCredentials(CUSTOM_UNIVERSE_DOMAIN))
+            .setUniverseDomain(CUSTOM_UNIVERSE_DOMAIN)
+            .setChannelProvider(channelProvider);
+    if (retrySettings != null) {
+      builder.setRetrySettings(retrySettings);
+    }
+    if (executorFactory != null) {
+      builder.setTransportOptions(
+          GrpcTransportOptions.newBuilder().setExecutorFactory(executorFactory).build());
+    }
+    return builder.build();
+  }
+
+  private static ExecutorFactory<ScheduledExecutorService> createSpyExecutorFactory(
+      ScheduledExecutorService backingExecutor, AtomicInteger releaseCount) {
+    return new ExecutorFactory<ScheduledExecutorService>() {
+      @Override
+      public ScheduledExecutorService get() {
+        return backingExecutor;
+      }
+
+      @Override
+      public void release(ScheduledExecutorService executor) {
+        releaseCount.incrementAndGet();
+      }
+    };
+  }
+
+  private static ResponseObserver<RunAggregationQueryResponse> completionObserver(
+      CountDownLatch finished, AtomicReference<Throwable> receivedError) {
+    return new ResponseObserver<RunAggregationQueryResponse>() {
+      @Override
+      public void onStart(StreamController controller) {}
+
+      @Override
+      public void onResponse(RunAggregationQueryResponse response) {}
+
+      @Override
+      public void onError(Throwable t) {
+        receivedError.set(t);
+        finished.countDown();
+      }
+
+      @Override
+      public void onComplete() {
+        finished.countDown();
+      }
+    };
+  }
+
   /** Minimal Credentials implementation with a configurable universe domain for unit testing. */
   private static final class FakeUniverseCredentials extends Credentials {
     private final String universeDomain;
@@ -750,6 +1452,215 @@ public class GrpcFirestoreRpcTest {
     @Override
     public String getUniverseDomain() {
       return universeDomain;
+    }
+  }
+
+  private static class RecordingBackgroundResource implements BackgroundResource {
+    private final String name;
+    private final List<String> callLog;
+    @Nullable private RuntimeException shutdownFailure;
+    @Nullable private RuntimeException shutdownNowFailure;
+    @Nullable private Exception closeFailure;
+    @Nullable private Exception awaitFailure;
+    private boolean shutdown;
+
+    RecordingBackgroundResource(String name, List<String> callLog) {
+      this.name = name;
+      this.callLog = callLog;
+    }
+
+    RecordingBackgroundResource onShutdownThrow(RuntimeException failure) {
+      this.shutdownFailure = failure;
+      return this;
+    }
+
+    RecordingBackgroundResource onShutdownNowThrow(RuntimeException failure) {
+      this.shutdownNowFailure = failure;
+      return this;
+    }
+
+    RecordingBackgroundResource onCloseThrow(Exception failure) {
+      this.closeFailure = failure;
+      return this;
+    }
+
+    RecordingBackgroundResource onAwaitThrow(InterruptedException failure) {
+      this.awaitFailure = failure;
+      return this;
+    }
+
+    RecordingBackgroundResource onAwaitThrow(RuntimeException failure) {
+      this.awaitFailure = failure;
+      return this;
+    }
+
+    @Override
+    public void shutdown() {
+      callLog.add(name + ".shutdown");
+      shutdown = true;
+      if (shutdownFailure != null) {
+        throw shutdownFailure;
+      }
+    }
+
+    @Override
+    public boolean isShutdown() {
+      return shutdown;
+    }
+
+    @Override
+    public boolean isTerminated() {
+      return shutdown;
+    }
+
+    @Override
+    public void shutdownNow() {
+      callLog.add(name + ".shutdownNow");
+      shutdown = true;
+      if (shutdownNowFailure != null) {
+        throw shutdownNowFailure;
+      }
+    }
+
+    @Override
+    public boolean awaitTermination(long duration, TimeUnit unit) throws InterruptedException {
+      callLog.add(name + ".awaitTermination");
+      if (awaitFailure instanceof InterruptedException) {
+        throw (InterruptedException) awaitFailure;
+      }
+      if (awaitFailure instanceof RuntimeException) {
+        throw (RuntimeException) awaitFailure;
+      }
+      return true;
+    }
+
+    @Override
+    public void close() throws Exception {
+      callLog.add(name + ".close");
+      shutdown = true;
+      if (closeFailure != null) {
+        throw closeFailure;
+      }
+    }
+  }
+
+  private static final class RecordingTransportChannel extends RecordingBackgroundResource
+      implements TransportChannel {
+    RecordingTransportChannel(String name, List<String> callLog) {
+      super(name, callLog);
+    }
+
+    @Override
+    public String getTransportName() {
+      return "recording";
+    }
+
+    @Override
+    public ApiCallContext getEmptyCallContext() {
+      return GrpcCallContext.createDefault();
+    }
+  }
+
+  private static final class RecordingExecutorAsBackgroundResource
+      extends ExecutorAsBackgroundResource {
+    private final String name;
+    private final List<String> callLog;
+
+    RecordingExecutorAsBackgroundResource(
+        String name, List<String> callLog, ExecutorService executor) {
+      super(executor);
+      this.name = name;
+      this.callLog = callLog;
+    }
+
+    @Override
+    public void shutdown() {
+      callLog.add(name + ".shutdown");
+      super.shutdown();
+    }
+
+    @Override
+    public void shutdownNow() {
+      callLog.add(name + ".shutdownNow");
+      super.shutdownNow();
+    }
+
+    @Override
+    public void close() throws Exception {
+      callLog.add(name + ".close");
+      super.close();
+    }
+  }
+
+  private static final class RecordingFirestoreStub extends FirestoreStub {
+    private final String name;
+    private final List<String> callLog;
+    @Nullable private RuntimeException shutdownFailure;
+    @Nullable private RuntimeException shutdownNowFailure;
+    @Nullable private RuntimeException closeFailure;
+    private boolean shutdown;
+
+    RecordingFirestoreStub(String name, List<String> callLog) {
+      this.name = name;
+      this.callLog = callLog;
+    }
+
+    RecordingFirestoreStub onShutdownThrow(RuntimeException failure) {
+      this.shutdownFailure = failure;
+      return this;
+    }
+
+    RecordingFirestoreStub onShutdownNowThrow(RuntimeException failure) {
+      this.shutdownNowFailure = failure;
+      return this;
+    }
+
+    RecordingFirestoreStub onCloseThrow(RuntimeException failure) {
+      this.closeFailure = failure;
+      return this;
+    }
+
+    @Override
+    public void shutdown() {
+      callLog.add(name + ".shutdown");
+      shutdown = true;
+      if (shutdownFailure != null) {
+        throw shutdownFailure;
+      }
+    }
+
+    @Override
+    public boolean isShutdown() {
+      return shutdown;
+    }
+
+    @Override
+    public boolean isTerminated() {
+      return shutdown;
+    }
+
+    @Override
+    public void shutdownNow() {
+      callLog.add(name + ".shutdownNow");
+      shutdown = true;
+      if (shutdownNowFailure != null) {
+        throw shutdownNowFailure;
+      }
+    }
+
+    @Override
+    public boolean awaitTermination(long duration, TimeUnit unit) {
+      callLog.add(name + ".awaitTermination");
+      return true;
+    }
+
+    @Override
+    public void close() {
+      callLog.add(name + ".close");
+      shutdown = true;
+      if (closeFailure != null) {
+        throw closeFailure;
+      }
     }
   }
 

@@ -29,6 +29,8 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.*;
 
 import com.google.api.gax.grpc.GrpcStatusCode;
@@ -62,12 +64,19 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
 import java.util.concurrent.LinkedBlockingDeque;
+import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import org.junit.After;
@@ -161,7 +170,8 @@ public class WatchTest {
     lastSnapshot = null;
 
     lenient().doReturn(immediateExecutor).when(firestoreRpc).getExecutor();
-    doAnswer(newRequestObserver())
+    lenient()
+        .doAnswer(newRequestObserver())
         .when(firestoreMock)
         .streamRequest(
             streamObserverCapture.capture(), ArgumentMatchers.<BidiStreamingCallable>any());
@@ -824,6 +834,394 @@ public class WatchTest {
     assertEquals(currentSnapshot, thirdSnapshot);
   }
 
+  @Test
+  public void doesNotReopenOnRetryableErrorWhenFirestoreClosed() throws Exception {
+    doAnswer(
+            invocationOnMock ->
+                new ClientStream<ListenRequest>() {
+                  @Override
+                  public void send(ListenRequest listenRequest) {
+                    requests.add(listenRequest);
+                  }
+
+                  @Override
+                  public void closeSendWithError(Throwable throwable) {}
+
+                  @Override
+                  public void closeSend() {
+                    closes.release();
+                    throw new IllegalStateException("call is closed");
+                  }
+
+                  @Override
+                  public boolean isSendReady() {
+                    return true;
+                  }
+                })
+        .when(firestoreMock)
+        .streamRequest(
+            streamObserverCapture.capture(), ArgumentMatchers.<BidiStreamingCallable>any());
+
+    addQueryListener();
+
+    awaitAddTarget();
+    send(addTarget());
+    send(current());
+    send(snapshot());
+    awaitQuerySnapshot();
+
+    firestoreMock.shutdownNow();
+    destroy(Code.UNAVAILABLE);
+
+    awaitClose();
+    awaitException(Code.UNAVAILABLE);
+    immediateExecutor.schedule(() -> {}, 0, TimeUnit.MILLISECONDS).get();
+    assertTrue(requests.isEmpty());
+    verify(firestoreMock, times(1))
+        .streamRequest(
+            ArgumentMatchers.<BidiStreamObserver<ListenRequest, ListenResponse>>any(),
+            ArgumentMatchers.<BidiStreamingCallable<ListenRequest, ListenResponse>>any());
+  }
+
+  @Test
+  public void doesNotReopenOnCompleteWhenFirestoreClosed() throws Exception {
+    addQueryListener();
+
+    awaitAddTarget();
+    send(addTarget());
+    send(current());
+    send(snapshot());
+    awaitQuerySnapshot();
+
+    firestoreMock.shutdownNow();
+    close();
+
+    awaitClose();
+    awaitException(Code.UNKNOWN);
+    immediateExecutor.schedule(() -> {}, 0, TimeUnit.MILLISECONDS).get();
+    assertTrue(requests.isEmpty());
+    verify(firestoreMock, times(1))
+        .streamRequest(
+            ArgumentMatchers.<BidiStreamObserver<ListenRequest, ListenResponse>>any(),
+            ArgumentMatchers.<BidiStreamingCallable<ListenRequest, ListenResponse>>any());
+  }
+
+  @Test
+  public void deliversErrorWhenScheduleRejectedOnInit() throws InterruptedException {
+    ScheduledExecutorService shutdownExecutor = Executors.newSingleThreadScheduledExecutor();
+    shutdownExecutor.shutdownNow();
+    doReturn(shutdownExecutor).when(firestoreRpc).getExecutor();
+
+    addQueryListener();
+
+    FirestoreException exception = exceptions.take();
+    assertEquals(Code.UNKNOWN, exception.getStatus().getCode());
+    assertNotNull(exception.getCause());
+    assertTrue(exception.getCause().getCause() instanceof RejectedExecutionException);
+  }
+
+  @Test
+  public void deliversErrorInlineOutsideWatchLockWhenCallbackExecutorRejects()
+      throws InterruptedException {
+    Executor rejectingExecutor =
+        command -> {
+          throw new RejectedExecutionException("callback executor shut down");
+        };
+    Thread testThread = Thread.currentThread();
+    AtomicReference<Thread> callbackThread = new AtomicReference<>();
+    AtomicBoolean removeCompletedWithoutDeadlock = new AtomicBoolean(false);
+    AtomicReference<Throwable> callbackFailure = new AtomicReference<>();
+
+    listenerRegistration =
+        firestoreMock
+            .collection("coll")
+            .addSnapshotListener(
+                rejectingExecutor,
+                (value, error) -> {
+                  if (error != null) {
+                    callbackThread.set(Thread.currentThread());
+                    exceptions.add(error);
+                    try {
+                      listenerRegistration.remove();
+                      immediateExecutor.submit(() -> {}).get(500, TimeUnit.MILLISECONDS);
+                      removeCompletedWithoutDeadlock.set(true);
+                    } catch (Throwable t) {
+                      callbackFailure.set(t);
+                    }
+                  } else {
+                    querySnapshots.add(value);
+                  }
+                });
+
+    awaitAddTarget();
+    destroy(Code.PERMISSION_DENIED);
+
+    awaitClose();
+    awaitException(Code.PERMISSION_DENIED);
+    assertNull(callbackFailure.get());
+    assertEquals(testThread, callbackThread.get());
+    assertTrue(removeCompletedWithoutDeadlock.get());
+  }
+
+  @Test
+  public void removeDoesNotThrowWhenStreamNullOrExecutorRejected() throws InterruptedException {
+    // Part 1: Calling remove() after closeStream (when stream == null) executes closeAction
+    // without throwing NullPointerException.
+    addQueryListener();
+    awaitAddTarget();
+    destroy(Code.PERMISSION_DENIED);
+    awaitClose();
+    awaitException(Code.PERMISSION_DENIED);
+
+    ScheduledExecutorService directExecutor = Mockito.mock(ScheduledExecutorService.class);
+    doAnswer(
+            invocation -> {
+              Runnable action = invocation.getArgument(0);
+              action.run();
+              return null;
+            })
+        .when(directExecutor)
+        .execute(any(Runnable.class));
+    doReturn(directExecutor).when(firestoreRpc).getExecutor();
+
+    listenerRegistration.remove();
+    verify(directExecutor, times(1)).execute(any(Runnable.class));
+    assertFalse(closes.tryAcquire());
+
+    // Part 2: Calling remove() when executor rejects execute() falls back inline and closes the
+    // active stream without throwing RejectedExecutionException.
+    doReturn(immediateExecutor).when(firestoreRpc).getExecutor();
+    addQueryListener();
+    awaitAddTarget();
+
+    ScheduledExecutorService shutdownExecutor = Executors.newSingleThreadScheduledExecutor();
+    shutdownExecutor.shutdownNow();
+    doReturn(shutdownExecutor).when(firestoreRpc).getExecutor();
+
+    listenerRegistration.remove();
+    assertTrue(closes.tryAcquire());
+
+    // Calling remove() again when stream is now null and executor rejects also does not throw.
+    listenerRegistration.remove();
+    assertFalse(closes.tryAcquire());
+  }
+
+  @Test
+  public void doesNotSendRequestWhenStreamFailsSynchronouslyOnOpen() throws InterruptedException {
+    doAnswer(
+            invocationOnMock -> {
+              BidiStreamObserver<ListenRequest, ListenResponse> observer =
+                  invocationOnMock.getArgument(0);
+              observer.onError(new StatusException(io.grpc.Status.PERMISSION_DENIED));
+              return newRequestObserver().answer(invocationOnMock);
+            })
+        .when(firestoreMock)
+        .streamRequest(
+            streamObserverCapture.capture(), ArgumentMatchers.<BidiStreamingCallable>any());
+
+    addQueryListener();
+
+    awaitClose();
+    awaitException(Code.PERMISSION_DENIED);
+    assertTrue(requests.isEmpty());
+  }
+
+  @Test
+  public void synchronousPermanentErrorOnOpenDeliversInlineWithoutHoldingWatchLock()
+      throws Exception {
+    RecordingClientStream deadStream = new RecordingClientStream();
+    AtomicReference<BidiStreamObserver<ListenRequest, ListenResponse>> observerRef =
+        new AtomicReference<>();
+    doAnswer(
+            invocationOnMock -> {
+              BidiStreamObserver<ListenRequest, ListenResponse> observer =
+                  invocationOnMock.getArgument(0);
+              observerRef.set(observer);
+              observer.onError(new StatusException(io.grpc.Status.PERMISSION_DENIED));
+              return deadStream;
+            })
+        .when(firestoreMock)
+        .streamRequest(
+            streamObserverCapture.capture(), ArgumentMatchers.<BidiStreamingCallable>any());
+
+    Executor rejectingExecutor =
+        command -> {
+          throw new RejectedExecutionException("callback executor shut down");
+        };
+    AtomicReference<ListenerRegistration> regRef = new AtomicReference<>();
+    CountDownLatch registrationSet = new CountDownLatch(1);
+    AtomicBoolean watchLockWasFree = new AtomicBoolean(false);
+    AtomicReference<Throwable> callbackFailure = new AtomicReference<>();
+
+    listenerRegistration =
+        firestoreMock
+            .collection("coll")
+            .addSnapshotListener(
+                rejectingExecutor,
+                (value, error) -> {
+                  if (error != null) {
+                    try {
+                      assertTrue(registrationSet.await(500, TimeUnit.MILLISECONDS));
+                      CountDownLatch watchLockFree = new CountDownLatch(1);
+                      Thread helper =
+                          new Thread(
+                              () -> {
+                                observerRef.get().onComplete();
+                                watchLockFree.countDown();
+                              });
+                      helper.start();
+                      boolean lockFree = watchLockFree.await(500, TimeUnit.MILLISECONDS);
+                      if (lockFree) {
+                        helper.join(500);
+                      }
+                      watchLockWasFree.set(lockFree);
+                      regRef.get().remove();
+                    } catch (Throwable t) {
+                      callbackFailure.set(t);
+                    } finally {
+                      exceptions.add(error);
+                    }
+                  } else {
+                    querySnapshots.add(value);
+                  }
+                });
+    regRef.set(listenerRegistration);
+    registrationSet.countDown();
+
+    awaitException(Code.PERMISSION_DENIED);
+    immediateExecutor.submit(() -> {}).get(500, TimeUnit.MILLISECONDS);
+
+    assertNull(callbackFailure.get());
+    assertTrue(watchLockWasFree.get());
+    assertEquals(1, deadStream.closeSendCount.get());
+    assertEquals(0, deadStream.sendCount.get());
+  }
+
+  @Test
+  public void synchronousRetryableErrorOnOpenRetriesAndSucceeds() throws InterruptedException {
+    RecordingClientStream deadStream1 = new RecordingClientStream();
+    AtomicInteger attempts = new AtomicInteger(0);
+    doAnswer(
+            invocationOnMock -> {
+              if (attempts.incrementAndGet() == 1) {
+                BidiStreamObserver<ListenRequest, ListenResponse> observer =
+                    invocationOnMock.getArgument(0);
+                observer.onError(new StatusException(io.grpc.Status.UNAVAILABLE));
+                return deadStream1;
+              }
+              return newRequestObserver().answer(invocationOnMock);
+            })
+        .when(firestoreMock)
+        .streamRequest(
+            streamObserverCapture.capture(), ArgumentMatchers.<BidiStreamingCallable>any());
+
+    addDocumentListener();
+
+    awaitAddTarget();
+    assertEquals(1, deadStream1.closeSendCount.get());
+    assertEquals(0, deadStream1.sendCount.get());
+    assertEquals(2, attempts.get());
+
+    send(addTarget());
+    send(current());
+    send(snapshot());
+
+    awaitDocumentSnapshot();
+  }
+
+  @Test
+  public void removeCancelsPendingDelayedRetryFuture() throws InterruptedException {
+    AtomicInteger scheduleCalls = new AtomicInteger(0);
+    AtomicReference<ScheduledFuture<?>> retryFuture = new AtomicReference<>();
+    CountDownLatch retryScheduled = new CountDownLatch(1);
+    ScheduledThreadPoolExecutor testExecutor =
+        new ScheduledThreadPoolExecutor(1) {
+          @Override
+          public void execute(Runnable command) {
+            super.schedule(command, 0, TimeUnit.NANOSECONDS);
+          }
+
+          @Override
+          @Nonnull
+          public ScheduledFuture<?> schedule(Runnable command, long delay, TimeUnit unit) {
+            if (scheduleCalls.incrementAndGet() == 2) {
+              ScheduledFuture<?> future = super.schedule(command, 60, TimeUnit.SECONDS);
+              retryFuture.set(future);
+              retryScheduled.countDown();
+              return future;
+            }
+            return super.schedule(command, 0, TimeUnit.MILLISECONDS);
+          }
+        };
+    doReturn(testExecutor).when(firestoreRpc).getExecutor();
+
+    try {
+      addDocumentListener();
+      awaitAddTarget();
+
+      destroy(Code.UNAVAILABLE);
+      awaitClose();
+      assertTrue(retryScheduled.await(500, TimeUnit.MILLISECONDS));
+
+      ScheduledFuture<?> capturedFuture = retryFuture.get();
+      assertNotNull(capturedFuture);
+      assertFalse(capturedFuture.isCancelled());
+
+      listenerRegistration.remove();
+
+      CountDownLatch closeCompleted = new CountDownLatch(1);
+      testExecutor.execute(closeCompleted::countDown);
+      assertTrue(closeCompleted.await(500, TimeUnit.MILLISECONDS));
+
+      assertTrue(capturedFuture.isCancelled());
+    } finally {
+      testExecutor.shutdownNow();
+    }
+  }
+
+  @Test
+  public void deliversErrorWhenFilterMismatchScheduleRejected() throws InterruptedException {
+    AtomicInteger scheduleCalls = new AtomicInteger(0);
+    ScheduledThreadPoolExecutor testExecutor =
+        new ScheduledThreadPoolExecutor(1) {
+          @Override
+          public void execute(Runnable command) {
+            super.schedule(command, 0, TimeUnit.NANOSECONDS);
+          }
+
+          @Override
+          @Nonnull
+          public ScheduledFuture<?> schedule(Runnable command, long delay, TimeUnit unit) {
+            if (scheduleCalls.incrementAndGet() >= 2) {
+              throw new RejectedExecutionException("executor shut down");
+            }
+            return super.schedule(command, 0, TimeUnit.MILLISECONDS);
+          }
+        };
+    doReturn(testExecutor).when(firestoreRpc).getExecutor();
+
+    try {
+      addQueryListener();
+      awaitAddTarget();
+      send(addTarget());
+      send(doc("coll/doc1", SINGLE_FIELD_PROTO));
+      send(current());
+      send(snapshot());
+
+      awaitQuerySnapshot(new SnapshotDocument(ChangeType.ADDED, "coll/doc1", SINGLE_FIELD_MAP));
+
+      send(filter(999));
+
+      awaitClose();
+      FirestoreException exception = exceptions.take();
+      assertEquals(Code.UNKNOWN, exception.getStatus().getCode());
+      assertNotNull(exception.getCause());
+      assertTrue(exception.getCause().getCause() instanceof RejectedExecutionException);
+    } finally {
+      testExecutor.shutdownNow();
+    }
+  }
+
   private void restartWatch() {
     after();
     before();
@@ -1067,5 +1465,28 @@ public class WatchTest {
             return true;
           }
         };
+  }
+
+  private static final class RecordingClientStream implements ClientStream<ListenRequest> {
+    private final AtomicInteger sendCount = new AtomicInteger(0);
+    private final AtomicInteger closeSendCount = new AtomicInteger(0);
+
+    @Override
+    public void send(ListenRequest request) {
+      sendCount.incrementAndGet();
+    }
+
+    @Override
+    public void closeSendWithError(Throwable t) {}
+
+    @Override
+    public void closeSend() {
+      closeSendCount.incrementAndGet();
+    }
+
+    @Override
+    public boolean isSendReady() {
+      return true;
+    }
   }
 }

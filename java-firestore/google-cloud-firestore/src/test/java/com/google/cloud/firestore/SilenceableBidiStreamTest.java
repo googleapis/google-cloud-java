@@ -177,4 +177,29 @@ public class SilenceableBidiStreamTest {
     Mockito.verify(mockClientStream, Mockito.times(1)).closeSend();
     Mockito.verifyNoMoreInteractions(mockClientStream, mockObserver);
   }
+
+  @Test
+  public void closeSend_ignoresIllegalStateException() {
+    Mockito.doThrow(new IllegalStateException("call is closed")).when(mockClientStream).closeSend();
+    sut.closeSend();
+    assertWithMessage("Expect isSilenced() to remain false after closeSend()")
+        .that(sut.isSilenced())
+        .isFalse();
+    Mockito.verify(mockClientStream, Mockito.times(1)).closeSend();
+    Mockito.verifyNoMoreInteractions(mockClientStream, mockObserver);
+  }
+
+  @Test
+  public void closeSendAndSilence_ignoresIllegalStateExceptionAndSilences() {
+    Mockito.doThrow(new IllegalStateException("call is closed")).when(mockClientStream).closeSend();
+    sut.closeSendAndSilence();
+    assertWithMessage("Expect isSilenced() to be true after closeSendAndSilence()")
+        .that(sut.isSilenced())
+        .isTrue();
+    sut.onResponse("ABC");
+    sut.onError(new Exception("Something bad"));
+    sut.onComplete();
+    Mockito.verify(mockClientStream, Mockito.times(1)).closeSend();
+    Mockito.verifyNoMoreInteractions(mockClientStream, mockObserver);
+  }
 }
