@@ -16,12 +16,34 @@
 
 package com.google.cloud.bigquery;
 
+/**
+ * Error message substrings and regular expression patterns for use with {@link
+ * BigQueryRetryConfig}.
+ *
+ * <p>BigQuery surfaces rate-limit and quota errors with varying phrasing across APIs, job types,
+ * and resource limits (for example, {@code "Exceeded rate limits: ..."}, {@code "Job exceeded rate
+ * limits: ..."}, or messages with variable text between keywords). Use substring constants for
+ * known fixed error prefixes, and use {@link RetryRegExPatterns} when a single pattern is needed to
+ * match multiple error-message variants whose exact wording differs.
+ */
 public class BigQueryErrorMessages {
+  /**
+   * Enabled by default on job creation and query job polling. Matches both transient API-level rate
+   * limits and terminal job-level rate limits.
+   */
   public static final String RATE_LIMIT_EXCEEDED_MSG =
       "Exceeded rate limits:"; // Error Message for RateLimitExceeded Error
+
+  /**
+   * Terminal job-level rate-limit error prefix. Avoid configuring this message on {@link
+   * Job#waitFor(BigQueryRetryConfig, com.google.cloud.RetryOption...)}, because polling a failed
+   * {@link JobId} again returns the same error.
+   */
   public static final String JOB_RATE_LIMIT_EXCEEDED_MSG = "Job exceeded rate limits:";
 
+  /** Regular expression patterns for use with {@link BigQueryRetryConfig.Builder#retryOnRegEx}. */
   public class RetryRegExPatterns {
+    /** Pattern matching rate-limit error messages across lowercase single-line text. */
     public static final String RATE_LIMIT_EXCEEDED_REGEX = ".*exceed.*rate.*limit.*";
   }
 }
