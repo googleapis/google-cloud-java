@@ -144,7 +144,7 @@ public enum ReportExportFormat implements com.google.protobuf.ProtocolMessageEnu
   }
 
   public static com.google.protobuf.Descriptors.EnumDescriptor getDescriptor() {
-    return com.google.cloud.auditmanager.v1.V1mainProto.getDescriptor().getEnumTypes().get(3);
+    return com.google.cloud.auditmanager.v1.V1mainProto.getDescriptor().getEnumTypes().get(5);
   }
 
   private static final ReportExportFormat[] VALUES = values();

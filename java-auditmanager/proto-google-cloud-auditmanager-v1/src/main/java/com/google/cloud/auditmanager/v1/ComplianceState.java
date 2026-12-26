@@ -237,7 +237,7 @@ public enum ComplianceState implements com.google.protobuf.ProtocolMessageEnum {
   }
 
   public static com.google.protobuf.Descriptors.EnumDescriptor getDescriptor() {
-    return com.google.cloud.auditmanager.v1.V1mainProto.getDescriptor().getEnumTypes().get(1);
+    return com.google.cloud.auditmanager.v1.V1mainProto.getDescriptor().getEnumTypes().get(3);
   }
 
   private static final ComplianceState[] VALUES = values();
