@@ -6,14 +6,12 @@ on:
   push:
     branches:
       - main
-  pull_request:
-    types: [opened, synchronize, reopened]
 env:
   BUILD_SUBDIR: sdk-platform-java
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ${{ github.workflow }}-${{ github.run_id }}
+  cancel-in-progress: false
 
 jobs:
   filter:
@@ -21,12 +19,10 @@ jobs:
     timeout-minutes: 90
     permissions:
       contents: read
-      pull-requests: read
     outputs:
       library: ${{ steps.filter.outputs.library }}
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      if: ${{ github.event_name != 'pull_request' }}
       with:
         persist-credentials: false
     - uses: dorny/paths-filter@fbd0ab8f3e69293af611ebaee6363fc25e6d187d # v4.0.1
@@ -38,7 +34,7 @@ jobs:
             - '.github/workflows/sdk-platform-java-sonar.yaml'
   build:
     needs: filter
-    if: needs.filter.outputs.library == 'true' && (github.event.pull_request.head.repo.full_name == github.repository || github.event_name != 'pull_request')
+    if: needs.filter.outputs.library == 'true'
     name: Build
     runs-on: ubuntu-26.04
     timeout-minutes: 90
@@ -83,7 +79,6 @@ jobs:
       - name: Build and analyze for full test coverage
         working-directory: sdk-platform-java
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # Needed to get PR information, if any
           SONAR_TOKEN: ${{ steps.sonar-auth.outputs.sonar-token }}
         run: |
           mvn -B verify -Pquick-build -Djacoco.skip=false \
