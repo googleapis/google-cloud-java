@@ -43,6 +43,8 @@ final class DefaultQos implements Qos {
 
   static DefaultQos of(TransferManagerConfig config) {
     return new DefaultQos(
-        128L * 1024 * 1024, 4L * config.getPerWorkerBufferSize(), config.getMaxWorkers() > 2);
+        config.getDivideAndConquerThreshold(),
+        4L * config.getPerWorkerBufferSize(),
+        config.getMaxWorkers() > 2);
   }
 }
