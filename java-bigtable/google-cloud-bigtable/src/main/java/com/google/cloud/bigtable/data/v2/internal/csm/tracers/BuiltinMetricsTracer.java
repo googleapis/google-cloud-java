@@ -26,6 +26,8 @@ import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry.PublicRecor
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClientInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.MethodInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.Util;
+import com.google.cloud.bigtable.data.v2.internal.csm.metrics.MetricAttributes;
+import com.google.cloud.bigtable.data.v2.internal.csm.metrics.MetricAttributes.TransportInfo;
 import com.google.cloud.bigtable.data.v2.stub.MetadataExtractorInterceptor;
 import com.google.cloud.bigtable.data.v2.stub.MetadataExtractorInterceptor.SidebandData;
 import com.google.cloud.bigtable.data.v2.stub.metrics.BigtableTracer;
@@ -33,9 +35,7 @@ import com.google.common.base.Stopwatch;
 import com.google.common.collect.Comparators;
 import com.google.common.math.IntMath;
 import io.grpc.Deadline;
-import io.grpc.Status;
 import java.time.Duration;
-import java.util.Optional;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -50,10 +50,14 @@ import javax.annotation.Nullable;
 class BuiltinMetricsTracer extends BigtableTracer {
   private static final MethodInfo READ_ROWS =
       MethodInfo.builder().setName("Bigtable.ReadRows").setStreaming(true).build();
+  private static final Scope NOOP_SCOPE = () -> {};
+
   private final PublicRecorderRegistry recorder;
   @Nullable private final BuiltinRecorderRegistry builtinRecorder;
   private final ClientInfo clientInfo;
   private final MethodInfo methodInfo;
+  private final MetricAttributes metricAttributes;
+  private final boolean isReadRows;
 
   // Operation level metrics
   private final AtomicBoolean operationFinishedEarly = new AtomicBoolean();
@@ -63,7 +67,7 @@ class BuiltinMetricsTracer extends BigtableTracer {
 
   // Attempt level metrics
   private int attemptCount = 0;
-  private Stopwatch attemptTimer;
+  private final Stopwatch attemptTimer = Stopwatch.createUnstarted();
   private volatile int attempt = 0;
 
   // Total server latency needs to be atomic because it's accessed from different threads. E.g.
@@ -80,6 +84,7 @@ class BuiltinMetricsTracer extends BigtableTracer {
   private final AtomicInteger requestLeft = new AtomicInteger(0);
 
   private String tableId = "<unspecified>";
+  @Nullable private volatile MetricAttributes tableAttrs;
 
   private final AtomicLong totalClientBlockingTime = new AtomicLong(0);
 
@@ -91,28 +96,42 @@ class BuiltinMetricsTracer extends BigtableTracer {
   private volatile MetadataExtractorInterceptor.SidebandData sidebandData = new SidebandData();
 
   BuiltinMetricsTracer(
-      PublicRecorderRegistry recorder, ClientInfo clientInfo, MethodInfo methodInfo) {
-
+      PublicRecorderRegistry recorder,
+      ClientInfo clientInfo,
+      MethodInfo methodInfo,
+      MetricAttributes metricAttributes) {
     this.recorder = recorder;
     this.builtinRecorder =
         recorder instanceof BuiltinRecorderRegistry ? (BuiltinRecorderRegistry) recorder : null;
     this.clientInfo = clientInfo;
     this.methodInfo = methodInfo;
+    this.metricAttributes = metricAttributes;
+    this.isReadRows = READ_ROWS.equals(methodInfo);
+  }
+
+  private MetricAttributes getTableAttrs() {
+    MetricAttributes current = tableAttrs;
+    if (current == null) {
+      current = metricAttributes.forTable(clientInfo, methodInfo, tableId);
+      tableAttrs = current;
+    }
+    return current;
   }
 
   @Override
   public Scope inScope() {
-    return new Scope() {
-      @Override
-      public void close() {}
-    };
+    return NOOP_SCOPE;
   }
 
   @Override
   public void operationFinishEarly() {
     operationFinishedEarly.set(true);
-    attemptTimer.stop();
-    operationTimer.stop();
+    if (attemptTimer.isRunning()) {
+      attemptTimer.stop();
+    }
+    if (operationTimer.isRunning()) {
+      operationTimer.stop();
+    }
   }
 
   @Override
@@ -139,13 +158,17 @@ class BuiltinMetricsTracer extends BigtableTracer {
   public void attemptStarted(Object request, int attemptNumber) {
     this.attempt = attemptNumber;
     attemptCount++;
-    attemptTimer = Stopwatch.createStarted();
+    attemptTimer.reset().start();
     if (operationDeadline != null) {
       remainingDeadlineAtAttemptStart =
           Duration.ofMillis(operationDeadline.timeRemaining(TimeUnit.MILLISECONDS));
     }
     if (request != null) {
-      this.tableId = Util.extractTableId(request);
+      String extracted = Util.extractTableId(request);
+      if (tableAttrs == null || !extracted.equals(this.tableId)) {
+        this.tableId = extracted;
+        this.tableAttrs = metricAttributes.forTable(clientInfo, methodInfo, extracted);
+      }
     }
     if (!flowControlIsDisabled) {
       synchronized (timerLock) {
@@ -259,7 +282,7 @@ class BuiltinMetricsTracer extends BigtableTracer {
 
   @Override
   public void batchRequestThrottled(long throttledTimeNanos) {
-    totalClientBlockingTime.addAndGet(java.time.Duration.ofNanos(throttledTimeNanos).toMillis());
+    totalClientBlockingTime.addAndGet(Duration.ofNanos(throttledTimeNanos).toMillis());
   }
 
   @Override
@@ -268,7 +291,7 @@ class BuiltinMetricsTracer extends BigtableTracer {
   }
 
   @Override
-  public void setTotalTimeoutDuration(java.time.Duration totalTimeoutDuration) {
+  public void setTotalTimeoutDuration(Duration totalTimeoutDuration) {
     // This method is called by BigtableTracerStreamingCallable and
     // BigtableTracerUnaryCallable which is called per attempt. We only set
     // the operationDeadline on the first attempt and when totalTimeout is set.
@@ -293,41 +316,28 @@ class BuiltinMetricsTracer extends BigtableTracer {
       return;
     }
     long operationLatencyNano = operationTimer.elapsed(TimeUnit.NANOSECONDS);
-
-    Status.Code code = extractStatus(throwable);
+    MetricAttributes clusterAttrs =
+        getTableAttrs().with(MetricAttributes.CLUSTER, sidebandData.getClusterInfo());
+    MetricAttributes statusAttrs =
+        clusterAttrs.with(MetricAttributes.STATUS, extractStatus(throwable));
 
     // Only record when retry count is greater than 0 so the retry
     // graph will be less confusing
     if (attemptCount > 1) {
-      recorder.retryCount.record(
-          clientInfo, tableId, methodInfo, sidebandData.getClusterInfo(), code, attemptCount - 1);
+      recorder.retryCount.record(statusAttrs.get(), attemptCount - 1);
     }
 
     recorder.operationLatency.record(
-        clientInfo,
-        tableId,
-        methodInfo,
-        sidebandData.getClusterInfo(),
-        code,
-        Duration.ofNanos(operationLatencyNano));
+        statusAttrs.with(MetricAttributes.STREAMING, methodInfo.getStreaming()).get(),
+        operationLatencyNano);
 
     // serverLatencyTimer should already be stopped in recordAttemptCompletion
     long applicationLatencyNano = operationLatencyNano - totalServerLatencyNano.get();
-    recorder.applicationBlockingLatency.record(
-        clientInfo,
-        tableId,
-        methodInfo,
-        sidebandData.getClusterInfo(),
-        Duration.ofNanos(applicationLatencyNano));
+    recorder.applicationBlockingLatency.record(clusterAttrs.get(), applicationLatencyNano);
 
-    if (methodInfo.equals(READ_ROWS)) {
+    if (isReadRows) {
       recorder.firstResponseLantency.record(
-          clientInfo,
-          tableId,
-          methodInfo,
-          sidebandData.getClusterInfo(),
-          code,
-          firstResponsePerOpTimer.elapsed());
+          statusAttrs.get(), firstResponsePerOpTimer.elapsed(TimeUnit.NANOSECONDS));
     }
   }
 
@@ -352,77 +362,47 @@ class BuiltinMetricsTracer extends BigtableTracer {
       throwable = throwable.getCause();
     }
 
-    Status.Code code = extractStatus(throwable);
+    SidebandData currentSideband = this.sidebandData;
+    MetricAttributes clusterAttrs =
+        getTableAttrs().with(MetricAttributes.CLUSTER, currentSideband.getClusterInfo());
+    MetricAttributes statusAttrs =
+        clusterAttrs.with(MetricAttributes.STATUS, extractStatus(throwable));
+    MetricAttributes statusStreamingAttrs =
+        statusAttrs.with(MetricAttributes.STREAMING, methodInfo.getStreaming());
+    long attemptLatencyNanos = attemptTimer.elapsed(TimeUnit.NANOSECONDS);
 
     totalClientBlockingTime.addAndGet(grpcMessageSentDelay.get());
-    recorder.clientBlockingLatency.record(
-        clientInfo,
-        tableId,
-        methodInfo,
-        sidebandData.getClusterInfo(),
-        Duration.ofNanos(totalClientBlockingTime.get()));
+    recorder.clientBlockingLatency.record(clusterAttrs.get(), totalClientBlockingTime.get());
 
-    recorder.attemptLatency.record(
-        clientInfo,
-        tableId,
-        sidebandData.getClusterInfo(),
-        methodInfo,
-        code,
-        attemptTimer.elapsed());
+    recorder.attemptLatency.record(statusStreamingAttrs.get(), attemptLatencyNanos);
 
+    PeerInfo peerInfo = currentSideband.getPeerInfo();
     if (builtinRecorder != null) {
       builtinRecorder.attemptLatency2.record(
-          clientInfo,
-          tableId,
-          sidebandData.getPeerInfo(),
-          sidebandData.getClusterInfo(),
-          methodInfo,
-          code,
-          attemptTimer.elapsed());
+          statusStreamingAttrs.with(MetricAttributes.TRANSPORT, TransportInfo.from(peerInfo)).get(),
+          attemptLatencyNanos);
 
       // When operationDeadline is set, it's possible that the deadline is passed by the time we
       // send a new attempt. In this case we'll record 0.
       if (operationDeadline != null) {
         builtinRecorder.remainingDeadline.record(
-            clientInfo,
-            tableId,
-            methodInfo,
-            sidebandData.getClusterInfo(),
-            code,
-            Comparators.max(remainingDeadlineAtAttemptStart, Duration.ZERO));
+            statusStreamingAttrs.get(),
+            Comparators.max(remainingDeadlineAtAttemptStart, Duration.ZERO).toNanos());
       }
     }
 
-    if (sidebandData.getGfeTiming() != null) {
-      recorder.serverLatency.record(
-          clientInfo,
-          tableId,
-          methodInfo,
-          sidebandData.getClusterInfo(),
-          code,
-          sidebandData.getGfeTiming());
+    Duration gfeTiming = currentSideband.getGfeTiming();
+    if (gfeTiming != null) {
+      recorder.serverLatency.record(statusStreamingAttrs.get(), gfeTiming.toNanos());
     }
 
     boolean seenServer =
-        Optional.ofNullable(sidebandData.getPeerInfo())
-            .map(pe -> pe.getApplicationFrontendId() != 0)
-            .orElse(false);
+        gfeTiming != null
+            || (peerInfo != null
+                && (peerInfo.getApplicationFrontendId() != 0
+                    || !PeerInfo.getDefaultInstance().equals(peerInfo)));
 
-    seenServer =
-        seenServer
-            || Optional.ofNullable(sidebandData.getPeerInfo())
-                .map(rp -> !PeerInfo.getDefaultInstance().equals(rp))
-                .orElse(false);
-
-    seenServer = seenServer || (sidebandData.getGfeTiming() != null);
-
-    if (seenServer) {
-      recorder.connectivityErrorCount.record(
-          clientInfo, tableId, methodInfo, sidebandData.getClusterInfo(), code, 0);
-    } else {
-      recorder.connectivityErrorCount.record(
-          clientInfo, tableId, methodInfo, sidebandData.getClusterInfo(), code, 1);
-    }
+    recorder.connectivityErrorCount.record(statusAttrs.get(), seenServer ? 0 : 1);
   }
 
   @Override
