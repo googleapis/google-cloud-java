@@ -17,18 +17,22 @@ package com.google.cloud.bigquery.storage.v1;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.cloud.bigquery.storage.test.JsonTest;
 import com.google.cloud.bigquery.storage.test.SchemaTest;
+import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.protobuf.DescriptorProtos;
 import com.google.protobuf.Descriptors;
 import com.google.protobuf.Descriptors.Descriptor;
 import com.google.protobuf.Descriptors.FieldDescriptor;
+import com.google.protobuf.DynamicMessage;
 import com.google.protobuf.Int64Value;
 import java.util.HashMap;
 import java.util.Map;
+import org.json.JSONObject;
 import org.junit.jupiter.api.Test;
 
 class BQTableSchemaToProtoDescriptorTest {
@@ -572,6 +576,218 @@ class BQTableSchemaToProtoDescriptorTest {
     final Descriptor descriptor =
         BQTableSchemaToProtoDescriptor.convertBQTableSchemaToProtoDescriptor(tableSchema);
     assertDescriptorsAreEqual(JsonTest.OptionTest.getDescriptor(), descriptor);
+  }
+
+  @Test
+  void testCollidingStructNamesPreserveWriterLayout() throws Exception {
+    for (boolean reverseSiblings : new boolean[] {false, true}) {
+      for (boolean reverseFields : new boolean[] {false, true}) {
+        TableFieldSchema p = scalarField("p", TableFieldSchema.Type.INT64);
+        TableFieldSchema q = scalarField("q", TableFieldSchema.Type.INT64);
+        TableFieldSchema flat = structField("a__b", p, q);
+        TableFieldSchema nested =
+            structField("a", structField("b", reverseFields ? q : p, reverseFields ? p : q));
+        TableSchema schema =
+            TableSchema.newBuilder()
+                .addFields(reverseSiblings ? nested : flat)
+                .addFields(reverseSiblings ? flat : nested)
+                .build();
+        Descriptor descriptor =
+            BQTableSchemaToProtoDescriptor.convertBQTableSchemaToProtoDescriptor(schema);
+        Descriptor b = childDescriptor(childDescriptor(descriptor, "a"), "b");
+        assertEquals("root__a", childDescriptor(descriptor, "a").getName());
+        if (!reverseFields) {
+          assertSame(childDescriptor(descriptor, "a__b"), b);
+          assertEquals("root__a__b", b.getName());
+        }
+        assertEquals(reverseFields ? 2 : 1, b.findFieldByName("p").getNumber());
+        assertEquals(reverseFields ? 1 : 2, b.findFieldByName("q").getNumber());
+        assertWriterRoundTrip(
+            descriptor, "{\"a__b\":{\"p\":1,\"q\":2},\"a\":{\"b\":{\"q\":3,\"p\":4}}}");
+      }
+    }
+  }
+
+  @Test
+  void testCollidingStructNamesWithDescriptorReuse() throws Exception {
+    TableFieldSchema x = scalarField("x", TableFieldSchema.Type.INT64);
+    TableSchema schema =
+        TableSchema.newBuilder()
+            .addFields(structField("a__b", x))
+            .addFields(
+                structField(
+                    "a",
+                    structField("b", scalarField("y", TableFieldSchema.Type.STRING)),
+                    structField("c", x)))
+            .build();
+    int misresolvedFields = 0;
+    for (int i = 0; i < 200; i++) {
+      Descriptor descriptor =
+          BQTableSchemaToProtoDescriptor.convertBQTableSchemaToProtoDescriptor(schema);
+      Descriptor a = childDescriptor(descriptor, "a");
+      Descriptor b = childDescriptor(a, "b");
+      if (b.findFieldByName("y") == null) {
+        misresolvedFields++;
+      }
+    }
+    assertEquals(0, misresolvedFields, "a.b must resolve to its own layout in all 200 derivations");
+    Descriptor descriptor =
+        BQTableSchemaToProtoDescriptor.convertBQTableSchemaToProtoDescriptor(schema);
+    Descriptor a = childDescriptor(descriptor, "a");
+    assertSame(childDescriptor(descriptor, "a__b"), childDescriptor(a, "c"));
+    HashMap<String, Integer> counts = new HashMap<>();
+    mapDescriptorToCount(descriptor, counts);
+    assertEquals(3, counts.size());
+    assertEquals(2, counts.get(childDescriptor(a, "c").getName()).intValue());
+    assertWriterRoundTrip(
+        descriptor, "{\"a__b\":{\"x\":1},\"a\":{\"b\":{\"y\":\"value\"},\"c\":{\"x\":2}}}");
+  }
+
+  @Test
+  void testCollidingStructNamesWithSuffixLikePaths() throws Exception {
+    for (boolean suffixFirst : new boolean[] {false, true}) {
+      TableFieldSchema suffix =
+          structField("a__b__1", scalarField("z", TableFieldSchema.Type.STRING));
+      TableSchema.Builder schema = TableSchema.newBuilder();
+      if (suffixFirst) {
+        schema.addFields(suffix);
+      }
+      schema
+          .addFields(structField("a__b", scalarField("x", TableFieldSchema.Type.INT64)))
+          .addFields(
+              structField(
+                  "a",
+                  structField(
+                      "b",
+                      scalarField("y", TableFieldSchema.Type.INT64),
+                      structField("leaf", scalarField("value", TableFieldSchema.Type.STRING)))));
+      if (!suffixFirst) {
+        schema.addFields(suffix);
+      }
+      Descriptor descriptor =
+          BQTableSchemaToProtoDescriptor.convertBQTableSchemaToProtoDescriptor(schema.build());
+      assertWriterRoundTrip(
+          descriptor,
+          "{\"a__b\":{\"x\":1},\"a\":{\"b\":{\"y\":2,\"leaf\":{\"value\":\"nested\"}}},\"a__b__1\":{\"z\":\"value\"}}");
+      assertEquals(
+          "root__a__b__leaf",
+          childDescriptor(childDescriptor(childDescriptor(descriptor, "a"), "b"), "leaf")
+              .getName());
+      assertEquals(
+          ProtoSchemaConverter.convert(descriptor),
+          ProtoSchemaConverter.convert(
+              BQTableSchemaToProtoDescriptor.convertBQTableSchemaToProtoDescriptor(
+                  schema.build())));
+    }
+  }
+
+  @Test
+  void testHoistedStructNamesAvoidRootFields() throws Exception {
+    TableFieldSchema p = scalarField("p", TableFieldSchema.Type.INT64);
+    TableFieldSchema q = scalarField("q", TableFieldSchema.Type.INT64);
+    // Different descriptions require distinct cache entries even though the wire layouts match.
+    TableFieldSchema nestedP = p.toBuilder().setDescription("nested p").build();
+    TableSchema schema =
+        TableSchema.newBuilder()
+            .addFields(structField("a__b__2", q))
+            .addFields(structField("a__b", p, q))
+            .addFields(structField("a", structField("b", nestedP, q)))
+            .addFields(scalarField("ROOT__a__b__1", TableFieldSchema.Type.INT64))
+            .addFields(scalarField("root", TableFieldSchema.Type.INT64))
+            .addFields(scalarField("extra-value", TableFieldSchema.Type.INT64))
+            .build();
+    Descriptor descriptor =
+        BQTableSchemaToProtoDescriptor.convertBQTableSchemaToProtoDescriptor(schema);
+    assertEquals("root", descriptor.getName());
+    assertWriterRoundTrip(
+        descriptor,
+        "{\"a__b__2\":{\"q\":6},\"a__b\":{\"p\":1,\"q\":2},\"a\":{\"b\":{\"p\":4,\"q\":3}},"
+            + "\"ROOT__a__b__1\":5,\"root\":7,\"extra-value\":8}");
+  }
+
+  @Test
+  void testCollidingRangeNames() throws Exception {
+    for (boolean reverseSiblings : new boolean[] {false, true}) {
+      TableFieldSchema range =
+          TableFieldSchema.newBuilder()
+              .setName("b")
+              .setType(TableFieldSchema.Type.RANGE)
+              .setMode(TableFieldSchema.Mode.NULLABLE)
+              .setRangeElementType(
+                  TableFieldSchema.FieldElementType.newBuilder()
+                      .setType(TableFieldSchema.Type.DATE))
+              .build();
+      TableFieldSchema flat = structField("a__b", scalarField("x", TableFieldSchema.Type.INT64));
+      TableFieldSchema nested = structField("a", range);
+      Descriptor descriptor =
+          BQTableSchemaToProtoDescriptor.convertBQTableSchemaToProtoDescriptor(
+              TableSchema.newBuilder()
+                  .addFields(reverseSiblings ? nested : flat)
+                  .addFields(reverseSiblings ? flat : nested)
+                  .addFields(range.toBuilder().setName("other_range"))
+                  .build());
+      Descriptor rangeDescriptor = childDescriptor(childDescriptor(descriptor, "a"), "b");
+      assertSame(rangeDescriptor, childDescriptor(descriptor, "other_range"));
+      assertEquals(1, rangeDescriptor.findFieldByName("start").getNumber());
+      assertEquals(2, rangeDescriptor.findFieldByName("end").getNumber());
+      assertWriterRoundTrip(
+          descriptor, "{\"a__b\":{\"x\":1},\"a\":{\"b\":{\"start\":18262,\"end\":18263}}}");
+    }
+  }
+
+  @Test
+  void testCollidingPlaceholderNames() throws Exception {
+    for (boolean reverseSiblings : new boolean[] {false, true}) {
+      TableFieldSchema flat =
+          structField("a__col_Yi1j", scalarField("x", TableFieldSchema.Type.INT64));
+      TableFieldSchema nested =
+          structField("a", structField("b-c", scalarField("y", TableFieldSchema.Type.INT64)));
+      Descriptor descriptor =
+          BQTableSchemaToProtoDescriptor.convertBQTableSchemaToProtoDescriptor(
+              TableSchema.newBuilder()
+                  .addFields(reverseSiblings ? nested : flat)
+                  .addFields(reverseSiblings ? flat : nested)
+                  .build());
+      assertEquals(
+          "b-c",
+          BigQuerySchemaUtil.getFieldName(childDescriptor(descriptor, "a").getFields().get(0)));
+      assertWriterRoundTrip(descriptor, "{\"a__col_Yi1j\":{\"x\":1},\"a\":{\"b-c\":{\"y\":2}}}");
+    }
+  }
+
+  private static TableFieldSchema scalarField(String name, TableFieldSchema.Type type) {
+    return TableFieldSchema.newBuilder()
+        .setName(name)
+        .setType(type)
+        .setMode(TableFieldSchema.Mode.NULLABLE)
+        .build();
+  }
+
+  private static TableFieldSchema structField(String name, TableFieldSchema... fields) {
+    return scalarField(name, TableFieldSchema.Type.STRUCT).toBuilder()
+        .addAllFields(ImmutableList.copyOf(fields))
+        .build();
+  }
+
+  private static Descriptor childDescriptor(Descriptor descriptor, String name) {
+    return descriptor.findFieldByName(name).getMessageType();
+  }
+
+  private void assertWriterRoundTrip(Descriptor descriptor, String json) throws Exception {
+    DynamicMessage row =
+        JsonToProtoMessage.convertJsonToProtoMessage(descriptor, new JSONObject(json));
+    Descriptor writer =
+        Descriptors.FileDescriptor.buildFrom(
+                DescriptorProtos.FileDescriptorProto.newBuilder()
+                    .addMessageType(ProtoSchemaConverter.convert(descriptor).getProtoDescriptor())
+                    .build(),
+                new Descriptors.FileDescriptor[0])
+            .getMessageTypes()
+            .get(0);
+    assertDescriptorsAreEqual(descriptor, writer);
+    DynamicMessage decoded = DynamicMessage.parseFrom(writer, row.toByteString());
+    // Includes field names and their values: a name-only check misses silent p/q swaps.
+    assertEquals(row.toString(), decoded.toString());
   }
 
   @Test
