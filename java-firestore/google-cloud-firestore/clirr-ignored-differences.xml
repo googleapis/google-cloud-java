@@ -368,4 +368,16 @@
     <className>com/google/cloud/firestore/spi/v1/FirestoreRpc</className>
     <method>com.google.api.gax.rpc.ServerStreamingCallable executePipelineCallable()</method>
   </difference>
+
+  <!-- Request tags: new overloads that accept FirestoreExecutionOptions -->
+  <difference>
+    <differenceType>7012</differenceType>
+    <className>com/google/cloud/firestore/Firestore</className>
+    <method>* *(*com.google.cloud.firestore.FirestoreExecutionOptions*)</method>
+  </difference>
+  <difference>
+    <differenceType>7013</differenceType>
+    <className>com/google/cloud/firestore/Transaction</className>
+    <method>* *(*com.google.cloud.firestore.FirestoreExecutionOptions*)</method>
+  </difference>
 </differences>
