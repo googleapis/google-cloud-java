@@ -47,6 +47,8 @@ import org.apache.arrow.vector.VectorLoader;
 import org.apache.arrow.vector.VectorSchemaRoot;
 import org.apache.arrow.vector.complex.ListVector;
 import org.apache.arrow.vector.complex.StructVector;
+import org.apache.arrow.vector.compression.CompressionCodec;
+import org.apache.arrow.vector.compression.NoCompressionCodec;
 import org.apache.arrow.vector.ipc.ReadChannel;
 import org.apache.arrow.vector.ipc.message.ArrowRecordBatch;
 import org.apache.arrow.vector.ipc.message.MessageSerializer;
@@ -67,6 +69,42 @@ final class ArrowDeserializer {
   /** Lazy initialization holder for the root {@link BufferAllocator}. */
   private static class AllocatorHolder {
     private static final BufferAllocator ALLOCATOR = new RootAllocator(Long.MAX_VALUE);
+  }
+
+  /**
+   * Lazy initialization holder for Arrow IPC buffer decompression.
+   *
+   * <p>Uses {@code org.apache.arrow.compression.CommonsCompressionFactory#INSTANCE} when the
+   * optional {@code org.apache.arrow:arrow-compression} module is on the runtime classpath, falling
+   * back to {@link NoCompressionCodec.Factory#INSTANCE} otherwise.
+   */
+  private static class CompressionFactoryHolder {
+    private static final CompressionCodec.Factory FACTORY =
+        resolveCompressionFactory(ArrowDeserializer.class.getClassLoader());
+  }
+
+  @VisibleForTesting
+  static CompressionCodec.Factory resolveCompressionFactory(@Nullable ClassLoader classLoader) {
+    try {
+      ClassLoader cl = classLoader != null ? classLoader : ClassLoader.getSystemClassLoader();
+      Class<?> clazz =
+          Class.forName("org.apache.arrow.compression.CommonsCompressionFactory", false, cl);
+      Object instance = clazz.getField("INSTANCE").get(null);
+      if (instance instanceof CompressionCodec.Factory) {
+        return (CompressionCodec.Factory) instance;
+      }
+    } catch (Exception | LinkageError ignored) {
+      // arrow-compression is not available on the classpath; fall back to NoCompressionCodec.
+    }
+    return NoCompressionCodec.Factory.INSTANCE;
+  }
+
+  /**
+   * Creates a {@link VectorLoader} configured with Arrow's {@code CommonsCompressionFactory} when
+   * {@code org.apache.arrow:arrow-compression} is on the classpath.
+   */
+  static VectorLoader createVectorLoader(VectorSchemaRoot root) {
+    return new VectorLoader(root, CompressionFactoryHolder.FACTORY);
   }
 
   /**
@@ -154,7 +192,7 @@ final class ArrowDeserializer {
 
     try (BufferAllocator childAllocator = createChildAllocator("loadArrowRows");
         VectorSchemaRoot root = VectorSchemaRoot.create(arrowSchema, childAllocator)) {
-      VectorLoader loader = new VectorLoader(root);
+      VectorLoader loader = createVectorLoader(root);
       while (rowBatch.size() < pageSize
           && iterator.hasNext()
           && (totalRowsReturned + rowBatch.size() < maxResults)) {
@@ -229,7 +267,7 @@ final class ArrowDeserializer {
         throw new IOException(
             "Failed to deserialize Arrow record batch: end of stream or empty batch.");
       }
-      VectorLoader loader = new VectorLoader(root);
+      VectorLoader loader = createVectorLoader(root);
       loader.load(deserializedBatch);
       int rowCount = root.getRowCount();
       List<FieldValueList> rows = new ArrayList<>(rowCount);
