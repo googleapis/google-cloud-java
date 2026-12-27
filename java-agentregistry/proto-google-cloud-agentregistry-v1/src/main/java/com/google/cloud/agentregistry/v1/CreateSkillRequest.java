@@ -24,9 +24,6 @@ package com.google.cloud.agentregistry.v1;
  *
  *
  * <pre>
- * =========================================================================
- * # Skills Messages
- *
  * Message requesting creation of a logical Skill container.
  * </pre>
  *
@@ -497,9 +494,6 @@ public final class CreateSkillRequest extends com.google.protobuf.GeneratedMessa
    *
    *
    * <pre>
-   * =========================================================================
-   * # Skills Messages
-   *
    * Message requesting creation of a logical Skill container.
    * </pre>
    *

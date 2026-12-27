@@ -86,6 +86,10 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
    *
    * <pre>
    * State of an offer.
+   *
+   * Additional states may be added in the future. New states are announced in
+   * release notes before they are returned. Clients should handle unrecognized
+   * values.
    * </pre>
    *
    * Protobuf enum {@code google.cloud.commerceproducer.v1beta.PrivateOffer.State}
@@ -137,7 +141,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The offer has been accepted by the customer.
+     * The offer has been accepted by the customer. This state does not signal
+     * the offer has been started. To check if the offer has started, see
+     * `start_time`.
      * </pre>
      *
      * <code>ACCEPTED = 4;</code>
@@ -178,6 +184,19 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * <code>ENDED = 7;</code>
      */
     ENDED(7),
+    /**
+     *
+     *
+     * <pre>
+     * The offer was rejected during Google review.
+     *
+     * Rejected offers are terminal: they cannot be updated, republished, or
+     * accepted by the customer, and a new offer must be created to resubmit.
+     * </pre>
+     *
+     * <code>REJECTED = 8;</code>
+     */
+    REJECTED(8),
     UNRECOGNIZED(-1),
     ;
 
@@ -241,7 +260,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The offer has been accepted by the customer.
+     * The offer has been accepted by the customer. This state does not signal
+     * the offer has been started. To check if the offer has started, see
+     * `start_time`.
      * </pre>
      *
      * <code>ACCEPTED = 4;</code>
@@ -286,6 +307,20 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      */
     public static final int ENDED_VALUE = 7;
 
+    /**
+     *
+     *
+     * <pre>
+     * The offer was rejected during Google review.
+     *
+     * Rejected offers are terminal: they cannot be updated, republished, or
+     * accepted by the customer, and a new offer must be created to resubmit.
+     * </pre>
+     *
+     * <code>REJECTED = 8;</code>
+     */
+    public static final int REJECTED_VALUE = 8;
+
     public final int getNumber() {
       if (this == UNRECOGNIZED) {
         throw new java.lang.IllegalArgumentException(
@@ -326,6 +361,8 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
           return EXPIRED;
         case 7:
           return ENDED;
+        case 8:
+          return REJECTED;
         default:
           return null;
       }
@@ -628,7 +665,8 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. The approval time of the Google review process.
+     * Output only. The time when the Google review process completed and the
+     * offer was approved. Unset until the review is approved.
      * </pre>
      *
      * <code>
@@ -643,7 +681,8 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. The approval time of the Google review process.
+     * Output only. The time when the Google review process completed and the
+     * offer was approved. Unset until the review is approved.
      * </pre>
      *
      * <code>
@@ -658,7 +697,8 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. The approval time of the Google review process.
+     * Output only. The time when the Google review process completed and the
+     * offer was approved. Unset until the review is approved.
      * </pre>
      *
      * <code>
@@ -666,6 +706,92 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     com.google.protobuf.TimestampOrBuilder getReviewApproveTimeOrBuilder();
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Unordered list. Individual Google reviews required before
+     * this offer can be published. Duplicate review types will not appear in
+     * this list.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview required_reviews = 3 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.field_behavior) = UNORDERED_LIST];
+     * </code>
+     */
+    java.util.List<
+            com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                .RequiredReview>
+        getRequiredReviewsList();
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Unordered list. Individual Google reviews required before
+     * this offer can be published. Duplicate review types will not appear in
+     * this list.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview required_reviews = 3 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.field_behavior) = UNORDERED_LIST];
+     * </code>
+     */
+    com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+            .RequiredReview
+        getRequiredReviews(int index);
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Unordered list. Individual Google reviews required before
+     * this offer can be published. Duplicate review types will not appear in
+     * this list.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview required_reviews = 3 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.field_behavior) = UNORDERED_LIST];
+     * </code>
+     */
+    int getRequiredReviewsCount();
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Unordered list. Individual Google reviews required before
+     * this offer can be published. Duplicate review types will not appear in
+     * this list.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview required_reviews = 3 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.field_behavior) = UNORDERED_LIST];
+     * </code>
+     */
+    java.util.List<
+            ? extends
+                com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                    .RequiredReviewOrBuilder>
+        getRequiredReviewsOrBuilderList();
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Unordered list. Individual Google reviews required before
+     * this offer can be published. Duplicate review types will not appear in
+     * this list.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview required_reviews = 3 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.field_behavior) = UNORDERED_LIST];
+     * </code>
+     */
+    com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+            .RequiredReviewOrBuilder
+        getRequiredReviewsOrBuilder(int index);
   }
 
   /**
@@ -701,7 +827,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
       super(builder);
     }
 
-    private PublishRequirementGoogleReview() {}
+    private PublishRequirementGoogleReview() {
+      requiredReviews_ = java.util.Collections.emptyList();
+    }
 
     public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
       return com.google.cloud.commerceproducer.v1beta.PrivateOfferProto
@@ -720,6 +848,1578 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
                   .Builder.class);
     }
 
+    public interface RequiredReviewOrBuilder
+        extends
+        // @@protoc_insertion_point(interface_extends:google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview)
+        com.google.protobuf.MessageOrBuilder {
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The type of review required.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview.ReviewType review_type = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       *
+       * @return The enum numeric value on the wire for reviewType.
+       */
+      int getReviewTypeValue();
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The type of review required.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview.ReviewType review_type = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       *
+       * @return The reviewType.
+       */
+      com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+              .RequiredReview.ReviewType
+          getReviewType();
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The current state of this review.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview.ReviewState review_state = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       *
+       * @return The enum numeric value on the wire for reviewState.
+       */
+      int getReviewStateValue();
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The current state of this review.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview.ReviewState review_state = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       *
+       * @return The reviewState.
+       */
+      com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+              .RequiredReview.ReviewState
+          getReviewState();
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. Free-form, plain-text message from Google describing the
+       * current review status or rejection reason. Intended for human display
+       * rather than programmatic parsing, and omitted when no update is
+       * available (for example, immediately after publishing or once the review
+       * is approved).
+       * </pre>
+       *
+       * <code>string status_message = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       *
+       * @return The statusMessage.
+       */
+      java.lang.String getStatusMessage();
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. Free-form, plain-text message from Google describing the
+       * current review status or rejection reason. Intended for human display
+       * rather than programmatic parsing, and omitted when no update is
+       * available (for example, immediately after publishing or once the review
+       * is approved).
+       * </pre>
+       *
+       * <code>string status_message = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       *
+       * @return The bytes for statusMessage.
+       */
+      com.google.protobuf.ByteString getStatusMessageBytes();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Details for a single required Google review on the private offer.
+     * </pre>
+     *
+     * Protobuf type {@code
+     * google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview}
+     */
+    public static final class RequiredReview extends com.google.protobuf.GeneratedMessage
+        implements
+        // @@protoc_insertion_point(message_implements:google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview)
+        RequiredReviewOrBuilder {
+      private static final long serialVersionUID = 0L;
+
+      static {
+        com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+            com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+            /* major= */ 4,
+            /* minor= */ 33,
+            /* patch= */ 6,
+            /* suffix= */ "",
+            "RequiredReview");
+      }
+
+      // Use RequiredReview.newBuilder() to construct.
+      private RequiredReview(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+        super(builder);
+      }
+
+      private RequiredReview() {
+        reviewType_ = 0;
+        reviewState_ = 0;
+        statusMessage_ = "";
+      }
+
+      public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+        return com.google.cloud.commerceproducer.v1beta.PrivateOfferProto
+            .internal_static_google_cloud_commerceproducer_v1beta_PrivateOffer_PublishRequirementGoogleReview_RequiredReview_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.google.cloud.commerceproducer.v1beta.PrivateOfferProto
+            .internal_static_google_cloud_commerceproducer_v1beta_PrivateOffer_PublishRequirementGoogleReview_RequiredReview_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                    .RequiredReview.class,
+                com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                    .RequiredReview.Builder.class);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Type of Google review required for the private offer.
+       * Additional values may be added over time. Clients should handle
+       * unrecognized values.
+       * </pre>
+       *
+       * Protobuf enum {@code
+       * google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview.ReviewType}
+       */
+      public enum ReviewType implements com.google.protobuf.ProtocolMessageEnum {
+        /**
+         *
+         *
+         * <pre>
+         * Default value. This value is unused.
+         * </pre>
+         *
+         * <code>REVIEW_TYPE_UNSPECIFIED = 0;</code>
+         */
+        REVIEW_TYPE_UNSPECIFIED(0),
+        /**
+         *
+         *
+         * <pre>
+         * Reseller consent review for a direct offer targeting a reseller
+         * sub-billing account.
+         * </pre>
+         *
+         * <code>RESELLER_CONSENT = 1;</code>
+         */
+        RESELLER_CONSENT(1),
+        /**
+         *
+         *
+         * <pre>
+         * Review of non-standard commitment drawdown terms, such as multi-year
+         * upfront payments or professional services.
+         * </pre>
+         *
+         * <code>COMMIT_DRAWDOWN_TERMS = 2;</code>
+         */
+        COMMIT_DRAWDOWN_TERMS(2),
+        /**
+         *
+         *
+         * <pre>
+         * Product-specific review required by the offering's configuration.
+         * </pre>
+         *
+         * <code>PRODUCT_SPECIFIC_REVIEW = 3;</code>
+         */
+        PRODUCT_SPECIFIC_REVIEW(3),
+        UNRECOGNIZED(-1),
+        ;
+
+        static {
+          com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+              com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+              /* major= */ 4,
+              /* minor= */ 33,
+              /* patch= */ 6,
+              /* suffix= */ "",
+              "ReviewType");
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Default value. This value is unused.
+         * </pre>
+         *
+         * <code>REVIEW_TYPE_UNSPECIFIED = 0;</code>
+         */
+        public static final int REVIEW_TYPE_UNSPECIFIED_VALUE = 0;
+
+        /**
+         *
+         *
+         * <pre>
+         * Reseller consent review for a direct offer targeting a reseller
+         * sub-billing account.
+         * </pre>
+         *
+         * <code>RESELLER_CONSENT = 1;</code>
+         */
+        public static final int RESELLER_CONSENT_VALUE = 1;
+
+        /**
+         *
+         *
+         * <pre>
+         * Review of non-standard commitment drawdown terms, such as multi-year
+         * upfront payments or professional services.
+         * </pre>
+         *
+         * <code>COMMIT_DRAWDOWN_TERMS = 2;</code>
+         */
+        public static final int COMMIT_DRAWDOWN_TERMS_VALUE = 2;
+
+        /**
+         *
+         *
+         * <pre>
+         * Product-specific review required by the offering's configuration.
+         * </pre>
+         *
+         * <code>PRODUCT_SPECIFIC_REVIEW = 3;</code>
+         */
+        public static final int PRODUCT_SPECIFIC_REVIEW_VALUE = 3;
+
+        public final int getNumber() {
+          if (this == UNRECOGNIZED) {
+            throw new java.lang.IllegalArgumentException(
+                "Can't get the number of an unknown enum value.");
+          }
+          return value;
+        }
+
+        /**
+         * @param value The numeric wire value of the corresponding enum entry.
+         * @return The enum associated with the given numeric wire value.
+         * @deprecated Use {@link #forNumber(int)} instead.
+         */
+        @java.lang.Deprecated
+        public static ReviewType valueOf(int value) {
+          return forNumber(value);
+        }
+
+        /**
+         * @param value The numeric wire value of the corresponding enum entry.
+         * @return The enum associated with the given numeric wire value.
+         */
+        public static ReviewType forNumber(int value) {
+          switch (value) {
+            case 0:
+              return REVIEW_TYPE_UNSPECIFIED;
+            case 1:
+              return RESELLER_CONSENT;
+            case 2:
+              return COMMIT_DRAWDOWN_TERMS;
+            case 3:
+              return PRODUCT_SPECIFIC_REVIEW;
+            default:
+              return null;
+          }
+        }
+
+        public static com.google.protobuf.Internal.EnumLiteMap<ReviewType> internalGetValueMap() {
+          return internalValueMap;
+        }
+
+        private static final com.google.protobuf.Internal.EnumLiteMap<ReviewType> internalValueMap =
+            new com.google.protobuf.Internal.EnumLiteMap<ReviewType>() {
+              public ReviewType findValueByNumber(int number) {
+                return ReviewType.forNumber(number);
+              }
+            };
+
+        public final com.google.protobuf.Descriptors.EnumValueDescriptor getValueDescriptor() {
+          if (this == UNRECOGNIZED) {
+            throw new java.lang.IllegalStateException(
+                "Can't get the descriptor of an unrecognized enum value.");
+          }
+          return getDescriptor().getValues().get(ordinal());
+        }
+
+        public final com.google.protobuf.Descriptors.EnumDescriptor getDescriptorForType() {
+          return getDescriptor();
+        }
+
+        public static com.google.protobuf.Descriptors.EnumDescriptor getDescriptor() {
+          return com.google.cloud.commerceproducer.v1beta.PrivateOffer
+              .PublishRequirementGoogleReview.RequiredReview.getDescriptor()
+              .getEnumTypes()
+              .get(0);
+        }
+
+        private static final ReviewType[] VALUES = values();
+
+        public static ReviewType valueOf(com.google.protobuf.Descriptors.EnumValueDescriptor desc) {
+          if (desc.getType() != getDescriptor()) {
+            throw new java.lang.IllegalArgumentException(
+                "EnumValueDescriptor is not for this type.");
+          }
+          if (desc.getIndex() == -1) {
+            return UNRECOGNIZED;
+          }
+          return VALUES[desc.getIndex()];
+        }
+
+        private final int value;
+
+        private ReviewType(int value) {
+          this.value = value;
+        }
+
+        // @@protoc_insertion_point(enum_scope:google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview.ReviewType)
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * State of an individual required Google review.
+       * </pre>
+       *
+       * Protobuf enum {@code
+       * google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview.ReviewState}
+       */
+      public enum ReviewState implements com.google.protobuf.ProtocolMessageEnum {
+        /**
+         *
+         *
+         * <pre>
+         * Default value. This value is unused.
+         * </pre>
+         *
+         * <code>REVIEW_STATE_UNSPECIFIED = 0;</code>
+         */
+        REVIEW_STATE_UNSPECIFIED(0),
+        /**
+         *
+         *
+         * <pre>
+         * The review is pending action.
+         * </pre>
+         *
+         * <code>PENDING = 1;</code>
+         */
+        PENDING(1),
+        /**
+         *
+         *
+         * <pre>
+         * The review has been approved.
+         * </pre>
+         *
+         * <code>APPROVED = 2;</code>
+         */
+        APPROVED(2),
+        /**
+         *
+         *
+         * <pre>
+         * The review was rejected.
+         * </pre>
+         *
+         * <code>REJECTED = 3;</code>
+         */
+        REJECTED(3),
+        UNRECOGNIZED(-1),
+        ;
+
+        static {
+          com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+              com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+              /* major= */ 4,
+              /* minor= */ 33,
+              /* patch= */ 6,
+              /* suffix= */ "",
+              "ReviewState");
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Default value. This value is unused.
+         * </pre>
+         *
+         * <code>REVIEW_STATE_UNSPECIFIED = 0;</code>
+         */
+        public static final int REVIEW_STATE_UNSPECIFIED_VALUE = 0;
+
+        /**
+         *
+         *
+         * <pre>
+         * The review is pending action.
+         * </pre>
+         *
+         * <code>PENDING = 1;</code>
+         */
+        public static final int PENDING_VALUE = 1;
+
+        /**
+         *
+         *
+         * <pre>
+         * The review has been approved.
+         * </pre>
+         *
+         * <code>APPROVED = 2;</code>
+         */
+        public static final int APPROVED_VALUE = 2;
+
+        /**
+         *
+         *
+         * <pre>
+         * The review was rejected.
+         * </pre>
+         *
+         * <code>REJECTED = 3;</code>
+         */
+        public static final int REJECTED_VALUE = 3;
+
+        public final int getNumber() {
+          if (this == UNRECOGNIZED) {
+            throw new java.lang.IllegalArgumentException(
+                "Can't get the number of an unknown enum value.");
+          }
+          return value;
+        }
+
+        /**
+         * @param value The numeric wire value of the corresponding enum entry.
+         * @return The enum associated with the given numeric wire value.
+         * @deprecated Use {@link #forNumber(int)} instead.
+         */
+        @java.lang.Deprecated
+        public static ReviewState valueOf(int value) {
+          return forNumber(value);
+        }
+
+        /**
+         * @param value The numeric wire value of the corresponding enum entry.
+         * @return The enum associated with the given numeric wire value.
+         */
+        public static ReviewState forNumber(int value) {
+          switch (value) {
+            case 0:
+              return REVIEW_STATE_UNSPECIFIED;
+            case 1:
+              return PENDING;
+            case 2:
+              return APPROVED;
+            case 3:
+              return REJECTED;
+            default:
+              return null;
+          }
+        }
+
+        public static com.google.protobuf.Internal.EnumLiteMap<ReviewState> internalGetValueMap() {
+          return internalValueMap;
+        }
+
+        private static final com.google.protobuf.Internal.EnumLiteMap<ReviewState>
+            internalValueMap =
+                new com.google.protobuf.Internal.EnumLiteMap<ReviewState>() {
+                  public ReviewState findValueByNumber(int number) {
+                    return ReviewState.forNumber(number);
+                  }
+                };
+
+        public final com.google.protobuf.Descriptors.EnumValueDescriptor getValueDescriptor() {
+          if (this == UNRECOGNIZED) {
+            throw new java.lang.IllegalStateException(
+                "Can't get the descriptor of an unrecognized enum value.");
+          }
+          return getDescriptor().getValues().get(ordinal());
+        }
+
+        public final com.google.protobuf.Descriptors.EnumDescriptor getDescriptorForType() {
+          return getDescriptor();
+        }
+
+        public static com.google.protobuf.Descriptors.EnumDescriptor getDescriptor() {
+          return com.google.cloud.commerceproducer.v1beta.PrivateOffer
+              .PublishRequirementGoogleReview.RequiredReview.getDescriptor()
+              .getEnumTypes()
+              .get(1);
+        }
+
+        private static final ReviewState[] VALUES = values();
+
+        public static ReviewState valueOf(
+            com.google.protobuf.Descriptors.EnumValueDescriptor desc) {
+          if (desc.getType() != getDescriptor()) {
+            throw new java.lang.IllegalArgumentException(
+                "EnumValueDescriptor is not for this type.");
+          }
+          if (desc.getIndex() == -1) {
+            return UNRECOGNIZED;
+          }
+          return VALUES[desc.getIndex()];
+        }
+
+        private final int value;
+
+        private ReviewState(int value) {
+          this.value = value;
+        }
+
+        // @@protoc_insertion_point(enum_scope:google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview.ReviewState)
+      }
+
+      public static final int REVIEW_TYPE_FIELD_NUMBER = 1;
+      private int reviewType_ = 0;
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The type of review required.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview.ReviewType review_type = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       *
+       * @return The enum numeric value on the wire for reviewType.
+       */
+      @java.lang.Override
+      public int getReviewTypeValue() {
+        return reviewType_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The type of review required.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview.ReviewType review_type = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       *
+       * @return The reviewType.
+       */
+      @java.lang.Override
+      public com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+              .RequiredReview.ReviewType
+          getReviewType() {
+        com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                .RequiredReview.ReviewType
+            result =
+                com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                    .RequiredReview.ReviewType.forNumber(reviewType_);
+        return result == null
+            ? com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                .RequiredReview.ReviewType.UNRECOGNIZED
+            : result;
+      }
+
+      public static final int REVIEW_STATE_FIELD_NUMBER = 2;
+      private int reviewState_ = 0;
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The current state of this review.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview.ReviewState review_state = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       *
+       * @return The enum numeric value on the wire for reviewState.
+       */
+      @java.lang.Override
+      public int getReviewStateValue() {
+        return reviewState_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The current state of this review.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview.ReviewState review_state = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       *
+       * @return The reviewState.
+       */
+      @java.lang.Override
+      public com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+              .RequiredReview.ReviewState
+          getReviewState() {
+        com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                .RequiredReview.ReviewState
+            result =
+                com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                    .RequiredReview.ReviewState.forNumber(reviewState_);
+        return result == null
+            ? com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                .RequiredReview.ReviewState.UNRECOGNIZED
+            : result;
+      }
+
+      public static final int STATUS_MESSAGE_FIELD_NUMBER = 3;
+
+      @SuppressWarnings("serial")
+      private volatile java.lang.Object statusMessage_ = "";
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. Free-form, plain-text message from Google describing the
+       * current review status or rejection reason. Intended for human display
+       * rather than programmatic parsing, and omitted when no update is
+       * available (for example, immediately after publishing or once the review
+       * is approved).
+       * </pre>
+       *
+       * <code>string status_message = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       *
+       * @return The statusMessage.
+       */
+      @java.lang.Override
+      public java.lang.String getStatusMessage() {
+        java.lang.Object ref = statusMessage_;
+        if (ref instanceof java.lang.String) {
+          return (java.lang.String) ref;
+        } else {
+          com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          statusMessage_ = s;
+          return s;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. Free-form, plain-text message from Google describing the
+       * current review status or rejection reason. Intended for human display
+       * rather than programmatic parsing, and omitted when no update is
+       * available (for example, immediately after publishing or once the review
+       * is approved).
+       * </pre>
+       *
+       * <code>string status_message = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       *
+       * @return The bytes for statusMessage.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getStatusMessageBytes() {
+        java.lang.Object ref = statusMessage_;
+        if (ref instanceof java.lang.String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+          statusMessage_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+
+      private byte memoizedIsInitialized = -1;
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        byte isInitialized = memoizedIsInitialized;
+        if (isInitialized == 1) return true;
+        if (isInitialized == 0) return false;
+
+        memoizedIsInitialized = 1;
+        return true;
+      }
+
+      @java.lang.Override
+      public void writeTo(com.google.protobuf.CodedOutputStream output) throws java.io.IOException {
+        if (reviewType_
+            != com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                .RequiredReview.ReviewType.REVIEW_TYPE_UNSPECIFIED
+                .getNumber()) {
+          output.writeEnum(1, reviewType_);
+        }
+        if (reviewState_
+            != com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                .RequiredReview.ReviewState.REVIEW_STATE_UNSPECIFIED
+                .getNumber()) {
+          output.writeEnum(2, reviewState_);
+        }
+        if (!com.google.protobuf.GeneratedMessage.isStringEmpty(statusMessage_)) {
+          com.google.protobuf.GeneratedMessage.writeString(output, 3, statusMessage_);
+        }
+        getUnknownFields().writeTo(output);
+      }
+
+      @java.lang.Override
+      public int getSerializedSize() {
+        int size = memoizedSize;
+        if (size != -1) return size;
+
+        size = 0;
+        if (reviewType_
+            != com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                .RequiredReview.ReviewType.REVIEW_TYPE_UNSPECIFIED
+                .getNumber()) {
+          size += com.google.protobuf.CodedOutputStream.computeEnumSize(1, reviewType_);
+        }
+        if (reviewState_
+            != com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                .RequiredReview.ReviewState.REVIEW_STATE_UNSPECIFIED
+                .getNumber()) {
+          size += com.google.protobuf.CodedOutputStream.computeEnumSize(2, reviewState_);
+        }
+        if (!com.google.protobuf.GeneratedMessage.isStringEmpty(statusMessage_)) {
+          size += com.google.protobuf.GeneratedMessage.computeStringSize(3, statusMessage_);
+        }
+        size += getUnknownFields().getSerializedSize();
+        memoizedSize = size;
+        return size;
+      }
+
+      @java.lang.Override
+      public boolean equals(final java.lang.Object obj) {
+        if (obj == this) {
+          return true;
+        }
+        if (!(obj
+            instanceof
+            com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                .RequiredReview)) {
+          return super.equals(obj);
+        }
+        com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                .RequiredReview
+            other =
+                (com.google.cloud.commerceproducer.v1beta.PrivateOffer
+                        .PublishRequirementGoogleReview.RequiredReview)
+                    obj;
+
+        if (reviewType_ != other.reviewType_) return false;
+        if (reviewState_ != other.reviewState_) return false;
+        if (!getStatusMessage().equals(other.getStatusMessage())) return false;
+        if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+        return true;
+      }
+
+      @java.lang.Override
+      public int hashCode() {
+        if (memoizedHashCode != 0) {
+          return memoizedHashCode;
+        }
+        int hash = 41;
+        hash = (19 * hash) + getDescriptor().hashCode();
+        hash = (37 * hash) + REVIEW_TYPE_FIELD_NUMBER;
+        hash = (53 * hash) + reviewType_;
+        hash = (37 * hash) + REVIEW_STATE_FIELD_NUMBER;
+        hash = (53 * hash) + reviewState_;
+        hash = (37 * hash) + STATUS_MESSAGE_FIELD_NUMBER;
+        hash = (53 * hash) + getStatusMessage().hashCode();
+        hash = (29 * hash) + getUnknownFields().hashCode();
+        memoizedHashCode = hash;
+        return hash;
+      }
+
+      public static com.google.cloud.commerceproducer.v1beta.PrivateOffer
+              .PublishRequirementGoogleReview.RequiredReview
+          parseFrom(java.nio.ByteBuffer data)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data);
+      }
+
+      public static com.google.cloud.commerceproducer.v1beta.PrivateOffer
+              .PublishRequirementGoogleReview.RequiredReview
+          parseFrom(
+              java.nio.ByteBuffer data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data, extensionRegistry);
+      }
+
+      public static com.google.cloud.commerceproducer.v1beta.PrivateOffer
+              .PublishRequirementGoogleReview.RequiredReview
+          parseFrom(com.google.protobuf.ByteString data)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data);
+      }
+
+      public static com.google.cloud.commerceproducer.v1beta.PrivateOffer
+              .PublishRequirementGoogleReview.RequiredReview
+          parseFrom(
+              com.google.protobuf.ByteString data,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data, extensionRegistry);
+      }
+
+      public static com.google.cloud.commerceproducer.v1beta.PrivateOffer
+              .PublishRequirementGoogleReview.RequiredReview
+          parseFrom(byte[] data) throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data);
+      }
+
+      public static com.google.cloud.commerceproducer.v1beta.PrivateOffer
+              .PublishRequirementGoogleReview.RequiredReview
+          parseFrom(byte[] data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data, extensionRegistry);
+      }
+
+      public static com.google.cloud.commerceproducer.v1beta.PrivateOffer
+              .PublishRequirementGoogleReview.RequiredReview
+          parseFrom(java.io.InputStream input) throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+      }
+
+      public static com.google.cloud.commerceproducer.v1beta.PrivateOffer
+              .PublishRequirementGoogleReview.RequiredReview
+          parseFrom(
+              java.io.InputStream input,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseWithIOException(
+            PARSER, input, extensionRegistry);
+      }
+
+      public static com.google.cloud.commerceproducer.v1beta.PrivateOffer
+              .PublishRequirementGoogleReview.RequiredReview
+          parseDelimitedFrom(java.io.InputStream input) throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(PARSER, input);
+      }
+
+      public static com.google.cloud.commerceproducer.v1beta.PrivateOffer
+              .PublishRequirementGoogleReview.RequiredReview
+          parseDelimitedFrom(
+              java.io.InputStream input,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(
+            PARSER, input, extensionRegistry);
+      }
+
+      public static com.google.cloud.commerceproducer.v1beta.PrivateOffer
+              .PublishRequirementGoogleReview.RequiredReview
+          parseFrom(com.google.protobuf.CodedInputStream input) throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+      }
+
+      public static com.google.cloud.commerceproducer.v1beta.PrivateOffer
+              .PublishRequirementGoogleReview.RequiredReview
+          parseFrom(
+              com.google.protobuf.CodedInputStream input,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseWithIOException(
+            PARSER, input, extensionRegistry);
+      }
+
+      @java.lang.Override
+      public Builder newBuilderForType() {
+        return newBuilder();
+      }
+
+      public static Builder newBuilder() {
+        return DEFAULT_INSTANCE.toBuilder();
+      }
+
+      public static Builder newBuilder(
+          com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                  .RequiredReview
+              prototype) {
+        return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+      }
+
+      @java.lang.Override
+      public Builder toBuilder() {
+        return this == DEFAULT_INSTANCE ? new Builder() : new Builder().mergeFrom(this);
+      }
+
+      @java.lang.Override
+      protected Builder newBuilderForType(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        Builder builder = new Builder(parent);
+        return builder;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Details for a single required Google review on the private offer.
+       * </pre>
+       *
+       * Protobuf type {@code
+       * google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview}
+       */
+      public static final class Builder
+          extends com.google.protobuf.GeneratedMessage.Builder<Builder>
+          implements
+          // @@protoc_insertion_point(builder_implements:google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview)
+          com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+              .RequiredReviewOrBuilder {
+        public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+          return com.google.cloud.commerceproducer.v1beta.PrivateOfferProto
+              .internal_static_google_cloud_commerceproducer_v1beta_PrivateOffer_PublishRequirementGoogleReview_RequiredReview_descriptor;
+        }
+
+        @java.lang.Override
+        protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+            internalGetFieldAccessorTable() {
+          return com.google.cloud.commerceproducer.v1beta.PrivateOfferProto
+              .internal_static_google_cloud_commerceproducer_v1beta_PrivateOffer_PublishRequirementGoogleReview_RequiredReview_fieldAccessorTable
+              .ensureFieldAccessorsInitialized(
+                  com.google.cloud.commerceproducer.v1beta.PrivateOffer
+                      .PublishRequirementGoogleReview.RequiredReview.class,
+                  com.google.cloud.commerceproducer.v1beta.PrivateOffer
+                      .PublishRequirementGoogleReview.RequiredReview.Builder.class);
+        }
+
+        // Construct using
+        // com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview.newBuilder()
+        private Builder() {}
+
+        private Builder(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+          super(parent);
+        }
+
+        @java.lang.Override
+        public Builder clear() {
+          super.clear();
+          bitField0_ = 0;
+          reviewType_ = 0;
+          reviewState_ = 0;
+          statusMessage_ = "";
+          return this;
+        }
+
+        @java.lang.Override
+        public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+          return com.google.cloud.commerceproducer.v1beta.PrivateOfferProto
+              .internal_static_google_cloud_commerceproducer_v1beta_PrivateOffer_PublishRequirementGoogleReview_RequiredReview_descriptor;
+        }
+
+        @java.lang.Override
+        public com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                .RequiredReview
+            getDefaultInstanceForType() {
+          return com.google.cloud.commerceproducer.v1beta.PrivateOffer
+              .PublishRequirementGoogleReview.RequiredReview.getDefaultInstance();
+        }
+
+        @java.lang.Override
+        public com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                .RequiredReview
+            build() {
+          com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                  .RequiredReview
+              result = buildPartial();
+          if (!result.isInitialized()) {
+            throw newUninitializedMessageException(result);
+          }
+          return result;
+        }
+
+        @java.lang.Override
+        public com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                .RequiredReview
+            buildPartial() {
+          com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                  .RequiredReview
+              result =
+                  new com.google.cloud.commerceproducer.v1beta.PrivateOffer
+                      .PublishRequirementGoogleReview.RequiredReview(this);
+          if (bitField0_ != 0) {
+            buildPartial0(result);
+          }
+          onBuilt();
+          return result;
+        }
+
+        private void buildPartial0(
+            com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                    .RequiredReview
+                result) {
+          int from_bitField0_ = bitField0_;
+          if (((from_bitField0_ & 0x00000001) != 0)) {
+            result.reviewType_ = reviewType_;
+          }
+          if (((from_bitField0_ & 0x00000002) != 0)) {
+            result.reviewState_ = reviewState_;
+          }
+          if (((from_bitField0_ & 0x00000004) != 0)) {
+            result.statusMessage_ = statusMessage_;
+          }
+        }
+
+        @java.lang.Override
+        public Builder mergeFrom(com.google.protobuf.Message other) {
+          if (other
+              instanceof
+              com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                  .RequiredReview) {
+            return mergeFrom(
+                (com.google.cloud.commerceproducer.v1beta.PrivateOffer
+                        .PublishRequirementGoogleReview.RequiredReview)
+                    other);
+          } else {
+            super.mergeFrom(other);
+            return this;
+          }
+        }
+
+        public Builder mergeFrom(
+            com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                    .RequiredReview
+                other) {
+          if (other
+              == com.google.cloud.commerceproducer.v1beta.PrivateOffer
+                  .PublishRequirementGoogleReview.RequiredReview.getDefaultInstance()) return this;
+          if (other.reviewType_ != 0) {
+            setReviewTypeValue(other.getReviewTypeValue());
+          }
+          if (other.reviewState_ != 0) {
+            setReviewStateValue(other.getReviewStateValue());
+          }
+          if (!other.getStatusMessage().isEmpty()) {
+            statusMessage_ = other.statusMessage_;
+            bitField0_ |= 0x00000004;
+            onChanged();
+          }
+          this.mergeUnknownFields(other.getUnknownFields());
+          onChanged();
+          return this;
+        }
+
+        @java.lang.Override
+        public final boolean isInitialized() {
+          return true;
+        }
+
+        @java.lang.Override
+        public Builder mergeFrom(
+            com.google.protobuf.CodedInputStream input,
+            com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+            throws java.io.IOException {
+          if (extensionRegistry == null) {
+            throw new java.lang.NullPointerException();
+          }
+          try {
+            boolean done = false;
+            while (!done) {
+              int tag = input.readTag();
+              switch (tag) {
+                case 0:
+                  done = true;
+                  break;
+                case 8:
+                  {
+                    reviewType_ = input.readEnum();
+                    bitField0_ |= 0x00000001;
+                    break;
+                  } // case 8
+                case 16:
+                  {
+                    reviewState_ = input.readEnum();
+                    bitField0_ |= 0x00000002;
+                    break;
+                  } // case 16
+                case 26:
+                  {
+                    statusMessage_ = input.readStringRequireUtf8();
+                    bitField0_ |= 0x00000004;
+                    break;
+                  } // case 26
+                default:
+                  {
+                    if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                      done = true; // was an endgroup tag
+                    }
+                    break;
+                  } // default:
+              } // switch (tag)
+            } // while (!done)
+          } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+            throw e.unwrapIOException();
+          } finally {
+            onChanged();
+          } // finally
+          return this;
+        }
+
+        private int bitField0_;
+
+        private int reviewType_ = 0;
+
+        /**
+         *
+         *
+         * <pre>
+         * Output only. The type of review required.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview.ReviewType review_type = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];
+         * </code>
+         *
+         * @return The enum numeric value on the wire for reviewType.
+         */
+        @java.lang.Override
+        public int getReviewTypeValue() {
+          return reviewType_;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Output only. The type of review required.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview.ReviewType review_type = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];
+         * </code>
+         *
+         * @param value The enum numeric value on the wire for reviewType to set.
+         * @return This builder for chaining.
+         */
+        public Builder setReviewTypeValue(int value) {
+          reviewType_ = value;
+          bitField0_ |= 0x00000001;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Output only. The type of review required.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview.ReviewType review_type = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];
+         * </code>
+         *
+         * @return The reviewType.
+         */
+        @java.lang.Override
+        public com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                .RequiredReview.ReviewType
+            getReviewType() {
+          com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                  .RequiredReview.ReviewType
+              result =
+                  com.google.cloud.commerceproducer.v1beta.PrivateOffer
+                      .PublishRequirementGoogleReview.RequiredReview.ReviewType.forNumber(
+                      reviewType_);
+          return result == null
+              ? com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                  .RequiredReview.ReviewType.UNRECOGNIZED
+              : result;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Output only. The type of review required.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview.ReviewType review_type = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];
+         * </code>
+         *
+         * @param value The reviewType to set.
+         * @return This builder for chaining.
+         */
+        public Builder setReviewType(
+            com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                    .RequiredReview.ReviewType
+                value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          bitField0_ |= 0x00000001;
+          reviewType_ = value.getNumber();
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Output only. The type of review required.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview.ReviewType review_type = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];
+         * </code>
+         *
+         * @return This builder for chaining.
+         */
+        public Builder clearReviewType() {
+          bitField0_ = (bitField0_ & ~0x00000001);
+          reviewType_ = 0;
+          onChanged();
+          return this;
+        }
+
+        private int reviewState_ = 0;
+
+        /**
+         *
+         *
+         * <pre>
+         * Output only. The current state of this review.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview.ReviewState review_state = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+         * </code>
+         *
+         * @return The enum numeric value on the wire for reviewState.
+         */
+        @java.lang.Override
+        public int getReviewStateValue() {
+          return reviewState_;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Output only. The current state of this review.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview.ReviewState review_state = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+         * </code>
+         *
+         * @param value The enum numeric value on the wire for reviewState to set.
+         * @return This builder for chaining.
+         */
+        public Builder setReviewStateValue(int value) {
+          reviewState_ = value;
+          bitField0_ |= 0x00000002;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Output only. The current state of this review.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview.ReviewState review_state = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+         * </code>
+         *
+         * @return The reviewState.
+         */
+        @java.lang.Override
+        public com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                .RequiredReview.ReviewState
+            getReviewState() {
+          com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                  .RequiredReview.ReviewState
+              result =
+                  com.google.cloud.commerceproducer.v1beta.PrivateOffer
+                      .PublishRequirementGoogleReview.RequiredReview.ReviewState.forNumber(
+                      reviewState_);
+          return result == null
+              ? com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                  .RequiredReview.ReviewState.UNRECOGNIZED
+              : result;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Output only. The current state of this review.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview.ReviewState review_state = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+         * </code>
+         *
+         * @param value The reviewState to set.
+         * @return This builder for chaining.
+         */
+        public Builder setReviewState(
+            com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                    .RequiredReview.ReviewState
+                value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          bitField0_ |= 0x00000002;
+          reviewState_ = value.getNumber();
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Output only. The current state of this review.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview.ReviewState review_state = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+         * </code>
+         *
+         * @return This builder for chaining.
+         */
+        public Builder clearReviewState() {
+          bitField0_ = (bitField0_ & ~0x00000002);
+          reviewState_ = 0;
+          onChanged();
+          return this;
+        }
+
+        private java.lang.Object statusMessage_ = "";
+
+        /**
+         *
+         *
+         * <pre>
+         * Output only. Free-form, plain-text message from Google describing the
+         * current review status or rejection reason. Intended for human display
+         * rather than programmatic parsing, and omitted when no update is
+         * available (for example, immediately after publishing or once the review
+         * is approved).
+         * </pre>
+         *
+         * <code>string status_message = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+         *
+         * @return The statusMessage.
+         */
+        public java.lang.String getStatusMessage() {
+          java.lang.Object ref = statusMessage_;
+          if (!(ref instanceof java.lang.String)) {
+            com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+            java.lang.String s = bs.toStringUtf8();
+            statusMessage_ = s;
+            return s;
+          } else {
+            return (java.lang.String) ref;
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Output only. Free-form, plain-text message from Google describing the
+         * current review status or rejection reason. Intended for human display
+         * rather than programmatic parsing, and omitted when no update is
+         * available (for example, immediately after publishing or once the review
+         * is approved).
+         * </pre>
+         *
+         * <code>string status_message = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+         *
+         * @return The bytes for statusMessage.
+         */
+        public com.google.protobuf.ByteString getStatusMessageBytes() {
+          java.lang.Object ref = statusMessage_;
+          if (ref instanceof String) {
+            com.google.protobuf.ByteString b =
+                com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+            statusMessage_ = b;
+            return b;
+          } else {
+            return (com.google.protobuf.ByteString) ref;
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Output only. Free-form, plain-text message from Google describing the
+         * current review status or rejection reason. Intended for human display
+         * rather than programmatic parsing, and omitted when no update is
+         * available (for example, immediately after publishing or once the review
+         * is approved).
+         * </pre>
+         *
+         * <code>string status_message = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+         *
+         * @param value The statusMessage to set.
+         * @return This builder for chaining.
+         */
+        public Builder setStatusMessage(java.lang.String value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          statusMessage_ = value;
+          bitField0_ |= 0x00000004;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Output only. Free-form, plain-text message from Google describing the
+         * current review status or rejection reason. Intended for human display
+         * rather than programmatic parsing, and omitted when no update is
+         * available (for example, immediately after publishing or once the review
+         * is approved).
+         * </pre>
+         *
+         * <code>string status_message = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+         *
+         * @return This builder for chaining.
+         */
+        public Builder clearStatusMessage() {
+          statusMessage_ = getDefaultInstance().getStatusMessage();
+          bitField0_ = (bitField0_ & ~0x00000004);
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Output only. Free-form, plain-text message from Google describing the
+         * current review status or rejection reason. Intended for human display
+         * rather than programmatic parsing, and omitted when no update is
+         * available (for example, immediately after publishing or once the review
+         * is approved).
+         * </pre>
+         *
+         * <code>string status_message = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+         *
+         * @param value The bytes for statusMessage to set.
+         * @return This builder for chaining.
+         */
+        public Builder setStatusMessageBytes(com.google.protobuf.ByteString value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          checkByteStringIsUtf8(value);
+          statusMessage_ = value;
+          bitField0_ |= 0x00000004;
+          onChanged();
+          return this;
+        }
+
+        // @@protoc_insertion_point(builder_scope:google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview)
+      }
+
+      // @@protoc_insertion_point(class_scope:google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview)
+      private static final com.google.cloud.commerceproducer.v1beta.PrivateOffer
+              .PublishRequirementGoogleReview.RequiredReview
+          DEFAULT_INSTANCE;
+
+      static {
+        DEFAULT_INSTANCE =
+            new com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                .RequiredReview();
+      }
+
+      public static com.google.cloud.commerceproducer.v1beta.PrivateOffer
+              .PublishRequirementGoogleReview.RequiredReview
+          getDefaultInstance() {
+        return DEFAULT_INSTANCE;
+      }
+
+      private static final com.google.protobuf.Parser<RequiredReview> PARSER =
+          new com.google.protobuf.AbstractParser<RequiredReview>() {
+            @java.lang.Override
+            public RequiredReview parsePartialFrom(
+                com.google.protobuf.CodedInputStream input,
+                com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+                throws com.google.protobuf.InvalidProtocolBufferException {
+              Builder builder = newBuilder();
+              try {
+                builder.mergeFrom(input, extensionRegistry);
+              } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+                throw e.setUnfinishedMessage(builder.buildPartial());
+              } catch (com.google.protobuf.UninitializedMessageException e) {
+                throw e.asInvalidProtocolBufferException()
+                    .setUnfinishedMessage(builder.buildPartial());
+              } catch (java.io.IOException e) {
+                throw new com.google.protobuf.InvalidProtocolBufferException(e)
+                    .setUnfinishedMessage(builder.buildPartial());
+              }
+              return builder.buildPartial();
+            }
+          };
+
+      public static com.google.protobuf.Parser<RequiredReview> parser() {
+        return PARSER;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Parser<RequiredReview> getParserForType() {
+        return PARSER;
+      }
+
+      @java.lang.Override
+      public com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+              .RequiredReview
+          getDefaultInstanceForType() {
+        return DEFAULT_INSTANCE;
+      }
+    }
+
     private int bitField0_;
     public static final int REVIEW_APPROVE_TIME_FIELD_NUMBER = 2;
     private com.google.protobuf.Timestamp reviewApproveTime_;
@@ -728,7 +2428,8 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. The approval time of the Google review process.
+     * Output only. The time when the Google review process completed and the
+     * offer was approved. Unset until the review is approved.
      * </pre>
      *
      * <code>
@@ -746,7 +2447,8 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. The approval time of the Google review process.
+     * Output only. The time when the Google review process completed and the
+     * offer was approved. Unset until the review is approved.
      * </pre>
      *
      * <code>
@@ -766,7 +2468,8 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. The approval time of the Google review process.
+     * Output only. The time when the Google review process completed and the
+     * offer was approved. Unset until the review is approved.
      * </pre>
      *
      * <code>
@@ -778,6 +2481,115 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
       return reviewApproveTime_ == null
           ? com.google.protobuf.Timestamp.getDefaultInstance()
           : reviewApproveTime_;
+    }
+
+    public static final int REQUIRED_REVIEWS_FIELD_NUMBER = 3;
+
+    @SuppressWarnings("serial")
+    private java.util.List<
+            com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                .RequiredReview>
+        requiredReviews_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Unordered list. Individual Google reviews required before
+     * this offer can be published. Duplicate review types will not appear in
+     * this list.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview required_reviews = 3 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.field_behavior) = UNORDERED_LIST];
+     * </code>
+     */
+    @java.lang.Override
+    public java.util.List<
+            com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                .RequiredReview>
+        getRequiredReviewsList() {
+      return requiredReviews_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Unordered list. Individual Google reviews required before
+     * this offer can be published. Duplicate review types will not appear in
+     * this list.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview required_reviews = 3 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.field_behavior) = UNORDERED_LIST];
+     * </code>
+     */
+    @java.lang.Override
+    public java.util.List<
+            ? extends
+                com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                    .RequiredReviewOrBuilder>
+        getRequiredReviewsOrBuilderList() {
+      return requiredReviews_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Unordered list. Individual Google reviews required before
+     * this offer can be published. Duplicate review types will not appear in
+     * this list.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview required_reviews = 3 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.field_behavior) = UNORDERED_LIST];
+     * </code>
+     */
+    @java.lang.Override
+    public int getRequiredReviewsCount() {
+      return requiredReviews_.size();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Unordered list. Individual Google reviews required before
+     * this offer can be published. Duplicate review types will not appear in
+     * this list.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview required_reviews = 3 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.field_behavior) = UNORDERED_LIST];
+     * </code>
+     */
+    @java.lang.Override
+    public com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+            .RequiredReview
+        getRequiredReviews(int index) {
+      return requiredReviews_.get(index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Unordered list. Individual Google reviews required before
+     * this offer can be published. Duplicate review types will not appear in
+     * this list.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview required_reviews = 3 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.field_behavior) = UNORDERED_LIST];
+     * </code>
+     */
+    @java.lang.Override
+    public com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+            .RequiredReviewOrBuilder
+        getRequiredReviewsOrBuilder(int index) {
+      return requiredReviews_.get(index);
     }
 
     private byte memoizedIsInitialized = -1;
@@ -797,6 +2609,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
       if (((bitField0_ & 0x00000001) != 0)) {
         output.writeMessage(2, getReviewApproveTime());
       }
+      for (int i = 0; i < requiredReviews_.size(); i++) {
+        output.writeMessage(3, requiredReviews_.get(i));
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -808,6 +2623,10 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
       size = 0;
       if (((bitField0_ & 0x00000001) != 0)) {
         size += com.google.protobuf.CodedOutputStream.computeMessageSize(2, getReviewApproveTime());
+      }
+      for (int i = 0; i < requiredReviews_.size(); i++) {
+        size +=
+            com.google.protobuf.CodedOutputStream.computeMessageSize(3, requiredReviews_.get(i));
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
@@ -832,6 +2651,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
       if (hasReviewApproveTime()) {
         if (!getReviewApproveTime().equals(other.getReviewApproveTime())) return false;
       }
+      if (!getRequiredReviewsList().equals(other.getRequiredReviewsList())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -846,6 +2666,10 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
       if (hasReviewApproveTime()) {
         hash = (37 * hash) + REVIEW_APPROVE_TIME_FIELD_NUMBER;
         hash = (53 * hash) + getReviewApproveTime().hashCode();
+      }
+      if (getRequiredReviewsCount() > 0) {
+        hash = (37 * hash) + REQUIRED_REVIEWS_FIELD_NUMBER;
+        hash = (53 * hash) + getRequiredReviewsList().hashCode();
       }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
@@ -1014,6 +2838,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
       private void maybeForceBuilderInitialization() {
         if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
           internalGetReviewApproveTimeFieldBuilder();
+          internalGetRequiredReviewsFieldBuilder();
         }
       }
 
@@ -1026,6 +2851,13 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
           reviewApproveTimeBuilder_.dispose();
           reviewApproveTimeBuilder_ = null;
         }
+        if (requiredReviewsBuilder_ == null) {
+          requiredReviews_ = java.util.Collections.emptyList();
+        } else {
+          requiredReviews_ = null;
+          requiredReviewsBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000002);
         return this;
       }
 
@@ -1060,11 +2892,26 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
             result =
                 new com.google.cloud.commerceproducer.v1beta.PrivateOffer
                     .PublishRequirementGoogleReview(this);
+        buildPartialRepeatedFields(result);
         if (bitField0_ != 0) {
           buildPartial0(result);
         }
         onBuilt();
         return result;
+      }
+
+      private void buildPartialRepeatedFields(
+          com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+              result) {
+        if (requiredReviewsBuilder_ == null) {
+          if (((bitField0_ & 0x00000002) != 0)) {
+            requiredReviews_ = java.util.Collections.unmodifiableList(requiredReviews_);
+            bitField0_ = (bitField0_ & ~0x00000002);
+          }
+          result.requiredReviews_ = requiredReviews_;
+        } else {
+          result.requiredReviews_ = requiredReviewsBuilder_.build();
+        }
       }
 
       private void buildPartial0(
@@ -1105,6 +2952,33 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
         if (other.hasReviewApproveTime()) {
           mergeReviewApproveTime(other.getReviewApproveTime());
         }
+        if (requiredReviewsBuilder_ == null) {
+          if (!other.requiredReviews_.isEmpty()) {
+            if (requiredReviews_.isEmpty()) {
+              requiredReviews_ = other.requiredReviews_;
+              bitField0_ = (bitField0_ & ~0x00000002);
+            } else {
+              ensureRequiredReviewsIsMutable();
+              requiredReviews_.addAll(other.requiredReviews_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.requiredReviews_.isEmpty()) {
+            if (requiredReviewsBuilder_.isEmpty()) {
+              requiredReviewsBuilder_.dispose();
+              requiredReviewsBuilder_ = null;
+              requiredReviews_ = other.requiredReviews_;
+              bitField0_ = (bitField0_ & ~0x00000002);
+              requiredReviewsBuilder_ =
+                  com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders
+                      ? internalGetRequiredReviewsFieldBuilder()
+                      : null;
+            } else {
+              requiredReviewsBuilder_.addAllMessages(other.requiredReviews_);
+            }
+          }
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -1138,6 +3012,23 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
                   bitField0_ |= 0x00000001;
                   break;
                 } // case 18
+              case 26:
+                {
+                  com.google.cloud.commerceproducer.v1beta.PrivateOffer
+                          .PublishRequirementGoogleReview.RequiredReview
+                      m =
+                          input.readMessage(
+                              com.google.cloud.commerceproducer.v1beta.PrivateOffer
+                                  .PublishRequirementGoogleReview.RequiredReview.parser(),
+                              extensionRegistry);
+                  if (requiredReviewsBuilder_ == null) {
+                    ensureRequiredReviewsIsMutable();
+                    requiredReviews_.add(m);
+                  } else {
+                    requiredReviewsBuilder_.addMessage(m);
+                  }
+                  break;
+                } // case 26
               default:
                 {
                   if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -1168,7 +3059,8 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        *
        *
        * <pre>
-       * Output only. The approval time of the Google review process.
+       * Output only. The time when the Google review process completed and the
+       * offer was approved. Unset until the review is approved.
        * </pre>
        *
        * <code>
@@ -1185,7 +3077,8 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        *
        *
        * <pre>
-       * Output only. The approval time of the Google review process.
+       * Output only. The time when the Google review process completed and the
+       * offer was approved. Unset until the review is approved.
        * </pre>
        *
        * <code>
@@ -1208,7 +3101,8 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        *
        *
        * <pre>
-       * Output only. The approval time of the Google review process.
+       * Output only. The time when the Google review process completed and the
+       * offer was approved. Unset until the review is approved.
        * </pre>
        *
        * <code>
@@ -1233,7 +3127,8 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        *
        *
        * <pre>
-       * Output only. The approval time of the Google review process.
+       * Output only. The time when the Google review process completed and the
+       * offer was approved. Unset until the review is approved.
        * </pre>
        *
        * <code>
@@ -1255,7 +3150,8 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        *
        *
        * <pre>
-       * Output only. The approval time of the Google review process.
+       * Output only. The time when the Google review process completed and the
+       * offer was approved. Unset until the review is approved.
        * </pre>
        *
        * <code>
@@ -1285,7 +3181,8 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        *
        *
        * <pre>
-       * Output only. The approval time of the Google review process.
+       * Output only. The time when the Google review process completed and the
+       * offer was approved. Unset until the review is approved.
        * </pre>
        *
        * <code>
@@ -1307,7 +3204,8 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        *
        *
        * <pre>
-       * Output only. The approval time of the Google review process.
+       * Output only. The time when the Google review process completed and the
+       * offer was approved. Unset until the review is approved.
        * </pre>
        *
        * <code>
@@ -1324,7 +3222,8 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        *
        *
        * <pre>
-       * Output only. The approval time of the Google review process.
+       * Output only. The time when the Google review process completed and the
+       * offer was approved. Unset until the review is approved.
        * </pre>
        *
        * <code>
@@ -1345,7 +3244,8 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        *
        *
        * <pre>
-       * Output only. The approval time of the Google review process.
+       * Output only. The time when the Google review process completed and the
+       * offer was approved. Unset until the review is approved.
        * </pre>
        *
        * <code>
@@ -1367,6 +3267,508 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
           reviewApproveTime_ = null;
         }
         return reviewApproveTimeBuilder_;
+      }
+
+      private java.util.List<
+              com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                  .RequiredReview>
+          requiredReviews_ = java.util.Collections.emptyList();
+
+      private void ensureRequiredReviewsIsMutable() {
+        if (!((bitField0_ & 0x00000002) != 0)) {
+          requiredReviews_ =
+              new java.util.ArrayList<
+                  com.google.cloud.commerceproducer.v1beta.PrivateOffer
+                      .PublishRequirementGoogleReview.RequiredReview>(requiredReviews_);
+          bitField0_ |= 0x00000002;
+        }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+              com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                  .RequiredReview,
+              com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                  .RequiredReview.Builder,
+              com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                  .RequiredReviewOrBuilder>
+          requiredReviewsBuilder_;
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. Unordered list. Individual Google reviews required before
+       * this offer can be published. Duplicate review types will not appear in
+       * this list.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview required_reviews = 3 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.field_behavior) = UNORDERED_LIST];
+       * </code>
+       */
+      public java.util.List<
+              com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                  .RequiredReview>
+          getRequiredReviewsList() {
+        if (requiredReviewsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(requiredReviews_);
+        } else {
+          return requiredReviewsBuilder_.getMessageList();
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. Unordered list. Individual Google reviews required before
+       * this offer can be published. Duplicate review types will not appear in
+       * this list.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview required_reviews = 3 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.field_behavior) = UNORDERED_LIST];
+       * </code>
+       */
+      public int getRequiredReviewsCount() {
+        if (requiredReviewsBuilder_ == null) {
+          return requiredReviews_.size();
+        } else {
+          return requiredReviewsBuilder_.getCount();
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. Unordered list. Individual Google reviews required before
+       * this offer can be published. Duplicate review types will not appear in
+       * this list.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview required_reviews = 3 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.field_behavior) = UNORDERED_LIST];
+       * </code>
+       */
+      public com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+              .RequiredReview
+          getRequiredReviews(int index) {
+        if (requiredReviewsBuilder_ == null) {
+          return requiredReviews_.get(index);
+        } else {
+          return requiredReviewsBuilder_.getMessage(index);
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. Unordered list. Individual Google reviews required before
+       * this offer can be published. Duplicate review types will not appear in
+       * this list.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview required_reviews = 3 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.field_behavior) = UNORDERED_LIST];
+       * </code>
+       */
+      public Builder setRequiredReviews(
+          int index,
+          com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                  .RequiredReview
+              value) {
+        if (requiredReviewsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureRequiredReviewsIsMutable();
+          requiredReviews_.set(index, value);
+          onChanged();
+        } else {
+          requiredReviewsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. Unordered list. Individual Google reviews required before
+       * this offer can be published. Duplicate review types will not appear in
+       * this list.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview required_reviews = 3 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.field_behavior) = UNORDERED_LIST];
+       * </code>
+       */
+      public Builder setRequiredReviews(
+          int index,
+          com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                  .RequiredReview.Builder
+              builderForValue) {
+        if (requiredReviewsBuilder_ == null) {
+          ensureRequiredReviewsIsMutable();
+          requiredReviews_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          requiredReviewsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. Unordered list. Individual Google reviews required before
+       * this offer can be published. Duplicate review types will not appear in
+       * this list.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview required_reviews = 3 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.field_behavior) = UNORDERED_LIST];
+       * </code>
+       */
+      public Builder addRequiredReviews(
+          com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                  .RequiredReview
+              value) {
+        if (requiredReviewsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureRequiredReviewsIsMutable();
+          requiredReviews_.add(value);
+          onChanged();
+        } else {
+          requiredReviewsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. Unordered list. Individual Google reviews required before
+       * this offer can be published. Duplicate review types will not appear in
+       * this list.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview required_reviews = 3 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.field_behavior) = UNORDERED_LIST];
+       * </code>
+       */
+      public Builder addRequiredReviews(
+          int index,
+          com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                  .RequiredReview
+              value) {
+        if (requiredReviewsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureRequiredReviewsIsMutable();
+          requiredReviews_.add(index, value);
+          onChanged();
+        } else {
+          requiredReviewsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. Unordered list. Individual Google reviews required before
+       * this offer can be published. Duplicate review types will not appear in
+       * this list.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview required_reviews = 3 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.field_behavior) = UNORDERED_LIST];
+       * </code>
+       */
+      public Builder addRequiredReviews(
+          com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                  .RequiredReview.Builder
+              builderForValue) {
+        if (requiredReviewsBuilder_ == null) {
+          ensureRequiredReviewsIsMutable();
+          requiredReviews_.add(builderForValue.build());
+          onChanged();
+        } else {
+          requiredReviewsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. Unordered list. Individual Google reviews required before
+       * this offer can be published. Duplicate review types will not appear in
+       * this list.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview required_reviews = 3 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.field_behavior) = UNORDERED_LIST];
+       * </code>
+       */
+      public Builder addRequiredReviews(
+          int index,
+          com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                  .RequiredReview.Builder
+              builderForValue) {
+        if (requiredReviewsBuilder_ == null) {
+          ensureRequiredReviewsIsMutable();
+          requiredReviews_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          requiredReviewsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. Unordered list. Individual Google reviews required before
+       * this offer can be published. Duplicate review types will not appear in
+       * this list.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview required_reviews = 3 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.field_behavior) = UNORDERED_LIST];
+       * </code>
+       */
+      public Builder addAllRequiredReviews(
+          java.lang.Iterable<
+                  ? extends
+                      com.google.cloud.commerceproducer.v1beta.PrivateOffer
+                          .PublishRequirementGoogleReview.RequiredReview>
+              values) {
+        if (requiredReviewsBuilder_ == null) {
+          ensureRequiredReviewsIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(values, requiredReviews_);
+          onChanged();
+        } else {
+          requiredReviewsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. Unordered list. Individual Google reviews required before
+       * this offer can be published. Duplicate review types will not appear in
+       * this list.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview required_reviews = 3 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.field_behavior) = UNORDERED_LIST];
+       * </code>
+       */
+      public Builder clearRequiredReviews() {
+        if (requiredReviewsBuilder_ == null) {
+          requiredReviews_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000002);
+          onChanged();
+        } else {
+          requiredReviewsBuilder_.clear();
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. Unordered list. Individual Google reviews required before
+       * this offer can be published. Duplicate review types will not appear in
+       * this list.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview required_reviews = 3 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.field_behavior) = UNORDERED_LIST];
+       * </code>
+       */
+      public Builder removeRequiredReviews(int index) {
+        if (requiredReviewsBuilder_ == null) {
+          ensureRequiredReviewsIsMutable();
+          requiredReviews_.remove(index);
+          onChanged();
+        } else {
+          requiredReviewsBuilder_.remove(index);
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. Unordered list. Individual Google reviews required before
+       * this offer can be published. Duplicate review types will not appear in
+       * this list.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview required_reviews = 3 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.field_behavior) = UNORDERED_LIST];
+       * </code>
+       */
+      public com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+              .RequiredReview.Builder
+          getRequiredReviewsBuilder(int index) {
+        return internalGetRequiredReviewsFieldBuilder().getBuilder(index);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. Unordered list. Individual Google reviews required before
+       * this offer can be published. Duplicate review types will not appear in
+       * this list.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview required_reviews = 3 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.field_behavior) = UNORDERED_LIST];
+       * </code>
+       */
+      public com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+              .RequiredReviewOrBuilder
+          getRequiredReviewsOrBuilder(int index) {
+        if (requiredReviewsBuilder_ == null) {
+          return requiredReviews_.get(index);
+        } else {
+          return requiredReviewsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. Unordered list. Individual Google reviews required before
+       * this offer can be published. Duplicate review types will not appear in
+       * this list.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview required_reviews = 3 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.field_behavior) = UNORDERED_LIST];
+       * </code>
+       */
+      public java.util.List<
+              ? extends
+                  com.google.cloud.commerceproducer.v1beta.PrivateOffer
+                      .PublishRequirementGoogleReview.RequiredReviewOrBuilder>
+          getRequiredReviewsOrBuilderList() {
+        if (requiredReviewsBuilder_ != null) {
+          return requiredReviewsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(requiredReviews_);
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. Unordered list. Individual Google reviews required before
+       * this offer can be published. Duplicate review types will not appear in
+       * this list.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview required_reviews = 3 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.field_behavior) = UNORDERED_LIST];
+       * </code>
+       */
+      public com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+              .RequiredReview.Builder
+          addRequiredReviewsBuilder() {
+        return internalGetRequiredReviewsFieldBuilder()
+            .addBuilder(
+                com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                    .RequiredReview.getDefaultInstance());
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. Unordered list. Individual Google reviews required before
+       * this offer can be published. Duplicate review types will not appear in
+       * this list.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview required_reviews = 3 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.field_behavior) = UNORDERED_LIST];
+       * </code>
+       */
+      public com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+              .RequiredReview.Builder
+          addRequiredReviewsBuilder(int index) {
+        return internalGetRequiredReviewsFieldBuilder()
+            .addBuilder(
+                index,
+                com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                    .RequiredReview.getDefaultInstance());
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. Unordered list. Individual Google reviews required before
+       * this offer can be published. Duplicate review types will not appear in
+       * this list.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview.RequiredReview required_reviews = 3 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.field_behavior) = UNORDERED_LIST];
+       * </code>
+       */
+      public java.util.List<
+              com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                  .RequiredReview.Builder>
+          getRequiredReviewsBuilderList() {
+        return internalGetRequiredReviewsFieldBuilder().getBuilderList();
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+              com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                  .RequiredReview,
+              com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                  .RequiredReview.Builder,
+              com.google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview
+                  .RequiredReviewOrBuilder>
+          internalGetRequiredReviewsFieldBuilder() {
+        if (requiredReviewsBuilder_ == null) {
+          requiredReviewsBuilder_ =
+              new com.google.protobuf.RepeatedFieldBuilder<
+                  com.google.cloud.commerceproducer.v1beta.PrivateOffer
+                      .PublishRequirementGoogleReview.RequiredReview,
+                  com.google.cloud.commerceproducer.v1beta.PrivateOffer
+                      .PublishRequirementGoogleReview.RequiredReview.Builder,
+                  com.google.cloud.commerceproducer.v1beta.PrivateOffer
+                      .PublishRequirementGoogleReview.RequiredReviewOrBuilder>(
+                  requiredReviews_,
+                  ((bitField0_ & 0x00000002) != 0),
+                  getParentForChildren(),
+                  isClean());
+          requiredReviews_ = null;
+        }
+        return requiredReviewsBuilder_;
       }
 
       // @@protoc_insertion_point(builder_scope:google.cloud.commerceproducer.v1beta.PrivateOffer.PublishRequirementGoogleReview)
@@ -3270,7 +5672,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * </code>
      *
      * @deprecated google.cloud.commerceproducer.v1beta.PrivateOffer.Customer.address is deprecated.
-     *     See google/cloud/commerceproducer/v1beta/private_offer.proto;l=98
+     *     See google/cloud/commerceproducer/v1beta/private_offer.proto;l=157
      * @return The address.
      */
     @java.lang.Deprecated
@@ -3289,7 +5691,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * </code>
      *
      * @deprecated google.cloud.commerceproducer.v1beta.PrivateOffer.Customer.address is deprecated.
-     *     See google/cloud/commerceproducer/v1beta/private_offer.proto;l=98
+     *     See google/cloud/commerceproducer/v1beta/private_offer.proto;l=157
      * @return The bytes for address.
      */
     @java.lang.Deprecated
@@ -3596,7 +5998,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * </code>
      *
      * @deprecated google.cloud.commerceproducer.v1beta.PrivateOffer.Customer.address is deprecated.
-     *     See google/cloud/commerceproducer/v1beta/private_offer.proto;l=98
+     *     See google/cloud/commerceproducer/v1beta/private_offer.proto;l=157
      * @return The address.
      */
     @java.lang.Override
@@ -3626,7 +6028,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * </code>
      *
      * @deprecated google.cloud.commerceproducer.v1beta.PrivateOffer.Customer.address is deprecated.
-     *     See google/cloud/commerceproducer/v1beta/private_offer.proto;l=98
+     *     See google/cloud/commerceproducer/v1beta/private_offer.proto;l=157
      * @return The bytes for address.
      */
     @java.lang.Override
@@ -4514,7 +6916,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * </code>
        *
        * @deprecated google.cloud.commerceproducer.v1beta.PrivateOffer.Customer.address is
-       *     deprecated. See google/cloud/commerceproducer/v1beta/private_offer.proto;l=98
+       *     deprecated. See google/cloud/commerceproducer/v1beta/private_offer.proto;l=157
        * @return The address.
        */
       @java.lang.Deprecated
@@ -4543,7 +6945,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * </code>
        *
        * @deprecated google.cloud.commerceproducer.v1beta.PrivateOffer.Customer.address is
-       *     deprecated. See google/cloud/commerceproducer/v1beta/private_offer.proto;l=98
+       *     deprecated. See google/cloud/commerceproducer/v1beta/private_offer.proto;l=157
        * @return The bytes for address.
        */
       @java.lang.Deprecated
@@ -4572,7 +6974,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * </code>
        *
        * @deprecated google.cloud.commerceproducer.v1beta.PrivateOffer.Customer.address is
-       *     deprecated. See google/cloud/commerceproducer/v1beta/private_offer.proto;l=98
+       *     deprecated. See google/cloud/commerceproducer/v1beta/private_offer.proto;l=157
        * @param value The address to set.
        * @return This builder for chaining.
        */
@@ -4600,7 +7002,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * </code>
        *
        * @deprecated google.cloud.commerceproducer.v1beta.PrivateOffer.Customer.address is
-       *     deprecated. See google/cloud/commerceproducer/v1beta/private_offer.proto;l=98
+       *     deprecated. See google/cloud/commerceproducer/v1beta/private_offer.proto;l=157
        * @return This builder for chaining.
        */
       @java.lang.Deprecated
@@ -4624,7 +7026,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * </code>
        *
        * @deprecated google.cloud.commerceproducer.v1beta.PrivateOffer.Customer.address is
-       *     deprecated. See google/cloud/commerceproducer/v1beta/private_offer.proto;l=98
+       *     deprecated. See google/cloud/commerceproducer/v1beta/private_offer.proto;l=157
        * @param value The bytes for address to set.
        * @return This builder for chaining.
        */
@@ -5069,7 +7471,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * </code>
      *
      * @deprecated google.cloud.commerceproducer.v1beta.PrivateOffer.Term.unlimited_renewal is
-     *     deprecated. See google/cloud/commerceproducer/v1beta/private_offer.proto;l=247
+     *     deprecated. See google/cloud/commerceproducer/v1beta/private_offer.proto;l=304
      * @return Whether the unlimitedRenewal field is set.
      */
     @java.lang.Deprecated
@@ -5089,7 +7491,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * </code>
      *
      * @deprecated google.cloud.commerceproducer.v1beta.PrivateOffer.Term.unlimited_renewal is
-     *     deprecated. See google/cloud/commerceproducer/v1beta/private_offer.proto;l=247
+     *     deprecated. See google/cloud/commerceproducer/v1beta/private_offer.proto;l=304
      * @return The unlimitedRenewal.
      */
     @java.lang.Deprecated
@@ -5685,8 +8087,6 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * duration.
        * * The amended private offer must not have a standard interval
        * of `MONTHLY_POSTPAY`.
-       *
-       * This is currently not supported.
        * </pre>
        *
        * <code>MATCH_AMENDED_OFFER = 3;</code>
@@ -5779,8 +8179,6 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * duration.
        * * The amended private offer must not have a standard interval
        * of `MONTHLY_POSTPAY`.
-       *
-       * This is currently not supported.
        * </pre>
        *
        * <code>MATCH_AMENDED_OFFER = 3;</code>
@@ -6190,7 +8588,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * </code>
      *
      * @deprecated google.cloud.commerceproducer.v1beta.PrivateOffer.Term.unlimited_renewal is
-     *     deprecated. See google/cloud/commerceproducer/v1beta/private_offer.proto;l=247
+     *     deprecated. See google/cloud/commerceproducer/v1beta/private_offer.proto;l=304
      * @return Whether the unlimitedRenewal field is set.
      */
     @java.lang.Override
@@ -6213,7 +8611,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * </code>
      *
      * @deprecated google.cloud.commerceproducer.v1beta.PrivateOffer.Term.unlimited_renewal is
-     *     deprecated. See google/cloud/commerceproducer/v1beta/private_offer.proto;l=247
+     *     deprecated. See google/cloud/commerceproducer/v1beta/private_offer.proto;l=304
      * @return The unlimitedRenewal.
      */
     @java.lang.Override
@@ -7717,7 +10115,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * </code>
        *
        * @deprecated google.cloud.commerceproducer.v1beta.PrivateOffer.Term.unlimited_renewal is
-       *     deprecated. See google/cloud/commerceproducer/v1beta/private_offer.proto;l=247
+       *     deprecated. See google/cloud/commerceproducer/v1beta/private_offer.proto;l=304
        * @return Whether the unlimitedRenewal field is set.
        */
       @java.lang.Deprecated
@@ -7739,7 +10137,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * </code>
        *
        * @deprecated google.cloud.commerceproducer.v1beta.PrivateOffer.Term.unlimited_renewal is
-       *     deprecated. See google/cloud/commerceproducer/v1beta/private_offer.proto;l=247
+       *     deprecated. See google/cloud/commerceproducer/v1beta/private_offer.proto;l=304
        * @return The unlimitedRenewal.
        */
       @java.lang.Deprecated
@@ -7764,7 +10162,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * </code>
        *
        * @deprecated google.cloud.commerceproducer.v1beta.PrivateOffer.Term.unlimited_renewal is
-       *     deprecated. See google/cloud/commerceproducer/v1beta/private_offer.proto;l=247
+       *     deprecated. See google/cloud/commerceproducer/v1beta/private_offer.proto;l=304
        * @param value The unlimitedRenewal to set.
        * @return This builder for chaining.
        */
@@ -7791,7 +10189,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * </code>
        *
        * @deprecated google.cloud.commerceproducer.v1beta.PrivateOffer.Term.unlimited_renewal is
-       *     deprecated. See google/cloud/commerceproducer/v1beta/private_offer.proto;l=247
+       *     deprecated. See google/cloud/commerceproducer/v1beta/private_offer.proto;l=304
        * @return This builder for chaining.
        */
       @java.lang.Deprecated
@@ -9284,6 +11682,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * Must be in the same project as the private offer, and must be effective
      * at the time of publishing. Must be present to publish the offer.
      *
+     * Private offers aren't supported for products that are included in a
+     * bundle. Create a private offer for the bundle instead.
+     *
      * Format:
      * projects/{project}/locations/{location}/services/{service}/standardOffers/{standard_offer}
      * </pre>
@@ -9303,6 +11704,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * Optional. The StandardOffer this PrivateOffer is based on.
      * Must be in the same project as the private offer, and must be effective
      * at the time of publishing. Must be present to publish the offer.
+     *
+     * Private offers aren't supported for products that are included in a
+     * bundle. Create a private offer for the bundle instead.
      *
      * Format:
      * projects/{project}/locations/{location}/services/{service}/standardOffers/{standard_offer}
@@ -9480,8 +11884,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * Not included for `PRIVATE_OFFER_VIEW_BASIC`.
      * Included for `PRIVATE_OFFER_VIEW_FULL` if all necessary information is
      * available to generate the timeline, and if the offer has
-     * 'standard_interval_price' of 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED',
-     * 'QUARTERLY_NOT_PRORATED', or 'YEARLY_NOT_PRORATED'.
+     * `custom_interval_price`, or `standard_interval_price` of
+     * 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED', 'QUARTERLY_NOT_PRORATED', or
+     * 'YEARLY_NOT_PRORATED'.
      * </pre>
      *
      * <code>
@@ -9500,8 +11905,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * Not included for `PRIVATE_OFFER_VIEW_BASIC`.
      * Included for `PRIVATE_OFFER_VIEW_FULL` if all necessary information is
      * available to generate the timeline, and if the offer has
-     * 'standard_interval_price' of 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED',
-     * 'QUARTERLY_NOT_PRORATED', or 'YEARLY_NOT_PRORATED'.
+     * `custom_interval_price`, or `standard_interval_price` of
+     * 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED', 'QUARTERLY_NOT_PRORATED', or
+     * 'YEARLY_NOT_PRORATED'.
      * </pre>
      *
      * <code>
@@ -9519,8 +11925,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * Not included for `PRIVATE_OFFER_VIEW_BASIC`.
      * Included for `PRIVATE_OFFER_VIEW_FULL` if all necessary information is
      * available to generate the timeline, and if the offer has
-     * 'standard_interval_price' of 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED',
-     * 'QUARTERLY_NOT_PRORATED', or 'YEARLY_NOT_PRORATED'.
+     * `custom_interval_price`, or `standard_interval_price` of
+     * 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED', 'QUARTERLY_NOT_PRORATED', or
+     * 'YEARLY_NOT_PRORATED'.
      * </pre>
      *
      * <code>
@@ -9537,8 +11944,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * Not included for `PRIVATE_OFFER_VIEW_BASIC`.
      * Included for `PRIVATE_OFFER_VIEW_FULL` if all necessary information is
      * available to generate the timeline, and if the offer has
-     * 'standard_interval_price' of 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED',
-     * 'QUARTERLY_NOT_PRORATED', or 'YEARLY_NOT_PRORATED'.
+     * `custom_interval_price`, or `standard_interval_price` of
+     * 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED', 'QUARTERLY_NOT_PRORATED', or
+     * 'YEARLY_NOT_PRORATED'.
      * </pre>
      *
      * <code>
@@ -9559,8 +11967,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * Not included for `PRIVATE_OFFER_VIEW_BASIC`.
      * Included for `PRIVATE_OFFER_VIEW_FULL` if all necessary information is
      * available to generate the timeline, and if the offer has
-     * 'standard_interval_price' of 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED',
-     * 'QUARTERLY_NOT_PRORATED', or 'YEARLY_NOT_PRORATED'.
+     * `custom_interval_price`, or `standard_interval_price` of
+     * 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED', 'QUARTERLY_NOT_PRORATED', or
+     * 'YEARLY_NOT_PRORATED'.
      * </pre>
      *
      * <code>
@@ -14689,10 +17098,10 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
          *
          * <pre>
          * Optional. Flat fee overriding the default flat fee in the base
-         * standard offer. Value cannot be negative. The currency must be "USD"
+         * standard offer. Value cannot be negative. The currency must be `USD`
          * and precision is limited to cents. Must be present to publish the
          * offer, if the parent message is set. The maximum allowed value is
-         * 1,000,000,000 USD.
+         * 1,000,000,000 units.
          * </pre>
          *
          * <code>.google.type.Money flat_fee_override = 1 [(.google.api.field_behavior) = OPTIONAL];
@@ -14707,10 +17116,10 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
          *
          * <pre>
          * Optional. Flat fee overriding the default flat fee in the base
-         * standard offer. Value cannot be negative. The currency must be "USD"
+         * standard offer. Value cannot be negative. The currency must be `USD`
          * and precision is limited to cents. Must be present to publish the
          * offer, if the parent message is set. The maximum allowed value is
-         * 1,000,000,000 USD.
+         * 1,000,000,000 units.
          * </pre>
          *
          * <code>.google.type.Money flat_fee_override = 1 [(.google.api.field_behavior) = OPTIONAL];
@@ -14725,10 +17134,10 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
          *
          * <pre>
          * Optional. Flat fee overriding the default flat fee in the base
-         * standard offer. Value cannot be negative. The currency must be "USD"
+         * standard offer. Value cannot be negative. The currency must be `USD`
          * and precision is limited to cents. Must be present to publish the
          * offer, if the parent message is set. The maximum allowed value is
-         * 1,000,000,000 USD.
+         * 1,000,000,000 units.
          * </pre>
          *
          * <code>.google.type.Money flat_fee_override = 1 [(.google.api.field_behavior) = OPTIONAL];
@@ -14796,10 +17205,10 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
          *
          * <pre>
          * Optional. Flat fee overriding the default flat fee in the base
-         * standard offer. Value cannot be negative. The currency must be "USD"
+         * standard offer. Value cannot be negative. The currency must be `USD`
          * and precision is limited to cents. Must be present to publish the
          * offer, if the parent message is set. The maximum allowed value is
-         * 1,000,000,000 USD.
+         * 1,000,000,000 units.
          * </pre>
          *
          * <code>.google.type.Money flat_fee_override = 1 [(.google.api.field_behavior) = OPTIONAL];
@@ -14817,10 +17226,10 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
          *
          * <pre>
          * Optional. Flat fee overriding the default flat fee in the base
-         * standard offer. Value cannot be negative. The currency must be "USD"
+         * standard offer. Value cannot be negative. The currency must be `USD`
          * and precision is limited to cents. Must be present to publish the
          * offer, if the parent message is set. The maximum allowed value is
-         * 1,000,000,000 USD.
+         * 1,000,000,000 units.
          * </pre>
          *
          * <code>.google.type.Money flat_fee_override = 1 [(.google.api.field_behavior) = OPTIONAL];
@@ -14840,10 +17249,10 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
          *
          * <pre>
          * Optional. Flat fee overriding the default flat fee in the base
-         * standard offer. Value cannot be negative. The currency must be "USD"
+         * standard offer. Value cannot be negative. The currency must be `USD`
          * and precision is limited to cents. Must be present to publish the
          * offer, if the parent message is set. The maximum allowed value is
-         * 1,000,000,000 USD.
+         * 1,000,000,000 units.
          * </pre>
          *
          * <code>.google.type.Money flat_fee_override = 1 [(.google.api.field_behavior) = OPTIONAL];
@@ -15266,10 +17675,10 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            *
            * <pre>
            * Optional. Flat fee overriding the default flat fee in the base
-           * standard offer. Value cannot be negative. The currency must be "USD"
+           * standard offer. Value cannot be negative. The currency must be `USD`
            * and precision is limited to cents. Must be present to publish the
            * offer, if the parent message is set. The maximum allowed value is
-           * 1,000,000,000 USD.
+           * 1,000,000,000 units.
            * </pre>
            *
            * <code>
@@ -15287,10 +17696,10 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            *
            * <pre>
            * Optional. Flat fee overriding the default flat fee in the base
-           * standard offer. Value cannot be negative. The currency must be "USD"
+           * standard offer. Value cannot be negative. The currency must be `USD`
            * and precision is limited to cents. Must be present to publish the
            * offer, if the parent message is set. The maximum allowed value is
-           * 1,000,000,000 USD.
+           * 1,000,000,000 units.
            * </pre>
            *
            * <code>
@@ -15314,10 +17723,10 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            *
            * <pre>
            * Optional. Flat fee overriding the default flat fee in the base
-           * standard offer. Value cannot be negative. The currency must be "USD"
+           * standard offer. Value cannot be negative. The currency must be `USD`
            * and precision is limited to cents. Must be present to publish the
            * offer, if the parent message is set. The maximum allowed value is
-           * 1,000,000,000 USD.
+           * 1,000,000,000 units.
            * </pre>
            *
            * <code>
@@ -15343,10 +17752,10 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            *
            * <pre>
            * Optional. Flat fee overriding the default flat fee in the base
-           * standard offer. Value cannot be negative. The currency must be "USD"
+           * standard offer. Value cannot be negative. The currency must be `USD`
            * and precision is limited to cents. Must be present to publish the
            * offer, if the parent message is set. The maximum allowed value is
-           * 1,000,000,000 USD.
+           * 1,000,000,000 units.
            * </pre>
            *
            * <code>
@@ -15369,10 +17778,10 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            *
            * <pre>
            * Optional. Flat fee overriding the default flat fee in the base
-           * standard offer. Value cannot be negative. The currency must be "USD"
+           * standard offer. Value cannot be negative. The currency must be `USD`
            * and precision is limited to cents. Must be present to publish the
            * offer, if the parent message is set. The maximum allowed value is
-           * 1,000,000,000 USD.
+           * 1,000,000,000 units.
            * </pre>
            *
            * <code>
@@ -15403,10 +17812,10 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            *
            * <pre>
            * Optional. Flat fee overriding the default flat fee in the base
-           * standard offer. Value cannot be negative. The currency must be "USD"
+           * standard offer. Value cannot be negative. The currency must be `USD`
            * and precision is limited to cents. Must be present to publish the
            * offer, if the parent message is set. The maximum allowed value is
-           * 1,000,000,000 USD.
+           * 1,000,000,000 units.
            * </pre>
            *
            * <code>
@@ -15429,10 +17838,10 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            *
            * <pre>
            * Optional. Flat fee overriding the default flat fee in the base
-           * standard offer. Value cannot be negative. The currency must be "USD"
+           * standard offer. Value cannot be negative. The currency must be `USD`
            * and precision is limited to cents. Must be present to publish the
            * offer, if the parent message is set. The maximum allowed value is
-           * 1,000,000,000 USD.
+           * 1,000,000,000 units.
            * </pre>
            *
            * <code>
@@ -15450,10 +17859,10 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            *
            * <pre>
            * Optional. Flat fee overriding the default flat fee in the base
-           * standard offer. Value cannot be negative. The currency must be "USD"
+           * standard offer. Value cannot be negative. The currency must be `USD`
            * and precision is limited to cents. Must be present to publish the
            * offer, if the parent message is set. The maximum allowed value is
-           * 1,000,000,000 USD.
+           * 1,000,000,000 units.
            * </pre>
            *
            * <code>
@@ -15475,10 +17884,10 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            *
            * <pre>
            * Optional. Flat fee overriding the default flat fee in the base
-           * standard offer. Value cannot be negative. The currency must be "USD"
+           * standard offer. Value cannot be negative. The currency must be `USD`
            * and precision is limited to cents. Must be present to publish the
            * offer, if the parent message is set. The maximum allowed value is
-           * 1,000,000,000 USD.
+           * 1,000,000,000 units.
            * </pre>
            *
            * <code>
@@ -15573,7 +17982,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
          * <pre>
          * Optional. The commitment balance that the customer will receive.
          * Value cannot be negative.
-         * The currency must be "USD" and precision is limited to cents.
+         * The currency must be `USD` and precision is limited to cents.
          * Must be present to publish the offer, if the parent message is set.
          * The maximum allowed value is 1,000,000,000 USD.
          *
@@ -15598,7 +18007,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
          * <pre>
          * Optional. The commitment balance that the customer will receive.
          * Value cannot be negative.
-         * The currency must be "USD" and precision is limited to cents.
+         * The currency must be `USD` and precision is limited to cents.
          * Must be present to publish the offer, if the parent message is set.
          * The maximum allowed value is 1,000,000,000 USD.
          *
@@ -15623,7 +18032,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
          * <pre>
          * Optional. The commitment balance that the customer will receive.
          * Value cannot be negative.
-         * The currency must be "USD" and precision is limited to cents.
+         * The currency must be `USD` and precision is limited to cents.
          * Must be present to publish the offer, if the parent message is set.
          * The maximum allowed value is 1,000,000,000 USD.
          *
@@ -15650,10 +18059,20 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
          * `commitment_amount` is $100 then the discounted amount will be $90.
          * The customer is charged $90 and receives $100 in credits.
          *
-         * All reported usage will be charged at the standard price.
-         * If this field is set, the `price_model.usage` must be unset. A
-         * private offer can apply a discount to all usage or to a usage
-         * commitment, but not both.
+         * This discount is applied only to `commitment_amount` to determine the
+         * customer payment for the commitment, which is received in the form
+         * of usage credits. Unlike discounts specified in `price_model.usage`
+         * this discount does not apply to usage fees, as discounting both the
+         * commitment payment and the usage fees multiplicatively compounds the
+         * effective discount. If this field is set, the `price_model.usage`
+         * must be unset. A private offer can contain a discount to usage fees
+         * or to the commitment payment, but not both.
+         *
+         * NOTE: While a single private offer cannot contain both usage fee
+         * discounts and a commitment discount, a customer can still receive an
+         * effective compounded discount if issued multiple private offers
+         * separately containing a commitment discount and a usage fee discount
+         * that apply to the same SKU.
          *
          * Must be between 0 and 100 inclusive, with precision up to 2 decimal
          * places. If this field is set, then the allowed pattern for 'value'
@@ -15682,10 +18101,20 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
          * `commitment_amount` is $100 then the discounted amount will be $90.
          * The customer is charged $90 and receives $100 in credits.
          *
-         * All reported usage will be charged at the standard price.
-         * If this field is set, the `price_model.usage` must be unset. A
-         * private offer can apply a discount to all usage or to a usage
-         * commitment, but not both.
+         * This discount is applied only to `commitment_amount` to determine the
+         * customer payment for the commitment, which is received in the form
+         * of usage credits. Unlike discounts specified in `price_model.usage`
+         * this discount does not apply to usage fees, as discounting both the
+         * commitment payment and the usage fees multiplicatively compounds the
+         * effective discount. If this field is set, the `price_model.usage`
+         * must be unset. A private offer can contain a discount to usage fees
+         * or to the commitment payment, but not both.
+         *
+         * NOTE: While a single private offer cannot contain both usage fee
+         * discounts and a commitment discount, a customer can still receive an
+         * effective compounded discount if issued multiple private offers
+         * separately containing a commitment discount and a usage fee discount
+         * that apply to the same SKU.
          *
          * Must be between 0 and 100 inclusive, with precision up to 2 decimal
          * places. If this field is set, then the allowed pattern for 'value'
@@ -15714,10 +18143,20 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
          * `commitment_amount` is $100 then the discounted amount will be $90.
          * The customer is charged $90 and receives $100 in credits.
          *
-         * All reported usage will be charged at the standard price.
-         * If this field is set, the `price_model.usage` must be unset. A
-         * private offer can apply a discount to all usage or to a usage
-         * commitment, but not both.
+         * This discount is applied only to `commitment_amount` to determine the
+         * customer payment for the commitment, which is received in the form
+         * of usage credits. Unlike discounts specified in `price_model.usage`
+         * this discount does not apply to usage fees, as discounting both the
+         * commitment payment and the usage fees multiplicatively compounds the
+         * effective discount. If this field is set, the `price_model.usage`
+         * must be unset. A private offer can contain a discount to usage fees
+         * or to the commitment payment, but not both.
+         *
+         * NOTE: While a single private offer cannot contain both usage fee
+         * discounts and a commitment discount, a customer can still receive an
+         * effective compounded discount if issued multiple private offers
+         * separately containing a commitment discount and a usage fee discount
+         * that apply to the same SKU.
          *
          * Must be between 0 and 100 inclusive, with precision up to 2 decimal
          * places. If this field is set, then the allowed pattern for 'value'
@@ -15744,7 +18183,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
          * varying the `commitment_amount` and `discount_percent`.
          *
          * Value cannot be negative.
-         * The currency must be "USD" and precision is limited to cents.
+         * The currency must be `USD` and precision is limited to cents.
          * The maximum allowed value is 1,000,000 USD.
          * </pre>
          *
@@ -15765,7 +18204,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
          * varying the `commitment_amount` and `discount_percent`.
          *
          * Value cannot be negative.
-         * The currency must be "USD" and precision is limited to cents.
+         * The currency must be `USD` and precision is limited to cents.
          * The maximum allowed value is 1,000,000 USD.
          * </pre>
          *
@@ -15786,7 +18225,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
          * varying the `commitment_amount` and `discount_percent`.
          *
          * Value cannot be negative.
-         * The currency must be "USD" and precision is limited to cents.
+         * The currency must be `USD` and precision is limited to cents.
          * The maximum allowed value is 1,000,000 USD.
          * </pre>
          *
@@ -15875,7 +18314,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
          * <pre>
          * Optional. The commitment balance that the customer will receive.
          * Value cannot be negative.
-         * The currency must be "USD" and precision is limited to cents.
+         * The currency must be `USD` and precision is limited to cents.
          * Must be present to publish the offer, if the parent message is set.
          * The maximum allowed value is 1,000,000,000 USD.
          *
@@ -15903,7 +18342,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
          * <pre>
          * Optional. The commitment balance that the customer will receive.
          * Value cannot be negative.
-         * The currency must be "USD" and precision is limited to cents.
+         * The currency must be `USD` and precision is limited to cents.
          * Must be present to publish the offer, if the parent message is set.
          * The maximum allowed value is 1,000,000,000 USD.
          *
@@ -15933,7 +18372,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
          * <pre>
          * Optional. The commitment balance that the customer will receive.
          * Value cannot be negative.
-         * The currency must be "USD" and precision is limited to cents.
+         * The currency must be `USD` and precision is limited to cents.
          * Must be present to publish the offer, if the parent message is set.
          * The maximum allowed value is 1,000,000,000 USD.
          *
@@ -15968,10 +18407,20 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
          * `commitment_amount` is $100 then the discounted amount will be $90.
          * The customer is charged $90 and receives $100 in credits.
          *
-         * All reported usage will be charged at the standard price.
-         * If this field is set, the `price_model.usage` must be unset. A
-         * private offer can apply a discount to all usage or to a usage
-         * commitment, but not both.
+         * This discount is applied only to `commitment_amount` to determine the
+         * customer payment for the commitment, which is received in the form
+         * of usage credits. Unlike discounts specified in `price_model.usage`
+         * this discount does not apply to usage fees, as discounting both the
+         * commitment payment and the usage fees multiplicatively compounds the
+         * effective discount. If this field is set, the `price_model.usage`
+         * must be unset. A private offer can contain a discount to usage fees
+         * or to the commitment payment, but not both.
+         *
+         * NOTE: While a single private offer cannot contain both usage fee
+         * discounts and a commitment discount, a customer can still receive an
+         * effective compounded discount if issued multiple private offers
+         * separately containing a commitment discount and a usage fee discount
+         * that apply to the same SKU.
          *
          * Must be between 0 and 100 inclusive, with precision up to 2 decimal
          * places. If this field is set, then the allowed pattern for 'value'
@@ -16003,10 +18452,20 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
          * `commitment_amount` is $100 then the discounted amount will be $90.
          * The customer is charged $90 and receives $100 in credits.
          *
-         * All reported usage will be charged at the standard price.
-         * If this field is set, the `price_model.usage` must be unset. A
-         * private offer can apply a discount to all usage or to a usage
-         * commitment, but not both.
+         * This discount is applied only to `commitment_amount` to determine the
+         * customer payment for the commitment, which is received in the form
+         * of usage credits. Unlike discounts specified in `price_model.usage`
+         * this discount does not apply to usage fees, as discounting both the
+         * commitment payment and the usage fees multiplicatively compounds the
+         * effective discount. If this field is set, the `price_model.usage`
+         * must be unset. A private offer can contain a discount to usage fees
+         * or to the commitment payment, but not both.
+         *
+         * NOTE: While a single private offer cannot contain both usage fee
+         * discounts and a commitment discount, a customer can still receive an
+         * effective compounded discount if issued multiple private offers
+         * separately containing a commitment discount and a usage fee discount
+         * that apply to the same SKU.
          *
          * Must be between 0 and 100 inclusive, with precision up to 2 decimal
          * places. If this field is set, then the allowed pattern for 'value'
@@ -16040,10 +18499,20 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
          * `commitment_amount` is $100 then the discounted amount will be $90.
          * The customer is charged $90 and receives $100 in credits.
          *
-         * All reported usage will be charged at the standard price.
-         * If this field is set, the `price_model.usage` must be unset. A
-         * private offer can apply a discount to all usage or to a usage
-         * commitment, but not both.
+         * This discount is applied only to `commitment_amount` to determine the
+         * customer payment for the commitment, which is received in the form
+         * of usage credits. Unlike discounts specified in `price_model.usage`
+         * this discount does not apply to usage fees, as discounting both the
+         * commitment payment and the usage fees multiplicatively compounds the
+         * effective discount. If this field is set, the `price_model.usage`
+         * must be unset. A private offer can contain a discount to usage fees
+         * or to the commitment payment, but not both.
+         *
+         * NOTE: While a single private offer cannot contain both usage fee
+         * discounts and a commitment discount, a customer can still receive an
+         * effective compounded discount if issued multiple private offers
+         * separately containing a commitment discount and a usage fee discount
+         * that apply to the same SKU.
          *
          * Must be between 0 and 100 inclusive, with precision up to 2 decimal
          * places. If this field is set, then the allowed pattern for 'value'
@@ -16078,7 +18547,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
          * varying the `commitment_amount` and `discount_percent`.
          *
          * Value cannot be negative.
-         * The currency must be "USD" and precision is limited to cents.
+         * The currency must be `USD` and precision is limited to cents.
          * The maximum allowed value is 1,000,000 USD.
          * </pre>
          *
@@ -16102,7 +18571,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
          * varying the `commitment_amount` and `discount_percent`.
          *
          * Value cannot be negative.
-         * The currency must be "USD" and precision is limited to cents.
+         * The currency must be `USD` and precision is limited to cents.
          * The maximum allowed value is 1,000,000 USD.
          * </pre>
          *
@@ -16128,7 +18597,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
          * varying the `commitment_amount` and `discount_percent`.
          *
          * Value cannot be negative.
-         * The currency must be "USD" and precision is limited to cents.
+         * The currency must be `USD` and precision is limited to cents.
          * The maximum allowed value is 1,000,000 USD.
          * </pre>
          *
@@ -16683,7 +19152,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            * <pre>
            * Optional. The commitment balance that the customer will receive.
            * Value cannot be negative.
-           * The currency must be "USD" and precision is limited to cents.
+           * The currency must be `USD` and precision is limited to cents.
            * Must be present to publish the offer, if the parent message is set.
            * The maximum allowed value is 1,000,000,000 USD.
            *
@@ -16711,7 +19180,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            * <pre>
            * Optional. The commitment balance that the customer will receive.
            * Value cannot be negative.
-           * The currency must be "USD" and precision is limited to cents.
+           * The currency must be `USD` and precision is limited to cents.
            * Must be present to publish the offer, if the parent message is set.
            * The maximum allowed value is 1,000,000,000 USD.
            *
@@ -16745,7 +19214,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            * <pre>
            * Optional. The commitment balance that the customer will receive.
            * Value cannot be negative.
-           * The currency must be "USD" and precision is limited to cents.
+           * The currency must be `USD` and precision is limited to cents.
            * Must be present to publish the offer, if the parent message is set.
            * The maximum allowed value is 1,000,000,000 USD.
            *
@@ -16781,7 +19250,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            * <pre>
            * Optional. The commitment balance that the customer will receive.
            * Value cannot be negative.
-           * The currency must be "USD" and precision is limited to cents.
+           * The currency must be `USD` and precision is limited to cents.
            * Must be present to publish the offer, if the parent message is set.
            * The maximum allowed value is 1,000,000,000 USD.
            *
@@ -16814,7 +19283,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            * <pre>
            * Optional. The commitment balance that the customer will receive.
            * Value cannot be negative.
-           * The currency must be "USD" and precision is limited to cents.
+           * The currency must be `USD` and precision is limited to cents.
            * Must be present to publish the offer, if the parent message is set.
            * The maximum allowed value is 1,000,000,000 USD.
            *
@@ -16855,7 +19324,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            * <pre>
            * Optional. The commitment balance that the customer will receive.
            * Value cannot be negative.
-           * The currency must be "USD" and precision is limited to cents.
+           * The currency must be `USD` and precision is limited to cents.
            * Must be present to publish the offer, if the parent message is set.
            * The maximum allowed value is 1,000,000,000 USD.
            *
@@ -16888,7 +19357,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            * <pre>
            * Optional. The commitment balance that the customer will receive.
            * Value cannot be negative.
-           * The currency must be "USD" and precision is limited to cents.
+           * The currency must be `USD` and precision is limited to cents.
            * Must be present to publish the offer, if the parent message is set.
            * The maximum allowed value is 1,000,000,000 USD.
            *
@@ -16916,7 +19385,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            * <pre>
            * Optional. The commitment balance that the customer will receive.
            * Value cannot be negative.
-           * The currency must be "USD" and precision is limited to cents.
+           * The currency must be `USD` and precision is limited to cents.
            * Must be present to publish the offer, if the parent message is set.
            * The maximum allowed value is 1,000,000,000 USD.
            *
@@ -16948,7 +19417,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            * <pre>
            * Optional. The commitment balance that the customer will receive.
            * Value cannot be negative.
-           * The currency must be "USD" and precision is limited to cents.
+           * The currency must be `USD` and precision is limited to cents.
            * Must be present to publish the offer, if the parent message is set.
            * The maximum allowed value is 1,000,000,000 USD.
            *
@@ -16998,10 +19467,20 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            * `commitment_amount` is $100 then the discounted amount will be $90.
            * The customer is charged $90 and receives $100 in credits.
            *
-           * All reported usage will be charged at the standard price.
-           * If this field is set, the `price_model.usage` must be unset. A
-           * private offer can apply a discount to all usage or to a usage
-           * commitment, but not both.
+           * This discount is applied only to `commitment_amount` to determine the
+           * customer payment for the commitment, which is received in the form
+           * of usage credits. Unlike discounts specified in `price_model.usage`
+           * this discount does not apply to usage fees, as discounting both the
+           * commitment payment and the usage fees multiplicatively compounds the
+           * effective discount. If this field is set, the `price_model.usage`
+           * must be unset. A private offer can contain a discount to usage fees
+           * or to the commitment payment, but not both.
+           *
+           * NOTE: While a single private offer cannot contain both usage fee
+           * discounts and a commitment discount, a customer can still receive an
+           * effective compounded discount if issued multiple private offers
+           * separately containing a commitment discount and a usage fee discount
+           * that apply to the same SKU.
            *
            * Must be between 0 and 100 inclusive, with precision up to 2 decimal
            * places. If this field is set, then the allowed pattern for 'value'
@@ -17032,10 +19511,20 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            * `commitment_amount` is $100 then the discounted amount will be $90.
            * The customer is charged $90 and receives $100 in credits.
            *
-           * All reported usage will be charged at the standard price.
-           * If this field is set, the `price_model.usage` must be unset. A
-           * private offer can apply a discount to all usage or to a usage
-           * commitment, but not both.
+           * This discount is applied only to `commitment_amount` to determine the
+           * customer payment for the commitment, which is received in the form
+           * of usage credits. Unlike discounts specified in `price_model.usage`
+           * this discount does not apply to usage fees, as discounting both the
+           * commitment payment and the usage fees multiplicatively compounds the
+           * effective discount. If this field is set, the `price_model.usage`
+           * must be unset. A private offer can contain a discount to usage fees
+           * or to the commitment payment, but not both.
+           *
+           * NOTE: While a single private offer cannot contain both usage fee
+           * discounts and a commitment discount, a customer can still receive an
+           * effective compounded discount if issued multiple private offers
+           * separately containing a commitment discount and a usage fee discount
+           * that apply to the same SKU.
            *
            * Must be between 0 and 100 inclusive, with precision up to 2 decimal
            * places. If this field is set, then the allowed pattern for 'value'
@@ -17072,10 +19561,20 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            * `commitment_amount` is $100 then the discounted amount will be $90.
            * The customer is charged $90 and receives $100 in credits.
            *
-           * All reported usage will be charged at the standard price.
-           * If this field is set, the `price_model.usage` must be unset. A
-           * private offer can apply a discount to all usage or to a usage
-           * commitment, but not both.
+           * This discount is applied only to `commitment_amount` to determine the
+           * customer payment for the commitment, which is received in the form
+           * of usage credits. Unlike discounts specified in `price_model.usage`
+           * this discount does not apply to usage fees, as discounting both the
+           * commitment payment and the usage fees multiplicatively compounds the
+           * effective discount. If this field is set, the `price_model.usage`
+           * must be unset. A private offer can contain a discount to usage fees
+           * or to the commitment payment, but not both.
+           *
+           * NOTE: While a single private offer cannot contain both usage fee
+           * discounts and a commitment discount, a customer can still receive an
+           * effective compounded discount if issued multiple private offers
+           * separately containing a commitment discount and a usage fee discount
+           * that apply to the same SKU.
            *
            * Must be between 0 and 100 inclusive, with precision up to 2 decimal
            * places. If this field is set, then the allowed pattern for 'value'
@@ -17114,10 +19613,20 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            * `commitment_amount` is $100 then the discounted amount will be $90.
            * The customer is charged $90 and receives $100 in credits.
            *
-           * All reported usage will be charged at the standard price.
-           * If this field is set, the `price_model.usage` must be unset. A
-           * private offer can apply a discount to all usage or to a usage
-           * commitment, but not both.
+           * This discount is applied only to `commitment_amount` to determine the
+           * customer payment for the commitment, which is received in the form
+           * of usage credits. Unlike discounts specified in `price_model.usage`
+           * this discount does not apply to usage fees, as discounting both the
+           * commitment payment and the usage fees multiplicatively compounds the
+           * effective discount. If this field is set, the `price_model.usage`
+           * must be unset. A private offer can contain a discount to usage fees
+           * or to the commitment payment, but not both.
+           *
+           * NOTE: While a single private offer cannot contain both usage fee
+           * discounts and a commitment discount, a customer can still receive an
+           * effective compounded discount if issued multiple private offers
+           * separately containing a commitment discount and a usage fee discount
+           * that apply to the same SKU.
            *
            * Must be between 0 and 100 inclusive, with precision up to 2 decimal
            * places. If this field is set, then the allowed pattern for 'value'
@@ -17153,10 +19662,20 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            * `commitment_amount` is $100 then the discounted amount will be $90.
            * The customer is charged $90 and receives $100 in credits.
            *
-           * All reported usage will be charged at the standard price.
-           * If this field is set, the `price_model.usage` must be unset. A
-           * private offer can apply a discount to all usage or to a usage
-           * commitment, but not both.
+           * This discount is applied only to `commitment_amount` to determine the
+           * customer payment for the commitment, which is received in the form
+           * of usage credits. Unlike discounts specified in `price_model.usage`
+           * this discount does not apply to usage fees, as discounting both the
+           * commitment payment and the usage fees multiplicatively compounds the
+           * effective discount. If this field is set, the `price_model.usage`
+           * must be unset. A private offer can contain a discount to usage fees
+           * or to the commitment payment, but not both.
+           *
+           * NOTE: While a single private offer cannot contain both usage fee
+           * discounts and a commitment discount, a customer can still receive an
+           * effective compounded discount if issued multiple private offers
+           * separately containing a commitment discount and a usage fee discount
+           * that apply to the same SKU.
            *
            * Must be between 0 and 100 inclusive, with precision up to 2 decimal
            * places. If this field is set, then the allowed pattern for 'value'
@@ -17200,10 +19719,20 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            * `commitment_amount` is $100 then the discounted amount will be $90.
            * The customer is charged $90 and receives $100 in credits.
            *
-           * All reported usage will be charged at the standard price.
-           * If this field is set, the `price_model.usage` must be unset. A
-           * private offer can apply a discount to all usage or to a usage
-           * commitment, but not both.
+           * This discount is applied only to `commitment_amount` to determine the
+           * customer payment for the commitment, which is received in the form
+           * of usage credits. Unlike discounts specified in `price_model.usage`
+           * this discount does not apply to usage fees, as discounting both the
+           * commitment payment and the usage fees multiplicatively compounds the
+           * effective discount. If this field is set, the `price_model.usage`
+           * must be unset. A private offer can contain a discount to usage fees
+           * or to the commitment payment, but not both.
+           *
+           * NOTE: While a single private offer cannot contain both usage fee
+           * discounts and a commitment discount, a customer can still receive an
+           * effective compounded discount if issued multiple private offers
+           * separately containing a commitment discount and a usage fee discount
+           * that apply to the same SKU.
            *
            * Must be between 0 and 100 inclusive, with precision up to 2 decimal
            * places. If this field is set, then the allowed pattern for 'value'
@@ -17239,10 +19768,20 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            * `commitment_amount` is $100 then the discounted amount will be $90.
            * The customer is charged $90 and receives $100 in credits.
            *
-           * All reported usage will be charged at the standard price.
-           * If this field is set, the `price_model.usage` must be unset. A
-           * private offer can apply a discount to all usage or to a usage
-           * commitment, but not both.
+           * This discount is applied only to `commitment_amount` to determine the
+           * customer payment for the commitment, which is received in the form
+           * of usage credits. Unlike discounts specified in `price_model.usage`
+           * this discount does not apply to usage fees, as discounting both the
+           * commitment payment and the usage fees multiplicatively compounds the
+           * effective discount. If this field is set, the `price_model.usage`
+           * must be unset. A private offer can contain a discount to usage fees
+           * or to the commitment payment, but not both.
+           *
+           * NOTE: While a single private offer cannot contain both usage fee
+           * discounts and a commitment discount, a customer can still receive an
+           * effective compounded discount if issued multiple private offers
+           * separately containing a commitment discount and a usage fee discount
+           * that apply to the same SKU.
            *
            * Must be between 0 and 100 inclusive, with precision up to 2 decimal
            * places. If this field is set, then the allowed pattern for 'value'
@@ -17273,10 +19812,20 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            * `commitment_amount` is $100 then the discounted amount will be $90.
            * The customer is charged $90 and receives $100 in credits.
            *
-           * All reported usage will be charged at the standard price.
-           * If this field is set, the `price_model.usage` must be unset. A
-           * private offer can apply a discount to all usage or to a usage
-           * commitment, but not both.
+           * This discount is applied only to `commitment_amount` to determine the
+           * customer payment for the commitment, which is received in the form
+           * of usage credits. Unlike discounts specified in `price_model.usage`
+           * this discount does not apply to usage fees, as discounting both the
+           * commitment payment and the usage fees multiplicatively compounds the
+           * effective discount. If this field is set, the `price_model.usage`
+           * must be unset. A private offer can contain a discount to usage fees
+           * or to the commitment payment, but not both.
+           *
+           * NOTE: While a single private offer cannot contain both usage fee
+           * discounts and a commitment discount, a customer can still receive an
+           * effective compounded discount if issued multiple private offers
+           * separately containing a commitment discount and a usage fee discount
+           * that apply to the same SKU.
            *
            * Must be between 0 and 100 inclusive, with precision up to 2 decimal
            * places. If this field is set, then the allowed pattern for 'value'
@@ -17311,10 +19860,20 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            * `commitment_amount` is $100 then the discounted amount will be $90.
            * The customer is charged $90 and receives $100 in credits.
            *
-           * All reported usage will be charged at the standard price.
-           * If this field is set, the `price_model.usage` must be unset. A
-           * private offer can apply a discount to all usage or to a usage
-           * commitment, but not both.
+           * This discount is applied only to `commitment_amount` to determine the
+           * customer payment for the commitment, which is received in the form
+           * of usage credits. Unlike discounts specified in `price_model.usage`
+           * this discount does not apply to usage fees, as discounting both the
+           * commitment payment and the usage fees multiplicatively compounds the
+           * effective discount. If this field is set, the `price_model.usage`
+           * must be unset. A private offer can contain a discount to usage fees
+           * or to the commitment payment, but not both.
+           *
+           * NOTE: While a single private offer cannot contain both usage fee
+           * discounts and a commitment discount, a customer can still receive an
+           * effective compounded discount if issued multiple private offers
+           * separately containing a commitment discount and a usage fee discount
+           * that apply to the same SKU.
            *
            * Must be between 0 and 100 inclusive, with precision up to 2 decimal
            * places. If this field is set, then the allowed pattern for 'value'
@@ -17363,7 +19922,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            * varying the `commitment_amount` and `discount_percent`.
            *
            * Value cannot be negative.
-           * The currency must be "USD" and precision is limited to cents.
+           * The currency must be `USD` and precision is limited to cents.
            * The maximum allowed value is 1,000,000 USD.
            * </pre>
            *
@@ -17387,7 +19946,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            * varying the `commitment_amount` and `discount_percent`.
            *
            * Value cannot be negative.
-           * The currency must be "USD" and precision is limited to cents.
+           * The currency must be `USD` and precision is limited to cents.
            * The maximum allowed value is 1,000,000 USD.
            * </pre>
            *
@@ -17417,7 +19976,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            * varying the `commitment_amount` and `discount_percent`.
            *
            * Value cannot be negative.
-           * The currency must be "USD" and precision is limited to cents.
+           * The currency must be `USD` and precision is limited to cents.
            * The maximum allowed value is 1,000,000 USD.
            * </pre>
            *
@@ -17449,7 +20008,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            * varying the `commitment_amount` and `discount_percent`.
            *
            * Value cannot be negative.
-           * The currency must be "USD" and precision is limited to cents.
+           * The currency must be `USD` and precision is limited to cents.
            * The maximum allowed value is 1,000,000 USD.
            * </pre>
            *
@@ -17478,7 +20037,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            * varying the `commitment_amount` and `discount_percent`.
            *
            * Value cannot be negative.
-           * The currency must be "USD" and precision is limited to cents.
+           * The currency must be `USD` and precision is limited to cents.
            * The maximum allowed value is 1,000,000 USD.
            * </pre>
            *
@@ -17515,7 +20074,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            * varying the `commitment_amount` and `discount_percent`.
            *
            * Value cannot be negative.
-           * The currency must be "USD" and precision is limited to cents.
+           * The currency must be `USD` and precision is limited to cents.
            * The maximum allowed value is 1,000,000 USD.
            * </pre>
            *
@@ -17544,7 +20103,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            * varying the `commitment_amount` and `discount_percent`.
            *
            * Value cannot be negative.
-           * The currency must be "USD" and precision is limited to cents.
+           * The currency must be `USD` and precision is limited to cents.
            * The maximum allowed value is 1,000,000 USD.
            * </pre>
            *
@@ -17568,7 +20127,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            * varying the `commitment_amount` and `discount_percent`.
            *
            * Value cannot be negative.
-           * The currency must be "USD" and precision is limited to cents.
+           * The currency must be `USD` and precision is limited to cents.
            * The maximum allowed value is 1,000,000 USD.
            * </pre>
            *
@@ -17596,7 +20155,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
            * varying the `commitment_amount` and `discount_percent`.
            *
            * Value cannot be negative.
-           * The currency must be "USD" and precision is limited to cents.
+           * The currency must be `USD` and precision is limited to cents.
            * The maximum allowed value is 1,000,000 USD.
            * </pre>
            *
@@ -21150,6 +23709,88 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        */
       com.google.cloud.commerceproducer.v1beta.PrivateOffer.SingleProductOffer.PriceModelOrBuilder
           getPriceModelOrBuilder();
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The reseller margin on this installment's subscription
+       * charges, which is the percentage of the subscription charges
+       * (`price_model.flat_fee` or `price_model.commitment`) that goes to the
+       * reseller rather than the partner. The margin does not apply to usage
+       * charges
+       * (`price_model.usage`), including usage within or beyond a commitment.
+       * When set, the value is greater than 0 and at most 100. For example,
+       * 12.3 means 12.3% of the installment's subscription charges go to the
+       * reseller.
+       *
+       * Only populated in `effective_installment_timeline`. Never populated in
+       * `custom_interval_price.installments`. Unset when no reseller margin
+       * applies to the installment's subscription charges, which is
+       * equivalent to a margin of 0%.
+       * </pre>
+       *
+       * <code>
+       * .google.type.Decimal subscription_reseller_margin_percent = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       *
+       * @return Whether the subscriptionResellerMarginPercent field is set.
+       */
+      boolean hasSubscriptionResellerMarginPercent();
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The reseller margin on this installment's subscription
+       * charges, which is the percentage of the subscription charges
+       * (`price_model.flat_fee` or `price_model.commitment`) that goes to the
+       * reseller rather than the partner. The margin does not apply to usage
+       * charges
+       * (`price_model.usage`), including usage within or beyond a commitment.
+       * When set, the value is greater than 0 and at most 100. For example,
+       * 12.3 means 12.3% of the installment's subscription charges go to the
+       * reseller.
+       *
+       * Only populated in `effective_installment_timeline`. Never populated in
+       * `custom_interval_price.installments`. Unset when no reseller margin
+       * applies to the installment's subscription charges, which is
+       * equivalent to a margin of 0%.
+       * </pre>
+       *
+       * <code>
+       * .google.type.Decimal subscription_reseller_margin_percent = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       *
+       * @return The subscriptionResellerMarginPercent.
+       */
+      com.google.type.Decimal getSubscriptionResellerMarginPercent();
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The reseller margin on this installment's subscription
+       * charges, which is the percentage of the subscription charges
+       * (`price_model.flat_fee` or `price_model.commitment`) that goes to the
+       * reseller rather than the partner. The margin does not apply to usage
+       * charges
+       * (`price_model.usage`), including usage within or beyond a commitment.
+       * When set, the value is greater than 0 and at most 100. For example,
+       * 12.3 means 12.3% of the installment's subscription charges go to the
+       * reseller.
+       *
+       * Only populated in `effective_installment_timeline`. Never populated in
+       * `custom_interval_price.installments`. Unset when no reseller margin
+       * applies to the installment's subscription charges, which is
+       * equivalent to a margin of 0%.
+       * </pre>
+       *
+       * <code>
+       * .google.type.Decimal subscription_reseller_margin_percent = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       */
+      com.google.type.DecimalOrBuilder getSubscriptionResellerMarginPercentOrBuilder();
     }
 
     /**
@@ -21386,6 +24027,104 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
             : priceModel_;
       }
 
+      public static final int SUBSCRIPTION_RESELLER_MARGIN_PERCENT_FIELD_NUMBER = 3;
+      private com.google.type.Decimal subscriptionResellerMarginPercent_;
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The reseller margin on this installment's subscription
+       * charges, which is the percentage of the subscription charges
+       * (`price_model.flat_fee` or `price_model.commitment`) that goes to the
+       * reseller rather than the partner. The margin does not apply to usage
+       * charges
+       * (`price_model.usage`), including usage within or beyond a commitment.
+       * When set, the value is greater than 0 and at most 100. For example,
+       * 12.3 means 12.3% of the installment's subscription charges go to the
+       * reseller.
+       *
+       * Only populated in `effective_installment_timeline`. Never populated in
+       * `custom_interval_price.installments`. Unset when no reseller margin
+       * applies to the installment's subscription charges, which is
+       * equivalent to a margin of 0%.
+       * </pre>
+       *
+       * <code>
+       * .google.type.Decimal subscription_reseller_margin_percent = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       *
+       * @return Whether the subscriptionResellerMarginPercent field is set.
+       */
+      @java.lang.Override
+      public boolean hasSubscriptionResellerMarginPercent() {
+        return ((bitField0_ & 0x00000004) != 0);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The reseller margin on this installment's subscription
+       * charges, which is the percentage of the subscription charges
+       * (`price_model.flat_fee` or `price_model.commitment`) that goes to the
+       * reseller rather than the partner. The margin does not apply to usage
+       * charges
+       * (`price_model.usage`), including usage within or beyond a commitment.
+       * When set, the value is greater than 0 and at most 100. For example,
+       * 12.3 means 12.3% of the installment's subscription charges go to the
+       * reseller.
+       *
+       * Only populated in `effective_installment_timeline`. Never populated in
+       * `custom_interval_price.installments`. Unset when no reseller margin
+       * applies to the installment's subscription charges, which is
+       * equivalent to a margin of 0%.
+       * </pre>
+       *
+       * <code>
+       * .google.type.Decimal subscription_reseller_margin_percent = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       *
+       * @return The subscriptionResellerMarginPercent.
+       */
+      @java.lang.Override
+      public com.google.type.Decimal getSubscriptionResellerMarginPercent() {
+        return subscriptionResellerMarginPercent_ == null
+            ? com.google.type.Decimal.getDefaultInstance()
+            : subscriptionResellerMarginPercent_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The reseller margin on this installment's subscription
+       * charges, which is the percentage of the subscription charges
+       * (`price_model.flat_fee` or `price_model.commitment`) that goes to the
+       * reseller rather than the partner. The margin does not apply to usage
+       * charges
+       * (`price_model.usage`), including usage within or beyond a commitment.
+       * When set, the value is greater than 0 and at most 100. For example,
+       * 12.3 means 12.3% of the installment's subscription charges go to the
+       * reseller.
+       *
+       * Only populated in `effective_installment_timeline`. Never populated in
+       * `custom_interval_price.installments`. Unset when no reseller margin
+       * applies to the installment's subscription charges, which is
+       * equivalent to a margin of 0%.
+       * </pre>
+       *
+       * <code>
+       * .google.type.Decimal subscription_reseller_margin_percent = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       */
+      @java.lang.Override
+      public com.google.type.DecimalOrBuilder getSubscriptionResellerMarginPercentOrBuilder() {
+        return subscriptionResellerMarginPercent_ == null
+            ? com.google.type.Decimal.getDefaultInstance()
+            : subscriptionResellerMarginPercent_;
+      }
+
       private byte memoizedIsInitialized = -1;
 
       @java.lang.Override
@@ -21406,6 +24145,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
         if (((bitField0_ & 0x00000002) != 0)) {
           output.writeMessage(2, getPriceModel());
         }
+        if (((bitField0_ & 0x00000004) != 0)) {
+          output.writeMessage(3, getSubscriptionResellerMarginPercent());
+        }
         getUnknownFields().writeTo(output);
       }
 
@@ -21420,6 +24162,11 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
         }
         if (((bitField0_ & 0x00000002) != 0)) {
           size += com.google.protobuf.CodedOutputStream.computeMessageSize(2, getPriceModel());
+        }
+        if (((bitField0_ & 0x00000004) != 0)) {
+          size +=
+              com.google.protobuf.CodedOutputStream.computeMessageSize(
+                  3, getSubscriptionResellerMarginPercent());
         }
         size += getUnknownFields().getSerializedSize();
         memoizedSize = size;
@@ -21448,6 +24195,12 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
         if (hasPriceModel()) {
           if (!getPriceModel().equals(other.getPriceModel())) return false;
         }
+        if (hasSubscriptionResellerMarginPercent() != other.hasSubscriptionResellerMarginPercent())
+          return false;
+        if (hasSubscriptionResellerMarginPercent()) {
+          if (!getSubscriptionResellerMarginPercent()
+              .equals(other.getSubscriptionResellerMarginPercent())) return false;
+        }
         if (!getUnknownFields().equals(other.getUnknownFields())) return false;
         return true;
       }
@@ -21466,6 +24219,10 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
         if (hasPriceModel()) {
           hash = (37 * hash) + PRICE_MODEL_FIELD_NUMBER;
           hash = (53 * hash) + getPriceModel().hashCode();
+        }
+        if (hasSubscriptionResellerMarginPercent()) {
+          hash = (37 * hash) + SUBSCRIPTION_RESELLER_MARGIN_PERCENT_FIELD_NUMBER;
+          hash = (53 * hash) + getSubscriptionResellerMarginPercent().hashCode();
         }
         hash = (29 * hash) + getUnknownFields().hashCode();
         memoizedHashCode = hash;
@@ -21639,6 +24396,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
           if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
             internalGetStartTimeFieldBuilder();
             internalGetPriceModelFieldBuilder();
+            internalGetSubscriptionResellerMarginPercentFieldBuilder();
           }
         }
 
@@ -21655,6 +24413,11 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
           if (priceModelBuilder_ != null) {
             priceModelBuilder_.dispose();
             priceModelBuilder_ = null;
+          }
+          subscriptionResellerMarginPercent_ = null;
+          if (subscriptionResellerMarginPercentBuilder_ != null) {
+            subscriptionResellerMarginPercentBuilder_.dispose();
+            subscriptionResellerMarginPercentBuilder_ = null;
           }
           return this;
         }
@@ -21711,6 +24474,13 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
                 priceModelBuilder_ == null ? priceModel_ : priceModelBuilder_.build();
             to_bitField0_ |= 0x00000002;
           }
+          if (((from_bitField0_ & 0x00000004) != 0)) {
+            result.subscriptionResellerMarginPercent_ =
+                subscriptionResellerMarginPercentBuilder_ == null
+                    ? subscriptionResellerMarginPercent_
+                    : subscriptionResellerMarginPercentBuilder_.build();
+            to_bitField0_ |= 0x00000004;
+          }
           result.bitField0_ |= to_bitField0_;
         }
 
@@ -21741,6 +24511,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
           }
           if (other.hasPriceModel()) {
             mergePriceModel(other.getPriceModel());
+          }
+          if (other.hasSubscriptionResellerMarginPercent()) {
+            mergeSubscriptionResellerMarginPercent(other.getSubscriptionResellerMarginPercent());
           }
           this.mergeUnknownFields(other.getUnknownFields());
           onChanged();
@@ -21782,6 +24555,14 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
                     bitField0_ |= 0x00000002;
                     break;
                   } // case 18
+                case 26:
+                  {
+                    input.readMessage(
+                        internalGetSubscriptionResellerMarginPercentFieldBuilder().getBuilder(),
+                        extensionRegistry);
+                    bitField0_ |= 0x00000004;
+                    break;
+                  } // case 26
                 default:
                   {
                     if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -22431,6 +25212,337 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
             priceModel_ = null;
           }
           return priceModelBuilder_;
+        }
+
+        private com.google.type.Decimal subscriptionResellerMarginPercent_;
+        private com.google.protobuf.SingleFieldBuilder<
+                com.google.type.Decimal,
+                com.google.type.Decimal.Builder,
+                com.google.type.DecimalOrBuilder>
+            subscriptionResellerMarginPercentBuilder_;
+
+        /**
+         *
+         *
+         * <pre>
+         * Output only. The reseller margin on this installment's subscription
+         * charges, which is the percentage of the subscription charges
+         * (`price_model.flat_fee` or `price_model.commitment`) that goes to the
+         * reseller rather than the partner. The margin does not apply to usage
+         * charges
+         * (`price_model.usage`), including usage within or beyond a commitment.
+         * When set, the value is greater than 0 and at most 100. For example,
+         * 12.3 means 12.3% of the installment's subscription charges go to the
+         * reseller.
+         *
+         * Only populated in `effective_installment_timeline`. Never populated in
+         * `custom_interval_price.installments`. Unset when no reseller margin
+         * applies to the installment's subscription charges, which is
+         * equivalent to a margin of 0%.
+         * </pre>
+         *
+         * <code>
+         * .google.type.Decimal subscription_reseller_margin_percent = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
+         * </code>
+         *
+         * @return Whether the subscriptionResellerMarginPercent field is set.
+         */
+        public boolean hasSubscriptionResellerMarginPercent() {
+          return ((bitField0_ & 0x00000004) != 0);
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Output only. The reseller margin on this installment's subscription
+         * charges, which is the percentage of the subscription charges
+         * (`price_model.flat_fee` or `price_model.commitment`) that goes to the
+         * reseller rather than the partner. The margin does not apply to usage
+         * charges
+         * (`price_model.usage`), including usage within or beyond a commitment.
+         * When set, the value is greater than 0 and at most 100. For example,
+         * 12.3 means 12.3% of the installment's subscription charges go to the
+         * reseller.
+         *
+         * Only populated in `effective_installment_timeline`. Never populated in
+         * `custom_interval_price.installments`. Unset when no reseller margin
+         * applies to the installment's subscription charges, which is
+         * equivalent to a margin of 0%.
+         * </pre>
+         *
+         * <code>
+         * .google.type.Decimal subscription_reseller_margin_percent = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
+         * </code>
+         *
+         * @return The subscriptionResellerMarginPercent.
+         */
+        public com.google.type.Decimal getSubscriptionResellerMarginPercent() {
+          if (subscriptionResellerMarginPercentBuilder_ == null) {
+            return subscriptionResellerMarginPercent_ == null
+                ? com.google.type.Decimal.getDefaultInstance()
+                : subscriptionResellerMarginPercent_;
+          } else {
+            return subscriptionResellerMarginPercentBuilder_.getMessage();
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Output only. The reseller margin on this installment's subscription
+         * charges, which is the percentage of the subscription charges
+         * (`price_model.flat_fee` or `price_model.commitment`) that goes to the
+         * reseller rather than the partner. The margin does not apply to usage
+         * charges
+         * (`price_model.usage`), including usage within or beyond a commitment.
+         * When set, the value is greater than 0 and at most 100. For example,
+         * 12.3 means 12.3% of the installment's subscription charges go to the
+         * reseller.
+         *
+         * Only populated in `effective_installment_timeline`. Never populated in
+         * `custom_interval_price.installments`. Unset when no reseller margin
+         * applies to the installment's subscription charges, which is
+         * equivalent to a margin of 0%.
+         * </pre>
+         *
+         * <code>
+         * .google.type.Decimal subscription_reseller_margin_percent = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
+         * </code>
+         */
+        public Builder setSubscriptionResellerMarginPercent(com.google.type.Decimal value) {
+          if (subscriptionResellerMarginPercentBuilder_ == null) {
+            if (value == null) {
+              throw new NullPointerException();
+            }
+            subscriptionResellerMarginPercent_ = value;
+          } else {
+            subscriptionResellerMarginPercentBuilder_.setMessage(value);
+          }
+          bitField0_ |= 0x00000004;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Output only. The reseller margin on this installment's subscription
+         * charges, which is the percentage of the subscription charges
+         * (`price_model.flat_fee` or `price_model.commitment`) that goes to the
+         * reseller rather than the partner. The margin does not apply to usage
+         * charges
+         * (`price_model.usage`), including usage within or beyond a commitment.
+         * When set, the value is greater than 0 and at most 100. For example,
+         * 12.3 means 12.3% of the installment's subscription charges go to the
+         * reseller.
+         *
+         * Only populated in `effective_installment_timeline`. Never populated in
+         * `custom_interval_price.installments`. Unset when no reseller margin
+         * applies to the installment's subscription charges, which is
+         * equivalent to a margin of 0%.
+         * </pre>
+         *
+         * <code>
+         * .google.type.Decimal subscription_reseller_margin_percent = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
+         * </code>
+         */
+        public Builder setSubscriptionResellerMarginPercent(
+            com.google.type.Decimal.Builder builderForValue) {
+          if (subscriptionResellerMarginPercentBuilder_ == null) {
+            subscriptionResellerMarginPercent_ = builderForValue.build();
+          } else {
+            subscriptionResellerMarginPercentBuilder_.setMessage(builderForValue.build());
+          }
+          bitField0_ |= 0x00000004;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Output only. The reseller margin on this installment's subscription
+         * charges, which is the percentage of the subscription charges
+         * (`price_model.flat_fee` or `price_model.commitment`) that goes to the
+         * reseller rather than the partner. The margin does not apply to usage
+         * charges
+         * (`price_model.usage`), including usage within or beyond a commitment.
+         * When set, the value is greater than 0 and at most 100. For example,
+         * 12.3 means 12.3% of the installment's subscription charges go to the
+         * reseller.
+         *
+         * Only populated in `effective_installment_timeline`. Never populated in
+         * `custom_interval_price.installments`. Unset when no reseller margin
+         * applies to the installment's subscription charges, which is
+         * equivalent to a margin of 0%.
+         * </pre>
+         *
+         * <code>
+         * .google.type.Decimal subscription_reseller_margin_percent = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
+         * </code>
+         */
+        public Builder mergeSubscriptionResellerMarginPercent(com.google.type.Decimal value) {
+          if (subscriptionResellerMarginPercentBuilder_ == null) {
+            if (((bitField0_ & 0x00000004) != 0)
+                && subscriptionResellerMarginPercent_ != null
+                && subscriptionResellerMarginPercent_
+                    != com.google.type.Decimal.getDefaultInstance()) {
+              getSubscriptionResellerMarginPercentBuilder().mergeFrom(value);
+            } else {
+              subscriptionResellerMarginPercent_ = value;
+            }
+          } else {
+            subscriptionResellerMarginPercentBuilder_.mergeFrom(value);
+          }
+          if (subscriptionResellerMarginPercent_ != null) {
+            bitField0_ |= 0x00000004;
+            onChanged();
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Output only. The reseller margin on this installment's subscription
+         * charges, which is the percentage of the subscription charges
+         * (`price_model.flat_fee` or `price_model.commitment`) that goes to the
+         * reseller rather than the partner. The margin does not apply to usage
+         * charges
+         * (`price_model.usage`), including usage within or beyond a commitment.
+         * When set, the value is greater than 0 and at most 100. For example,
+         * 12.3 means 12.3% of the installment's subscription charges go to the
+         * reseller.
+         *
+         * Only populated in `effective_installment_timeline`. Never populated in
+         * `custom_interval_price.installments`. Unset when no reseller margin
+         * applies to the installment's subscription charges, which is
+         * equivalent to a margin of 0%.
+         * </pre>
+         *
+         * <code>
+         * .google.type.Decimal subscription_reseller_margin_percent = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
+         * </code>
+         */
+        public Builder clearSubscriptionResellerMarginPercent() {
+          bitField0_ = (bitField0_ & ~0x00000004);
+          subscriptionResellerMarginPercent_ = null;
+          if (subscriptionResellerMarginPercentBuilder_ != null) {
+            subscriptionResellerMarginPercentBuilder_.dispose();
+            subscriptionResellerMarginPercentBuilder_ = null;
+          }
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Output only. The reseller margin on this installment's subscription
+         * charges, which is the percentage of the subscription charges
+         * (`price_model.flat_fee` or `price_model.commitment`) that goes to the
+         * reseller rather than the partner. The margin does not apply to usage
+         * charges
+         * (`price_model.usage`), including usage within or beyond a commitment.
+         * When set, the value is greater than 0 and at most 100. For example,
+         * 12.3 means 12.3% of the installment's subscription charges go to the
+         * reseller.
+         *
+         * Only populated in `effective_installment_timeline`. Never populated in
+         * `custom_interval_price.installments`. Unset when no reseller margin
+         * applies to the installment's subscription charges, which is
+         * equivalent to a margin of 0%.
+         * </pre>
+         *
+         * <code>
+         * .google.type.Decimal subscription_reseller_margin_percent = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
+         * </code>
+         */
+        public com.google.type.Decimal.Builder getSubscriptionResellerMarginPercentBuilder() {
+          bitField0_ |= 0x00000004;
+          onChanged();
+          return internalGetSubscriptionResellerMarginPercentFieldBuilder().getBuilder();
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Output only. The reseller margin on this installment's subscription
+         * charges, which is the percentage of the subscription charges
+         * (`price_model.flat_fee` or `price_model.commitment`) that goes to the
+         * reseller rather than the partner. The margin does not apply to usage
+         * charges
+         * (`price_model.usage`), including usage within or beyond a commitment.
+         * When set, the value is greater than 0 and at most 100. For example,
+         * 12.3 means 12.3% of the installment's subscription charges go to the
+         * reseller.
+         *
+         * Only populated in `effective_installment_timeline`. Never populated in
+         * `custom_interval_price.installments`. Unset when no reseller margin
+         * applies to the installment's subscription charges, which is
+         * equivalent to a margin of 0%.
+         * </pre>
+         *
+         * <code>
+         * .google.type.Decimal subscription_reseller_margin_percent = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
+         * </code>
+         */
+        public com.google.type.DecimalOrBuilder getSubscriptionResellerMarginPercentOrBuilder() {
+          if (subscriptionResellerMarginPercentBuilder_ != null) {
+            return subscriptionResellerMarginPercentBuilder_.getMessageOrBuilder();
+          } else {
+            return subscriptionResellerMarginPercent_ == null
+                ? com.google.type.Decimal.getDefaultInstance()
+                : subscriptionResellerMarginPercent_;
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Output only. The reseller margin on this installment's subscription
+         * charges, which is the percentage of the subscription charges
+         * (`price_model.flat_fee` or `price_model.commitment`) that goes to the
+         * reseller rather than the partner. The margin does not apply to usage
+         * charges
+         * (`price_model.usage`), including usage within or beyond a commitment.
+         * When set, the value is greater than 0 and at most 100. For example,
+         * 12.3 means 12.3% of the installment's subscription charges go to the
+         * reseller.
+         *
+         * Only populated in `effective_installment_timeline`. Never populated in
+         * `custom_interval_price.installments`. Unset when no reseller margin
+         * applies to the installment's subscription charges, which is
+         * equivalent to a margin of 0%.
+         * </pre>
+         *
+         * <code>
+         * .google.type.Decimal subscription_reseller_margin_percent = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
+         * </code>
+         */
+        private com.google.protobuf.SingleFieldBuilder<
+                com.google.type.Decimal,
+                com.google.type.Decimal.Builder,
+                com.google.type.DecimalOrBuilder>
+            internalGetSubscriptionResellerMarginPercentFieldBuilder() {
+          if (subscriptionResellerMarginPercentBuilder_ == null) {
+            subscriptionResellerMarginPercentBuilder_ =
+                new com.google.protobuf.SingleFieldBuilder<
+                    com.google.type.Decimal,
+                    com.google.type.Decimal.Builder,
+                    com.google.type.DecimalOrBuilder>(
+                    getSubscriptionResellerMarginPercent(), getParentForChildren(), isClean());
+            subscriptionResellerMarginPercent_ = null;
+          }
+          return subscriptionResellerMarginPercentBuilder_;
         }
 
         // @@protoc_insertion_point(builder_scope:google.cloud.commerceproducer.v1beta.PrivateOffer.SingleProductOffer.Installment)
@@ -28446,6 +31558,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * Must be in the same project as the private offer, and must be effective
      * at the time of publishing. Must be present to publish the offer.
      *
+     * Private offers aren't supported for products that are included in a
+     * bundle. Create a private offer for the bundle instead.
+     *
      * Format:
      * projects/{project}/locations/{location}/services/{service}/standardOffers/{standard_offer}
      * </pre>
@@ -28476,6 +31591,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * Optional. The StandardOffer this PrivateOffer is based on.
      * Must be in the same project as the private offer, and must be effective
      * at the time of publishing. Must be present to publish the offer.
+     *
+     * Private offers aren't supported for products that are included in a
+     * bundle. Create a private offer for the bundle instead.
      *
      * Format:
      * projects/{project}/locations/{location}/services/{service}/standardOffers/{standard_offer}
@@ -28748,8 +31866,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * Not included for `PRIVATE_OFFER_VIEW_BASIC`.
      * Included for `PRIVATE_OFFER_VIEW_FULL` if all necessary information is
      * available to generate the timeline, and if the offer has
-     * 'standard_interval_price' of 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED',
-     * 'QUARTERLY_NOT_PRORATED', or 'YEARLY_NOT_PRORATED'.
+     * `custom_interval_price`, or `standard_interval_price` of
+     * 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED', 'QUARTERLY_NOT_PRORATED', or
+     * 'YEARLY_NOT_PRORATED'.
      * </pre>
      *
      * <code>
@@ -28771,8 +31890,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * Not included for `PRIVATE_OFFER_VIEW_BASIC`.
      * Included for `PRIVATE_OFFER_VIEW_FULL` if all necessary information is
      * available to generate the timeline, and if the offer has
-     * 'standard_interval_price' of 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED',
-     * 'QUARTERLY_NOT_PRORATED', or 'YEARLY_NOT_PRORATED'.
+     * `custom_interval_price`, or `standard_interval_price` of
+     * 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED', 'QUARTERLY_NOT_PRORATED', or
+     * 'YEARLY_NOT_PRORATED'.
      * </pre>
      *
      * <code>
@@ -28796,8 +31916,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * Not included for `PRIVATE_OFFER_VIEW_BASIC`.
      * Included for `PRIVATE_OFFER_VIEW_FULL` if all necessary information is
      * available to generate the timeline, and if the offer has
-     * 'standard_interval_price' of 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED',
-     * 'QUARTERLY_NOT_PRORATED', or 'YEARLY_NOT_PRORATED'.
+     * `custom_interval_price`, or `standard_interval_price` of
+     * 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED', 'QUARTERLY_NOT_PRORATED', or
+     * 'YEARLY_NOT_PRORATED'.
      * </pre>
      *
      * <code>
@@ -28817,8 +31938,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * Not included for `PRIVATE_OFFER_VIEW_BASIC`.
      * Included for `PRIVATE_OFFER_VIEW_FULL` if all necessary information is
      * available to generate the timeline, and if the offer has
-     * 'standard_interval_price' of 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED',
-     * 'QUARTERLY_NOT_PRORATED', or 'YEARLY_NOT_PRORATED'.
+     * `custom_interval_price`, or `standard_interval_price` of
+     * 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED', 'QUARTERLY_NOT_PRORATED', or
+     * 'YEARLY_NOT_PRORATED'.
      * </pre>
      *
      * <code>
@@ -28839,8 +31961,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * Not included for `PRIVATE_OFFER_VIEW_BASIC`.
      * Included for `PRIVATE_OFFER_VIEW_FULL` if all necessary information is
      * available to generate the timeline, and if the offer has
-     * 'standard_interval_price' of 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED',
-     * 'QUARTERLY_NOT_PRORATED', or 'YEARLY_NOT_PRORATED'.
+     * `custom_interval_price`, or `standard_interval_price` of
+     * 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED', 'QUARTERLY_NOT_PRORATED', or
+     * 'YEARLY_NOT_PRORATED'.
      * </pre>
      *
      * <code>
@@ -31215,6 +34338,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * Must be in the same project as the private offer, and must be effective
        * at the time of publishing. Must be present to publish the offer.
        *
+       * Private offers aren't supported for products that are included in a
+       * bundle. Create a private offer for the bundle instead.
+       *
        * Format:
        * projects/{project}/locations/{location}/services/{service}/standardOffers/{standard_offer}
        * </pre>
@@ -31244,6 +34370,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * Optional. The StandardOffer this PrivateOffer is based on.
        * Must be in the same project as the private offer, and must be effective
        * at the time of publishing. Must be present to publish the offer.
+       *
+       * Private offers aren't supported for products that are included in a
+       * bundle. Create a private offer for the bundle instead.
        *
        * Format:
        * projects/{project}/locations/{location}/services/{service}/standardOffers/{standard_offer}
@@ -31275,6 +34404,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * Must be in the same project as the private offer, and must be effective
        * at the time of publishing. Must be present to publish the offer.
        *
+       * Private offers aren't supported for products that are included in a
+       * bundle. Create a private offer for the bundle instead.
+       *
        * Format:
        * projects/{project}/locations/{location}/services/{service}/standardOffers/{standard_offer}
        * </pre>
@@ -31304,6 +34436,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * Must be in the same project as the private offer, and must be effective
        * at the time of publishing. Must be present to publish the offer.
        *
+       * Private offers aren't supported for products that are included in a
+       * bundle. Create a private offer for the bundle instead.
+       *
        * Format:
        * projects/{project}/locations/{location}/services/{service}/standardOffers/{standard_offer}
        * </pre>
@@ -31328,6 +34463,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * Optional. The StandardOffer this PrivateOffer is based on.
        * Must be in the same project as the private offer, and must be effective
        * at the time of publishing. Must be present to publish the offer.
+       *
+       * Private offers aren't supported for products that are included in a
+       * bundle. Create a private offer for the bundle instead.
        *
        * Format:
        * projects/{project}/locations/{location}/services/{service}/standardOffers/{standard_offer}
@@ -32153,8 +35291,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * Not included for `PRIVATE_OFFER_VIEW_BASIC`.
        * Included for `PRIVATE_OFFER_VIEW_FULL` if all necessary information is
        * available to generate the timeline, and if the offer has
-       * 'standard_interval_price' of 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED',
-       * 'QUARTERLY_NOT_PRORATED', or 'YEARLY_NOT_PRORATED'.
+       * `custom_interval_price`, or `standard_interval_price` of
+       * 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED', 'QUARTERLY_NOT_PRORATED', or
+       * 'YEARLY_NOT_PRORATED'.
        * </pre>
        *
        * <code>
@@ -32179,8 +35318,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * Not included for `PRIVATE_OFFER_VIEW_BASIC`.
        * Included for `PRIVATE_OFFER_VIEW_FULL` if all necessary information is
        * available to generate the timeline, and if the offer has
-       * 'standard_interval_price' of 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED',
-       * 'QUARTERLY_NOT_PRORATED', or 'YEARLY_NOT_PRORATED'.
+       * `custom_interval_price`, or `standard_interval_price` of
+       * 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED', 'QUARTERLY_NOT_PRORATED', or
+       * 'YEARLY_NOT_PRORATED'.
        * </pre>
        *
        * <code>
@@ -32203,8 +35343,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * Not included for `PRIVATE_OFFER_VIEW_BASIC`.
        * Included for `PRIVATE_OFFER_VIEW_FULL` if all necessary information is
        * available to generate the timeline, and if the offer has
-       * 'standard_interval_price' of 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED',
-       * 'QUARTERLY_NOT_PRORATED', or 'YEARLY_NOT_PRORATED'.
+       * `custom_interval_price`, or `standard_interval_price` of
+       * 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED', 'QUARTERLY_NOT_PRORATED', or
+       * 'YEARLY_NOT_PRORATED'.
        * </pre>
        *
        * <code>
@@ -32228,8 +35369,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * Not included for `PRIVATE_OFFER_VIEW_BASIC`.
        * Included for `PRIVATE_OFFER_VIEW_FULL` if all necessary information is
        * available to generate the timeline, and if the offer has
-       * 'standard_interval_price' of 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED',
-       * 'QUARTERLY_NOT_PRORATED', or 'YEARLY_NOT_PRORATED'.
+       * `custom_interval_price`, or `standard_interval_price` of
+       * 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED', 'QUARTERLY_NOT_PRORATED', or
+       * 'YEARLY_NOT_PRORATED'.
        * </pre>
        *
        * <code>
@@ -32261,8 +35403,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * Not included for `PRIVATE_OFFER_VIEW_BASIC`.
        * Included for `PRIVATE_OFFER_VIEW_FULL` if all necessary information is
        * available to generate the timeline, and if the offer has
-       * 'standard_interval_price' of 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED',
-       * 'QUARTERLY_NOT_PRORATED', or 'YEARLY_NOT_PRORATED'.
+       * `custom_interval_price`, or `standard_interval_price` of
+       * 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED', 'QUARTERLY_NOT_PRORATED', or
+       * 'YEARLY_NOT_PRORATED'.
        * </pre>
        *
        * <code>
@@ -32292,8 +35435,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * Not included for `PRIVATE_OFFER_VIEW_BASIC`.
        * Included for `PRIVATE_OFFER_VIEW_FULL` if all necessary information is
        * available to generate the timeline, and if the offer has
-       * 'standard_interval_price' of 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED',
-       * 'QUARTERLY_NOT_PRORATED', or 'YEARLY_NOT_PRORATED'.
+       * `custom_interval_price`, or `standard_interval_price` of
+       * 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED', 'QUARTERLY_NOT_PRORATED', or
+       * 'YEARLY_NOT_PRORATED'.
        * </pre>
        *
        * <code>
@@ -32324,8 +35468,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * Not included for `PRIVATE_OFFER_VIEW_BASIC`.
        * Included for `PRIVATE_OFFER_VIEW_FULL` if all necessary information is
        * available to generate the timeline, and if the offer has
-       * 'standard_interval_price' of 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED',
-       * 'QUARTERLY_NOT_PRORATED', or 'YEARLY_NOT_PRORATED'.
+       * `custom_interval_price`, or `standard_interval_price` of
+       * 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED', 'QUARTERLY_NOT_PRORATED', or
+       * 'YEARLY_NOT_PRORATED'.
        * </pre>
        *
        * <code>
@@ -32357,8 +35502,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * Not included for `PRIVATE_OFFER_VIEW_BASIC`.
        * Included for `PRIVATE_OFFER_VIEW_FULL` if all necessary information is
        * available to generate the timeline, and if the offer has
-       * 'standard_interval_price' of 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED',
-       * 'QUARTERLY_NOT_PRORATED', or 'YEARLY_NOT_PRORATED'.
+       * `custom_interval_price`, or `standard_interval_price` of
+       * 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED', 'QUARTERLY_NOT_PRORATED', or
+       * 'YEARLY_NOT_PRORATED'.
        * </pre>
        *
        * <code>
@@ -32387,8 +35533,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * Not included for `PRIVATE_OFFER_VIEW_BASIC`.
        * Included for `PRIVATE_OFFER_VIEW_FULL` if all necessary information is
        * available to generate the timeline, and if the offer has
-       * 'standard_interval_price' of 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED',
-       * 'QUARTERLY_NOT_PRORATED', or 'YEARLY_NOT_PRORATED'.
+       * `custom_interval_price`, or `standard_interval_price` of
+       * 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED', 'QUARTERLY_NOT_PRORATED', or
+       * 'YEARLY_NOT_PRORATED'.
        * </pre>
        *
        * <code>
@@ -32418,8 +35565,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * Not included for `PRIVATE_OFFER_VIEW_BASIC`.
        * Included for `PRIVATE_OFFER_VIEW_FULL` if all necessary information is
        * available to generate the timeline, and if the offer has
-       * 'standard_interval_price' of 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED',
-       * 'QUARTERLY_NOT_PRORATED', or 'YEARLY_NOT_PRORATED'.
+       * `custom_interval_price`, or `standard_interval_price` of
+       * 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED', 'QUARTERLY_NOT_PRORATED', or
+       * 'YEARLY_NOT_PRORATED'.
        * </pre>
        *
        * <code>
@@ -32451,8 +35599,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * Not included for `PRIVATE_OFFER_VIEW_BASIC`.
        * Included for `PRIVATE_OFFER_VIEW_FULL` if all necessary information is
        * available to generate the timeline, and if the offer has
-       * 'standard_interval_price' of 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED',
-       * 'QUARTERLY_NOT_PRORATED', or 'YEARLY_NOT_PRORATED'.
+       * `custom_interval_price`, or `standard_interval_price` of
+       * 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED', 'QUARTERLY_NOT_PRORATED', or
+       * 'YEARLY_NOT_PRORATED'.
        * </pre>
        *
        * <code>
@@ -32478,8 +35627,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * Not included for `PRIVATE_OFFER_VIEW_BASIC`.
        * Included for `PRIVATE_OFFER_VIEW_FULL` if all necessary information is
        * available to generate the timeline, and if the offer has
-       * 'standard_interval_price' of 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED',
-       * 'QUARTERLY_NOT_PRORATED', or 'YEARLY_NOT_PRORATED'.
+       * `custom_interval_price`, or `standard_interval_price` of
+       * 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED', 'QUARTERLY_NOT_PRORATED', or
+       * 'YEARLY_NOT_PRORATED'.
        * </pre>
        *
        * <code>
@@ -32505,8 +35655,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * Not included for `PRIVATE_OFFER_VIEW_BASIC`.
        * Included for `PRIVATE_OFFER_VIEW_FULL` if all necessary information is
        * available to generate the timeline, and if the offer has
-       * 'standard_interval_price' of 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED',
-       * 'QUARTERLY_NOT_PRORATED', or 'YEARLY_NOT_PRORATED'.
+       * `custom_interval_price`, or `standard_interval_price` of
+       * 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED', 'QUARTERLY_NOT_PRORATED', or
+       * 'YEARLY_NOT_PRORATED'.
        * </pre>
        *
        * <code>
@@ -32527,8 +35678,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * Not included for `PRIVATE_OFFER_VIEW_BASIC`.
        * Included for `PRIVATE_OFFER_VIEW_FULL` if all necessary information is
        * available to generate the timeline, and if the offer has
-       * 'standard_interval_price' of 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED',
-       * 'QUARTERLY_NOT_PRORATED', or 'YEARLY_NOT_PRORATED'.
+       * `custom_interval_price`, or `standard_interval_price` of
+       * 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED', 'QUARTERLY_NOT_PRORATED', or
+       * 'YEARLY_NOT_PRORATED'.
        * </pre>
        *
        * <code>
@@ -32553,8 +35705,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * Not included for `PRIVATE_OFFER_VIEW_BASIC`.
        * Included for `PRIVATE_OFFER_VIEW_FULL` if all necessary information is
        * available to generate the timeline, and if the offer has
-       * 'standard_interval_price' of 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED',
-       * 'QUARTERLY_NOT_PRORATED', or 'YEARLY_NOT_PRORATED'.
+       * `custom_interval_price`, or `standard_interval_price` of
+       * 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED', 'QUARTERLY_NOT_PRORATED', or
+       * 'YEARLY_NOT_PRORATED'.
        * </pre>
        *
        * <code>
@@ -32581,8 +35734,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * Not included for `PRIVATE_OFFER_VIEW_BASIC`.
        * Included for `PRIVATE_OFFER_VIEW_FULL` if all necessary information is
        * available to generate the timeline, and if the offer has
-       * 'standard_interval_price' of 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED',
-       * 'QUARTERLY_NOT_PRORATED', or 'YEARLY_NOT_PRORATED'.
+       * `custom_interval_price`, or `standard_interval_price` of
+       * 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED', 'QUARTERLY_NOT_PRORATED', or
+       * 'YEARLY_NOT_PRORATED'.
        * </pre>
        *
        * <code>
@@ -32606,8 +35760,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * Not included for `PRIVATE_OFFER_VIEW_BASIC`.
        * Included for `PRIVATE_OFFER_VIEW_FULL` if all necessary information is
        * available to generate the timeline, and if the offer has
-       * 'standard_interval_price' of 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED',
-       * 'QUARTERLY_NOT_PRORATED', or 'YEARLY_NOT_PRORATED'.
+       * `custom_interval_price`, or `standard_interval_price` of
+       * 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED', 'QUARTERLY_NOT_PRORATED', or
+       * 'YEARLY_NOT_PRORATED'.
        * </pre>
        *
        * <code>
@@ -32632,8 +35787,9 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
        * Not included for `PRIVATE_OFFER_VIEW_BASIC`.
        * Included for `PRIVATE_OFFER_VIEW_FULL` if all necessary information is
        * available to generate the timeline, and if the offer has
-       * 'standard_interval_price' of 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED',
-       * 'QUARTERLY_NOT_PRORATED', or 'YEARLY_NOT_PRORATED'.
+       * `custom_interval_price`, or `standard_interval_price` of
+       * 'MONTHLY_PRORATED', 'MONTHLY_NOT_PRORATED', 'QUARTERLY_NOT_PRORATED', or
+       * 'YEARLY_NOT_PRORATED'.
        * </pre>
        *
        * <code>
@@ -34009,6 +37165,64 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
     return cancelTime_ == null ? com.google.protobuf.Timestamp.getDefaultInstance() : cancelTime_;
   }
 
+  public static final int START_TIME_FIELD_NUMBER = 23;
+  private com.google.protobuf.Timestamp startTime_;
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The time when the offer took effect (e.g. subscription booked
+   * or discount started). Only populated for accepted offers that are currently
+   * active or ended.
+   * </pre>
+   *
+   * <code>.google.protobuf.Timestamp start_time = 23 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return Whether the startTime field is set.
+   */
+  @java.lang.Override
+  public boolean hasStartTime() {
+    return ((bitField0_ & 0x00000040) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The time when the offer took effect (e.g. subscription booked
+   * or discount started). Only populated for accepted offers that are currently
+   * active or ended.
+   * </pre>
+   *
+   * <code>.google.protobuf.Timestamp start_time = 23 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The startTime.
+   */
+  @java.lang.Override
+  public com.google.protobuf.Timestamp getStartTime() {
+    return startTime_ == null ? com.google.protobuf.Timestamp.getDefaultInstance() : startTime_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The time when the offer took effect (e.g. subscription booked
+   * or discount started). Only populated for accepted offers that are currently
+   * active or ended.
+   * </pre>
+   *
+   * <code>.google.protobuf.Timestamp start_time = 23 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.protobuf.TimestampOrBuilder getStartTimeOrBuilder() {
+    return startTime_ == null ? com.google.protobuf.Timestamp.getDefaultInstance() : startTime_;
+  }
+
   public static final int END_TIME_FIELD_NUMBER = 22;
   private com.google.protobuf.Timestamp endTime_;
 
@@ -34027,7 +37241,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasEndTime() {
-    return ((bitField0_ & 0x00000040) != 0);
+    return ((bitField0_ & 0x00000080) != 0);
   }
 
   /**
@@ -34138,7 +37352,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasResellerContact() {
-    return ((bitField0_ & 0x00000080) != 0);
+    return ((bitField0_ & 0x00000100) != 0);
   }
 
   /**
@@ -34359,7 +37573,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
    *
    * <pre>
    * Optional. Unstructured text content that is visible to the customer.
-   * Maximum length: 120 characters.
+   * Maximum length: 200 characters.
    * </pre>
    *
    * <code>string customer_note = 17 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -34384,7 +37598,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
    *
    * <pre>
    * Optional. Unstructured text content that is visible to the customer.
-   * Maximum length: 120 characters.
+   * Maximum length: 200 characters.
    * </pre>
    *
    * <code>string customer_note = 17 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -34423,7 +37637,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasPartnerContact() {
-    return ((bitField0_ & 0x00000100) != 0);
+    return ((bitField0_ & 0x00000200) != 0);
   }
 
   /**
@@ -34486,7 +37700,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasCustomer() {
-    return ((bitField0_ & 0x00000200) != 0);
+    return ((bitField0_ & 0x00000400) != 0);
   }
 
   /**
@@ -34588,7 +37802,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasAcceptDeadlineTime() {
-    return ((bitField0_ & 0x00000400) != 0);
+    return ((bitField0_ & 0x00000800) != 0);
   }
 
   /**
@@ -34728,7 +37942,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasTerm() {
-    return ((bitField0_ & 0x00000800) != 0);
+    return ((bitField0_ & 0x00001000) != 0);
   }
 
   /**
@@ -34799,7 +38013,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
     if (((bitField0_ & 0x00000001) != 0)) {
       output.writeMessage(4, getPublishRequirementGoogleReview());
     }
-    if (((bitField0_ & 0x00000400) != 0)) {
+    if (((bitField0_ & 0x00000800) != 0)) {
       output.writeMessage(5, getAcceptDeadlineTime());
     }
     if (((bitField0_ & 0x00000002) != 0)) {
@@ -34824,13 +38038,13 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
       output.writeMessage(
           12, (com.google.cloud.commerceproducer.v1beta.PrivateOffer.SingleProductOffer) content_);
     }
-    if (((bitField0_ & 0x00000200) != 0)) {
+    if (((bitField0_ & 0x00000400) != 0)) {
       output.writeMessage(13, getCustomer());
     }
-    if (((bitField0_ & 0x00000100) != 0)) {
+    if (((bitField0_ & 0x00000200) != 0)) {
       output.writeMessage(14, getPartnerContact());
     }
-    if (((bitField0_ & 0x00000800) != 0)) {
+    if (((bitField0_ & 0x00001000) != 0)) {
       output.writeMessage(15, getTerm());
     }
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(internalNote_)) {
@@ -34839,7 +38053,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(customerNote_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 17, customerNote_);
     }
-    if (((bitField0_ & 0x00000080) != 0)) {
+    if (((bitField0_ & 0x00000100) != 0)) {
       output.writeMessage(20, getResellerContact());
     }
     if (offerDealType_
@@ -34848,8 +38062,11 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
             .getNumber()) {
       output.writeEnum(21, offerDealType_);
     }
-    if (((bitField0_ & 0x00000040) != 0)) {
+    if (((bitField0_ & 0x00000080) != 0)) {
       output.writeMessage(22, getEndTime());
+    }
+    if (((bitField0_ & 0x00000040) != 0)) {
+      output.writeMessage(23, getStartTime());
     }
     getUnknownFields().writeTo(output);
   }
@@ -34876,7 +38093,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
           com.google.protobuf.CodedOutputStream.computeMessageSize(
               4, getPublishRequirementGoogleReview());
     }
-    if (((bitField0_ & 0x00000400) != 0)) {
+    if (((bitField0_ & 0x00000800) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(5, getAcceptDeadlineTime());
     }
     if (((bitField0_ & 0x00000002) != 0)) {
@@ -34903,13 +38120,13 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
               12,
               (com.google.cloud.commerceproducer.v1beta.PrivateOffer.SingleProductOffer) content_);
     }
-    if (((bitField0_ & 0x00000200) != 0)) {
+    if (((bitField0_ & 0x00000400) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(13, getCustomer());
     }
-    if (((bitField0_ & 0x00000100) != 0)) {
+    if (((bitField0_ & 0x00000200) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(14, getPartnerContact());
     }
-    if (((bitField0_ & 0x00000800) != 0)) {
+    if (((bitField0_ & 0x00001000) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(15, getTerm());
     }
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(internalNote_)) {
@@ -34918,7 +38135,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(customerNote_)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(17, customerNote_);
     }
-    if (((bitField0_ & 0x00000080) != 0)) {
+    if (((bitField0_ & 0x00000100) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(20, getResellerContact());
     }
     if (offerDealType_
@@ -34927,8 +38144,11 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
             .getNumber()) {
       size += com.google.protobuf.CodedOutputStream.computeEnumSize(21, offerDealType_);
     }
-    if (((bitField0_ & 0x00000040) != 0)) {
+    if (((bitField0_ & 0x00000080) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(22, getEndTime());
+    }
+    if (((bitField0_ & 0x00000040) != 0)) {
+      size += com.google.protobuf.CodedOutputStream.computeMessageSize(23, getStartTime());
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -34973,6 +38193,10 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
     if (hasCancelTime() != other.hasCancelTime()) return false;
     if (hasCancelTime()) {
       if (!getCancelTime().equals(other.getCancelTime())) return false;
+    }
+    if (hasStartTime() != other.hasStartTime()) return false;
+    if (hasStartTime()) {
+      if (!getStartTime().equals(other.getStartTime())) return false;
     }
     if (hasEndTime() != other.hasEndTime()) return false;
     if (hasEndTime()) {
@@ -35049,6 +38273,10 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
     if (hasCancelTime()) {
       hash = (37 * hash) + CANCEL_TIME_FIELD_NUMBER;
       hash = (53 * hash) + getCancelTime().hashCode();
+    }
+    if (hasStartTime()) {
+      hash = (37 * hash) + START_TIME_FIELD_NUMBER;
+      hash = (53 * hash) + getStartTime().hashCode();
     }
     if (hasEndTime()) {
       hash = (37 * hash) + END_TIME_FIELD_NUMBER;
@@ -35245,6 +38473,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
         internalGetPublishTimeFieldBuilder();
         internalGetAcceptTimeFieldBuilder();
         internalGetCancelTimeFieldBuilder();
+        internalGetStartTimeFieldBuilder();
         internalGetEndTimeFieldBuilder();
         internalGetResellerContactFieldBuilder();
         internalGetPartnerContactFieldBuilder();
@@ -35292,6 +38521,11 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
       if (cancelTimeBuilder_ != null) {
         cancelTimeBuilder_.dispose();
         cancelTimeBuilder_ = null;
+      }
+      startTime_ = null;
+      if (startTimeBuilder_ != null) {
+        startTimeBuilder_.dispose();
+        startTimeBuilder_ = null;
       }
       endTime_ = null;
       if (endTimeBuilder_ != null) {
@@ -35403,48 +38637,52 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
         to_bitField0_ |= 0x00000020;
       }
       if (((from_bitField0_ & 0x00000200) != 0)) {
-        result.endTime_ = endTimeBuilder_ == null ? endTime_ : endTimeBuilder_.build();
+        result.startTime_ = startTimeBuilder_ == null ? startTime_ : startTimeBuilder_.build();
         to_bitField0_ |= 0x00000040;
       }
       if (((from_bitField0_ & 0x00000400) != 0)) {
-        result.cancellationNote_ = cancellationNote_;
-      }
-      if (((from_bitField0_ & 0x00000800) != 0)) {
-        result.resellerContact_ =
-            resellerContactBuilder_ == null ? resellerContact_ : resellerContactBuilder_.build();
+        result.endTime_ = endTimeBuilder_ == null ? endTime_ : endTimeBuilder_.build();
         to_bitField0_ |= 0x00000080;
       }
+      if (((from_bitField0_ & 0x00000800) != 0)) {
+        result.cancellationNote_ = cancellationNote_;
+      }
       if (((from_bitField0_ & 0x00001000) != 0)) {
-        result.internalNote_ = internalNote_;
-      }
-      if (((from_bitField0_ & 0x00002000) != 0)) {
-        result.offerDealType_ = offerDealType_;
-      }
-      if (((from_bitField0_ & 0x00004000) != 0)) {
-        result.title_ = title_;
-      }
-      if (((from_bitField0_ & 0x00008000) != 0)) {
-        result.customerNote_ = customerNote_;
-      }
-      if (((from_bitField0_ & 0x00010000) != 0)) {
-        result.partnerContact_ =
-            partnerContactBuilder_ == null ? partnerContact_ : partnerContactBuilder_.build();
+        result.resellerContact_ =
+            resellerContactBuilder_ == null ? resellerContact_ : resellerContactBuilder_.build();
         to_bitField0_ |= 0x00000100;
       }
+      if (((from_bitField0_ & 0x00002000) != 0)) {
+        result.internalNote_ = internalNote_;
+      }
+      if (((from_bitField0_ & 0x00004000) != 0)) {
+        result.offerDealType_ = offerDealType_;
+      }
+      if (((from_bitField0_ & 0x00008000) != 0)) {
+        result.title_ = title_;
+      }
+      if (((from_bitField0_ & 0x00010000) != 0)) {
+        result.customerNote_ = customerNote_;
+      }
       if (((from_bitField0_ & 0x00020000) != 0)) {
-        result.customer_ = customerBuilder_ == null ? customer_ : customerBuilder_.build();
+        result.partnerContact_ =
+            partnerContactBuilder_ == null ? partnerContact_ : partnerContactBuilder_.build();
         to_bitField0_ |= 0x00000200;
       }
       if (((from_bitField0_ & 0x00040000) != 0)) {
+        result.customer_ = customerBuilder_ == null ? customer_ : customerBuilder_.build();
+        to_bitField0_ |= 0x00000400;
+      }
+      if (((from_bitField0_ & 0x00080000) != 0)) {
         result.acceptDeadlineTime_ =
             acceptDeadlineTimeBuilder_ == null
                 ? acceptDeadlineTime_
                 : acceptDeadlineTimeBuilder_.build();
-        to_bitField0_ |= 0x00000400;
-      }
-      if (((from_bitField0_ & 0x00080000) != 0)) {
-        result.term_ = termBuilder_ == null ? term_ : termBuilder_.build();
         to_bitField0_ |= 0x00000800;
+      }
+      if (((from_bitField0_ & 0x00100000) != 0)) {
+        result.term_ = termBuilder_ == null ? term_ : termBuilder_.build();
+        to_bitField0_ |= 0x00001000;
       }
       result.bitField0_ |= to_bitField0_;
     }
@@ -35496,12 +38734,15 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
       if (other.hasCancelTime()) {
         mergeCancelTime(other.getCancelTime());
       }
+      if (other.hasStartTime()) {
+        mergeStartTime(other.getStartTime());
+      }
       if (other.hasEndTime()) {
         mergeEndTime(other.getEndTime());
       }
       if (!other.getCancellationNote().isEmpty()) {
         cancellationNote_ = other.cancellationNote_;
-        bitField0_ |= 0x00000400;
+        bitField0_ |= 0x00000800;
         onChanged();
       }
       if (other.hasResellerContact()) {
@@ -35509,7 +38750,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
       }
       if (!other.getInternalNote().isEmpty()) {
         internalNote_ = other.internalNote_;
-        bitField0_ |= 0x00001000;
+        bitField0_ |= 0x00002000;
         onChanged();
       }
       if (other.offerDealType_ != 0) {
@@ -35517,12 +38758,12 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
       }
       if (!other.getTitle().isEmpty()) {
         title_ = other.title_;
-        bitField0_ |= 0x00004000;
+        bitField0_ |= 0x00008000;
         onChanged();
       }
       if (!other.getCustomerNote().isEmpty()) {
         customerNote_ = other.customerNote_;
-        bitField0_ |= 0x00008000;
+        bitField0_ |= 0x00010000;
         onChanged();
       }
       if (other.hasPartnerContact()) {
@@ -35583,7 +38824,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
             case 18:
               {
                 title_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00004000;
+                bitField0_ |= 0x00008000;
                 break;
               } // case 18
             case 24:
@@ -35604,7 +38845,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
               {
                 input.readMessage(
                     internalGetAcceptDeadlineTimeFieldBuilder().getBuilder(), extensionRegistry);
-                bitField0_ |= 0x00040000;
+                bitField0_ |= 0x00080000;
                 break;
               } // case 42
             case 50:
@@ -35645,7 +38886,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
             case 90:
               {
                 cancellationNote_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000400;
+                bitField0_ |= 0x00000800;
                 break;
               } // case 90
             case 98:
@@ -35659,53 +38900,60 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
               {
                 input.readMessage(
                     internalGetCustomerFieldBuilder().getBuilder(), extensionRegistry);
-                bitField0_ |= 0x00020000;
+                bitField0_ |= 0x00040000;
                 break;
               } // case 106
             case 114:
               {
                 input.readMessage(
                     internalGetPartnerContactFieldBuilder().getBuilder(), extensionRegistry);
-                bitField0_ |= 0x00010000;
+                bitField0_ |= 0x00020000;
                 break;
               } // case 114
             case 122:
               {
                 input.readMessage(internalGetTermFieldBuilder().getBuilder(), extensionRegistry);
-                bitField0_ |= 0x00080000;
+                bitField0_ |= 0x00100000;
                 break;
               } // case 122
             case 130:
               {
                 internalNote_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00001000;
+                bitField0_ |= 0x00002000;
                 break;
               } // case 130
             case 138:
               {
                 customerNote_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00008000;
+                bitField0_ |= 0x00010000;
                 break;
               } // case 138
             case 162:
               {
                 input.readMessage(
                     internalGetResellerContactFieldBuilder().getBuilder(), extensionRegistry);
-                bitField0_ |= 0x00000800;
+                bitField0_ |= 0x00001000;
                 break;
               } // case 162
             case 168:
               {
                 offerDealType_ = input.readEnum();
-                bitField0_ |= 0x00002000;
+                bitField0_ |= 0x00004000;
                 break;
               } // case 168
             case 178:
               {
                 input.readMessage(internalGetEndTimeFieldBuilder().getBuilder(), extensionRegistry);
-                bitField0_ |= 0x00000200;
+                bitField0_ |= 0x00000400;
                 break;
               } // case 178
+            case 186:
+              {
+                input.readMessage(
+                    internalGetStartTimeFieldBuilder().getBuilder(), extensionRegistry);
+                bitField0_ |= 0x00000200;
+                break;
+              } // case 186
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -37522,6 +40770,232 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
       return cancelTimeBuilder_;
     }
 
+    private com.google.protobuf.Timestamp startTime_;
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.protobuf.Timestamp,
+            com.google.protobuf.Timestamp.Builder,
+            com.google.protobuf.TimestampOrBuilder>
+        startTimeBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The time when the offer took effect (e.g. subscription booked
+     * or discount started). Only populated for accepted offers that are currently
+     * active or ended.
+     * </pre>
+     *
+     * <code>
+     * .google.protobuf.Timestamp start_time = 23 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return Whether the startTime field is set.
+     */
+    public boolean hasStartTime() {
+      return ((bitField0_ & 0x00000200) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The time when the offer took effect (e.g. subscription booked
+     * or discount started). Only populated for accepted offers that are currently
+     * active or ended.
+     * </pre>
+     *
+     * <code>
+     * .google.protobuf.Timestamp start_time = 23 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return The startTime.
+     */
+    public com.google.protobuf.Timestamp getStartTime() {
+      if (startTimeBuilder_ == null) {
+        return startTime_ == null ? com.google.protobuf.Timestamp.getDefaultInstance() : startTime_;
+      } else {
+        return startTimeBuilder_.getMessage();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The time when the offer took effect (e.g. subscription booked
+     * or discount started). Only populated for accepted offers that are currently
+     * active or ended.
+     * </pre>
+     *
+     * <code>
+     * .google.protobuf.Timestamp start_time = 23 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder setStartTime(com.google.protobuf.Timestamp value) {
+      if (startTimeBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        startTime_ = value;
+      } else {
+        startTimeBuilder_.setMessage(value);
+      }
+      bitField0_ |= 0x00000200;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The time when the offer took effect (e.g. subscription booked
+     * or discount started). Only populated for accepted offers that are currently
+     * active or ended.
+     * </pre>
+     *
+     * <code>
+     * .google.protobuf.Timestamp start_time = 23 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder setStartTime(com.google.protobuf.Timestamp.Builder builderForValue) {
+      if (startTimeBuilder_ == null) {
+        startTime_ = builderForValue.build();
+      } else {
+        startTimeBuilder_.setMessage(builderForValue.build());
+      }
+      bitField0_ |= 0x00000200;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The time when the offer took effect (e.g. subscription booked
+     * or discount started). Only populated for accepted offers that are currently
+     * active or ended.
+     * </pre>
+     *
+     * <code>
+     * .google.protobuf.Timestamp start_time = 23 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder mergeStartTime(com.google.protobuf.Timestamp value) {
+      if (startTimeBuilder_ == null) {
+        if (((bitField0_ & 0x00000200) != 0)
+            && startTime_ != null
+            && startTime_ != com.google.protobuf.Timestamp.getDefaultInstance()) {
+          getStartTimeBuilder().mergeFrom(value);
+        } else {
+          startTime_ = value;
+        }
+      } else {
+        startTimeBuilder_.mergeFrom(value);
+      }
+      if (startTime_ != null) {
+        bitField0_ |= 0x00000200;
+        onChanged();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The time when the offer took effect (e.g. subscription booked
+     * or discount started). Only populated for accepted offers that are currently
+     * active or ended.
+     * </pre>
+     *
+     * <code>
+     * .google.protobuf.Timestamp start_time = 23 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder clearStartTime() {
+      bitField0_ = (bitField0_ & ~0x00000200);
+      startTime_ = null;
+      if (startTimeBuilder_ != null) {
+        startTimeBuilder_.dispose();
+        startTimeBuilder_ = null;
+      }
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The time when the offer took effect (e.g. subscription booked
+     * or discount started). Only populated for accepted offers that are currently
+     * active or ended.
+     * </pre>
+     *
+     * <code>
+     * .google.protobuf.Timestamp start_time = 23 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public com.google.protobuf.Timestamp.Builder getStartTimeBuilder() {
+      bitField0_ |= 0x00000200;
+      onChanged();
+      return internalGetStartTimeFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The time when the offer took effect (e.g. subscription booked
+     * or discount started). Only populated for accepted offers that are currently
+     * active or ended.
+     * </pre>
+     *
+     * <code>
+     * .google.protobuf.Timestamp start_time = 23 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public com.google.protobuf.TimestampOrBuilder getStartTimeOrBuilder() {
+      if (startTimeBuilder_ != null) {
+        return startTimeBuilder_.getMessageOrBuilder();
+      } else {
+        return startTime_ == null ? com.google.protobuf.Timestamp.getDefaultInstance() : startTime_;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The time when the offer took effect (e.g. subscription booked
+     * or discount started). Only populated for accepted offers that are currently
+     * active or ended.
+     * </pre>
+     *
+     * <code>
+     * .google.protobuf.Timestamp start_time = 23 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.protobuf.Timestamp,
+            com.google.protobuf.Timestamp.Builder,
+            com.google.protobuf.TimestampOrBuilder>
+        internalGetStartTimeFieldBuilder() {
+      if (startTimeBuilder_ == null) {
+        startTimeBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.protobuf.Timestamp,
+                com.google.protobuf.Timestamp.Builder,
+                com.google.protobuf.TimestampOrBuilder>(
+                getStartTime(), getParentForChildren(), isClean());
+        startTime_ = null;
+      }
+      return startTimeBuilder_;
+    }
+
     private com.google.protobuf.Timestamp endTime_;
     private com.google.protobuf.SingleFieldBuilder<
             com.google.protobuf.Timestamp,
@@ -37543,7 +41017,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * @return Whether the endTime field is set.
      */
     public boolean hasEndTime() {
-      return ((bitField0_ & 0x00000200) != 0);
+      return ((bitField0_ & 0x00000400) != 0);
     }
 
     /**
@@ -37587,7 +41061,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
       } else {
         endTimeBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000400;
       onChanged();
       return this;
     }
@@ -37609,7 +41083,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
       } else {
         endTimeBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000400;
       onChanged();
       return this;
     }
@@ -37627,7 +41101,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      */
     public Builder mergeEndTime(com.google.protobuf.Timestamp value) {
       if (endTimeBuilder_ == null) {
-        if (((bitField0_ & 0x00000200) != 0)
+        if (((bitField0_ & 0x00000400) != 0)
             && endTime_ != null
             && endTime_ != com.google.protobuf.Timestamp.getDefaultInstance()) {
           getEndTimeBuilder().mergeFrom(value);
@@ -37638,7 +41112,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
         endTimeBuilder_.mergeFrom(value);
       }
       if (endTime_ != null) {
-        bitField0_ |= 0x00000200;
+        bitField0_ |= 0x00000400;
         onChanged();
       }
       return this;
@@ -37656,7 +41130,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public Builder clearEndTime() {
-      bitField0_ = (bitField0_ & ~0x00000200);
+      bitField0_ = (bitField0_ & ~0x00000400);
       endTime_ = null;
       if (endTimeBuilder_ != null) {
         endTimeBuilder_.dispose();
@@ -37678,7 +41152,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public com.google.protobuf.Timestamp.Builder getEndTimeBuilder() {
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000400;
       onChanged();
       return internalGetEndTimeFieldBuilder().getBuilder();
     }
@@ -37798,7 +41272,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       cancellationNote_ = value;
-      bitField0_ |= 0x00000400;
+      bitField0_ |= 0x00000800;
       onChanged();
       return this;
     }
@@ -37817,7 +41291,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearCancellationNote() {
       cancellationNote_ = getDefaultInstance().getCancellationNote();
-      bitField0_ = (bitField0_ & ~0x00000400);
+      bitField0_ = (bitField0_ & ~0x00000800);
       onChanged();
       return this;
     }
@@ -37841,7 +41315,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       cancellationNote_ = value;
-      bitField0_ |= 0x00000400;
+      bitField0_ |= 0x00000800;
       onChanged();
       return this;
     }
@@ -37868,7 +41342,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * @return Whether the resellerContact field is set.
      */
     public boolean hasResellerContact() {
-      return ((bitField0_ & 0x00000800) != 0);
+      return ((bitField0_ & 0x00001000) != 0);
     }
 
     /**
@@ -37919,7 +41393,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
       } else {
         resellerContactBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x00000800;
+      bitField0_ |= 0x00001000;
       onChanged();
       return this;
     }
@@ -37944,7 +41418,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
       } else {
         resellerContactBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x00000800;
+      bitField0_ |= 0x00001000;
       onChanged();
       return this;
     }
@@ -37964,7 +41438,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
     public Builder mergeResellerContact(
         com.google.cloud.commerceproducer.v1beta.PrivateOffer.ResellerContact value) {
       if (resellerContactBuilder_ == null) {
-        if (((bitField0_ & 0x00000800) != 0)
+        if (((bitField0_ & 0x00001000) != 0)
             && resellerContact_ != null
             && resellerContact_
                 != com.google.cloud.commerceproducer.v1beta.PrivateOffer.ResellerContact
@@ -37977,7 +41451,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
         resellerContactBuilder_.mergeFrom(value);
       }
       if (resellerContact_ != null) {
-        bitField0_ |= 0x00000800;
+        bitField0_ |= 0x00001000;
         onChanged();
       }
       return this;
@@ -37996,7 +41470,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public Builder clearResellerContact() {
-      bitField0_ = (bitField0_ & ~0x00000800);
+      bitField0_ = (bitField0_ & ~0x00001000);
       resellerContact_ = null;
       if (resellerContactBuilder_ != null) {
         resellerContactBuilder_.dispose();
@@ -38020,7 +41494,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      */
     public com.google.cloud.commerceproducer.v1beta.PrivateOffer.ResellerContact.Builder
         getResellerContactBuilder() {
-      bitField0_ |= 0x00000800;
+      bitField0_ |= 0x00001000;
       onChanged();
       return internalGetResellerContactFieldBuilder().getBuilder();
     }
@@ -38149,7 +41623,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       internalNote_ = value;
-      bitField0_ |= 0x00001000;
+      bitField0_ |= 0x00002000;
       onChanged();
       return this;
     }
@@ -38169,7 +41643,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearInternalNote() {
       internalNote_ = getDefaultInstance().getInternalNote();
-      bitField0_ = (bitField0_ & ~0x00001000);
+      bitField0_ = (bitField0_ & ~0x00002000);
       onChanged();
       return this;
     }
@@ -38194,7 +41668,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       internalNote_ = value;
-      bitField0_ |= 0x00001000;
+      bitField0_ |= 0x00002000;
       onChanged();
       return this;
     }
@@ -38243,7 +41717,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      */
     public Builder setOfferDealTypeValue(int value) {
       offerDealType_ = value;
-      bitField0_ |= 0x00002000;
+      bitField0_ |= 0x00004000;
       onChanged();
       return this;
     }
@@ -38298,7 +41772,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
       if (value == null) {
         throw new NullPointerException();
       }
-      bitField0_ |= 0x00002000;
+      bitField0_ |= 0x00004000;
       offerDealType_ = value.getNumber();
       onChanged();
       return this;
@@ -38322,7 +41796,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearOfferDealType() {
-      bitField0_ = (bitField0_ & ~0x00002000);
+      bitField0_ = (bitField0_ & ~0x00004000);
       offerDealType_ = 0;
       onChanged();
       return this;
@@ -38399,7 +41873,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       title_ = value;
-      bitField0_ |= 0x00004000;
+      bitField0_ |= 0x00008000;
       onChanged();
       return this;
     }
@@ -38419,7 +41893,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearTitle() {
       title_ = getDefaultInstance().getTitle();
-      bitField0_ = (bitField0_ & ~0x00004000);
+      bitField0_ = (bitField0_ & ~0x00008000);
       onChanged();
       return this;
     }
@@ -38444,7 +41918,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       title_ = value;
-      bitField0_ |= 0x00004000;
+      bitField0_ |= 0x00008000;
       onChanged();
       return this;
     }
@@ -38456,7 +41930,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      *
      * <pre>
      * Optional. Unstructured text content that is visible to the customer.
-     * Maximum length: 120 characters.
+     * Maximum length: 200 characters.
      * </pre>
      *
      * <code>string customer_note = 17 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -38480,7 +41954,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      *
      * <pre>
      * Optional. Unstructured text content that is visible to the customer.
-     * Maximum length: 120 characters.
+     * Maximum length: 200 characters.
      * </pre>
      *
      * <code>string customer_note = 17 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -38504,7 +41978,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      *
      * <pre>
      * Optional. Unstructured text content that is visible to the customer.
-     * Maximum length: 120 characters.
+     * Maximum length: 200 characters.
      * </pre>
      *
      * <code>string customer_note = 17 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -38517,7 +41991,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       customerNote_ = value;
-      bitField0_ |= 0x00008000;
+      bitField0_ |= 0x00010000;
       onChanged();
       return this;
     }
@@ -38527,7 +42001,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      *
      * <pre>
      * Optional. Unstructured text content that is visible to the customer.
-     * Maximum length: 120 characters.
+     * Maximum length: 200 characters.
      * </pre>
      *
      * <code>string customer_note = 17 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -38536,7 +42010,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearCustomerNote() {
       customerNote_ = getDefaultInstance().getCustomerNote();
-      bitField0_ = (bitField0_ & ~0x00008000);
+      bitField0_ = (bitField0_ & ~0x00010000);
       onChanged();
       return this;
     }
@@ -38546,7 +42020,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      *
      * <pre>
      * Optional. Unstructured text content that is visible to the customer.
-     * Maximum length: 120 characters.
+     * Maximum length: 200 characters.
      * </pre>
      *
      * <code>string customer_note = 17 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -38560,7 +42034,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       customerNote_ = value;
-      bitField0_ |= 0x00008000;
+      bitField0_ |= 0x00010000;
       onChanged();
       return this;
     }
@@ -38587,7 +42061,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * @return Whether the partnerContact field is set.
      */
     public boolean hasPartnerContact() {
-      return ((bitField0_ & 0x00010000) != 0);
+      return ((bitField0_ & 0x00020000) != 0);
     }
 
     /**
@@ -38638,7 +42112,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
       } else {
         partnerContactBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x00010000;
+      bitField0_ |= 0x00020000;
       onChanged();
       return this;
     }
@@ -38663,7 +42137,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
       } else {
         partnerContactBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x00010000;
+      bitField0_ |= 0x00020000;
       onChanged();
       return this;
     }
@@ -38683,7 +42157,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
     public Builder mergePartnerContact(
         com.google.cloud.commerceproducer.v1beta.PrivateOffer.PartnerContact value) {
       if (partnerContactBuilder_ == null) {
-        if (((bitField0_ & 0x00010000) != 0)
+        if (((bitField0_ & 0x00020000) != 0)
             && partnerContact_ != null
             && partnerContact_
                 != com.google.cloud.commerceproducer.v1beta.PrivateOffer.PartnerContact
@@ -38696,7 +42170,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
         partnerContactBuilder_.mergeFrom(value);
       }
       if (partnerContact_ != null) {
-        bitField0_ |= 0x00010000;
+        bitField0_ |= 0x00020000;
         onChanged();
       }
       return this;
@@ -38715,7 +42189,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public Builder clearPartnerContact() {
-      bitField0_ = (bitField0_ & ~0x00010000);
+      bitField0_ = (bitField0_ & ~0x00020000);
       partnerContact_ = null;
       if (partnerContactBuilder_ != null) {
         partnerContactBuilder_.dispose();
@@ -38739,7 +42213,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      */
     public com.google.cloud.commerceproducer.v1beta.PrivateOffer.PartnerContact.Builder
         getPartnerContactBuilder() {
-      bitField0_ |= 0x00010000;
+      bitField0_ |= 0x00020000;
       onChanged();
       return internalGetPartnerContactFieldBuilder().getBuilder();
     }
@@ -38819,7 +42293,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * @return Whether the customer field is set.
      */
     public boolean hasCustomer() {
-      return ((bitField0_ & 0x00020000) != 0);
+      return ((bitField0_ & 0x00040000) != 0);
     }
 
     /**
@@ -38868,7 +42342,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
       } else {
         customerBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x00020000;
+      bitField0_ |= 0x00040000;
       onChanged();
       return this;
     }
@@ -38892,7 +42366,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
       } else {
         customerBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x00020000;
+      bitField0_ |= 0x00040000;
       onChanged();
       return this;
     }
@@ -38912,7 +42386,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
     public Builder mergeCustomer(
         com.google.cloud.commerceproducer.v1beta.PrivateOffer.Customer value) {
       if (customerBuilder_ == null) {
-        if (((bitField0_ & 0x00020000) != 0)
+        if (((bitField0_ & 0x00040000) != 0)
             && customer_ != null
             && customer_
                 != com.google.cloud.commerceproducer.v1beta.PrivateOffer.Customer
@@ -38925,7 +42399,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
         customerBuilder_.mergeFrom(value);
       }
       if (customer_ != null) {
-        bitField0_ |= 0x00020000;
+        bitField0_ |= 0x00040000;
         onChanged();
       }
       return this;
@@ -38944,7 +42418,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public Builder clearCustomer() {
-      bitField0_ = (bitField0_ & ~0x00020000);
+      bitField0_ = (bitField0_ & ~0x00040000);
       customer_ = null;
       if (customerBuilder_ != null) {
         customerBuilder_.dispose();
@@ -38968,7 +42442,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      */
     public com.google.cloud.commerceproducer.v1beta.PrivateOffer.Customer.Builder
         getCustomerBuilder() {
-      bitField0_ |= 0x00020000;
+      bitField0_ |= 0x00040000;
       onChanged();
       return internalGetCustomerFieldBuilder().getBuilder();
     }
@@ -39087,7 +42561,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * @return Whether the acceptDeadlineTime field is set.
      */
     public boolean hasAcceptDeadlineTime() {
-      return ((bitField0_ & 0x00040000) != 0);
+      return ((bitField0_ & 0x00080000) != 0);
     }
 
     /**
@@ -39215,7 +42689,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
       } else {
         acceptDeadlineTimeBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x00040000;
+      bitField0_ |= 0x00080000;
       onChanged();
       return this;
     }
@@ -39278,7 +42752,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
       } else {
         acceptDeadlineTimeBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x00040000;
+      bitField0_ |= 0x00080000;
       onChanged();
       return this;
     }
@@ -39337,7 +42811,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      */
     public Builder mergeAcceptDeadlineTime(com.google.type.DateTime value) {
       if (acceptDeadlineTimeBuilder_ == null) {
-        if (((bitField0_ & 0x00040000) != 0)
+        if (((bitField0_ & 0x00080000) != 0)
             && acceptDeadlineTime_ != null
             && acceptDeadlineTime_ != com.google.type.DateTime.getDefaultInstance()) {
           getAcceptDeadlineTimeBuilder().mergeFrom(value);
@@ -39348,7 +42822,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
         acceptDeadlineTimeBuilder_.mergeFrom(value);
       }
       if (acceptDeadlineTime_ != null) {
-        bitField0_ |= 0x00040000;
+        bitField0_ |= 0x00080000;
         onChanged();
       }
       return this;
@@ -39407,7 +42881,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public Builder clearAcceptDeadlineTime() {
-      bitField0_ = (bitField0_ & ~0x00040000);
+      bitField0_ = (bitField0_ & ~0x00080000);
       acceptDeadlineTime_ = null;
       if (acceptDeadlineTimeBuilder_ != null) {
         acceptDeadlineTimeBuilder_.dispose();
@@ -39470,7 +42944,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public com.google.type.DateTime.Builder getAcceptDeadlineTimeBuilder() {
-      bitField0_ |= 0x00040000;
+      bitField0_ |= 0x00080000;
       onChanged();
       return internalGetAcceptDeadlineTimeFieldBuilder().getBuilder();
     }
@@ -39628,7 +43102,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * @return Whether the term field is set.
      */
     public boolean hasTerm() {
-      return ((bitField0_ & 0x00080000) != 0);
+      return ((bitField0_ & 0x00100000) != 0);
     }
 
     /**
@@ -39676,7 +43150,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
       } else {
         termBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x00080000;
+      bitField0_ |= 0x00100000;
       onChanged();
       return this;
     }
@@ -39700,7 +43174,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
       } else {
         termBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x00080000;
+      bitField0_ |= 0x00100000;
       onChanged();
       return this;
     }
@@ -39719,7 +43193,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      */
     public Builder mergeTerm(com.google.cloud.commerceproducer.v1beta.PrivateOffer.Term value) {
       if (termBuilder_ == null) {
-        if (((bitField0_ & 0x00080000) != 0)
+        if (((bitField0_ & 0x00100000) != 0)
             && term_ != null
             && term_
                 != com.google.cloud.commerceproducer.v1beta.PrivateOffer.Term
@@ -39732,7 +43206,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
         termBuilder_.mergeFrom(value);
       }
       if (term_ != null) {
-        bitField0_ |= 0x00080000;
+        bitField0_ |= 0x00100000;
         onChanged();
       }
       return this;
@@ -39751,7 +43225,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public Builder clearTerm() {
-      bitField0_ = (bitField0_ & ~0x00080000);
+      bitField0_ = (bitField0_ & ~0x00100000);
       term_ = null;
       if (termBuilder_ != null) {
         termBuilder_.dispose();
@@ -39774,7 +43248,7 @@ public final class PrivateOffer extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public com.google.cloud.commerceproducer.v1beta.PrivateOffer.Term.Builder getTermBuilder() {
-      bitField0_ |= 0x00080000;
+      bitField0_ |= 0x00100000;
       onChanged();
       return internalGetTermFieldBuilder().getBuilder();
     }
