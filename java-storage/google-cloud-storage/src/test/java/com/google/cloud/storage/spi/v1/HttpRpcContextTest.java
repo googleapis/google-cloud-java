@@ -106,7 +106,8 @@ public class HttpRpcContextTest {
         new MockLowLevelHttpResponse()
             .setContentType("text/plain")
             .setHeaderNames(ImmutableList.of("Location"))
-            .setHeaderValues(ImmutableList.of("http://test"))
+            .setHeaderValues(
+                ImmutableList.of("http://www.test.com/upload?upload_id=example-upload-id"))
             .setStatusCode(201);
     AuditingHttpTransport transport = new AuditingHttpTransport(response);
     TransportOptions transportOptions =

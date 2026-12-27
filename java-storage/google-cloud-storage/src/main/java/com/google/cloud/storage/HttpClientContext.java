@@ -83,7 +83,11 @@ final class HttpClientContext {
     HttpRequestFactory requestFactory =
         storageRpc instanceof HttpStorageRpc
             ? ((HttpStorageRpc) storageRpc).getSignedUrlRequestFactory()
-            : storageRpc.getStorage().getRequestFactory().getTransport().createRequestFactory();
+            : storageRpc
+                .getStorage()
+                .getRequestFactory()
+                .getTransport()
+                .createRequestFactory(request -> request.setFollowRedirects(false));
     return new HttpClientContext(
         requestFactory, storageRpc.getStorage().getObjectParser(), Tracing.getTracer());
   }
