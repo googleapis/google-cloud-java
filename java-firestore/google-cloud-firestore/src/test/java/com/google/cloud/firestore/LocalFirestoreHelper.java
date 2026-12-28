@@ -29,6 +29,7 @@ import com.google.api.gax.rpc.ResponseObserver;
 import com.google.api.gax.rpc.StreamController;
 import com.google.api.gax.rpc.UnaryCallable;
 import com.google.cloud.Timestamp;
+import com.google.cloud.firestore.models.RequestOptions;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
@@ -490,6 +491,14 @@ public final class LocalFirestoreHelper {
     rollback.setDatabase(DATABASE_NAME);
     rollback.setTransaction(ByteString.copyFromUtf8(transactionId));
     return rollback.build();
+  }
+
+  /** Returns {@link FirestoreExecutionOptions} that attach the given request tags. */
+  public static FirestoreExecutionOptions executionOptionsWithTags(String... requestTags) {
+    return FirestoreExecutionOptions.newBuilder()
+        .setRequestOptions(
+            RequestOptions.newBuilder().setRequestTags(Arrays.asList(requestTags)).build())
+        .build();
   }
 
   public static FieldTransform serverTimestamp() {

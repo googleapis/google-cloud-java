@@ -41,6 +41,7 @@ import com.google.cloud.firestore.spi.v1.FirestoreRpc;
 import com.google.common.util.concurrent.MoreExecutors;
 import com.google.firestore.v1.BatchWriteRequest;
 import com.google.firestore.v1.BatchWriteResponse;
+import com.google.firestore.v1.RequestOptions;
 import com.google.firestore.v1.Value;
 import com.google.firestore.v1.Write;
 import com.google.protobuf.CodedOutputStream;
@@ -2417,5 +2418,90 @@ public class BulkWriterTest {
     assertTrue(capturedRequests.get(0).getSerializedSize() > BulkWriter.MAX_BATCH_PAYLOAD_BYTES);
     assertEquals(1, capturedRequests.get(1).getWritesCount());
     assertEquals(doc2.getName(), capturedRequests.get(1).getWrites(0).getUpdate().getName());
+  }
+
+  @Test
+  public void sendsClientLevelRequestTags() throws Exception {
+    doReturn(
+            FirestoreOptions.newBuilder()
+                .setProjectId("test-project")
+                .setRequestTags(Collections.singletonList("client-tag"))
+                .build())
+        .when(firestoreMock)
+        .getOptions();
+    doReturn(successResponse(2))
+        .when(firestoreMock)
+        .sendRequest(
+            batchWriteCapture.capture(),
+            ArgumentMatchers.<UnaryCallable<BatchWriteRequest, BatchWriteResponse>>any());
+
+    ApiFuture<WriteResult> result = bulkWriter.set(doc1, LocalFirestoreHelper.SINGLE_FIELD_MAP);
+    bulkWriter.close();
+
+    assertEquals(Timestamp.ofTimeSecondsAndNanos(2, 0), result.get().getUpdateTime());
+    assertEquals(
+        Collections.singletonList("client-tag"),
+        batchWriteCapture.getValue().getRequestOptions().getRequestTagsList());
+  }
+
+  @Test
+  public void doesNotSetRequestOptionsWithoutTags() throws Exception {
+    doReturn(successResponse(2))
+        .when(firestoreMock)
+        .sendRequest(
+            batchWriteCapture.capture(),
+            ArgumentMatchers.<UnaryCallable<BatchWriteRequest, BatchWriteResponse>>any());
+
+    ApiFuture<WriteResult> result = bulkWriter.set(doc1, LocalFirestoreHelper.SINGLE_FIELD_MAP);
+    bulkWriter.close();
+
+    assertEquals(Timestamp.ofTimeSecondsAndNanos(2, 0), result.get().getUpdateTime());
+    assertFalse(batchWriteCapture.getValue().hasRequestOptions());
+  }
+
+  @Test
+  public void byteBudgetIncludesClientLevelRequestTags() throws Exception {
+    doReturn(
+            FirestoreOptions.newBuilder()
+                .setProjectId("test-project")
+                .setRequestTags(Collections.singletonList("client-tag"))
+                .build())
+        .when(firestoreMock)
+        .getOptions();
+    BulkWriter taggedBulkWriter =
+        firestoreMock.bulkWriter(BulkWriterOptions.builder().setExecutor(timeoutExecutor).build());
+
+    Map<String, Object> data1 = Collections.singletonMap("k1", "value-one");
+    Map<String, Object> data2 = Collections.singletonMap("k2", "value-two");
+    Write write1 = UpdateBuilder.buildSetWrite(firestoreMock, doc1, data1, SetOptions.OVERWRITE);
+    Write write2 = UpdateBuilder.buildSetWrite(firestoreMock, doc2, data2, SetOptions.OVERWRITE);
+    int exactTwoDocBatchSize =
+        CodedOutputStream.computeStringSize(
+                BatchWriteRequest.DATABASE_FIELD_NUMBER, firestoreMock.getDatabaseName())
+            + CodedOutputStream.computeMessageSize(
+                BatchWriteRequest.REQUEST_OPTIONS_FIELD_NUMBER,
+                RequestOptions.newBuilder().addRequestTags("client-tag").build())
+            + CodedOutputStream.computeMessageSize(BatchWriteRequest.WRITES_FIELD_NUMBER, write1)
+            + CodedOutputStream.computeMessageSize(BatchWriteRequest.WRITES_FIELD_NUMBER, write2);
+
+    // One byte under the exact size of a batch with both writes. The two writes alone would fit,
+    // so they are only split into two batches if the request tags are counted.
+    final List<BatchWriteRequest> capturedRequests = new CopyOnWriteArrayList<>();
+    stubBatchWriteSuccess(capturedRequests);
+    taggedBulkWriter.setMaxBatchByteSize(exactTwoDocBatchSize - 1);
+    ApiFuture<WriteResult> result1 = taggedBulkWriter.set(doc1, data1);
+    ApiFuture<WriteResult> result2 = taggedBulkWriter.set(doc2, data2);
+    taggedBulkWriter.close();
+
+    assertEquals(2, capturedRequests.size());
+    for (BatchWriteRequest request : capturedRequests) {
+      assertEquals(1, request.getWritesCount());
+      assertEquals(
+          Collections.singletonList("client-tag"),
+          request.getRequestOptions().getRequestTagsList());
+      assertTrue(request.getSerializedSize() < exactTwoDocBatchSize);
+    }
+    result1.get();
+    result2.get();
   }
 }
