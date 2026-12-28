@@ -9,6 +9,7 @@ Java idiomatic client for [BigQuery JDBC][product-docs].
 - [Client Library Documentation][javadocs]
 - [Driver User Guide](docs/USER_GUIDE.md)
 - [Storage APIs Deep-Dive Guide](docs/STORAGE_APIS.md)
+- [Release Notes](RELEASE_NOTES.md)
 
 
 ## Quickstart
@@ -341,8 +342,8 @@ Apache 2.0 - See [LICENSE][license] for more information.
 
 Java is a registered trademark of Oracle and/or its affiliates.
 
-[product-docs]: https://cloud.google.com/bigquery
-[javadocs]: https://cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/history
+[product-docs]: https://cloud.google.com/bigquery/docs/jdbc-for-bigquery
+[javadocs]: https://cloud.google.com/java/docs/reference/google-cloud-bigquery-jdbc/latest/overview
 [stability-image]: https://img.shields.io/badge/stability-unknown-red
 [maven-version-image]: https://img.shields.io/maven-central/v/com.google.cloud/google-cloud-bigquery-jdbc.svg
 [maven-version-link]: https://central.sonatype.com/artifact/com.google.cloud/google-cloud-bigquery-jdbc

@@ -22,10 +22,16 @@ import static org.junit.Assert.assertThrows;
 import com.google.api.client.http.HttpHeaders;
 import com.google.api.client.http.HttpResponseException;
 import com.google.api.core.ApiClock;
+import com.google.api.core.ApiFuture;
+import com.google.api.core.ApiFutures;
 import com.google.api.gax.grpc.GrpcCallContext;
 import com.google.api.gax.grpc.GrpcStatusCode;
 import com.google.api.gax.rpc.ApiException;
 import com.google.api.gax.rpc.StatusCode;
+import com.google.cloud.RestorableState;
+import com.google.cloud.WriteChannel;
+import com.google.cloud.storage.BufferedWritableByteChannelSession.BufferedWritableByteChannel;
+import com.google.cloud.storage.Conversions.Decoder;
 import io.grpc.CallOptions;
 import io.grpc.Status;
 import io.grpc.StatusException;
@@ -33,15 +39,19 @@ import io.grpc.StatusRuntimeException;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.context.Context;
+import io.opentelemetry.context.ContextKey;
 import io.opentelemetry.sdk.metrics.SdkMeterProvider;
 import io.opentelemetry.sdk.metrics.data.HistogramPointData;
 import io.opentelemetry.sdk.metrics.data.LongPointData;
 import io.opentelemetry.sdk.metrics.data.MetricData;
 import io.opentelemetry.sdk.testing.exporter.InMemoryMetricReader;
+import java.io.IOException;
 import java.lang.reflect.Field;
+import java.nio.ByteBuffer;
 import java.util.Collection;
 import java.util.concurrent.atomic.AtomicLong;
 import org.jspecify.annotations.Nullable;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -56,7 +66,15 @@ public final class StorageMetricsContextTest {
     resetMetrics();
   }
 
+  @After
+  public void tearDown() {
+    provider.close();
+  }
+
   private void resetMetrics() {
+    if (provider != null) {
+      provider.close();
+    }
     reader = InMemoryMetricReader.create();
     provider = SdkMeterProvider.builder().registerMetricReader(reader).build();
     metrics = StorageClientMetrics.create(provider, true, false);
@@ -74,15 +92,19 @@ public final class StorageMetricsContextTest {
     assertThat(context.getRequestBytes()).isEqualTo(0L);
     assertThat(context.getResponseBytes()).isEqualTo(0L);
     assertThat(context.getBaseAttributes()).isEqualTo(Attributes.empty());
-    assertThat(context.getOtelContext()).isSameInstanceAs(Context.current());
+    assertThat(StorageMetricsContext.fromContext(context.getOtelContext()))
+        .isSameInstanceAs(context);
   }
 
   @Test
   public void create_withOtelContext() {
-    Context customContext = Context.root();
+    ContextKey<String> testKey = ContextKey.named("test-parent-key");
+    Context customContext = Context.root().with(testKey, "parent-value");
     StorageMetricsContext context =
         StorageMetricsContext.create("GetObject", Attributes.empty(), customContext);
-    assertThat(context.getOtelContext()).isSameInstanceAs(customContext);
+    assertThat(context.getOtelContext().get(testKey)).isEqualTo("parent-value");
+    assertThat(StorageMetricsContext.fromContext(context.getOtelContext()))
+        .isSameInstanceAs(context);
   }
 
   @Test
@@ -226,7 +248,8 @@ public final class StorageMetricsContextTest {
     assertThat(context1.shouldRecordOperationOnRetrierExit()).isFalse();
     assertThat(context1.getOperationName()).isEqualTo("WriteObject");
     assertThat(context1.getBaseAttributes()).isEqualTo(Attributes.empty());
-    assertThat(context1.getOtelContext()).isSameInstanceAs(Context.current());
+    assertThat(StorageMetricsContext.fromContext(context1.getOtelContext()))
+        .isSameInstanceAs(context1);
 
     Attributes customAttrs = Attributes.of(StorageClientMetrics.KEY_RPC_SYSTEM_NAME, "grpc");
     StorageMetricsContext context2 =
@@ -235,13 +258,16 @@ public final class StorageMetricsContextTest {
     assertThat(context2.getOperationName()).isEqualTo("ReadObject");
     assertThat(context2.getBaseAttributes()).isEqualTo(customAttrs);
 
-    Context customContext = Context.root();
+    ContextKey<String> testKey = ContextKey.named("multi-step-parent-key");
+    Context customContext = Context.root().with(testKey, "multi-step-value");
     StorageMetricsContext context3 =
         StorageMetricsContext.createForMultiStep("DeleteObject", customAttrs, customContext);
     assertThat(context3.shouldRecordOperationOnRetrierExit()).isFalse();
     assertThat(context3.getOperationName()).isEqualTo("DeleteObject");
     assertThat(context3.getBaseAttributes()).isEqualTo(customAttrs);
-    assertThat(context3.getOtelContext()).isSameInstanceAs(customContext);
+    assertThat(context3.getOtelContext().get(testKey)).isEqualTo("multi-step-value");
+    assertThat(StorageMetricsContext.fromContext(context3.getOtelContext()))
+        .isSameInstanceAs(context3);
 
     StorageMetricsContext context4 =
         StorageMetricsContext.createForMultiStep(metrics, "WriteObject", customAttrs);
@@ -856,6 +882,118 @@ public final class StorageMetricsContextTest {
         .isEqualTo(StorageErrorTypeMapper.STATUS_UNKNOWN);
   }
 
+  @Test
+  public void recordOperation_recordsRequestBodySize_forWriteObject() {
+    StorageMetricsContext context = metrics.createContext("WriteObject");
+    context.setRequestBytes(2048L);
+    context.recordOperation(metrics, null);
+
+    assertRequestBodySize(2048L, StorageErrorTypeMapper.STATUS_OK);
+  }
+
+  @Test
+  public void recordOperation_doesNotRecordRequestBodySize_whenNotWriteObject() {
+    StorageMetricsContext context = metrics.createContext("ReadObject");
+    context.setRequestBytes(2048L);
+    context.recordOperation(metrics, null);
+
+    Collection<MetricData> collected = reader.collectAllMetrics();
+    assertThat(
+            findMetric(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE))
+        .isNull();
+    LongPointData opPoint =
+        getSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS);
+    assertThat(opPoint.getValue()).isEqualTo(1L);
+    assertThat(opPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
+        .isEqualTo("ReadObject");
+  }
+
+  @Test
+  public void baseStorageWriteChannel_recordsRequestBodySize_whenZeroBytesWritten()
+      throws IOException {
+    StorageMetricsContext context = metrics.createMultiStepContext("WriteObject");
+
+    BaseStorageWriteChannel<BlobInfo> channel = createTestWriteChannel(context, metrics, false, -1);
+    channel.close();
+
+    assertRequestBodySize(0L, StorageErrorTypeMapper.STATUS_OK);
+  }
+
+  @Test
+  public void baseStorageWriteChannel_recordsRequestBodySizeEvenWhenCloseFails()
+      throws IOException {
+    StorageMetricsContext context = metrics.createMultiStepContext("WriteObject");
+
+    BaseStorageWriteChannel<BlobInfo> channel = createTestWriteChannel(context, metrics, true, -1);
+    channel.write(ByteBuffer.wrap(new byte[128]));
+    channel.write(ByteBuffer.wrap(new byte[384]));
+    assertThrows(StorageException.class, channel::close);
+
+    assertRequestBodySize(512L, StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
+  }
+
+  @Test
+  public void baseStorageWriteChannel_recordsPartiallyConsumedBytes_whenWriteThrows()
+      throws IOException {
+    StorageMetricsContext context = metrics.createMultiStepContext("WriteObject");
+    BaseStorageWriteChannel<BlobInfo> channel =
+        createTestWriteChannel(context, metrics, false, 256);
+
+    assertThrows(IOException.class, () -> channel.write(ByteBuffer.wrap(new byte[600])));
+    channel.close();
+
+    assertRequestBodySize(256L, StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
+  }
+
+  @Test
+  public void resolveNetworkPath_grpcWithoutDetectedPath_recordsUnknown() {
+    Attributes grpcBase = Attributes.of(StorageClientMetrics.KEY_RPC_SYSTEM_NAME, "grpc");
+    StorageMetricsContext context = StorageMetricsContext.create("GetObject", grpcBase);
+    context.recordAttemptFailure(metrics, Status.UNAVAILABLE.asRuntimeException());
+
+    Collection<MetricData> collected = reader.collectAllMetrics();
+    LongPointData attemptPoint =
+        getSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ATTEMPTS);
+    assertThat(attemptPoint.getAttributes().get(StorageClientMetrics.KEY_NETWORK_PATH))
+        .isEqualTo(StorageClientMetrics.NETWORK_PATH_UNKNOWN);
+    LongPointData errorPoint =
+        getSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ERRORS);
+    assertThat(errorPoint.getAttributes().get(StorageClientMetrics.KEY_NETWORK_PATH))
+        .isEqualTo(StorageClientMetrics.NETWORK_PATH_UNKNOWN);
+  }
+
+  @Test
+  public void resolveNetworkPath_httpWithoutDetectedPath_recordsCloudpath() {
+    Attributes httpBase = Attributes.of(StorageClientMetrics.KEY_RPC_SYSTEM_NAME, "http");
+    StorageMetricsContext context = StorageMetricsContext.create("GetObject", httpBase);
+    context.recordAttemptSuccess(metrics);
+
+    Collection<MetricData> collected = reader.collectAllMetrics();
+    LongPointData attemptPoint =
+        getSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ATTEMPTS);
+    assertThat(attemptPoint.getAttributes().get(StorageClientMetrics.KEY_NETWORK_PATH))
+        .isEqualTo(StorageClientMetrics.NETWORK_PATH_CLOUDPATH);
+  }
+
+  @Test
+  public void resolveNetworkPath_detectedDirectPath_takesPrecedence() {
+    Attributes grpcBase = Attributes.of(StorageClientMetrics.KEY_RPC_SYSTEM_NAME, "grpc");
+    StorageMetricsContext context = StorageMetricsContext.create("GetObject", grpcBase);
+    context.setNetworkPath(StorageClientMetrics.NETWORK_PATH_DIRECTPATH);
+    context.recordAttemptSuccess(metrics);
+
+    Collection<MetricData> collected = reader.collectAllMetrics();
+    LongPointData attemptPoint =
+        getSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ATTEMPTS);
+    assertThat(attemptPoint.getAttributes().get(StorageClientMetrics.KEY_NETWORK_PATH))
+        .isEqualTo(StorageClientMetrics.NETWORK_PATH_DIRECTPATH);
+  }
+
+  @Test
+  public void fromContext_returnsNullWhenAbsent() {
+    assertThat(StorageMetricsContext.fromContext(Context.root())).isNull();
+  }
+
   private static @Nullable MetricData findMetric(
       Collection<MetricData> metrics, String metricName) {
     return metrics.stream().filter(m -> m.getName().equals(metricName)).findFirst().orElse(null);
@@ -866,5 +1004,114 @@ public final class StorageMetricsContextTest {
     assertThat(metric).isNotNull();
     assertThat(metric.getLongSumData().getPoints()).hasSize(1);
     return metric.getLongSumData().getPoints().iterator().next();
+  }
+
+  private static HistogramPointData getSingleHistogramPoint(
+      Collection<MetricData> collected, String metricName) {
+    MetricData metric = findMetric(collected, metricName);
+    assertThat(metric).isNotNull();
+    assertThat(metric.getHistogramData().getPoints()).hasSize(1);
+    return metric.getHistogramData().getPoints().iterator().next();
+  }
+
+  private void assertRequestBodySize(long expectedBytes, String expectedErrorType) {
+    Collection<MetricData> collected = reader.collectAllMetrics();
+    HistogramPointData point =
+        getSingleHistogramPoint(
+            collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE);
+    assertThat(point.getCount()).isEqualTo(1L);
+    assertThat(point.getSum()).isEqualTo((double) expectedBytes);
+    Attributes attrs = point.getAttributes();
+    assertThat(attrs.asMap().keySet())
+        .containsExactly(
+            StorageClientMetrics.KEY_GCP_CLIENT_SERVICE,
+            StorageClientMetrics.KEY_GCP_CLIENT_VERSION,
+            StorageClientMetrics.KEY_GCP_CLIENT_ARTIFACT,
+            StorageClientMetrics.KEY_GCP_STORAGE_OPERATION,
+            StorageClientMetrics.KEY_GCP_CLIENT_METHOD);
+    assertThat(attrs.get(StorageClientMetrics.KEY_GCP_CLIENT_SERVICE))
+        .isEqualTo(StorageClientMetrics.SERVICE_STORAGE);
+    assertThat(attrs.get(StorageClientMetrics.KEY_GCP_CLIENT_VERSION))
+        .isEqualTo(StorageOptions.version());
+    assertThat(attrs.get(StorageClientMetrics.KEY_GCP_CLIENT_ARTIFACT))
+        .isEqualTo(StorageClientMetrics.ARTIFACT_STORAGE);
+    assertThat(attrs.get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION)).isEqualTo("WriteObject");
+    assertThat(attrs.get(StorageClientMetrics.KEY_GCP_CLIENT_METHOD)).isEqualTo("WriteObject");
+
+    LongPointData opPoint =
+        getSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS);
+    assertThat(opPoint.getValue()).isEqualTo(1L);
+    assertThat(opPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
+        .isEqualTo("WriteObject");
+    assertThat(opPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
+        .isEqualTo(expectedErrorType);
+  }
+
+  private static BaseStorageWriteChannel<BlobInfo> createTestWriteChannel(
+      StorageMetricsContext context,
+      StorageClientMetrics clientMetrics,
+      boolean failOnClose,
+      int failAfterConsumeBytes) {
+    BlobInfo resultBlob = BlobInfo.newBuilder("b", "n").build();
+    BufferedWritableByteChannel bufferedChannel =
+        new BufferedWritableByteChannel() {
+          private boolean open = true;
+
+          @Override
+          public void flush() {}
+
+          @Override
+          public int write(ByteBuffer src) throws IOException {
+            if (failAfterConsumeBytes >= 0) {
+              int advance = Math.min(failAfterConsumeBytes, src.remaining());
+              src.position(src.position() + advance);
+              throw new IOException("simulated mid-write failure");
+            }
+            int remaining = src.remaining();
+            src.position(src.limit());
+            return remaining;
+          }
+
+          @Override
+          public boolean isOpen() {
+            return open;
+          }
+
+          @Override
+          public void close() throws IOException {
+            open = false;
+            if (failOnClose) {
+              throw new IOException("simulated close failure");
+            }
+          }
+        };
+    BufferedWritableByteChannelSession<BlobInfo> session =
+        new BufferedWritableByteChannelSession<BlobInfo>() {
+          @Override
+          public ApiFuture<BufferedWritableByteChannel> openAsync() {
+            return ApiFutures.immediateFuture(bufferedChannel);
+          }
+
+          @Override
+          public BufferedWritableByteChannel open() {
+            return bufferedChannel;
+          }
+
+          @Override
+          public ApiFuture<BlobInfo> getResult() {
+            return ApiFutures.immediateFuture(resultBlob);
+          }
+        };
+    return new BaseStorageWriteChannel<BlobInfo>(Decoder.identity(), context, clientMetrics) {
+      @Override
+      public RestorableState<WriteChannel> capture() {
+        return null;
+      }
+
+      @Override
+      protected LazyWriteChannel<BlobInfo> newLazyWriteChannel() {
+        return new LazyWriteChannel<>(() -> session);
+      }
+    };
   }
 }

@@ -45,9 +45,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.concurrent.Executor;
+import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.annotation.Nullable;
 
@@ -76,6 +79,8 @@ final class Watch implements BidiStreamObserver<ListenRequest, ListenResponse> {
   private final Target target;
   private TimedAttemptSettings nextAttempt;
   private SilenceableBidiStream<ListenRequest, ListenResponse> stream;
+  private long streamGeneration;
+  @Nullable private ScheduledFuture<?> pendingInitFuture;
 
   /** The sorted tree of DocumentSnapshots as sent in the last snapshot. */
   private DocumentSet documentSet;
@@ -177,7 +182,18 @@ final class Watch implements BidiStreamObserver<ListenRequest, ListenResponse> {
   public void onReady(ClientStream<ListenRequest> clientStream) {}
 
   @Override
-  public synchronized void onResponse(ListenResponse listenResponse) {
+  public void onResponse(ListenResponse listenResponse) {
+    FirestoreException errorToDeliver;
+    synchronized (this) {
+      errorToDeliver = onResponseLocked(listenResponse);
+    }
+    if (errorToDeliver != null) {
+      deliverError(errorToDeliver);
+    }
+  }
+
+  @Nullable
+  private FirestoreException onResponseLocked(ListenResponse listenResponse) {
     switch (listenResponse.getResponseTypeCase()) {
       case TARGET_CHANGE:
         TargetChange change = listenResponse.getTargetChange();
@@ -193,7 +209,8 @@ final class Watch implements BidiStreamObserver<ListenRequest, ListenResponse> {
             break;
           case ADD:
             if (WATCH_TARGET_ID != change.getTargetIds(0)) {
-              closeStream(FirestoreException.forInvalidArgument("Target ID must be 0x01"));
+              return closeStreamLocked(
+                  FirestoreException.forInvalidArgument("Target ID must be 0x01"));
             }
             break;
           case REMOVE:
@@ -201,10 +218,9 @@ final class Watch implements BidiStreamObserver<ListenRequest, ListenResponse> {
                 change.hasCause()
                     ? Status.fromCodeValue(change.getCause().getCode())
                     : Status.CANCELLED;
-            closeStream(
+            return closeStreamLocked(
                 FirestoreException.forServerRejection(
                     status, "Backend ended Listen stream: " + change.getCause().getMessage()));
-            break;
           case CURRENT:
             current = true;
             break;
@@ -212,7 +228,7 @@ final class Watch implements BidiStreamObserver<ListenRequest, ListenResponse> {
             resetDocs();
             break;
           default:
-            closeStream(
+            return closeStreamLocked(
                 FirestoreException.forInvalidArgument(
                     "Encountered invalid target change type: " + change.getTargetChangeType()));
         }
@@ -261,57 +277,83 @@ final class Watch implements BidiStreamObserver<ListenRequest, ListenResponse> {
           // We need to remove all the current results.
           resetDocs();
           // The filter didn't match, so re-issue the query.
-          resetStream();
+          return resetStreamLocked();
         }
         break;
       default:
-        closeStream(
+        return closeStreamLocked(
             FirestoreException.forInvalidArgument("Encountered invalid listen response type"));
-        break;
+    }
+    return null;
+  }
+
+  @Override
+  public void onError(Throwable throwable) {
+    FirestoreException errorToDeliver;
+    synchronized (this) {
+      errorToDeliver = maybeReopenStreamLocked(throwable);
+    }
+    if (errorToDeliver != null) {
+      deliverError(errorToDeliver);
     }
   }
 
   @Override
-  public synchronized void onError(Throwable throwable) {
-    maybeReopenStream(throwable);
-  }
-
-  @Override
-  public synchronized void onComplete() {
-    maybeReopenStream(new StatusException(Status.fromCode(Code.UNKNOWN)));
+  public void onComplete() {
+    FirestoreException errorToDeliver;
+    synchronized (this) {
+      errorToDeliver = maybeReopenStreamLocked(new StatusException(Status.fromCode(Code.UNKNOWN)));
+    }
+    if (errorToDeliver != null) {
+      deliverError(errorToDeliver);
+    }
   }
 
   /** API entry point that starts the Watch stream. */
   ListenerRegistration runWatch(
       final Executor userCallbackExecutor, EventListener<QuerySnapshot> listener) {
-    boolean watchStarted = isActive.compareAndSet(false, true);
+    FirestoreException errorToDeliver;
+    synchronized (this) {
+      boolean watchStarted = isActive.compareAndSet(false, true);
 
-    Preconditions.checkState(watchStarted, "Can't restart an already active watch");
+      Preconditions.checkState(watchStarted, "Can't restart an already active watch");
 
-    this.userCallbackExecutor = userCallbackExecutor;
-    this.listener = listener;
+      this.userCallbackExecutor = userCallbackExecutor;
+      this.listener = listener;
 
-    this.stream = null;
-    this.documentSet = DocumentSet.emptySet(comparator);
-    this.changeMap = new HashMap<>();
-    this.resumeToken = null;
-    this.current = false;
+      this.stream = null;
+      this.pendingInitFuture = null;
+      this.documentSet = DocumentSet.emptySet(comparator);
+      this.changeMap = new HashMap<>();
+      this.resumeToken = null;
+      this.current = false;
 
-    initStream();
+      errorToDeliver = initStreamLocked();
+    }
+    if (errorToDeliver != null) {
+      deliverError(errorToDeliver);
+    }
 
     return () -> {
       isActive.set(false);
 
-      firestore
-          .getClient()
-          .getExecutor()
-          .execute(
-              () -> {
-                synchronized (Watch.this) {
-                  stream.closeSend();
-                  stream = null;
-                }
-              });
+      Runnable closeAction =
+          () -> {
+            synchronized (Watch.this) {
+              streamGeneration++;
+              cancelPendingInitLocked();
+              if (stream != null) {
+                stream.closeSend();
+                stream = null;
+              }
+            }
+          };
+      try {
+        firestore.getClient().getExecutor().execute(closeAction);
+      } catch (RejectedExecutionException e) {
+        LOGGER.log(Level.FINE, "Executor rejected watch stream close; closing stream inline", e);
+        closeAction.run();
+      }
     };
   }
 
@@ -337,99 +379,150 @@ final class Watch implements BidiStreamObserver<ListenRequest, ListenResponse> {
     current = false;
   }
 
-  /** Closes the stream and calls onError() if the stream is still active. */
-  private void closeStream(final Throwable throwable) {
+  private void cancelPendingInitLocked() {
+    if (pendingInitFuture != null) {
+      pendingInitFuture.cancel(false);
+      pendingInitFuture = null;
+    }
+  }
+
+  /**
+   * Closes the stream and returns the error to deliver to the listener if the stream is still
+   * active.
+   */
+  @Nullable
+  private FirestoreException closeStreamLocked(final Throwable throwable) {
+    streamGeneration++;
+    cancelPendingInitLocked();
     if (stream != null) {
       stream.closeSendAndSilence();
       stream = null;
     }
 
     if (isActive.getAndSet(false)) {
-      userCallbackExecutor.execute(
-          () -> {
-            if (throwable instanceof FirestoreException) {
-              listener.onEvent(null, (FirestoreException) throwable);
-            } else {
-              Status status = getStatus(throwable);
-              FirestoreException firestoreException =
-                  FirestoreException.forApiException(
-                      new ApiException(
-                          throwable,
-                          GrpcStatusCode.of(status != null ? status.getCode() : Code.UNKNOWN),
-                          false));
-              listener.onEvent(null, firestoreException);
-            }
-          });
+      if (throwable instanceof FirestoreException) {
+        return (FirestoreException) throwable;
+      }
+      Status status = getStatus(throwable);
+      return FirestoreException.forApiException(
+          new ApiException(
+              throwable,
+              GrpcStatusCode.of(status != null ? status.getCode() : Code.UNKNOWN),
+              false));
+    }
+    return null;
+  }
+
+  /**
+   * Delivers a terminal error to the listener, falling back inline if the executor is shut down.
+   */
+  private void deliverError(final FirestoreException error) {
+    try {
+      userCallbackExecutor.execute(() -> listener.onEvent(null, error));
+    } catch (RejectedExecutionException e) {
+      LOGGER.log(Level.FINE, "Callback executor rejected error delivery; delivering inline", e);
+      listener.onEvent(null, error);
     }
   }
 
   /**
-   * Re-opens the stream unless the specified error is considered permanent. Clears the change map.
+   * Re-opens the stream unless the specified error is considered permanent or the client is closed.
+   * Clears the change map.
    */
-  private void maybeReopenStream(Throwable throwable) {
-    if (isActive.get() && !isPermanentError(throwable)) {
+  @Nullable
+  private FirestoreException maybeReopenStreamLocked(Throwable throwable) {
+    if (isActive.get() && !firestore.isClosed() && !isPermanentError(throwable)) {
       if (isResourceExhaustedError(throwable)) {
         nextAttempt = backoff.createNextAttempt(nextAttempt);
       }
 
       changeMap.clear();
-      resetStream();
+      return resetStreamLocked();
     } else {
-      closeStream(throwable);
+      return closeStreamLocked(throwable);
     }
   }
 
   /** Helper to restart the outgoing stream to the backend. */
-  private void resetStream() {
+  @Nullable
+  private FirestoreException resetStreamLocked() {
+    streamGeneration++;
+    cancelPendingInitLocked();
     if (stream != null) {
       stream.closeSendAndSilence();
       stream = null;
     }
 
-    initStream();
+    return initStreamLocked();
   }
 
   /** Initializes a new stream to the backend with backoff. */
-  private void initStream() {
-    firestoreExecutor.schedule(
-        () -> {
-          try {
-            if (!isActive.get()) {
-              return;
-            }
+  @Nullable
+  private FirestoreException initStreamLocked() {
+    cancelPendingInitLocked();
+    final long scheduledGeneration = streamGeneration;
+    try {
+      ScheduledFuture<?> scheduled =
+          firestoreExecutor.schedule(
+              () -> {
+                try {
+                  if (!isActive.get()) {
+                    return;
+                  }
 
-            synchronized (Watch.this) {
-              if (!isActive.get()) {
-                return;
-              }
+                  final long attemptGen;
+                  synchronized (Watch.this) {
+                    if (!isActive.get() || streamGeneration != scheduledGeneration) {
+                      return;
+                    }
+                    pendingInitFuture = null;
 
-              Preconditions.checkState(stream == null);
+                    Preconditions.checkState(stream == null);
 
-              current = false;
-              nextAttempt = backoff.createNextAttempt(nextAttempt);
+                    current = false;
+                    nextAttempt = backoff.createNextAttempt(nextAttempt);
+                    attemptGen = ++streamGeneration;
+                  }
 
-              stream =
-                  new SilenceableBidiStream<>(
-                      Watch.this,
-                      observer ->
-                          firestore.streamRequest(
-                              observer, firestore.getClient().listenCallable()));
+                  SilenceableBidiStream<ListenRequest, ListenResponse> newStream =
+                      new SilenceableBidiStream<>(
+                          Watch.this,
+                          observer ->
+                              firestore.streamRequest(
+                                  observer, firestore.getClient().listenCallable()));
 
-              ListenRequest.Builder request = ListenRequest.newBuilder();
-              request.setDatabase(firestore.getDatabaseName());
-              request.setAddTarget(target);
-              if (resumeToken != null) {
-                request.getAddTargetBuilder().setResumeToken(resumeToken);
-              }
+                  synchronized (Watch.this) {
+                    if (!isActive.get() || streamGeneration != attemptGen) {
+                      newStream.closeSendAndSilence();
+                      return;
+                    }
 
-              stream.send(request.build());
-            }
-          } catch (Throwable throwable) {
-            onError(throwable);
-          }
-        },
-        nextAttempt.getRandomizedRetryDelay().toMillis(),
-        TimeUnit.MILLISECONDS);
+                    stream = newStream;
+
+                    ListenRequest.Builder request = ListenRequest.newBuilder();
+                    request.setDatabase(firestore.getDatabaseName());
+                    request.setAddTarget(target);
+                    if (resumeToken != null) {
+                      request.getAddTargetBuilder().setResumeToken(resumeToken);
+                    }
+
+                    stream.send(request.build());
+                  }
+                } catch (Throwable throwable) {
+                  onError(throwable);
+                }
+              },
+              nextAttempt.getRandomizedRetryDelay().toMillis(),
+              TimeUnit.MILLISECONDS);
+      if (streamGeneration == scheduledGeneration && isActive.get()) {
+        pendingInitFuture = scheduled;
+      } else if (streamGeneration == scheduledGeneration) {
+        scheduled.cancel(false);
+      }
+      return null;
+    } catch (RejectedExecutionException e) {
+      return closeStreamLocked(e);
+    }
   }
 
   /**
