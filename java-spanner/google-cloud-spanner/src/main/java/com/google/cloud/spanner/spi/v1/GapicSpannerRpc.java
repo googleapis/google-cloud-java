@@ -389,6 +389,8 @@ public class GapicSpannerRpc implements SpannerRpc {
     this.callContextConfigurator = options.getCallContextConfigurator();
     this.compressorName = options.getCompressorName();
     this.leaderAwareRoutingEnabled = options.isLeaderAwareRoutingEnabled();
+    // Built-in tracing is created first, so that end-to-end tracing is not enabled if that fails.
+    options.getTracingOpenTelemetry();
     this.endToEndTracingEnabled = options.isEndToEndTracingEnabled();
     this.numChannels = options.getNumChannels();
     this.isGrpcGcpExtensionEnabled = options.isGrpcGcpExtensionEnabled();
@@ -999,7 +1001,7 @@ public class GapicSpannerRpc implements SpannerRpc {
                             options.getInterceptorProvider(),
                             SpannerInterceptorProvider.createDefault(options.getOpenTelemetry())))
                     // This sets the trace context headers.
-                    .withTraceContext(endToEndTracingEnabled, options.getOpenTelemetry())
+                    .withTraceContext(endToEndTracingEnabled, options.getTracingOpenTelemetry())
                     // This sets the response compressor (Server -> Client).
                     .withEncoding(compressorName))
             .setHeaderProvider(headerProviderWithUserAgent)

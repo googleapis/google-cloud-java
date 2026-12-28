@@ -62,7 +62,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
  *   ManagementServerName name =
  *       ManagementServerName.of("[PROJECT]", "[LOCATION]", "[MANAGEMENTSERVER]");
@@ -127,7 +127,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createManagementServerAsync(CreateManagementServerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createManagementServerAsync(LocationName parent, ManagementServer managementServer, String managementServerId)
  *           <li><p> createManagementServerAsync(String parent, ManagementServer managementServer, String managementServerId)
@@ -147,7 +147,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteManagementServerAsync(DeleteManagementServerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteManagementServerAsync(ManagementServerName name)
  *           <li><p> deleteManagementServerAsync(String name)
@@ -167,7 +167,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createBackupVaultAsync(CreateBackupVaultRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createBackupVaultAsync(LocationName parent, BackupVault backupVault, String backupVaultId)
  *           <li><p> createBackupVaultAsync(String parent, BackupVault backupVault, String backupVaultId)
@@ -246,7 +246,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateBackupVaultAsync(UpdateBackupVaultRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateBackupVaultAsync(BackupVault backupVault, FieldMask updateMask)
  *      </ul>
@@ -265,7 +265,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteBackupVaultAsync(DeleteBackupVaultRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteBackupVaultAsync(BackupVaultName name)
  *           <li><p> deleteBackupVaultAsync(String name)
@@ -324,7 +324,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateDataSourceAsync(UpdateDataSourceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateDataSourceAsync(DataSource dataSource, FieldMask updateMask)
  *      </ul>
@@ -402,7 +402,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateBackupAsync(UpdateBackupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateBackupAsync(Backup backup, FieldMask updateMask)
  *      </ul>
@@ -421,7 +421,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteBackupAsync(DeleteBackupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteBackupAsync(BackupName name)
  *           <li><p> deleteBackupAsync(String name)
@@ -441,7 +441,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> restoreBackupAsync(RestoreBackupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> restoreBackupAsync(BackupName name)
  *           <li><p> restoreBackupAsync(String name)
@@ -461,7 +461,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createBackupPlanAsync(CreateBackupPlanRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createBackupPlanAsync(LocationName parent, BackupPlan backupPlan, String backupPlanId)
  *           <li><p> createBackupPlanAsync(String parent, BackupPlan backupPlan, String backupPlanId)
@@ -481,7 +481,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateBackupPlanAsync(UpdateBackupPlanRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateBackupPlanAsync(BackupPlan backupPlan, FieldMask updateMask)
  *      </ul>
@@ -539,7 +539,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteBackupPlanAsync(DeleteBackupPlanRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteBackupPlanAsync(BackupPlanName name)
  *           <li><p> deleteBackupPlanAsync(String name)
@@ -598,7 +598,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createBackupPlanAssociationAsync(CreateBackupPlanAssociationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createBackupPlanAssociationAsync(LocationName parent, BackupPlanAssociation backupPlanAssociation, String backupPlanAssociationId)
  *           <li><p> createBackupPlanAssociationAsync(String parent, BackupPlanAssociation backupPlanAssociation, String backupPlanAssociationId)
@@ -618,7 +618,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateBackupPlanAssociationAsync(UpdateBackupPlanAssociationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateBackupPlanAssociationAsync(BackupPlanAssociation backupPlanAssociation, FieldMask updateMask)
  *      </ul>
@@ -696,7 +696,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteBackupPlanAssociationAsync(DeleteBackupPlanAssociationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteBackupPlanAssociationAsync(BackupPlanAssociationName name)
  *           <li><p> deleteBackupPlanAssociationAsync(String name)
@@ -716,7 +716,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> triggerBackupAsync(TriggerBackupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> triggerBackupAsync(BackupPlanAssociationName name, String ruleId)
  *           <li><p> triggerBackupAsync(String name, String ruleId)
@@ -810,7 +810,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createAutoProtectionPolicyAsync(CreateAutoProtectionPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAutoProtectionPolicyAsync(LocationName parent, AutoProtectionPolicy autoProtectionPolicy, String autoProtectionPolicyId)
  *           <li><p> createAutoProtectionPolicyAsync(String parent, AutoProtectionPolicy autoProtectionPolicy, String autoProtectionPolicyId)
@@ -869,7 +869,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateAutoProtectionPolicyAsync(UpdateAutoProtectionPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAutoProtectionPolicyAsync(AutoProtectionPolicy autoProtectionPolicy, FieldMask updateMask)
  *      </ul>
@@ -888,7 +888,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAutoProtectionPolicyAsync(DeleteAutoProtectionPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAutoProtectionPolicyAsync(AutoProtectionPolicyName name)
  *           <li><p> deleteAutoProtectionPolicyAsync(String name)
@@ -908,7 +908,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createAutoProtectionPolicyBindingAsync(CreateAutoProtectionPolicyBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAutoProtectionPolicyBindingAsync(AutoProtectionPolicyName parent, AutoProtectionPolicyBinding autoProtectionPolicyBinding, String autoProtectionPolicyBindingId)
  *           <li><p> createAutoProtectionPolicyBindingAsync(String parent, AutoProtectionPolicyBinding autoProtectionPolicyBinding, String autoProtectionPolicyBindingId)
@@ -987,7 +987,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> initiateDeleteAutoProtectionPolicyBindingAsync(InitiateDeleteAutoProtectionPolicyBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> initiateDeleteAutoProtectionPolicyBindingAsync(AutoProtectionPolicyBindingName name)
  *           <li><p> initiateDeleteAutoProtectionPolicyBindingAsync(String name)
@@ -1027,7 +1027,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createRestoreTemplateAsync(CreateRestoreTemplateRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createRestoreTemplateAsync(LocationName parent, RestoreTemplate restoreTemplate, String restoreTemplateId)
  *           <li><p> createRestoreTemplateAsync(String parent, RestoreTemplate restoreTemplate, String restoreTemplateId)
@@ -1086,7 +1086,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateRestoreTemplateAsync(UpdateRestoreTemplateRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateRestoreTemplateAsync(RestoreTemplate restoreTemplate, FieldMask updateMask)
  *      </ul>
@@ -1105,7 +1105,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteRestoreTemplateAsync(DeleteRestoreTemplateRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteRestoreTemplateAsync(RestoreTemplateName name)
  *           <li><p> deleteRestoreTemplateAsync(String name)
@@ -1125,7 +1125,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> runRestoreTemplateAsync(RunRestoreTemplateRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> runRestoreTemplateAsync(RestoreTemplateName name)
  *           <li><p> runRestoreTemplateAsync(String name)
@@ -1184,7 +1184,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> triggerRestoreCleanupAsync(TriggerRestoreCleanupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> triggerRestoreCleanupAsync(RestoreTemplateExecutionName name)
  *           <li><p> triggerRestoreCleanupAsync(String name)
@@ -1204,7 +1204,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createRestoreVerificationPlanAsync(CreateRestoreVerificationPlanRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createRestoreVerificationPlanAsync(LocationName parent, RestoreVerificationPlan restoreVerificationPlan, String restoreVerificationPlanId)
  *           <li><p> createRestoreVerificationPlanAsync(String parent, RestoreVerificationPlan restoreVerificationPlan, String restoreVerificationPlanId)
@@ -1224,7 +1224,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createRestoreVerificationPlanAssociationAsync(CreateRestoreVerificationPlanAssociationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createRestoreVerificationPlanAssociationAsync(RestoreVerificationPlanName parent, RestoreVerificationPlanAssociation restoreVerificationPlanAssociation, String restoreVerificationPlanAssociationId)
  *           <li><p> createRestoreVerificationPlanAssociationAsync(String parent, RestoreVerificationPlanAssociation restoreVerificationPlanAssociation, String restoreVerificationPlanAssociationId)
@@ -1283,7 +1283,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteRestoreVerificationPlanAssociationAsync(DeleteRestoreVerificationPlanAssociationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteRestoreVerificationPlanAssociationAsync(RestoreVerificationPlanAssociationName name)
  *           <li><p> deleteRestoreVerificationPlanAssociationAsync(String name)
@@ -1303,7 +1303,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> triggerRestoreVerificationAsync(TriggerRestoreVerificationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> triggerRestoreVerificationAsync(RestoreVerificationPlanAssociationName name)
  *           <li><p> triggerRestoreVerificationAsync(String name)
@@ -1362,7 +1362,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteRestoreVerificationPlanAsync(DeleteRestoreVerificationPlanRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteRestoreVerificationPlanAsync(RestoreVerificationPlanName name)
  *           <li><p> deleteRestoreVerificationPlanAsync(String name)
@@ -1452,8 +1452,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of BackupDRSettings to create().
  * For example:
@@ -1465,12 +1466,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * BackupDRSettings backupDRSettings =
  *     BackupDRSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * BackupDRClient backupDRClient = BackupDRClient.create(backupDRSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * backupDRClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -1480,10 +1484,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * BackupDRSettings backupDRSettings =
  *     BackupDRSettings.newBuilder().setEndpoint(myEndpoint).build();
  * BackupDRClient backupDRClient = BackupDRClient.create(backupDRSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * backupDRClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -1494,9 +1501,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * BackupDRSettings backupDRSettings = BackupDRSettings.newHttpJsonBuilder().build();
  * BackupDRClient backupDRClient = BackupDRClient.create(backupDRSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * backupDRClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -1586,7 +1595,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (ManagementServer element : backupDRClient.listManagementServers(parent).iterateAll()) {
@@ -1625,7 +1634,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (ManagementServer element : backupDRClient.listManagementServers(parent).iterateAll()) {
@@ -1661,7 +1670,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListManagementServersRequest request =
    *       ListManagementServersRequest.newBuilder()
@@ -1696,7 +1705,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListManagementServersRequest request =
    *       ListManagementServersRequest.newBuilder()
@@ -1722,7 +1731,14 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists ManagementServers in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listManagementServers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupDRSettings}.
+   *
+   * <p>Lists ManagementServers in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1731,7 +1747,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListManagementServersRequest request =
    *       ListManagementServersRequest.newBuilder()
@@ -1773,7 +1789,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ManagementServerName name =
    *       ManagementServerName.of("[PROJECT]", "[LOCATION]", "[MANAGEMENTSERVER]");
@@ -1804,7 +1820,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       ManagementServerName.of("[PROJECT]", "[LOCATION]", "[MANAGEMENTSERVER]").toString();
@@ -1833,7 +1849,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetManagementServerRequest request =
    *       GetManagementServerRequest.newBuilder()
@@ -1854,7 +1870,14 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single ManagementServer.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getManagementServer(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupDRSettings}.
+   *
+   * <p>Gets details of a single ManagementServer.
    *
    * <p>Sample code:
    *
@@ -1863,7 +1886,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetManagementServerRequest request =
    *       GetManagementServerRequest.newBuilder()
@@ -1887,6 +1910,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Creates a new ManagementServer in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1894,7 +1927,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ManagementServer managementServer = ManagementServer.newBuilder().build();
@@ -1913,7 +1946,6 @@ public class BackupDRClient implements BackgroundResource {
    *     resource][google.cloud.backupdr.v1.ManagementServer]
    * @param managementServerId Required. The name of the management server to create. The name must
    *     be unique for the specified project and location.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ManagementServer, OperationMetadata> createManagementServerAsync(
       @Nullable LocationName parent, ManagementServer managementServer, String managementServerId) {
@@ -1930,6 +1962,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Creates a new ManagementServer in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1937,7 +1979,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ManagementServer managementServer = ManagementServer.newBuilder().build();
@@ -1956,7 +1998,6 @@ public class BackupDRClient implements BackgroundResource {
    *     resource][google.cloud.backupdr.v1.ManagementServer]
    * @param managementServerId Required. The name of the management server to create. The name must
    *     be unique for the specified project and location.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ManagementServer, OperationMetadata> createManagementServerAsync(
       String parent, ManagementServer managementServer, String managementServerId) {
@@ -1973,6 +2014,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Creates a new ManagementServer in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1980,7 +2031,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateManagementServerRequest request =
    *       CreateManagementServerRequest.newBuilder()
@@ -1994,7 +2045,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ManagementServer, OperationMetadata> createManagementServerAsync(
       CreateManagementServerRequest request) {
@@ -2003,7 +2053,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new ManagementServer in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createManagementServerAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new ManagementServer in a given project and location.
    *
    * <p>Sample code:
    *
@@ -2012,7 +2071,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateManagementServerRequest request =
    *       CreateManagementServerRequest.newBuilder()
@@ -2035,7 +2094,15 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new ManagementServer in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createManagementServerAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}.
+   *
+   * <p>Creates a new ManagementServer in a given project and location.
    *
    * <p>Sample code:
    *
@@ -2044,7 +2111,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateManagementServerRequest request =
    *       CreateManagementServerRequest.newBuilder()
@@ -2069,6 +2136,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Deletes a single ManagementServer.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2076,7 +2153,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ManagementServerName name =
    *       ManagementServerName.of("[PROJECT]", "[LOCATION]", "[MANAGEMENTSERVER]");
@@ -2085,7 +2162,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteManagementServerAsync(
       @Nullable ManagementServerName name) {
@@ -2100,6 +2176,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Deletes a single ManagementServer.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2107,7 +2193,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       ManagementServerName.of("[PROJECT]", "[LOCATION]", "[MANAGEMENTSERVER]").toString();
@@ -2116,7 +2202,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteManagementServerAsync(String name) {
     DeleteManagementServerRequest request =
@@ -2128,6 +2213,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Deletes a single ManagementServer.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2135,7 +2230,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteManagementServerRequest request =
    *       DeleteManagementServerRequest.newBuilder()
@@ -2149,7 +2244,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteManagementServerAsync(
       DeleteManagementServerRequest request) {
@@ -2158,7 +2252,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single ManagementServer.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteManagementServerAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single ManagementServer.
    *
    * <p>Sample code:
    *
@@ -2167,7 +2270,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteManagementServerRequest request =
    *       DeleteManagementServerRequest.newBuilder()
@@ -2190,7 +2293,15 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single ManagementServer.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteManagementServerAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}.
+   *
+   * <p>Deletes a single ManagementServer.
    *
    * <p>Sample code:
    *
@@ -2199,7 +2310,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteManagementServerRequest request =
    *       DeleteManagementServerRequest.newBuilder()
@@ -2224,6 +2335,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Creates a new BackupVault in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2231,7 +2352,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   BackupVault backupVault = BackupVault.newBuilder().build();
@@ -2245,7 +2366,6 @@ public class BackupDRClient implements BackgroundResource {
    * @param backupVault Required. The resource being created
    * @param backupVaultId Required. ID of the requesting object If auto-generating ID server-side,
    *     remove this field and backup_vault_id from the method_signature of Create RPC
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupVault, OperationMetadata> createBackupVaultAsync(
       @Nullable LocationName parent, BackupVault backupVault, String backupVaultId) {
@@ -2262,6 +2382,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Creates a new BackupVault in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2269,7 +2399,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   BackupVault backupVault = BackupVault.newBuilder().build();
@@ -2283,7 +2413,6 @@ public class BackupDRClient implements BackgroundResource {
    * @param backupVault Required. The resource being created
    * @param backupVaultId Required. ID of the requesting object If auto-generating ID server-side,
    *     remove this field and backup_vault_id from the method_signature of Create RPC
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupVault, OperationMetadata> createBackupVaultAsync(
       String parent, BackupVault backupVault, String backupVaultId) {
@@ -2300,6 +2429,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Creates a new BackupVault in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2307,7 +2446,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateBackupVaultRequest request =
    *       CreateBackupVaultRequest.newBuilder()
@@ -2322,7 +2461,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupVault, OperationMetadata> createBackupVaultAsync(
       CreateBackupVaultRequest request) {
@@ -2331,7 +2469,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new BackupVault in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createBackupVaultAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new BackupVault in a given project and location.
    *
    * <p>Sample code:
    *
@@ -2340,7 +2487,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateBackupVaultRequest request =
    *       CreateBackupVaultRequest.newBuilder()
@@ -2364,7 +2511,15 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new BackupVault in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createBackupVaultAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}.
+   *
+   * <p>Creates a new BackupVault in a given project and location.
    *
    * <p>Sample code:
    *
@@ -2373,7 +2528,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateBackupVaultRequest request =
    *       CreateBackupVaultRequest.newBuilder()
@@ -2404,7 +2559,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (BackupVault element : backupDRClient.listBackupVaults(parent).iterateAll()) {
@@ -2442,7 +2597,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (BackupVault element : backupDRClient.listBackupVaults(parent).iterateAll()) {
@@ -2478,7 +2633,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBackupVaultsRequest request =
    *       ListBackupVaultsRequest.newBuilder()
@@ -2513,7 +2668,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBackupVaultsRequest request =
    *       ListBackupVaultsRequest.newBuilder()
@@ -2540,7 +2695,14 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists BackupVaults in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBackupVaults(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupDRSettings}.
+   *
+   * <p>Lists BackupVaults in a given project and location.
    *
    * <p>Sample code:
    *
@@ -2549,7 +2711,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBackupVaultsRequest request =
    *       ListBackupVaultsRequest.newBuilder()
@@ -2592,7 +2754,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (BackupVault element : backupDRClient.fetchUsableBackupVaults(parent).iterateAll()) {
@@ -2632,7 +2794,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (BackupVault element : backupDRClient.fetchUsableBackupVaults(parent).iterateAll()) {
@@ -2669,7 +2831,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   FetchUsableBackupVaultsRequest request =
    *       FetchUsableBackupVaultsRequest.newBuilder()
@@ -2705,7 +2867,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   FetchUsableBackupVaultsRequest request =
    *       FetchUsableBackupVaultsRequest.newBuilder()
@@ -2731,7 +2893,14 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * FetchUsableBackupVaults lists usable BackupVaults in a given project and location. Usable
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code fetchUsableBackupVaults(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupDRSettings}.
+   *
+   * <p>FetchUsableBackupVaults lists usable BackupVaults in a given project and location. Usable
    * BackupVault are the ones that user has backupdr.backupVaults.get permission.
    *
    * <p>Sample code:
@@ -2741,7 +2910,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   FetchUsableBackupVaultsRequest request =
    *       FetchUsableBackupVaultsRequest.newBuilder()
@@ -2783,7 +2952,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BackupVaultName name = BackupVaultName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]");
    *   BackupVault response = backupDRClient.getBackupVault(name);
@@ -2811,7 +2980,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name = BackupVaultName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]").toString();
    *   BackupVault response = backupDRClient.getBackupVault(name);
@@ -2838,7 +3007,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetBackupVaultRequest request =
    *       GetBackupVaultRequest.newBuilder()
@@ -2858,7 +3027,13 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a BackupVault.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBackupVault(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BackupDRSettings}.
+   *
+   * <p>Gets details of a BackupVault.
    *
    * <p>Sample code:
    *
@@ -2867,7 +3042,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetBackupVaultRequest request =
    *       GetBackupVaultRequest.newBuilder()
@@ -2888,6 +3063,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Updates the settings of a BackupVault.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2895,7 +3080,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BackupVault backupVault = BackupVault.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2908,7 +3093,6 @@ public class BackupDRClient implements BackgroundResource {
    *     BackupVault resource by the update. The fields specified in the update_mask are relative to
    *     the resource, not the full request. A field will be overwritten if it is in the mask. If
    *     the user does not provide a mask then the request will fail.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupVault, OperationMetadata> updateBackupVaultAsync(
       BackupVault backupVault, FieldMask updateMask) {
@@ -2924,6 +3108,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Updates the settings of a BackupVault.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2931,7 +3125,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateBackupVaultRequest request =
    *       UpdateBackupVaultRequest.newBuilder()
@@ -2947,7 +3141,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupVault, OperationMetadata> updateBackupVaultAsync(
       UpdateBackupVaultRequest request) {
@@ -2956,7 +3149,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the settings of a BackupVault.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateBackupVaultAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the settings of a BackupVault.
    *
    * <p>Sample code:
    *
@@ -2965,7 +3167,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateBackupVaultRequest request =
    *       UpdateBackupVaultRequest.newBuilder()
@@ -2990,7 +3192,15 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the settings of a BackupVault.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateBackupVaultAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}.
+   *
+   * <p>Updates the settings of a BackupVault.
    *
    * <p>Sample code:
    *
@@ -2999,7 +3209,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateBackupVaultRequest request =
    *       UpdateBackupVaultRequest.newBuilder()
@@ -3024,6 +3234,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Deletes a BackupVault.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3031,7 +3251,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BackupVaultName name = BackupVaultName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]");
    *   backupDRClient.deleteBackupVaultAsync(name).get();
@@ -3039,7 +3259,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteBackupVaultAsync(
       @Nullable BackupVaultName name) {
@@ -3054,6 +3273,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Deletes a BackupVault.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3061,7 +3290,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name = BackupVaultName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]").toString();
    *   backupDRClient.deleteBackupVaultAsync(name).get();
@@ -3069,7 +3298,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteBackupVaultAsync(String name) {
     DeleteBackupVaultRequest request = DeleteBackupVaultRequest.newBuilder().setName(name).build();
@@ -3080,6 +3308,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Deletes a BackupVault.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3087,7 +3325,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteBackupVaultRequest request =
    *       DeleteBackupVaultRequest.newBuilder()
@@ -3104,7 +3342,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteBackupVaultAsync(
       DeleteBackupVaultRequest request) {
@@ -3113,7 +3350,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a BackupVault.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteBackupVaultAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a BackupVault.
    *
    * <p>Sample code:
    *
@@ -3122,7 +3368,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteBackupVaultRequest request =
    *       DeleteBackupVaultRequest.newBuilder()
@@ -3148,7 +3394,15 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a BackupVault.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteBackupVaultAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}.
+   *
+   * <p>Deletes a BackupVault.
    *
    * <p>Sample code:
    *
@@ -3157,7 +3411,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteBackupVaultRequest request =
    *       DeleteBackupVaultRequest.newBuilder()
@@ -3190,7 +3444,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BackupVaultName parent = BackupVaultName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]");
    *   for (DataSource element : backupDRClient.listDataSources(parent).iterateAll()) {
@@ -3224,7 +3478,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = BackupVaultName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]").toString();
    *   for (DataSource element : backupDRClient.listDataSources(parent).iterateAll()) {
@@ -3255,7 +3509,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListDataSourcesRequest request =
    *       ListDataSourcesRequest.newBuilder()
@@ -3289,7 +3543,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListDataSourcesRequest request =
    *       ListDataSourcesRequest.newBuilder()
@@ -3315,7 +3569,14 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists DataSources in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDataSources(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupDRSettings}.
+   *
+   * <p>Lists DataSources in a given project and location.
    *
    * <p>Sample code:
    *
@@ -3324,7 +3585,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListDataSourcesRequest request =
    *       ListDataSourcesRequest.newBuilder()
@@ -3365,7 +3626,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DataSourceName name =
    *       DataSourceName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]", "[DATASOURCE]");
@@ -3394,7 +3655,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       DataSourceName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]", "[DATASOURCE]").toString();
@@ -3422,7 +3683,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetDataSourceRequest request =
    *       GetDataSourceRequest.newBuilder()
@@ -3443,7 +3704,13 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a DataSource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDataSource(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BackupDRSettings}.
+   *
+   * <p>Gets details of a DataSource.
    *
    * <p>Sample code:
    *
@@ -3452,7 +3719,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetDataSourceRequest request =
    *       GetDataSourceRequest.newBuilder()
@@ -3474,6 +3741,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Updates the settings of a DataSource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3481,7 +3758,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DataSource dataSource = DataSource.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3494,7 +3771,6 @@ public class BackupDRClient implements BackgroundResource {
    *     DataSource resource by the update. The fields specified in the update_mask are relative to
    *     the resource, not the full request. A field will be overwritten if it is in the mask. If
    *     the user does not provide a mask then the request will fail.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DataSource, OperationMetadata> updateDataSourceAsync(
       DataSource dataSource, FieldMask updateMask) {
@@ -3510,6 +3786,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Updates the settings of a DataSource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3517,7 +3803,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateDataSourceRequest request =
    *       UpdateDataSourceRequest.newBuilder()
@@ -3531,7 +3817,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DataSource, OperationMetadata> updateDataSourceAsync(
       UpdateDataSourceRequest request) {
@@ -3540,7 +3825,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the settings of a DataSource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateDataSourceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the settings of a DataSource.
    *
    * <p>Sample code:
    *
@@ -3549,7 +3843,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateDataSourceRequest request =
    *       UpdateDataSourceRequest.newBuilder()
@@ -3572,7 +3866,15 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the settings of a DataSource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateDataSourceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}.
+   *
+   * <p>Updates the settings of a DataSource.
    *
    * <p>Sample code:
    *
@@ -3581,7 +3883,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateDataSourceRequest request =
    *       UpdateDataSourceRequest.newBuilder()
@@ -3611,7 +3913,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DataSourceName parent =
    *       DataSourceName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]", "[DATASOURCE]");
@@ -3646,7 +3948,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent =
    *       DataSourceName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]", "[DATASOURCE]").toString();
@@ -3678,7 +3980,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBackupsRequest request =
    *       ListBackupsRequest.newBuilder()
@@ -3715,7 +4017,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBackupsRequest request =
    *       ListBackupsRequest.newBuilder()
@@ -3743,7 +4045,14 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Backups in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBackups(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupDRSettings}.
+   *
+   * <p>Lists Backups in a given project and location.
    *
    * <p>Sample code:
    *
@@ -3752,7 +4061,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBackupsRequest request =
    *       ListBackupsRequest.newBuilder()
@@ -3795,7 +4104,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DataSourceName parent =
    *       DataSourceName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]", "[DATASOURCE]");
@@ -3834,7 +4143,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent =
    *       DataSourceName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]", "[DATASOURCE]").toString();
@@ -3873,7 +4182,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   FetchBackupsForResourceTypeRequest request =
    *       FetchBackupsForResourceTypeRequest.newBuilder()
@@ -3912,7 +4221,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   FetchBackupsForResourceTypeRequest request =
    *       FetchBackupsForResourceTypeRequest.newBuilder()
@@ -3943,7 +4252,14 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetch Backups for a given resource type.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code fetchBackupsForResourceType(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupDRSettings}.
+   *
+   * <p>Fetch Backups for a given resource type.
    *
    * <p>Sample code:
    *
@@ -3952,7 +4268,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   FetchBackupsForResourceTypeRequest request =
    *       FetchBackupsForResourceTypeRequest.newBuilder()
@@ -3999,7 +4315,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BackupName name =
    *       BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]", "[DATASOURCE]", "[BACKUP]");
@@ -4028,7 +4344,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]", "[DATASOURCE]", "[BACKUP]")
@@ -4057,7 +4373,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetBackupRequest request =
    *       GetBackupRequest.newBuilder()
@@ -4080,7 +4396,13 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a Backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBackup(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BackupDRSettings}.
+   *
+   * <p>Gets details of a Backup.
    *
    * <p>Sample code:
    *
@@ -4089,7 +4411,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetBackupRequest request =
    *       GetBackupRequest.newBuilder()
@@ -4113,6 +4435,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Updates the settings of a Backup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4120,7 +4452,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   Backup backup = Backup.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4133,7 +4465,6 @@ public class BackupDRClient implements BackgroundResource {
    *     Backup resource by the update. The fields specified in the update_mask are relative to the
    *     resource, not the full request. A field will be overwritten if it is in the mask. If the
    *     user does not provide a mask then the request will fail.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Backup, OperationMetadata> updateBackupAsync(
       Backup backup, FieldMask updateMask) {
@@ -4146,6 +4477,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Updates the settings of a Backup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4153,7 +4494,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateBackupRequest request =
    *       UpdateBackupRequest.newBuilder()
@@ -4166,7 +4507,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Backup, OperationMetadata> updateBackupAsync(
       UpdateBackupRequest request) {
@@ -4175,7 +4515,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the settings of a Backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateBackupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the settings of a Backup.
    *
    * <p>Sample code:
    *
@@ -4184,7 +4533,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateBackupRequest request =
    *       UpdateBackupRequest.newBuilder()
@@ -4206,7 +4555,15 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the settings of a Backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateBackupAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}.
+   *
+   * <p>Updates the settings of a Backup.
    *
    * <p>Sample code:
    *
@@ -4215,7 +4572,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateBackupRequest request =
    *       UpdateBackupRequest.newBuilder()
@@ -4237,6 +4594,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Deletes a Backup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4244,7 +4611,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BackupName name =
    *       BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]", "[DATASOURCE]", "[BACKUP]");
@@ -4253,7 +4620,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Backup, OperationMetadata> deleteBackupAsync(
       @Nullable BackupName name) {
@@ -4266,6 +4632,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Deletes a Backup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4273,7 +4649,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]", "[DATASOURCE]", "[BACKUP]")
@@ -4283,7 +4659,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Backup, OperationMetadata> deleteBackupAsync(String name) {
     DeleteBackupRequest request = DeleteBackupRequest.newBuilder().setName(name).build();
@@ -4294,6 +4669,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Deletes a Backup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4301,7 +4686,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteBackupRequest request =
    *       DeleteBackupRequest.newBuilder()
@@ -4316,7 +4701,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Backup, OperationMetadata> deleteBackupAsync(
       DeleteBackupRequest request) {
@@ -4325,7 +4709,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a Backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteBackupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a Backup.
    *
    * <p>Sample code:
    *
@@ -4334,7 +4727,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteBackupRequest request =
    *       DeleteBackupRequest.newBuilder()
@@ -4358,7 +4751,15 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a Backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteBackupAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}.
+   *
+   * <p>Deletes a Backup.
    *
    * <p>Sample code:
    *
@@ -4367,7 +4768,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteBackupRequest request =
    *       DeleteBackupRequest.newBuilder()
@@ -4391,6 +4792,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Restore from a Backup
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4398,7 +4809,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BackupName name =
    *       BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]", "[DATASOURCE]", "[BACKUP]");
@@ -4408,7 +4819,6 @@ public class BackupDRClient implements BackgroundResource {
    *
    * @param name Required. The resource name of the Backup instance, in the format
    *     'projects/&#42;/locations/&#42;/backupVaults/&#42;/dataSources/&#42;/backups/'.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RestoreBackupResponse, OperationMetadata> restoreBackupAsync(
       @Nullable BackupName name) {
@@ -4421,6 +4831,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Restore from a Backup
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4428,7 +4848,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]", "[DATASOURCE]", "[BACKUP]")
@@ -4439,7 +4859,6 @@ public class BackupDRClient implements BackgroundResource {
    *
    * @param name Required. The resource name of the Backup instance, in the format
    *     'projects/&#42;/locations/&#42;/backupVaults/&#42;/dataSources/&#42;/backups/'.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RestoreBackupResponse, OperationMetadata> restoreBackupAsync(
       String name) {
@@ -4451,6 +4870,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Restore from a Backup
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4458,7 +4887,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreBackupRequest request =
    *       RestoreBackupRequest.newBuilder()
@@ -4474,7 +4903,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RestoreBackupResponse, OperationMetadata> restoreBackupAsync(
       RestoreBackupRequest request) {
@@ -4483,7 +4911,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Restore from a Backup
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code restoreBackupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Restore from a Backup
    *
    * <p>Sample code:
    *
@@ -4492,7 +4929,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreBackupRequest request =
    *       RestoreBackupRequest.newBuilder()
@@ -4517,7 +4954,15 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Restore from a Backup
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code restoreBackupAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}.
+   *
+   * <p>Restore from a Backup
    *
    * <p>Sample code:
    *
@@ -4526,7 +4971,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreBackupRequest request =
    *       RestoreBackupRequest.newBuilder()
@@ -4551,6 +4996,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Create a BackupPlan
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4558,7 +5013,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   BackupPlan backupPlan = BackupPlan.newBuilder().build();
@@ -4575,7 +5030,6 @@ public class BackupDRClient implements BackgroundResource {
    * @param backupPlanId Required. The name of the `BackupPlan` to create. The name must be unique
    *     for the specified project and location.The name must start with a lowercase letter followed
    *     by up to 62 lowercase letters, numbers, or hyphens. Pattern, /[a-z][a-z0-9-]{,62}/.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupPlan, OperationMetadata> createBackupPlanAsync(
       @Nullable LocationName parent, BackupPlan backupPlan, String backupPlanId) {
@@ -4592,6 +5046,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Create a BackupPlan
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4599,7 +5063,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   BackupPlan backupPlan = BackupPlan.newBuilder().build();
@@ -4616,7 +5080,6 @@ public class BackupDRClient implements BackgroundResource {
    * @param backupPlanId Required. The name of the `BackupPlan` to create. The name must be unique
    *     for the specified project and location.The name must start with a lowercase letter followed
    *     by up to 62 lowercase letters, numbers, or hyphens. Pattern, /[a-z][a-z0-9-]{,62}/.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupPlan, OperationMetadata> createBackupPlanAsync(
       String parent, BackupPlan backupPlan, String backupPlanId) {
@@ -4633,6 +5096,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Create a BackupPlan
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4640,7 +5113,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateBackupPlanRequest request =
    *       CreateBackupPlanRequest.newBuilder()
@@ -4654,7 +5127,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupPlan, OperationMetadata> createBackupPlanAsync(
       CreateBackupPlanRequest request) {
@@ -4663,7 +5135,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a BackupPlan
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createBackupPlanAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Create a BackupPlan
    *
    * <p>Sample code:
    *
@@ -4672,7 +5153,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateBackupPlanRequest request =
    *       CreateBackupPlanRequest.newBuilder()
@@ -4695,7 +5176,15 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a BackupPlan
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createBackupPlanAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}.
+   *
+   * <p>Create a BackupPlan
    *
    * <p>Sample code:
    *
@@ -4704,7 +5193,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateBackupPlanRequest request =
    *       CreateBackupPlanRequest.newBuilder()
@@ -4727,6 +5216,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Update a BackupPlan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4734,7 +5233,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BackupPlan backupPlan = BackupPlan.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4749,7 +5248,6 @@ public class BackupDRClient implements BackgroundResource {
    *     overwritten if it is in the mask. If the user does not provide a mask then the request will
    *     fail. Currently, these fields are supported in update: description, schedules, retention
    *     period, adding and removing Backup Rules.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupPlan, OperationMetadata> updateBackupPlanAsync(
       BackupPlan backupPlan, FieldMask updateMask) {
@@ -4765,6 +5263,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Update a BackupPlan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4772,7 +5280,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateBackupPlanRequest request =
    *       UpdateBackupPlanRequest.newBuilder()
@@ -4785,7 +5293,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupPlan, OperationMetadata> updateBackupPlanAsync(
       UpdateBackupPlanRequest request) {
@@ -4794,7 +5301,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a BackupPlan.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateBackupPlanAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Update a BackupPlan.
    *
    * <p>Sample code:
    *
@@ -4803,7 +5319,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateBackupPlanRequest request =
    *       UpdateBackupPlanRequest.newBuilder()
@@ -4825,7 +5341,15 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a BackupPlan.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateBackupPlanAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}.
+   *
+   * <p>Update a BackupPlan.
    *
    * <p>Sample code:
    *
@@ -4834,7 +5358,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateBackupPlanRequest request =
    *       UpdateBackupPlanRequest.newBuilder()
@@ -4863,7 +5387,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BackupPlanName name = BackupPlanName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]");
    *   BackupPlan response = backupDRClient.getBackupPlan(name);
@@ -4891,7 +5415,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name = BackupPlanName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]").toString();
    *   BackupPlan response = backupDRClient.getBackupPlan(name);
@@ -4918,7 +5442,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetBackupPlanRequest request =
    *       GetBackupPlanRequest.newBuilder()
@@ -4937,7 +5461,13 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single BackupPlan.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBackupPlan(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BackupDRSettings}.
+   *
+   * <p>Gets details of a single BackupPlan.
    *
    * <p>Sample code:
    *
@@ -4946,7 +5476,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetBackupPlanRequest request =
    *       GetBackupPlanRequest.newBuilder()
@@ -4973,7 +5503,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (BackupPlan element : backupDRClient.listBackupPlans(parent).iterateAll()) {
@@ -5007,7 +5537,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (BackupPlan element : backupDRClient.listBackupPlans(parent).iterateAll()) {
@@ -5038,7 +5568,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBackupPlansRequest request =
    *       ListBackupPlansRequest.newBuilder()
@@ -5072,7 +5602,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBackupPlansRequest request =
    *       ListBackupPlansRequest.newBuilder()
@@ -5098,7 +5628,14 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists BackupPlans in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBackupPlans(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupDRSettings}.
+   *
+   * <p>Lists BackupPlans in a given project and location.
    *
    * <p>Sample code:
    *
@@ -5107,7 +5644,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBackupPlansRequest request =
    *       ListBackupPlansRequest.newBuilder()
@@ -5141,6 +5678,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Deletes a single BackupPlan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5148,7 +5695,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BackupPlanName name = BackupPlanName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]");
    *   backupDRClient.deleteBackupPlanAsync(name).get();
@@ -5157,7 +5704,6 @@ public class BackupDRClient implements BackgroundResource {
    *
    * @param name Required. The resource name of the `BackupPlan` to delete.
    *     <p>Format: `projects/{project}/locations/{location}/backupPlans/{backup_plan}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteBackupPlanAsync(
       @Nullable BackupPlanName name) {
@@ -5170,6 +5716,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Deletes a single BackupPlan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5177,7 +5733,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name = BackupPlanName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]").toString();
    *   backupDRClient.deleteBackupPlanAsync(name).get();
@@ -5186,7 +5742,6 @@ public class BackupDRClient implements BackgroundResource {
    *
    * @param name Required. The resource name of the `BackupPlan` to delete.
    *     <p>Format: `projects/{project}/locations/{location}/backupPlans/{backup_plan}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteBackupPlanAsync(String name) {
     DeleteBackupPlanRequest request = DeleteBackupPlanRequest.newBuilder().setName(name).build();
@@ -5197,6 +5752,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Deletes a single BackupPlan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5204,7 +5769,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteBackupPlanRequest request =
    *       DeleteBackupPlanRequest.newBuilder()
@@ -5216,7 +5781,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteBackupPlanAsync(
       DeleteBackupPlanRequest request) {
@@ -5225,7 +5789,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single BackupPlan.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteBackupPlanAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single BackupPlan.
    *
    * <p>Sample code:
    *
@@ -5234,7 +5807,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteBackupPlanRequest request =
    *       DeleteBackupPlanRequest.newBuilder()
@@ -5255,7 +5828,15 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single BackupPlan.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteBackupPlanAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}.
+   *
+   * <p>Deletes a single BackupPlan.
    *
    * <p>Sample code:
    *
@@ -5264,7 +5845,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteBackupPlanRequest request =
    *       DeleteBackupPlanRequest.newBuilder()
@@ -5292,7 +5873,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BackupPlanRevisionName name =
    *       BackupPlanRevisionName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]", "[REVISION]");
@@ -5324,7 +5905,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       BackupPlanRevisionName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]", "[REVISION]")
@@ -5355,7 +5936,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetBackupPlanRevisionRequest request =
    *       GetBackupPlanRevisionRequest.newBuilder()
@@ -5377,7 +5958,14 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single BackupPlanRevision.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBackupPlanRevision(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupDRSettings}.
+   *
+   * <p>Gets details of a single BackupPlanRevision.
    *
    * <p>Sample code:
    *
@@ -5386,7 +5974,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetBackupPlanRevisionRequest request =
    *       GetBackupPlanRevisionRequest.newBuilder()
@@ -5418,7 +6006,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BackupPlanName parent = BackupPlanName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]");
    *   for (BackupPlanRevision element :
@@ -5453,7 +6041,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = BackupPlanName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]").toString();
    *   for (BackupPlanRevision element :
@@ -5485,7 +6073,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBackupPlanRevisionsRequest request =
    *       ListBackupPlanRevisionsRequest.newBuilder()
@@ -5519,7 +6107,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBackupPlanRevisionsRequest request =
    *       ListBackupPlanRevisionsRequest.newBuilder()
@@ -5543,7 +6131,14 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists BackupPlanRevisions in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBackupPlanRevisions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupDRSettings}.
+   *
+   * <p>Lists BackupPlanRevisions in a given project and location.
    *
    * <p>Sample code:
    *
@@ -5552,7 +6147,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBackupPlanRevisionsRequest request =
    *       ListBackupPlanRevisionsRequest.newBuilder()
@@ -5585,6 +6180,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Create a BackupPlanAssociation
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5592,7 +6197,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   BackupPlanAssociation backupPlanAssociation = BackupPlanAssociation.newBuilder().build();
@@ -5611,7 +6216,6 @@ public class BackupDRClient implements BackgroundResource {
    * @param backupPlanAssociation Required. The resource being created
    * @param backupPlanAssociationId Required. The name of the backup plan association to create. The
    *     name must be unique for the specified project and location.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupPlanAssociation, OperationMetadata>
       createBackupPlanAssociationAsync(
@@ -5631,6 +6235,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Create a BackupPlanAssociation
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5638,7 +6252,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   BackupPlanAssociation backupPlanAssociation = BackupPlanAssociation.newBuilder().build();
@@ -5657,7 +6271,6 @@ public class BackupDRClient implements BackgroundResource {
    * @param backupPlanAssociation Required. The resource being created
    * @param backupPlanAssociationId Required. The name of the backup plan association to create. The
    *     name must be unique for the specified project and location.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupPlanAssociation, OperationMetadata>
       createBackupPlanAssociationAsync(
@@ -5677,6 +6290,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Create a BackupPlanAssociation
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5684,7 +6307,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateBackupPlanAssociationRequest request =
    *       CreateBackupPlanAssociationRequest.newBuilder()
@@ -5699,7 +6322,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupPlanAssociation, OperationMetadata>
       createBackupPlanAssociationAsync(CreateBackupPlanAssociationRequest request) {
@@ -5708,7 +6330,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a BackupPlanAssociation
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createBackupPlanAssociationAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Create a BackupPlanAssociation
    *
    * <p>Sample code:
    *
@@ -5717,7 +6348,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateBackupPlanAssociationRequest request =
    *       CreateBackupPlanAssociationRequest.newBuilder()
@@ -5741,7 +6372,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a BackupPlanAssociation
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createBackupPlanAssociationAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}.
+   *
+   * <p>Create a BackupPlanAssociation
    *
    * <p>Sample code:
    *
@@ -5750,7 +6390,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateBackupPlanAssociationRequest request =
    *       CreateBackupPlanAssociationRequest.newBuilder()
@@ -5775,6 +6415,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Update a BackupPlanAssociation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5782,7 +6432,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BackupPlanAssociation backupPlanAssociation = BackupPlanAssociation.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5798,7 +6448,6 @@ public class BackupDRClient implements BackgroundResource {
    *     will be overwritten if it is in the mask. If the user does not provide a mask then the
    *     request will fail. Currently backup_plan_association.backup_plan is the only supported
    *     field.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupPlanAssociation, OperationMetadata>
       updateBackupPlanAssociationAsync(
@@ -5815,6 +6464,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Update a BackupPlanAssociation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5822,7 +6481,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateBackupPlanAssociationRequest request =
    *       UpdateBackupPlanAssociationRequest.newBuilder()
@@ -5836,7 +6495,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupPlanAssociation, OperationMetadata>
       updateBackupPlanAssociationAsync(UpdateBackupPlanAssociationRequest request) {
@@ -5845,7 +6503,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a BackupPlanAssociation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateBackupPlanAssociationAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Update a BackupPlanAssociation.
    *
    * <p>Sample code:
    *
@@ -5854,7 +6521,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateBackupPlanAssociationRequest request =
    *       UpdateBackupPlanAssociationRequest.newBuilder()
@@ -5877,7 +6544,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a BackupPlanAssociation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateBackupPlanAssociationAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}.
+   *
+   * <p>Update a BackupPlanAssociation.
    *
    * <p>Sample code:
    *
@@ -5886,7 +6562,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateBackupPlanAssociationRequest request =
    *       UpdateBackupPlanAssociationRequest.newBuilder()
@@ -5917,7 +6593,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BackupPlanAssociationName name =
    *       BackupPlanAssociationName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN_ASSOCIATION]");
@@ -5949,7 +6625,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       BackupPlanAssociationName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN_ASSOCIATION]")
@@ -5979,7 +6655,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetBackupPlanAssociationRequest request =
    *       GetBackupPlanAssociationRequest.newBuilder()
@@ -6002,7 +6678,14 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single BackupPlanAssociation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getBackupPlanAssociation(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupDRSettings}.
+   *
+   * <p>Gets details of a single BackupPlanAssociation.
    *
    * <p>Sample code:
    *
@@ -6011,7 +6694,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetBackupPlanAssociationRequest request =
    *       GetBackupPlanAssociationRequest.newBuilder()
@@ -6043,7 +6726,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (BackupPlanAssociation element :
@@ -6079,7 +6762,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (BackupPlanAssociation element :
@@ -6112,7 +6795,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBackupPlanAssociationsRequest request =
    *       ListBackupPlanAssociationsRequest.newBuilder()
@@ -6147,7 +6830,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBackupPlanAssociationsRequest request =
    *       ListBackupPlanAssociationsRequest.newBuilder()
@@ -6173,7 +6856,14 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists BackupPlanAssociations in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBackupPlanAssociations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupDRSettings}.
+   *
+   * <p>Lists BackupPlanAssociations in a given project and location.
    *
    * <p>Sample code:
    *
@@ -6182,7 +6872,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBackupPlanAssociationsRequest request =
    *       ListBackupPlanAssociationsRequest.newBuilder()
@@ -6223,7 +6913,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   String resourceType = "resourceType-384364440";
@@ -6263,7 +6953,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   String resourceType = "resourceType-384364440";
@@ -6302,7 +6992,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   FetchBackupPlanAssociationsForResourceTypeRequest request =
    *       FetchBackupPlanAssociationsForResourceTypeRequest.newBuilder()
@@ -6340,7 +7030,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   FetchBackupPlanAssociationsForResourceTypeRequest request =
    *       FetchBackupPlanAssociationsForResourceTypeRequest.newBuilder()
@@ -6371,7 +7061,14 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List BackupPlanAssociations for a given resource type.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code fetchBackupPlanAssociationsForResourceType(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupDRSettings}.
+   *
+   * <p>List BackupPlanAssociations for a given resource type.
    *
    * <p>Sample code:
    *
@@ -6380,7 +7077,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   FetchBackupPlanAssociationsForResourceTypeRequest request =
    *       FetchBackupPlanAssociationsForResourceTypeRequest.newBuilder()
@@ -6418,6 +7115,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Deletes a single BackupPlanAssociation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6425,7 +7132,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BackupPlanAssociationName name =
    *       BackupPlanAssociationName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN_ASSOCIATION]");
@@ -6435,7 +7142,6 @@ public class BackupDRClient implements BackgroundResource {
    *
    * @param name Required. Name of the backup plan association resource, in the format
    *     `projects/{project}/locations/{location}/backupPlanAssociations/{backupPlanAssociationId}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteBackupPlanAssociationAsync(
       @Nullable BackupPlanAssociationName name) {
@@ -6450,6 +7156,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Deletes a single BackupPlanAssociation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6457,7 +7173,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       BackupPlanAssociationName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN_ASSOCIATION]")
@@ -6468,7 +7184,6 @@ public class BackupDRClient implements BackgroundResource {
    *
    * @param name Required. Name of the backup plan association resource, in the format
    *     `projects/{project}/locations/{location}/backupPlanAssociations/{backupPlanAssociationId}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteBackupPlanAssociationAsync(
       String name) {
@@ -6481,6 +7196,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Deletes a single BackupPlanAssociation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6488,7 +7213,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteBackupPlanAssociationRequest request =
    *       DeleteBackupPlanAssociationRequest.newBuilder()
@@ -6507,7 +7232,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteBackupPlanAssociationAsync(
       DeleteBackupPlanAssociationRequest request) {
@@ -6516,7 +7240,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single BackupPlanAssociation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteBackupPlanAssociationAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single BackupPlanAssociation.
    *
    * <p>Sample code:
    *
@@ -6525,7 +7258,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteBackupPlanAssociationRequest request =
    *       DeleteBackupPlanAssociationRequest.newBuilder()
@@ -6553,7 +7286,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single BackupPlanAssociation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteBackupPlanAssociationAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}.
+   *
+   * <p>Deletes a single BackupPlanAssociation.
    *
    * <p>Sample code:
    *
@@ -6562,7 +7304,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteBackupPlanAssociationRequest request =
    *       DeleteBackupPlanAssociationRequest.newBuilder()
@@ -6592,6 +7334,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Triggers a new Backup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6599,7 +7351,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BackupPlanAssociationName name =
    *       BackupPlanAssociationName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN_ASSOCIATION]");
@@ -6611,7 +7363,6 @@ public class BackupDRClient implements BackgroundResource {
    * @param name Required. Name of the backup plan association resource, in the format
    *     `projects/{project}/locations/{location}/backupPlanAssociations/{backupPlanAssociationId}`
    * @param ruleId Required. backup rule_id for which a backup needs to be triggered.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupPlanAssociation, OperationMetadata> triggerBackupAsync(
       @Nullable BackupPlanAssociationName name, String ruleId) {
@@ -6627,6 +7378,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Triggers a new Backup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6634,7 +7395,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       BackupPlanAssociationName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN_ASSOCIATION]")
@@ -6647,7 +7408,6 @@ public class BackupDRClient implements BackgroundResource {
    * @param name Required. Name of the backup plan association resource, in the format
    *     `projects/{project}/locations/{location}/backupPlanAssociations/{backupPlanAssociationId}`
    * @param ruleId Required. backup rule_id for which a backup needs to be triggered.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupPlanAssociation, OperationMetadata> triggerBackupAsync(
       String name, String ruleId) {
@@ -6660,6 +7420,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Triggers a new Backup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6667,7 +7437,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   TriggerBackupRequest request =
    *       TriggerBackupRequest.newBuilder()
@@ -6683,7 +7453,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupPlanAssociation, OperationMetadata> triggerBackupAsync(
       TriggerBackupRequest request) {
@@ -6692,7 +7461,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Triggers a new Backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code triggerBackupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Triggers a new Backup.
    *
    * <p>Sample code:
    *
@@ -6701,7 +7479,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   TriggerBackupRequest request =
    *       TriggerBackupRequest.newBuilder()
@@ -6726,7 +7504,15 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Triggers a new Backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code triggerBackupAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}.
+   *
+   * <p>Triggers a new Backup.
    *
    * <p>Sample code:
    *
@@ -6735,7 +7521,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   TriggerBackupRequest request =
    *       TriggerBackupRequest.newBuilder()
@@ -6767,7 +7553,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DataSourceReferenceName name =
    *       DataSourceReferenceName.of("[PROJECT]", "[LOCATION]", "[DATA_SOURCE_REFERENCE]");
@@ -6798,7 +7584,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       DataSourceReferenceName.of("[PROJECT]", "[LOCATION]", "[DATA_SOURCE_REFERENCE]")
@@ -6828,7 +7614,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetDataSourceReferenceRequest request =
    *       GetDataSourceReferenceRequest.newBuilder()
@@ -6849,7 +7635,14 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single DataSourceReference.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDataSourceReference(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupDRSettings}.
+   *
+   * <p>Gets details of a single DataSourceReference.
    *
    * <p>Sample code:
    *
@@ -6858,7 +7651,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetDataSourceReferenceRequest request =
    *       GetDataSourceReferenceRequest.newBuilder()
@@ -6889,7 +7682,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DataSourceReference element :
@@ -6923,7 +7716,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (DataSourceReference element :
@@ -6954,7 +7747,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListDataSourceReferencesRequest request =
    *       ListDataSourceReferencesRequest.newBuilder()
@@ -6990,7 +7783,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListDataSourceReferencesRequest request =
    *       ListDataSourceReferencesRequest.newBuilder()
@@ -7016,7 +7809,14 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists DataSourceReferences for a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDataSourceReferences(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupDRSettings}.
+   *
+   * <p>Lists DataSourceReferences for a given project and location.
    *
    * <p>Sample code:
    *
@@ -7025,7 +7825,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListDataSourceReferencesRequest request =
    *       ListDataSourceReferencesRequest.newBuilder()
@@ -7067,7 +7867,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   String resourceType = "resourceType-384364440";
@@ -7106,7 +7906,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   String resourceType = "resourceType-384364440";
@@ -7145,7 +7945,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   FetchDataSourceReferencesForResourceTypeRequest request =
    *       FetchDataSourceReferencesForResourceTypeRequest.newBuilder()
@@ -7183,7 +7983,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   FetchDataSourceReferencesForResourceTypeRequest request =
    *       FetchDataSourceReferencesForResourceTypeRequest.newBuilder()
@@ -7214,7 +8014,14 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetch DataSourceReferences for a given project, location and resource type.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code fetchDataSourceReferencesForResourceType(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupDRSettings}.
+   *
+   * <p>Fetch DataSourceReferences for a given project, location and resource type.
    *
    * <p>Sample code:
    *
@@ -7223,7 +8030,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   FetchDataSourceReferencesForResourceTypeRequest request =
    *       FetchDataSourceReferencesForResourceTypeRequest.newBuilder()
@@ -7261,6 +8068,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Initializes the service related config for a project.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7268,7 +8085,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   InitializeServiceRequest request =
    *       InitializeServiceRequest.newBuilder()
@@ -7281,7 +8098,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InitializeServiceResponse, OperationMetadata> initializeServiceAsync(
       InitializeServiceRequest request) {
@@ -7290,7 +8106,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Initializes the service related config for a project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code initializeServiceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Initializes the service related config for a project.
    *
    * <p>Sample code:
    *
@@ -7299,7 +8124,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   InitializeServiceRequest request =
    *       InitializeServiceRequest.newBuilder()
@@ -7322,7 +8147,15 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Initializes the service related config for a project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code initializeServiceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}.
+   *
+   * <p>Initializes the service related config for a project.
    *
    * <p>Sample code:
    *
@@ -7331,7 +8164,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   InitializeServiceRequest request =
    *       InitializeServiceRequest.newBuilder()
@@ -7353,6 +8186,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Creates a new AutoProtectionPolicy in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7360,7 +8203,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   AutoProtectionPolicy autoProtectionPolicy = AutoProtectionPolicy.newBuilder().build();
@@ -7379,7 +8222,6 @@ public class BackupDRClient implements BackgroundResource {
    *     final component of the policy's resource name.
    *     <p>This value must start with a lowercase letter followed by up to 62 lowercase letters,
    *     numbers, or hyphens, and cannot end with a hyphen.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutoProtectionPolicy, OperationMetadata>
       createAutoProtectionPolicyAsync(
@@ -7399,6 +8241,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Creates a new AutoProtectionPolicy in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7406,7 +8258,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   AutoProtectionPolicy autoProtectionPolicy = AutoProtectionPolicy.newBuilder().build();
@@ -7425,7 +8277,6 @@ public class BackupDRClient implements BackgroundResource {
    *     final component of the policy's resource name.
    *     <p>This value must start with a lowercase letter followed by up to 62 lowercase letters,
    *     numbers, or hyphens, and cannot end with a hyphen.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutoProtectionPolicy, OperationMetadata>
       createAutoProtectionPolicyAsync(
@@ -7443,6 +8294,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Creates a new AutoProtectionPolicy in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7450,7 +8311,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateAutoProtectionPolicyRequest request =
    *       CreateAutoProtectionPolicyRequest.newBuilder()
@@ -7464,7 +8325,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutoProtectionPolicy, OperationMetadata>
       createAutoProtectionPolicyAsync(CreateAutoProtectionPolicyRequest request) {
@@ -7473,7 +8333,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new AutoProtectionPolicy in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createAutoProtectionPolicyAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new AutoProtectionPolicy in a given project and location.
    *
    * <p>Sample code:
    *
@@ -7482,7 +8351,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateAutoProtectionPolicyRequest request =
    *       CreateAutoProtectionPolicyRequest.newBuilder()
@@ -7506,7 +8375,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new AutoProtectionPolicy in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createAutoProtectionPolicyAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}.
+   *
+   * <p>Creates a new AutoProtectionPolicy in a given project and location.
    *
    * <p>Sample code:
    *
@@ -7515,7 +8393,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateAutoProtectionPolicyRequest request =
    *       CreateAutoProtectionPolicyRequest.newBuilder()
@@ -7547,7 +8425,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (AutoProtectionPolicy element :
@@ -7581,7 +8459,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (AutoProtectionPolicy element :
@@ -7612,7 +8490,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListAutoProtectionPoliciesRequest request =
    *       ListAutoProtectionPoliciesRequest.newBuilder()
@@ -7648,7 +8526,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListAutoProtectionPoliciesRequest request =
    *       ListAutoProtectionPoliciesRequest.newBuilder()
@@ -7675,7 +8553,14 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists AutoProtectionPolicies for a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAutoProtectionPolicies(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupDRSettings}.
+   *
+   * <p>Lists AutoProtectionPolicies for a given project and location.
    *
    * <p>Sample code:
    *
@@ -7684,7 +8569,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListAutoProtectionPoliciesRequest request =
    *       ListAutoProtectionPoliciesRequest.newBuilder()
@@ -7726,7 +8611,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   AutoProtectionPolicyName name =
    *       AutoProtectionPolicyName.of("[PROJECT]", "[LOCATION]", "[AUTO_PROTECTION_POLICY]");
@@ -7758,7 +8643,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       AutoProtectionPolicyName.of("[PROJECT]", "[LOCATION]", "[AUTO_PROTECTION_POLICY]")
@@ -7788,7 +8673,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetAutoProtectionPolicyRequest request =
    *       GetAutoProtectionPolicyRequest.newBuilder()
@@ -7810,7 +8695,14 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single AutoProtectionPolicy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAutoProtectionPolicy(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupDRSettings}.
+   *
+   * <p>Gets details of a single AutoProtectionPolicy.
    *
    * <p>Sample code:
    *
@@ -7819,7 +8711,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetAutoProtectionPolicyRequest request =
    *       GetAutoProtectionPolicyRequest.newBuilder()
@@ -7843,6 +8735,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Updates the parameters of a single AutoProtectionPolicy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7850,7 +8752,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   AutoProtectionPolicy autoProtectionPolicy = AutoProtectionPolicy.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -7864,7 +8766,6 @@ public class BackupDRClient implements BackgroundResource {
    *     AutoProtectionPolicy resource by the update. The fields specified in the update_mask are
    *     relative to the resource, not the full request. A field will be overwritten if it is in the
    *     mask. If the user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutoProtectionPolicy, OperationMetadata>
       updateAutoProtectionPolicyAsync(
@@ -7881,6 +8782,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Updates the parameters of a single AutoProtectionPolicy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7888,7 +8799,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateAutoProtectionPolicyRequest request =
    *       UpdateAutoProtectionPolicyRequest.newBuilder()
@@ -7901,7 +8812,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutoProtectionPolicy, OperationMetadata>
       updateAutoProtectionPolicyAsync(UpdateAutoProtectionPolicyRequest request) {
@@ -7910,7 +8820,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single AutoProtectionPolicy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateAutoProtectionPolicyAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a single AutoProtectionPolicy.
    *
    * <p>Sample code:
    *
@@ -7919,7 +8838,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateAutoProtectionPolicyRequest request =
    *       UpdateAutoProtectionPolicyRequest.newBuilder()
@@ -7942,7 +8861,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single AutoProtectionPolicy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateAutoProtectionPolicyAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}.
+   *
+   * <p>Updates the parameters of a single AutoProtectionPolicy.
    *
    * <p>Sample code:
    *
@@ -7951,7 +8879,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateAutoProtectionPolicyRequest request =
    *       UpdateAutoProtectionPolicyRequest.newBuilder()
@@ -7975,6 +8903,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Deletes a single AutoProtectionPolicy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7982,7 +8920,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   AutoProtectionPolicyName name =
    *       AutoProtectionPolicyName.of("[PROJECT]", "[LOCATION]", "[AUTO_PROTECTION_POLICY]");
@@ -7992,7 +8930,6 @@ public class BackupDRClient implements BackgroundResource {
    *
    * @param name Required. The name of the policy to delete. Format:
    *     projects/{project}/locations/{location}/autoProtectionPolicies/{auto_protection_policy}
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteAutoProtectionPolicyAsync(
       @Nullable AutoProtectionPolicyName name) {
@@ -8007,6 +8944,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Deletes a single AutoProtectionPolicy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8014,7 +8961,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       AutoProtectionPolicyName.of("[PROJECT]", "[LOCATION]", "[AUTO_PROTECTION_POLICY]")
@@ -8025,7 +8972,6 @@ public class BackupDRClient implements BackgroundResource {
    *
    * @param name Required. The name of the policy to delete. Format:
    *     projects/{project}/locations/{location}/autoProtectionPolicies/{auto_protection_policy}
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteAutoProtectionPolicyAsync(
       String name) {
@@ -8038,6 +8984,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Deletes a single AutoProtectionPolicy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8045,7 +9001,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteAutoProtectionPolicyRequest request =
    *       DeleteAutoProtectionPolicyRequest.newBuilder()
@@ -8060,7 +9016,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteAutoProtectionPolicyAsync(
       DeleteAutoProtectionPolicyRequest request) {
@@ -8069,7 +9024,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single AutoProtectionPolicy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAutoProtectionPolicyAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single AutoProtectionPolicy.
    *
    * <p>Sample code:
    *
@@ -8078,7 +9042,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteAutoProtectionPolicyRequest request =
    *       DeleteAutoProtectionPolicyRequest.newBuilder()
@@ -8102,7 +9066,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single AutoProtectionPolicy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAutoProtectionPolicyAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}.
+   *
+   * <p>Deletes a single AutoProtectionPolicy.
    *
    * <p>Sample code:
    *
@@ -8111,7 +9084,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteAutoProtectionPolicyRequest request =
    *       DeleteAutoProtectionPolicyRequest.newBuilder()
@@ -8137,6 +9110,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Creates a new AutoProtectionPolicyBinding in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8144,7 +9127,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   AutoProtectionPolicyName parent =
    *       AutoProtectionPolicyName.of("[PROJECT]", "[LOCATION]", "[AUTO_PROTECTION_POLICY]");
@@ -8167,7 +9150,6 @@ public class BackupDRClient implements BackgroundResource {
    *     the final component of the binding's resource name.
    *     <p>This value must start with a lowercase letter followed by up to 62 lowercase letters,
    *     numbers, or hyphens, and cannot end with a hyphen.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutoProtectionPolicyBinding, OperationMetadata>
       createAutoProtectionPolicyBindingAsync(
@@ -8187,6 +9169,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Creates a new AutoProtectionPolicyBinding in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8194,7 +9186,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent =
    *       AutoProtectionPolicyName.of("[PROJECT]", "[LOCATION]", "[AUTO_PROTECTION_POLICY]")
@@ -8218,7 +9210,6 @@ public class BackupDRClient implements BackgroundResource {
    *     the final component of the binding's resource name.
    *     <p>This value must start with a lowercase letter followed by up to 62 lowercase letters,
    *     numbers, or hyphens, and cannot end with a hyphen.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutoProtectionPolicyBinding, OperationMetadata>
       createAutoProtectionPolicyBindingAsync(
@@ -8238,6 +9229,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Creates a new AutoProtectionPolicyBinding in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8245,7 +9246,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateAutoProtectionPolicyBindingRequest request =
    *       CreateAutoProtectionPolicyBindingRequest.newBuilder()
@@ -8262,7 +9263,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutoProtectionPolicyBinding, OperationMetadata>
       createAutoProtectionPolicyBindingAsync(CreateAutoProtectionPolicyBindingRequest request) {
@@ -8271,7 +9271,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new AutoProtectionPolicyBinding in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createAutoProtectionPolicyBindingAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new AutoProtectionPolicyBinding in a given project and location.
    *
    * <p>Sample code:
    *
@@ -8280,7 +9289,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateAutoProtectionPolicyBindingRequest request =
    *       CreateAutoProtectionPolicyBindingRequest.newBuilder()
@@ -8306,7 +9315,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new AutoProtectionPolicyBinding in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createAutoProtectionPolicyBindingAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}.
+   *
+   * <p>Creates a new AutoProtectionPolicyBinding in a given project and location.
    *
    * <p>Sample code:
    *
@@ -8315,7 +9333,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateAutoProtectionPolicyBindingRequest request =
    *       CreateAutoProtectionPolicyBindingRequest.newBuilder()
@@ -8349,7 +9367,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   AutoProtectionPolicyBindingName name =
    *       AutoProtectionPolicyBindingName.of(
@@ -8382,7 +9400,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       AutoProtectionPolicyBindingName.of(
@@ -8413,7 +9431,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetAutoProtectionPolicyBindingRequest request =
    *       GetAutoProtectionPolicyBindingRequest.newBuilder()
@@ -8436,7 +9454,14 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the auto protection policy binding read from the CCFE tables.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getAutoProtectionPolicyBinding(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupDRSettings}.
+   *
+   * <p>Returns the auto protection policy binding read from the CCFE tables.
    *
    * <p>Sample code:
    *
@@ -8445,7 +9470,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetAutoProtectionPolicyBindingRequest request =
    *       GetAutoProtectionPolicyBindingRequest.newBuilder()
@@ -8477,7 +9502,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   AutoProtectionPolicyName parent =
    *       AutoProtectionPolicyName.of("[PROJECT]", "[LOCATION]", "[AUTO_PROTECTION_POLICY]");
@@ -8512,7 +9537,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent =
    *       AutoProtectionPolicyName.of("[PROJECT]", "[LOCATION]", "[AUTO_PROTECTION_POLICY]")
@@ -8546,7 +9571,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListAutoProtectionPolicyBindingsRequest request =
    *       ListAutoProtectionPolicyBindingsRequest.newBuilder()
@@ -8584,7 +9609,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListAutoProtectionPolicyBindingsRequest request =
    *       ListAutoProtectionPolicyBindingsRequest.newBuilder()
@@ -8613,7 +9638,14 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the auto protection policy bindings read from the CCFE tables.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAutoProtectionPolicyBindings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupDRSettings}.
+   *
+   * <p>Returns the auto protection policy bindings read from the CCFE tables.
    *
    * <p>Sample code:
    *
@@ -8622,7 +9654,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListAutoProtectionPolicyBindingsRequest request =
    *       ListAutoProtectionPolicyBindingsRequest.newBuilder()
@@ -8667,7 +9699,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (AppliedAutoProtectionPolicy element :
@@ -8701,7 +9733,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (AppliedAutoProtectionPolicy element :
@@ -8733,7 +9765,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListAppliedAutoProtectionPoliciesRequest request =
    *       ListAppliedAutoProtectionPoliciesRequest.newBuilder()
@@ -8769,7 +9801,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListAppliedAutoProtectionPoliciesRequest request =
    *       ListAppliedAutoProtectionPoliciesRequest.newBuilder()
@@ -8796,7 +9828,14 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists AppliedAutoProtectionPolicies in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAppliedAutoProtectionPolicies(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupDRSettings}.
+   *
+   * <p>Lists AppliedAutoProtectionPolicies in a given project and location.
    *
    * <p>Sample code:
    *
@@ -8805,7 +9844,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListAppliedAutoProtectionPoliciesRequest request =
    *       ListAppliedAutoProtectionPoliciesRequest.newBuilder()
@@ -8842,6 +9881,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * InitiateDeleteAutoProtectionPolicyBinding initiates delete for AutoProtectionPolicy Binding
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8849,7 +9898,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   AutoProtectionPolicyBindingName name =
    *       AutoProtectionPolicyBindingName.of(
@@ -8861,7 +9910,6 @@ public class BackupDRClient implements BackgroundResource {
    *
    * @param name Required. The name of the binding to delete. Format:
    *     projects/{project}/locations/{location}/autoProtectionPolicies/{auto_protection_policy}/bindings/{binding}
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutoProtectionPolicyBinding, OperationMetadata>
       initiateDeleteAutoProtectionPolicyBindingAsync(
@@ -8877,6 +9925,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * InitiateDeleteAutoProtectionPolicyBinding initiates delete for AutoProtectionPolicy Binding
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8884,7 +9942,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       AutoProtectionPolicyBindingName.of(
@@ -8897,7 +9955,6 @@ public class BackupDRClient implements BackgroundResource {
    *
    * @param name Required. The name of the binding to delete. Format:
    *     projects/{project}/locations/{location}/autoProtectionPolicies/{auto_protection_policy}/bindings/{binding}
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutoProtectionPolicyBinding, OperationMetadata>
       initiateDeleteAutoProtectionPolicyBindingAsync(String name) {
@@ -8910,6 +9967,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * InitiateDeleteAutoProtectionPolicyBinding initiates delete for AutoProtectionPolicy Binding
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8917,7 +9984,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   InitiateDeleteAutoProtectionPolicyBindingRequest request =
    *       InitiateDeleteAutoProtectionPolicyBindingRequest.newBuilder()
@@ -8934,7 +10001,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutoProtectionPolicyBinding, OperationMetadata>
       initiateDeleteAutoProtectionPolicyBindingAsync(
@@ -8944,7 +10010,17 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * InitiateDeleteAutoProtectionPolicyBinding initiates delete for AutoProtectionPolicy Binding
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code initiateDeleteAutoProtectionPolicyBindingAsync(...)} on this
+   * client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}, and keep this client open until the operation completes.
+   *
+   * <p>InitiateDeleteAutoProtectionPolicyBinding initiates delete for AutoProtectionPolicy Binding
    *
    * <p>Sample code:
    *
@@ -8953,7 +10029,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   InitiateDeleteAutoProtectionPolicyBindingRequest request =
    *       InitiateDeleteAutoProtectionPolicyBindingRequest.newBuilder()
@@ -8983,7 +10059,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * InitiateDeleteAutoProtectionPolicyBinding initiates delete for AutoProtectionPolicy Binding
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code initiateDeleteAutoProtectionPolicyBindingAsync(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}.
+   *
+   * <p>InitiateDeleteAutoProtectionPolicyBinding initiates delete for AutoProtectionPolicy Binding
    *
    * <p>Sample code:
    *
@@ -8992,7 +10077,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   InitiateDeleteAutoProtectionPolicyBindingRequest request =
    *       InitiateDeleteAutoProtectionPolicyBindingRequest.newBuilder()
@@ -9026,7 +10111,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   AutoProtectionPolicyBindingName parent =
    *       AutoProtectionPolicyBindingName.of(
@@ -9065,7 +10150,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent =
    *       AutoProtectionPolicyBindingName.of(
@@ -9103,7 +10188,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBindingMatchingResourcesRequest request =
    *       ListBindingMatchingResourcesRequest.newBuilder()
@@ -9142,7 +10227,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBindingMatchingResourcesRequest request =
    *       ListBindingMatchingResourcesRequest.newBuilder()
@@ -9172,7 +10257,14 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Binding Matching Resources for a given AutoProtectionPolicyBinding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBindingMatchingResources(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupDRSettings}.
+   *
+   * <p>Lists Binding Matching Resources for a given AutoProtectionPolicyBinding.
    *
    * <p>Sample code:
    *
@@ -9181,7 +10273,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBindingMatchingResourcesRequest request =
    *       ListBindingMatchingResourcesRequest.newBuilder()
@@ -9220,6 +10312,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Creates a new RestoreTemplate in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9227,7 +10329,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   RestoreTemplate restoreTemplate = RestoreTemplate.newBuilder().build();
@@ -9244,7 +10346,6 @@ public class BackupDRClient implements BackgroundResource {
    * @param restoreTemplate Required. A RestoreTemplate resource.
    * @param restoreTemplateId Required. The ID of the restore template to create. The ID must be
    *     unique for the specified project and location.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RestoreTemplate, OperationMetadata> createRestoreTemplateAsync(
       @Nullable LocationName parent, RestoreTemplate restoreTemplate, String restoreTemplateId) {
@@ -9261,6 +10362,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Creates a new RestoreTemplate in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9268,7 +10379,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   RestoreTemplate restoreTemplate = RestoreTemplate.newBuilder().build();
@@ -9285,7 +10396,6 @@ public class BackupDRClient implements BackgroundResource {
    * @param restoreTemplate Required. A RestoreTemplate resource.
    * @param restoreTemplateId Required. The ID of the restore template to create. The ID must be
    *     unique for the specified project and location.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RestoreTemplate, OperationMetadata> createRestoreTemplateAsync(
       String parent, RestoreTemplate restoreTemplate, String restoreTemplateId) {
@@ -9302,6 +10412,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Creates a new RestoreTemplate in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9309,7 +10429,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateRestoreTemplateRequest request =
    *       CreateRestoreTemplateRequest.newBuilder()
@@ -9323,7 +10443,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RestoreTemplate, OperationMetadata> createRestoreTemplateAsync(
       CreateRestoreTemplateRequest request) {
@@ -9332,7 +10451,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new RestoreTemplate in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createRestoreTemplateAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new RestoreTemplate in a given project and location.
    *
    * <p>Sample code:
    *
@@ -9341,7 +10469,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateRestoreTemplateRequest request =
    *       CreateRestoreTemplateRequest.newBuilder()
@@ -9364,7 +10492,15 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new RestoreTemplate in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createRestoreTemplateAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}.
+   *
+   * <p>Creates a new RestoreTemplate in a given project and location.
    *
    * <p>Sample code:
    *
@@ -9373,7 +10509,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateRestoreTemplateRequest request =
    *       CreateRestoreTemplateRequest.newBuilder()
@@ -9405,7 +10541,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreTemplateName name =
    *       RestoreTemplateName.of("[PROJECT]", "[LOCATION]", "[RESTORE_TEMPLATE]");
@@ -9436,7 +10572,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       RestoreTemplateName.of("[PROJECT]", "[LOCATION]", "[RESTORE_TEMPLATE]").toString();
@@ -9465,7 +10601,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetRestoreTemplateRequest request =
    *       GetRestoreTemplateRequest.newBuilder()
@@ -9486,7 +10622,14 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a RestoreTemplate.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRestoreTemplate(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupDRSettings}.
+   *
+   * <p>Gets details of a RestoreTemplate.
    *
    * <p>Sample code:
    *
@@ -9495,7 +10638,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetRestoreTemplateRequest request =
    *       GetRestoreTemplateRequest.newBuilder()
@@ -9526,7 +10669,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (RestoreTemplate element : backupDRClient.listRestoreTemplates(parent).iterateAll()) {
@@ -9559,7 +10702,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (RestoreTemplate element : backupDRClient.listRestoreTemplates(parent).iterateAll()) {
@@ -9589,7 +10732,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListRestoreTemplatesRequest request =
    *       ListRestoreTemplatesRequest.newBuilder()
@@ -9624,7 +10767,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListRestoreTemplatesRequest request =
    *       ListRestoreTemplatesRequest.newBuilder()
@@ -9650,7 +10793,14 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists RestoreTemplates in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRestoreTemplates(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupDRSettings}.
+   *
+   * <p>Lists RestoreTemplates in a given project and location.
    *
    * <p>Sample code:
    *
@@ -9659,7 +10809,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListRestoreTemplatesRequest request =
    *       ListRestoreTemplatesRequest.newBuilder()
@@ -9694,6 +10844,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Updates the settings of a RestoreTemplate.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9701,7 +10861,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreTemplate restoreTemplate = RestoreTemplate.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -9715,7 +10875,6 @@ public class BackupDRClient implements BackgroundResource {
    *     fields to be overwritten in the RestoreTemplate resource by the update. The fields
    *     specified in the update_mask are relative to the resource, not the full request. A field
    *     will be overwritten if it is in the mask.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RestoreTemplate, OperationMetadata> updateRestoreTemplateAsync(
       RestoreTemplate restoreTemplate, FieldMask updateMask) {
@@ -9731,6 +10890,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Updates the settings of a RestoreTemplate.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9738,7 +10907,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateRestoreTemplateRequest request =
    *       UpdateRestoreTemplateRequest.newBuilder()
@@ -9752,7 +10921,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RestoreTemplate, OperationMetadata> updateRestoreTemplateAsync(
       UpdateRestoreTemplateRequest request) {
@@ -9761,7 +10929,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the settings of a RestoreTemplate.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateRestoreTemplateAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the settings of a RestoreTemplate.
    *
    * <p>Sample code:
    *
@@ -9770,7 +10947,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateRestoreTemplateRequest request =
    *       UpdateRestoreTemplateRequest.newBuilder()
@@ -9793,7 +10970,15 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the settings of a RestoreTemplate.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateRestoreTemplateAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}.
+   *
+   * <p>Updates the settings of a RestoreTemplate.
    *
    * <p>Sample code:
    *
@@ -9802,7 +10987,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateRestoreTemplateRequest request =
    *       UpdateRestoreTemplateRequest.newBuilder()
@@ -9827,6 +11012,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Deletes a RestoreTemplate.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9834,7 +11029,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreTemplateName name =
    *       RestoreTemplateName.of("[PROJECT]", "[LOCATION]", "[RESTORE_TEMPLATE]");
@@ -9844,7 +11039,6 @@ public class BackupDRClient implements BackgroundResource {
    *
    * @param name Required. The name of the restore template to delete. Format:
    *     'projects/{project_id}/locations/{location}/restoreTemplates/{restore_template_id}'
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteRestoreTemplateAsync(
       @Nullable RestoreTemplateName name) {
@@ -9859,6 +11053,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Deletes a RestoreTemplate.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9866,7 +11070,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       RestoreTemplateName.of("[PROJECT]", "[LOCATION]", "[RESTORE_TEMPLATE]").toString();
@@ -9876,7 +11080,6 @@ public class BackupDRClient implements BackgroundResource {
    *
    * @param name Required. The name of the restore template to delete. Format:
    *     'projects/{project_id}/locations/{location}/restoreTemplates/{restore_template_id}'
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteRestoreTemplateAsync(String name) {
     DeleteRestoreTemplateRequest request =
@@ -9888,6 +11091,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Deletes a RestoreTemplate.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9895,7 +11108,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteRestoreTemplateRequest request =
    *       DeleteRestoreTemplateRequest.newBuilder()
@@ -9910,7 +11123,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteRestoreTemplateAsync(
       DeleteRestoreTemplateRequest request) {
@@ -9919,7 +11131,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a RestoreTemplate.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteRestoreTemplateAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a RestoreTemplate.
    *
    * <p>Sample code:
    *
@@ -9928,7 +11149,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteRestoreTemplateRequest request =
    *       DeleteRestoreTemplateRequest.newBuilder()
@@ -9952,7 +11173,15 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a RestoreTemplate.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteRestoreTemplateAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}.
+   *
+   * <p>Deletes a RestoreTemplate.
    *
    * <p>Sample code:
    *
@@ -9961,7 +11190,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteRestoreTemplateRequest request =
    *       DeleteRestoreTemplateRequest.newBuilder()
@@ -9987,6 +11216,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Runs a RestoreTemplate.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9994,7 +11233,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreTemplateName name =
    *       RestoreTemplateName.of("[PROJECT]", "[LOCATION]", "[RESTORE_TEMPLATE]");
@@ -10004,7 +11243,6 @@ public class BackupDRClient implements BackgroundResource {
    *
    * @param name Required. The name of the restore template to run. Format:
    *     'projects/{project_id}/locations/{location}/restoreTemplates/{restore_template_id}'
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RunRestoreTemplateResponse, OperationMetadata>
       runRestoreTemplateAsync(@Nullable RestoreTemplateName name) {
@@ -10019,6 +11257,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Runs a RestoreTemplate.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10026,7 +11274,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       RestoreTemplateName.of("[PROJECT]", "[LOCATION]", "[RESTORE_TEMPLATE]").toString();
@@ -10036,7 +11284,6 @@ public class BackupDRClient implements BackgroundResource {
    *
    * @param name Required. The name of the restore template to run. Format:
    *     'projects/{project_id}/locations/{location}/restoreTemplates/{restore_template_id}'
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RunRestoreTemplateResponse, OperationMetadata>
       runRestoreTemplateAsync(String name) {
@@ -10049,6 +11296,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Runs a RestoreTemplate.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10056,7 +11313,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RunRestoreTemplateRequest request =
    *       RunRestoreTemplateRequest.newBuilder()
@@ -10074,7 +11331,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RunRestoreTemplateResponse, OperationMetadata>
       runRestoreTemplateAsync(RunRestoreTemplateRequest request) {
@@ -10083,7 +11339,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Runs a RestoreTemplate.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code runRestoreTemplateAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Runs a RestoreTemplate.
    *
    * <p>Sample code:
    *
@@ -10092,7 +11357,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RunRestoreTemplateRequest request =
    *       RunRestoreTemplateRequest.newBuilder()
@@ -10120,7 +11385,15 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Runs a RestoreTemplate.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code runRestoreTemplateAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}.
+   *
+   * <p>Runs a RestoreTemplate.
    *
    * <p>Sample code:
    *
@@ -10129,7 +11402,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RunRestoreTemplateRequest request =
    *       RunRestoreTemplateRequest.newBuilder()
@@ -10163,7 +11436,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreTemplateExecutionName name =
    *       RestoreTemplateExecutionName.of(
@@ -10196,7 +11469,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       RestoreTemplateExecutionName.of(
@@ -10227,7 +11500,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetRestoreTemplateExecutionRequest request =
    *       GetRestoreTemplateExecutionRequest.newBuilder()
@@ -10250,7 +11523,14 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a RestoreTemplateExecution.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getRestoreTemplateExecution(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupDRSettings}.
+   *
+   * <p>Gets details of a RestoreTemplateExecution.
    *
    * <p>Sample code:
    *
@@ -10259,7 +11539,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetRestoreTemplateExecutionRequest request =
    *       GetRestoreTemplateExecutionRequest.newBuilder()
@@ -10291,7 +11571,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreTemplateName parent =
    *       RestoreTemplateName.of("[PROJECT]", "[LOCATION]", "[RESTORE_TEMPLATE]");
@@ -10327,7 +11607,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent =
    *       RestoreTemplateName.of("[PROJECT]", "[LOCATION]", "[RESTORE_TEMPLATE]").toString();
@@ -10361,7 +11641,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListRestoreTemplateExecutionsRequest request =
    *       ListRestoreTemplateExecutionsRequest.newBuilder()
@@ -10399,7 +11679,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListRestoreTemplateExecutionsRequest request =
    *       ListRestoreTemplateExecutionsRequest.newBuilder()
@@ -10428,7 +11708,14 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists RestoreTemplateExecutions in a given project, location and restore template.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRestoreTemplateExecutions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupDRSettings}.
+   *
+   * <p>Lists RestoreTemplateExecutions in a given project, location and restore template.
    *
    * <p>Sample code:
    *
@@ -10437,7 +11724,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListRestoreTemplateExecutionsRequest request =
    *       ListRestoreTemplateExecutionsRequest.newBuilder()
@@ -10475,6 +11762,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Triggers cleanup of restored resources created during execution.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10482,7 +11779,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreTemplateExecutionName name =
    *       RestoreTemplateExecutionName.of(
@@ -10493,7 +11790,6 @@ public class BackupDRClient implements BackgroundResource {
    *
    * @param name Required. Name of the restore template execution. Format:
    *     'projects/{project_id}/locations/{location}/restoreTemplates/{restore_template_id}/executions/{execution_id}'
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RestoreTemplateExecution, OperationMetadata>
       triggerRestoreCleanupAsync(@Nullable RestoreTemplateExecutionName name) {
@@ -10508,6 +11804,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Triggers cleanup of restored resources created during execution.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10515,7 +11821,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       RestoreTemplateExecutionName.of(
@@ -10527,7 +11833,6 @@ public class BackupDRClient implements BackgroundResource {
    *
    * @param name Required. Name of the restore template execution. Format:
    *     'projects/{project_id}/locations/{location}/restoreTemplates/{restore_template_id}/executions/{execution_id}'
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RestoreTemplateExecution, OperationMetadata>
       triggerRestoreCleanupAsync(String name) {
@@ -10540,6 +11845,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Triggers cleanup of restored resources created during execution.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10547,7 +11862,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   TriggerRestoreCleanupRequest request =
    *       TriggerRestoreCleanupRequest.newBuilder()
@@ -10562,7 +11877,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RestoreTemplateExecution, OperationMetadata>
       triggerRestoreCleanupAsync(TriggerRestoreCleanupRequest request) {
@@ -10571,7 +11885,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Triggers cleanup of restored resources created during execution.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code triggerRestoreCleanupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Triggers cleanup of restored resources created during execution.
    *
    * <p>Sample code:
    *
@@ -10580,7 +11903,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   TriggerRestoreCleanupRequest request =
    *       TriggerRestoreCleanupRequest.newBuilder()
@@ -10605,7 +11928,15 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Triggers cleanup of restored resources created during execution.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code triggerRestoreCleanupAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}.
+   *
+   * <p>Triggers cleanup of restored resources created during execution.
    *
    * <p>Sample code:
    *
@@ -10614,7 +11945,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   TriggerRestoreCleanupRequest request =
    *       TriggerRestoreCleanupRequest.newBuilder()
@@ -10640,6 +11971,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Creates a new RestoreVerificationPlan in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10647,7 +11988,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   RestoreVerificationPlan restoreVerificationPlan =
@@ -10670,7 +12011,6 @@ public class BackupDRClient implements BackgroundResource {
    *     The name must be unique for the specified project and location. The name must start with a
    *     lowercase letter followed by up to 62 lowercase letters, numbers, or hyphens. Pattern,
    *     `^[a-z]([-a-z0-9]&#42;[a-z0-9])?$`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RestoreVerificationPlan, OperationMetadata>
       createRestoreVerificationPlanAsync(
@@ -10690,6 +12030,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Creates a new RestoreVerificationPlan in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10697,7 +12047,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   RestoreVerificationPlan restoreVerificationPlan =
@@ -10720,7 +12070,6 @@ public class BackupDRClient implements BackgroundResource {
    *     The name must be unique for the specified project and location. The name must start with a
    *     lowercase letter followed by up to 62 lowercase letters, numbers, or hyphens. Pattern,
    *     `^[a-z]([-a-z0-9]&#42;[a-z0-9])?$`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RestoreVerificationPlan, OperationMetadata>
       createRestoreVerificationPlanAsync(
@@ -10740,6 +12089,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Creates a new RestoreVerificationPlan in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10747,7 +12106,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateRestoreVerificationPlanRequest request =
    *       CreateRestoreVerificationPlanRequest.newBuilder()
@@ -10762,7 +12121,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RestoreVerificationPlan, OperationMetadata>
       createRestoreVerificationPlanAsync(CreateRestoreVerificationPlanRequest request) {
@@ -10771,7 +12129,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new RestoreVerificationPlan in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createRestoreVerificationPlanAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new RestoreVerificationPlan in a given project and location.
    *
    * <p>Sample code:
    *
@@ -10780,7 +12147,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateRestoreVerificationPlanRequest request =
    *       CreateRestoreVerificationPlanRequest.newBuilder()
@@ -10804,7 +12171,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new RestoreVerificationPlan in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createRestoreVerificationPlanAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}.
+   *
+   * <p>Creates a new RestoreVerificationPlan in a given project and location.
    *
    * <p>Sample code:
    *
@@ -10813,7 +12189,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateRestoreVerificationPlanRequest request =
    *       CreateRestoreVerificationPlanRequest.newBuilder()
@@ -10838,6 +12214,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Creates a new RestoreVerificationPlanAssociation in a given RestoreVerificationPlan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10845,7 +12231,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreVerificationPlanName parent =
    *       RestoreVerificationPlanName.of("[PROJECT]", "[LOCATION]", "[RESTOREVERIFICATIONPLAN]");
@@ -10868,7 +12254,6 @@ public class BackupDRClient implements BackgroundResource {
    * @param restoreVerificationPlanAssociationId Required. The ID to use for the association, which
    *     will become the final component of the association's resource name.
    *     <p>This value should be 1-63 characters, and valid characters are /[a-z0-9_-]/.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RestoreVerificationPlanAssociation, OperationMetadata>
       createRestoreVerificationPlanAssociationAsync(
@@ -10888,6 +12273,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Creates a new RestoreVerificationPlanAssociation in a given RestoreVerificationPlan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10895,7 +12290,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent =
    *       RestoreVerificationPlanName.of("[PROJECT]", "[LOCATION]", "[RESTOREVERIFICATIONPLAN]")
@@ -10919,7 +12314,6 @@ public class BackupDRClient implements BackgroundResource {
    * @param restoreVerificationPlanAssociationId Required. The ID to use for the association, which
    *     will become the final component of the association's resource name.
    *     <p>This value should be 1-63 characters, and valid characters are /[a-z0-9_-]/.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RestoreVerificationPlanAssociation, OperationMetadata>
       createRestoreVerificationPlanAssociationAsync(
@@ -10939,6 +12333,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Creates a new RestoreVerificationPlanAssociation in a given RestoreVerificationPlan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10946,7 +12350,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateRestoreVerificationPlanAssociationRequest request =
    *       CreateRestoreVerificationPlanAssociationRequest.newBuilder()
@@ -10966,7 +12370,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RestoreVerificationPlanAssociation, OperationMetadata>
       createRestoreVerificationPlanAssociationAsync(
@@ -10976,7 +12379,17 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new RestoreVerificationPlanAssociation in a given RestoreVerificationPlan.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createRestoreVerificationPlanAssociationAsync(...)} on this
+   * client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new RestoreVerificationPlanAssociation in a given RestoreVerificationPlan.
    *
    * <p>Sample code:
    *
@@ -10985,7 +12398,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateRestoreVerificationPlanAssociationRequest request =
    *       CreateRestoreVerificationPlanAssociationRequest.newBuilder()
@@ -11018,7 +12431,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new RestoreVerificationPlanAssociation in a given RestoreVerificationPlan.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createRestoreVerificationPlanAssociationAsync(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}.
+   *
+   * <p>Creates a new RestoreVerificationPlanAssociation in a given RestoreVerificationPlan.
    *
    * <p>Sample code:
    *
@@ -11027,7 +12449,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateRestoreVerificationPlanAssociationRequest request =
    *       CreateRestoreVerificationPlanAssociationRequest.newBuilder()
@@ -11064,7 +12486,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreVerificationPlanAssociationName name =
    *       RestoreVerificationPlanAssociationName.of(
@@ -11099,7 +12521,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       RestoreVerificationPlanAssociationName.of(
@@ -11133,7 +12555,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetRestoreVerificationPlanAssociationRequest request =
    *       GetRestoreVerificationPlanAssociationRequest.newBuilder()
@@ -11157,7 +12579,15 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single RestoreVerificationPlanAssociation in a given RestoreVerificationPlan.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getRestoreVerificationPlanAssociation(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupDRSettings}.
+   *
+   * <p>Gets details of a single RestoreVerificationPlanAssociation in a given
+   * RestoreVerificationPlan.
    *
    * <p>Sample code:
    *
@@ -11166,7 +12596,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetRestoreVerificationPlanAssociationRequest request =
    *       GetRestoreVerificationPlanAssociationRequest.newBuilder()
@@ -11199,7 +12629,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreVerificationPlanName parent =
    *       RestoreVerificationPlanName.of("[PROJECT]", "[LOCATION]", "[RESTOREVERIFICATIONPLAN]");
@@ -11234,7 +12664,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent =
    *       RestoreVerificationPlanName.of("[PROJECT]", "[LOCATION]", "[RESTOREVERIFICATIONPLAN]")
@@ -11268,7 +12698,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListRestoreVerificationPlanAssociationsRequest request =
    *       ListRestoreVerificationPlanAssociationsRequest.newBuilder()
@@ -11308,7 +12738,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListRestoreVerificationPlanAssociationsRequest request =
    *       ListRestoreVerificationPlanAssociationsRequest.newBuilder()
@@ -11339,7 +12769,14 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists RestoreVerificationPlanAssociations in a given RestoreVerificationPlan.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRestoreVerificationPlanAssociations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupDRSettings}.
+   *
+   * <p>Lists RestoreVerificationPlanAssociations in a given RestoreVerificationPlan.
    *
    * <p>Sample code:
    *
@@ -11348,7 +12785,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListRestoreVerificationPlanAssociationsRequest request =
    *       ListRestoreVerificationPlanAssociationsRequest.newBuilder()
@@ -11389,6 +12826,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Deletes a single RestoreVerificationPlanAssociation in a given RestoreVerificationPlan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11396,7 +12843,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreVerificationPlanAssociationName name =
    *       RestoreVerificationPlanAssociationName.of(
@@ -11408,7 +12855,6 @@ public class BackupDRClient implements BackgroundResource {
    * @param name Required. The resource name of the RestoreVerificationPlanAssociation to delete.
    *     Format:
    *     `projects/{project}/locations/{location}/restoreVerificationPlans/{restore_verification_plan}/associations/{association}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata>
       deleteRestoreVerificationPlanAssociationAsync(
@@ -11424,6 +12870,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Deletes a single RestoreVerificationPlanAssociation in a given RestoreVerificationPlan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11431,7 +12887,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       RestoreVerificationPlanAssociationName.of(
@@ -11444,7 +12900,6 @@ public class BackupDRClient implements BackgroundResource {
    * @param name Required. The resource name of the RestoreVerificationPlanAssociation to delete.
    *     Format:
    *     `projects/{project}/locations/{location}/restoreVerificationPlans/{restore_verification_plan}/associations/{association}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata>
       deleteRestoreVerificationPlanAssociationAsync(String name) {
@@ -11457,6 +12912,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Deletes a single RestoreVerificationPlanAssociation in a given RestoreVerificationPlan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11464,7 +12929,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteRestoreVerificationPlanAssociationRequest request =
    *       DeleteRestoreVerificationPlanAssociationRequest.newBuilder()
@@ -11479,7 +12944,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata>
       deleteRestoreVerificationPlanAssociationAsync(
@@ -11489,7 +12953,17 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single RestoreVerificationPlanAssociation in a given RestoreVerificationPlan.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteRestoreVerificationPlanAssociationAsync(...)} on this
+   * client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single RestoreVerificationPlanAssociation in a given RestoreVerificationPlan.
    *
    * <p>Sample code:
    *
@@ -11498,7 +12972,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteRestoreVerificationPlanAssociationRequest request =
    *       DeleteRestoreVerificationPlanAssociationRequest.newBuilder()
@@ -11525,7 +12999,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single RestoreVerificationPlanAssociation in a given RestoreVerificationPlan.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteRestoreVerificationPlanAssociationAsync(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}.
+   *
+   * <p>Deletes a single RestoreVerificationPlanAssociation in a given RestoreVerificationPlan.
    *
    * <p>Sample code:
    *
@@ -11534,7 +13017,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteRestoreVerificationPlanAssociationRequest request =
    *       DeleteRestoreVerificationPlanAssociationRequest.newBuilder()
@@ -11560,6 +13043,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Triggers a new Restore Verification for the association in a given RestoreVerificationPlan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11567,7 +13060,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreVerificationPlanAssociationName name =
    *       RestoreVerificationPlanAssociationName.of(
@@ -11580,7 +13073,6 @@ public class BackupDRClient implements BackgroundResource {
    * @param name Required. The resource name of the RestoreVerificationPlanAssociation to trigger.
    *     Format:
    *     `projects/{project}/locations/{location}/restoreVerificationPlans/{restore_verification_plan}/associations/{association}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TriggerRestoreVerificationResponse, OperationMetadata>
       triggerRestoreVerificationAsync(@Nullable RestoreVerificationPlanAssociationName name) {
@@ -11595,6 +13087,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Triggers a new Restore Verification for the association in a given RestoreVerificationPlan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11602,7 +13104,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       RestoreVerificationPlanAssociationName.of(
@@ -11616,7 +13118,6 @@ public class BackupDRClient implements BackgroundResource {
    * @param name Required. The resource name of the RestoreVerificationPlanAssociation to trigger.
    *     Format:
    *     `projects/{project}/locations/{location}/restoreVerificationPlans/{restore_verification_plan}/associations/{association}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TriggerRestoreVerificationResponse, OperationMetadata>
       triggerRestoreVerificationAsync(String name) {
@@ -11629,6 +13130,16 @@ public class BackupDRClient implements BackgroundResource {
   /**
    * Triggers a new Restore Verification for the association in a given RestoreVerificationPlan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11636,7 +13147,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   TriggerRestoreVerificationRequest request =
    *       TriggerRestoreVerificationRequest.newBuilder()
@@ -11652,7 +13163,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TriggerRestoreVerificationResponse, OperationMetadata>
       triggerRestoreVerificationAsync(TriggerRestoreVerificationRequest request) {
@@ -11661,7 +13171,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Triggers a new Restore Verification for the association in a given RestoreVerificationPlan.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code triggerRestoreVerificationAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Triggers a new Restore Verification for the association in a given RestoreVerificationPlan.
    *
    * <p>Sample code:
    *
@@ -11670,7 +13189,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   TriggerRestoreVerificationRequest request =
    *       TriggerRestoreVerificationRequest.newBuilder()
@@ -11695,7 +13214,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Triggers a new Restore Verification for the association in a given RestoreVerificationPlan.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code triggerRestoreVerificationAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}.
+   *
+   * <p>Triggers a new Restore Verification for the association in a given RestoreVerificationPlan.
    *
    * <p>Sample code:
    *
@@ -11704,7 +13232,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   TriggerRestoreVerificationRequest request =
    *       TriggerRestoreVerificationRequest.newBuilder()
@@ -11738,7 +13266,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreVerificationPlanName name =
    *       RestoreVerificationPlanName.of("[PROJECT]", "[LOCATION]", "[RESTOREVERIFICATIONPLAN]");
@@ -11772,7 +13300,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       RestoreVerificationPlanName.of("[PROJECT]", "[LOCATION]", "[RESTOREVERIFICATIONPLAN]")
@@ -11804,7 +13332,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetRestoreVerificationPlanRequest request =
    *       GetRestoreVerificationPlanRequest.newBuilder()
@@ -11827,7 +13355,14 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single RestoreVerificationPlan. Returns the requested
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getRestoreVerificationPlan(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupDRSettings}.
+   *
+   * <p>Gets details of a single RestoreVerificationPlan. Returns the requested
    * RestoreVerificationPlan.
    *
    * <p>Sample code:
@@ -11837,7 +13372,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetRestoreVerificationPlanRequest request =
    *       GetRestoreVerificationPlanRequest.newBuilder()
@@ -11869,7 +13404,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (RestoreVerificationPlan element :
@@ -11906,7 +13441,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (RestoreVerificationPlan element :
@@ -11941,7 +13476,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListRestoreVerificationPlansRequest request =
    *       ListRestoreVerificationPlansRequest.newBuilder()
@@ -11977,7 +13512,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListRestoreVerificationPlansRequest request =
    *       ListRestoreVerificationPlansRequest.newBuilder()
@@ -12004,7 +13539,14 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists RestoreVerificationPlans in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRestoreVerificationPlans(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupDRSettings}.
+   *
+   * <p>Lists RestoreVerificationPlans in a given project and location.
    *
    * <p>Sample code:
    *
@@ -12013,7 +13555,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListRestoreVerificationPlansRequest request =
    *       ListRestoreVerificationPlansRequest.newBuilder()
@@ -12051,6 +13593,16 @@ public class BackupDRClient implements BackgroundResource {
    * RestoreVerificationPlanAssociations linked to this RestoreVerificationPlan will also be
    * deleted.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -12058,7 +13610,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreVerificationPlanName name =
    *       RestoreVerificationPlanName.of("[PROJECT]", "[LOCATION]", "[RESTOREVERIFICATIONPLAN]");
@@ -12069,7 +13621,6 @@ public class BackupDRClient implements BackgroundResource {
    * @param name Required. The resource name of the `RestoreVerificationPlan` to delete.
    *     <p>Format:
    *     `projects/{project}/locations/{location}/restoreVerificationPlans/{restoreVerificationPlan}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteRestoreVerificationPlanAsync(
       @Nullable RestoreVerificationPlanName name) {
@@ -12086,6 +13637,16 @@ public class BackupDRClient implements BackgroundResource {
    * RestoreVerificationPlanAssociations linked to this RestoreVerificationPlan will also be
    * deleted.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -12093,7 +13654,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       RestoreVerificationPlanName.of("[PROJECT]", "[LOCATION]", "[RESTOREVERIFICATIONPLAN]")
@@ -12105,7 +13666,6 @@ public class BackupDRClient implements BackgroundResource {
    * @param name Required. The resource name of the `RestoreVerificationPlan` to delete.
    *     <p>Format:
    *     `projects/{project}/locations/{location}/restoreVerificationPlans/{restoreVerificationPlan}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteRestoreVerificationPlanAsync(
       String name) {
@@ -12120,6 +13680,16 @@ public class BackupDRClient implements BackgroundResource {
    * RestoreVerificationPlanAssociations linked to this RestoreVerificationPlan will also be
    * deleted.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -12127,7 +13697,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteRestoreVerificationPlanRequest request =
    *       DeleteRestoreVerificationPlanRequest.newBuilder()
@@ -12143,7 +13713,6 @@ public class BackupDRClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteRestoreVerificationPlanAsync(
       DeleteRestoreVerificationPlanRequest request) {
@@ -12152,7 +13721,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single RestoreVerificationPlan. If the `force` flag is set to `true`, any
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteRestoreVerificationPlanAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single RestoreVerificationPlan. If the `force` flag is set to `true`, any
    * RestoreVerificationPlanAssociations linked to this RestoreVerificationPlan will also be
    * deleted.
    *
@@ -12163,7 +13741,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteRestoreVerificationPlanRequest request =
    *       DeleteRestoreVerificationPlanRequest.newBuilder()
@@ -12188,7 +13766,16 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single RestoreVerificationPlan. If the `force` flag is set to `true`, any
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteRestoreVerificationPlanAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupDRSettings}.
+   *
+   * <p>Deletes a single RestoreVerificationPlan. If the `force` flag is set to `true`, any
    * RestoreVerificationPlanAssociations linked to this RestoreVerificationPlan will also be
    * deleted.
    *
@@ -12199,7 +13786,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteRestoreVerificationPlanRequest request =
    *       DeleteRestoreVerificationPlanRequest.newBuilder()
@@ -12233,7 +13820,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -12266,7 +13853,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -12290,7 +13877,14 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupDRSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -12299,7 +13893,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -12338,7 +13932,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = backupDRClient.getLocation(request);
@@ -12354,7 +13948,13 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BackupDRSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -12363,7 +13963,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = backupDRClient.getLocationCallable().futureCall(request);
@@ -12389,7 +13989,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -12412,7 +14012,13 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BackupDRSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -12423,7 +14029,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -12455,7 +14061,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -12477,7 +14083,13 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BackupDRSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -12487,7 +14099,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -12522,7 +14134,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -12544,8 +14156,15 @@ public class BackupDRClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupDRSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
@@ -12558,7 +14177,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()

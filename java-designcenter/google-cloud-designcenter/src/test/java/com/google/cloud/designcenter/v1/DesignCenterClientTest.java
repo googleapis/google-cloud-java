@@ -4901,6 +4901,90 @@ public class DesignCenterClientTest {
   }
 
   @Test
+  public void fetchSharedTemplateRevisionAssessmentReportTest() throws Exception {
+    FetchSharedTemplateRevisionAssessmentReportResponse expectedResponse =
+        FetchSharedTemplateRevisionAssessmentReportResponse.newBuilder()
+            .setAssessmentReport(AssessmentReport.newBuilder().build())
+            .build();
+    mockDesignCenter.addResponse(expectedResponse);
+
+    SharedTemplateRevisionName name =
+        SharedTemplateRevisionName.of(
+            "[PROJECT]", "[LOCATION]", "[SPACE]", "[SHARED_TEMPLATE]", "[REVISION]");
+
+    FetchSharedTemplateRevisionAssessmentReportResponse actualResponse =
+        client.fetchSharedTemplateRevisionAssessmentReport(name);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<AbstractMessage> actualRequests = mockDesignCenter.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    FetchSharedTemplateRevisionAssessmentReportRequest actualRequest =
+        ((FetchSharedTemplateRevisionAssessmentReportRequest) actualRequests.get(0));
+
+    Assert.assertEquals(name.toString(), actualRequest.getName());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void fetchSharedTemplateRevisionAssessmentReportExceptionTest() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockDesignCenter.addException(exception);
+
+    try {
+      SharedTemplateRevisionName name =
+          SharedTemplateRevisionName.of(
+              "[PROJECT]", "[LOCATION]", "[SPACE]", "[SHARED_TEMPLATE]", "[REVISION]");
+      client.fetchSharedTemplateRevisionAssessmentReport(name);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void fetchSharedTemplateRevisionAssessmentReportTest2() throws Exception {
+    FetchSharedTemplateRevisionAssessmentReportResponse expectedResponse =
+        FetchSharedTemplateRevisionAssessmentReportResponse.newBuilder()
+            .setAssessmentReport(AssessmentReport.newBuilder().build())
+            .build();
+    mockDesignCenter.addResponse(expectedResponse);
+
+    String name = "name3373707";
+
+    FetchSharedTemplateRevisionAssessmentReportResponse actualResponse =
+        client.fetchSharedTemplateRevisionAssessmentReport(name);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<AbstractMessage> actualRequests = mockDesignCenter.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    FetchSharedTemplateRevisionAssessmentReportRequest actualRequest =
+        ((FetchSharedTemplateRevisionAssessmentReportRequest) actualRequests.get(0));
+
+    Assert.assertEquals(name, actualRequest.getName());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void fetchSharedTemplateRevisionAssessmentReportExceptionTest2() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockDesignCenter.addException(exception);
+
+    try {
+      String name = "name3373707";
+      client.fetchSharedTemplateRevisionAssessmentReport(name);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
   public void createCatalogTemplateRevisionTest() throws Exception {
     CatalogTemplateRevision expectedResponse =
         CatalogTemplateRevision.newBuilder()
@@ -5301,6 +5385,95 @@ public class DesignCenterClientTest {
     try {
       String parent = "parent-995424086";
       client.listCatalogTemplateRevisions(parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void fetchCatalogTemplateRevisionAssessmentReportTest() throws Exception {
+    FetchCatalogTemplateRevisionAssessmentReportResponse expectedResponse =
+        FetchCatalogTemplateRevisionAssessmentReportResponse.newBuilder()
+            .setAssessmentReport(AssessmentReport.newBuilder().build())
+            .build();
+    mockDesignCenter.addResponse(expectedResponse);
+
+    CatalogTemplateRevisionName name =
+        CatalogTemplateRevisionName.of(
+            "[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]", "[CATALOG_TEMPLATE]", "[REVISION]");
+
+    FetchCatalogTemplateRevisionAssessmentReportResponse actualResponse =
+        client.fetchCatalogTemplateRevisionAssessmentReport(name);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<AbstractMessage> actualRequests = mockDesignCenter.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    FetchCatalogTemplateRevisionAssessmentReportRequest actualRequest =
+        ((FetchCatalogTemplateRevisionAssessmentReportRequest) actualRequests.get(0));
+
+    Assert.assertEquals(name.toString(), actualRequest.getName());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void fetchCatalogTemplateRevisionAssessmentReportExceptionTest() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockDesignCenter.addException(exception);
+
+    try {
+      CatalogTemplateRevisionName name =
+          CatalogTemplateRevisionName.of(
+              "[PROJECT]",
+              "[LOCATION]",
+              "[SPACE]",
+              "[CATALOG]",
+              "[CATALOG_TEMPLATE]",
+              "[REVISION]");
+      client.fetchCatalogTemplateRevisionAssessmentReport(name);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void fetchCatalogTemplateRevisionAssessmentReportTest2() throws Exception {
+    FetchCatalogTemplateRevisionAssessmentReportResponse expectedResponse =
+        FetchCatalogTemplateRevisionAssessmentReportResponse.newBuilder()
+            .setAssessmentReport(AssessmentReport.newBuilder().build())
+            .build();
+    mockDesignCenter.addResponse(expectedResponse);
+
+    String name = "name3373707";
+
+    FetchCatalogTemplateRevisionAssessmentReportResponse actualResponse =
+        client.fetchCatalogTemplateRevisionAssessmentReport(name);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<AbstractMessage> actualRequests = mockDesignCenter.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    FetchCatalogTemplateRevisionAssessmentReportRequest actualRequest =
+        ((FetchCatalogTemplateRevisionAssessmentReportRequest) actualRequests.get(0));
+
+    Assert.assertEquals(name, actualRequest.getName());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void fetchCatalogTemplateRevisionAssessmentReportExceptionTest2() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockDesignCenter.addException(exception);
+
+    try {
+      String name = "name3373707";
+      client.fetchCatalogTemplateRevisionAssessmentReport(name);
       Assert.fail("No exception raised");
     } catch (InvalidArgumentException e) {
       // Expected exception.

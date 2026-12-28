@@ -22,8 +22,10 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.google.api.client.http.GenericUrl;
 import com.google.api.client.http.HttpRequest;
 import com.google.api.client.http.HttpRequestInitializer;
+import com.google.api.client.http.HttpResponseException;
 import com.google.api.client.http.HttpTransport;
 import com.google.api.client.http.LowLevelHttpRequest;
 import com.google.api.client.http.LowLevelHttpResponse;
@@ -51,12 +53,19 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Set;
 import java.util.regex.Pattern;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestFactory;
 
 class HttpTransportOptionsTest {
   private static final HttpTransport MOCK_HTTP_TRANSPORT =
@@ -382,5 +391,50 @@ class HttpTransportOptionsTest {
     }
     assertEquals(DEFAULT_OPTIONS, deserialized);
     assertTrue(deserialized.getHttpTransportFactory() instanceof DefaultHttpTransportFactory);
+  }
+
+  @TestFactory
+  Stream<DynamicTest> testHttpRequestInitializer_disablesRedirects() {
+    TestServiceOptions testServiceOptions =
+        generateTestServiceOptions(
+            Credentials.GOOGLE_DEFAULT_UNIVERSE, NoCredentials.getInstance());
+    HttpRequestInitializer initializer =
+        DEFAULT_OPTIONS.getHttpRequestInitializer(testServiceOptions);
+    String originUrl = "https://origin.example/v1/resource";
+    return IntStream.of(301, 302, 303, 307, 308)
+        .mapToObj(
+            statusCode ->
+                DynamicTest.dynamicTest(
+                    "status " + statusCode,
+                    () -> {
+                      List<String> requestedUrls = new ArrayList<>();
+                      HttpTransport transport =
+                          new MockHttpTransport() {
+                            @Override
+                            public LowLevelHttpRequest buildRequest(String method, String url) {
+                              requestedUrls.add(url);
+                              return new MockLowLevelHttpRequest(url) {
+                                @Override
+                                public LowLevelHttpResponse execute() {
+                                  MockLowLevelHttpResponse response =
+                                      new MockLowLevelHttpResponse();
+                                  response.setStatusCode(statusCode);
+                                  response.addHeader(
+                                      "Location", "https://target.example/redirected");
+                                  return response;
+                                }
+                              };
+                            }
+                          };
+
+                      HttpRequest request =
+                          transport
+                              .createRequestFactory(initializer)
+                              .buildGetRequest(new GenericUrl(originUrl));
+                      HttpResponseException thrown =
+                          assertThrows(HttpResponseException.class, request::execute);
+                      assertEquals(statusCode, thrown.getStatusCode());
+                      assertEquals(Collections.singletonList(originUrl), requestedUrls);
+                    }));
   }
 }

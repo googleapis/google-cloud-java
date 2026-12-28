@@ -55,7 +55,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (TagHoldsClient tagHoldsClient = TagHoldsClient.create()) {
  *   TagValueName parent = TagValueName.of("[TAG_VALUE]");
  *   TagHold tagHold = TagHold.newBuilder().build();
@@ -81,7 +81,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createTagHoldAsync(CreateTagHoldRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createTagHoldAsync(TagValueName parent, TagHold tagHold)
  *           <li><p> createTagHoldAsync(String parent, TagHold tagHold)
@@ -101,7 +101,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteTagHoldAsync(DeleteTagHoldRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteTagHoldAsync(TagHoldName name)
  *           <li><p> deleteTagHoldAsync(String name)
@@ -138,8 +138,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of TagHoldsSettings to create().
  * For example:
@@ -151,12 +152,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * TagHoldsSettings tagHoldsSettings =
  *     TagHoldsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * TagHoldsClient tagHoldsClient = TagHoldsClient.create(tagHoldsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * tagHoldsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -166,10 +170,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * TagHoldsSettings tagHoldsSettings =
  *     TagHoldsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * TagHoldsClient tagHoldsClient = TagHoldsClient.create(tagHoldsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * tagHoldsClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -180,9 +187,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * TagHoldsSettings tagHoldsSettings = TagHoldsSettings.newHttpJsonBuilder().build();
  * TagHoldsClient tagHoldsClient = TagHoldsClient.create(tagHoldsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * tagHoldsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -266,6 +275,16 @@ public class TagHoldsClient implements BackgroundResource {
    * Creates a TagHold. Returns ALREADY_EXISTS if a TagHold with the same resource and origin exists
    * under the same TagValue.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -273,7 +292,7 @@ public class TagHoldsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagHoldsClient tagHoldsClient = TagHoldsClient.create()) {
    *   TagValueName parent = TagValueName.of("[TAG_VALUE]");
    *   TagHold tagHold = TagHold.newBuilder().build();
@@ -284,7 +303,6 @@ public class TagHoldsClient implements BackgroundResource {
    * @param parent Required. The resource name of the TagHold's parent TagValue. Must be of the
    *     form: `tagValues/{tag-value-id}`.
    * @param tagHold Required. The TagHold to be created.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TagHold, CreateTagHoldMetadata> createTagHoldAsync(
       @Nullable TagValueName parent, TagHold tagHold) {
@@ -301,6 +319,16 @@ public class TagHoldsClient implements BackgroundResource {
    * Creates a TagHold. Returns ALREADY_EXISTS if a TagHold with the same resource and origin exists
    * under the same TagValue.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -308,7 +336,7 @@ public class TagHoldsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagHoldsClient tagHoldsClient = TagHoldsClient.create()) {
    *   String parent = TagValueName.of("[TAG_VALUE]").toString();
    *   TagHold tagHold = TagHold.newBuilder().build();
@@ -319,7 +347,6 @@ public class TagHoldsClient implements BackgroundResource {
    * @param parent Required. The resource name of the TagHold's parent TagValue. Must be of the
    *     form: `tagValues/{tag-value-id}`.
    * @param tagHold Required. The TagHold to be created.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TagHold, CreateTagHoldMetadata> createTagHoldAsync(
       String parent, TagHold tagHold) {
@@ -333,6 +360,16 @@ public class TagHoldsClient implements BackgroundResource {
    * Creates a TagHold. Returns ALREADY_EXISTS if a TagHold with the same resource and origin exists
    * under the same TagValue.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -340,7 +377,7 @@ public class TagHoldsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagHoldsClient tagHoldsClient = TagHoldsClient.create()) {
    *   CreateTagHoldRequest request =
    *       CreateTagHoldRequest.newBuilder()
@@ -353,7 +390,6 @@ public class TagHoldsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TagHold, CreateTagHoldMetadata> createTagHoldAsync(
       CreateTagHoldRequest request) {
@@ -362,8 +398,17 @@ public class TagHoldsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a TagHold. Returns ALREADY_EXISTS if a TagHold with the same resource and origin exists
-   * under the same TagValue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createTagHoldAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TagHoldsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a TagHold. Returns ALREADY_EXISTS if a TagHold with the same resource and origin
+   * exists under the same TagValue.
    *
    * <p>Sample code:
    *
@@ -372,7 +417,7 @@ public class TagHoldsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagHoldsClient tagHoldsClient = TagHoldsClient.create()) {
    *   CreateTagHoldRequest request =
    *       CreateTagHoldRequest.newBuilder()
@@ -394,8 +439,16 @@ public class TagHoldsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a TagHold. Returns ALREADY_EXISTS if a TagHold with the same resource and origin exists
-   * under the same TagValue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createTagHoldAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TagHoldsSettings}.
+   *
+   * <p>Creates a TagHold. Returns ALREADY_EXISTS if a TagHold with the same resource and origin
+   * exists under the same TagValue.
    *
    * <p>Sample code:
    *
@@ -404,7 +457,7 @@ public class TagHoldsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagHoldsClient tagHoldsClient = TagHoldsClient.create()) {
    *   CreateTagHoldRequest request =
    *       CreateTagHoldRequest.newBuilder()
@@ -426,6 +479,16 @@ public class TagHoldsClient implements BackgroundResource {
   /**
    * Deletes a TagHold.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -433,7 +496,7 @@ public class TagHoldsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagHoldsClient tagHoldsClient = TagHoldsClient.create()) {
    *   TagHoldName name = TagHoldName.of("[TAG_VALUE]", "[TAG_HOLD]");
    *   tagHoldsClient.deleteTagHoldAsync(name).get();
@@ -442,7 +505,6 @@ public class TagHoldsClient implements BackgroundResource {
    *
    * @param name Required. The resource name of the TagHold to delete. Must be of the form:
    *     `tagValues/{tag-value-id}/tagHolds/{tag-hold-id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteTagHoldMetadata> deleteTagHoldAsync(
       @Nullable TagHoldName name) {
@@ -455,6 +517,16 @@ public class TagHoldsClient implements BackgroundResource {
   /**
    * Deletes a TagHold.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -462,7 +534,7 @@ public class TagHoldsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagHoldsClient tagHoldsClient = TagHoldsClient.create()) {
    *   String name = TagHoldName.of("[TAG_VALUE]", "[TAG_HOLD]").toString();
    *   tagHoldsClient.deleteTagHoldAsync(name).get();
@@ -471,7 +543,6 @@ public class TagHoldsClient implements BackgroundResource {
    *
    * @param name Required. The resource name of the TagHold to delete. Must be of the form:
    *     `tagValues/{tag-value-id}/tagHolds/{tag-hold-id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteTagHoldMetadata> deleteTagHoldAsync(String name) {
     DeleteTagHoldRequest request = DeleteTagHoldRequest.newBuilder().setName(name).build();
@@ -482,6 +553,16 @@ public class TagHoldsClient implements BackgroundResource {
   /**
    * Deletes a TagHold.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -489,7 +570,7 @@ public class TagHoldsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagHoldsClient tagHoldsClient = TagHoldsClient.create()) {
    *   DeleteTagHoldRequest request =
    *       DeleteTagHoldRequest.newBuilder()
@@ -501,7 +582,6 @@ public class TagHoldsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteTagHoldMetadata> deleteTagHoldAsync(
       DeleteTagHoldRequest request) {
@@ -510,7 +590,16 @@ public class TagHoldsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a TagHold.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteTagHoldAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TagHoldsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a TagHold.
    *
    * <p>Sample code:
    *
@@ -519,7 +608,7 @@ public class TagHoldsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagHoldsClient tagHoldsClient = TagHoldsClient.create()) {
    *   DeleteTagHoldRequest request =
    *       DeleteTagHoldRequest.newBuilder()
@@ -540,7 +629,15 @@ public class TagHoldsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a TagHold.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteTagHoldAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TagHoldsSettings}.
+   *
+   * <p>Deletes a TagHold.
    *
    * <p>Sample code:
    *
@@ -549,7 +646,7 @@ public class TagHoldsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagHoldsClient tagHoldsClient = TagHoldsClient.create()) {
    *   DeleteTagHoldRequest request =
    *       DeleteTagHoldRequest.newBuilder()
@@ -577,7 +674,7 @@ public class TagHoldsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagHoldsClient tagHoldsClient = TagHoldsClient.create()) {
    *   TagValueName parent = TagValueName.of("[TAG_VALUE]");
    *   for (TagHold element : tagHoldsClient.listTagHolds(parent).iterateAll()) {
@@ -609,7 +706,7 @@ public class TagHoldsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagHoldsClient tagHoldsClient = TagHoldsClient.create()) {
    *   String parent = TagValueName.of("[TAG_VALUE]").toString();
    *   for (TagHold element : tagHoldsClient.listTagHolds(parent).iterateAll()) {
@@ -638,7 +735,7 @@ public class TagHoldsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagHoldsClient tagHoldsClient = TagHoldsClient.create()) {
    *   ListTagHoldsRequest request =
    *       ListTagHoldsRequest.newBuilder()
@@ -671,7 +768,7 @@ public class TagHoldsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagHoldsClient tagHoldsClient = TagHoldsClient.create()) {
    *   ListTagHoldsRequest request =
    *       ListTagHoldsRequest.newBuilder()
@@ -695,7 +792,14 @@ public class TagHoldsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists TagHolds under a TagValue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTagHolds(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TagHoldsSettings}.
+   *
+   * <p>Lists TagHolds under a TagValue.
    *
    * <p>Sample code:
    *
@@ -704,7 +808,7 @@ public class TagHoldsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagHoldsClient tagHoldsClient = TagHoldsClient.create()) {
    *   ListTagHoldsRequest request =
    *       ListTagHoldsRequest.newBuilder()

@@ -59,7 +59,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (OrgPolicyViolationsPreviewServiceClient orgPolicyViolationsPreviewServiceClient =
  *     OrgPolicyViolationsPreviewServiceClient.create()) {
  *   OrgPolicyViolationsPreviewName name =
@@ -128,7 +128,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createOrgPolicyViolationsPreviewAsync(CreateOrgPolicyViolationsPreviewRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createOrgPolicyViolationsPreviewAsync(OrganizationLocationName parent, OrgPolicyViolationsPreview orgPolicyViolationsPreview, String orgPolicyViolationsPreviewId)
  *           <li><p> createOrgPolicyViolationsPreviewAsync(String parent, OrgPolicyViolationsPreview orgPolicyViolationsPreview, String orgPolicyViolationsPreviewId)
@@ -165,8 +165,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * OrgPolicyViolationsPreviewServiceSettings to create(). For example:
@@ -178,13 +179,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * OrgPolicyViolationsPreviewServiceSettings orgPolicyViolationsPreviewServiceSettings =
  *     OrgPolicyViolationsPreviewServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * OrgPolicyViolationsPreviewServiceClient orgPolicyViolationsPreviewServiceClient =
  *     OrgPolicyViolationsPreviewServiceClient.create(orgPolicyViolationsPreviewServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * orgPolicyViolationsPreviewServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -194,11 +198,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * OrgPolicyViolationsPreviewServiceSettings orgPolicyViolationsPreviewServiceSettings =
  *     OrgPolicyViolationsPreviewServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * OrgPolicyViolationsPreviewServiceClient orgPolicyViolationsPreviewServiceClient =
  *     OrgPolicyViolationsPreviewServiceClient.create(orgPolicyViolationsPreviewServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * orgPolicyViolationsPreviewServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -209,11 +216,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * OrgPolicyViolationsPreviewServiceSettings orgPolicyViolationsPreviewServiceSettings =
  *     OrgPolicyViolationsPreviewServiceSettings.newHttpJsonBuilder().build();
  * OrgPolicyViolationsPreviewServiceClient orgPolicyViolationsPreviewServiceClient =
  *     OrgPolicyViolationsPreviewServiceClient.create(orgPolicyViolationsPreviewServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * orgPolicyViolationsPreviewServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -314,7 +323,7 @@ public class OrgPolicyViolationsPreviewServiceClient implements BackgroundResour
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyViolationsPreviewServiceClient orgPolicyViolationsPreviewServiceClient =
    *     OrgPolicyViolationsPreviewServiceClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -356,7 +365,7 @@ public class OrgPolicyViolationsPreviewServiceClient implements BackgroundResour
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyViolationsPreviewServiceClient orgPolicyViolationsPreviewServiceClient =
    *     OrgPolicyViolationsPreviewServiceClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
@@ -396,7 +405,7 @@ public class OrgPolicyViolationsPreviewServiceClient implements BackgroundResour
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyViolationsPreviewServiceClient orgPolicyViolationsPreviewServiceClient =
    *     OrgPolicyViolationsPreviewServiceClient.create()) {
    *   ListOrgPolicyViolationsPreviewsRequest request =
@@ -437,7 +446,7 @@ public class OrgPolicyViolationsPreviewServiceClient implements BackgroundResour
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyViolationsPreviewServiceClient orgPolicyViolationsPreviewServiceClient =
    *     OrgPolicyViolationsPreviewServiceClient.create()) {
    *   ListOrgPolicyViolationsPreviewsRequest request =
@@ -465,7 +474,14 @@ public class OrgPolicyViolationsPreviewServiceClient implements BackgroundResour
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * ListOrgPolicyViolationsPreviews lists each
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listOrgPolicyViolationsPreviews(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrgPolicyViolationsPreviewServiceSettings}.
+   *
+   * <p>ListOrgPolicyViolationsPreviews lists each
    * [OrgPolicyViolationsPreview][google.cloud.policysimulator.v1.OrgPolicyViolationsPreview] in an
    * organization. Each
    * [OrgPolicyViolationsPreview][google.cloud.policysimulator.v1.OrgPolicyViolationsPreview] is
@@ -478,7 +494,7 @@ public class OrgPolicyViolationsPreviewServiceClient implements BackgroundResour
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyViolationsPreviewServiceClient orgPolicyViolationsPreviewServiceClient =
    *     OrgPolicyViolationsPreviewServiceClient.create()) {
    *   ListOrgPolicyViolationsPreviewsRequest request =
@@ -525,7 +541,7 @@ public class OrgPolicyViolationsPreviewServiceClient implements BackgroundResour
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyViolationsPreviewServiceClient orgPolicyViolationsPreviewServiceClient =
    *     OrgPolicyViolationsPreviewServiceClient.create()) {
    *   OrgPolicyViolationsPreviewName name =
@@ -562,7 +578,7 @@ public class OrgPolicyViolationsPreviewServiceClient implements BackgroundResour
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyViolationsPreviewServiceClient orgPolicyViolationsPreviewServiceClient =
    *     OrgPolicyViolationsPreviewServiceClient.create()) {
    *   String name =
@@ -597,7 +613,7 @@ public class OrgPolicyViolationsPreviewServiceClient implements BackgroundResour
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyViolationsPreviewServiceClient orgPolicyViolationsPreviewServiceClient =
    *     OrgPolicyViolationsPreviewServiceClient.create()) {
    *   GetOrgPolicyViolationsPreviewRequest request =
@@ -622,7 +638,14 @@ public class OrgPolicyViolationsPreviewServiceClient implements BackgroundResour
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * GetOrgPolicyViolationsPreview gets the specified
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getOrgPolicyViolationsPreview(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrgPolicyViolationsPreviewServiceSettings}.
+   *
+   * <p>GetOrgPolicyViolationsPreview gets the specified
    * [OrgPolicyViolationsPreview][google.cloud.policysimulator.v1.OrgPolicyViolationsPreview]. Each
    * [OrgPolicyViolationsPreview][google.cloud.policysimulator.v1.OrgPolicyViolationsPreview] is
    * available for at least 7 days.
@@ -634,7 +657,7 @@ public class OrgPolicyViolationsPreviewServiceClient implements BackgroundResour
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyViolationsPreviewServiceClient orgPolicyViolationsPreviewServiceClient =
    *     OrgPolicyViolationsPreviewServiceClient.create()) {
    *   GetOrgPolicyViolationsPreviewRequest request =
@@ -666,6 +689,16 @@ public class OrgPolicyViolationsPreviewServiceClient implements BackgroundResour
    * changes to OrgPolicy are specified by this `OrgPolicyOverlay`. The resources to scan are
    * inferred from these specified changes.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -673,7 +706,7 @@ public class OrgPolicyViolationsPreviewServiceClient implements BackgroundResour
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyViolationsPreviewServiceClient orgPolicyViolationsPreviewServiceClient =
    *     OrgPolicyViolationsPreviewServiceClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -698,7 +731,6 @@ public class OrgPolicyViolationsPreviewServiceClient implements BackgroundResour
    * @param orgPolicyViolationsPreviewId Optional. An optional user-specified ID for the
    *     [OrgPolicyViolationsPreview][google.cloud.policysimulator.v1.OrgPolicyViolationsPreview].
    *     If not provided, a random ID will be generated.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           OrgPolicyViolationsPreview, CreateOrgPolicyViolationsPreviewOperationMetadata>
@@ -723,6 +755,16 @@ public class OrgPolicyViolationsPreviewServiceClient implements BackgroundResour
    * changes to OrgPolicy are specified by this `OrgPolicyOverlay`. The resources to scan are
    * inferred from these specified changes.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -730,7 +772,7 @@ public class OrgPolicyViolationsPreviewServiceClient implements BackgroundResour
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyViolationsPreviewServiceClient orgPolicyViolationsPreviewServiceClient =
    *     OrgPolicyViolationsPreviewServiceClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
@@ -755,7 +797,6 @@ public class OrgPolicyViolationsPreviewServiceClient implements BackgroundResour
    * @param orgPolicyViolationsPreviewId Optional. An optional user-specified ID for the
    *     [OrgPolicyViolationsPreview][google.cloud.policysimulator.v1.OrgPolicyViolationsPreview].
    *     If not provided, a random ID will be generated.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           OrgPolicyViolationsPreview, CreateOrgPolicyViolationsPreviewOperationMetadata>
@@ -780,6 +821,16 @@ public class OrgPolicyViolationsPreviewServiceClient implements BackgroundResour
    * changes to OrgPolicy are specified by this `OrgPolicyOverlay`. The resources to scan are
    * inferred from these specified changes.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -787,7 +838,7 @@ public class OrgPolicyViolationsPreviewServiceClient implements BackgroundResour
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyViolationsPreviewServiceClient orgPolicyViolationsPreviewServiceClient =
    *     OrgPolicyViolationsPreviewServiceClient.create()) {
    *   CreateOrgPolicyViolationsPreviewRequest request =
@@ -804,7 +855,6 @@ public class OrgPolicyViolationsPreviewServiceClient implements BackgroundResour
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           OrgPolicyViolationsPreview, CreateOrgPolicyViolationsPreviewOperationMetadata>
@@ -814,7 +864,17 @@ public class OrgPolicyViolationsPreviewServiceClient implements BackgroundResour
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * CreateOrgPolicyViolationsPreview creates an
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createOrgPolicyViolationsPreviewAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrgPolicyViolationsPreviewServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>CreateOrgPolicyViolationsPreview creates an
    * [OrgPolicyViolationsPreview][google.cloud.policysimulator.v1.OrgPolicyViolationsPreview] for
    * the proposed changes in the provided [OrgPolicyViolationsPreview.OrgPolicyOverlay][]. The
    * changes to OrgPolicy are specified by this `OrgPolicyOverlay`. The resources to scan are
@@ -827,7 +887,7 @@ public class OrgPolicyViolationsPreviewServiceClient implements BackgroundResour
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyViolationsPreviewServiceClient orgPolicyViolationsPreviewServiceClient =
    *     OrgPolicyViolationsPreviewServiceClient.create()) {
    *   CreateOrgPolicyViolationsPreviewRequest request =
@@ -856,7 +916,16 @@ public class OrgPolicyViolationsPreviewServiceClient implements BackgroundResour
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * CreateOrgPolicyViolationsPreview creates an
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createOrgPolicyViolationsPreviewAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrgPolicyViolationsPreviewServiceSettings}.
+   *
+   * <p>CreateOrgPolicyViolationsPreview creates an
    * [OrgPolicyViolationsPreview][google.cloud.policysimulator.v1.OrgPolicyViolationsPreview] for
    * the proposed changes in the provided [OrgPolicyViolationsPreview.OrgPolicyOverlay][]. The
    * changes to OrgPolicy are specified by this `OrgPolicyOverlay`. The resources to scan are
@@ -869,7 +938,7 @@ public class OrgPolicyViolationsPreviewServiceClient implements BackgroundResour
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyViolationsPreviewServiceClient orgPolicyViolationsPreviewServiceClient =
    *     OrgPolicyViolationsPreviewServiceClient.create()) {
    *   CreateOrgPolicyViolationsPreviewRequest request =
@@ -904,7 +973,7 @@ public class OrgPolicyViolationsPreviewServiceClient implements BackgroundResour
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyViolationsPreviewServiceClient orgPolicyViolationsPreviewServiceClient =
    *     OrgPolicyViolationsPreviewServiceClient.create()) {
    *   OrgPolicyViolationsPreviewName parent =
@@ -942,7 +1011,7 @@ public class OrgPolicyViolationsPreviewServiceClient implements BackgroundResour
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyViolationsPreviewServiceClient orgPolicyViolationsPreviewServiceClient =
    *     OrgPolicyViolationsPreviewServiceClient.create()) {
    *   String parent =
@@ -978,7 +1047,7 @@ public class OrgPolicyViolationsPreviewServiceClient implements BackgroundResour
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyViolationsPreviewServiceClient orgPolicyViolationsPreviewServiceClient =
    *     OrgPolicyViolationsPreviewServiceClient.create()) {
    *   ListOrgPolicyViolationsRequest request =
@@ -1017,7 +1086,7 @@ public class OrgPolicyViolationsPreviewServiceClient implements BackgroundResour
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyViolationsPreviewServiceClient orgPolicyViolationsPreviewServiceClient =
    *     OrgPolicyViolationsPreviewServiceClient.create()) {
    *   ListOrgPolicyViolationsRequest request =
@@ -1047,7 +1116,14 @@ public class OrgPolicyViolationsPreviewServiceClient implements BackgroundResour
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * ListOrgPolicyViolations lists the [OrgPolicyViolations][] that are present in an
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listOrgPolicyViolations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrgPolicyViolationsPreviewServiceSettings}.
+   *
+   * <p>ListOrgPolicyViolations lists the [OrgPolicyViolations][] that are present in an
    * [OrgPolicyViolationsPreview][google.cloud.policysimulator.v1.OrgPolicyViolationsPreview].
    *
    * <p>Sample code:
@@ -1057,7 +1133,7 @@ public class OrgPolicyViolationsPreviewServiceClient implements BackgroundResour
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrgPolicyViolationsPreviewServiceClient orgPolicyViolationsPreviewServiceClient =
    *     OrgPolicyViolationsPreviewServiceClient.create()) {
    *   ListOrgPolicyViolationsRequest request =

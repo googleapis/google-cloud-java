@@ -52,7 +52,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
  *   GetServiceRequest request = GetServiceRequest.newBuilder().setName("name3373707").build();
  *   Service response = serviceUsageClient.getService(request);
@@ -360,8 +360,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ServiceUsageSettings to
  * create(). For example:
@@ -373,12 +374,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ServiceUsageSettings serviceUsageSettings =
  *     ServiceUsageSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ServiceUsageClient serviceUsageClient = ServiceUsageClient.create(serviceUsageSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * serviceUsageClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -388,10 +392,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ServiceUsageSettings serviceUsageSettings =
  *     ServiceUsageSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ServiceUsageClient serviceUsageClient = ServiceUsageClient.create(serviceUsageSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * serviceUsageClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -402,9 +409,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ServiceUsageSettings serviceUsageSettings = ServiceUsageSettings.newHttpJsonBuilder().build();
  * ServiceUsageClient serviceUsageClient = ServiceUsageClient.create(serviceUsageSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * serviceUsageClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -491,6 +500,16 @@ public class ServiceUsageClient implements BackgroundResource {
    *
    * <p>Operation response type: `google.protobuf.Empty`
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -498,7 +517,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   EnableServiceRequest request =
    *       EnableServiceRequest.newBuilder().setName("name3373707").build();
@@ -507,7 +526,6 @@ public class ServiceUsageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -518,7 +536,16 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables a service so that it can be used with a project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code enableServiceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceUsageSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Enables a service so that it can be used with a project.
    *
    * <p>Operation response type: `google.protobuf.Empty`
    *
@@ -529,7 +556,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   EnableServiceRequest request =
    *       EnableServiceRequest.newBuilder().setName("name3373707").build();
@@ -550,7 +577,15 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables a service so that it can be used with a project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code enableServiceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceUsageSettings}.
+   *
+   * <p>Enables a service so that it can be used with a project.
    *
    * <p>Operation response type: `google.protobuf.Empty`
    *
@@ -561,7 +596,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   EnableServiceRequest request =
    *       EnableServiceRequest.newBuilder().setName("name3373707").build();
@@ -589,6 +624,16 @@ public class ServiceUsageClient implements BackgroundResource {
    *
    * <p>Operation response type: `google.protobuf.Empty`
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -596,7 +641,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   DisableServiceRequest request =
    *       DisableServiceRequest.newBuilder().setName("name3373707").build();
@@ -605,7 +650,6 @@ public class ServiceUsageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -616,7 +660,16 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disables a service so that it can no longer be used with a project. This prevents unintended
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code disableServiceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceUsageSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Disables a service so that it can no longer be used with a project. This prevents unintended
    * usage that may cause unexpected billing charges or security leaks.
    *
    * <p>It is not valid to call the disable method on a service that is not currently enabled.
@@ -632,7 +685,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   DisableServiceRequest request =
    *       DisableServiceRequest.newBuilder().setName("name3373707").build();
@@ -653,7 +706,15 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disables a service so that it can no longer be used with a project. This prevents unintended
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code disableServiceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceUsageSettings}.
+   *
+   * <p>Disables a service so that it can no longer be used with a project. This prevents unintended
    * usage that may cause unexpected billing charges or security leaks.
    *
    * <p>It is not valid to call the disable method on a service that is not currently enabled.
@@ -669,7 +730,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   DisableServiceRequest request =
    *       DisableServiceRequest.newBuilder().setName("name3373707").build();
@@ -697,7 +758,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   GetServiceRequest request = GetServiceRequest.newBuilder().setName("name3373707").build();
    *   Service response = serviceUsageClient.getService(request);
@@ -715,7 +776,13 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the service configuration and enabled state for a given service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getService(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ServiceUsageSettings}.
+   *
+   * <p>Returns the service configuration and enabled state for a given service.
    *
    * <p>Sample code:
    *
@@ -724,7 +791,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   GetServiceRequest request = GetServiceRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Service> future = serviceUsageClient.getServiceCallable().futureCall(request);
@@ -755,7 +822,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   ListServicesRequest request =
    *       ListServicesRequest.newBuilder()
@@ -794,7 +861,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   ListServicesRequest request =
    *       ListServicesRequest.newBuilder()
@@ -822,11 +889,18 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all services available to the specified project, and the current state of those services
-   * with respect to the project. The list includes all public services, all services for which the
-   * calling user has the `servicemanagement.services.bind` permission, and all services that have
-   * already been enabled on the project. The list can be filtered to only include services in a
-   * specific state, for example to only include services enabled on the project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listServices(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ServiceUsageSettings}.
+   *
+   * <p>Lists all services available to the specified project, and the current state of those
+   * services with respect to the project. The list includes all public services, all services for
+   * which the calling user has the `servicemanagement.services.bind` permission, and all services
+   * that have already been enabled on the project. The list can be filtered to only include
+   * services in a specific state, for example to only include services enabled on the project.
    *
    * <p>Sample code:
    *
@@ -835,7 +909,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   ListServicesRequest request =
    *       ListServicesRequest.newBuilder()
@@ -873,6 +947,16 @@ public class ServiceUsageClient implements BackgroundResource {
    *
    * <p>Operation response type: `google.protobuf.Empty`
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -880,7 +964,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   BatchEnableServicesRequest request =
    *       BatchEnableServicesRequest.newBuilder()
@@ -892,7 +976,6 @@ public class ServiceUsageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -903,8 +986,17 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables multiple services on a project. The operation is atomic: if enabling any service fails,
-   * then the entire batch fails, and no state changes occur.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code batchEnableServicesAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceUsageSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Enables multiple services on a project. The operation is atomic: if enabling any service
+   * fails, then the entire batch fails, and no state changes occur.
    *
    * <p>Operation response type: `google.protobuf.Empty`
    *
@@ -915,7 +1007,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   BatchEnableServicesRequest request =
    *       BatchEnableServicesRequest.newBuilder()
@@ -939,8 +1031,16 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables multiple services on a project. The operation is atomic: if enabling any service fails,
-   * then the entire batch fails, and no state changes occur.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code batchEnableServicesAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceUsageSettings}.
+   *
+   * <p>Enables multiple services on a project. The operation is atomic: if enabling any service
+   * fails, then the entire batch fails, and no state changes occur.
    *
    * <p>Operation response type: `google.protobuf.Empty`
    *
@@ -951,7 +1051,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   BatchEnableServicesRequest request =
    *       BatchEnableServicesRequest.newBuilder()
@@ -986,7 +1086,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   ListConsumerQuotaMetricsRequest request =
    *       ListConsumerQuotaMetricsRequest.newBuilder()
@@ -1024,7 +1124,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   ListConsumerQuotaMetricsRequest request =
    *       ListConsumerQuotaMetricsRequest.newBuilder()
@@ -1049,7 +1149,14 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a summary of all quota information visible to the service consumer, organized by
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listConsumerQuotaMetrics(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ServiceUsageSettings}.
+   *
+   * <p>Retrieves a summary of all quota information visible to the service consumer, organized by
    * service metric. Each metric includes information about all of its defined limits. Each limit
    * includes the limit configuration (quota unit, preciseness, default value), the current
    * effective limit value, and all of the overrides applied to the limit.
@@ -1061,7 +1168,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   ListConsumerQuotaMetricsRequest request =
    *       ListConsumerQuotaMetricsRequest.newBuilder()
@@ -1102,7 +1209,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   GetConsumerQuotaMetricRequest request =
    *       GetConsumerQuotaMetricRequest.newBuilder()
@@ -1122,7 +1229,14 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a summary of quota information for a specific quota metric
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getConsumerQuotaMetric(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ServiceUsageSettings}.
+   *
+   * <p>Retrieves a summary of quota information for a specific quota metric
    *
    * <p>Sample code:
    *
@@ -1131,7 +1245,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   GetConsumerQuotaMetricRequest request =
    *       GetConsumerQuotaMetricRequest.newBuilder()
@@ -1161,7 +1275,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   GetConsumerQuotaLimitRequest request =
    *       GetConsumerQuotaLimitRequest.newBuilder()
@@ -1181,7 +1295,14 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a summary of quota information for a specific quota limit.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getConsumerQuotaLimit(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ServiceUsageSettings}.
+   *
+   * <p>Retrieves a summary of quota information for a specific quota limit.
    *
    * <p>Sample code:
    *
@@ -1190,7 +1311,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   GetConsumerQuotaLimitRequest request =
    *       GetConsumerQuotaLimitRequest.newBuilder()
@@ -1216,6 +1337,16 @@ public class ServiceUsageClient implements BackgroundResource {
    * limit the amount of quota the consumer can use out of the total quota pool allocated to all
    * children of the folder or organization.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1223,7 +1354,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   CreateAdminOverrideRequest request =
    *       CreateAdminOverrideRequest.newBuilder()
@@ -1237,7 +1368,6 @@ public class ServiceUsageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<QuotaOverride, OperationMetadata> createAdminOverrideAsync(
       CreateAdminOverrideRequest request) {
@@ -1246,10 +1376,19 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an admin override. An admin override is applied by an administrator of a parent folder
-   * or parent organization of the consumer receiving the override. An admin override is intended to
-   * limit the amount of quota the consumer can use out of the total quota pool allocated to all
-   * children of the folder or organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createAdminOverrideAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceUsageSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates an admin override. An admin override is applied by an administrator of a parent
+   * folder or parent organization of the consumer receiving the override. An admin override is
+   * intended to limit the amount of quota the consumer can use out of the total quota pool
+   * allocated to all children of the folder or organization.
    *
    * <p>Sample code:
    *
@@ -1258,7 +1397,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   CreateAdminOverrideRequest request =
    *       CreateAdminOverrideRequest.newBuilder()
@@ -1281,10 +1420,18 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an admin override. An admin override is applied by an administrator of a parent folder
-   * or parent organization of the consumer receiving the override. An admin override is intended to
-   * limit the amount of quota the consumer can use out of the total quota pool allocated to all
-   * children of the folder or organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createAdminOverrideAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceUsageSettings}.
+   *
+   * <p>Creates an admin override. An admin override is applied by an administrator of a parent
+   * folder or parent organization of the consumer receiving the override. An admin override is
+   * intended to limit the amount of quota the consumer can use out of the total quota pool
+   * allocated to all children of the folder or organization.
    *
    * <p>Sample code:
    *
@@ -1293,7 +1440,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   CreateAdminOverrideRequest request =
    *       CreateAdminOverrideRequest.newBuilder()
@@ -1317,6 +1464,16 @@ public class ServiceUsageClient implements BackgroundResource {
   /**
    * Updates an admin override.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1324,7 +1481,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   UpdateAdminOverrideRequest request =
    *       UpdateAdminOverrideRequest.newBuilder()
@@ -1339,7 +1496,6 @@ public class ServiceUsageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<QuotaOverride, OperationMetadata> updateAdminOverrideAsync(
       UpdateAdminOverrideRequest request) {
@@ -1348,7 +1504,16 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an admin override.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateAdminOverrideAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceUsageSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates an admin override.
    *
    * <p>Sample code:
    *
@@ -1357,7 +1522,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   UpdateAdminOverrideRequest request =
    *       UpdateAdminOverrideRequest.newBuilder()
@@ -1381,7 +1546,15 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an admin override.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateAdminOverrideAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceUsageSettings}.
+   *
+   * <p>Updates an admin override.
    *
    * <p>Sample code:
    *
@@ -1390,7 +1563,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   UpdateAdminOverrideRequest request =
    *       UpdateAdminOverrideRequest.newBuilder()
@@ -1415,6 +1588,16 @@ public class ServiceUsageClient implements BackgroundResource {
   /**
    * Deletes an admin override.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1422,7 +1605,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   DeleteAdminOverrideRequest request =
    *       DeleteAdminOverrideRequest.newBuilder()
@@ -1435,7 +1618,6 @@ public class ServiceUsageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteAdminOverrideAsync(
       DeleteAdminOverrideRequest request) {
@@ -1444,7 +1626,16 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an admin override.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAdminOverrideAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceUsageSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes an admin override.
    *
    * <p>Sample code:
    *
@@ -1453,7 +1644,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   DeleteAdminOverrideRequest request =
    *       DeleteAdminOverrideRequest.newBuilder()
@@ -1475,7 +1666,15 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an admin override.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAdminOverrideAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceUsageSettings}.
+   *
+   * <p>Deletes an admin override.
    *
    * <p>Sample code:
    *
@@ -1484,7 +1683,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   DeleteAdminOverrideRequest request =
    *       DeleteAdminOverrideRequest.newBuilder()
@@ -1514,7 +1713,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   ListAdminOverridesRequest request =
    *       ListAdminOverridesRequest.newBuilder()
@@ -1547,7 +1746,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   ListAdminOverridesRequest request =
    *       ListAdminOverridesRequest.newBuilder()
@@ -1571,7 +1770,14 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all admin overrides on this limit.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAdminOverrides(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ServiceUsageSettings}.
+   *
+   * <p>Lists all admin overrides on this limit.
    *
    * <p>Sample code:
    *
@@ -1580,7 +1786,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   ListAdminOverridesRequest request =
    *       ListAdminOverridesRequest.newBuilder()
@@ -1614,6 +1820,16 @@ public class ServiceUsageClient implements BackgroundResource {
    * Creates or updates multiple admin overrides atomically, all on the same consumer, but on many
    * different metrics or limits. The name field in the quota override message should not be set.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1621,7 +1837,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   ImportAdminOverridesRequest request =
    *       ImportAdminOverridesRequest.newBuilder()
@@ -1635,7 +1851,6 @@ public class ServiceUsageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImportAdminOverridesResponse, ImportAdminOverridesMetadata>
       importAdminOverridesAsync(ImportAdminOverridesRequest request) {
@@ -1644,8 +1859,18 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates or updates multiple admin overrides atomically, all on the same consumer, but on many
-   * different metrics or limits. The name field in the quota override message should not be set.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code importAdminOverridesAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceUsageSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates or updates multiple admin overrides atomically, all on the same consumer, but on
+   * many different metrics or limits. The name field in the quota override message should not be
+   * set.
    *
    * <p>Sample code:
    *
@@ -1654,7 +1879,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   ImportAdminOverridesRequest request =
    *       ImportAdminOverridesRequest.newBuilder()
@@ -1677,8 +1902,17 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates or updates multiple admin overrides atomically, all on the same consumer, but on many
-   * different metrics or limits. The name field in the quota override message should not be set.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code importAdminOverridesAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceUsageSettings}.
+   *
+   * <p>Creates or updates multiple admin overrides atomically, all on the same consumer, but on
+   * many different metrics or limits. The name field in the quota override message should not be
+   * set.
    *
    * <p>Sample code:
    *
@@ -1687,7 +1921,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   ImportAdminOverridesRequest request =
    *       ImportAdminOverridesRequest.newBuilder()
@@ -1714,6 +1948,16 @@ public class ServiceUsageClient implements BackgroundResource {
    * than would be allowed by admin overrides, producer overrides, or the default limit of the
    * service.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1721,7 +1965,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   CreateConsumerOverrideRequest request =
    *       CreateConsumerOverrideRequest.newBuilder()
@@ -1735,7 +1979,6 @@ public class ServiceUsageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<QuotaOverride, OperationMetadata> createConsumerOverrideAsync(
       CreateConsumerOverrideRequest request) {
@@ -1744,7 +1987,16 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a consumer override. A consumer override is applied to the consumer on its own
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createConsumerOverrideAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceUsageSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a consumer override. A consumer override is applied to the consumer on its own
    * authority to limit its own quota usage. Consumer overrides cannot be used to grant more quota
    * than would be allowed by admin overrides, producer overrides, or the default limit of the
    * service.
@@ -1756,7 +2008,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   CreateConsumerOverrideRequest request =
    *       CreateConsumerOverrideRequest.newBuilder()
@@ -1779,7 +2031,15 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a consumer override. A consumer override is applied to the consumer on its own
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createConsumerOverrideAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceUsageSettings}.
+   *
+   * <p>Creates a consumer override. A consumer override is applied to the consumer on its own
    * authority to limit its own quota usage. Consumer overrides cannot be used to grant more quota
    * than would be allowed by admin overrides, producer overrides, or the default limit of the
    * service.
@@ -1791,7 +2051,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   CreateConsumerOverrideRequest request =
    *       CreateConsumerOverrideRequest.newBuilder()
@@ -1816,6 +2076,16 @@ public class ServiceUsageClient implements BackgroundResource {
   /**
    * Updates a consumer override.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1823,7 +2093,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   UpdateConsumerOverrideRequest request =
    *       UpdateConsumerOverrideRequest.newBuilder()
@@ -1838,7 +2108,6 @@ public class ServiceUsageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<QuotaOverride, OperationMetadata> updateConsumerOverrideAsync(
       UpdateConsumerOverrideRequest request) {
@@ -1847,7 +2116,16 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a consumer override.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateConsumerOverrideAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceUsageSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a consumer override.
    *
    * <p>Sample code:
    *
@@ -1856,7 +2134,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   UpdateConsumerOverrideRequest request =
    *       UpdateConsumerOverrideRequest.newBuilder()
@@ -1880,7 +2158,15 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a consumer override.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateConsumerOverrideAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceUsageSettings}.
+   *
+   * <p>Updates a consumer override.
    *
    * <p>Sample code:
    *
@@ -1889,7 +2175,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   UpdateConsumerOverrideRequest request =
    *       UpdateConsumerOverrideRequest.newBuilder()
@@ -1915,6 +2201,16 @@ public class ServiceUsageClient implements BackgroundResource {
   /**
    * Deletes a consumer override.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1922,7 +2218,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   DeleteConsumerOverrideRequest request =
    *       DeleteConsumerOverrideRequest.newBuilder()
@@ -1935,7 +2231,6 @@ public class ServiceUsageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteConsumerOverrideAsync(
       DeleteConsumerOverrideRequest request) {
@@ -1944,7 +2239,16 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a consumer override.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteConsumerOverrideAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceUsageSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a consumer override.
    *
    * <p>Sample code:
    *
@@ -1953,7 +2257,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   DeleteConsumerOverrideRequest request =
    *       DeleteConsumerOverrideRequest.newBuilder()
@@ -1975,7 +2279,15 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a consumer override.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteConsumerOverrideAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceUsageSettings}.
+   *
+   * <p>Deletes a consumer override.
    *
    * <p>Sample code:
    *
@@ -1984,7 +2296,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   DeleteConsumerOverrideRequest request =
    *       DeleteConsumerOverrideRequest.newBuilder()
@@ -2015,7 +2327,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   ListConsumerOverridesRequest request =
    *       ListConsumerOverridesRequest.newBuilder()
@@ -2048,7 +2360,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   ListConsumerOverridesRequest request =
    *       ListConsumerOverridesRequest.newBuilder()
@@ -2072,7 +2384,14 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all consumer overrides on this limit.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listConsumerOverrides(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ServiceUsageSettings}.
+   *
+   * <p>Lists all consumer overrides on this limit.
    *
    * <p>Sample code:
    *
@@ -2081,7 +2400,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   ListConsumerOverridesRequest request =
    *       ListConsumerOverridesRequest.newBuilder()
@@ -2116,6 +2435,16 @@ public class ServiceUsageClient implements BackgroundResource {
    * many different metrics or limits. The name field in the quota override message should not be
    * set.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2123,7 +2452,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   ImportConsumerOverridesRequest request =
    *       ImportConsumerOverridesRequest.newBuilder()
@@ -2137,7 +2466,6 @@ public class ServiceUsageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImportConsumerOverridesResponse, ImportConsumerOverridesMetadata>
       importConsumerOverridesAsync(ImportConsumerOverridesRequest request) {
@@ -2146,7 +2474,16 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates or updates multiple consumer overrides atomically, all on the same consumer, but on
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code importConsumerOverridesAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceUsageSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates or updates multiple consumer overrides atomically, all on the same consumer, but on
    * many different metrics or limits. The name field in the quota override message should not be
    * set.
    *
@@ -2157,7 +2494,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   ImportConsumerOverridesRequest request =
    *       ImportConsumerOverridesRequest.newBuilder()
@@ -2182,7 +2519,16 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates or updates multiple consumer overrides atomically, all on the same consumer, but on
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code importConsumerOverridesAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceUsageSettings}.
+   *
+   * <p>Creates or updates multiple consumer overrides atomically, all on the same consumer, but on
    * many different metrics or limits. The name field in the quota override message should not be
    * set.
    *
@@ -2193,7 +2539,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   ImportConsumerOverridesRequest request =
    *       ImportConsumerOverridesRequest.newBuilder()
@@ -2217,6 +2563,16 @@ public class ServiceUsageClient implements BackgroundResource {
   /**
    * Generates service identity for service.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2224,7 +2580,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   GenerateServiceIdentityRequest request =
    *       GenerateServiceIdentityRequest.newBuilder().setParent("parent-995424086").build();
@@ -2233,7 +2589,6 @@ public class ServiceUsageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ServiceIdentity, Empty> generateServiceIdentityAsync(
       GenerateServiceIdentityRequest request) {
@@ -2242,7 +2597,16 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generates service identity for service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code generateServiceIdentityAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceUsageSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Generates service identity for service.
    *
    * <p>Sample code:
    *
@@ -2251,7 +2615,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   GenerateServiceIdentityRequest request =
    *       GenerateServiceIdentityRequest.newBuilder().setParent("parent-995424086").build();
@@ -2269,7 +2633,16 @@ public class ServiceUsageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generates service identity for service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code generateServiceIdentityAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceUsageSettings}.
+   *
+   * <p>Generates service identity for service.
    *
    * <p>Sample code:
    *
@@ -2278,7 +2651,7 @@ public class ServiceUsageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceUsageClient serviceUsageClient = ServiceUsageClient.create()) {
    *   GenerateServiceIdentityRequest request =
    *       GenerateServiceIdentityRequest.newBuilder().setParent("parent-995424086").build();

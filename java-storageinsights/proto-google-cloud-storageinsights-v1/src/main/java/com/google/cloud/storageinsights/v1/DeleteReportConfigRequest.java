@@ -24,7 +24,8 @@ package com.google.cloud.storageinsights.v1;
  *
  *
  * <pre>
- * Message for deleting a ReportConfig
+ * Request message for
+ * [`DeleteReportConfig`][google.cloud.storageinsights.v1.StorageInsights.DeleteReportConfig]
  * </pre>
  *
  * Protobuf type {@code google.cloud.storageinsights.v1.DeleteReportConfigRequest}
@@ -135,7 +136,8 @@ public final class DeleteReportConfigRequest extends com.google.protobuf.Generat
    *
    *
    * <pre>
-   * Optional. If set, all ReportDetails for this ReportConfig will be deleted.
+   * Optional. If set, all the inventory report details associated with this
+   * report configuration are deleted.
    * </pre>
    *
    * <code>bool force = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -156,19 +158,17 @@ public final class DeleteReportConfigRequest extends com.google.protobuf.Generat
    *
    *
    * <pre>
-   * Optional. An optional request ID to identify requests. Specify a unique
-   * request ID so that if you must retry your request, the server will know to
-   * ignore the request if it has already been completed. The server will
-   * guarantee that for at least 60 minutes after the first request.
+   * Optional. A unique identifier for your request.
+   * Specify the request ID if you need to retry the request.
+   * If you retry the request with the same ID within 60 minutes, the server
+   * ignores the request if it has already completed the original request.
    *
-   * For example, consider a situation where you make an initial request and
-   * the request times out. If you make the request again with the same request
-   * ID, the server can check if original operation with the same request ID
-   * was received, and if so, will ignore the second request. This prevents
-   * clients from accidentally creating duplicate commitments.
+   * For example, if your initial request times out and you retry the request
+   * using the same request ID, the server recognizes the original request and
+   * does not process the new request.
    *
-   * The request ID must be a valid UUID with the exception that zero UUID is
-   * not supported (00000000-0000-0000-0000-000000000000).
+   * The request ID must be a valid UUID and cannot be a zero UUID
+   * (00000000-0000-0000-0000-000000000000).
    * </pre>
    *
    * <code>string request_id = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -192,19 +192,17 @@ public final class DeleteReportConfigRequest extends com.google.protobuf.Generat
    *
    *
    * <pre>
-   * Optional. An optional request ID to identify requests. Specify a unique
-   * request ID so that if you must retry your request, the server will know to
-   * ignore the request if it has already been completed. The server will
-   * guarantee that for at least 60 minutes after the first request.
+   * Optional. A unique identifier for your request.
+   * Specify the request ID if you need to retry the request.
+   * If you retry the request with the same ID within 60 minutes, the server
+   * ignores the request if it has already completed the original request.
    *
-   * For example, consider a situation where you make an initial request and
-   * the request times out. If you make the request again with the same request
-   * ID, the server can check if original operation with the same request ID
-   * was received, and if so, will ignore the second request. This prevents
-   * clients from accidentally creating duplicate commitments.
+   * For example, if your initial request times out and you retry the request
+   * using the same request ID, the server recognizes the original request and
+   * does not process the new request.
    *
-   * The request ID must be a valid UUID with the exception that zero UUID is
-   * not supported (00000000-0000-0000-0000-000000000000).
+   * The request ID must be a valid UUID and cannot be a zero UUID
+   * (00000000-0000-0000-0000-000000000000).
    * </pre>
    *
    * <code>string request_id = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -407,7 +405,8 @@ public final class DeleteReportConfigRequest extends com.google.protobuf.Generat
    *
    *
    * <pre>
-   * Message for deleting a ReportConfig
+   * Request message for
+   * [`DeleteReportConfig`][google.cloud.storageinsights.v1.StorageInsights.DeleteReportConfig]
    * </pre>
    *
    * Protobuf type {@code google.cloud.storageinsights.v1.DeleteReportConfigRequest}
@@ -711,7 +710,8 @@ public final class DeleteReportConfigRequest extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * Optional. If set, all ReportDetails for this ReportConfig will be deleted.
+     * Optional. If set, all the inventory report details associated with this
+     * report configuration are deleted.
      * </pre>
      *
      * <code>bool force = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -727,7 +727,8 @@ public final class DeleteReportConfigRequest extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * Optional. If set, all ReportDetails for this ReportConfig will be deleted.
+     * Optional. If set, all the inventory report details associated with this
+     * report configuration are deleted.
      * </pre>
      *
      * <code>bool force = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -747,7 +748,8 @@ public final class DeleteReportConfigRequest extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * Optional. If set, all ReportDetails for this ReportConfig will be deleted.
+     * Optional. If set, all the inventory report details associated with this
+     * report configuration are deleted.
      * </pre>
      *
      * <code>bool force = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -767,19 +769,17 @@ public final class DeleteReportConfigRequest extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * Optional. An optional request ID to identify requests. Specify a unique
-     * request ID so that if you must retry your request, the server will know to
-     * ignore the request if it has already been completed. The server will
-     * guarantee that for at least 60 minutes after the first request.
+     * Optional. A unique identifier for your request.
+     * Specify the request ID if you need to retry the request.
+     * If you retry the request with the same ID within 60 minutes, the server
+     * ignores the request if it has already completed the original request.
      *
-     * For example, consider a situation where you make an initial request and
-     * the request times out. If you make the request again with the same request
-     * ID, the server can check if original operation with the same request ID
-     * was received, and if so, will ignore the second request. This prevents
-     * clients from accidentally creating duplicate commitments.
+     * For example, if your initial request times out and you retry the request
+     * using the same request ID, the server recognizes the original request and
+     * does not process the new request.
      *
-     * The request ID must be a valid UUID with the exception that zero UUID is
-     * not supported (00000000-0000-0000-0000-000000000000).
+     * The request ID must be a valid UUID and cannot be a zero UUID
+     * (00000000-0000-0000-0000-000000000000).
      * </pre>
      *
      * <code>string request_id = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -802,19 +802,17 @@ public final class DeleteReportConfigRequest extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * Optional. An optional request ID to identify requests. Specify a unique
-     * request ID so that if you must retry your request, the server will know to
-     * ignore the request if it has already been completed. The server will
-     * guarantee that for at least 60 minutes after the first request.
+     * Optional. A unique identifier for your request.
+     * Specify the request ID if you need to retry the request.
+     * If you retry the request with the same ID within 60 minutes, the server
+     * ignores the request if it has already completed the original request.
      *
-     * For example, consider a situation where you make an initial request and
-     * the request times out. If you make the request again with the same request
-     * ID, the server can check if original operation with the same request ID
-     * was received, and if so, will ignore the second request. This prevents
-     * clients from accidentally creating duplicate commitments.
+     * For example, if your initial request times out and you retry the request
+     * using the same request ID, the server recognizes the original request and
+     * does not process the new request.
      *
-     * The request ID must be a valid UUID with the exception that zero UUID is
-     * not supported (00000000-0000-0000-0000-000000000000).
+     * The request ID must be a valid UUID and cannot be a zero UUID
+     * (00000000-0000-0000-0000-000000000000).
      * </pre>
      *
      * <code>string request_id = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -837,19 +835,17 @@ public final class DeleteReportConfigRequest extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * Optional. An optional request ID to identify requests. Specify a unique
-     * request ID so that if you must retry your request, the server will know to
-     * ignore the request if it has already been completed. The server will
-     * guarantee that for at least 60 minutes after the first request.
+     * Optional. A unique identifier for your request.
+     * Specify the request ID if you need to retry the request.
+     * If you retry the request with the same ID within 60 minutes, the server
+     * ignores the request if it has already completed the original request.
      *
-     * For example, consider a situation where you make an initial request and
-     * the request times out. If you make the request again with the same request
-     * ID, the server can check if original operation with the same request ID
-     * was received, and if so, will ignore the second request. This prevents
-     * clients from accidentally creating duplicate commitments.
+     * For example, if your initial request times out and you retry the request
+     * using the same request ID, the server recognizes the original request and
+     * does not process the new request.
      *
-     * The request ID must be a valid UUID with the exception that zero UUID is
-     * not supported (00000000-0000-0000-0000-000000000000).
+     * The request ID must be a valid UUID and cannot be a zero UUID
+     * (00000000-0000-0000-0000-000000000000).
      * </pre>
      *
      * <code>string request_id = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -871,19 +867,17 @@ public final class DeleteReportConfigRequest extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * Optional. An optional request ID to identify requests. Specify a unique
-     * request ID so that if you must retry your request, the server will know to
-     * ignore the request if it has already been completed. The server will
-     * guarantee that for at least 60 minutes after the first request.
+     * Optional. A unique identifier for your request.
+     * Specify the request ID if you need to retry the request.
+     * If you retry the request with the same ID within 60 minutes, the server
+     * ignores the request if it has already completed the original request.
      *
-     * For example, consider a situation where you make an initial request and
-     * the request times out. If you make the request again with the same request
-     * ID, the server can check if original operation with the same request ID
-     * was received, and if so, will ignore the second request. This prevents
-     * clients from accidentally creating duplicate commitments.
+     * For example, if your initial request times out and you retry the request
+     * using the same request ID, the server recognizes the original request and
+     * does not process the new request.
      *
-     * The request ID must be a valid UUID with the exception that zero UUID is
-     * not supported (00000000-0000-0000-0000-000000000000).
+     * The request ID must be a valid UUID and cannot be a zero UUID
+     * (00000000-0000-0000-0000-000000000000).
      * </pre>
      *
      * <code>string request_id = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -901,19 +895,17 @@ public final class DeleteReportConfigRequest extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * Optional. An optional request ID to identify requests. Specify a unique
-     * request ID so that if you must retry your request, the server will know to
-     * ignore the request if it has already been completed. The server will
-     * guarantee that for at least 60 minutes after the first request.
+     * Optional. A unique identifier for your request.
+     * Specify the request ID if you need to retry the request.
+     * If you retry the request with the same ID within 60 minutes, the server
+     * ignores the request if it has already completed the original request.
      *
-     * For example, consider a situation where you make an initial request and
-     * the request times out. If you make the request again with the same request
-     * ID, the server can check if original operation with the same request ID
-     * was received, and if so, will ignore the second request. This prevents
-     * clients from accidentally creating duplicate commitments.
+     * For example, if your initial request times out and you retry the request
+     * using the same request ID, the server recognizes the original request and
+     * does not process the new request.
      *
-     * The request ID must be a valid UUID with the exception that zero UUID is
-     * not supported (00000000-0000-0000-0000-000000000000).
+     * The request ID must be a valid UUID and cannot be a zero UUID
+     * (00000000-0000-0000-0000-000000000000).
      * </pre>
      *
      * <code>string request_id = 3 [(.google.api.field_behavior) = OPTIONAL];</code>

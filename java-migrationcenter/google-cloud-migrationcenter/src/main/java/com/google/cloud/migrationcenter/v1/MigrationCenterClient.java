@@ -57,7 +57,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
  *   AssetName name = AssetName.of("[PROJECT]", "[LOCATION]", "[ASSET]");
  *   Asset response = migrationCenterClient.getAsset(name);
@@ -222,7 +222,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createImportJobAsync(CreateImportJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createImportJobAsync(LocationName parent, ImportJob importJob, String importJobId)
  *           <li><p> createImportJobAsync(String parent, ImportJob importJob, String importJobId)
@@ -281,7 +281,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteImportJobAsync(DeleteImportJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteImportJobAsync(ImportJobName name)
  *           <li><p> deleteImportJobAsync(String name)
@@ -301,7 +301,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateImportJobAsync(UpdateImportJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateImportJobAsync(ImportJob importJob, FieldMask updateMask)
  *      </ul>
@@ -320,7 +320,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> validateImportJobAsync(ValidateImportJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> validateImportJobAsync(ImportJobName name)
  *           <li><p> validateImportJobAsync(String name)
@@ -340,7 +340,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> runImportJobAsync(RunImportJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> runImportJobAsync(ImportJobName name)
  *           <li><p> runImportJobAsync(String name)
@@ -399,7 +399,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createImportDataFileAsync(CreateImportDataFileRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createImportDataFileAsync(ImportJobName parent, ImportDataFile importDataFile, String importDataFileId)
  *           <li><p> createImportDataFileAsync(String parent, ImportDataFile importDataFile, String importDataFileId)
@@ -419,7 +419,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteImportDataFileAsync(DeleteImportDataFileRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteImportDataFileAsync(ImportDataFileName name)
  *           <li><p> deleteImportDataFileAsync(String name)
@@ -478,7 +478,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createGroupAsync(CreateGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createGroupAsync(LocationName parent, Group group, String groupId)
  *           <li><p> createGroupAsync(String parent, Group group, String groupId)
@@ -498,7 +498,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateGroupAsync(UpdateGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateGroupAsync(Group group, FieldMask updateMask)
  *      </ul>
@@ -517,7 +517,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteGroupAsync(DeleteGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteGroupAsync(GroupName name)
  *           <li><p> deleteGroupAsync(String name)
@@ -537,7 +537,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> addAssetsToGroupAsync(AddAssetsToGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> addAssetsToGroupAsync(GroupName group)
  *           <li><p> addAssetsToGroupAsync(String group)
@@ -557,7 +557,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> removeAssetsFromGroupAsync(RemoveAssetsFromGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> removeAssetsFromGroupAsync(GroupName group)
  *           <li><p> removeAssetsFromGroupAsync(String group)
@@ -655,7 +655,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createSourceAsync(CreateSourceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createSourceAsync(LocationName parent, Source source, String sourceId)
  *           <li><p> createSourceAsync(String parent, Source source, String sourceId)
@@ -675,7 +675,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateSourceAsync(UpdateSourceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateSourceAsync(Source source, FieldMask updateMask)
  *      </ul>
@@ -694,7 +694,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteSourceAsync(DeleteSourceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteSourceAsync(SourceName name)
  *           <li><p> deleteSourceAsync(String name)
@@ -753,7 +753,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createPreferenceSetAsync(CreatePreferenceSetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createPreferenceSetAsync(LocationName parent, PreferenceSet preferenceSet, String preferenceSetId)
  *           <li><p> createPreferenceSetAsync(String parent, PreferenceSet preferenceSet, String preferenceSetId)
@@ -773,7 +773,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updatePreferenceSetAsync(UpdatePreferenceSetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updatePreferenceSetAsync(PreferenceSet preferenceSet, FieldMask updateMask)
  *      </ul>
@@ -792,7 +792,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deletePreferenceSetAsync(DeletePreferenceSetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deletePreferenceSetAsync(PreferenceSetName name)
  *           <li><p> deletePreferenceSetAsync(String name)
@@ -831,7 +831,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateSettingsAsync(UpdateSettingsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateSettingsAsync(Settings settings, FieldMask updateMask)
  *      </ul>
@@ -850,7 +850,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createReportConfigAsync(CreateReportConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createReportConfigAsync(LocationName parent, ReportConfig reportConfig, String reportConfigId)
  *           <li><p> createReportConfigAsync(String parent, ReportConfig reportConfig, String reportConfigId)
@@ -909,7 +909,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteReportConfigAsync(DeleteReportConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteReportConfigAsync(ReportConfigName name)
  *           <li><p> deleteReportConfigAsync(String name)
@@ -929,7 +929,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createReportAsync(CreateReportRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createReportAsync(ReportConfigName parent, Report report, String reportId)
  *           <li><p> createReportAsync(String parent, Report report, String reportId)
@@ -988,7 +988,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteReportAsync(DeleteReportRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteReportAsync(ReportName name)
  *           <li><p> deleteReportAsync(String name)
@@ -1034,8 +1034,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of MigrationCenterSettings to
  * create(). For example:
@@ -1047,13 +1048,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * MigrationCenterSettings migrationCenterSettings =
  *     MigrationCenterSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * MigrationCenterClient migrationCenterClient =
  *     MigrationCenterClient.create(migrationCenterSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * migrationCenterClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -1063,11 +1067,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * MigrationCenterSettings migrationCenterSettings =
  *     MigrationCenterSettings.newBuilder().setEndpoint(myEndpoint).build();
  * MigrationCenterClient migrationCenterClient =
  *     MigrationCenterClient.create(migrationCenterSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * migrationCenterClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -1078,11 +1085,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * MigrationCenterSettings migrationCenterSettings =
  *     MigrationCenterSettings.newHttpJsonBuilder().build();
  * MigrationCenterClient migrationCenterClient =
  *     MigrationCenterClient.create(migrationCenterSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * migrationCenterClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -1174,7 +1183,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Asset element : migrationCenterClient.listAssets(parent).iterateAll()) {
@@ -1203,7 +1212,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Asset element : migrationCenterClient.listAssets(parent).iterateAll()) {
@@ -1231,7 +1240,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListAssetsRequest request =
    *       ListAssetsRequest.newBuilder()
@@ -1266,7 +1275,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListAssetsRequest request =
    *       ListAssetsRequest.newBuilder()
@@ -1291,7 +1300,14 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the assets in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAssets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MigrationCenterSettings}.
+   *
+   * <p>Lists all the assets in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1300,7 +1316,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListAssetsRequest request =
    *       ListAssetsRequest.newBuilder()
@@ -1341,7 +1357,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   AssetName name = AssetName.of("[PROJECT]", "[LOCATION]", "[ASSET]");
    *   Asset response = migrationCenterClient.getAsset(name);
@@ -1368,7 +1384,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name = AssetName.of("[PROJECT]", "[LOCATION]", "[ASSET]").toString();
    *   Asset response = migrationCenterClient.getAsset(name);
@@ -1394,7 +1410,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetAssetRequest request =
    *       GetAssetRequest.newBuilder()
@@ -1414,7 +1430,13 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of an asset.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAsset(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link MigrationCenterSettings}.
+   *
+   * <p>Gets the details of an asset.
    *
    * <p>Sample code:
    *
@@ -1423,7 +1445,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetAssetRequest request =
    *       GetAssetRequest.newBuilder()
@@ -1451,7 +1473,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   Asset asset = Asset.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1483,7 +1505,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdateAssetRequest request =
    *       UpdateAssetRequest.newBuilder()
@@ -1504,7 +1526,13 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of an asset.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateAsset(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link MigrationCenterSettings}.
+   *
+   * <p>Updates the parameters of an asset.
    *
    * <p>Sample code:
    *
@@ -1513,7 +1541,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdateAssetRequest request =
    *       UpdateAssetRequest.newBuilder()
@@ -1542,7 +1570,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   List<UpdateAssetRequest> requests = new ArrayList<>();
@@ -1577,7 +1605,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   List<UpdateAssetRequest> requests = new ArrayList<>();
@@ -1609,7 +1637,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   BatchUpdateAssetsRequest request =
    *       BatchUpdateAssetsRequest.newBuilder()
@@ -1629,7 +1657,14 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a list of assets.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchUpdateAssets(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MigrationCenterSettings}.
+   *
+   * <p>Updates the parameters of a list of assets.
    *
    * <p>Sample code:
    *
@@ -1638,7 +1673,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   BatchUpdateAssetsRequest request =
    *       BatchUpdateAssetsRequest.newBuilder()
@@ -1668,7 +1703,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   AssetName name = AssetName.of("[PROJECT]", "[LOCATION]", "[ASSET]");
    *   migrationCenterClient.deleteAsset(name);
@@ -1695,7 +1730,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name = AssetName.of("[PROJECT]", "[LOCATION]", "[ASSET]").toString();
    *   migrationCenterClient.deleteAsset(name);
@@ -1721,7 +1756,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteAssetRequest request =
    *       DeleteAssetRequest.newBuilder()
@@ -1741,7 +1776,13 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an asset.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteAsset(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link MigrationCenterSettings}.
+   *
+   * <p>Deletes an asset.
    *
    * <p>Sample code:
    *
@@ -1750,7 +1791,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteAssetRequest request =
    *       DeleteAssetRequest.newBuilder()
@@ -1778,7 +1819,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   List<String> names = new ArrayList<>();
@@ -1811,7 +1852,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1841,7 +1882,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   BatchDeleteAssetsRequest request =
    *       BatchDeleteAssetsRequest.newBuilder()
@@ -1862,7 +1903,14 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes list of Assets.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchDeleteAssets(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MigrationCenterSettings}.
+   *
+   * <p>Deletes list of Assets.
    *
    * <p>Sample code:
    *
@@ -1871,7 +1919,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   BatchDeleteAssetsRequest request =
    *       BatchDeleteAssetsRequest.newBuilder()
@@ -1901,7 +1949,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ReportAssetFramesRequest request =
    *       ReportAssetFramesRequest.newBuilder()
@@ -1922,7 +1970,14 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Reports a set of frames.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code reportAssetFrames(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MigrationCenterSettings}.
+   *
+   * <p>Reports a set of frames.
    *
    * <p>Sample code:
    *
@@ -1931,7 +1986,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ReportAssetFramesRequest request =
    *       ReportAssetFramesRequest.newBuilder()
@@ -1962,7 +2017,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   AggregateAssetsValuesRequest request =
    *       AggregateAssetsValuesRequest.newBuilder()
@@ -1984,7 +2039,14 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Aggregates the requested fields based on provided function.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code aggregateAssetsValues(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MigrationCenterSettings}.
+   *
+   * <p>Aggregates the requested fields based on provided function.
    *
    * <p>Sample code:
    *
@@ -1993,7 +2055,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   AggregateAssetsValuesRequest request =
    *       AggregateAssetsValuesRequest.newBuilder()
@@ -2017,6 +2079,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Creates an import job.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2024,7 +2096,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ImportJob importJob = ImportJob.newBuilder().build();
@@ -2037,7 +2109,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * @param parent Required. Value for parent.
    * @param importJob Required. The resource being created.
    * @param importJobId Required. ID of the import job.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImportJob, OperationMetadata> createImportJobAsync(
       @Nullable LocationName parent, ImportJob importJob, String importJobId) {
@@ -2054,6 +2125,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Creates an import job.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2061,7 +2142,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ImportJob importJob = ImportJob.newBuilder().build();
@@ -2074,7 +2155,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * @param parent Required. Value for parent.
    * @param importJob Required. The resource being created.
    * @param importJobId Required. ID of the import job.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImportJob, OperationMetadata> createImportJobAsync(
       String parent, ImportJob importJob, String importJobId) {
@@ -2091,6 +2171,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Creates an import job.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2098,7 +2188,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateImportJobRequest request =
    *       CreateImportJobRequest.newBuilder()
@@ -2112,7 +2202,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImportJob, OperationMetadata> createImportJobAsync(
       CreateImportJobRequest request) {
@@ -2121,7 +2210,16 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an import job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createImportJobAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates an import job.
    *
    * <p>Sample code:
    *
@@ -2130,7 +2228,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateImportJobRequest request =
    *       CreateImportJobRequest.newBuilder()
@@ -2153,7 +2251,15 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an import job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createImportJobAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}.
+   *
+   * <p>Creates an import job.
    *
    * <p>Sample code:
    *
@@ -2162,7 +2268,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateImportJobRequest request =
    *       CreateImportJobRequest.newBuilder()
@@ -2193,7 +2299,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (ImportJob element : migrationCenterClient.listImportJobs(parent).iterateAll()) {
@@ -2224,7 +2330,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (ImportJob element : migrationCenterClient.listImportJobs(parent).iterateAll()) {
@@ -2252,7 +2358,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListImportJobsRequest request =
    *       ListImportJobsRequest.newBuilder()
@@ -2287,7 +2393,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListImportJobsRequest request =
    *       ListImportJobsRequest.newBuilder()
@@ -2314,7 +2420,14 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all import jobs.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listImportJobs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MigrationCenterSettings}.
+   *
+   * <p>Lists all import jobs.
    *
    * <p>Sample code:
    *
@@ -2323,7 +2436,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListImportJobsRequest request =
    *       ListImportJobsRequest.newBuilder()
@@ -2366,7 +2479,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ImportJobName name = ImportJobName.of("[PROJECT]", "[LOCATION]", "[IMPORT_JOB]");
    *   ImportJob response = migrationCenterClient.getImportJob(name);
@@ -2393,7 +2506,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name = ImportJobName.of("[PROJECT]", "[LOCATION]", "[IMPORT_JOB]").toString();
    *   ImportJob response = migrationCenterClient.getImportJob(name);
@@ -2419,7 +2532,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetImportJobRequest request =
    *       GetImportJobRequest.newBuilder()
@@ -2439,7 +2552,13 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of an import job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getImportJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link MigrationCenterSettings}.
+   *
+   * <p>Gets the details of an import job.
    *
    * <p>Sample code:
    *
@@ -2448,7 +2567,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetImportJobRequest request =
    *       GetImportJobRequest.newBuilder()
@@ -2470,6 +2589,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Deletes an import job.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2477,7 +2606,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ImportJobName name = ImportJobName.of("[PROJECT]", "[LOCATION]", "[IMPORT_JOB]");
    *   migrationCenterClient.deleteImportJobAsync(name).get();
@@ -2485,7 +2614,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteImportJobAsync(
       @Nullable ImportJobName name) {
@@ -2498,6 +2626,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Deletes an import job.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2505,7 +2643,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name = ImportJobName.of("[PROJECT]", "[LOCATION]", "[IMPORT_JOB]").toString();
    *   migrationCenterClient.deleteImportJobAsync(name).get();
@@ -2513,7 +2651,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteImportJobAsync(String name) {
     DeleteImportJobRequest request = DeleteImportJobRequest.newBuilder().setName(name).build();
@@ -2524,6 +2661,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Deletes an import job.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2531,7 +2678,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteImportJobRequest request =
    *       DeleteImportJobRequest.newBuilder()
@@ -2544,7 +2691,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteImportJobAsync(
       DeleteImportJobRequest request) {
@@ -2553,7 +2699,16 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an import job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteImportJobAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes an import job.
    *
    * <p>Sample code:
    *
@@ -2562,7 +2717,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteImportJobRequest request =
    *       DeleteImportJobRequest.newBuilder()
@@ -2584,7 +2739,15 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an import job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteImportJobAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}.
+   *
+   * <p>Deletes an import job.
    *
    * <p>Sample code:
    *
@@ -2593,7 +2756,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteImportJobRequest request =
    *       DeleteImportJobRequest.newBuilder()
@@ -2616,6 +2779,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Updates an import job.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2623,7 +2796,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ImportJob importJob = ImportJob.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2636,7 +2809,6 @@ public class MigrationCenterClient implements BackgroundResource {
    *     `Asset` resource by the update. The values specified in the `update_mask` field are
    *     relative to the resource, not the full request. A field will be overwritten if it is in the
    *     mask. A single &#42; value in the mask lets you to overwrite all fields.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImportJob, OperationMetadata> updateImportJobAsync(
       ImportJob importJob, FieldMask updateMask) {
@@ -2652,6 +2824,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Updates an import job.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2659,7 +2841,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdateImportJobRequest request =
    *       UpdateImportJobRequest.newBuilder()
@@ -2672,7 +2854,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImportJob, OperationMetadata> updateImportJobAsync(
       UpdateImportJobRequest request) {
@@ -2681,7 +2862,16 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an import job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateImportJobAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates an import job.
    *
    * <p>Sample code:
    *
@@ -2690,7 +2880,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdateImportJobRequest request =
    *       UpdateImportJobRequest.newBuilder()
@@ -2712,7 +2902,15 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an import job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateImportJobAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}.
+   *
+   * <p>Updates an import job.
    *
    * <p>Sample code:
    *
@@ -2721,7 +2919,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdateImportJobRequest request =
    *       UpdateImportJobRequest.newBuilder()
@@ -2744,6 +2942,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Validates an import job.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2751,7 +2959,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ImportJobName name = ImportJobName.of("[PROJECT]", "[LOCATION]", "[IMPORT_JOB]");
    *   migrationCenterClient.validateImportJobAsync(name).get();
@@ -2759,7 +2967,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the import job to validate.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> validateImportJobAsync(
       @Nullable ImportJobName name) {
@@ -2774,6 +2981,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Validates an import job.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2781,7 +2998,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name = ImportJobName.of("[PROJECT]", "[LOCATION]", "[IMPORT_JOB]").toString();
    *   migrationCenterClient.validateImportJobAsync(name).get();
@@ -2789,7 +3006,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the import job to validate.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> validateImportJobAsync(String name) {
     ValidateImportJobRequest request = ValidateImportJobRequest.newBuilder().setName(name).build();
@@ -2800,6 +3016,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Validates an import job.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2807,7 +3033,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ValidateImportJobRequest request =
    *       ValidateImportJobRequest.newBuilder()
@@ -2819,7 +3045,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> validateImportJobAsync(
       ValidateImportJobRequest request) {
@@ -2828,7 +3053,16 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Validates an import job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code validateImportJobAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Validates an import job.
    *
    * <p>Sample code:
    *
@@ -2837,7 +3071,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ValidateImportJobRequest request =
    *       ValidateImportJobRequest.newBuilder()
@@ -2858,7 +3092,15 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Validates an import job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code validateImportJobAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}.
+   *
+   * <p>Validates an import job.
    *
    * <p>Sample code:
    *
@@ -2867,7 +3109,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ValidateImportJobRequest request =
    *       ValidateImportJobRequest.newBuilder()
@@ -2889,6 +3131,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Runs an import job.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2896,7 +3148,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ImportJobName name = ImportJobName.of("[PROJECT]", "[LOCATION]", "[IMPORT_JOB]");
    *   migrationCenterClient.runImportJobAsync(name).get();
@@ -2904,7 +3156,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the import job to run.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> runImportJobAsync(
       @Nullable ImportJobName name) {
@@ -2917,6 +3168,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Runs an import job.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2924,7 +3185,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name = ImportJobName.of("[PROJECT]", "[LOCATION]", "[IMPORT_JOB]").toString();
    *   migrationCenterClient.runImportJobAsync(name).get();
@@ -2932,7 +3193,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the import job to run.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> runImportJobAsync(String name) {
     RunImportJobRequest request = RunImportJobRequest.newBuilder().setName(name).build();
@@ -2943,6 +3203,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Runs an import job.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2950,7 +3220,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   RunImportJobRequest request =
    *       RunImportJobRequest.newBuilder()
@@ -2962,7 +3232,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> runImportJobAsync(
       RunImportJobRequest request) {
@@ -2971,7 +3240,16 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Runs an import job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code runImportJobAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Runs an import job.
    *
    * <p>Sample code:
    *
@@ -2980,7 +3258,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   RunImportJobRequest request =
    *       RunImportJobRequest.newBuilder()
@@ -3001,7 +3279,15 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Runs an import job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code runImportJobAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}.
+   *
+   * <p>Runs an import job.
    *
    * <p>Sample code:
    *
@@ -3010,7 +3296,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   RunImportJobRequest request =
    *       RunImportJobRequest.newBuilder()
@@ -3039,7 +3325,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ImportDataFileName name =
    *       ImportDataFileName.of("[PROJECT]", "[LOCATION]", "[IMPORT_JOB]", "[IMPORT_DATA_FILE]");
@@ -3069,7 +3355,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name =
    *       ImportDataFileName.of("[PROJECT]", "[LOCATION]", "[IMPORT_JOB]", "[IMPORT_DATA_FILE]")
@@ -3097,7 +3383,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetImportDataFileRequest request =
    *       GetImportDataFileRequest.newBuilder()
@@ -3119,7 +3405,14 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an import data file.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getImportDataFile(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MigrationCenterSettings}.
+   *
+   * <p>Gets an import data file.
    *
    * <p>Sample code:
    *
@@ -3128,7 +3421,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetImportDataFileRequest request =
    *       GetImportDataFileRequest.newBuilder()
@@ -3159,7 +3452,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ImportJobName parent = ImportJobName.of("[PROJECT]", "[LOCATION]", "[IMPORT_JOB]");
    *   for (ImportDataFile element :
@@ -3192,7 +3485,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = ImportJobName.of("[PROJECT]", "[LOCATION]", "[IMPORT_JOB]").toString();
    *   for (ImportDataFile element :
@@ -3222,7 +3515,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListImportDataFilesRequest request =
    *       ListImportDataFilesRequest.newBuilder()
@@ -3258,7 +3551,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListImportDataFilesRequest request =
    *       ListImportDataFilesRequest.newBuilder()
@@ -3284,7 +3577,14 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List import data files.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listImportDataFiles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MigrationCenterSettings}.
+   *
+   * <p>List import data files.
    *
    * <p>Sample code:
    *
@@ -3293,7 +3593,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListImportDataFilesRequest request =
    *       ListImportDataFilesRequest.newBuilder()
@@ -3328,6 +3628,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Creates an import data file.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3335,7 +3645,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ImportJobName parent = ImportJobName.of("[PROJECT]", "[LOCATION]", "[IMPORT_JOB]");
    *   ImportDataFile importDataFile = ImportDataFile.newBuilder().build();
@@ -3350,7 +3660,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * @param parent Required. Name of the parent of the ImportDataFile.
    * @param importDataFile Required. The resource being created.
    * @param importDataFileId Required. The ID of the new data file.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImportDataFile, OperationMetadata> createImportDataFileAsync(
       @Nullable ImportJobName parent, ImportDataFile importDataFile, String importDataFileId) {
@@ -3367,6 +3676,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Creates an import data file.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3374,7 +3693,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = ImportJobName.of("[PROJECT]", "[LOCATION]", "[IMPORT_JOB]").toString();
    *   ImportDataFile importDataFile = ImportDataFile.newBuilder().build();
@@ -3389,7 +3708,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * @param parent Required. Name of the parent of the ImportDataFile.
    * @param importDataFile Required. The resource being created.
    * @param importDataFileId Required. The ID of the new data file.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImportDataFile, OperationMetadata> createImportDataFileAsync(
       String parent, ImportDataFile importDataFile, String importDataFileId) {
@@ -3406,6 +3724,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Creates an import data file.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3413,7 +3741,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateImportDataFileRequest request =
    *       CreateImportDataFileRequest.newBuilder()
@@ -3427,7 +3755,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImportDataFile, OperationMetadata> createImportDataFileAsync(
       CreateImportDataFileRequest request) {
@@ -3436,7 +3763,16 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an import data file.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createImportDataFileAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates an import data file.
    *
    * <p>Sample code:
    *
@@ -3445,7 +3781,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateImportDataFileRequest request =
    *       CreateImportDataFileRequest.newBuilder()
@@ -3468,7 +3804,15 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an import data file.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createImportDataFileAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}.
+   *
+   * <p>Creates an import data file.
    *
    * <p>Sample code:
    *
@@ -3477,7 +3821,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateImportDataFileRequest request =
    *       CreateImportDataFileRequest.newBuilder()
@@ -3502,6 +3846,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Delete an import data file.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3509,7 +3863,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ImportDataFileName name =
    *       ImportDataFileName.of("[PROJECT]", "[LOCATION]", "[IMPORT_JOB]", "[IMPORT_DATA_FILE]");
@@ -3518,7 +3872,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the ImportDataFile to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteImportDataFileAsync(
       @Nullable ImportDataFileName name) {
@@ -3533,6 +3886,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Delete an import data file.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3540,7 +3903,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name =
    *       ImportDataFileName.of("[PROJECT]", "[LOCATION]", "[IMPORT_JOB]", "[IMPORT_DATA_FILE]")
@@ -3550,7 +3913,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the ImportDataFile to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteImportDataFileAsync(String name) {
     DeleteImportDataFileRequest request =
@@ -3562,6 +3924,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Delete an import data file.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3569,7 +3941,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteImportDataFileRequest request =
    *       DeleteImportDataFileRequest.newBuilder()
@@ -3584,7 +3956,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteImportDataFileAsync(
       DeleteImportDataFileRequest request) {
@@ -3593,7 +3964,16 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete an import data file.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteImportDataFileAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Delete an import data file.
    *
    * <p>Sample code:
    *
@@ -3602,7 +3982,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteImportDataFileRequest request =
    *       DeleteImportDataFileRequest.newBuilder()
@@ -3626,7 +4006,15 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete an import data file.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteImportDataFileAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}.
+   *
+   * <p>Delete an import data file.
    *
    * <p>Sample code:
    *
@@ -3635,7 +4023,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteImportDataFileRequest request =
    *       DeleteImportDataFileRequest.newBuilder()
@@ -3668,7 +4056,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Group element : migrationCenterClient.listGroups(parent).iterateAll()) {
@@ -3697,7 +4085,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Group element : migrationCenterClient.listGroups(parent).iterateAll()) {
@@ -3725,7 +4113,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListGroupsRequest request =
    *       ListGroupsRequest.newBuilder()
@@ -3759,7 +4147,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListGroupsRequest request =
    *       ListGroupsRequest.newBuilder()
@@ -3783,7 +4171,14 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all groups in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listGroups(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MigrationCenterSettings}.
+   *
+   * <p>Lists all groups in a given project and location.
    *
    * <p>Sample code:
    *
@@ -3792,7 +4187,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListGroupsRequest request =
    *       ListGroupsRequest.newBuilder()
@@ -3832,7 +4227,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GroupName name = GroupName.of("[PROJECT]", "[LOCATION]", "[GROUP]");
    *   Group response = migrationCenterClient.getGroup(name);
@@ -3859,7 +4254,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name = GroupName.of("[PROJECT]", "[LOCATION]", "[GROUP]").toString();
    *   Group response = migrationCenterClient.getGroup(name);
@@ -3885,7 +4280,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetGroupRequest request =
    *       GetGroupRequest.newBuilder()
@@ -3904,7 +4299,13 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of a group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getGroup(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link MigrationCenterSettings}.
+   *
+   * <p>Gets the details of a group.
    *
    * <p>Sample code:
    *
@@ -3913,7 +4314,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetGroupRequest request =
    *       GetGroupRequest.newBuilder()
@@ -3933,6 +4334,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Creates a new group in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3940,7 +4351,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Group group = Group.newBuilder().build();
@@ -3955,7 +4366,6 @@ public class MigrationCenterClient implements BackgroundResource {
    *     the group name. The ID must be unique within the project, must conform with RFC-1034, is
    *     restricted to lower-cased letters, and has a maximum length of 63 characters. The ID must
    *     match the regular expression: `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Group, OperationMetadata> createGroupAsync(
       @Nullable LocationName parent, Group group, String groupId) {
@@ -3972,6 +4382,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Creates a new group in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3979,7 +4399,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Group group = Group.newBuilder().build();
@@ -3994,7 +4414,6 @@ public class MigrationCenterClient implements BackgroundResource {
    *     the group name. The ID must be unique within the project, must conform with RFC-1034, is
    *     restricted to lower-cased letters, and has a maximum length of 63 characters. The ID must
    *     match the regular expression: `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Group, OperationMetadata> createGroupAsync(
       String parent, Group group, String groupId) {
@@ -4011,6 +4430,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Creates a new group in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4018,7 +4447,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateGroupRequest request =
    *       CreateGroupRequest.newBuilder()
@@ -4032,7 +4461,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Group, OperationMetadata> createGroupAsync(
       CreateGroupRequest request) {
@@ -4041,7 +4469,16 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new group in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createGroupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new group in a given project and location.
    *
    * <p>Sample code:
    *
@@ -4050,7 +4487,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateGroupRequest request =
    *       CreateGroupRequest.newBuilder()
@@ -4073,7 +4510,15 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new group in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createGroupAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}.
+   *
+   * <p>Creates a new group in a given project and location.
    *
    * <p>Sample code:
    *
@@ -4082,7 +4527,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateGroupRequest request =
    *       CreateGroupRequest.newBuilder()
@@ -4105,6 +4550,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Updates the parameters of a group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4112,7 +4567,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   Group group = Group.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4125,7 +4580,6 @@ public class MigrationCenterClient implements BackgroundResource {
    *     `Group` resource by the update. The values specified in the `update_mask` are relative to
    *     the resource, not the full request. A field will be overwritten if it is in the mask. A
    *     single &#42; value in the mask lets you to overwrite all fields.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Group, OperationMetadata> updateGroupAsync(
       Group group, FieldMask updateMask) {
@@ -4138,6 +4592,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Updates the parameters of a group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4145,7 +4609,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdateGroupRequest request =
    *       UpdateGroupRequest.newBuilder()
@@ -4158,7 +4622,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Group, OperationMetadata> updateGroupAsync(
       UpdateGroupRequest request) {
@@ -4167,7 +4630,16 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateGroupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a group.
    *
    * <p>Sample code:
    *
@@ -4176,7 +4648,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdateGroupRequest request =
    *       UpdateGroupRequest.newBuilder()
@@ -4198,7 +4670,15 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateGroupAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}.
+   *
+   * <p>Updates the parameters of a group.
    *
    * <p>Sample code:
    *
@@ -4207,7 +4687,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdateGroupRequest request =
    *       UpdateGroupRequest.newBuilder()
@@ -4229,6 +4709,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Deletes a group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4236,7 +4726,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GroupName name = GroupName.of("[PROJECT]", "[LOCATION]", "[GROUP]");
    *   migrationCenterClient.deleteGroupAsync(name).get();
@@ -4244,7 +4734,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the group resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteGroupAsync(
       @Nullable GroupName name) {
@@ -4257,6 +4746,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Deletes a group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4264,7 +4763,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name = GroupName.of("[PROJECT]", "[LOCATION]", "[GROUP]").toString();
    *   migrationCenterClient.deleteGroupAsync(name).get();
@@ -4272,7 +4771,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the group resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteGroupAsync(String name) {
     DeleteGroupRequest request = DeleteGroupRequest.newBuilder().setName(name).build();
@@ -4283,6 +4781,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Deletes a group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4290,7 +4798,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteGroupRequest request =
    *       DeleteGroupRequest.newBuilder()
@@ -4302,7 +4810,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteGroupAsync(
       DeleteGroupRequest request) {
@@ -4311,7 +4818,16 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteGroupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a group.
    *
    * <p>Sample code:
    *
@@ -4320,7 +4836,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteGroupRequest request =
    *       DeleteGroupRequest.newBuilder()
@@ -4341,7 +4857,15 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteGroupAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}.
+   *
+   * <p>Deletes a group.
    *
    * <p>Sample code:
    *
@@ -4350,7 +4874,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteGroupRequest request =
    *       DeleteGroupRequest.newBuilder()
@@ -4371,6 +4895,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Adds assets to a group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4378,7 +4912,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GroupName group = GroupName.of("[PROJECT]", "[LOCATION]", "[GROUP]");
    *   Group response = migrationCenterClient.addAssetsToGroupAsync(group).get();
@@ -4386,7 +4920,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param group Required. Group reference.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Group, OperationMetadata> addAssetsToGroupAsync(
       @Nullable GroupName group) {
@@ -4401,6 +4934,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Adds assets to a group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4408,7 +4951,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String group = GroupName.of("[PROJECT]", "[LOCATION]", "[GROUP]").toString();
    *   Group response = migrationCenterClient.addAssetsToGroupAsync(group).get();
@@ -4416,7 +4959,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param group Required. Group reference.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Group, OperationMetadata> addAssetsToGroupAsync(String group) {
     AddAssetsToGroupRequest request = AddAssetsToGroupRequest.newBuilder().setGroup(group).build();
@@ -4427,6 +4969,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Adds assets to a group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4434,7 +4986,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   AddAssetsToGroupRequest request =
    *       AddAssetsToGroupRequest.newBuilder()
@@ -4448,7 +5000,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Group, OperationMetadata> addAssetsToGroupAsync(
       AddAssetsToGroupRequest request) {
@@ -4457,7 +5008,16 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Adds assets to a group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code addAssetsToGroupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Adds assets to a group.
    *
    * <p>Sample code:
    *
@@ -4466,7 +5026,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   AddAssetsToGroupRequest request =
    *       AddAssetsToGroupRequest.newBuilder()
@@ -4489,7 +5049,15 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Adds assets to a group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code addAssetsToGroupAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}.
+   *
+   * <p>Adds assets to a group.
    *
    * <p>Sample code:
    *
@@ -4498,7 +5066,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   AddAssetsToGroupRequest request =
    *       AddAssetsToGroupRequest.newBuilder()
@@ -4522,6 +5090,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Removes assets from a group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4529,7 +5107,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GroupName group = GroupName.of("[PROJECT]", "[LOCATION]", "[GROUP]");
    *   Group response = migrationCenterClient.removeAssetsFromGroupAsync(group).get();
@@ -4537,7 +5115,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param group Required. Group reference.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Group, OperationMetadata> removeAssetsFromGroupAsync(
       @Nullable GroupName group) {
@@ -4552,6 +5129,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Removes assets from a group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4559,7 +5146,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String group = GroupName.of("[PROJECT]", "[LOCATION]", "[GROUP]").toString();
    *   Group response = migrationCenterClient.removeAssetsFromGroupAsync(group).get();
@@ -4567,7 +5154,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param group Required. Group reference.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Group, OperationMetadata> removeAssetsFromGroupAsync(String group) {
     RemoveAssetsFromGroupRequest request =
@@ -4579,6 +5165,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Removes assets from a group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4586,7 +5182,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   RemoveAssetsFromGroupRequest request =
    *       RemoveAssetsFromGroupRequest.newBuilder()
@@ -4600,7 +5196,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Group, OperationMetadata> removeAssetsFromGroupAsync(
       RemoveAssetsFromGroupRequest request) {
@@ -4609,7 +5204,16 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Removes assets from a group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code removeAssetsFromGroupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Removes assets from a group.
    *
    * <p>Sample code:
    *
@@ -4618,7 +5222,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   RemoveAssetsFromGroupRequest request =
    *       RemoveAssetsFromGroupRequest.newBuilder()
@@ -4641,7 +5245,15 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Removes assets from a group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code removeAssetsFromGroupAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}.
+   *
+   * <p>Removes assets from a group.
    *
    * <p>Sample code:
    *
@@ -4650,7 +5262,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   RemoveAssetsFromGroupRequest request =
    *       RemoveAssetsFromGroupRequest.newBuilder()
@@ -4682,7 +5294,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   SourceName parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]");
    *   for (ErrorFrame element : migrationCenterClient.listErrorFrames(parent).iterateAll()) {
@@ -4713,7 +5325,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]").toString();
    *   for (ErrorFrame element : migrationCenterClient.listErrorFrames(parent).iterateAll()) {
@@ -4741,7 +5353,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListErrorFramesRequest request =
    *       ListErrorFramesRequest.newBuilder()
@@ -4774,7 +5386,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListErrorFramesRequest request =
    *       ListErrorFramesRequest.newBuilder()
@@ -4799,7 +5411,14 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all error frames in a given source and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listErrorFrames(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MigrationCenterSettings}.
+   *
+   * <p>Lists all error frames in a given source and location.
    *
    * <p>Sample code:
    *
@@ -4808,7 +5427,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListErrorFramesRequest request =
    *       ListErrorFramesRequest.newBuilder()
@@ -4849,7 +5468,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ErrorFrameName name =
    *       ErrorFrameName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[ERROR_FRAME]");
@@ -4878,7 +5497,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name =
    *       ErrorFrameName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[ERROR_FRAME]").toString();
@@ -4906,7 +5525,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetErrorFrameRequest request =
    *       GetErrorFrameRequest.newBuilder()
@@ -4928,7 +5547,13 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of an error frame.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getErrorFrame(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link MigrationCenterSettings}.
+   *
+   * <p>Gets the details of an error frame.
    *
    * <p>Sample code:
    *
@@ -4937,7 +5562,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetErrorFrameRequest request =
    *       GetErrorFrameRequest.newBuilder()
@@ -4968,7 +5593,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Source element : migrationCenterClient.listSources(parent).iterateAll()) {
@@ -4999,7 +5624,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Source element : migrationCenterClient.listSources(parent).iterateAll()) {
@@ -5027,7 +5652,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListSourcesRequest request =
    *       ListSourcesRequest.newBuilder()
@@ -5061,7 +5686,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListSourcesRequest request =
    *       ListSourcesRequest.newBuilder()
@@ -5087,7 +5712,14 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the sources in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSources(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MigrationCenterSettings}.
+   *
+   * <p>Lists all the sources in a given project and location.
    *
    * <p>Sample code:
    *
@@ -5096,7 +5728,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListSourcesRequest request =
    *       ListSourcesRequest.newBuilder()
@@ -5136,7 +5768,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   SourceName name = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]");
    *   Source response = migrationCenterClient.getSource(name);
@@ -5163,7 +5795,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]").toString();
    *   Source response = migrationCenterClient.getSource(name);
@@ -5189,7 +5821,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetSourceRequest request =
    *       GetSourceRequest.newBuilder()
@@ -5208,7 +5840,13 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of a source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSource(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link MigrationCenterSettings}.
+   *
+   * <p>Gets the details of a source.
    *
    * <p>Sample code:
    *
@@ -5217,7 +5855,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetSourceRequest request =
    *       GetSourceRequest.newBuilder()
@@ -5237,6 +5875,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Creates a new source in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5244,7 +5892,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Source source = Source.newBuilder().build();
@@ -5259,7 +5907,6 @@ public class MigrationCenterClient implements BackgroundResource {
    *     of the source name. The ID must be unique within the project, must conform with RFC-1034,
    *     is restricted to lower-cased letters, and has a maximum length of 63 characters. The ID
    *     must match the regular expression: `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Source, OperationMetadata> createSourceAsync(
       @Nullable LocationName parent, Source source, String sourceId) {
@@ -5276,6 +5923,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Creates a new source in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5283,7 +5940,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Source source = Source.newBuilder().build();
@@ -5298,7 +5955,6 @@ public class MigrationCenterClient implements BackgroundResource {
    *     of the source name. The ID must be unique within the project, must conform with RFC-1034,
    *     is restricted to lower-cased letters, and has a maximum length of 63 characters. The ID
    *     must match the regular expression: `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Source, OperationMetadata> createSourceAsync(
       String parent, Source source, String sourceId) {
@@ -5315,6 +5971,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Creates a new source in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5322,7 +5988,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateSourceRequest request =
    *       CreateSourceRequest.newBuilder()
@@ -5336,7 +6002,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Source, OperationMetadata> createSourceAsync(
       CreateSourceRequest request) {
@@ -5345,7 +6010,16 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new source in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createSourceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new source in a given project and location.
    *
    * <p>Sample code:
    *
@@ -5354,7 +6028,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateSourceRequest request =
    *       CreateSourceRequest.newBuilder()
@@ -5377,7 +6051,15 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new source in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createSourceAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}.
+   *
+   * <p>Creates a new source in a given project and location.
    *
    * <p>Sample code:
    *
@@ -5386,7 +6068,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateSourceRequest request =
    *       CreateSourceRequest.newBuilder()
@@ -5410,6 +6092,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Updates the parameters of a source.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5417,7 +6109,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   Source source = Source.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5430,7 +6122,6 @@ public class MigrationCenterClient implements BackgroundResource {
    *     `Source` resource by the update. The values specified in the `update_mask` field are
    *     relative to the resource, not the full request. A field will be overwritten if it is in the
    *     mask. A single &#42; value in the mask lets you to overwrite all fields.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Source, OperationMetadata> updateSourceAsync(
       Source source, FieldMask updateMask) {
@@ -5443,6 +6134,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Updates the parameters of a source.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5450,7 +6151,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdateSourceRequest request =
    *       UpdateSourceRequest.newBuilder()
@@ -5463,7 +6164,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Source, OperationMetadata> updateSourceAsync(
       UpdateSourceRequest request) {
@@ -5472,7 +6172,16 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateSourceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a source.
    *
    * <p>Sample code:
    *
@@ -5481,7 +6190,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdateSourceRequest request =
    *       UpdateSourceRequest.newBuilder()
@@ -5503,7 +6212,15 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateSourceAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}.
+   *
+   * <p>Updates the parameters of a source.
    *
    * <p>Sample code:
    *
@@ -5512,7 +6229,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdateSourceRequest request =
    *       UpdateSourceRequest.newBuilder()
@@ -5535,6 +6252,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Deletes a source.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5542,7 +6269,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   SourceName name = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]");
    *   migrationCenterClient.deleteSourceAsync(name).get();
@@ -5550,7 +6277,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteSourceAsync(
       @Nullable SourceName name) {
@@ -5563,6 +6289,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Deletes a source.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5570,7 +6306,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]").toString();
    *   migrationCenterClient.deleteSourceAsync(name).get();
@@ -5578,7 +6314,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteSourceAsync(String name) {
     DeleteSourceRequest request = DeleteSourceRequest.newBuilder().setName(name).build();
@@ -5589,6 +6324,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Deletes a source.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5596,7 +6341,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteSourceRequest request =
    *       DeleteSourceRequest.newBuilder()
@@ -5608,7 +6353,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteSourceAsync(
       DeleteSourceRequest request) {
@@ -5617,7 +6361,16 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteSourceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a source.
    *
    * <p>Sample code:
    *
@@ -5626,7 +6379,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteSourceRequest request =
    *       DeleteSourceRequest.newBuilder()
@@ -5647,7 +6400,15 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteSourceAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}.
+   *
+   * <p>Deletes a source.
    *
    * <p>Sample code:
    *
@@ -5656,7 +6417,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteSourceRequest request =
    *       DeleteSourceRequest.newBuilder()
@@ -5685,7 +6446,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (PreferenceSet element : migrationCenterClient.listPreferenceSets(parent).iterateAll()) {
@@ -5716,7 +6477,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (PreferenceSet element : migrationCenterClient.listPreferenceSets(parent).iterateAll()) {
@@ -5745,7 +6506,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListPreferenceSetsRequest request =
    *       ListPreferenceSetsRequest.newBuilder()
@@ -5779,7 +6540,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListPreferenceSetsRequest request =
    *       ListPreferenceSetsRequest.newBuilder()
@@ -5804,7 +6565,14 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the preference sets in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPreferenceSets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MigrationCenterSettings}.
+   *
+   * <p>Lists all the preference sets in a given project and location.
    *
    * <p>Sample code:
    *
@@ -5813,7 +6581,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListPreferenceSetsRequest request =
    *       ListPreferenceSetsRequest.newBuilder()
@@ -5854,7 +6622,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   PreferenceSetName name = PreferenceSetName.of("[PROJECT]", "[LOCATION]", "[PREFERENCE_SET]");
    *   PreferenceSet response = migrationCenterClient.getPreferenceSet(name);
@@ -5881,7 +6649,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name = PreferenceSetName.of("[PROJECT]", "[LOCATION]", "[PREFERENCE_SET]").toString();
    *   PreferenceSet response = migrationCenterClient.getPreferenceSet(name);
@@ -5907,7 +6675,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetPreferenceSetRequest request =
    *       GetPreferenceSetRequest.newBuilder()
@@ -5927,7 +6695,14 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of a preference set.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPreferenceSet(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MigrationCenterSettings}.
+   *
+   * <p>Gets the details of a preference set.
    *
    * <p>Sample code:
    *
@@ -5936,7 +6711,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetPreferenceSetRequest request =
    *       GetPreferenceSetRequest.newBuilder()
@@ -5958,6 +6733,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Creates a new preference set in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5965,7 +6750,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   PreferenceSet preferenceSet = PreferenceSet.newBuilder().build();
@@ -5983,7 +6768,6 @@ public class MigrationCenterClient implements BackgroundResource {
    *     last component of the preference set name. The ID must be unique within the project, must
    *     conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63
    *     characters. The ID must match the regular expression `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PreferenceSet, OperationMetadata> createPreferenceSetAsync(
       @Nullable LocationName parent, PreferenceSet preferenceSet, String preferenceSetId) {
@@ -6000,6 +6784,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Creates a new preference set in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6007,7 +6801,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   PreferenceSet preferenceSet = PreferenceSet.newBuilder().build();
@@ -6025,7 +6819,6 @@ public class MigrationCenterClient implements BackgroundResource {
    *     last component of the preference set name. The ID must be unique within the project, must
    *     conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63
    *     characters. The ID must match the regular expression `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PreferenceSet, OperationMetadata> createPreferenceSetAsync(
       String parent, PreferenceSet preferenceSet, String preferenceSetId) {
@@ -6042,6 +6835,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Creates a new preference set in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6049,7 +6852,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreatePreferenceSetRequest request =
    *       CreatePreferenceSetRequest.newBuilder()
@@ -6063,7 +6866,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PreferenceSet, OperationMetadata> createPreferenceSetAsync(
       CreatePreferenceSetRequest request) {
@@ -6072,7 +6874,16 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new preference set in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createPreferenceSetAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new preference set in a given project and location.
    *
    * <p>Sample code:
    *
@@ -6081,7 +6892,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreatePreferenceSetRequest request =
    *       CreatePreferenceSetRequest.newBuilder()
@@ -6104,7 +6915,15 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new preference set in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createPreferenceSetAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}.
+   *
+   * <p>Creates a new preference set in a given project and location.
    *
    * <p>Sample code:
    *
@@ -6113,7 +6932,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreatePreferenceSetRequest request =
    *       CreatePreferenceSetRequest.newBuilder()
@@ -6137,6 +6956,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Updates the parameters of a preference set.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6144,7 +6973,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   PreferenceSet preferenceSet = PreferenceSet.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -6158,7 +6987,6 @@ public class MigrationCenterClient implements BackgroundResource {
    *     `PreferenceSet` resource by the update. The values specified in the `update_mask` field are
    *     relative to the resource, not the full request. A field will be overwritten if it is in the
    *     mask. A single &#42; value in the mask lets you to overwrite all fields.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PreferenceSet, OperationMetadata> updatePreferenceSetAsync(
       PreferenceSet preferenceSet, FieldMask updateMask) {
@@ -6174,6 +7002,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Updates the parameters of a preference set.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6181,7 +7019,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdatePreferenceSetRequest request =
    *       UpdatePreferenceSetRequest.newBuilder()
@@ -6194,7 +7032,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PreferenceSet, OperationMetadata> updatePreferenceSetAsync(
       UpdatePreferenceSetRequest request) {
@@ -6203,7 +7040,16 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a preference set.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updatePreferenceSetAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a preference set.
    *
    * <p>Sample code:
    *
@@ -6212,7 +7058,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdatePreferenceSetRequest request =
    *       UpdatePreferenceSetRequest.newBuilder()
@@ -6234,7 +7080,15 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a preference set.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updatePreferenceSetAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}.
+   *
+   * <p>Updates the parameters of a preference set.
    *
    * <p>Sample code:
    *
@@ -6243,7 +7097,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdatePreferenceSetRequest request =
    *       UpdatePreferenceSetRequest.newBuilder()
@@ -6266,6 +7120,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Deletes a preference set.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6273,7 +7137,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   PreferenceSetName name = PreferenceSetName.of("[PROJECT]", "[LOCATION]", "[PREFERENCE_SET]");
    *   migrationCenterClient.deletePreferenceSetAsync(name).get();
@@ -6281,7 +7145,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the group resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePreferenceSetAsync(
       @Nullable PreferenceSetName name) {
@@ -6296,6 +7159,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Deletes a preference set.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6303,7 +7176,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name = PreferenceSetName.of("[PROJECT]", "[LOCATION]", "[PREFERENCE_SET]").toString();
    *   migrationCenterClient.deletePreferenceSetAsync(name).get();
@@ -6311,7 +7184,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the group resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePreferenceSetAsync(String name) {
     DeletePreferenceSetRequest request =
@@ -6323,6 +7195,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Deletes a preference set.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6330,7 +7212,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeletePreferenceSetRequest request =
    *       DeletePreferenceSetRequest.newBuilder()
@@ -6343,7 +7225,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePreferenceSetAsync(
       DeletePreferenceSetRequest request) {
@@ -6352,7 +7233,16 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a preference set.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deletePreferenceSetAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a preference set.
    *
    * <p>Sample code:
    *
@@ -6361,7 +7251,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeletePreferenceSetRequest request =
    *       DeletePreferenceSetRequest.newBuilder()
@@ -6383,7 +7273,15 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a preference set.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deletePreferenceSetAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}.
+   *
+   * <p>Deletes a preference set.
    *
    * <p>Sample code:
    *
@@ -6392,7 +7290,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeletePreferenceSetRequest request =
    *       DeletePreferenceSetRequest.newBuilder()
@@ -6422,7 +7320,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   SettingsName name = SettingsName.of("[PROJECT]", "[LOCATION]");
    *   Settings response = migrationCenterClient.getSettings(name);
@@ -6449,7 +7347,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name = SettingsName.of("[PROJECT]", "[LOCATION]").toString();
    *   Settings response = migrationCenterClient.getSettings(name);
@@ -6475,7 +7373,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetSettingsRequest request =
    *       GetSettingsRequest.newBuilder()
@@ -6494,7 +7392,13 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of regional settings.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSettings(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link MigrationCenterSettings}.
+   *
+   * <p>Gets the details of regional settings.
    *
    * <p>Sample code:
    *
@@ -6503,7 +7407,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetSettingsRequest request =
    *       GetSettingsRequest.newBuilder()
@@ -6523,6 +7427,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Updates the regional-level project settings.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6530,7 +7444,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   Settings settings = Settings.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -6543,7 +7457,6 @@ public class MigrationCenterClient implements BackgroundResource {
    *     `Settings` resource by the update. The values specified in the `update_mask` field are
    *     relative to the resource, not the full request. A field will be overwritten if it is in the
    *     mask. A single &#42; value in the mask lets you to overwrite all fields.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Settings, OperationMetadata> updateSettingsAsync(
       Settings settings, FieldMask updateMask) {
@@ -6556,6 +7469,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Updates the regional-level project settings.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6563,7 +7486,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdateSettingsRequest request =
    *       UpdateSettingsRequest.newBuilder()
@@ -6576,7 +7499,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Settings, OperationMetadata> updateSettingsAsync(
       UpdateSettingsRequest request) {
@@ -6585,7 +7507,16 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the regional-level project settings.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateSettingsAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the regional-level project settings.
    *
    * <p>Sample code:
    *
@@ -6594,7 +7525,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdateSettingsRequest request =
    *       UpdateSettingsRequest.newBuilder()
@@ -6616,7 +7547,15 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the regional-level project settings.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateSettingsAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}.
+   *
+   * <p>Updates the regional-level project settings.
    *
    * <p>Sample code:
    *
@@ -6625,7 +7564,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   UpdateSettingsRequest request =
    *       UpdateSettingsRequest.newBuilder()
@@ -6648,6 +7587,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Creates a report configuration.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6655,7 +7604,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ReportConfig reportConfig = ReportConfig.newBuilder().build();
@@ -6671,7 +7620,6 @@ public class MigrationCenterClient implements BackgroundResource {
    *     last component of the report config name. The ID must be unique within the project, must
    *     conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63
    *     characters. The ID must match the regular expression: [a-z]([a-z0-9-]{0,61}[a-z0-9])?.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ReportConfig, OperationMetadata> createReportConfigAsync(
       @Nullable LocationName parent, ReportConfig reportConfig, String reportConfigId) {
@@ -6688,6 +7636,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Creates a report configuration.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6695,7 +7653,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ReportConfig reportConfig = ReportConfig.newBuilder().build();
@@ -6711,7 +7669,6 @@ public class MigrationCenterClient implements BackgroundResource {
    *     last component of the report config name. The ID must be unique within the project, must
    *     conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63
    *     characters. The ID must match the regular expression: [a-z]([a-z0-9-]{0,61}[a-z0-9])?.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ReportConfig, OperationMetadata> createReportConfigAsync(
       String parent, ReportConfig reportConfig, String reportConfigId) {
@@ -6728,6 +7685,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Creates a report configuration.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6735,7 +7702,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateReportConfigRequest request =
    *       CreateReportConfigRequest.newBuilder()
@@ -6749,7 +7716,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ReportConfig, OperationMetadata> createReportConfigAsync(
       CreateReportConfigRequest request) {
@@ -6758,7 +7724,16 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a report configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createReportConfigAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a report configuration.
    *
    * <p>Sample code:
    *
@@ -6767,7 +7742,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateReportConfigRequest request =
    *       CreateReportConfigRequest.newBuilder()
@@ -6790,7 +7765,15 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a report configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createReportConfigAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}.
+   *
+   * <p>Creates a report configuration.
    *
    * <p>Sample code:
    *
@@ -6799,7 +7782,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateReportConfigRequest request =
    *       CreateReportConfigRequest.newBuilder()
@@ -6830,7 +7813,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ReportConfigName name = ReportConfigName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]");
    *   ReportConfig response = migrationCenterClient.getReportConfig(name);
@@ -6857,7 +7840,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name = ReportConfigName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]").toString();
    *   ReportConfig response = migrationCenterClient.getReportConfig(name);
@@ -6883,7 +7866,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetReportConfigRequest request =
    *       GetReportConfigRequest.newBuilder()
@@ -6902,7 +7885,13 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single ReportConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getReportConfig(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link MigrationCenterSettings}.
+   *
+   * <p>Gets details of a single ReportConfig.
    *
    * <p>Sample code:
    *
@@ -6911,7 +7900,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetReportConfigRequest request =
    *       GetReportConfigRequest.newBuilder()
@@ -6939,7 +7928,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (ReportConfig element : migrationCenterClient.listReportConfigs(parent).iterateAll()) {
@@ -6970,7 +7959,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (ReportConfig element : migrationCenterClient.listReportConfigs(parent).iterateAll()) {
@@ -6999,7 +7988,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListReportConfigsRequest request =
    *       ListReportConfigsRequest.newBuilder()
@@ -7033,7 +8022,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListReportConfigsRequest request =
    *       ListReportConfigsRequest.newBuilder()
@@ -7059,7 +8048,14 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists ReportConfigs in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listReportConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MigrationCenterSettings}.
+   *
+   * <p>Lists ReportConfigs in a given project and location.
    *
    * <p>Sample code:
    *
@@ -7068,7 +8064,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListReportConfigsRequest request =
    *       ListReportConfigsRequest.newBuilder()
@@ -7103,6 +8099,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Deletes a ReportConfig.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7110,7 +8116,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ReportConfigName name = ReportConfigName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]");
    *   migrationCenterClient.deleteReportConfigAsync(name).get();
@@ -7118,7 +8124,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteReportConfigAsync(
       @Nullable ReportConfigName name) {
@@ -7133,6 +8138,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Deletes a ReportConfig.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7140,7 +8155,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name = ReportConfigName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]").toString();
    *   migrationCenterClient.deleteReportConfigAsync(name).get();
@@ -7148,7 +8163,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteReportConfigAsync(String name) {
     DeleteReportConfigRequest request =
@@ -7160,6 +8174,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Deletes a ReportConfig.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7167,7 +8191,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteReportConfigRequest request =
    *       DeleteReportConfigRequest.newBuilder()
@@ -7180,7 +8204,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteReportConfigAsync(
       DeleteReportConfigRequest request) {
@@ -7189,7 +8212,16 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a ReportConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteReportConfigAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a ReportConfig.
    *
    * <p>Sample code:
    *
@@ -7198,7 +8230,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteReportConfigRequest request =
    *       DeleteReportConfigRequest.newBuilder()
@@ -7220,7 +8252,15 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a ReportConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteReportConfigAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}.
+   *
+   * <p>Deletes a ReportConfig.
    *
    * <p>Sample code:
    *
@@ -7229,7 +8269,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteReportConfigRequest request =
    *       DeleteReportConfigRequest.newBuilder()
@@ -7252,6 +8292,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Creates a report.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7259,7 +8309,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ReportConfigName parent = ReportConfigName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]");
    *   Report report = Report.newBuilder().build();
@@ -7274,7 +8324,6 @@ public class MigrationCenterClient implements BackgroundResource {
    *     of the report name. The id must be unique within the project, must conform with RFC-1034,
    *     is restricted to lower-cased letters, and has a maximum length of 63 characters. The id
    *     must match the regular expression: [a-z]([a-z0-9-]{0,61}[a-z0-9])?.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Report, OperationMetadata> createReportAsync(
       @Nullable ReportConfigName parent, Report report, String reportId) {
@@ -7291,6 +8340,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Creates a report.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7298,7 +8357,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = ReportConfigName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]").toString();
    *   Report report = Report.newBuilder().build();
@@ -7313,7 +8372,6 @@ public class MigrationCenterClient implements BackgroundResource {
    *     of the report name. The id must be unique within the project, must conform with RFC-1034,
    *     is restricted to lower-cased letters, and has a maximum length of 63 characters. The id
    *     must match the regular expression: [a-z]([a-z0-9-]{0,61}[a-z0-9])?.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Report, OperationMetadata> createReportAsync(
       String parent, Report report, String reportId) {
@@ -7330,6 +8388,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Creates a report.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7337,7 +8405,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateReportRequest request =
    *       CreateReportRequest.newBuilder()
@@ -7352,7 +8420,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Report, OperationMetadata> createReportAsync(
       CreateReportRequest request) {
@@ -7361,7 +8428,16 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a report.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createReportAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a report.
    *
    * <p>Sample code:
    *
@@ -7370,7 +8446,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateReportRequest request =
    *       CreateReportRequest.newBuilder()
@@ -7394,7 +8470,15 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a report.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createReportAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}.
+   *
+   * <p>Creates a report.
    *
    * <p>Sample code:
    *
@@ -7403,7 +8487,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   CreateReportRequest request =
    *       CreateReportRequest.newBuilder()
@@ -7435,7 +8519,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ReportName name = ReportName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]", "[REPORT]");
    *   Report response = migrationCenterClient.getReport(name);
@@ -7462,7 +8546,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name =
    *       ReportName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]", "[REPORT]").toString();
@@ -7489,7 +8573,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetReportRequest request =
    *       GetReportRequest.newBuilder()
@@ -7511,7 +8595,13 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single Report.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getReport(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link MigrationCenterSettings}.
+   *
+   * <p>Gets details of a single Report.
    *
    * <p>Sample code:
    *
@@ -7520,7 +8610,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetReportRequest request =
    *       GetReportRequest.newBuilder()
@@ -7550,7 +8640,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ReportConfigName parent = ReportConfigName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]");
    *   for (Report element : migrationCenterClient.listReports(parent).iterateAll()) {
@@ -7581,7 +8671,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String parent = ReportConfigName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]").toString();
    *   for (Report element : migrationCenterClient.listReports(parent).iterateAll()) {
@@ -7609,7 +8699,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListReportsRequest request =
    *       ListReportsRequest.newBuilder()
@@ -7645,7 +8735,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListReportsRequest request =
    *       ListReportsRequest.newBuilder()
@@ -7673,7 +8763,14 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Reports in a given ReportConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listReports(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MigrationCenterSettings}.
+   *
+   * <p>Lists Reports in a given ReportConfig.
    *
    * <p>Sample code:
    *
@@ -7682,7 +8779,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListReportsRequest request =
    *       ListReportsRequest.newBuilder()
@@ -7717,6 +8814,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Deletes a Report.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7724,7 +8831,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ReportName name = ReportName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]", "[REPORT]");
    *   migrationCenterClient.deleteReportAsync(name).get();
@@ -7732,7 +8839,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteReportAsync(
       @Nullable ReportName name) {
@@ -7745,6 +8851,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Deletes a Report.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7752,7 +8868,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   String name =
    *       ReportName.of("[PROJECT]", "[LOCATION]", "[REPORT_CONFIG]", "[REPORT]").toString();
@@ -7761,7 +8877,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteReportAsync(String name) {
     DeleteReportRequest request = DeleteReportRequest.newBuilder().setName(name).build();
@@ -7772,6 +8887,16 @@ public class MigrationCenterClient implements BackgroundResource {
   /**
    * Deletes a Report.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7779,7 +8904,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteReportRequest request =
    *       DeleteReportRequest.newBuilder()
@@ -7793,7 +8918,6 @@ public class MigrationCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteReportAsync(
       DeleteReportRequest request) {
@@ -7802,7 +8926,16 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a Report.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteReportAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a Report.
    *
    * <p>Sample code:
    *
@@ -7811,7 +8944,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteReportRequest request =
    *       DeleteReportRequest.newBuilder()
@@ -7834,7 +8967,15 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a Report.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteReportAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MigrationCenterSettings}.
+   *
+   * <p>Deletes a Report.
    *
    * <p>Sample code:
    *
@@ -7843,7 +8984,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   DeleteReportRequest request =
    *       DeleteReportRequest.newBuilder()
@@ -7874,7 +9015,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -7907,7 +9048,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -7932,7 +9073,14 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MigrationCenterSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -7941,7 +9089,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -7981,7 +9129,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = migrationCenterClient.getLocation(request);
@@ -7997,7 +9145,13 @@ public class MigrationCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link MigrationCenterSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -8006,7 +9160,7 @@ public class MigrationCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationCenterClient migrationCenterClient = MigrationCenterClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = migrationCenterClient.getLocationCallable().futureCall(request);

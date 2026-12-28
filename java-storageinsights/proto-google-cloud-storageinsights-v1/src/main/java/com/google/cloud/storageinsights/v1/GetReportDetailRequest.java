@@ -24,7 +24,8 @@ package com.google.cloud.storageinsights.v1;
  *
  *
  * <pre>
- * Message for getting a ReportDetail
+ * Request message for
+ * [`GetReportDetail`][google.cloud.storageinsights.v1.StorageInsights.GetReportDetail].
  * </pre>
  *
  * Protobuf type {@code google.cloud.storageinsights.v1.GetReportDetailRequest}
@@ -292,7 +293,8 @@ public final class GetReportDetailRequest extends com.google.protobuf.GeneratedM
    *
    *
    * <pre>
-   * Message for getting a ReportDetail
+   * Request message for
+   * [`GetReportDetail`][google.cloud.storageinsights.v1.StorageInsights.GetReportDetail].
    * </pre>
    *
    * Protobuf type {@code google.cloud.storageinsights.v1.GetReportDetailRequest}

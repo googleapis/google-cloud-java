@@ -133,7 +133,6 @@ public interface ListUsersRequestOrBuilder
    * * `name`
    * * `role`
    * * `serviceAccount`
-   * * `userId`
    * </pre>
    *
    * <code>string filter = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -167,7 +166,6 @@ public interface ListUsersRequestOrBuilder
    * * `name`
    * * `role`
    * * `serviceAccount`
-   * * `userId`
    * </pre>
    *
    * <code>string filter = 4 [(.google.api.field_behavior) = OPTIONAL];</code>

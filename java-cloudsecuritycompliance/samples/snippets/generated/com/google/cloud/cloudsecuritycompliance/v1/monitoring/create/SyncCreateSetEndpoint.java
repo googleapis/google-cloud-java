@@ -19,7 +19,6 @@ package com.google.cloud.cloudsecuritycompliance.v1.samples;
 // [START cloudsecuritycompliance_v1_generated_Monitoring_Create_SetEndpoint_sync]
 import com.google.cloud.cloudsecuritycompliance.v1.MonitoringClient;
 import com.google.cloud.cloudsecuritycompliance.v1.MonitoringSettings;
-import com.google.cloud.cloudsecuritycompliance.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     MonitoringSettings monitoringSettings =
         MonitoringSettings.newBuilder().setEndpoint(myEndpoint).build();
     MonitoringClient monitoringClient = MonitoringClient.create(monitoringSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    monitoringClient.close();
   }
 }
 // [END cloudsecuritycompliance_v1_generated_Monitoring_Create_SetEndpoint_sync]

@@ -18,9 +18,9 @@ package com.google.cloud.clouddms.v1.samples;
 
 // [START datamigration_v1_generated_DataMigrationService_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.clouddms.v1.DataMigrationServiceClient;
 import com.google.cloud.clouddms.v1.DataMigrationServiceSettings;
-import com.google.cloud.clouddms.v1.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     DataMigrationServiceSettings dataMigrationServiceSettings =
         DataMigrationServiceSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     DataMigrationServiceClient dataMigrationServiceClient =
         DataMigrationServiceClient.create(dataMigrationServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    dataMigrationServiceClient.close();
   }
 }
 // [END datamigration_v1_generated_DataMigrationService_Create_SetCredentialsProvider_sync]

@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
  *   PlacementName name = PlacementName.of("[NETWORK_CODE]", "[PLACEMENT]");
  *   Placement response = placementServiceClient.getPlacement(name);
@@ -235,8 +235,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of PlacementServiceSettings to
  * create(). For example:
@@ -248,13 +249,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * PlacementServiceSettings placementServiceSettings =
  *     PlacementServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * PlacementServiceClient placementServiceClient =
  *     PlacementServiceClient.create(placementServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * placementServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -264,11 +268,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * PlacementServiceSettings placementServiceSettings =
  *     PlacementServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * PlacementServiceClient placementServiceClient =
  *     PlacementServiceClient.create(placementServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * placementServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -335,7 +342,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   PlacementName name = PlacementName.of("[NETWORK_CODE]", "[PLACEMENT]");
    *   Placement response = placementServiceClient.getPlacement(name);
@@ -363,7 +370,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   String name = PlacementName.of("[NETWORK_CODE]", "[PLACEMENT]").toString();
    *   Placement response = placementServiceClient.getPlacement(name);
@@ -390,7 +397,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   GetPlacementRequest request =
    *       GetPlacementRequest.newBuilder()
@@ -409,7 +416,13 @@ public class PlacementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `Placement` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPlacement(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PlacementServiceSettings}.
+   *
+   * <p>Retrieves a `Placement` object.
    *
    * <p>Sample code:
    *
@@ -418,7 +431,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   GetPlacementRequest request =
    *       GetPlacementRequest.newBuilder()
@@ -446,7 +459,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   for (Placement element : placementServiceClient.listPlacements(parent).iterateAll()) {
@@ -478,7 +491,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   for (Placement element : placementServiceClient.listPlacements(parent).iterateAll()) {
@@ -507,7 +520,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   ListPlacementsRequest request =
    *       ListPlacementsRequest.newBuilder()
@@ -542,7 +555,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   ListPlacementsRequest request =
    *       ListPlacementsRequest.newBuilder()
@@ -569,7 +582,14 @@ public class PlacementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `Placement` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPlacements(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PlacementServiceSettings}.
+   *
+   * <p>Lists `Placement` objects.
    *
    * <p>Sample code:
    *
@@ -578,7 +598,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   ListPlacementsRequest request =
    *       ListPlacementsRequest.newBuilder()
@@ -621,7 +641,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   Placement placement = Placement.newBuilder().build();
@@ -654,7 +674,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   Placement placement = Placement.newBuilder().build();
@@ -684,7 +704,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   CreatePlacementRequest request =
    *       CreatePlacementRequest.newBuilder()
@@ -704,7 +724,13 @@ public class PlacementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an `Placement` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createPlacement(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PlacementServiceSettings}.
+   *
+   * <p>Creates an `Placement` object.
    *
    * <p>Sample code:
    *
@@ -713,7 +739,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   CreatePlacementRequest request =
    *       CreatePlacementRequest.newBuilder()
@@ -742,7 +768,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   Placement placement = Placement.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -776,7 +802,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   UpdatePlacementRequest request =
    *       UpdatePlacementRequest.newBuilder()
@@ -796,7 +822,13 @@ public class PlacementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an `Placement` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updatePlacement(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PlacementServiceSettings}.
+   *
+   * <p>Updates an `Placement` object.
    *
    * <p>Sample code:
    *
@@ -805,7 +837,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   UpdatePlacementRequest request =
    *       UpdatePlacementRequest.newBuilder()
@@ -834,7 +866,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<CreatePlacementRequest> requests = new ArrayList<>();
@@ -871,7 +903,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<CreatePlacementRequest> requests = new ArrayList<>();
@@ -908,7 +940,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   BatchCreatePlacementsRequest request =
    *       BatchCreatePlacementsRequest.newBuilder()
@@ -930,7 +962,14 @@ public class PlacementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates `Placement` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchCreatePlacements(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PlacementServiceSettings}.
+   *
+   * <p>Creates `Placement` objects.
    *
    * <p>Sample code:
    *
@@ -939,7 +978,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   BatchCreatePlacementsRequest request =
    *       BatchCreatePlacementsRequest.newBuilder()
@@ -969,7 +1008,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<UpdatePlacementRequest> requests = new ArrayList<>();
@@ -1006,7 +1045,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<UpdatePlacementRequest> requests = new ArrayList<>();
@@ -1043,7 +1082,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   BatchUpdatePlacementsRequest request =
    *       BatchUpdatePlacementsRequest.newBuilder()
@@ -1065,7 +1104,14 @@ public class PlacementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch updates `Placement` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchUpdatePlacements(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PlacementServiceSettings}.
+   *
+   * <p>Batch updates `Placement` objects.
    *
    * <p>Sample code:
    *
@@ -1074,7 +1120,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   BatchUpdatePlacementsRequest request =
    *       BatchUpdatePlacementsRequest.newBuilder()
@@ -1104,7 +1150,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1139,7 +1185,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1171,7 +1217,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   BatchActivatePlacementsRequest request =
    *       BatchActivatePlacementsRequest.newBuilder()
@@ -1193,7 +1239,14 @@ public class PlacementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Activates a list of `Placement` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchActivatePlacements(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PlacementServiceSettings}.
+   *
+   * <p>Activates a list of `Placement` objects.
    *
    * <p>Sample code:
    *
@@ -1202,7 +1255,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   BatchActivatePlacementsRequest request =
    *       BatchActivatePlacementsRequest.newBuilder()
@@ -1232,7 +1285,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1267,7 +1320,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1299,7 +1352,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   BatchDeactivatePlacementsRequest request =
    *       BatchDeactivatePlacementsRequest.newBuilder()
@@ -1321,7 +1374,14 @@ public class PlacementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deactivates a list of `Placement` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchDeactivatePlacements(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PlacementServiceSettings}.
+   *
+   * <p>Deactivates a list of `Placement` objects.
    *
    * <p>Sample code:
    *
@@ -1330,7 +1390,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   BatchDeactivatePlacementsRequest request =
    *       BatchDeactivatePlacementsRequest.newBuilder()
@@ -1360,7 +1420,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1395,7 +1455,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1427,7 +1487,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   BatchArchivePlacementsRequest request =
    *       BatchArchivePlacementsRequest.newBuilder()
@@ -1449,7 +1509,14 @@ public class PlacementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Archives a list of `Placement` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchArchivePlacements(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PlacementServiceSettings}.
+   *
+   * <p>Archives a list of `Placement` objects.
    *
    * <p>Sample code:
    *
@@ -1458,7 +1525,7 @@ public class PlacementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
    *   BatchArchivePlacementsRequest request =
    *       BatchArchivePlacementsRequest.newBuilder()

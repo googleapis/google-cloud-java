@@ -58,42 +58,6 @@ public interface OrderOrBuilder
    *
    *
    * <pre>
-   * Output only. Deprecated: Order ID.
-   * </pre>
-   *
-   * <code>
-   * optional int64 order_id = 4 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.Order.order_id is deprecated. See
-   *     google/ads/admanager/v1/order_messages.proto;l=47
-   * @return Whether the orderId field is set.
-   */
-  @java.lang.Deprecated
-  boolean hasOrderId();
-
-  /**
-   *
-   *
-   * <pre>
-   * Output only. Deprecated: Order ID.
-   * </pre>
-   *
-   * <code>
-   * optional int64 order_id = 4 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.Order.order_id is deprecated. See
-   *     google/ads/admanager/v1/order_messages.proto;l=47
-   * @return The orderId.
-   */
-  @java.lang.Deprecated
-  long getOrderId();
-
-  /**
-   *
-   *
-   * <pre>
    * Required. The display name of the Order.  This value has a maximum length
    * of 255 characters.
    * </pre>
@@ -763,44 +727,6 @@ public interface OrderOrBuilder
    * </code>
    */
   com.google.protobuf.TimestampOrBuilder getEndTimeOrBuilder();
-
-  /**
-   *
-   *
-   * <pre>
-   * Output only. Deprecated: Indicates whether or not this Order has an end
-   * time.
-   * </pre>
-   *
-   * <code>
-   * optional bool unlimited_end_time = 45 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.Order.unlimited_end_time is deprecated. See
-   *     google/ads/admanager/v1/order_messages.proto;l=144
-   * @return Whether the unlimitedEndTime field is set.
-   */
-  @java.lang.Deprecated
-  boolean hasUnlimitedEndTime();
-
-  /**
-   *
-   *
-   * <pre>
-   * Output only. Deprecated: Indicates whether or not this Order has an end
-   * time.
-   * </pre>
-   *
-   * <code>
-   * optional bool unlimited_end_time = 45 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.Order.unlimited_end_time is deprecated. See
-   *     google/ads/admanager/v1/order_messages.proto;l=144
-   * @return The unlimitedEndTime.
-   */
-  @java.lang.Deprecated
-  boolean getUnlimitedEndTime();
 
   /**
    *

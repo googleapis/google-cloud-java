@@ -106,7 +106,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
  *   String projectId = "projectId-894832108";
  *   String zone = "zone3744684";
@@ -787,8 +787,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ClusterManagerSettings to
  * create(). For example:
@@ -800,12 +801,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ClusterManagerSettings clusterManagerSettings =
  *     ClusterManagerSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ClusterManagerClient clusterManagerClient = ClusterManagerClient.create(clusterManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * clusterManagerClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -815,10 +819,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ClusterManagerSettings clusterManagerSettings =
  *     ClusterManagerSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ClusterManagerClient clusterManagerClient = ClusterManagerClient.create(clusterManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * clusterManagerClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -886,7 +893,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String zone = "zone3744684";
@@ -919,7 +926,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   ListClustersRequest request =
    *       ListClustersRequest.newBuilder()
@@ -940,7 +947,13 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all clusters owned by a project in either the specified zone or all zones.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listClusters(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ClusterManagerSettings}.
+   *
+   * <p>Lists all clusters owned by a project in either the specified zone or all zones.
    *
    * <p>Sample code:
    *
@@ -949,7 +962,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   ListClustersRequest request =
    *       ListClustersRequest.newBuilder()
@@ -979,7 +992,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String zone = "zone3744684";
@@ -1019,7 +1032,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   GetClusterRequest request =
    *       GetClusterRequest.newBuilder()
@@ -1041,7 +1054,13 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details for a specific cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCluster(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ClusterManagerSettings}.
+   *
+   * <p>Gets the details for a specific cluster.
    *
    * <p>Sample code:
    *
@@ -1050,7 +1069,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   GetClusterRequest request =
    *       GetClusterRequest.newBuilder()
@@ -1091,7 +1110,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String zone = "zone3744684";
@@ -1142,7 +1161,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   CreateClusterRequest request =
    *       CreateClusterRequest.newBuilder()
@@ -1164,7 +1183,13 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a cluster, consisting of the specified number and type of Google Compute Engine
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createCluster(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ClusterManagerSettings}.
+   *
+   * <p>Creates a cluster, consisting of the specified number and type of Google Compute Engine
    * instances.
    *
    * <p>By default, the cluster is created in the project's [default
@@ -1184,7 +1209,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   CreateClusterRequest request =
    *       CreateClusterRequest.newBuilder()
@@ -1215,7 +1240,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String zone = "zone3744684";
@@ -1259,7 +1284,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   UpdateClusterRequest request =
    *       UpdateClusterRequest.newBuilder()
@@ -1282,7 +1307,13 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the settings for a specific cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCluster(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ClusterManagerSettings}.
+   *
+   * <p>Updates the settings for a specific cluster.
    *
    * <p>Sample code:
    *
@@ -1291,7 +1322,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   UpdateClusterRequest request =
    *       UpdateClusterRequest.newBuilder()
@@ -1323,7 +1354,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   UpdateNodePoolRequest request =
    *       UpdateNodePoolRequest.newBuilder()
@@ -1381,7 +1412,13 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the version and/or image type of a specific node pool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateNodePool(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ClusterManagerSettings}.
+   *
+   * <p>Updates the version and/or image type of a specific node pool.
    *
    * <p>Sample code:
    *
@@ -1390,7 +1427,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   UpdateNodePoolRequest request =
    *       UpdateNodePoolRequest.newBuilder()
@@ -1457,7 +1494,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   SetNodePoolAutoscalingRequest request =
    *       SetNodePoolAutoscalingRequest.newBuilder()
@@ -1481,7 +1518,14 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the autoscaling settings of a specific node pool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setNodePoolAutoscaling(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ClusterManagerSettings}.
+   *
+   * <p>Sets the autoscaling settings of a specific node pool.
    *
    * <p>Sample code:
    *
@@ -1490,7 +1534,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   SetNodePoolAutoscalingRequest request =
    *       SetNodePoolAutoscalingRequest.newBuilder()
@@ -1524,7 +1568,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String zone = "zone3744684";
@@ -1579,7 +1623,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   SetLoggingServiceRequest request =
    *       SetLoggingServiceRequest.newBuilder()
@@ -1602,7 +1646,14 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the logging service for a specific cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setLoggingService(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ClusterManagerSettings}.
+   *
+   * <p>Sets the logging service for a specific cluster.
    *
    * <p>Sample code:
    *
@@ -1611,7 +1662,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   SetLoggingServiceRequest request =
    *       SetLoggingServiceRequest.newBuilder()
@@ -1643,7 +1694,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String zone = "zone3744684";
@@ -1698,7 +1749,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   SetMonitoringServiceRequest request =
    *       SetMonitoringServiceRequest.newBuilder()
@@ -1721,7 +1772,14 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the monitoring service for a specific cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setMonitoringService(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ClusterManagerSettings}.
+   *
+   * <p>Sets the monitoring service for a specific cluster.
    *
    * <p>Sample code:
    *
@@ -1730,7 +1788,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   SetMonitoringServiceRequest request =
    *       SetMonitoringServiceRequest.newBuilder()
@@ -1763,7 +1821,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String zone = "zone3744684";
@@ -1809,7 +1867,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   SetAddonsConfigRequest request =
    *       SetAddonsConfigRequest.newBuilder()
@@ -1832,7 +1890,13 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the addons for a specific cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setAddonsConfig(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ClusterManagerSettings}.
+   *
+   * <p>Sets the addons for a specific cluster.
    *
    * <p>Sample code:
    *
@@ -1841,7 +1905,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   SetAddonsConfigRequest request =
    *       SetAddonsConfigRequest.newBuilder()
@@ -1875,7 +1939,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String zone = "zone3744684";
@@ -1928,7 +1992,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   SetLocationsRequest request =
    *       SetLocationsRequest.newBuilder()
@@ -1953,7 +2017,13 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the locations for a specific cluster. Deprecated. Use
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setLocations(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ClusterManagerSettings}.
+   *
+   * <p>Sets the locations for a specific cluster. Deprecated. Use
    * [projects.locations.clusters.update](https://cloud.google.com/kubernetes-engine/docs/reference/rest/v1beta1/projects.locations.clusters/update)
    * instead.
    *
@@ -1964,7 +2034,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   SetLocationsRequest request =
    *       SetLocationsRequest.newBuilder()
@@ -1998,7 +2068,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String zone = "zone3744684";
@@ -2049,7 +2119,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   UpdateMasterRequest request =
    *       UpdateMasterRequest.newBuilder()
@@ -2072,7 +2142,13 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the master for a specific cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateMaster(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ClusterManagerSettings}.
+   *
+   * <p>Updates the master for a specific cluster.
    *
    * <p>Sample code:
    *
@@ -2081,7 +2157,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   UpdateMasterRequest request =
    *       UpdateMasterRequest.newBuilder()
@@ -2113,7 +2189,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   SetMasterAuthRequest request =
    *       SetMasterAuthRequest.newBuilder()
@@ -2136,7 +2212,13 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets master auth materials. Currently supports changing the admin password or a specific
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setMasterAuth(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ClusterManagerSettings}.
+   *
+   * <p>Sets master auth materials. Currently supports changing the admin password or a specific
    * cluster, either via password generation or explicitly setting the password.
    *
    * <p>Sample code:
@@ -2146,7 +2228,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   SetMasterAuthRequest request =
    *       SetMasterAuthRequest.newBuilder()
@@ -2184,7 +2266,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String zone = "zone3744684";
@@ -2230,7 +2312,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   DeleteClusterRequest request =
    *       DeleteClusterRequest.newBuilder()
@@ -2252,7 +2334,13 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the cluster, including the Kubernetes endpoint and all worker nodes.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteCluster(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ClusterManagerSettings}.
+   *
+   * <p>Deletes the cluster, including the Kubernetes endpoint and all worker nodes.
    *
    * <p>Firewalls and routes that were configured during cluster creation are also deleted.
    *
@@ -2267,7 +2355,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   DeleteClusterRequest request =
    *       DeleteClusterRequest.newBuilder()
@@ -2298,7 +2386,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String zone = "zone3744684";
@@ -2331,7 +2419,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   ListOperationsRequest request =
    *       ListOperationsRequest.newBuilder()
@@ -2352,7 +2440,13 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all operations in a project in the specified zone or all zones.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listOperations(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ClusterManagerSettings}.
+   *
+   * <p>Lists all operations in a project in the specified zone or all zones.
    *
    * <p>Sample code:
    *
@@ -2361,7 +2455,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   ListOperationsRequest request =
    *       ListOperationsRequest.newBuilder()
@@ -2392,7 +2486,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String zone = "zone3744684";
@@ -2432,7 +2526,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   GetOperationRequest request =
    *       GetOperationRequest.newBuilder()
@@ -2454,7 +2548,13 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the specified operation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getOperation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ClusterManagerSettings}.
+   *
+   * <p>Gets the specified operation.
    *
    * <p>Sample code:
    *
@@ -2463,7 +2563,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   GetOperationRequest request =
    *       GetOperationRequest.newBuilder()
@@ -2493,7 +2593,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String zone = "zone3744684";
@@ -2533,7 +2633,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   CancelOperationRequest request =
    *       CancelOperationRequest.newBuilder()
@@ -2555,7 +2655,13 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Cancels the specified operation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code cancelOperation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ClusterManagerSettings}.
+   *
+   * <p>Cancels the specified operation.
    *
    * <p>Sample code:
    *
@@ -2564,7 +2670,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   CancelOperationRequest request =
    *       CancelOperationRequest.newBuilder()
@@ -2594,7 +2700,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String zone = "zone3744684";
@@ -2627,7 +2733,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   GetServerConfigRequest request =
    *       GetServerConfigRequest.newBuilder()
@@ -2648,7 +2754,13 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns configuration info about the Google Kubernetes Engine service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getServerConfig(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ClusterManagerSettings}.
+   *
+   * <p>Returns configuration info about the Google Kubernetes Engine service.
    *
    * <p>Sample code:
    *
@@ -2657,7 +2769,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   GetServerConfigRequest request =
    *       GetServerConfigRequest.newBuilder()
@@ -2687,7 +2799,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   GetJSONWebKeysRequest request =
    *       GetJSONWebKeysRequest.newBuilder().setParent("parent-995424086").build();
@@ -2704,7 +2816,13 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the public component of the cluster signing keys in JSON Web Key format.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getJSONWebKeys(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ClusterManagerSettings}.
+   *
+   * <p>Gets the public component of the cluster signing keys in JSON Web Key format.
    *
    * <p>Sample code:
    *
@@ -2713,7 +2831,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   GetJSONWebKeysRequest request =
    *       GetJSONWebKeysRequest.newBuilder().setParent("parent-995424086").build();
@@ -2740,7 +2858,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String zone = "zone3744684";
@@ -2782,7 +2900,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   ListNodePoolsRequest request =
    *       ListNodePoolsRequest.newBuilder()
@@ -2804,7 +2922,13 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the node pools for a cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listNodePools(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ClusterManagerSettings}.
+   *
+   * <p>Lists the node pools for a cluster.
    *
    * <p>Sample code:
    *
@@ -2813,7 +2937,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   ListNodePoolsRequest request =
    *       ListNodePoolsRequest.newBuilder()
@@ -2844,7 +2968,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String zone = "zone3744684";
@@ -2889,7 +3013,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   GetNodePoolRequest request =
    *       GetNodePoolRequest.newBuilder()
@@ -2912,7 +3036,13 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the requested node pool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getNodePool(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ClusterManagerSettings}.
+   *
+   * <p>Retrieves the requested node pool.
    *
    * <p>Sample code:
    *
@@ -2921,7 +3051,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   GetNodePoolRequest request =
    *       GetNodePoolRequest.newBuilder()
@@ -2952,7 +3082,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String zone = "zone3744684";
@@ -2997,7 +3127,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   CreateNodePoolRequest request =
    *       CreateNodePoolRequest.newBuilder()
@@ -3020,7 +3150,13 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a node pool for a cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createNodePool(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ClusterManagerSettings}.
+   *
+   * <p>Creates a node pool for a cluster.
    *
    * <p>Sample code:
    *
@@ -3029,7 +3165,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   CreateNodePoolRequest request =
    *       CreateNodePoolRequest.newBuilder()
@@ -3061,7 +3197,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String zone = "zone3744684";
@@ -3107,7 +3243,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   DeleteNodePoolRequest request =
    *       DeleteNodePoolRequest.newBuilder()
@@ -3130,7 +3266,13 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a node pool from a cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteNodePool(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ClusterManagerSettings}.
+   *
+   * <p>Deletes a node pool from a cluster.
    *
    * <p>Sample code:
    *
@@ -3139,7 +3281,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   DeleteNodePoolRequest request =
    *       DeleteNodePoolRequest.newBuilder()
@@ -3171,7 +3313,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   CompleteNodePoolUpgradeRequest request =
    *       CompleteNodePoolUpgradeRequest.newBuilder().setName("name3373707").build();
@@ -3188,7 +3330,14 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * CompleteNodePoolUpgrade will signal an on-going node pool upgrade to complete.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code completeNodePoolUpgrade(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ClusterManagerSettings}.
+   *
+   * <p>CompleteNodePoolUpgrade will signal an on-going node pool upgrade to complete.
    *
    * <p>Sample code:
    *
@@ -3197,7 +3346,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   CompleteNodePoolUpgradeRequest request =
    *       CompleteNodePoolUpgradeRequest.newBuilder().setName("name3373707").build();
@@ -3225,7 +3374,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String zone = "zone3744684";
@@ -3272,7 +3421,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   RollbackNodePoolUpgradeRequest request =
    *       RollbackNodePoolUpgradeRequest.newBuilder()
@@ -3296,8 +3445,15 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Rolls back a previously Aborted or Failed NodePool upgrade. This makes no changes if the last
-   * upgrade successfully completed.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code rollbackNodePoolUpgrade(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ClusterManagerSettings}.
+   *
+   * <p>Rolls back a previously Aborted or Failed NodePool upgrade. This makes no changes if the
+   * last upgrade successfully completed.
    *
    * <p>Sample code:
    *
@@ -3306,7 +3462,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   RollbackNodePoolUpgradeRequest request =
    *       RollbackNodePoolUpgradeRequest.newBuilder()
@@ -3340,7 +3496,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String zone = "zone3744684";
@@ -3394,7 +3550,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   SetNodePoolManagementRequest request =
    *       SetNodePoolManagementRequest.newBuilder()
@@ -3418,7 +3574,14 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the NodeManagement options for a node pool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setNodePoolManagement(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ClusterManagerSettings}.
+   *
+   * <p>Sets the NodeManagement options for a node pool.
    *
    * <p>Sample code:
    *
@@ -3427,7 +3590,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   SetNodePoolManagementRequest request =
    *       SetNodePoolManagementRequest.newBuilder()
@@ -3461,7 +3624,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String zone = "zone3744684";
@@ -3518,7 +3681,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   SetLabelsRequest request =
    *       SetLabelsRequest.newBuilder()
@@ -3542,7 +3705,13 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets labels on a cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setLabels(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ClusterManagerSettings}.
+   *
+   * <p>Sets labels on a cluster.
    *
    * <p>Sample code:
    *
@@ -3551,7 +3720,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   SetLabelsRequest request =
    *       SetLabelsRequest.newBuilder()
@@ -3583,7 +3752,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String zone = "zone3744684";
@@ -3627,7 +3796,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   SetLegacyAbacRequest request =
    *       SetLegacyAbacRequest.newBuilder()
@@ -3650,7 +3819,13 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables or disables the ABAC authorization mechanism on a cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setLegacyAbac(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ClusterManagerSettings}.
+   *
+   * <p>Enables or disables the ABAC authorization mechanism on a cluster.
    *
    * <p>Sample code:
    *
@@ -3659,7 +3834,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   SetLegacyAbacRequest request =
    *       SetLegacyAbacRequest.newBuilder()
@@ -3691,7 +3866,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String zone = "zone3744684";
@@ -3731,7 +3906,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   StartIPRotationRequest request =
    *       StartIPRotationRequest.newBuilder()
@@ -3754,7 +3929,13 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Starts master IP rotation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code startIPRotation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ClusterManagerSettings}.
+   *
+   * <p>Starts master IP rotation.
    *
    * <p>Sample code:
    *
@@ -3763,7 +3944,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   StartIPRotationRequest request =
    *       StartIPRotationRequest.newBuilder()
@@ -3795,7 +3976,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String zone = "zone3744684";
@@ -3835,7 +4016,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   CompleteIPRotationRequest request =
    *       CompleteIPRotationRequest.newBuilder()
@@ -3857,7 +4038,14 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Completes master IP rotation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code completeIPRotation(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ClusterManagerSettings}.
+   *
+   * <p>Completes master IP rotation.
    *
    * <p>Sample code:
    *
@@ -3866,7 +4054,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   CompleteIPRotationRequest request =
    *       CompleteIPRotationRequest.newBuilder()
@@ -3899,7 +4087,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   SetNodePoolSizeRequest request =
    *       SetNodePoolSizeRequest.newBuilder()
@@ -3923,7 +4111,13 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * SetNodePoolSizeRequest sets the size of a node pool. The new size will be used for all
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setNodePoolSize(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ClusterManagerSettings}.
+   *
+   * <p>SetNodePoolSizeRequest sets the size of a node pool. The new size will be used for all
    * replicas, including future replicas created by modifying
    * [NodePool.locations][google.container.v1beta1.NodePool.locations].
    *
@@ -3934,7 +4128,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   SetNodePoolSizeRequest request =
    *       SetNodePoolSizeRequest.newBuilder()
@@ -3967,7 +4161,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String zone = "zone3744684";
@@ -4012,7 +4206,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   SetNetworkPolicyRequest request =
    *       SetNetworkPolicyRequest.newBuilder()
@@ -4035,7 +4229,14 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables or disables Network Policy for a cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setNetworkPolicy(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ClusterManagerSettings}.
+   *
+   * <p>Enables or disables Network Policy for a cluster.
    *
    * <p>Sample code:
    *
@@ -4044,7 +4245,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   SetNetworkPolicyRequest request =
    *       SetNetworkPolicyRequest.newBuilder()
@@ -4076,7 +4277,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String zone = "zone3744684";
@@ -4119,7 +4320,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   SetMaintenancePolicyRequest request =
    *       SetMaintenancePolicyRequest.newBuilder()
@@ -4142,7 +4343,14 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the maintenance policy for a cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setMaintenancePolicy(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ClusterManagerSettings}.
+   *
+   * <p>Sets the maintenance policy for a cluster.
    *
    * <p>Sample code:
    *
@@ -4151,7 +4359,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   SetMaintenancePolicyRequest request =
    *       SetMaintenancePolicyRequest.newBuilder()
@@ -4184,7 +4392,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   String parent = "parent-995424086";
    *   for (UsableSubnetwork element :
@@ -4215,7 +4423,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   ListUsableSubnetworksRequest request =
    *       ListUsableSubnetworksRequest.newBuilder()
@@ -4250,7 +4458,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   ListUsableSubnetworksRequest request =
    *       ListUsableSubnetworksRequest.newBuilder()
@@ -4275,7 +4483,14 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists subnetworks that can be used for creating clusters in a project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listUsableSubnetworks(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ClusterManagerSettings}.
+   *
+   * <p>Lists subnetworks that can be used for creating clusters in a project.
    *
    * <p>Sample code:
    *
@@ -4284,7 +4499,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   ListUsableSubnetworksRequest request =
    *       ListUsableSubnetworksRequest.newBuilder()
@@ -4326,7 +4541,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   CheckAutopilotCompatibilityRequest request =
    *       CheckAutopilotCompatibilityRequest.newBuilder().setName("name3373707").build();
@@ -4345,7 +4560,14 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Checks the cluster compatibility with Autopilot mode, and returns a list of compatibility
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * checkAutopilotCompatibility(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ClusterManagerSettings}.
+   *
+   * <p>Checks the cluster compatibility with Autopilot mode, and returns a list of compatibility
    * issues.
    *
    * <p>Sample code:
@@ -4355,7 +4577,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   CheckAutopilotCompatibilityRequest request =
    *       CheckAutopilotCompatibilityRequest.newBuilder().setName("name3373707").build();
@@ -4383,7 +4605,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   String parent = "parent-995424086";
    *   ListLocationsResponse response = clusterManagerClient.listLocations(parent);
@@ -4410,7 +4632,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder().setParent("parent-995424086").build();
@@ -4427,7 +4649,13 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetches locations that offer Google Kubernetes Engine.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listLocations(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ClusterManagerSettings}.
+   *
+   * <p>Fetches locations that offer Google Kubernetes Engine.
    *
    * <p>Sample code:
    *
@@ -4436,7 +4664,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder().setParent("parent-995424086").build();
@@ -4462,7 +4690,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   String name = "name3373707";
    *   ClusterUpgradeInfo response = clusterManagerClient.fetchClusterUpgradeInfo(name);
@@ -4491,7 +4719,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   FetchClusterUpgradeInfoRequest request =
    *       FetchClusterUpgradeInfoRequest.newBuilder()
@@ -4511,7 +4739,14 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetch upgrade information of a specific cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code fetchClusterUpgradeInfo(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ClusterManagerSettings}.
+   *
+   * <p>Fetch upgrade information of a specific cluster.
    *
    * <p>Sample code:
    *
@@ -4520,7 +4755,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   FetchClusterUpgradeInfoRequest request =
    *       FetchClusterUpgradeInfoRequest.newBuilder()
@@ -4550,7 +4785,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   String name = "name3373707";
    *   NodePoolUpgradeInfo response = clusterManagerClient.fetchNodePoolUpgradeInfo(name);
@@ -4579,7 +4814,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   FetchNodePoolUpgradeInfoRequest request =
    *       FetchNodePoolUpgradeInfoRequest.newBuilder()
@@ -4600,7 +4835,14 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetch upgrade information of a specific node pool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * fetchNodePoolUpgradeInfo(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ClusterManagerSettings}.
+   *
+   * <p>Fetch upgrade information of a specific node pool.
    *
    * <p>Sample code:
    *
@@ -4609,7 +4851,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   FetchNodePoolUpgradeInfoRequest request =
    *       FetchNodePoolUpgradeInfoRequest.newBuilder()
@@ -4640,7 +4882,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   CompleteControlPlaneUpgradeRequest request =
    *       CompleteControlPlaneUpgradeRequest.newBuilder()
@@ -4660,7 +4902,14 @@ public class ClusterManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * CompleteControlPlaneUpgrade completes the rollback-safe upgrade by performing the step two
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * completeControlPlaneUpgrade(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ClusterManagerSettings}.
+   *
+   * <p>CompleteControlPlaneUpgrade completes the rollback-safe upgrade by performing the step two
    * upgrade for a specific cluster.
    *
    * <p>Sample code:
@@ -4670,7 +4919,7 @@ public class ClusterManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
    *   CompleteControlPlaneUpgradeRequest request =
    *       CompleteControlPlaneUpgradeRequest.newBuilder()

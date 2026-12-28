@@ -18,9 +18,9 @@ package com.google.cloud.asset.v1p1beta1.samples;
 
 // [START cloudasset_v1p1beta1_generated_AssetService_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.asset.v1p1beta1.AssetServiceClient;
 import com.google.cloud.asset.v1p1beta1.AssetServiceSettings;
-import com.google.cloud.asset.v1p1beta1.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,12 +33,15 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     AssetServiceSettings assetServiceSettings =
         AssetServiceSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     AssetServiceClient assetServiceClient = AssetServiceClient.create(assetServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    assetServiceClient.close();
   }
 }
 // [END cloudasset_v1p1beta1_generated_AssetService_Create_SetCredentialsProvider_sync]

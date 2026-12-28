@@ -19,7 +19,6 @@ package com.google.cloud.compute.v1.samples;
 // [START compute_v1_generated_Interconnects_Create_SetEndpoint_sync]
 import com.google.cloud.compute.v1.InterconnectsClient;
 import com.google.cloud.compute.v1.InterconnectsSettings;
-import com.google.cloud.compute.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     InterconnectsSettings interconnectsSettings =
         InterconnectsSettings.newBuilder().setEndpoint(myEndpoint).build();
     InterconnectsClient interconnectsClient = InterconnectsClient.create(interconnectsSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    interconnectsClient.close();
   }
 }
 // [END compute_v1_generated_Interconnects_Create_SetEndpoint_sync]

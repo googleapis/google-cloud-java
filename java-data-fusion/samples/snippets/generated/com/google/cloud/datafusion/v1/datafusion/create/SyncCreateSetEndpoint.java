@@ -19,7 +19,6 @@ package com.google.cloud.datafusion.v1.samples;
 // [START datafusion_v1_generated_DataFusion_Create_SetEndpoint_sync]
 import com.google.cloud.datafusion.v1.DataFusionClient;
 import com.google.cloud.datafusion.v1.DataFusionSettings;
-import com.google.cloud.datafusion.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     DataFusionSettings dataFusionSettings =
         DataFusionSettings.newBuilder().setEndpoint(myEndpoint).build();
     DataFusionClient dataFusionClient = DataFusionClient.create(dataFusionSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    dataFusionClient.close();
   }
 }
 // [END datafusion_v1_generated_DataFusion_Create_SetEndpoint_sync]

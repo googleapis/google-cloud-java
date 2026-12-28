@@ -53,7 +53,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SubscriptionsServiceClient subscriptionsServiceClient =
  *     SubscriptionsServiceClient.create()) {
  *   SubscriptionName name = SubscriptionName.of("[SUBSCRIPTION]");
@@ -80,7 +80,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createSubscriptionAsync(CreateSubscriptionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createSubscriptionAsync(Subscription subscription)
  *      </ul>
@@ -99,7 +99,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteSubscriptionAsync(DeleteSubscriptionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteSubscriptionAsync(SubscriptionName name)
  *           <li><p> deleteSubscriptionAsync(String name)
@@ -157,7 +157,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateSubscriptionAsync(UpdateSubscriptionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateSubscriptionAsync(Subscription subscription, FieldMask updateMask)
  *      </ul>
@@ -177,7 +177,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> reactivateSubscriptionAsync(ReactivateSubscriptionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> reactivateSubscriptionAsync(SubscriptionName name)
  *           <li><p> reactivateSubscriptionAsync(String name)
@@ -194,8 +194,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of SubscriptionsServiceSettings
  * to create(). For example:
@@ -207,13 +208,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SubscriptionsServiceSettings subscriptionsServiceSettings =
  *     SubscriptionsServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SubscriptionsServiceClient subscriptionsServiceClient =
  *     SubscriptionsServiceClient.create(subscriptionsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * subscriptionsServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -223,11 +227,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SubscriptionsServiceSettings subscriptionsServiceSettings =
  *     SubscriptionsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SubscriptionsServiceClient subscriptionsServiceClient =
  *     SubscriptionsServiceClient.create(subscriptionsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * subscriptionsServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -238,11 +245,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * SubscriptionsServiceSettings subscriptionsServiceSettings =
  *     SubscriptionsServiceSettings.newHttpJsonBuilder().build();
  * SubscriptionsServiceClient subscriptionsServiceClient =
  *     SubscriptionsServiceClient.create(subscriptionsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * subscriptionsServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -329,6 +338,16 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * Workspace
    * subscription](https://developers.google.com/workspace/events/guides/create-subscription).
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -336,7 +355,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   Subscription subscription = Subscription.newBuilder().build();
@@ -346,7 +365,6 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param subscription Required. The subscription resource to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Subscription, CreateSubscriptionMetadata> createSubscriptionAsync(
       Subscription subscription) {
@@ -361,6 +379,16 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * Workspace
    * subscription](https://developers.google.com/workspace/events/guides/create-subscription).
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -368,7 +396,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   CreateSubscriptionRequest request =
@@ -381,7 +409,6 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Subscription, CreateSubscriptionMetadata> createSubscriptionAsync(
       CreateSubscriptionRequest request) {
@@ -390,8 +417,17 @@ public class SubscriptionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Google Workspace subscription. To learn how to use this method, see [Create a Google
-   * Workspace
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createSubscriptionAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SubscriptionsServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a Google Workspace subscription. To learn how to use this method, see [Create a
+   * Google Workspace
    * subscription](https://developers.google.com/workspace/events/guides/create-subscription).
    *
    * <p>Sample code:
@@ -401,7 +437,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   CreateSubscriptionRequest request =
@@ -424,8 +460,16 @@ public class SubscriptionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Google Workspace subscription. To learn how to use this method, see [Create a Google
-   * Workspace
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createSubscriptionAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SubscriptionsServiceSettings}.
+   *
+   * <p>Creates a Google Workspace subscription. To learn how to use this method, see [Create a
+   * Google Workspace
    * subscription](https://developers.google.com/workspace/events/guides/create-subscription).
    *
    * <p>Sample code:
@@ -435,7 +479,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   CreateSubscriptionRequest request =
@@ -460,6 +504,16 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * Workspace
    * subscription](https://developers.google.com/workspace/events/guides/delete-subscription).
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -467,7 +521,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   SubscriptionName name = SubscriptionName.of("[SUBSCRIPTION]");
@@ -477,7 +531,6 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    *
    * @param name Required. Resource name of the subscription to delete.
    *     <p>Format: `subscriptions/{subscription}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteSubscriptionMetadata> deleteSubscriptionAsync(
       @Nullable SubscriptionName name) {
@@ -494,6 +547,16 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * Workspace
    * subscription](https://developers.google.com/workspace/events/guides/delete-subscription).
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -501,7 +564,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   String name = SubscriptionName.of("[SUBSCRIPTION]").toString();
@@ -511,7 +574,6 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    *
    * @param name Required. Resource name of the subscription to delete.
    *     <p>Format: `subscriptions/{subscription}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteSubscriptionMetadata> deleteSubscriptionAsync(
       String name) {
@@ -526,6 +588,16 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * Workspace
    * subscription](https://developers.google.com/workspace/events/guides/delete-subscription).
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -533,7 +605,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   DeleteSubscriptionRequest request =
@@ -548,7 +620,6 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteSubscriptionMetadata> deleteSubscriptionAsync(
       DeleteSubscriptionRequest request) {
@@ -557,8 +628,17 @@ public class SubscriptionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a Google Workspace subscription. To learn how to use this method, see [Delete a Google
-   * Workspace
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteSubscriptionAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SubscriptionsServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a Google Workspace subscription. To learn how to use this method, see [Delete a
+   * Google Workspace
    * subscription](https://developers.google.com/workspace/events/guides/delete-subscription).
    *
    * <p>Sample code:
@@ -568,7 +648,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   DeleteSubscriptionRequest request =
@@ -592,8 +672,16 @@ public class SubscriptionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a Google Workspace subscription. To learn how to use this method, see [Delete a Google
-   * Workspace
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteSubscriptionAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SubscriptionsServiceSettings}.
+   *
+   * <p>Deletes a Google Workspace subscription. To learn how to use this method, see [Delete a
+   * Google Workspace
    * subscription](https://developers.google.com/workspace/events/guides/delete-subscription).
    *
    * <p>Sample code:
@@ -603,7 +691,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   DeleteSubscriptionRequest request =
@@ -637,7 +725,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   SubscriptionName name = SubscriptionName.of("[SUBSCRIPTION]");
@@ -668,7 +756,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   String name = SubscriptionName.of("[SUBSCRIPTION]").toString();
@@ -698,7 +786,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   GetSubscriptionRequest request =
@@ -718,8 +806,14 @@ public class SubscriptionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details about a Google Workspace subscription. To learn how to use this method, see [Get
-   * details about a Google Workspace
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSubscription(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SubscriptionsServiceSettings}.
+   *
+   * <p>Gets details about a Google Workspace subscription. To learn how to use this method, see
+   * [Get details about a Google Workspace
    * subscription](https://developers.google.com/workspace/events/guides/get-subscription).
    *
    * <p>Sample code:
@@ -729,7 +823,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   GetSubscriptionRequest request =
@@ -760,7 +854,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   String filter = "filter-1274492040";
@@ -808,7 +902,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   ListSubscriptionsRequest request =
@@ -844,7 +938,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   ListSubscriptionsRequest request =
@@ -869,7 +963,14 @@ public class SubscriptionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Google Workspace subscriptions. To learn how to use this method, see [List Google
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSubscriptions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SubscriptionsServiceSettings}.
+   *
+   * <p>Lists Google Workspace subscriptions. To learn how to use this method, see [List Google
    * Workspace
    * subscriptions](https://developers.google.com/workspace/events/guides/list-subscriptions).
    *
@@ -880,7 +981,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   ListSubscriptionsRequest request =
@@ -916,6 +1017,16 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * or renew a Google Workspace
    * subscription](https://developers.google.com/workspace/events/guides/update-subscription).
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -923,7 +1034,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   Subscription subscription = Subscription.newBuilder().build();
@@ -943,8 +1054,6 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    *       <li>[`ttl`][google.apps.events.subscriptions.v1.Subscription.ttl]: The time-to-live (TTL)
    *           or duration of the subscription.
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Subscription, UpdateSubscriptionMetadata> updateSubscriptionAsync(
       Subscription subscription, FieldMask updateMask) {
@@ -962,6 +1071,16 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * or renew a Google Workspace
    * subscription](https://developers.google.com/workspace/events/guides/update-subscription).
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -969,7 +1088,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   UpdateSubscriptionRequest request =
@@ -983,7 +1102,6 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Subscription, UpdateSubscriptionMetadata> updateSubscriptionAsync(
       UpdateSubscriptionRequest request) {
@@ -992,8 +1110,17 @@ public class SubscriptionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates or renews a Google Workspace subscription. To learn how to use this method, see [Update
-   * or renew a Google Workspace
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateSubscriptionAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SubscriptionsServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates or renews a Google Workspace subscription. To learn how to use this method, see
+   * [Update or renew a Google Workspace
    * subscription](https://developers.google.com/workspace/events/guides/update-subscription).
    *
    * <p>Sample code:
@@ -1003,7 +1130,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   UpdateSubscriptionRequest request =
@@ -1027,8 +1154,16 @@ public class SubscriptionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates or renews a Google Workspace subscription. To learn how to use this method, see [Update
-   * or renew a Google Workspace
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateSubscriptionAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SubscriptionsServiceSettings}.
+   *
+   * <p>Updates or renews a Google Workspace subscription. To learn how to use this method, see
+   * [Update or renew a Google Workspace
    * subscription](https://developers.google.com/workspace/events/guides/update-subscription).
    *
    * <p>Sample code:
@@ -1038,7 +1173,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   UpdateSubscriptionRequest request =
@@ -1067,6 +1202,16 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * method, see [Reactivate a Google Workspace
    * subscription](https://developers.google.com/workspace/events/guides/reactivate-subscription).
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1074,7 +1219,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   SubscriptionName name = SubscriptionName.of("[SUBSCRIPTION]");
@@ -1084,7 +1229,6 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    *
    * @param name Required. Resource name of the subscription.
    *     <p>Format: `subscriptions/{subscription}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Subscription, ReactivateSubscriptionMetadata>
       reactivateSubscriptionAsync(@Nullable SubscriptionName name) {
@@ -1104,6 +1248,16 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * method, see [Reactivate a Google Workspace
    * subscription](https://developers.google.com/workspace/events/guides/reactivate-subscription).
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1111,7 +1265,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   String name = SubscriptionName.of("[SUBSCRIPTION]").toString();
@@ -1121,7 +1275,6 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    *
    * @param name Required. Resource name of the subscription.
    *     <p>Format: `subscriptions/{subscription}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Subscription, ReactivateSubscriptionMetadata>
       reactivateSubscriptionAsync(String name) {
@@ -1139,6 +1292,16 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * method, see [Reactivate a Google Workspace
    * subscription](https://developers.google.com/workspace/events/guides/reactivate-subscription).
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1146,7 +1309,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   ReactivateSubscriptionRequest request =
@@ -1158,7 +1321,6 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Subscription, ReactivateSubscriptionMetadata>
       reactivateSubscriptionAsync(ReactivateSubscriptionRequest request) {
@@ -1167,7 +1329,16 @@ public class SubscriptionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Reactivates a suspended Google Workspace subscription.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code reactivateSubscriptionAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SubscriptionsServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Reactivates a suspended Google Workspace subscription.
    *
    * <p>This method resets your subscription's `State` field to `ACTIVE`. Before you use this
    * method, you must fix the error that suspended the subscription. To learn how to use this
@@ -1181,7 +1352,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   ReactivateSubscriptionRequest request =
@@ -1203,7 +1374,15 @@ public class SubscriptionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Reactivates a suspended Google Workspace subscription.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code reactivateSubscriptionAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SubscriptionsServiceSettings}.
+   *
+   * <p>Reactivates a suspended Google Workspace subscription.
    *
    * <p>This method resets your subscription's `State` field to `ACTIVE`. Before you use this
    * method, you must fix the error that suspended the subscription. To learn how to use this
@@ -1217,7 +1396,7 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubscriptionsServiceClient subscriptionsServiceClient =
    *     SubscriptionsServiceClient.create()) {
    *   ReactivateSubscriptionRequest request =

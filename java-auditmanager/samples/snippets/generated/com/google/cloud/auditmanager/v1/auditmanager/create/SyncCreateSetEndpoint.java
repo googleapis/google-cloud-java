@@ -19,7 +19,6 @@ package com.google.cloud.auditmanager.v1.samples;
 // [START auditmanager_v1_generated_AuditManager_Create_SetEndpoint_sync]
 import com.google.cloud.auditmanager.v1.AuditManagerClient;
 import com.google.cloud.auditmanager.v1.AuditManagerSettings;
-import com.google.cloud.auditmanager.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     AuditManagerSettings auditManagerSettings =
         AuditManagerSettings.newBuilder().setEndpoint(myEndpoint).build();
     AuditManagerClient auditManagerClient = AuditManagerClient.create(auditManagerSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    auditManagerClient.close();
   }
 }
 // [END auditmanager_v1_generated_AuditManager_Create_SetEndpoint_sync]

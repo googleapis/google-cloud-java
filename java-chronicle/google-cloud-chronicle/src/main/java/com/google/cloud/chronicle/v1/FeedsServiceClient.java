@@ -49,7 +49,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
  *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
  *   FeedServiceAccount response = feedsServiceClient.fetchServiceAccountForCustomer(parent);
@@ -340,8 +340,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of FeedsServiceSettings to
  * create(). For example:
@@ -353,12 +354,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * FeedsServiceSettings feedsServiceSettings =
  *     FeedsServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * FeedsServiceClient feedsServiceClient = FeedsServiceClient.create(feedsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * feedsServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -368,10 +372,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * FeedsServiceSettings feedsServiceSettings =
  *     FeedsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * FeedsServiceClient feedsServiceClient = FeedsServiceClient.create(feedsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * feedsServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -382,9 +389,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * FeedsServiceSettings feedsServiceSettings = FeedsServiceSettings.newHttpJsonBuilder().build();
  * FeedsServiceClient feedsServiceClient = FeedsServiceClient.create(feedsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * feedsServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -450,7 +459,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
    *   FeedServiceAccount response = feedsServiceClient.fetchServiceAccountForCustomer(parent);
@@ -480,7 +489,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   String parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
    *   FeedServiceAccount response = feedsServiceClient.fetchServiceAccountForCustomer(parent);
@@ -508,7 +517,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   FetchServiceAccountForCustomerRequest request =
    *       FetchServiceAccountForCustomerRequest.newBuilder()
@@ -528,7 +537,14 @@ public class FeedsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetch Chronicle's service account used for ingesting data from Cloud Storage buckets.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * fetchServiceAccountForCustomer(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FeedsServiceSettings}.
+   *
+   * <p>Fetch Chronicle's service account used for ingesting data from Cloud Storage buckets.
    *
    * <p>Sample code:
    *
@@ -537,7 +553,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   FetchServiceAccountForCustomerRequest request =
    *       FetchServiceAccountForCustomerRequest.newBuilder()
@@ -566,7 +582,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
    *   Feed feed = Feed.newBuilder().build();
@@ -599,7 +615,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   String parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
    *   Feed feed = Feed.newBuilder().build();
@@ -629,7 +645,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   CreateFeedRequest request =
    *       CreateFeedRequest.newBuilder()
@@ -649,7 +665,13 @@ public class FeedsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a feed.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createFeed(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FeedsServiceSettings}.
+   *
+   * <p>Creates a feed.
    *
    * <p>Sample code:
    *
@@ -658,7 +680,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   CreateFeedRequest request =
    *       CreateFeedRequest.newBuilder()
@@ -686,7 +708,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   FeedName name = FeedName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[FEED]");
    *   Feed response = feedsServiceClient.getFeed(name);
@@ -714,7 +736,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   String name = FeedName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[FEED]").toString();
    *   Feed response = feedsServiceClient.getFeed(name);
@@ -741,7 +763,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   GetFeedRequest request =
    *       GetFeedRequest.newBuilder()
@@ -760,7 +782,13 @@ public class FeedsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a feed.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getFeed(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link FeedsServiceSettings}.
+   *
+   * <p>Gets a feed.
    *
    * <p>Sample code:
    *
@@ -769,7 +797,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   GetFeedRequest request =
    *       GetFeedRequest.newBuilder()
@@ -796,7 +824,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   FeedName name = FeedName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[FEED]");
    *   feedsServiceClient.deleteFeed(name);
@@ -824,7 +852,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   String name = FeedName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[FEED]").toString();
    *   feedsServiceClient.deleteFeed(name);
@@ -851,7 +879,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   DeleteFeedRequest request =
    *       DeleteFeedRequest.newBuilder()
@@ -871,7 +899,13 @@ public class FeedsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a feed.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteFeed(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FeedsServiceSettings}.
+   *
+   * <p>Deletes a feed.
    *
    * <p>Sample code:
    *
@@ -880,7 +914,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   DeleteFeedRequest request =
    *       DeleteFeedRequest.newBuilder()
@@ -908,7 +942,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   FeedName name = FeedName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[FEED]");
    *   Feed response = feedsServiceClient.enableFeed(name);
@@ -936,7 +970,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   String name = FeedName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[FEED]").toString();
    *   Feed response = feedsServiceClient.enableFeed(name);
@@ -963,7 +997,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   EnableFeedRequest request =
    *       EnableFeedRequest.newBuilder()
@@ -982,7 +1016,13 @@ public class FeedsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enable feed for ingestion.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code enableFeed(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FeedsServiceSettings}.
+   *
+   * <p>Enable feed for ingestion.
    *
    * <p>Sample code:
    *
@@ -991,7 +1031,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   EnableFeedRequest request =
    *       EnableFeedRequest.newBuilder()
@@ -1018,7 +1058,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   FeedName name = FeedName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[FEED]");
    *   Feed response = feedsServiceClient.disableFeed(name);
@@ -1046,7 +1086,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   String name = FeedName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[FEED]").toString();
    *   Feed response = feedsServiceClient.disableFeed(name);
@@ -1073,7 +1113,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   DisableFeedRequest request =
    *       DisableFeedRequest.newBuilder()
@@ -1092,7 +1132,13 @@ public class FeedsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disable feed for ingestion. Make FeedState ARCHIVED.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code disableFeed(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FeedsServiceSettings}.
+   *
+   * <p>Disable feed for ingestion. Make FeedState ARCHIVED.
    *
    * <p>Sample code:
    *
@@ -1101,7 +1147,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   DisableFeedRequest request =
    *       DisableFeedRequest.newBuilder()
@@ -1128,7 +1174,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
    *   for (Feed element : feedsServiceClient.listFeeds(parent).iterateAll()) {
@@ -1158,7 +1204,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   String parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
    *   for (Feed element : feedsServiceClient.listFeeds(parent).iterateAll()) {
@@ -1187,7 +1233,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   ListFeedsRequest request =
    *       ListFeedsRequest.newBuilder()
@@ -1219,7 +1265,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   ListFeedsRequest request =
    *       ListFeedsRequest.newBuilder()
@@ -1241,7 +1287,14 @@ public class FeedsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all feeds for the customer.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFeeds(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FeedsServiceSettings}.
+   *
+   * <p>Lists all feeds for the customer.
    *
    * <p>Sample code:
    *
@@ -1250,7 +1303,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   ListFeedsRequest request =
    *       ListFeedsRequest.newBuilder()
@@ -1288,7 +1341,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
    *   for (FeedPack element : feedsServiceClient.listFeedPacks(parent).iterateAll()) {
@@ -1320,7 +1373,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   String parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
    *   for (FeedPack element : feedsServiceClient.listFeedPacks(parent).iterateAll()) {
@@ -1349,7 +1402,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   ListFeedPacksRequest request =
    *       ListFeedPacksRequest.newBuilder()
@@ -1381,7 +1434,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   ListFeedPacksRequest request =
    *       ListFeedPacksRequest.newBuilder()
@@ -1405,7 +1458,14 @@ public class FeedsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Packs for which feeds can be configured.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFeedPacks(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FeedsServiceSettings}.
+   *
+   * <p>Lists Packs for which feeds can be configured.
    *
    * <p>Sample code:
    *
@@ -1414,7 +1474,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   ListFeedPacksRequest request =
    *       ListFeedPacksRequest.newBuilder()
@@ -1452,7 +1512,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   FeedPackName name = FeedPackName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[FEED_PACK]");
    *   FeedPack response = feedsServiceClient.getFeedPack(name);
@@ -1480,7 +1540,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   String name =
    *       FeedPackName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[FEED_PACK]").toString();
@@ -1508,7 +1568,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   GetFeedPackRequest request =
    *       GetFeedPackRequest.newBuilder()
@@ -1529,7 +1589,13 @@ public class FeedsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a feed pack.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getFeedPack(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FeedsServiceSettings}.
+   *
+   * <p>Gets a feed pack.
    *
    * <p>Sample code:
    *
@@ -1538,7 +1604,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   GetFeedPackRequest request =
    *       GetFeedPackRequest.newBuilder()
@@ -1567,7 +1633,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   Feed feed = Feed.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1599,7 +1665,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   UpdateFeedRequest request =
    *       UpdateFeedRequest.newBuilder()
@@ -1619,7 +1685,13 @@ public class FeedsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the full feed.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateFeed(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FeedsServiceSettings}.
+   *
+   * <p>Updates the full feed.
    *
    * <p>Sample code:
    *
@@ -1628,7 +1700,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   UpdateFeedRequest request =
    *       UpdateFeedRequest.newBuilder()
@@ -1656,7 +1728,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
    *   for (FeedSourceTypeSchema element :
@@ -1690,7 +1762,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   String parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
    *   for (FeedSourceTypeSchema element :
@@ -1721,7 +1793,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   ListFeedSourceTypeSchemasRequest request =
    *       ListFeedSourceTypeSchemasRequest.newBuilder()
@@ -1755,7 +1827,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   ListFeedSourceTypeSchemasRequest request =
    *       ListFeedSourceTypeSchemasRequest.newBuilder()
@@ -1780,7 +1852,14 @@ public class FeedsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all FeedSourceTypeSchemas.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFeedSourceTypeSchemas(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FeedsServiceSettings}.
+   *
+   * <p>List all FeedSourceTypeSchemas.
    *
    * <p>Sample code:
    *
@@ -1789,7 +1868,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   ListFeedSourceTypeSchemasRequest request =
    *       ListFeedSourceTypeSchemasRequest.newBuilder()
@@ -1829,7 +1908,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   FeedSourceTypeSchemaName parent =
    *       FeedSourceTypeSchemaName.of(
@@ -1865,7 +1944,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   String parent =
    *       FeedSourceTypeSchemaName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[FEED_SOURCE_TYPE]")
@@ -1898,7 +1977,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   ListLogTypeSchemasRequest request =
    *       ListLogTypeSchemasRequest.newBuilder()
@@ -1934,7 +2013,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   ListLogTypeSchemasRequest request =
    *       ListLogTypeSchemasRequest.newBuilder()
@@ -1961,7 +2040,14 @@ public class FeedsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all LogTypeSchemas compatible with a given FeedSourceType.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLogTypeSchemas(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FeedsServiceSettings}.
+   *
+   * <p>List all LogTypeSchemas compatible with a given FeedSourceType.
    *
    * <p>Sample code:
    *
@@ -1970,7 +2056,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   ListLogTypeSchemasRequest request =
    *       ListLogTypeSchemasRequest.newBuilder()
@@ -2014,7 +2100,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   FeedName parent = FeedName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[FEED]");
    *   HttpBody response = feedsServiceClient.importPushLogs(parent);
@@ -2045,7 +2131,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   String parent = FeedName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[FEED]").toString();
    *   HttpBody response = feedsServiceClient.importPushLogs(parent);
@@ -2073,7 +2159,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   ImportPushLogsRequest request =
    *       ImportPushLogsRequest.newBuilder()
@@ -2094,8 +2180,14 @@ public class FeedsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Import logs coming from https push feeds. All log entries must be valid UTF-8. A single invalid
-   * event will cause the entire request to be rejected.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code importPushLogs(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FeedsServiceSettings}.
+   *
+   * <p>Import logs coming from https push feeds. All log entries must be valid UTF-8. A single
+   * invalid event will cause the entire request to be rejected.
    *
    * <p>Sample code:
    *
@@ -2104,7 +2196,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   ImportPushLogsRequest request =
    *       ImportPushLogsRequest.newBuilder()
@@ -2136,7 +2228,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   FeedName name = FeedName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[FEED]");
    *   GenerateSecretResponse response = feedsServiceClient.generateSecret(name);
@@ -2167,7 +2259,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   String name = FeedName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[FEED]").toString();
    *   GenerateSecretResponse response = feedsServiceClient.generateSecret(name);
@@ -2197,7 +2289,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   GenerateSecretRequest request =
    *       GenerateSecretRequest.newBuilder()
@@ -2216,7 +2308,13 @@ public class FeedsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generates a new secret for https push feeds which do not support jwt tokens. Secrets once
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code generateSecret(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FeedsServiceSettings}.
+   *
+   * <p>Generates a new secret for https push feeds which do not support jwt tokens. Secrets once
    * generated should be copied and stored in safe place to be used while configuring https push
    * feeds.Please note that you can always generate a new secret again for a feed using this API but
    * it will invalidate the previously generated secret for the feed.
@@ -2228,7 +2326,7 @@ public class FeedsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
    *   GenerateSecretRequest request =
    *       GenerateSecretRequest.newBuilder()

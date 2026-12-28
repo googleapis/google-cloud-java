@@ -52,7 +52,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
  *     SiteSearchEngineServiceClient.create()) {
  *   SiteSearchEngineName name =
@@ -100,7 +100,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createTargetSiteAsync(CreateTargetSiteRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createTargetSiteAsync(SiteSearchEngineName parent, TargetSite targetSite)
  *           <li><p> createTargetSiteAsync(String parent, TargetSite targetSite)
@@ -154,7 +154,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateTargetSiteAsync(UpdateTargetSiteRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateTargetSiteAsync(TargetSite targetSite)
  *      </ul>
@@ -173,7 +173,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteTargetSiteAsync(DeleteTargetSiteRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteTargetSiteAsync(TargetSiteName name)
  *           <li><p> deleteTargetSiteAsync(String name)
@@ -213,7 +213,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createSitemapAsync(CreateSitemapRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createSitemapAsync(SiteSearchEngineName parent, Sitemap sitemap)
  *           <li><p> createSitemapAsync(String parent, Sitemap sitemap)
@@ -233,7 +233,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteSitemapAsync(DeleteSitemapRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteSitemapAsync(SitemapName name)
  *           <li><p> deleteSitemapAsync(String name)
@@ -344,8 +344,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * SiteSearchEngineServiceSettings to create(). For example:
@@ -357,13 +358,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SiteSearchEngineServiceSettings siteSearchEngineServiceSettings =
  *     SiteSearchEngineServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SiteSearchEngineServiceClient siteSearchEngineServiceClient =
  *     SiteSearchEngineServiceClient.create(siteSearchEngineServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * siteSearchEngineServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -373,11 +377,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SiteSearchEngineServiceSettings siteSearchEngineServiceSettings =
  *     SiteSearchEngineServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SiteSearchEngineServiceClient siteSearchEngineServiceClient =
  *     SiteSearchEngineServiceClient.create(siteSearchEngineServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * siteSearchEngineServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -388,11 +395,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * SiteSearchEngineServiceSettings siteSearchEngineServiceSettings =
  *     SiteSearchEngineServiceSettings.newHttpJsonBuilder().build();
  * SiteSearchEngineServiceClient siteSearchEngineServiceClient =
  *     SiteSearchEngineServiceClient.create(siteSearchEngineServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * siteSearchEngineServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -486,7 +495,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   SiteSearchEngineName name =
@@ -522,7 +531,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   String name =
@@ -557,7 +566,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   GetSiteSearchEngineRequest request =
@@ -580,7 +589,14 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the [SiteSearchEngine][google.cloud.discoveryengine.v1beta.SiteSearchEngine].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSiteSearchEngine(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SiteSearchEngineServiceSettings}.
+   *
+   * <p>Gets the [SiteSearchEngine][google.cloud.discoveryengine.v1beta.SiteSearchEngine].
    *
    * <p>Sample code:
    *
@@ -589,7 +605,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   GetSiteSearchEngineRequest request =
@@ -615,6 +631,16 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
   /**
    * Creates a [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -622,7 +648,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   SiteSearchEngineName parent =
@@ -639,7 +665,6 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/siteSearchEngine`.
    * @param targetSite Required. The [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite] to
    *     create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TargetSite, CreateTargetSiteMetadata> createTargetSiteAsync(
       @Nullable SiteSearchEngineName parent, TargetSite targetSite) {
@@ -655,6 +680,16 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
   /**
    * Creates a [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -662,7 +697,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   String parent =
@@ -680,7 +715,6 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/siteSearchEngine`.
    * @param targetSite Required. The [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite] to
    *     create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TargetSite, CreateTargetSiteMetadata> createTargetSiteAsync(
       String parent, TargetSite targetSite) {
@@ -693,6 +727,16 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
   /**
    * Creates a [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -700,7 +744,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   CreateTargetSiteRequest request =
@@ -716,7 +760,6 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TargetSite, CreateTargetSiteMetadata> createTargetSiteAsync(
       CreateTargetSiteRequest request) {
@@ -725,7 +768,16 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createTargetSiteAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SiteSearchEngineServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite].
    *
    * <p>Sample code:
    *
@@ -734,7 +786,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   CreateTargetSiteRequest request =
@@ -759,7 +811,15 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createTargetSiteAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SiteSearchEngineServiceSettings}.
+   *
+   * <p>Creates a [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite].
    *
    * <p>Sample code:
    *
@@ -768,7 +828,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   CreateTargetSiteRequest request =
@@ -794,6 +854,16 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
   /**
    * Creates [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite] in a batch.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -801,7 +871,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   BatchCreateTargetSitesRequest request =
@@ -818,7 +888,6 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BatchCreateTargetSitesResponse, BatchCreateTargetSiteMetadata>
       batchCreateTargetSitesAsync(BatchCreateTargetSitesRequest request) {
@@ -827,7 +896,16 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite] in a batch.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code batchCreateTargetSitesAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SiteSearchEngineServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite] in a batch.
    *
    * <p>Sample code:
    *
@@ -836,7 +914,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   BatchCreateTargetSitesRequest request =
@@ -866,7 +944,15 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite] in a batch.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code batchCreateTargetSitesAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SiteSearchEngineServiceSettings}.
+   *
+   * <p>Creates [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite] in a batch.
    *
    * <p>Sample code:
    *
@@ -875,7 +961,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   BatchCreateTargetSitesRequest request =
@@ -909,7 +995,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   TargetSiteName name =
@@ -946,7 +1032,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   String name =
@@ -983,7 +1069,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   GetTargetSiteRequest request =
@@ -1006,7 +1092,13 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTargetSite(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SiteSearchEngineServiceSettings}.
+   *
+   * <p>Gets a [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite].
    *
    * <p>Sample code:
    *
@@ -1015,7 +1107,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   GetTargetSiteRequest request =
@@ -1040,6 +1132,16 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
   /**
    * Updates a [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1047,7 +1149,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   TargetSite targetSite = TargetSite.newBuilder().build();
@@ -1060,7 +1162,6 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    *     whether or not it exists, a PERMISSION_DENIED error is returned.
    *     <p>If the [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite] to update does not
    *     exist, a NOT_FOUND error is returned.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TargetSite, UpdateTargetSiteMetadata> updateTargetSiteAsync(
       TargetSite targetSite) {
@@ -1073,6 +1174,16 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
   /**
    * Updates a [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1080,7 +1191,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   UpdateTargetSiteRequest request =
@@ -1092,7 +1203,6 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TargetSite, UpdateTargetSiteMetadata> updateTargetSiteAsync(
       UpdateTargetSiteRequest request) {
@@ -1101,7 +1211,16 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateTargetSiteAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SiteSearchEngineServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite].
    *
    * <p>Sample code:
    *
@@ -1110,7 +1229,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   UpdateTargetSiteRequest request =
@@ -1131,7 +1250,15 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateTargetSiteAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SiteSearchEngineServiceSettings}.
+   *
+   * <p>Updates a [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite].
    *
    * <p>Sample code:
    *
@@ -1140,7 +1267,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   UpdateTargetSiteRequest request =
@@ -1162,6 +1289,16 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
   /**
    * Deletes a [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1169,7 +1306,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   TargetSiteName name =
@@ -1187,7 +1324,6 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    *     it exists, a PERMISSION_DENIED error is returned.
    *     <p>If the requested [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite] does not
    *     exist, a NOT_FOUND error is returned.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteTargetSiteMetadata> deleteTargetSiteAsync(
       @Nullable TargetSiteName name) {
@@ -1200,6 +1336,16 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
   /**
    * Deletes a [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1207,7 +1353,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   String name =
@@ -1226,7 +1372,6 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    *     it exists, a PERMISSION_DENIED error is returned.
    *     <p>If the requested [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite] does not
    *     exist, a NOT_FOUND error is returned.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteTargetSiteMetadata> deleteTargetSiteAsync(String name) {
     DeleteTargetSiteRequest request = DeleteTargetSiteRequest.newBuilder().setName(name).build();
@@ -1237,6 +1382,16 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
   /**
    * Deletes a [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1244,7 +1399,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   DeleteTargetSiteRequest request =
@@ -1259,7 +1414,6 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteTargetSiteMetadata> deleteTargetSiteAsync(
       DeleteTargetSiteRequest request) {
@@ -1268,7 +1422,16 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteTargetSiteAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SiteSearchEngineServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite].
    *
    * <p>Sample code:
    *
@@ -1277,7 +1440,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   DeleteTargetSiteRequest request =
@@ -1301,7 +1464,15 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteTargetSiteAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SiteSearchEngineServiceSettings}.
+   *
+   * <p>Deletes a [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite].
    *
    * <p>Sample code:
    *
@@ -1310,7 +1481,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   DeleteTargetSiteRequest request =
@@ -1342,7 +1513,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   SiteSearchEngineName parent =
@@ -1382,7 +1553,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   String parent =
@@ -1420,7 +1591,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   ListTargetSitesRequest request =
@@ -1457,7 +1628,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   ListTargetSitesRequest request =
@@ -1485,7 +1656,14 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a list of [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite]s.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTargetSites(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SiteSearchEngineServiceSettings}.
+   *
+   * <p>Gets a list of [TargetSite][google.cloud.discoveryengine.v1beta.TargetSite]s.
    *
    * <p>Sample code:
    *
@@ -1494,7 +1672,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   ListTargetSitesRequest request =
@@ -1531,6 +1709,16 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
   /**
    * Creates a [Sitemap][google.cloud.discoveryengine.v1beta.Sitemap].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1538,7 +1726,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   SiteSearchEngineName parent =
@@ -1553,7 +1741,6 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    *     [SiteSearchEngine][google.cloud.discoveryengine.v1beta.SiteSearchEngine], such as
    *     `projects/&#42;/locations/&#42;/collections/&#42;/dataStores/&#42;/siteSearchEngine`.
    * @param sitemap Required. The [Sitemap][google.cloud.discoveryengine.v1beta.Sitemap] to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Sitemap, CreateSitemapMetadata> createSitemapAsync(
       @Nullable SiteSearchEngineName parent, Sitemap sitemap) {
@@ -1569,6 +1756,16 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
   /**
    * Creates a [Sitemap][google.cloud.discoveryengine.v1beta.Sitemap].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1576,7 +1773,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   String parent =
@@ -1592,7 +1789,6 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    *     [SiteSearchEngine][google.cloud.discoveryengine.v1beta.SiteSearchEngine], such as
    *     `projects/&#42;/locations/&#42;/collections/&#42;/dataStores/&#42;/siteSearchEngine`.
    * @param sitemap Required. The [Sitemap][google.cloud.discoveryengine.v1beta.Sitemap] to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Sitemap, CreateSitemapMetadata> createSitemapAsync(
       String parent, Sitemap sitemap) {
@@ -1605,6 +1801,16 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
   /**
    * Creates a [Sitemap][google.cloud.discoveryengine.v1beta.Sitemap].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1612,7 +1818,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   CreateSitemapRequest request =
@@ -1628,7 +1834,6 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Sitemap, CreateSitemapMetadata> createSitemapAsync(
       CreateSitemapRequest request) {
@@ -1637,7 +1842,16 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [Sitemap][google.cloud.discoveryengine.v1beta.Sitemap].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createSitemapAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SiteSearchEngineServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a [Sitemap][google.cloud.discoveryengine.v1beta.Sitemap].
    *
    * <p>Sample code:
    *
@@ -1646,7 +1860,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   CreateSitemapRequest request =
@@ -1671,7 +1885,15 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [Sitemap][google.cloud.discoveryengine.v1beta.Sitemap].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createSitemapAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SiteSearchEngineServiceSettings}.
+   *
+   * <p>Creates a [Sitemap][google.cloud.discoveryengine.v1beta.Sitemap].
    *
    * <p>Sample code:
    *
@@ -1680,7 +1902,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   CreateSitemapRequest request =
@@ -1706,6 +1928,16 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
   /**
    * Deletes a [Sitemap][google.cloud.discoveryengine.v1beta.Sitemap].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1713,7 +1945,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   SitemapName name =
@@ -1731,7 +1963,6 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    *     exists, a PERMISSION_DENIED error is returned.
    *     <p>If the requested [Sitemap][google.cloud.discoveryengine.v1beta.Sitemap] does not exist,
    *     a NOT_FOUND error is returned.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteSitemapMetadata> deleteSitemapAsync(
       @Nullable SitemapName name) {
@@ -1744,6 +1975,16 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
   /**
    * Deletes a [Sitemap][google.cloud.discoveryengine.v1beta.Sitemap].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1751,7 +1992,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   String name =
@@ -1770,7 +2011,6 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    *     exists, a PERMISSION_DENIED error is returned.
    *     <p>If the requested [Sitemap][google.cloud.discoveryengine.v1beta.Sitemap] does not exist,
    *     a NOT_FOUND error is returned.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteSitemapMetadata> deleteSitemapAsync(String name) {
     DeleteSitemapRequest request = DeleteSitemapRequest.newBuilder().setName(name).build();
@@ -1781,6 +2021,16 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
   /**
    * Deletes a [Sitemap][google.cloud.discoveryengine.v1beta.Sitemap].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1788,7 +2038,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   DeleteSitemapRequest request =
@@ -1803,7 +2053,6 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteSitemapMetadata> deleteSitemapAsync(
       DeleteSitemapRequest request) {
@@ -1812,7 +2061,16 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a [Sitemap][google.cloud.discoveryengine.v1beta.Sitemap].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteSitemapAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SiteSearchEngineServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a [Sitemap][google.cloud.discoveryengine.v1beta.Sitemap].
    *
    * <p>Sample code:
    *
@@ -1821,7 +2079,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   DeleteSitemapRequest request =
@@ -1845,7 +2103,15 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a [Sitemap][google.cloud.discoveryengine.v1beta.Sitemap].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteSitemapAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SiteSearchEngineServiceSettings}.
+   *
+   * <p>Deletes a [Sitemap][google.cloud.discoveryengine.v1beta.Sitemap].
    *
    * <p>Sample code:
    *
@@ -1854,7 +2120,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   DeleteSitemapRequest request =
@@ -1887,7 +2153,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   SiteSearchEngineName parent =
@@ -1922,7 +2188,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   String parent =
@@ -1955,7 +2221,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   FetchSitemapsRequest request =
@@ -1979,7 +2245,13 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetch [Sitemap][google.cloud.discoveryengine.v1beta.Sitemap]s in a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code fetchSitemaps(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SiteSearchEngineServiceSettings}.
+   *
+   * <p>Fetch [Sitemap][google.cloud.discoveryengine.v1beta.Sitemap]s in a
    * [DataStore][google.cloud.discoveryengine.v1beta.DataStore].
    *
    * <p>Sample code:
@@ -1989,7 +2261,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   FetchSitemapsRequest request =
@@ -2015,6 +2287,16 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
   /**
    * Upgrade from basic site search to advanced site search.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2022,7 +2304,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   EnableAdvancedSiteSearchRequest request =
@@ -2038,7 +2320,6 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<EnableAdvancedSiteSearchResponse, EnableAdvancedSiteSearchMetadata>
       enableAdvancedSiteSearchAsync(EnableAdvancedSiteSearchRequest request) {
@@ -2047,7 +2328,16 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Upgrade from basic site search to advanced site search.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code enableAdvancedSiteSearchAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SiteSearchEngineServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Upgrade from basic site search to advanced site search.
    *
    * <p>Sample code:
    *
@@ -2056,7 +2346,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   EnableAdvancedSiteSearchRequest request =
@@ -2085,7 +2375,16 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Upgrade from basic site search to advanced site search.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code enableAdvancedSiteSearchAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SiteSearchEngineServiceSettings}.
+   *
+   * <p>Upgrade from basic site search to advanced site search.
    *
    * <p>Sample code:
    *
@@ -2094,7 +2393,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   EnableAdvancedSiteSearchRequest request =
@@ -2120,6 +2419,16 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
   /**
    * Downgrade from advanced site search to basic site search.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2127,7 +2436,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   DisableAdvancedSiteSearchRequest request =
@@ -2143,7 +2452,6 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DisableAdvancedSiteSearchResponse, DisableAdvancedSiteSearchMetadata>
       disableAdvancedSiteSearchAsync(DisableAdvancedSiteSearchRequest request) {
@@ -2152,7 +2460,16 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Downgrade from advanced site search to basic site search.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code disableAdvancedSiteSearchAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SiteSearchEngineServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Downgrade from advanced site search to basic site search.
    *
    * <p>Sample code:
    *
@@ -2161,7 +2478,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   DisableAdvancedSiteSearchRequest request =
@@ -2190,7 +2507,16 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Downgrade from advanced site search to basic site search.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code disableAdvancedSiteSearchAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SiteSearchEngineServiceSettings}.
+   *
+   * <p>Downgrade from advanced site search to basic site search.
    *
    * <p>Sample code:
    *
@@ -2199,7 +2525,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   DisableAdvancedSiteSearchRequest request =
@@ -2225,6 +2551,16 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
   /**
    * Request on-demand recrawl for a list of URIs.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2232,7 +2568,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   RecrawlUrisRequest request =
@@ -2249,7 +2585,6 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RecrawlUrisResponse, RecrawlUrisMetadata> recrawlUrisAsync(
       RecrawlUrisRequest request) {
@@ -2258,7 +2593,16 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Request on-demand recrawl for a list of URIs.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code recrawlUrisAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SiteSearchEngineServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Request on-demand recrawl for a list of URIs.
    *
    * <p>Sample code:
    *
@@ -2267,7 +2611,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   RecrawlUrisRequest request =
@@ -2293,7 +2637,15 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Request on-demand recrawl for a list of URIs.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code recrawlUrisAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SiteSearchEngineServiceSettings}.
+   *
+   * <p>Request on-demand recrawl for a list of URIs.
    *
    * <p>Sample code:
    *
@@ -2302,7 +2654,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   RecrawlUrisRequest request =
@@ -2330,6 +2682,16 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * Verify target sites' ownership and validity. This API sends all the target sites under site
    * search engine for verification.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2337,7 +2699,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   BatchVerifyTargetSitesRequest request =
@@ -2353,7 +2715,6 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BatchVerifyTargetSitesResponse, BatchVerifyTargetSitesMetadata>
       batchVerifyTargetSitesAsync(BatchVerifyTargetSitesRequest request) {
@@ -2362,7 +2723,16 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Verify target sites' ownership and validity. This API sends all the target sites under site
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code batchVerifyTargetSitesAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SiteSearchEngineServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Verify target sites' ownership and validity. This API sends all the target sites under site
    * search engine for verification.
    *
    * <p>Sample code:
@@ -2372,7 +2742,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   BatchVerifyTargetSitesRequest request =
@@ -2401,7 +2771,15 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Verify target sites' ownership and validity. This API sends all the target sites under site
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code batchVerifyTargetSitesAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SiteSearchEngineServiceSettings}.
+   *
+   * <p>Verify target sites' ownership and validity. This API sends all the target sites under site
    * search engine for verification.
    *
    * <p>Sample code:
@@ -2411,7 +2789,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   BatchVerifyTargetSitesRequest request =
@@ -2445,7 +2823,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   FetchDomainVerificationStatusRequest request =
@@ -2484,7 +2862,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   FetchDomainVerificationStatusRequest request =
@@ -2515,7 +2893,14 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns list of target sites with its domain verification status. This method can only be
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code fetchDomainVerificationStatus(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SiteSearchEngineServiceSettings}.
+   *
+   * <p>Returns list of target sites with its domain verification status. This method can only be
    * called under data store with BASIC_SITE_SEARCH state at the moment.
    *
    * <p>Sample code:
@@ -2525,7 +2910,7 @@ public class SiteSearchEngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteSearchEngineServiceClient siteSearchEngineServiceClient =
    *     SiteSearchEngineServiceClient.create()) {
    *   FetchDomainVerificationStatusRequest request =

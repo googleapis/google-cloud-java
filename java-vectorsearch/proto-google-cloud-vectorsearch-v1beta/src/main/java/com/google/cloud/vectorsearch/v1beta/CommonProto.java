@@ -50,20 +50,25 @@ public final class CommonProto extends com.google.protobuf.GeneratedFile {
     java.lang.String[] descriptorData = {
       "\n-google/cloud/vectorsearch/v1beta/commo"
           + "n.proto\022 google.cloud.vectorsearch.v1bet"
-          + "a*W\n\016DistanceMetric\022\037\n\033DISTANCE_METRIC_U"
-          + "NSPECIFIED\020\000\022\017\n\013DOT_PRODUCT\020\001\022\023\n\017COSINE_"
-          + "DISTANCE\020\002B\353\001\n$com.google.cloud.vectorse"
-          + "arch.v1betaB\013CommonProtoP\001ZHcloud.google"
-          + ".com/go/vectorsearch/apiv1beta/vectorsea"
-          + "rchpb;vectorsearchpb\252\002 Google.Cloud.Vect"
-          + "orSearch.V1Beta\312\002 Google\\Cloud\\VectorSea"
-          + "rch\\V1beta\352\002#Google::Cloud::VectorSearch"
-          + "::V1betab\006proto3"
+          + "a\032\037google/api/field_behavior.proto*W\n\016Di"
+          + "stanceMetric\022\037\n\033DISTANCE_METRIC_UNSPECIF"
+          + "IED\020\000\022\017\n\013DOT_PRODUCT\020\001\022\023\n\017COSINE_DISTANC"
+          + "E\020\002B\353\001\n$com.google.cloud.vectorsearch.v1"
+          + "betaB\013CommonProtoP\001ZHcloud.google.com/go"
+          + "/vectorsearch/apiv1beta/vectorsearchpb;v"
+          + "ectorsearchpb\252\002 Google.Cloud.VectorSearc"
+          + "h.V1Beta\312\002 Google\\Cloud\\VectorSearch\\V1b"
+          + "eta\352\002#Google::Cloud::VectorSearch::V1bet"
+          + "ab\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
-            descriptorData, new com.google.protobuf.Descriptors.FileDescriptor[] {});
+            descriptorData,
+            new com.google.protobuf.Descriptors.FileDescriptor[] {
+              com.google.api.FieldBehaviorProto.getDescriptor(),
+            });
     descriptor.resolveAllFeaturesImmutable();
+    com.google.api.FieldBehaviorProto.getDescriptor();
   }
 
   // @@protoc_insertion_point(outer_class_scope)

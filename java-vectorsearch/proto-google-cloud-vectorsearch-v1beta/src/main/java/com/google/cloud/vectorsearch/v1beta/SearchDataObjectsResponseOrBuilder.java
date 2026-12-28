@@ -165,4 +165,84 @@ public interface SearchDataObjectsResponseOrBuilder
    */
   com.google.cloud.vectorsearch.v1beta.SearchResponseMetadataOrBuilder
       getSearchResponseMetadataOrBuilder();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The computed facets, one per requested `FacetSpec`.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.vectorsearch.v1beta.FacetResult facet_results = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  java.util.List<com.google.cloud.vectorsearch.v1beta.FacetResult> getFacetResultsList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The computed facets, one per requested `FacetSpec`.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.vectorsearch.v1beta.FacetResult facet_results = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  com.google.cloud.vectorsearch.v1beta.FacetResult getFacetResults(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The computed facets, one per requested `FacetSpec`.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.vectorsearch.v1beta.FacetResult facet_results = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  int getFacetResultsCount();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The computed facets, one per requested `FacetSpec`.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.vectorsearch.v1beta.FacetResult facet_results = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  java.util.List<? extends com.google.cloud.vectorsearch.v1beta.FacetResultOrBuilder>
+      getFacetResultsOrBuilderList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The computed facets, one per requested `FacetSpec`.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.vectorsearch.v1beta.FacetResult facet_results = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  com.google.cloud.vectorsearch.v1beta.FacetResultOrBuilder getFacetResultsOrBuilder(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The total number of results matching the query, populated only
+   * when `return_total_count` was set on the request.
+   * </pre>
+   *
+   * <code>int64 total_count = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+   *
+   * @return The totalCount.
+   */
+  long getTotalCount();
 }

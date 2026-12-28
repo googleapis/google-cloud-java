@@ -18,6 +18,7 @@ package com.google.cloud;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 
+import com.google.common.annotations.VisibleForTesting;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -67,9 +68,15 @@ public class MetadataConfig {
   }
 
   public static String getAttribute(String attributeName) {
+    return getAttribute(METADATA_URL, attributeName);
+  }
+
+  @VisibleForTesting
+  static String getAttribute(String metadataBaseUrl, String attributeName) {
     try {
-      URL url = new URL(METADATA_URL + attributeName);
+      URL url = new URL(metadataBaseUrl + attributeName);
       HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+      connection.setInstanceFollowRedirects(false);
       connection.setConnectTimeout(TIMEOUT_MS);
       connection.setReadTimeout(TIMEOUT_MS);
       connection.setRequestProperty("Metadata-Flavor", "Google");

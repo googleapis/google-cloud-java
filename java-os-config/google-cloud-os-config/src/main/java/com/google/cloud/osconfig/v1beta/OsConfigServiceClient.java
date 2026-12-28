@@ -52,7 +52,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
  *   PatchJobs.ExecutePatchJobRequest request =
  *       PatchJobs.ExecutePatchJobRequest.newBuilder()
@@ -383,8 +383,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of OsConfigServiceSettings to
  * create(). For example:
@@ -396,13 +397,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * OsConfigServiceSettings osConfigServiceSettings =
  *     OsConfigServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * OsConfigServiceClient osConfigServiceClient =
  *     OsConfigServiceClient.create(osConfigServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * osConfigServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -412,11 +416,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * OsConfigServiceSettings osConfigServiceSettings =
  *     OsConfigServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * OsConfigServiceClient osConfigServiceClient =
  *     OsConfigServiceClient.create(osConfigServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * osConfigServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -427,11 +434,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * OsConfigServiceSettings osConfigServiceSettings =
  *     OsConfigServiceSettings.newHttpJsonBuilder().build();
  * OsConfigServiceClient osConfigServiceClient =
  *     OsConfigServiceClient.create(osConfigServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * osConfigServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -499,7 +508,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   PatchJobs.ExecutePatchJobRequest request =
    *       PatchJobs.ExecutePatchJobRequest.newBuilder()
@@ -525,7 +534,13 @@ public class OsConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Patch VM instances by creating and running a patch job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code executePatchJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OsConfigServiceSettings}.
+   *
+   * <p>Patch VM instances by creating and running a patch job.
    *
    * <p>Sample code:
    *
@@ -534,7 +549,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   PatchJobs.ExecutePatchJobRequest request =
    *       PatchJobs.ExecutePatchJobRequest.newBuilder()
@@ -571,7 +586,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   PatchJobs.GetPatchJobRequest request =
    *       PatchJobs.GetPatchJobRequest.newBuilder().setName("name3373707").build();
@@ -588,8 +603,14 @@ public class OsConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get the patch job. This can be used to track the progress of an ongoing patch job or review the
-   * details of completed jobs.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPatchJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OsConfigServiceSettings}.
+   *
+   * <p>Get the patch job. This can be used to track the progress of an ongoing patch job or review
+   * the details of completed jobs.
    *
    * <p>Sample code:
    *
@@ -598,7 +619,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   PatchJobs.GetPatchJobRequest request =
    *       PatchJobs.GetPatchJobRequest.newBuilder().setName("name3373707").build();
@@ -625,7 +646,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   PatchJobs.CancelPatchJobRequest request =
    *       PatchJobs.CancelPatchJobRequest.newBuilder().setName("name3373707").build();
@@ -642,7 +663,13 @@ public class OsConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Cancel a patch job. The patch job must be active. Canceled patch jobs cannot be restarted.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code cancelPatchJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OsConfigServiceSettings}.
+   *
+   * <p>Cancel a patch job. The patch job must be active. Canceled patch jobs cannot be restarted.
    *
    * <p>Sample code:
    *
@@ -651,7 +678,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   PatchJobs.CancelPatchJobRequest request =
    *       PatchJobs.CancelPatchJobRequest.newBuilder().setName("name3373707").build();
@@ -678,7 +705,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   PatchJobs.ListPatchJobsRequest request =
    *       PatchJobs.ListPatchJobsRequest.newBuilder()
@@ -711,7 +738,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   PatchJobs.ListPatchJobsRequest request =
    *       PatchJobs.ListPatchJobsRequest.newBuilder()
@@ -736,7 +763,14 @@ public class OsConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a list of patch jobs.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPatchJobs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OsConfigServiceSettings}.
+   *
+   * <p>Get a list of patch jobs.
    *
    * <p>Sample code:
    *
@@ -745,7 +779,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   PatchJobs.ListPatchJobsRequest request =
    *       PatchJobs.ListPatchJobsRequest.newBuilder()
@@ -786,7 +820,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   String parent = "parent-995424086";
    *   for (PatchJobs.PatchJobInstanceDetails element :
@@ -817,7 +851,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   PatchJobs.ListPatchJobInstanceDetailsRequest request =
    *       PatchJobs.ListPatchJobInstanceDetailsRequest.newBuilder()
@@ -852,7 +886,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   PatchJobs.ListPatchJobInstanceDetailsRequest request =
    *       PatchJobs.ListPatchJobInstanceDetailsRequest.newBuilder()
@@ -878,7 +912,14 @@ public class OsConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a list of instance details for a given patch job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPatchJobInstanceDetails(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OsConfigServiceSettings}.
+   *
+   * <p>Get a list of instance details for a given patch job.
    *
    * <p>Sample code:
    *
@@ -887,7 +928,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   PatchJobs.ListPatchJobInstanceDetailsRequest request =
    *       PatchJobs.ListPatchJobInstanceDetailsRequest.newBuilder()
@@ -931,7 +972,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   PatchDeployments.CreatePatchDeploymentRequest request =
    *       PatchDeployments.CreatePatchDeploymentRequest.newBuilder()
@@ -954,7 +995,14 @@ public class OsConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create an OS Config patch deployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createPatchDeployment(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OsConfigServiceSettings}.
+   *
+   * <p>Create an OS Config patch deployment.
    *
    * <p>Sample code:
    *
@@ -963,7 +1011,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   PatchDeployments.CreatePatchDeploymentRequest request =
    *       PatchDeployments.CreatePatchDeploymentRequest.newBuilder()
@@ -995,7 +1043,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   PatchDeployments.GetPatchDeploymentRequest request =
    *       PatchDeployments.GetPatchDeploymentRequest.newBuilder().setName("name3373707").build();
@@ -1013,7 +1061,14 @@ public class OsConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get an OS Config patch deployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPatchDeployment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OsConfigServiceSettings}.
+   *
+   * <p>Get an OS Config patch deployment.
    *
    * <p>Sample code:
    *
@@ -1022,7 +1077,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   PatchDeployments.GetPatchDeploymentRequest request =
    *       PatchDeployments.GetPatchDeploymentRequest.newBuilder().setName("name3373707").build();
@@ -1050,7 +1105,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   PatchDeployments.ListPatchDeploymentsRequest request =
    *       PatchDeployments.ListPatchDeploymentsRequest.newBuilder()
@@ -1084,7 +1139,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   PatchDeployments.ListPatchDeploymentsRequest request =
    *       PatchDeployments.ListPatchDeploymentsRequest.newBuilder()
@@ -1109,7 +1164,14 @@ public class OsConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a page of OS Config patch deployments.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPatchDeployments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OsConfigServiceSettings}.
+   *
+   * <p>Get a page of OS Config patch deployments.
    *
    * <p>Sample code:
    *
@@ -1118,7 +1180,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   PatchDeployments.ListPatchDeploymentsRequest request =
    *       PatchDeployments.ListPatchDeploymentsRequest.newBuilder()
@@ -1160,7 +1222,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   PatchDeployments.DeletePatchDeploymentRequest request =
    *       PatchDeployments.DeletePatchDeploymentRequest.newBuilder().setName("name3373707").build();
@@ -1177,7 +1239,14 @@ public class OsConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete an OS Config patch deployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deletePatchDeployment(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OsConfigServiceSettings}.
+   *
+   * <p>Delete an OS Config patch deployment.
    *
    * <p>Sample code:
    *
@@ -1186,7 +1255,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   PatchDeployments.DeletePatchDeploymentRequest request =
    *       PatchDeployments.DeletePatchDeploymentRequest.newBuilder().setName("name3373707").build();
@@ -1213,7 +1282,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   PatchDeployments.PatchDeployment patchDeployment =
    *       PatchDeployments.PatchDeployment.newBuilder().build();
@@ -1249,7 +1318,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   PatchDeployments.UpdatePatchDeploymentRequest request =
    *       PatchDeployments.UpdatePatchDeploymentRequest.newBuilder()
@@ -1271,7 +1340,14 @@ public class OsConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update an OS Config patch deployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updatePatchDeployment(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OsConfigServiceSettings}.
+   *
+   * <p>Update an OS Config patch deployment.
    *
    * <p>Sample code:
    *
@@ -1280,7 +1356,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   PatchDeployments.UpdatePatchDeploymentRequest request =
    *       PatchDeployments.UpdatePatchDeploymentRequest.newBuilder()
@@ -1312,7 +1388,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   PatchDeploymentName name = PatchDeploymentName.of("[PROJECT]", "[PATCH_DEPLOYMENT]");
    *   PatchDeployments.PatchDeployment response = osConfigServiceClient.pausePatchDeployment(name);
@@ -1344,7 +1420,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   String name = PatchDeploymentName.of("[PROJECT]", "[PATCH_DEPLOYMENT]").toString();
    *   PatchDeployments.PatchDeployment response = osConfigServiceClient.pausePatchDeployment(name);
@@ -1373,7 +1449,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   PatchDeployments.PausePatchDeploymentRequest request =
    *       PatchDeployments.PausePatchDeploymentRequest.newBuilder()
@@ -1394,8 +1470,15 @@ public class OsConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Change state of patch deployment to "PAUSED". Patch deployment in paused state doesn't generate
-   * patch jobs.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code pausePatchDeployment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OsConfigServiceSettings}.
+   *
+   * <p>Change state of patch deployment to "PAUSED". Patch deployment in paused state doesn't
+   * generate patch jobs.
    *
    * <p>Sample code:
    *
@@ -1404,7 +1487,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   PatchDeployments.PausePatchDeploymentRequest request =
    *       PatchDeployments.PausePatchDeploymentRequest.newBuilder()
@@ -1435,7 +1518,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   PatchDeploymentName name = PatchDeploymentName.of("[PROJECT]", "[PATCH_DEPLOYMENT]");
    *   PatchDeployments.PatchDeployment response = osConfigServiceClient.resumePatchDeployment(name);
@@ -1467,7 +1550,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   String name = PatchDeploymentName.of("[PROJECT]", "[PATCH_DEPLOYMENT]").toString();
    *   PatchDeployments.PatchDeployment response = osConfigServiceClient.resumePatchDeployment(name);
@@ -1496,7 +1579,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   PatchDeployments.ResumePatchDeploymentRequest request =
    *       PatchDeployments.ResumePatchDeploymentRequest.newBuilder()
@@ -1517,8 +1600,15 @@ public class OsConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Change state of patch deployment back to "ACTIVE". Patch deployment in active state continues
-   * to generate patch jobs.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code resumePatchDeployment(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OsConfigServiceSettings}.
+   *
+   * <p>Change state of patch deployment back to "ACTIVE". Patch deployment in active state
+   * continues to generate patch jobs.
    *
    * <p>Sample code:
    *
@@ -1527,7 +1617,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   PatchDeployments.ResumePatchDeploymentRequest request =
    *       PatchDeployments.ResumePatchDeploymentRequest.newBuilder()
@@ -1557,7 +1647,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   GuestPolicies.GuestPolicy guestPolicy = GuestPolicies.GuestPolicy.newBuilder().build();
@@ -1592,7 +1682,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   GuestPolicies.GuestPolicy guestPolicy = GuestPolicies.GuestPolicy.newBuilder().build();
@@ -1627,7 +1717,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   GuestPolicies.CreateGuestPolicyRequest request =
    *       GuestPolicies.CreateGuestPolicyRequest.newBuilder()
@@ -1649,7 +1739,14 @@ public class OsConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create an OS Config guest policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createGuestPolicy(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OsConfigServiceSettings}.
+   *
+   * <p>Create an OS Config guest policy.
    *
    * <p>Sample code:
    *
@@ -1658,7 +1755,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   GuestPolicies.CreateGuestPolicyRequest request =
    *       GuestPolicies.CreateGuestPolicyRequest.newBuilder()
@@ -1689,7 +1786,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   GuestPolicyName name = GuestPolicyName.of("[PROJECT]", "[GUEST_POLICY]");
    *   GuestPolicies.GuestPolicy response = osConfigServiceClient.getGuestPolicy(name);
@@ -1719,7 +1816,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   String name = GuestPolicyName.of("[PROJECT]", "[GUEST_POLICY]").toString();
    *   GuestPolicies.GuestPolicy response = osConfigServiceClient.getGuestPolicy(name);
@@ -1747,7 +1844,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   GuestPolicies.GetGuestPolicyRequest request =
    *       GuestPolicies.GetGuestPolicyRequest.newBuilder()
@@ -1767,7 +1864,13 @@ public class OsConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get an OS Config guest policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getGuestPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OsConfigServiceSettings}.
+   *
+   * <p>Get an OS Config guest policy.
    *
    * <p>Sample code:
    *
@@ -1776,7 +1879,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   GuestPolicies.GetGuestPolicyRequest request =
    *       GuestPolicies.GetGuestPolicyRequest.newBuilder()
@@ -1805,7 +1908,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   for (GuestPolicies.GuestPolicy element :
@@ -1838,7 +1941,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   for (GuestPolicies.GuestPolicy element :
@@ -1869,7 +1972,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   GuestPolicies.ListGuestPoliciesRequest request =
    *       GuestPolicies.ListGuestPoliciesRequest.newBuilder()
@@ -1903,7 +2006,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   GuestPolicies.ListGuestPoliciesRequest request =
    *       GuestPolicies.ListGuestPoliciesRequest.newBuilder()
@@ -1927,7 +2030,14 @@ public class OsConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a page of OS Config guest policies.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listGuestPolicies(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OsConfigServiceSettings}.
+   *
+   * <p>Get a page of OS Config guest policies.
    *
    * <p>Sample code:
    *
@@ -1936,7 +2046,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   GuestPolicies.ListGuestPoliciesRequest request =
    *       GuestPolicies.ListGuestPoliciesRequest.newBuilder()
@@ -1977,7 +2087,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   GuestPolicies.GuestPolicy guestPolicy = GuestPolicies.GuestPolicy.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2011,7 +2121,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   GuestPolicies.UpdateGuestPolicyRequest request =
    *       GuestPolicies.UpdateGuestPolicyRequest.newBuilder()
@@ -2032,7 +2142,14 @@ public class OsConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update an OS Config guest policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateGuestPolicy(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OsConfigServiceSettings}.
+   *
+   * <p>Update an OS Config guest policy.
    *
    * <p>Sample code:
    *
@@ -2041,7 +2158,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   GuestPolicies.UpdateGuestPolicyRequest request =
    *       GuestPolicies.UpdateGuestPolicyRequest.newBuilder()
@@ -2071,7 +2188,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   GuestPolicyName name = GuestPolicyName.of("[PROJECT]", "[GUEST_POLICY]");
    *   osConfigServiceClient.deleteGuestPolicy(name);
@@ -2101,7 +2218,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   String name = GuestPolicyName.of("[PROJECT]", "[GUEST_POLICY]").toString();
    *   osConfigServiceClient.deleteGuestPolicy(name);
@@ -2129,7 +2246,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   GuestPolicies.DeleteGuestPolicyRequest request =
    *       GuestPolicies.DeleteGuestPolicyRequest.newBuilder()
@@ -2148,7 +2265,14 @@ public class OsConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete an OS Config guest policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteGuestPolicy(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OsConfigServiceSettings}.
+   *
+   * <p>Delete an OS Config guest policy.
    *
    * <p>Sample code:
    *
@@ -2157,7 +2281,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   GuestPolicies.DeleteGuestPolicyRequest request =
    *       GuestPolicies.DeleteGuestPolicyRequest.newBuilder()
@@ -2187,7 +2311,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   GuestPolicies.LookupEffectiveGuestPolicyRequest request =
    *       GuestPolicies.LookupEffectiveGuestPolicyRequest.newBuilder()
@@ -2211,7 +2335,14 @@ public class OsConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lookup the effective guest policy that applies to a VM instance. This lookup merges all
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * lookupEffectiveGuestPolicy(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OsConfigServiceSettings}.
+   *
+   * <p>Lookup the effective guest policy that applies to a VM instance. This lookup merges all
    * policies that are assigned to the instance ancestry.
    *
    * <p>Sample code:
@@ -2221,7 +2352,7 @@ public class OsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OsConfigServiceClient osConfigServiceClient = OsConfigServiceClient.create()) {
    *   GuestPolicies.LookupEffectiveGuestPolicyRequest request =
    *       GuestPolicies.LookupEffectiveGuestPolicyRequest.newBuilder()

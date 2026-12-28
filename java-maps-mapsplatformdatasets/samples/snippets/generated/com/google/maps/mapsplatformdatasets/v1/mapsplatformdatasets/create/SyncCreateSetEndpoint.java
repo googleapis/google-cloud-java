@@ -19,7 +19,6 @@ package com.google.maps.mapsplatformdatasets.v1.samples;
 // [START mapsplatformdatasets_v1_generated_MapsPlatformDatasets_Create_SetEndpoint_sync]
 import com.google.maps.mapsplatformdatasets.v1.MapsPlatformDatasetsClient;
 import com.google.maps.mapsplatformdatasets.v1.MapsPlatformDatasetsSettings;
-import com.google.maps.mapsplatformdatasets.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     MapsPlatformDatasetsSettings mapsPlatformDatasetsSettings =
         MapsPlatformDatasetsSettings.newBuilder().setEndpoint(myEndpoint).build();
     MapsPlatformDatasetsClient mapsPlatformDatasetsClient =
         MapsPlatformDatasetsClient.create(mapsPlatformDatasetsSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    mapsPlatformDatasetsClient.close();
   }
 }
 // [END mapsplatformdatasets_v1_generated_MapsPlatformDatasets_Create_SetEndpoint_sync]

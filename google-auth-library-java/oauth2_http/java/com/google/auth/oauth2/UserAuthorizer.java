@@ -412,6 +412,7 @@ public class UserAuthorizer {
 
     HttpRequestFactory requestFactory = transportFactory.create().createRequestFactory();
     HttpRequest tokenRequest = requestFactory.buildPostRequest(revokeUrl, content);
+    tokenRequest.setFollowRedirects(false);
     // Disable automatic logging by google-http-java-client to prevent leakage of sensitive tokens.
     // Client Library Debug Logging via LoggingUtils is used instead.
     tokenRequest.setLoggingEnabled(false);
@@ -495,6 +496,7 @@ public class UserAuthorizer {
     UrlEncodedContent tokenContent = new UrlEncodedContent(tokenData);
     HttpRequest tokenRequest =
         requestFactory.buildPostRequest(new GenericUrl(tokenServerUri), tokenContent);
+    tokenRequest.setFollowRedirects(false);
     tokenRequest.setParser(new JsonObjectParser(OAuth2Utils.JSON_FACTORY));
 
     if (this.clientAuthenticationType == ClientAuthenticationType.CLIENT_SECRET_BASIC) {

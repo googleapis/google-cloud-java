@@ -19,7 +19,6 @@ package com.google.chat.v1.samples;
 // [START chat_v1_generated_ChatService_Create_SetEndpoint_sync]
 import com.google.chat.v1.ChatServiceClient;
 import com.google.chat.v1.ChatServiceSettings;
-import com.google.chat.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     ChatServiceSettings chatServiceSettings =
         ChatServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     ChatServiceClient chatServiceClient = ChatServiceClient.create(chatServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    chatServiceClient.close();
   }
 }
 // [END chat_v1_generated_ChatService_Create_SetEndpoint_sync]

@@ -35,6 +35,7 @@ import java.security.Provider;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.conscrypt.Conscrypt;
+import org.jspecify.annotations.Nullable;
 
 /** Utility class for creating and configuring {@link NetHttpTransport} instances. */
 @InternalApi
@@ -134,7 +135,7 @@ public class HttpJsonConscryptUtils {
    *
    * @return the Conscrypt provider or {@code null}
    */
-  static Provider getConscryptProvider() {
+  public static @Nullable Provider getConscryptProvider() {
     // Check opt-out before touching ConscryptProviderHolder so disabled JVMs never load Conscrypt.
     if (isDisabledBySystemProperty()) {
       return null;

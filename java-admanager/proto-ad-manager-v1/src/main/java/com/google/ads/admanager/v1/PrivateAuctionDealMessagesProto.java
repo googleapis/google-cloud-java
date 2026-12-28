@@ -65,42 +65,44 @@ public final class PrivateAuctionDealMessagesProto extends com.google.protobuf.G
           + "dmanager/v1/size.proto\032\'google/ads/adman"
           + "ager/v1/targeting.proto\032\037google/api/fiel"
           + "d_behavior.proto\032\031google/api/resource.pr"
-          + "oto\032\037google/protobuf/timestamp.proto\032\027google/type/money.proto\"\227\016\n"
+          + "oto\032\037google/protobuf/timestamp.proto\032\027google/type/money.proto\"\330\016\n"
           + "\022PrivateAuctionDeal\022\022\n"
-          + "\004name\030\001 \001(\tB\004\342A\001\010\022,\n"
-          + "\027private_auction_deal_id\030\002"
-          + " \001(\003B\006\030\001\342A\001\003H\000\210\001\001\022%\n"
-          + "\022private_auction_id\030\003 \001(\003B\004\342A\001\005H\001\210\001\001\022/\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\022\'\n"
+          + "\022private_auction_id\030\003"
+          + " \001(\003B\006\030\001\342A\001\005H\000\210\001\001\022N\n"
+          + "\017private_auction\030\035 \001(\tB0\342A\001\005\372A)\n"
+          + "\'admanager.googleapis.com/PrivateAuctionH\001\210\001\001\022/\n"
           + "\034private_auction_display_name\030\024 \001("
-          + "\tB\004\342A\001\003H\002\210\001\001\022#\n"
-          + "\020buyer_account_id\030\004 \001(\003B\004\342A\001\005H\003\210\001\001\022#\n"
-          + "\020external_deal_id\030\005 \001(\003B\004\342A\001\003H\004\210\001\001\022@\n"
+          + "\tB\004\342A\001\003H\002\210\001\001\022%\n"
+          + "\020buyer_account_id\030\004"
+          + " \001(\003B\006\030\001\342A\001\005H\003\210\001\001\022T\n"
+          + "\022programmatic_buyer\030\036 \001(\tB3\342A\001\005\372A,\n"
+          + "*admanager.googleapis.com/ProgrammaticBuyerH\004\210\001\001\022#\n"
+          + "\020external_deal_id\030\005 \001(\003B\004\342A\001\003H\005\210\001\001\022@\n"
           + "\ttargeting\030\006"
-          + " \001(\0132\".google.ads.admanager.v1.TargetingB\004\342A\001\001H\005\210\001\001\022:\n\n"
-          + "start_time\030\032 \001(\0132\032"
-          + ".google.protobuf.TimestampB\005\342A\002\001\007H\006\210\001\001\0227\n"
+          + " \001(\0132\".google.ads.admanager.v1.TargetingB\004\342A\001\001H\006\210\001\001\022:\n\n"
+          + "start_time\030\032 \001"
+          + "(\0132\032.google.protobuf.TimestampB\005\342A\002\001\007H\007\210\001\001\0227\n"
           + "\010end_time\030\010"
-          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\001H\007\210\001\001\0222\n"
-          + "\013floor_price\030\t"
-          + " \001(\0132\022.google.type.MoneyB\004\342A\001\002H\010\210\001\001\022;\n"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\001H\010\210\001\001\0222\n"
+          + "\013floor_price\030\t \001(\0132\022.google.type.MoneyB\004\342A\001\002H"
+          + "\t\210\001\001\022;\n"
           + "\016creative_sizes\030\022"
           + " \003(\0132\035.google.ads.admanager.v1.SizeB\004\342A\001\001\022q\n"
           + "\006status\030\n"
-          + " \001(\0162V.google.ads.ad"
-          + "manager.v1.PrivateMarketplaceDealStatusEnum.PrivateMarketplaceDealStatusB\004\342A\001\003H"
-          + "\t\210\001\001\022+\n"
-          + "\030auction_priority_enabled\030\013 \001(\010B\004\342A\001\001H\n"
+          + " \001(\0162V.google.ads.admanager.v1.PrivateMarketplaceDealSta"
+          + "tusEnum.PrivateMarketplaceDealStatusB\004\342A\001\003H\n"
           + "\210\001\001\022)\n"
           + "\026block_override_enabled\030\014 \001(\010B\004\342A\001\001H\013\210\001\001\022)\n"
           + "\026publisher_floor_exempt\030\030 \001(\010B\004\342A\001\001H\014\210\001\001\022v\n"
           + "\025buyer_permission_type\030\r"
-          + " \001(\0162L.google.ads.admanager.v1.DealBuye"
-          + "rPermissionTypeEnum.DealBuyerPermissionTypeB\004\342A\001\001H\r"
+          + " \001(\0162L.google.ads.admanager.v1.DealBuyer"
+          + "PermissionTypeEnum.DealBuyerPermissionTypeB\004\342A\001\001H\r"
           + "\210\001\001\022T\n\n"
-          + "buyer_data\030\016 \001(\01325.goo"
-          + "gle.ads.admanager.v1.PrivateAuctionDeal.BuyerDataB\004\342A\001\001H\016\210\001\001\022T\n\r"
-          + "deal_priority\030\026 "
-          + "\001(\01322.google.ads.admanager.v1.NonGuaranteedDealPriorityB\004\342A\001\001H\017\210\001\001\022\033\n"
+          + "buyer_data\030\016 \001(\01325.goog"
+          + "le.ads.admanager.v1.PrivateAuctionDeal.BuyerDataB\004\342A\001\001H\016\210\001\001\022T\n\r"
+          + "deal_priority\030\026 \001"
+          + "(\01322.google.ads.admanager.v1.NonGuaranteedDealPriorityB\004\342A\001\001H\017\210\001\001\022\033\n"
           + "\010archived\030\027 \001(\010B\004\342A\001\003H\020\210\001\001\022:\n"
           + "\013create_time\030\017"
           + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003H\021\210\001\001\022:\n"
@@ -108,20 +110,21 @@ public final class PrivateAuctionDealMessagesProto extends com.google.protobuf.G
           + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003H\022\210\001\001\032\'\n"
           + "\tBuyerData\022\032\n"
           + "\014buyer_emails\030\001 \003(\tB\004\342A\001\001:\236\001\352A\232\001\n"
-          + "+admanager.googleapis.com/PrivateAuctionDeal\022Bnetworks/{"
-          + "network_code}/privateAuctionDeals/{priva"
-          + "te_auction_deal}*\023privateAuctionDeals2\022privateAuctionDealB\032\n"
-          + "\030_private_auction_deal_idB\025\n"
-          + "\023_private_auction_idB\037\n"
+          + "+admanager.googleapis.com/PrivateAuctionDeal\022Bnetworks/{n"
+          + "etwork_code}/privateAuctionDeals/{privat"
+          + "e_auction_deal}*\023privateAuctionDeals2\022privateAuctionDealB\025\n"
+          + "\023_private_auction_idB\022\n"
+          + "\020_private_auctionB\037\n"
           + "\035_private_auction_display_nameB\023\n"
-          + "\021_buyer_account_idB\023\n"
-          + "\021_external_deal_idB\014\n\n"
+          + "\021_buyer_account_idB\025\n"
+          + "\023_programmatic_buyerB\023\n"
+          + "\021_external_deal_idB\014\n"
+          + "\n"
           + "_targetingB\r\n"
           + "\013_start_timeB\013\n"
           + "\t_end_timeB\016\n"
           + "\014_floor_priceB\t\n"
-          + "\007_statusB\033\n"
-          + "\031_auction_priority_enabledB\031\n"
+          + "\007_statusB\031\n"
           + "\027_block_override_enabledB\031\n"
           + "\027_publisher_floor_exemptB\030\n"
           + "\026_buyer_permission_typeB\r\n"
@@ -130,10 +133,11 @@ public final class PrivateAuctionDealMessagesProto extends com.google.protobuf.G
           + "\t_archivedB\016\n"
           + "\014_create_timeB\016\n"
           + "\014_update_timeB\323\001\n"
-          + "\033com.google.ads.admanager.v1B\037PrivateAuctionDealMessagesProtoP\001Z@google.golan"
-          + "g.org/genproto/googleapis/ads/admanager/"
-          + "v1;admanager\252\002\027Google.Ads.AdManager.V1\312\002"
-          + "\027Google\\Ads\\AdManager\\V1\352\002\032Google::Ads::AdManager::V1b\006proto3"
+          + "\033com.google.ads.admanager.v1B\037PrivateAuctionDealMess"
+          + "agesProtoP\001Z@google.golang.org/genproto/"
+          + "googleapis/ads/admanager/v1;admanager\252\002\027"
+          + "Google.Ads.AdManager.V1\312\002\027Google\\Ads\\AdM"
+          + "anager\\V1\352\002\032Google::Ads::AdManager::V1b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -156,10 +160,11 @@ public final class PrivateAuctionDealMessagesProto extends com.google.protobuf.G
             internal_static_google_ads_admanager_v1_PrivateAuctionDeal_descriptor,
             new java.lang.String[] {
               "Name",
-              "PrivateAuctionDealId",
               "PrivateAuctionId",
+              "PrivateAuction",
               "PrivateAuctionDisplayName",
               "BuyerAccountId",
+              "ProgrammaticBuyer",
               "ExternalDealId",
               "Targeting",
               "StartTime",
@@ -167,7 +172,6 @@ public final class PrivateAuctionDealMessagesProto extends com.google.protobuf.G
               "FloorPrice",
               "CreativeSizes",
               "Status",
-              "AuctionPriorityEnabled",
               "BlockOverrideEnabled",
               "PublisherFloorExempt",
               "BuyerPermissionType",
@@ -199,6 +203,7 @@ public final class PrivateAuctionDealMessagesProto extends com.google.protobuf.G
         com.google.protobuf.ExtensionRegistry.newInstance();
     registry.add(com.google.api.FieldBehaviorProto.fieldBehavior);
     registry.add(com.google.api.ResourceProto.resource);
+    registry.add(com.google.api.ResourceProto.resourceReference);
     com.google.protobuf.Descriptors.FileDescriptor.internalUpdateFileDescriptor(
         descriptor, registry);
   }

@@ -19,7 +19,6 @@ package com.google.cloud.backupdr.v1beta.samples;
 // [START backupdr_v1beta_generated_BackupDrProtectionSummary_Create_SetEndpoint_sync]
 import com.google.cloud.backupdr.v1beta.BackupDrProtectionSummaryClient;
 import com.google.cloud.backupdr.v1beta.BackupDrProtectionSummarySettings;
-import com.google.cloud.backupdr.v1beta.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     BackupDrProtectionSummarySettings backupDrProtectionSummarySettings =
         BackupDrProtectionSummarySettings.newBuilder().setEndpoint(myEndpoint).build();
     BackupDrProtectionSummaryClient backupDrProtectionSummaryClient =
         BackupDrProtectionSummaryClient.create(backupDrProtectionSummarySettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    backupDrProtectionSummaryClient.close();
   }
 }
 // [END backupdr_v1beta_generated_BackupDrProtectionSummary_Create_SetEndpoint_sync]

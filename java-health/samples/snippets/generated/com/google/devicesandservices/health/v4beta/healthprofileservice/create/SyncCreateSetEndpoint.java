@@ -19,7 +19,6 @@ package com.google.devicesandservices.health.v4beta.samples;
 // [START health_v4beta_generated_HealthProfileService_Create_SetEndpoint_sync]
 import com.google.devicesandservices.health.v4beta.HealthProfileServiceClient;
 import com.google.devicesandservices.health.v4beta.HealthProfileServiceSettings;
-import com.google.devicesandservices.health.v4beta.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     HealthProfileServiceSettings healthProfileServiceSettings =
         HealthProfileServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     HealthProfileServiceClient healthProfileServiceClient =
         HealthProfileServiceClient.create(healthProfileServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    healthProfileServiceClient.close();
   }
 }
 // [END health_v4beta_generated_HealthProfileService_Create_SetEndpoint_sync]

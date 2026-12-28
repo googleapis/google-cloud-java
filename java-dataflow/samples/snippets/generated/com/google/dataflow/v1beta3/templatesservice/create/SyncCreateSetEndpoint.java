@@ -19,7 +19,6 @@ package com.google.dataflow.v1beta3.samples;
 // [START dataflow_v1beta3_generated_TemplatesService_Create_SetEndpoint_sync]
 import com.google.dataflow.v1beta3.TemplatesServiceClient;
 import com.google.dataflow.v1beta3.TemplatesServiceSettings;
-import com.google.dataflow.v1beta3.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     TemplatesServiceSettings templatesServiceSettings =
         TemplatesServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     TemplatesServiceClient templatesServiceClient =
         TemplatesServiceClient.create(templatesServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    templatesServiceClient.close();
   }
 }
 // [END dataflow_v1beta3_generated_TemplatesService_Create_SetEndpoint_sync]

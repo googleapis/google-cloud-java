@@ -19,7 +19,6 @@ package com.google.cloud.dialogflow.cx.v3beta1.samples;
 // [START dialogflow_v3beta1_generated_SecuritySettingsService_Create_SetEndpoint_sync]
 import com.google.cloud.dialogflow.cx.v3beta1.SecuritySettingsServiceClient;
 import com.google.cloud.dialogflow.cx.v3beta1.SecuritySettingsServiceSettings;
-import com.google.cloud.dialogflow.cx.v3beta1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     SecuritySettingsServiceSettings securitySettingsServiceSettings =
         SecuritySettingsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     SecuritySettingsServiceClient securitySettingsServiceClient =
         SecuritySettingsServiceClient.create(securitySettingsServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    securitySettingsServiceClient.close();
   }
 }
 // [END dialogflow_v3beta1_generated_SecuritySettingsService_Create_SetEndpoint_sync]

@@ -626,7 +626,7 @@ class ConnectionStatementExecutorImpl implements ConnectionStatementExecutor {
   @Override
   public StatementResult statementShowSavepointSupport() {
     return resultSet(
-        String.format("%SAVEPOINT_SUPPORT", getNamespace(connection.getDialect())),
+        String.format("%sSAVEPOINT_SUPPORT", getNamespace(connection.getDialect())),
         getConnection().getSavepointSupport(),
         SHOW_SAVEPOINT_SUPPORT);
   }
@@ -911,7 +911,7 @@ class ConnectionStatementExecutorImpl implements ConnectionStatementExecutor {
       resultSet =
           ResultSets.forRows(Type.struct(StructField.of("QUERY PLAN", Type.string())), list);
     }
-    return StatementResultImpl.of(resultSet);
+    return StatementResultImpl.of(resultSet, ClientSideStatementType.EXPLAIN);
   }
 
   private StatementResult executeStatement(String sql, QueryAnalyzeMode queryAnalyzeMode) {

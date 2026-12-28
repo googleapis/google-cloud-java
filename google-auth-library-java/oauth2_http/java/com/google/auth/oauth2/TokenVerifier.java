@@ -33,9 +33,9 @@ package com.google.auth.oauth2;
 
 import com.google.api.client.http.GenericUrl;
 import com.google.api.client.http.HttpBackOffUnsuccessfulResponseHandler;
-import com.google.api.client.http.HttpBackOffUnsuccessfulResponseHandler.BackOffRequired;
 import com.google.api.client.http.HttpRequest;
 import com.google.api.client.http.HttpResponse;
+import com.google.api.client.http.HttpStatusCodes;
 import com.google.api.client.http.HttpTransport;
 import com.google.api.client.json.GenericJson;
 import com.google.api.client.json.webtoken.JsonWebSignature;
@@ -432,6 +432,7 @@ public class TokenVerifier {
           httpTransport
               .createRequestFactory()
               .buildGetRequest(new GenericUrl(certificateUrl))
+              .setFollowRedirects(false)
               .setParser(OAuth2Utils.JSON_FACTORY.createJsonObjectParser());
       // Disable automatic logging by google-http-java-client.
       // This is a request for public certificates and does not contain sensitive payloads.
@@ -447,7 +448,8 @@ public class TokenVerifier {
 
       request.setUnsuccessfulResponseHandler(
           new HttpBackOffUnsuccessfulResponseHandler(backoff)
-              .setBackOffRequired(BackOffRequired.ALWAYS));
+              .setBackOffRequired(
+                  response -> !HttpStatusCodes.isRedirect(response.getStatusCode())));
 
       HttpResponse response = request.execute();
       jwks = response.parseAs(JsonWebKeySet.class);

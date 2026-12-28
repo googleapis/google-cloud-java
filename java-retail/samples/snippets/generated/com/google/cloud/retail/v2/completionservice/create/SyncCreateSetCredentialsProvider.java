@@ -18,9 +18,9 @@ package com.google.cloud.retail.v2.samples;
 
 // [START retail_v2_generated_CompletionService_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.retail.v2.CompletionServiceClient;
 import com.google.cloud.retail.v2.CompletionServiceSettings;
-import com.google.cloud.retail.v2.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     CompletionServiceSettings completionServiceSettings =
         CompletionServiceSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     CompletionServiceClient completionServiceClient =
         CompletionServiceClient.create(completionServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    completionServiceClient.close();
   }
 }
 // [END retail_v2_generated_CompletionService_Create_SetCredentialsProvider_sync]

@@ -40,7 +40,9 @@ jobs:
         for ARTIFACT_ID in "${ARTIFACT_IDS[@]}"; do
           VERSION=$(grep "^${ARTIFACT_ID}:" versions.txt | cut -d':' -f2 | tr -d '[:space:]')
           TAG_NAME="${ARTIFACT_ID}/v$VERSION"
-          if git ls-remote --tags origin | grep -q "refs/tags/$TAG_NAME"; then
+          # Query the exact tag ref directly so pipefail/SIGPIPE cannot mask existing remote tags.
+          REMOTE_TAG=$(git ls-remote --tags origin "refs/tags/${TAG_NAME}")
+          if [ -n "${REMOTE_TAG}" ]; then
             echo "Tag $TAG_NAME already exists on remote. Skipping."
             continue
           fi

@@ -19,7 +19,6 @@ package com.google.cloud.videointelligence.v1beta2.samples;
 // [START videointelligence_v1beta2_generated_VideoIntelligenceService_Create_SetEndpoint_sync]
 import com.google.cloud.videointelligence.v1beta2.VideoIntelligenceServiceClient;
 import com.google.cloud.videointelligence.v1beta2.VideoIntelligenceServiceSettings;
-import com.google.cloud.videointelligence.v1beta2.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     VideoIntelligenceServiceSettings videoIntelligenceServiceSettings =
         VideoIntelligenceServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     VideoIntelligenceServiceClient videoIntelligenceServiceClient =
         VideoIntelligenceServiceClient.create(videoIntelligenceServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    videoIntelligenceServiceClient.close();
   }
 }
 // [END videointelligence_v1beta2_generated_VideoIntelligenceService_Create_SetEndpoint_sync]

@@ -133,51 +133,6 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
     }
   }
 
-  public static final int CUSTOM_TARGETING_KEY_ID_FIELD_NUMBER = 2;
-  private long customTargetingKeyId_ = 0L;
-
-  /**
-   *
-   *
-   * <pre>
-   * Output only. Deprecated: `CustomTargetingKey` ID.
-   * </pre>
-   *
-   * <code>
-   * optional int64 custom_targeting_key_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.CustomTargetingKey.custom_targeting_key_id is deprecated.
-   *     See google/ads/admanager/v1/custom_targeting_key_messages.proto;l=45
-   * @return Whether the customTargetingKeyId field is set.
-   */
-  @java.lang.Override
-  @java.lang.Deprecated
-  public boolean hasCustomTargetingKeyId() {
-    return ((bitField0_ & 0x00000001) != 0);
-  }
-
-  /**
-   *
-   *
-   * <pre>
-   * Output only. Deprecated: `CustomTargetingKey` ID.
-   * </pre>
-   *
-   * <code>
-   * optional int64 custom_targeting_key_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.CustomTargetingKey.custom_targeting_key_id is deprecated.
-   *     See google/ads/admanager/v1/custom_targeting_key_messages.proto;l=45
-   * @return The customTargetingKeyId.
-   */
-  @java.lang.Override
-  @java.lang.Deprecated
-  public long getCustomTargetingKeyId() {
-    return customTargetingKeyId_;
-  }
-
   public static final int AD_TAG_NAME_FIELD_NUMBER = 3;
 
   @SuppressWarnings("serial")
@@ -198,7 +153,7 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
    */
   @java.lang.Override
   public boolean hasAdTagName() {
-    return ((bitField0_ & 0x00000002) != 0);
+    return ((bitField0_ & 0x00000001) != 0);
   }
 
   /**
@@ -271,7 +226,7 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
    */
   @java.lang.Override
   public boolean hasDisplayName() {
-    return ((bitField0_ & 0x00000004) != 0);
+    return ((bitField0_ & 0x00000002) != 0);
   }
 
   /**
@@ -342,7 +297,7 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
    */
   @java.lang.Override
   public boolean hasType() {
-    return ((bitField0_ & 0x00000008) != 0);
+    return ((bitField0_ & 0x00000004) != 0);
   }
 
   /**
@@ -408,7 +363,7 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
    */
   @java.lang.Override
   public boolean hasStatus() {
-    return ((bitField0_ & 0x00000010) != 0);
+    return ((bitField0_ & 0x00000008) != 0);
   }
 
   /**
@@ -472,7 +427,7 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
    */
   @java.lang.Override
   public boolean hasReportableType() {
-    return ((bitField0_ & 0x00000020) != 0);
+    return ((bitField0_ & 0x00000010) != 0);
   }
 
   /**
@@ -539,21 +494,18 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
       com.google.protobuf.GeneratedMessage.writeString(output, 1, name_);
     }
     if (((bitField0_ & 0x00000001) != 0)) {
-      output.writeInt64(2, customTargetingKeyId_);
-    }
-    if (((bitField0_ & 0x00000002) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 3, adTagName_);
     }
-    if (((bitField0_ & 0x00000004) != 0)) {
+    if (((bitField0_ & 0x00000002) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 4, displayName_);
     }
-    if (((bitField0_ & 0x00000008) != 0)) {
+    if (((bitField0_ & 0x00000004) != 0)) {
       output.writeEnum(5, type_);
     }
-    if (((bitField0_ & 0x00000010) != 0)) {
+    if (((bitField0_ & 0x00000008) != 0)) {
       output.writeEnum(6, status_);
     }
-    if (((bitField0_ & 0x00000020) != 0)) {
+    if (((bitField0_ & 0x00000010) != 0)) {
       output.writeEnum(7, reportableType_);
     }
     getUnknownFields().writeTo(output);
@@ -569,21 +521,18 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
       size += com.google.protobuf.GeneratedMessage.computeStringSize(1, name_);
     }
     if (((bitField0_ & 0x00000001) != 0)) {
-      size += com.google.protobuf.CodedOutputStream.computeInt64Size(2, customTargetingKeyId_);
-    }
-    if (((bitField0_ & 0x00000002) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(3, adTagName_);
     }
-    if (((bitField0_ & 0x00000004) != 0)) {
+    if (((bitField0_ & 0x00000002) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(4, displayName_);
     }
-    if (((bitField0_ & 0x00000008) != 0)) {
+    if (((bitField0_ & 0x00000004) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeEnumSize(5, type_);
     }
-    if (((bitField0_ & 0x00000010) != 0)) {
+    if (((bitField0_ & 0x00000008) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeEnumSize(6, status_);
     }
-    if (((bitField0_ & 0x00000020) != 0)) {
+    if (((bitField0_ & 0x00000010) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeEnumSize(7, reportableType_);
     }
     size += getUnknownFields().getSerializedSize();
@@ -603,10 +552,6 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
         (com.google.ads.admanager.v1.CustomTargetingKey) obj;
 
     if (!getName().equals(other.getName())) return false;
-    if (hasCustomTargetingKeyId() != other.hasCustomTargetingKeyId()) return false;
-    if (hasCustomTargetingKeyId()) {
-      if (getCustomTargetingKeyId() != other.getCustomTargetingKeyId()) return false;
-    }
     if (hasAdTagName() != other.hasAdTagName()) return false;
     if (hasAdTagName()) {
       if (!getAdTagName().equals(other.getAdTagName())) return false;
@@ -640,10 +585,6 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
     hash = (19 * hash) + getDescriptor().hashCode();
     hash = (37 * hash) + NAME_FIELD_NUMBER;
     hash = (53 * hash) + getName().hashCode();
-    if (hasCustomTargetingKeyId()) {
-      hash = (37 * hash) + CUSTOM_TARGETING_KEY_ID_FIELD_NUMBER;
-      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(getCustomTargetingKeyId());
-    }
     if (hasAdTagName()) {
       hash = (37 * hash) + AD_TAG_NAME_FIELD_NUMBER;
       hash = (53 * hash) + getAdTagName().hashCode();
@@ -805,7 +746,6 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
       super.clear();
       bitField0_ = 0;
       name_ = "";
-      customTargetingKeyId_ = 0L;
       adTagName_ = "";
       displayName_ = "";
       type_ = 0;
@@ -852,28 +792,24 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
       }
       int to_bitField0_ = 0;
       if (((from_bitField0_ & 0x00000002) != 0)) {
-        result.customTargetingKeyId_ = customTargetingKeyId_;
+        result.adTagName_ = adTagName_;
         to_bitField0_ |= 0x00000001;
       }
       if (((from_bitField0_ & 0x00000004) != 0)) {
-        result.adTagName_ = adTagName_;
+        result.displayName_ = displayName_;
         to_bitField0_ |= 0x00000002;
       }
       if (((from_bitField0_ & 0x00000008) != 0)) {
-        result.displayName_ = displayName_;
+        result.type_ = type_;
         to_bitField0_ |= 0x00000004;
       }
       if (((from_bitField0_ & 0x00000010) != 0)) {
-        result.type_ = type_;
+        result.status_ = status_;
         to_bitField0_ |= 0x00000008;
       }
       if (((from_bitField0_ & 0x00000020) != 0)) {
-        result.status_ = status_;
-        to_bitField0_ |= 0x00000010;
-      }
-      if (((from_bitField0_ & 0x00000040) != 0)) {
         result.reportableType_ = reportableType_;
-        to_bitField0_ |= 0x00000020;
+        to_bitField0_ |= 0x00000010;
       }
       result.bitField0_ |= to_bitField0_;
     }
@@ -895,17 +831,14 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
         bitField0_ |= 0x00000001;
         onChanged();
       }
-      if (other.hasCustomTargetingKeyId()) {
-        setCustomTargetingKeyId(other.getCustomTargetingKeyId());
-      }
       if (other.hasAdTagName()) {
         adTagName_ = other.adTagName_;
-        bitField0_ |= 0x00000004;
+        bitField0_ |= 0x00000002;
         onChanged();
       }
       if (other.hasDisplayName()) {
         displayName_ = other.displayName_;
-        bitField0_ |= 0x00000008;
+        bitField0_ |= 0x00000004;
         onChanged();
       }
       if (other.hasType()) {
@@ -949,40 +882,34 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
                 bitField0_ |= 0x00000001;
                 break;
               } // case 10
-            case 16:
-              {
-                customTargetingKeyId_ = input.readInt64();
-                bitField0_ |= 0x00000002;
-                break;
-              } // case 16
             case 26:
               {
                 adTagName_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000004;
+                bitField0_ |= 0x00000002;
                 break;
               } // case 26
             case 34:
               {
                 displayName_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000008;
+                bitField0_ |= 0x00000004;
                 break;
               } // case 34
             case 40:
               {
                 type_ = input.readEnum();
-                bitField0_ |= 0x00000010;
+                bitField0_ |= 0x00000008;
                 break;
               } // case 40
             case 48:
               {
                 status_ = input.readEnum();
-                bitField0_ |= 0x00000020;
+                bitField0_ |= 0x00000010;
                 break;
               } // case 48
             case 56:
               {
                 reportableType_ = input.readEnum();
-                bitField0_ |= 0x00000040;
+                bitField0_ |= 0x00000020;
                 break;
               } // case 56
             default:
@@ -1125,98 +1052,6 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
       return this;
     }
 
-    private long customTargetingKeyId_;
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: `CustomTargetingKey` ID.
-     * </pre>
-     *
-     * <code>
-     * optional int64 custom_targeting_key_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.CustomTargetingKey.custom_targeting_key_id is deprecated.
-     *     See google/ads/admanager/v1/custom_targeting_key_messages.proto;l=45
-     * @return Whether the customTargetingKeyId field is set.
-     */
-    @java.lang.Override
-    @java.lang.Deprecated
-    public boolean hasCustomTargetingKeyId() {
-      return ((bitField0_ & 0x00000002) != 0);
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: `CustomTargetingKey` ID.
-     * </pre>
-     *
-     * <code>
-     * optional int64 custom_targeting_key_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.CustomTargetingKey.custom_targeting_key_id is deprecated.
-     *     See google/ads/admanager/v1/custom_targeting_key_messages.proto;l=45
-     * @return The customTargetingKeyId.
-     */
-    @java.lang.Override
-    @java.lang.Deprecated
-    public long getCustomTargetingKeyId() {
-      return customTargetingKeyId_;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: `CustomTargetingKey` ID.
-     * </pre>
-     *
-     * <code>
-     * optional int64 custom_targeting_key_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.CustomTargetingKey.custom_targeting_key_id is deprecated.
-     *     See google/ads/admanager/v1/custom_targeting_key_messages.proto;l=45
-     * @param value The customTargetingKeyId to set.
-     * @return This builder for chaining.
-     */
-    @java.lang.Deprecated
-    public Builder setCustomTargetingKeyId(long value) {
-
-      customTargetingKeyId_ = value;
-      bitField0_ |= 0x00000002;
-      onChanged();
-      return this;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: `CustomTargetingKey` ID.
-     * </pre>
-     *
-     * <code>
-     * optional int64 custom_targeting_key_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.CustomTargetingKey.custom_targeting_key_id is deprecated.
-     *     See google/ads/admanager/v1/custom_targeting_key_messages.proto;l=45
-     * @return This builder for chaining.
-     */
-    @java.lang.Deprecated
-    public Builder clearCustomTargetingKeyId() {
-      bitField0_ = (bitField0_ & ~0x00000002);
-      customTargetingKeyId_ = 0L;
-      onChanged();
-      return this;
-    }
-
     private java.lang.Object adTagName_ = "";
 
     /**
@@ -1233,7 +1068,7 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
      * @return Whether the adTagName field is set.
      */
     public boolean hasAdTagName() {
-      return ((bitField0_ & 0x00000004) != 0);
+      return ((bitField0_ & 0x00000002) != 0);
     }
 
     /**
@@ -1305,7 +1140,7 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
         throw new NullPointerException();
       }
       adTagName_ = value;
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000002;
       onChanged();
       return this;
     }
@@ -1325,7 +1160,7 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
      */
     public Builder clearAdTagName() {
       adTagName_ = getDefaultInstance().getAdTagName();
-      bitField0_ = (bitField0_ & ~0x00000004);
+      bitField0_ = (bitField0_ & ~0x00000002);
       onChanged();
       return this;
     }
@@ -1350,7 +1185,7 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
       }
       checkByteStringIsUtf8(value);
       adTagName_ = value;
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000002;
       onChanged();
       return this;
     }
@@ -1369,7 +1204,7 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
      * @return Whether the displayName field is set.
      */
     public boolean hasDisplayName() {
-      return ((bitField0_ & 0x00000008) != 0);
+      return ((bitField0_ & 0x00000004) != 0);
     }
 
     /**
@@ -1435,7 +1270,7 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
         throw new NullPointerException();
       }
       displayName_ = value;
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000004;
       onChanged();
       return this;
     }
@@ -1453,7 +1288,7 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
      */
     public Builder clearDisplayName() {
       displayName_ = getDefaultInstance().getDisplayName();
-      bitField0_ = (bitField0_ & ~0x00000008);
+      bitField0_ = (bitField0_ & ~0x00000004);
       onChanged();
       return this;
     }
@@ -1476,7 +1311,7 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
       }
       checkByteStringIsUtf8(value);
       displayName_ = value;
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000004;
       onChanged();
       return this;
     }
@@ -1500,7 +1335,7 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
      */
     @java.lang.Override
     public boolean hasType() {
-      return ((bitField0_ & 0x00000010) != 0);
+      return ((bitField0_ & 0x00000008) != 0);
     }
 
     /**
@@ -1541,7 +1376,7 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
      */
     public Builder setTypeValue(int value) {
       type_ = value;
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000008;
       onChanged();
       return this;
     }
@@ -1593,7 +1428,7 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
       if (value == null) {
         throw new NullPointerException();
       }
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000008;
       type_ = value.getNumber();
       onChanged();
       return this;
@@ -1615,7 +1450,7 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
      * @return This builder for chaining.
      */
     public Builder clearType() {
-      bitField0_ = (bitField0_ & ~0x00000010);
+      bitField0_ = (bitField0_ & ~0x00000008);
       type_ = 0;
       onChanged();
       return this;
@@ -1638,7 +1473,7 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
      */
     @java.lang.Override
     public boolean hasStatus() {
-      return ((bitField0_ & 0x00000020) != 0);
+      return ((bitField0_ & 0x00000010) != 0);
     }
 
     /**
@@ -1675,7 +1510,7 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
      */
     public Builder setStatusValue(int value) {
       status_ = value;
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000010;
       onChanged();
       return this;
     }
@@ -1724,7 +1559,7 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
       if (value == null) {
         throw new NullPointerException();
       }
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000010;
       status_ = value.getNumber();
       onChanged();
       return this;
@@ -1744,7 +1579,7 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
      * @return This builder for chaining.
      */
     public Builder clearStatus() {
-      bitField0_ = (bitField0_ & ~0x00000020);
+      bitField0_ = (bitField0_ & ~0x00000010);
       status_ = 0;
       onChanged();
       return this;
@@ -1767,7 +1602,7 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
      */
     @java.lang.Override
     public boolean hasReportableType() {
-      return ((bitField0_ & 0x00000040) != 0);
+      return ((bitField0_ & 0x00000020) != 0);
     }
 
     /**
@@ -1804,7 +1639,7 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
      */
     public Builder setReportableTypeValue(int value) {
       reportableType_ = value;
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000020;
       onChanged();
       return this;
     }
@@ -1858,7 +1693,7 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
       if (value == null) {
         throw new NullPointerException();
       }
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000020;
       reportableType_ = value.getNumber();
       onChanged();
       return this;
@@ -1878,7 +1713,7 @@ public final class CustomTargetingKey extends com.google.protobuf.GeneratedMessa
      * @return This builder for chaining.
      */
     public Builder clearReportableType() {
-      bitField0_ = (bitField0_ & ~0x00000040);
+      bitField0_ = (bitField0_ & ~0x00000020);
       reportableType_ = 0;
       onChanged();
       return this;

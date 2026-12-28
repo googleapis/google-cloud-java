@@ -130,7 +130,9 @@ import com.google.api.core.ObsoleteApi;
 import com.google.api.gax.grpc.GrpcInterceptorProvider;
 import com.google.cloud.spanner.Dialect;
 import com.google.cloud.spanner.DmlBatchUpdateCountVerificationFailedException;
+import com.google.cloud.spanner.ErrorCode;
 import com.google.cloud.spanner.Options.RpcPriority;
+import com.google.cloud.spanner.SpannerExceptionFactory;
 import com.google.cloud.spanner.SpannerOptions;
 import com.google.cloud.spanner.TimestampBound;
 import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.AutocommitDmlModeConverter;
@@ -151,6 +153,7 @@ import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.Sa
 import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.StringValueConverter;
 import com.google.cloud.spanner.connection.ConnectionProperty.Context;
 import com.google.cloud.spanner.connection.DirectedReadOptionsUtil.DirectedReadOptionsConverter;
+import com.google.common.base.Ascii;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.spanner.v1.DirectedReadOptions;
@@ -314,12 +317,11 @@ public class ConnectionProperties {
           StringValueConverter.INSTANCE,
           Context.STARTUP);
   public static final ConnectionProperty<String> PASSWORD =
-      createNonNull(
+      createSensitiveNonNull(
           ConnectionOptions.PASSWORD_PROPERTY_NAME,
           "The password to use for OPAQUE login.",
           ConnectionOptions.DEFAULT_PASSWORD,
-          StringValueConverter.INSTANCE,
-          Context.STARTUP);
+          StringValueConverter.INSTANCE);
   public static final ConnectionProperty<String> CLIENT_CERTIFICATE =
       createNullable(
           CLIENT_CERTIFICATE_PROPERTY_NAME,
@@ -357,7 +359,7 @@ public class ConnectionProperties {
           StringValueConverter.INSTANCE,
           Context.STARTUP);
   public static final ConnectionProperty<String> ENCODED_CREDENTIALS =
-      createNullable(
+      createSensitiveNullable(
           ENCODED_CREDENTIALS_PROPERTY_NAME,
           "Base64-encoded credentials to use for this connection. If neither this property or a"
               + " credentials location are set, the connection will use the default Google Cloud"
@@ -367,16 +369,14 @@ public class ConnectionProperties {
               + " end-users to supply arbitrary credentials. For more information, see"
               + "https://cloud.google.com/docs/authentication/client-libraries#external-credentials",
           null,
-          StringValueConverter.INSTANCE,
-          Context.STARTUP);
+          StringValueConverter.INSTANCE);
   public static final ConnectionProperty<String> OAUTH_TOKEN =
-      createNullable(
+      createSensitiveNullable(
           OAUTH_TOKEN_PROPERTY_NAME,
           "A valid pre-existing OAuth token to use for authentication for this connection. Setting"
               + " this property will take precedence over any value set for a credentials file.",
           DEFAULT_OAUTH_TOKEN,
-          StringValueConverter.INSTANCE,
-          Context.STARTUP);
+          StringValueConverter.INSTANCE);
   public static final ConnectionProperty<String> CREDENTIALS_PROVIDER =
       createNullable(
           CREDENTIALS_PROVIDER_PROPERTY_NAME,
@@ -948,6 +948,18 @@ public class ConnectionProperties {
   static final ImmutableMap<String, ConnectionProperty<?>> CONNECTION_PROPERTIES =
       CONNECTION_PROPERTIES_BUILDER.build();
 
+  private static final int MAX_PROPERTY_KEY_LENGTH =
+      CONNECTION_PROPERTIES.keySet().stream().mapToInt(String::length).max().orElse(0);
+
+  private static final ImmutableList<String> SENSITIVE_PROPERTY_KEYS =
+      CONNECTION_PROPERTIES.values().stream()
+          .filter(ConnectionProperty::isSensitive)
+          .map(ConnectionProperty::getKey)
+          .collect(ImmutableList.toImmutableList());
+
+  private static final int MAX_SENSITIVE_PROPERTY_KEY_LENGTH =
+      SENSITIVE_PROPERTY_KEYS.stream().mapToInt(String::length).max().orElse(0);
+
   /** The list of all supported connection properties. */
   public static ImmutableList<ConnectionProperty<?>> VALID_CONNECTION_PROPERTIES =
       ImmutableList.copyOf(ConnectionProperties.CONNECTION_PROPERTIES.values());
@@ -1016,29 +1028,169 @@ public class ConnectionProperties {
     return property;
   }
 
+  /**
+   * Utility method for creating a sensitive core {@link ConnectionProperty} that allows null
+   * values.
+   */
+  private static <T> ConnectionProperty<T> createSensitiveNullable(
+      String name,
+      String description,
+      T defaultValue,
+      ClientSideStatementValueConverter<T> converter) {
+    return createSensitive(name, description, defaultValue, true, converter);
+  }
+
+  /**
+   * Utility method for creating a sensitive core {@link ConnectionProperty} that does not allow
+   * null values.
+   */
+  private static <T> ConnectionProperty<T> createSensitiveNonNull(
+      String name,
+      String description,
+      T defaultValue,
+      ClientSideStatementValueConverter<T> converter) {
+    return createSensitive(name, description, defaultValue, false, converter);
+  }
+
+  /** Utility method for creating a sensitive core {@link ConnectionProperty}. */
+  private static <T> ConnectionProperty<T> createSensitive(
+      String name,
+      String description,
+      T defaultValue,
+      boolean nullAllowed,
+      ClientSideStatementValueConverter<T> converter) {
+    ConnectionProperty<T> property =
+        ConnectionProperty.createSensitive(name, description, defaultValue, nullAllowed, converter);
+    CONNECTION_PROPERTIES_BUILDER.put(property.getKey(), property);
+    return property;
+  }
+
+  /**
+   * Returns {@code true} if {@code text[startIndex..endIndex)} (ignoring ASCII case and surrounding
+   * whitespace) matches a sensitive {@link ConnectionProperty}, without allocating temporary
+   * strings.
+   */
+  static boolean isSensitiveProperty(@Nullable String text, int startIndex, int endIndex) {
+    if (text == null || startIndex < 0 || endIndex > text.length() || startIndex >= endIndex) {
+      return false;
+    }
+    int trimmedStart = trimLeadingWhitespace(text, startIndex, endIndex);
+    int trimmedEnd = trimTrailingWhitespace(text, trimmedStart, endIndex);
+    int trimmedLength = trimmedEnd - trimmedStart;
+    if (trimmedLength <= 0 || trimmedLength > MAX_SENSITIVE_PROPERTY_KEY_LENGTH) {
+      return false;
+    }
+    for (int keyIndex = 0; keyIndex < SENSITIVE_PROPERTY_KEYS.size(); keyIndex++) {
+      String key = SENSITIVE_PROPERTY_KEYS.get(keyIndex);
+      if (key.length() == trimmedLength && equalsIgnoreAsciiCase(text, trimmedStart, key)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /**
+   * Returns {@code true} if {@code text[startIndex..endIndex)} (ignoring ASCII case and surrounding
+   * whitespace) matches any known {@link ConnectionProperty}.
+   */
+  static boolean isKnownProperty(@Nullable String text, int startIndex, int endIndex) {
+    if (text == null || startIndex < 0 || endIndex > text.length() || startIndex >= endIndex) {
+      return false;
+    }
+    int trimmedStart = trimLeadingWhitespace(text, startIndex, endIndex);
+    int trimmedEnd = trimTrailingWhitespace(text, trimmedStart, endIndex);
+    int trimmedLength = trimmedEnd - trimmedStart;
+    if (trimmedLength <= 0 || trimmedLength > MAX_PROPERTY_KEY_LENGTH) {
+      return false;
+    }
+    return CONNECTION_PROPERTIES.containsKey(
+        Ascii.toLowerCase(text.substring(trimmedStart, trimmedEnd)));
+  }
+
+  private static int trimLeadingWhitespace(String text, int startIndex, int endIndex) {
+    int index = startIndex;
+    while (index < endIndex && ConnectionUriParser.isWhitespace(text.charAt(index))) {
+      index++;
+    }
+    return index;
+  }
+
+  private static int trimTrailingWhitespace(String text, int startIndex, int endIndex) {
+    int index = endIndex;
+    while (index > startIndex && ConnectionUriParser.isWhitespace(text.charAt(index - 1))) {
+      index--;
+    }
+    return index;
+  }
+
+  private static boolean equalsIgnoreAsciiCase(String text, int startIndex, String lowerAsciiKey) {
+    for (int offset = 0; offset < lowerAsciiKey.length(); offset++) {
+      char textChar = text.charAt(startIndex + offset);
+      if (textChar >= 'A' && textChar <= 'Z') {
+        textChar = (char) (textChar + ('a' - 'A'));
+      }
+      if (textChar != lowerAsciiKey.charAt(offset)) {
+        return false;
+      }
+    }
+    return true;
+  }
+
   /** Parse the connection properties that can be found in the given connection URL. */
   static ImmutableMap<String, ConnectionPropertyValue<?>> parseValues(String url) {
-    return parseValues(ConnectionOptions.parseUriProperties(url));
+    return parseValues(ConnectionUriParser.parseUriProperties(url));
   }
 
   /** Parse and convert the connection properties from an already-parsed URI property map. */
   static ImmutableMap<String, ConnectionPropertyValue<?>> parseValues(
-      ConnectionOptions.ParsedUriProperties parsedUriProperties) {
+      ConnectionUriParser.ParsedUriProperties parsedUriProperties) {
     ImmutableMap.Builder<String, ConnectionPropertyValue<?>> builder = ImmutableMap.builder();
     collectValues(parsedUriProperties, builder);
     return builder.build();
   }
 
   /**
-   * Validates the values of known connection properties in an already-parsed URI property map
-   * without allocating a result map.
+   * Validates the raw property tokens parsed from a connection URI—including duplicate properties
+   * and unknown properties allowed by {@code lenient=true}—and rejects tokens that appear to have a
+   * known connection property accidentally glued on with {@code '&'} or {@code '#'} instead of
+   * {@code ';'} (for example, {@code ?autocommit=true;autocommit=false&oauthToken=...} or {@code
+   * ?userAgent=app&credentials=/path/key.json}), prefixed with {@code '='}, or padded with
+   * whitespace. Otherwise the mistyped property would be silently ignored. Callers that
+   * intentionally need a literal value containing such characters can pass it programmatically via
+   * {@link ConnectionOptions.Builder#setConnectionPropertyValue(ConnectionPropertyValue)} or JDBC
+   * {@link java.util.Properties}.
    */
-  static void validateValues(ConnectionOptions.ParsedUriProperties parsedUriProperties) {
+  static void validateUriTokens(ConnectionUriParser.ParsedUriProperties parsedUriProperties) {
+    for (Map.Entry<String, @Nullable String> token : parsedUriProperties.getTokens()) {
+      String rawName = token.getKey();
+      String rawValue = token.getValue();
+      if (ConnectionUriParser.hasMisDelimitedPropertyToken(rawName, rawValue)) {
+        ConnectionProperty<?> property =
+            rawValue == null ? null : CONNECTION_PROPERTIES.get(Ascii.toLowerCase(rawName));
+        String propertyName =
+            property != null
+                ? property.getKey()
+                : ConnectionOptions.formatInvalidPropertyName(rawName);
+        throw SpannerExceptionFactory.newSpannerException(
+            ErrorCode.INVALID_ARGUMENT,
+            "Invalid URI syntax for property "
+                + propertyName
+                + ". Connection URI properties must be separated by ';' without extra whitespace"
+                + " or leading '=' around property names.");
+      }
+    }
+  }
+
+  /**
+   * Validates the values of connection properties in an already-parsed URI property map without
+   * allocating a result map.
+   */
+  static void validateValues(ConnectionUriParser.ParsedUriProperties parsedUriProperties) {
     collectValues(parsedUriProperties, null);
   }
 
   private static void collectValues(
-      ConnectionOptions.ParsedUriProperties parsedUriProperties,
+      ConnectionUriParser.ParsedUriProperties parsedUriProperties,
       ImmutableMap.@Nullable Builder<String, ConnectionPropertyValue<?>> builder) {
     for (Map.Entry<String, String> entry : parsedUriProperties.getPropertyValues().entrySet()) {
       ConnectionProperty<?> property = CONNECTION_PROPERTIES.get(entry.getKey());

@@ -19,7 +19,6 @@ package com.google.maps.addressvalidation.v1.samples;
 // [START addressvalidation_v1_generated_AddressValidation_Create_SetEndpoint_sync]
 import com.google.maps.addressvalidation.v1.AddressValidationClient;
 import com.google.maps.addressvalidation.v1.AddressValidationSettings;
-import com.google.maps.addressvalidation.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     AddressValidationSettings addressValidationSettings =
         AddressValidationSettings.newBuilder().setEndpoint(myEndpoint).build();
     AddressValidationClient addressValidationClient =
         AddressValidationClient.create(addressValidationSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    addressValidationClient.close();
   }
 }
 // [END addressvalidation_v1_generated_AddressValidation_Create_SetEndpoint_sync]

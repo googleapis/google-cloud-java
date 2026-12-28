@@ -12,5 +12,5 @@
   "distribution_name": "com.google.cloud:google-cloud-dialogflow",
   "api_id": "dialogflow.googleapis.com",
   "library_type": "GAPIC_AUTO",
-  "issue_tracker": "https://issuetracker.google.com/savedsearches/5300385"
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=501190"
 }

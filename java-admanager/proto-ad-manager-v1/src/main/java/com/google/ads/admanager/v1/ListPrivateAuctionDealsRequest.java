@@ -243,7 +243,6 @@ public final class ListPrivateAuctionDealsRequest extends com.google.protobuf.Ge
    * **Filterable fields:**
    *
    * * `archived`
-   * * `auctionPriorityEnabled`
    * * `blockOverrideEnabled`
    * * `buyerAccountId`
    * * `buyerPermissionType`
@@ -251,9 +250,10 @@ public final class ListPrivateAuctionDealsRequest extends com.google.protobuf.Ge
    * * `externalDealId`
    * * `floorPrice`
    * * `name`
-   * * `privateAuctionDealId`
+   * * `privateAuction`
    * * `privateAuctionDisplayName`
    * * `privateAuctionId`
+   * * `programmaticBuyer`
    * * `publisherFloorExempt`
    * * `status`
    * * `updateTime`
@@ -295,7 +295,6 @@ public final class ListPrivateAuctionDealsRequest extends com.google.protobuf.Ge
    * **Filterable fields:**
    *
    * * `archived`
-   * * `auctionPriorityEnabled`
    * * `blockOverrideEnabled`
    * * `buyerAccountId`
    * * `buyerPermissionType`
@@ -303,9 +302,10 @@ public final class ListPrivateAuctionDealsRequest extends com.google.protobuf.Ge
    * * `externalDealId`
    * * `floorPrice`
    * * `name`
-   * * `privateAuctionDealId`
+   * * `privateAuction`
    * * `privateAuctionDisplayName`
    * * `privateAuctionId`
+   * * `programmaticBuyer`
    * * `publisherFloorExempt`
    * * `status`
    * * `updateTime`
@@ -1184,7 +1184,6 @@ public final class ListPrivateAuctionDealsRequest extends com.google.protobuf.Ge
      * **Filterable fields:**
      *
      * * `archived`
-     * * `auctionPriorityEnabled`
      * * `blockOverrideEnabled`
      * * `buyerAccountId`
      * * `buyerPermissionType`
@@ -1192,9 +1191,10 @@ public final class ListPrivateAuctionDealsRequest extends com.google.protobuf.Ge
      * * `externalDealId`
      * * `floorPrice`
      * * `name`
-     * * `privateAuctionDealId`
+     * * `privateAuction`
      * * `privateAuctionDisplayName`
      * * `privateAuctionId`
+     * * `programmaticBuyer`
      * * `publisherFloorExempt`
      * * `status`
      * * `updateTime`
@@ -1235,7 +1235,6 @@ public final class ListPrivateAuctionDealsRequest extends com.google.protobuf.Ge
      * **Filterable fields:**
      *
      * * `archived`
-     * * `auctionPriorityEnabled`
      * * `blockOverrideEnabled`
      * * `buyerAccountId`
      * * `buyerPermissionType`
@@ -1243,9 +1242,10 @@ public final class ListPrivateAuctionDealsRequest extends com.google.protobuf.Ge
      * * `externalDealId`
      * * `floorPrice`
      * * `name`
-     * * `privateAuctionDealId`
+     * * `privateAuction`
      * * `privateAuctionDisplayName`
      * * `privateAuctionId`
+     * * `programmaticBuyer`
      * * `publisherFloorExempt`
      * * `status`
      * * `updateTime`
@@ -1286,7 +1286,6 @@ public final class ListPrivateAuctionDealsRequest extends com.google.protobuf.Ge
      * **Filterable fields:**
      *
      * * `archived`
-     * * `auctionPriorityEnabled`
      * * `blockOverrideEnabled`
      * * `buyerAccountId`
      * * `buyerPermissionType`
@@ -1294,9 +1293,10 @@ public final class ListPrivateAuctionDealsRequest extends com.google.protobuf.Ge
      * * `externalDealId`
      * * `floorPrice`
      * * `name`
-     * * `privateAuctionDealId`
+     * * `privateAuction`
      * * `privateAuctionDisplayName`
      * * `privateAuctionId`
+     * * `programmaticBuyer`
      * * `publisherFloorExempt`
      * * `status`
      * * `updateTime`
@@ -1336,7 +1336,6 @@ public final class ListPrivateAuctionDealsRequest extends com.google.protobuf.Ge
      * **Filterable fields:**
      *
      * * `archived`
-     * * `auctionPriorityEnabled`
      * * `blockOverrideEnabled`
      * * `buyerAccountId`
      * * `buyerPermissionType`
@@ -1344,9 +1343,10 @@ public final class ListPrivateAuctionDealsRequest extends com.google.protobuf.Ge
      * * `externalDealId`
      * * `floorPrice`
      * * `name`
-     * * `privateAuctionDealId`
+     * * `privateAuction`
      * * `privateAuctionDisplayName`
      * * `privateAuctionId`
+     * * `programmaticBuyer`
      * * `publisherFloorExempt`
      * * `status`
      * * `updateTime`
@@ -1382,7 +1382,6 @@ public final class ListPrivateAuctionDealsRequest extends com.google.protobuf.Ge
      * **Filterable fields:**
      *
      * * `archived`
-     * * `auctionPriorityEnabled`
      * * `blockOverrideEnabled`
      * * `buyerAccountId`
      * * `buyerPermissionType`
@@ -1390,9 +1389,10 @@ public final class ListPrivateAuctionDealsRequest extends com.google.protobuf.Ge
      * * `externalDealId`
      * * `floorPrice`
      * * `name`
-     * * `privateAuctionDealId`
+     * * `privateAuction`
      * * `privateAuctionDisplayName`
      * * `privateAuctionId`
+     * * `programmaticBuyer`
      * * `publisherFloorExempt`
      * * `status`
      * * `updateTime`

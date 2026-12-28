@@ -193,7 +193,7 @@ public final class TableProto extends com.google.protobuf.GeneratedFile {
           + "\020READY_OPTIMIZING\020\005\032\223\002\n"
           + "\025AutomatedBackupPolicy\0229\n"
           + "\020retention_period\030\001"
-          + " \001(\0132\031.google.protobuf.DurationB\004\342A\001\002\022,\n"
+          + " \001(\0132\031.google.protobuf.DurationB\004\342A\001\001\022,\n"
           + "\tfrequency\030\002 \001(\0132\031.google.protobuf.Duration\022=\n"
           + "\tlocations\030\003 \003(\tB*\342A\001\001\372A#\n"
           + "!locations.googleapis.com/Location\022:\n"

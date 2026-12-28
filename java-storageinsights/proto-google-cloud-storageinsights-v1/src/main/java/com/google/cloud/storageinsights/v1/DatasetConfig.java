@@ -314,21 +314,39 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>repeated int64 project_numbers = 1;</code>
+     *
+     *
+     * <pre>
+     * Optional. The list of project numbers to include in the dataset.
+     * </pre>
+     *
+     * <code>repeated int64 project_numbers = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return A list containing the projectNumbers.
      */
     java.util.List<java.lang.Long> getProjectNumbersList();
 
     /**
-     * <code>repeated int64 project_numbers = 1;</code>
+     *
+     *
+     * <pre>
+     * Optional. The list of project numbers to include in the dataset.
+     * </pre>
+     *
+     * <code>repeated int64 project_numbers = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return The count of projectNumbers.
      */
     int getProjectNumbersCount();
 
     /**
-     * <code>repeated int64 project_numbers = 1;</code>
+     *
+     *
+     * <pre>
+     * Optional. The list of project numbers to include in the dataset.
+     * </pre>
+     *
+     * <code>repeated int64 project_numbers = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @param index The index of the element to return.
      * @return The projectNumbers at the given index.
@@ -391,7 +409,13 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     private com.google.protobuf.Internal.LongList projectNumbers_ = emptyLongList();
 
     /**
-     * <code>repeated int64 project_numbers = 1;</code>
+     *
+     *
+     * <pre>
+     * Optional. The list of project numbers to include in the dataset.
+     * </pre>
+     *
+     * <code>repeated int64 project_numbers = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return A list containing the projectNumbers.
      */
@@ -401,7 +425,13 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
-     * <code>repeated int64 project_numbers = 1;</code>
+     *
+     *
+     * <pre>
+     * Optional. The list of project numbers to include in the dataset.
+     * </pre>
+     *
+     * <code>repeated int64 project_numbers = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return The count of projectNumbers.
      */
@@ -410,7 +440,13 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
-     * <code>repeated int64 project_numbers = 1;</code>
+     *
+     *
+     * <pre>
+     * Optional. The list of project numbers to include in the dataset.
+     * </pre>
+     *
+     * <code>repeated int64 project_numbers = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @param index The index of the element to return.
      * @return The projectNumbers at the given index.
@@ -787,7 +823,13 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
-       * <code>repeated int64 project_numbers = 1;</code>
+       *
+       *
+       * <pre>
+       * Optional. The list of project numbers to include in the dataset.
+       * </pre>
+       *
+       * <code>repeated int64 project_numbers = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
        *
        * @return A list containing the projectNumbers.
        */
@@ -797,7 +839,13 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
-       * <code>repeated int64 project_numbers = 1;</code>
+       *
+       *
+       * <pre>
+       * Optional. The list of project numbers to include in the dataset.
+       * </pre>
+       *
+       * <code>repeated int64 project_numbers = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
        *
        * @return The count of projectNumbers.
        */
@@ -806,7 +854,13 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
-       * <code>repeated int64 project_numbers = 1;</code>
+       *
+       *
+       * <pre>
+       * Optional. The list of project numbers to include in the dataset.
+       * </pre>
+       *
+       * <code>repeated int64 project_numbers = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
        *
        * @param index The index of the element to return.
        * @return The projectNumbers at the given index.
@@ -816,7 +870,13 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
-       * <code>repeated int64 project_numbers = 1;</code>
+       *
+       *
+       * <pre>
+       * Optional. The list of project numbers to include in the dataset.
+       * </pre>
+       *
+       * <code>repeated int64 project_numbers = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
        *
        * @param index The index to set the value at.
        * @param value The projectNumbers to set.
@@ -832,7 +892,13 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
-       * <code>repeated int64 project_numbers = 1;</code>
+       *
+       *
+       * <pre>
+       * Optional. The list of project numbers to include in the dataset.
+       * </pre>
+       *
+       * <code>repeated int64 project_numbers = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
        *
        * @param value The projectNumbers to add.
        * @return This builder for chaining.
@@ -847,7 +913,13 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
-       * <code>repeated int64 project_numbers = 1;</code>
+       *
+       *
+       * <pre>
+       * Optional. The list of project numbers to include in the dataset.
+       * </pre>
+       *
+       * <code>repeated int64 project_numbers = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
        *
        * @param values The projectNumbers to add.
        * @return This builder for chaining.
@@ -861,7 +933,13 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
-       * <code>repeated int64 project_numbers = 1;</code>
+       *
+       *
+       * <pre>
+       * Optional. The list of project numbers to include in the dataset.
+       * </pre>
+       *
+       * <code>repeated int64 project_numbers = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
        *
        * @return This builder for chaining.
        */
@@ -1628,21 +1706,39 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>repeated string locations = 1;</code>
+     *
+     *
+     * <pre>
+     * Optional. The list of Cloud Storage locations.
+     * </pre>
+     *
+     * <code>repeated string locations = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return A list containing the locations.
      */
     java.util.List<java.lang.String> getLocationsList();
 
     /**
-     * <code>repeated string locations = 1;</code>
+     *
+     *
+     * <pre>
+     * Optional. The list of Cloud Storage locations.
+     * </pre>
+     *
+     * <code>repeated string locations = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return The count of locations.
      */
     int getLocationsCount();
 
     /**
-     * <code>repeated string locations = 1;</code>
+     *
+     *
+     * <pre>
+     * Optional. The list of Cloud Storage locations.
+     * </pre>
+     *
+     * <code>repeated string locations = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @param index The index of the element to return.
      * @return The locations at the given index.
@@ -1650,7 +1746,13 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     java.lang.String getLocations(int index);
 
     /**
-     * <code>repeated string locations = 1;</code>
+     *
+     *
+     * <pre>
+     * Optional. The list of Cloud Storage locations.
+     * </pre>
+     *
+     * <code>repeated string locations = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @param index The index of the value to return.
      * @return The bytes of the locations at the given index.
@@ -1715,7 +1817,13 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
         com.google.protobuf.LazyStringArrayList.emptyList();
 
     /**
-     * <code>repeated string locations = 1;</code>
+     *
+     *
+     * <pre>
+     * Optional. The list of Cloud Storage locations.
+     * </pre>
+     *
+     * <code>repeated string locations = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return A list containing the locations.
      */
@@ -1724,7 +1832,13 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
-     * <code>repeated string locations = 1;</code>
+     *
+     *
+     * <pre>
+     * Optional. The list of Cloud Storage locations.
+     * </pre>
+     *
+     * <code>repeated string locations = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return The count of locations.
      */
@@ -1733,7 +1847,13 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
-     * <code>repeated string locations = 1;</code>
+     *
+     *
+     * <pre>
+     * Optional. The list of Cloud Storage locations.
+     * </pre>
+     *
+     * <code>repeated string locations = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @param index The index of the element to return.
      * @return The locations at the given index.
@@ -1743,7 +1863,13 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
-     * <code>repeated string locations = 1;</code>
+     *
+     *
+     * <pre>
+     * Optional. The list of Cloud Storage locations.
+     * </pre>
+     *
+     * <code>repeated string locations = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @param index The index of the value to return.
      * @return The bytes of the locations at the given index.
@@ -2101,7 +2227,13 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
-       * <code>repeated string locations = 1;</code>
+       *
+       *
+       * <pre>
+       * Optional. The list of Cloud Storage locations.
+       * </pre>
+       *
+       * <code>repeated string locations = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
        *
        * @return A list containing the locations.
        */
@@ -2111,7 +2243,13 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
-       * <code>repeated string locations = 1;</code>
+       *
+       *
+       * <pre>
+       * Optional. The list of Cloud Storage locations.
+       * </pre>
+       *
+       * <code>repeated string locations = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
        *
        * @return The count of locations.
        */
@@ -2120,7 +2258,13 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
-       * <code>repeated string locations = 1;</code>
+       *
+       *
+       * <pre>
+       * Optional. The list of Cloud Storage locations.
+       * </pre>
+       *
+       * <code>repeated string locations = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
        *
        * @param index The index of the element to return.
        * @return The locations at the given index.
@@ -2130,7 +2274,13 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
-       * <code>repeated string locations = 1;</code>
+       *
+       *
+       * <pre>
+       * Optional. The list of Cloud Storage locations.
+       * </pre>
+       *
+       * <code>repeated string locations = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
        *
        * @param index The index of the value to return.
        * @return The bytes of the locations at the given index.
@@ -2140,7 +2290,13 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
-       * <code>repeated string locations = 1;</code>
+       *
+       *
+       * <pre>
+       * Optional. The list of Cloud Storage locations.
+       * </pre>
+       *
+       * <code>repeated string locations = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
        *
        * @param index The index to set the value at.
        * @param value The locations to set.
@@ -2158,7 +2314,13 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
-       * <code>repeated string locations = 1;</code>
+       *
+       *
+       * <pre>
+       * Optional. The list of Cloud Storage locations.
+       * </pre>
+       *
+       * <code>repeated string locations = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
        *
        * @param value The locations to add.
        * @return This builder for chaining.
@@ -2175,7 +2337,13 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
-       * <code>repeated string locations = 1;</code>
+       *
+       *
+       * <pre>
+       * Optional. The list of Cloud Storage locations.
+       * </pre>
+       *
+       * <code>repeated string locations = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
        *
        * @param values The locations to add.
        * @return This builder for chaining.
@@ -2189,7 +2357,13 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
-       * <code>repeated string locations = 1;</code>
+       *
+       *
+       * <pre>
+       * Optional. The list of Cloud Storage locations.
+       * </pre>
+       *
+       * <code>repeated string locations = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
        *
        * @return This builder for chaining.
        */
@@ -2202,7 +2376,13 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
-       * <code>repeated string locations = 1;</code>
+       *
+       *
+       * <pre>
+       * Optional. The list of Cloud Storage locations.
+       * </pre>
+       *
+       * <code>repeated string locations = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
        *
        * @param value The bytes of the locations to add.
        * @return This builder for chaining.
@@ -2281,8 +2461,14 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       com.google.protobuf.MessageOrBuilder {
 
     /**
+     *
+     *
+     * <pre>
+     * Optional. The list of Cloud Storage buckets.
+     * </pre>
+     *
      * <code>
-     * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1;
+     * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1 [(.google.api.field_behavior) = OPTIONAL];
      * </code>
      */
     java.util.List<
@@ -2291,23 +2477,41 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
         getCloudStorageBucketsList();
 
     /**
+     *
+     *
+     * <pre>
+     * Optional. The list of Cloud Storage buckets.
+     * </pre>
+     *
      * <code>
-     * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1;
+     * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1 [(.google.api.field_behavior) = OPTIONAL];
      * </code>
      */
     com.google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket
         getCloudStorageBuckets(int index);
 
     /**
+     *
+     *
+     * <pre>
+     * Optional. The list of Cloud Storage buckets.
+     * </pre>
+     *
      * <code>
-     * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1;
+     * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1 [(.google.api.field_behavior) = OPTIONAL];
      * </code>
      */
     int getCloudStorageBucketsCount();
 
     /**
+     *
+     *
+     * <pre>
+     * Optional. The list of Cloud Storage buckets.
+     * </pre>
+     *
      * <code>
-     * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1;
+     * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1 [(.google.api.field_behavior) = OPTIONAL];
      * </code>
      */
     java.util.List<
@@ -2317,8 +2521,14 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
         getCloudStorageBucketsOrBuilderList();
 
     /**
+     *
+     *
+     * <pre>
+     * Optional. The list of Cloud Storage buckets.
+     * </pre>
+     *
      * <code>
-     * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1;
+     * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1 [(.google.api.field_behavior) = OPTIONAL];
      * </code>
      */
     com.google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets
@@ -3503,8 +3713,14 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
         cloudStorageBuckets_;
 
     /**
+     *
+     *
+     * <pre>
+     * Optional. The list of Cloud Storage buckets.
+     * </pre>
+     *
      * <code>
-     * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1;
+     * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1 [(.google.api.field_behavior) = OPTIONAL];
      * </code>
      */
     @java.lang.Override
@@ -3516,8 +3732,14 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Optional. The list of Cloud Storage buckets.
+     * </pre>
+     *
      * <code>
-     * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1;
+     * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1 [(.google.api.field_behavior) = OPTIONAL];
      * </code>
      */
     @java.lang.Override
@@ -3530,8 +3752,14 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Optional. The list of Cloud Storage buckets.
+     * </pre>
+     *
      * <code>
-     * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1;
+     * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1 [(.google.api.field_behavior) = OPTIONAL];
      * </code>
      */
     @java.lang.Override
@@ -3540,8 +3768,14 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Optional. The list of Cloud Storage buckets.
+     * </pre>
+     *
      * <code>
-     * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1;
+     * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1 [(.google.api.field_behavior) = OPTIONAL];
      * </code>
      */
     @java.lang.Override
@@ -3551,8 +3785,14 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Optional. The list of Cloud Storage buckets.
+     * </pre>
+     *
      * <code>
-     * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1;
+     * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1 [(.google.api.field_behavior) = OPTIONAL];
      * </code>
      */
     @java.lang.Override
@@ -3963,8 +4203,14 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
           cloudStorageBucketsBuilder_;
 
       /**
+       *
+       *
+       * <pre>
+       * Optional. The list of Cloud Storage buckets.
+       * </pre>
+       *
        * <code>
-       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1;
+       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1 [(.google.api.field_behavior) = OPTIONAL];
        * </code>
        */
       public java.util.List<
@@ -3979,8 +4225,14 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
+       *
+       *
+       * <pre>
+       * Optional. The list of Cloud Storage buckets.
+       * </pre>
+       *
        * <code>
-       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1;
+       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1 [(.google.api.field_behavior) = OPTIONAL];
        * </code>
        */
       public int getCloudStorageBucketsCount() {
@@ -3992,8 +4244,14 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
+       *
+       *
+       * <pre>
+       * Optional. The list of Cloud Storage buckets.
+       * </pre>
+       *
        * <code>
-       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1;
+       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1 [(.google.api.field_behavior) = OPTIONAL];
        * </code>
        */
       public com.google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets
@@ -4007,8 +4265,14 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
+       *
+       *
+       * <pre>
+       * Optional. The list of Cloud Storage buckets.
+       * </pre>
+       *
        * <code>
-       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1;
+       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1 [(.google.api.field_behavior) = OPTIONAL];
        * </code>
        */
       public Builder setCloudStorageBuckets(
@@ -4029,8 +4293,14 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
+       *
+       *
+       * <pre>
+       * Optional. The list of Cloud Storage buckets.
+       * </pre>
+       *
        * <code>
-       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1;
+       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1 [(.google.api.field_behavior) = OPTIONAL];
        * </code>
        */
       public Builder setCloudStorageBuckets(
@@ -4049,8 +4319,14 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
+       *
+       *
+       * <pre>
+       * Optional. The list of Cloud Storage buckets.
+       * </pre>
+       *
        * <code>
-       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1;
+       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1 [(.google.api.field_behavior) = OPTIONAL];
        * </code>
        */
       public Builder addCloudStorageBuckets(
@@ -4070,8 +4346,14 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
+       *
+       *
+       * <pre>
+       * Optional. The list of Cloud Storage buckets.
+       * </pre>
+       *
        * <code>
-       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1;
+       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1 [(.google.api.field_behavior) = OPTIONAL];
        * </code>
        */
       public Builder addCloudStorageBuckets(
@@ -4092,8 +4374,14 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
+       *
+       *
+       * <pre>
+       * Optional. The list of Cloud Storage buckets.
+       * </pre>
+       *
        * <code>
-       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1;
+       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1 [(.google.api.field_behavior) = OPTIONAL];
        * </code>
        */
       public Builder addCloudStorageBuckets(
@@ -4111,8 +4399,14 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
+       *
+       *
+       * <pre>
+       * Optional. The list of Cloud Storage buckets.
+       * </pre>
+       *
        * <code>
-       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1;
+       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1 [(.google.api.field_behavior) = OPTIONAL];
        * </code>
        */
       public Builder addCloudStorageBuckets(
@@ -4131,8 +4425,14 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
+       *
+       *
+       * <pre>
+       * Optional. The list of Cloud Storage buckets.
+       * </pre>
+       *
        * <code>
-       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1;
+       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1 [(.google.api.field_behavior) = OPTIONAL];
        * </code>
        */
       public Builder addAllCloudStorageBuckets(
@@ -4152,8 +4452,14 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
+       *
+       *
+       * <pre>
+       * Optional. The list of Cloud Storage buckets.
+       * </pre>
+       *
        * <code>
-       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1;
+       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1 [(.google.api.field_behavior) = OPTIONAL];
        * </code>
        */
       public Builder clearCloudStorageBuckets() {
@@ -4168,8 +4474,14 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
+       *
+       *
+       * <pre>
+       * Optional. The list of Cloud Storage buckets.
+       * </pre>
+       *
        * <code>
-       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1;
+       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1 [(.google.api.field_behavior) = OPTIONAL];
        * </code>
        */
       public Builder removeCloudStorageBuckets(int index) {
@@ -4184,8 +4496,14 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
+       *
+       *
+       * <pre>
+       * Optional. The list of Cloud Storage buckets.
+       * </pre>
+       *
        * <code>
-       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1;
+       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1 [(.google.api.field_behavior) = OPTIONAL];
        * </code>
        */
       public com.google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets
@@ -4195,8 +4513,14 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
+       *
+       *
+       * <pre>
+       * Optional. The list of Cloud Storage buckets.
+       * </pre>
+       *
        * <code>
-       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1;
+       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1 [(.google.api.field_behavior) = OPTIONAL];
        * </code>
        */
       public com.google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets
@@ -4210,8 +4534,14 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
+       *
+       *
+       * <pre>
+       * Optional. The list of Cloud Storage buckets.
+       * </pre>
+       *
        * <code>
-       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1;
+       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1 [(.google.api.field_behavior) = OPTIONAL];
        * </code>
        */
       public java.util.List<
@@ -4227,8 +4557,14 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
+       *
+       *
+       * <pre>
+       * Optional. The list of Cloud Storage buckets.
+       * </pre>
+       *
        * <code>
-       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1;
+       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1 [(.google.api.field_behavior) = OPTIONAL];
        * </code>
        */
       public com.google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets
@@ -4241,8 +4577,14 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
+       *
+       *
+       * <pre>
+       * Optional. The list of Cloud Storage buckets.
+       * </pre>
+       *
        * <code>
-       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1;
+       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1 [(.google.api.field_behavior) = OPTIONAL];
        * </code>
        */
       public com.google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets
@@ -4256,8 +4598,14 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
 
       /**
+       *
+       *
+       * <pre>
+       * Optional. The list of Cloud Storage buckets.
+       * </pre>
+       *
        * <code>
-       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1;
+       * repeated .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets.CloudStorageBucket cloud_storage_buckets = 1 [(.google.api.field_behavior) = OPTIONAL];
        * </code>
        */
       public java.util.List<
@@ -5174,7 +5522,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      * @deprecated
      *     google.cloud.storageinsights.v1.DatasetConfig.BucketErrors.non_management_hub_entitled_count
-     *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=691
+     *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=710
      * @return The nonManagementHubEntitledCount.
      */
     @java.lang.Deprecated
@@ -5460,7 +5808,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      * @deprecated
      *     google.cloud.storageinsights.v1.DatasetConfig.BucketErrors.non_management_hub_entitled_count
-     *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=691
+     *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=710
      * @return The nonManagementHubEntitledCount.
      */
     @java.lang.Override
@@ -6417,7 +6765,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
        *
        * @deprecated
        *     google.cloud.storageinsights.v1.DatasetConfig.BucketErrors.non_management_hub_entitled_count
-       *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=691
+       *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=710
        * @return The nonManagementHubEntitledCount.
        */
       @java.lang.Override
@@ -6440,7 +6788,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
        *
        * @deprecated
        *     google.cloud.storageinsights.v1.DatasetConfig.BucketErrors.non_management_hub_entitled_count
-       *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=691
+       *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=710
        * @param value The nonManagementHubEntitledCount to set.
        * @return This builder for chaining.
        */
@@ -6467,7 +6815,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
        *
        * @deprecated
        *     google.cloud.storageinsights.v1.DatasetConfig.BucketErrors.non_management_hub_entitled_count
-       *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=691
+       *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=710
        * @return This builder for chaining.
        */
       @java.lang.Deprecated
@@ -6999,7 +7347,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      * @deprecated
      *     google.cloud.storageinsights.v1.DatasetConfig.ProjectErrors.non_management_hub_entitled_error_count
-     *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=726
+     *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=745
      * @return Whether the nonManagementHubEntitledErrorCount field is set.
      */
     @java.lang.Deprecated
@@ -7019,7 +7367,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      * @deprecated
      *     google.cloud.storageinsights.v1.DatasetConfig.ProjectErrors.non_management_hub_entitled_error_count
-     *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=726
+     *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=745
      * @return The nonManagementHubEntitledErrorCount.
      */
     @java.lang.Deprecated
@@ -7039,7 +7387,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      * @deprecated
      *     google.cloud.storageinsights.v1.DatasetConfig.ProjectErrors.non_management_hub_entitled_project_numbers
-     *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=731
+     *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=750
      * @return A list containing the nonManagementHubEntitledProjectNumbers.
      */
     @java.lang.Deprecated
@@ -7059,7 +7407,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      * @deprecated
      *     google.cloud.storageinsights.v1.DatasetConfig.ProjectErrors.non_management_hub_entitled_project_numbers
-     *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=731
+     *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=750
      * @return The count of nonManagementHubEntitledProjectNumbers.
      */
     @java.lang.Deprecated
@@ -7079,7 +7427,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      * @deprecated
      *     google.cloud.storageinsights.v1.DatasetConfig.ProjectErrors.non_management_hub_entitled_project_numbers
-     *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=731
+     *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=750
      * @param index The index of the element to return.
      * @return The nonManagementHubEntitledProjectNumbers at the given index.
      */
@@ -7520,7 +7868,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      * @deprecated
      *     google.cloud.storageinsights.v1.DatasetConfig.ProjectErrors.non_management_hub_entitled_error_count
-     *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=726
+     *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=745
      * @return Whether the nonManagementHubEntitledErrorCount field is set.
      */
     @java.lang.Override
@@ -7543,7 +7891,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      * @deprecated
      *     google.cloud.storageinsights.v1.DatasetConfig.ProjectErrors.non_management_hub_entitled_error_count
-     *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=726
+     *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=745
      * @return The nonManagementHubEntitledErrorCount.
      */
     @java.lang.Override
@@ -7572,7 +7920,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      * @deprecated
      *     google.cloud.storageinsights.v1.DatasetConfig.ProjectErrors.non_management_hub_entitled_project_numbers
-     *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=731
+     *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=750
      * @return A list containing the nonManagementHubEntitledProjectNumbers.
      */
     @java.lang.Override
@@ -7595,7 +7943,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      * @deprecated
      *     google.cloud.storageinsights.v1.DatasetConfig.ProjectErrors.non_management_hub_entitled_project_numbers
-     *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=731
+     *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=750
      * @return The count of nonManagementHubEntitledProjectNumbers.
      */
     @java.lang.Deprecated
@@ -7617,7 +7965,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      * @deprecated
      *     google.cloud.storageinsights.v1.DatasetConfig.ProjectErrors.non_management_hub_entitled_project_numbers
-     *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=731
+     *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=750
      * @param index The index of the element to return.
      * @return The nonManagementHubEntitledProjectNumbers at the given index.
      */
@@ -8918,7 +9266,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
        *
        * @deprecated
        *     google.cloud.storageinsights.v1.DatasetConfig.ProjectErrors.non_management_hub_entitled_error_count
-       *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=726
+       *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=745
        * @return Whether the nonManagementHubEntitledErrorCount field is set.
        */
       @java.lang.Override
@@ -8941,7 +9289,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
        *
        * @deprecated
        *     google.cloud.storageinsights.v1.DatasetConfig.ProjectErrors.non_management_hub_entitled_error_count
-       *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=726
+       *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=745
        * @return The nonManagementHubEntitledErrorCount.
        */
       @java.lang.Override
@@ -8964,7 +9312,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
        *
        * @deprecated
        *     google.cloud.storageinsights.v1.DatasetConfig.ProjectErrors.non_management_hub_entitled_error_count
-       *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=726
+       *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=745
        * @param value The nonManagementHubEntitledErrorCount to set.
        * @return This builder for chaining.
        */
@@ -8991,7 +9339,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
        *
        * @deprecated
        *     google.cloud.storageinsights.v1.DatasetConfig.ProjectErrors.non_management_hub_entitled_error_count
-       *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=726
+       *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=745
        * @return This builder for chaining.
        */
       @java.lang.Deprecated
@@ -9027,7 +9375,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
        *
        * @deprecated
        *     google.cloud.storageinsights.v1.DatasetConfig.ProjectErrors.non_management_hub_entitled_project_numbers
-       *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=731
+       *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=750
        * @return A list containing the nonManagementHubEntitledProjectNumbers.
        */
       @java.lang.Deprecated
@@ -9050,7 +9398,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
        *
        * @deprecated
        *     google.cloud.storageinsights.v1.DatasetConfig.ProjectErrors.non_management_hub_entitled_project_numbers
-       *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=731
+       *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=750
        * @return The count of nonManagementHubEntitledProjectNumbers.
        */
       @java.lang.Deprecated
@@ -9072,7 +9420,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
        *
        * @deprecated
        *     google.cloud.storageinsights.v1.DatasetConfig.ProjectErrors.non_management_hub_entitled_project_numbers
-       *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=731
+       *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=750
        * @param index The index of the element to return.
        * @return The nonManagementHubEntitledProjectNumbers at the given index.
        */
@@ -9095,7 +9443,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
        *
        * @deprecated
        *     google.cloud.storageinsights.v1.DatasetConfig.ProjectErrors.non_management_hub_entitled_project_numbers
-       *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=731
+       *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=750
        * @param index The index to set the value at.
        * @param value The nonManagementHubEntitledProjectNumbers to set.
        * @return This builder for chaining.
@@ -9124,7 +9472,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
        *
        * @deprecated
        *     google.cloud.storageinsights.v1.DatasetConfig.ProjectErrors.non_management_hub_entitled_project_numbers
-       *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=731
+       *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=750
        * @param value The nonManagementHubEntitledProjectNumbers to add.
        * @return This builder for chaining.
        */
@@ -9152,7 +9500,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
        *
        * @deprecated
        *     google.cloud.storageinsights.v1.DatasetConfig.ProjectErrors.non_management_hub_entitled_project_numbers
-       *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=731
+       *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=750
        * @param values The nonManagementHubEntitledProjectNumbers to add.
        * @return This builder for chaining.
        */
@@ -9181,7 +9529,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
        *
        * @deprecated
        *     google.cloud.storageinsights.v1.DatasetConfig.ProjectErrors.non_management_hub_entitled_project_numbers
-       *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=731
+       *     is deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=750
        * @return This builder for chaining.
        */
       @java.lang.Deprecated
@@ -11250,10 +11598,10 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Labels as key value pairs
+   * Optional. Labels as key value pairs
    * </pre>
    *
-   * <code>map&lt;string, string&gt; labels = 4;</code>
+   * <code>map&lt;string, string&gt; labels = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
    */
   @java.lang.Override
   public boolean containsLabels(java.lang.String key) {
@@ -11274,10 +11622,10 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Labels as key value pairs
+   * Optional. Labels as key value pairs
    * </pre>
    *
-   * <code>map&lt;string, string&gt; labels = 4;</code>
+   * <code>map&lt;string, string&gt; labels = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
    */
   @java.lang.Override
   public java.util.Map<java.lang.String, java.lang.String> getLabelsMap() {
@@ -11288,10 +11636,10 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Labels as key value pairs
+   * Optional. Labels as key value pairs
    * </pre>
    *
-   * <code>map&lt;string, string&gt; labels = 4;</code>
+   * <code>map&lt;string, string&gt; labels = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
    */
   @java.lang.Override
   public /* nullable */ java.lang.String getLabelsOrDefault(
@@ -11309,10 +11657,10 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Labels as key value pairs
+   * Optional. Labels as key value pairs
    * </pre>
    *
-   * <code>map&lt;string, string&gt; labels = 4;</code>
+   * <code>map&lt;string, string&gt; labels = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
    */
   @java.lang.Override
   public java.lang.String getLabelsOrThrow(java.lang.String key) {
@@ -11656,6 +12004,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
   public static final int INCLUDE_CLOUD_STORAGE_LOCATIONS_FIELD_NUMBER = 8;
 
   /**
+   *
+   *
+   * <pre>
+   * Cloud Storage locations to include in the dataset.
+   * </pre>
+   *
    * <code>
    * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageLocations include_cloud_storage_locations = 8;
    * </code>
@@ -11668,6 +12022,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
   }
 
   /**
+   *
+   *
+   * <pre>
+   * Cloud Storage locations to include in the dataset.
+   * </pre>
+   *
    * <code>
    * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageLocations include_cloud_storage_locations = 8;
    * </code>
@@ -11686,6 +12046,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
   }
 
   /**
+   *
+   *
+   * <pre>
+   * Cloud Storage locations to include in the dataset.
+   * </pre>
+   *
    * <code>
    * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageLocations include_cloud_storage_locations = 8;
    * </code>
@@ -11704,6 +12070,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
   public static final int EXCLUDE_CLOUD_STORAGE_LOCATIONS_FIELD_NUMBER = 9;
 
   /**
+   *
+   *
+   * <pre>
+   * Cloud Storage locations to exclude from the dataset.
+   * </pre>
+   *
    * <code>
    * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageLocations exclude_cloud_storage_locations = 9;
    * </code>
@@ -11716,6 +12088,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
   }
 
   /**
+   *
+   *
+   * <pre>
+   * Cloud Storage locations to exclude from the dataset.
+   * </pre>
+   *
    * <code>
    * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageLocations exclude_cloud_storage_locations = 9;
    * </code>
@@ -11734,6 +12112,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
   }
 
   /**
+   *
+   *
+   * <pre>
+   * Cloud Storage locations to exclude from the dataset.
+   * </pre>
+   *
    * <code>
    * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageLocations exclude_cloud_storage_locations = 9;
    * </code>
@@ -11752,6 +12136,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
   public static final int INCLUDE_CLOUD_STORAGE_BUCKETS_FIELD_NUMBER = 10;
 
   /**
+   *
+   *
+   * <pre>
+   * Cloud Storage buckets to include in the dataset.
+   * </pre>
+   *
    * <code>
    * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets include_cloud_storage_buckets = 10;
    * </code>
@@ -11764,6 +12154,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
   }
 
   /**
+   *
+   *
+   * <pre>
+   * Cloud Storage buckets to include in the dataset.
+   * </pre>
+   *
    * <code>
    * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets include_cloud_storage_buckets = 10;
    * </code>
@@ -11782,6 +12178,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
   }
 
   /**
+   *
+   *
+   * <pre>
+   * Cloud Storage buckets to include in the dataset.
+   * </pre>
+   *
    * <code>
    * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets include_cloud_storage_buckets = 10;
    * </code>
@@ -11800,6 +12202,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
   public static final int EXCLUDE_CLOUD_STORAGE_BUCKETS_FIELD_NUMBER = 11;
 
   /**
+   *
+   *
+   * <pre>
+   * Cloud Storage buckets to exclude from the dataset.
+   * </pre>
+   *
    * <code>
    * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets exclude_cloud_storage_buckets = 11;
    * </code>
@@ -11812,6 +12220,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
   }
 
   /**
+   *
+   *
+   * <pre>
+   * Cloud Storage buckets to exclude from the dataset.
+   * </pre>
+   *
    * <code>
    * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets exclude_cloud_storage_buckets = 11;
    * </code>
@@ -11830,6 +12244,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
   }
 
   /**
+   *
+   *
+   * <pre>
+   * Cloud Storage buckets to exclude from the dataset.
+   * </pre>
+   *
    * <code>
    * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets exclude_cloud_storage_buckets = 11;
    * </code>
@@ -11852,11 +12272,11 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * If set to `true`, the request includes all the newly created buckets in the
-   * dataset that meet the inclusion and exclusion rules.
+   * Optional. If set to `true`, the request includes all the newly created
+   * buckets in the dataset that meet the inclusion and exclusion rules.
    * </pre>
    *
-   * <code>bool include_newly_created_buckets = 12;</code>
+   * <code>bool include_newly_created_buckets = 12 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return The includeNewlyCreatedBuckets.
    */
@@ -11883,7 +12303,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
    * </code>
    *
    * @deprecated google.cloud.storageinsights.v1.DatasetConfig.skip_verification_and_ingest is
-   *     deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=848
+   *     deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=872
    * @return The skipVerificationAndIngest.
    */
   @java.lang.Override
@@ -11899,16 +12319,59 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Number of days of history that must be retained.
+   * Optional. Number of days of history that must be retained.
    * </pre>
    *
-   * <code>int32 retention_period_days = 14;</code>
+   * <code>int32 retention_period_days = 14 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return The retentionPeriodDays.
    */
   @java.lang.Override
   public int getRetentionPeriodDays() {
     return retentionPeriodDays_;
+  }
+
+  public static final int ACTIVITY_DATA_RETENTION_PERIOD_DAYS_FIELD_NUMBER = 27;
+  private int activityDataRetentionPeriodDays_ = 0;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. When set, overrides the retention period for activity data.
+   * Otherwise, the `retention_period_days` value is used for activity data as
+   * well.
+   * </pre>
+   *
+   * <code>
+   * optional int32 activity_data_retention_period_days = 27 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the activityDataRetentionPeriodDays field is set.
+   */
+  @java.lang.Override
+  public boolean hasActivityDataRetentionPeriodDays() {
+    return ((bitField0_ & 0x00000004) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. When set, overrides the retention period for activity data.
+   * Otherwise, the `retention_period_days` value is used for activity data as
+   * well.
+   * </pre>
+   *
+   * <code>
+   * optional int32 activity_data_retention_period_days = 27 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The activityDataRetentionPeriodDays.
+   */
+  @java.lang.Override
+  public int getActivityDataRetentionPeriodDays() {
+    return activityDataRetentionPeriodDays_;
   }
 
   public static final int LINK_FIELD_NUMBER = 15;
@@ -11918,26 +12381,30 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Details of the linked dataset.
+   * Output only. Details of the linked dataset.
    * </pre>
    *
-   * <code>.google.cloud.storageinsights.v1.DatasetConfig.Link link = 15;</code>
+   * <code>
+   * .google.cloud.storageinsights.v1.DatasetConfig.Link link = 15 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
    *
    * @return Whether the link field is set.
    */
   @java.lang.Override
   public boolean hasLink() {
-    return ((bitField0_ & 0x00000004) != 0);
+    return ((bitField0_ & 0x00000008) != 0);
   }
 
   /**
    *
    *
    * <pre>
-   * Details of the linked dataset.
+   * Output only. Details of the linked dataset.
    * </pre>
    *
-   * <code>.google.cloud.storageinsights.v1.DatasetConfig.Link link = 15;</code>
+   * <code>
+   * .google.cloud.storageinsights.v1.DatasetConfig.Link link = 15 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
    *
    * @return The link.
    */
@@ -11952,10 +12419,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Details of the linked dataset.
+   * Output only. Details of the linked dataset.
    * </pre>
    *
-   * <code>.google.cloud.storageinsights.v1.DatasetConfig.Link link = 15;</code>
+   * <code>
+   * .google.cloud.storageinsights.v1.DatasetConfig.Link link = 15 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
    */
   @java.lang.Override
   public com.google.cloud.storageinsights.v1.DatasetConfig.LinkOrBuilder getLinkOrBuilder() {
@@ -11971,26 +12440,30 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Identity used by this `datasetConfig`.
+   * Optional. Identity used by this `datasetConfig`.
    * </pre>
    *
-   * <code>.google.cloud.storageinsights.v1.Identity identity = 16;</code>
+   * <code>
+   * .google.cloud.storageinsights.v1.Identity identity = 16 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
    *
    * @return Whether the identity field is set.
    */
   @java.lang.Override
   public boolean hasIdentity() {
-    return ((bitField0_ & 0x00000008) != 0);
+    return ((bitField0_ & 0x00000010) != 0);
   }
 
   /**
    *
    *
    * <pre>
-   * Identity used by this `datasetConfig`.
+   * Optional. Identity used by this `datasetConfig`.
    * </pre>
    *
-   * <code>.google.cloud.storageinsights.v1.Identity identity = 16;</code>
+   * <code>
+   * .google.cloud.storageinsights.v1.Identity identity = 16 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
    *
    * @return The identity.
    */
@@ -12005,10 +12478,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Identity used by this `datasetConfig`.
+   * Optional. Identity used by this `datasetConfig`.
    * </pre>
    *
-   * <code>.google.cloud.storageinsights.v1.Identity identity = 16;</code>
+   * <code>
+   * .google.cloud.storageinsights.v1.Identity identity = 16 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
    */
   @java.lang.Override
   public com.google.cloud.storageinsights.v1.IdentityOrBuilder getIdentityOrBuilder() {
@@ -12033,7 +12508,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasStatus() {
-    return ((bitField0_ & 0x00000010) != 0);
+    return ((bitField0_ & 0x00000020) != 0);
   }
 
   /**
@@ -12229,13 +12704,13 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     if (retentionPeriodDays_ != 0) {
       output.writeInt32(14, retentionPeriodDays_);
     }
-    if (((bitField0_ & 0x00000004) != 0)) {
+    if (((bitField0_ & 0x00000008) != 0)) {
       output.writeMessage(15, getLink());
     }
-    if (((bitField0_ & 0x00000008) != 0)) {
+    if (((bitField0_ & 0x00000010) != 0)) {
       output.writeMessage(16, getIdentity());
     }
-    if (((bitField0_ & 0x00000010) != 0)) {
+    if (((bitField0_ & 0x00000020) != 0)) {
       output.writeMessage(17, getStatus());
     }
     if (datasetConfigState_
@@ -12261,6 +12736,9 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
     if (sourceOptionsCase_ == 25) {
       output.writeBool(25, (boolean) ((java.lang.Boolean) sourceOptions_));
+    }
+    if (((bitField0_ & 0x00000004) != 0)) {
+      output.writeInt32(27, activityDataRetentionPeriodDays_);
     }
     getUnknownFields().writeTo(output);
   }
@@ -12333,13 +12811,13 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     if (retentionPeriodDays_ != 0) {
       size += com.google.protobuf.CodedOutputStream.computeInt32Size(14, retentionPeriodDays_);
     }
-    if (((bitField0_ & 0x00000004) != 0)) {
+    if (((bitField0_ & 0x00000008) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(15, getLink());
     }
-    if (((bitField0_ & 0x00000008) != 0)) {
+    if (((bitField0_ & 0x00000010) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(16, getIdentity());
     }
-    if (((bitField0_ & 0x00000010) != 0)) {
+    if (((bitField0_ & 0x00000020) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(17, getStatus());
     }
     if (datasetConfigState_
@@ -12368,6 +12846,11 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       size +=
           com.google.protobuf.CodedOutputStream.computeBoolSize(
               25, (boolean) ((java.lang.Boolean) sourceOptions_));
+    }
+    if (((bitField0_ & 0x00000004) != 0)) {
+      size +=
+          com.google.protobuf.CodedOutputStream.computeInt32Size(
+              27, activityDataRetentionPeriodDays_);
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -12400,6 +12883,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     if (getIncludeNewlyCreatedBuckets() != other.getIncludeNewlyCreatedBuckets()) return false;
     if (getSkipVerificationAndIngest() != other.getSkipVerificationAndIngest()) return false;
     if (getRetentionPeriodDays() != other.getRetentionPeriodDays()) return false;
+    if (hasActivityDataRetentionPeriodDays() != other.hasActivityDataRetentionPeriodDays())
+      return false;
+    if (hasActivityDataRetentionPeriodDays()) {
+      if (getActivityDataRetentionPeriodDays() != other.getActivityDataRetentionPeriodDays())
+        return false;
+    }
     if (hasLink() != other.hasLink()) return false;
     if (hasLink()) {
       if (!getLink().equals(other.getLink())) return false;
@@ -12492,6 +12981,10 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(getSkipVerificationAndIngest());
     hash = (37 * hash) + RETENTION_PERIOD_DAYS_FIELD_NUMBER;
     hash = (53 * hash) + getRetentionPeriodDays();
+    if (hasActivityDataRetentionPeriodDays()) {
+      hash = (37 * hash) + ACTIVITY_DATA_RETENTION_PERIOD_DAYS_FIELD_NUMBER;
+      hash = (53 * hash) + getActivityDataRetentionPeriodDays();
+    }
     if (hasLink()) {
       hash = (37 * hash) + LINK_FIELD_NUMBER;
       hash = (53 * hash) + getLink().hashCode();
@@ -12764,6 +13257,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       includeNewlyCreatedBuckets_ = false;
       skipVerificationAndIngest_ = false;
       retentionPeriodDays_ = 0;
+      activityDataRetentionPeriodDays_ = 0;
       link_ = null;
       if (linkBuilder_ != null) {
         linkBuilder_.dispose();
@@ -12856,21 +13350,25 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
         result.retentionPeriodDays_ = retentionPeriodDays_;
       }
       if (((from_bitField0_ & 0x00020000) != 0)) {
-        result.link_ = linkBuilder_ == null ? link_ : linkBuilder_.build();
+        result.activityDataRetentionPeriodDays_ = activityDataRetentionPeriodDays_;
         to_bitField0_ |= 0x00000004;
       }
       if (((from_bitField0_ & 0x00040000) != 0)) {
-        result.identity_ = identityBuilder_ == null ? identity_ : identityBuilder_.build();
+        result.link_ = linkBuilder_ == null ? link_ : linkBuilder_.build();
         to_bitField0_ |= 0x00000008;
       }
       if (((from_bitField0_ & 0x00080000) != 0)) {
-        result.status_ = statusBuilder_ == null ? status_ : statusBuilder_.build();
+        result.identity_ = identityBuilder_ == null ? identity_ : identityBuilder_.build();
         to_bitField0_ |= 0x00000010;
       }
       if (((from_bitField0_ & 0x00100000) != 0)) {
-        result.datasetConfigState_ = datasetConfigState_;
+        result.status_ = statusBuilder_ == null ? status_ : statusBuilder_.build();
+        to_bitField0_ |= 0x00000020;
       }
       if (((from_bitField0_ & 0x00200000) != 0)) {
+        result.datasetConfigState_ = datasetConfigState_;
+      }
+      if (((from_bitField0_ & 0x00400000) != 0)) {
         result.description_ = description_;
       }
       result.bitField0_ |= to_bitField0_;
@@ -12946,6 +13444,9 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       if (other.getRetentionPeriodDays() != 0) {
         setRetentionPeriodDays(other.getRetentionPeriodDays());
       }
+      if (other.hasActivityDataRetentionPeriodDays()) {
+        setActivityDataRetentionPeriodDays(other.getActivityDataRetentionPeriodDays());
+      }
       if (other.hasLink()) {
         mergeLink(other.getLink());
       }
@@ -12960,7 +13461,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
       if (!other.getDescription().isEmpty()) {
         description_ = other.description_;
-        bitField0_ |= 0x00200000;
+        bitField0_ |= 0x00400000;
         onChanged();
       }
       switch (other.getSourceOptionsCase()) {
@@ -13141,26 +13642,26 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
             case 122:
               {
                 input.readMessage(internalGetLinkFieldBuilder().getBuilder(), extensionRegistry);
-                bitField0_ |= 0x00020000;
+                bitField0_ |= 0x00040000;
                 break;
               } // case 122
             case 130:
               {
                 input.readMessage(
                     internalGetIdentityFieldBuilder().getBuilder(), extensionRegistry);
-                bitField0_ |= 0x00040000;
+                bitField0_ |= 0x00080000;
                 break;
               } // case 130
             case 138:
               {
                 input.readMessage(internalGetStatusFieldBuilder().getBuilder(), extensionRegistry);
-                bitField0_ |= 0x00080000;
+                bitField0_ |= 0x00100000;
                 break;
               } // case 138
             case 144:
               {
                 datasetConfigState_ = input.readEnum();
-                bitField0_ |= 0x00100000;
+                bitField0_ |= 0x00200000;
                 break;
               } // case 144
             case 152:
@@ -13172,7 +13673,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
             case 162:
               {
                 description_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00200000;
+                bitField0_ |= 0x00400000;
                 break;
               } // case 162
             case 170:
@@ -13201,6 +13702,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
                 sourceOptionsCase_ = 25;
                 break;
               } // case 200
+            case 216:
+              {
+                activityDataRetentionPeriodDays_ = input.readInt32();
+                bitField0_ |= 0x00020000;
+                break;
+              } // case 216
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -13845,10 +14352,10 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Labels as key value pairs
+     * Optional. Labels as key value pairs
      * </pre>
      *
-     * <code>map&lt;string, string&gt; labels = 4;</code>
+     * <code>map&lt;string, string&gt; labels = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
      */
     @java.lang.Override
     public boolean containsLabels(java.lang.String key) {
@@ -13869,10 +14376,10 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Labels as key value pairs
+     * Optional. Labels as key value pairs
      * </pre>
      *
-     * <code>map&lt;string, string&gt; labels = 4;</code>
+     * <code>map&lt;string, string&gt; labels = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
      */
     @java.lang.Override
     public java.util.Map<java.lang.String, java.lang.String> getLabelsMap() {
@@ -13883,10 +14390,10 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Labels as key value pairs
+     * Optional. Labels as key value pairs
      * </pre>
      *
-     * <code>map&lt;string, string&gt; labels = 4;</code>
+     * <code>map&lt;string, string&gt; labels = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
      */
     @java.lang.Override
     public /* nullable */ java.lang.String getLabelsOrDefault(
@@ -13904,10 +14411,10 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Labels as key value pairs
+     * Optional. Labels as key value pairs
      * </pre>
      *
-     * <code>map&lt;string, string&gt; labels = 4;</code>
+     * <code>map&lt;string, string&gt; labels = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
      */
     @java.lang.Override
     public java.lang.String getLabelsOrThrow(java.lang.String key) {
@@ -13931,10 +14438,10 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Labels as key value pairs
+     * Optional. Labels as key value pairs
      * </pre>
      *
-     * <code>map&lt;string, string&gt; labels = 4;</code>
+     * <code>map&lt;string, string&gt; labels = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
      */
     public Builder removeLabels(java.lang.String key) {
       if (key == null) {
@@ -13955,10 +14462,10 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Labels as key value pairs
+     * Optional. Labels as key value pairs
      * </pre>
      *
-     * <code>map&lt;string, string&gt; labels = 4;</code>
+     * <code>map&lt;string, string&gt; labels = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
      */
     public Builder putLabels(java.lang.String key, java.lang.String value) {
       if (key == null) {
@@ -13976,10 +14483,10 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Labels as key value pairs
+     * Optional. Labels as key value pairs
      * </pre>
      *
-     * <code>map&lt;string, string&gt; labels = 4;</code>
+     * <code>map&lt;string, string&gt; labels = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
      */
     public Builder putAllLabels(java.util.Map<java.lang.String, java.lang.String> values) {
       internalGetMutableLabels().getMutableMap().putAll(values);
@@ -14924,6 +15431,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
         includeCloudStorageLocationsBuilder_;
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage locations to include in the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageLocations include_cloud_storage_locations = 8;
      * </code>
@@ -14936,6 +15449,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage locations to include in the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageLocations include_cloud_storage_locations = 8;
      * </code>
@@ -14962,6 +15481,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage locations to include in the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageLocations include_cloud_storage_locations = 8;
      * </code>
@@ -14982,6 +15507,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage locations to include in the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageLocations include_cloud_storage_locations = 8;
      * </code>
@@ -15000,6 +15531,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage locations to include in the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageLocations include_cloud_storage_locations = 8;
      * </code>
@@ -15033,6 +15570,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage locations to include in the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageLocations include_cloud_storage_locations = 8;
      * </code>
@@ -15055,6 +15598,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage locations to include in the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageLocations include_cloud_storage_locations = 8;
      * </code>
@@ -15065,6 +15614,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage locations to include in the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageLocations include_cloud_storage_locations = 8;
      * </code>
@@ -15085,6 +15640,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage locations to include in the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageLocations include_cloud_storage_locations = 8;
      * </code>
@@ -15123,6 +15684,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
         excludeCloudStorageLocationsBuilder_;
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage locations to exclude from the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageLocations exclude_cloud_storage_locations = 9;
      * </code>
@@ -15135,6 +15702,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage locations to exclude from the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageLocations exclude_cloud_storage_locations = 9;
      * </code>
@@ -15161,6 +15734,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage locations to exclude from the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageLocations exclude_cloud_storage_locations = 9;
      * </code>
@@ -15181,6 +15760,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage locations to exclude from the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageLocations exclude_cloud_storage_locations = 9;
      * </code>
@@ -15199,6 +15784,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage locations to exclude from the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageLocations exclude_cloud_storage_locations = 9;
      * </code>
@@ -15232,6 +15823,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage locations to exclude from the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageLocations exclude_cloud_storage_locations = 9;
      * </code>
@@ -15254,6 +15851,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage locations to exclude from the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageLocations exclude_cloud_storage_locations = 9;
      * </code>
@@ -15264,6 +15867,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage locations to exclude from the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageLocations exclude_cloud_storage_locations = 9;
      * </code>
@@ -15284,6 +15893,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage locations to exclude from the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageLocations exclude_cloud_storage_locations = 9;
      * </code>
@@ -15322,6 +15937,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
         includeCloudStorageBucketsBuilder_;
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage buckets to include in the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets include_cloud_storage_buckets = 10;
      * </code>
@@ -15334,6 +15955,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage buckets to include in the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets include_cloud_storage_buckets = 10;
      * </code>
@@ -15360,6 +15987,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage buckets to include in the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets include_cloud_storage_buckets = 10;
      * </code>
@@ -15380,6 +16013,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage buckets to include in the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets include_cloud_storage_buckets = 10;
      * </code>
@@ -15398,6 +16037,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage buckets to include in the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets include_cloud_storage_buckets = 10;
      * </code>
@@ -15431,6 +16076,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage buckets to include in the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets include_cloud_storage_buckets = 10;
      * </code>
@@ -15453,6 +16104,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage buckets to include in the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets include_cloud_storage_buckets = 10;
      * </code>
@@ -15463,6 +16120,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage buckets to include in the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets include_cloud_storage_buckets = 10;
      * </code>
@@ -15483,6 +16146,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage buckets to include in the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets include_cloud_storage_buckets = 10;
      * </code>
@@ -15521,6 +16190,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
         excludeCloudStorageBucketsBuilder_;
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage buckets to exclude from the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets exclude_cloud_storage_buckets = 11;
      * </code>
@@ -15533,6 +16208,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage buckets to exclude from the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets exclude_cloud_storage_buckets = 11;
      * </code>
@@ -15559,6 +16240,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage buckets to exclude from the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets exclude_cloud_storage_buckets = 11;
      * </code>
@@ -15579,6 +16266,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage buckets to exclude from the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets exclude_cloud_storage_buckets = 11;
      * </code>
@@ -15597,6 +16290,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage buckets to exclude from the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets exclude_cloud_storage_buckets = 11;
      * </code>
@@ -15630,6 +16329,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage buckets to exclude from the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets exclude_cloud_storage_buckets = 11;
      * </code>
@@ -15652,6 +16357,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage buckets to exclude from the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets exclude_cloud_storage_buckets = 11;
      * </code>
@@ -15662,6 +16373,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage buckets to exclude from the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets exclude_cloud_storage_buckets = 11;
      * </code>
@@ -15682,6 +16399,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
     }
 
     /**
+     *
+     *
+     * <pre>
+     * Cloud Storage buckets to exclude from the dataset.
+     * </pre>
+     *
      * <code>
      * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets exclude_cloud_storage_buckets = 11;
      * </code>
@@ -15719,11 +16442,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * If set to `true`, the request includes all the newly created buckets in the
-     * dataset that meet the inclusion and exclusion rules.
+     * Optional. If set to `true`, the request includes all the newly created
+     * buckets in the dataset that meet the inclusion and exclusion rules.
      * </pre>
      *
-     * <code>bool include_newly_created_buckets = 12;</code>
+     * <code>bool include_newly_created_buckets = 12 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
      *
      * @return The includeNewlyCreatedBuckets.
      */
@@ -15736,11 +16460,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * If set to `true`, the request includes all the newly created buckets in the
-     * dataset that meet the inclusion and exclusion rules.
+     * Optional. If set to `true`, the request includes all the newly created
+     * buckets in the dataset that meet the inclusion and exclusion rules.
      * </pre>
      *
-     * <code>bool include_newly_created_buckets = 12;</code>
+     * <code>bool include_newly_created_buckets = 12 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
      *
      * @param value The includeNewlyCreatedBuckets to set.
      * @return This builder for chaining.
@@ -15757,11 +16482,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * If set to `true`, the request includes all the newly created buckets in the
-     * dataset that meet the inclusion and exclusion rules.
+     * Optional. If set to `true`, the request includes all the newly created
+     * buckets in the dataset that meet the inclusion and exclusion rules.
      * </pre>
      *
-     * <code>bool include_newly_created_buckets = 12;</code>
+     * <code>bool include_newly_created_buckets = 12 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
      *
      * @return This builder for chaining.
      */
@@ -15789,7 +16515,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      * </code>
      *
      * @deprecated google.cloud.storageinsights.v1.DatasetConfig.skip_verification_and_ingest is
-     *     deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=848
+     *     deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=872
      * @return The skipVerificationAndIngest.
      */
     @java.lang.Override
@@ -15813,7 +16539,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      * </code>
      *
      * @deprecated google.cloud.storageinsights.v1.DatasetConfig.skip_verification_and_ingest is
-     *     deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=848
+     *     deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=872
      * @param value The skipVerificationAndIngest to set.
      * @return This builder for chaining.
      */
@@ -15841,7 +16567,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      * </code>
      *
      * @deprecated google.cloud.storageinsights.v1.DatasetConfig.skip_verification_and_ingest is
-     *     deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=848
+     *     deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=872
      * @return This builder for chaining.
      */
     @java.lang.Deprecated
@@ -15858,10 +16584,10 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Number of days of history that must be retained.
+     * Optional. Number of days of history that must be retained.
      * </pre>
      *
-     * <code>int32 retention_period_days = 14;</code>
+     * <code>int32 retention_period_days = 14 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return The retentionPeriodDays.
      */
@@ -15874,10 +16600,10 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Number of days of history that must be retained.
+     * Optional. Number of days of history that must be retained.
      * </pre>
      *
-     * <code>int32 retention_period_days = 14;</code>
+     * <code>int32 retention_period_days = 14 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @param value The retentionPeriodDays to set.
      * @return This builder for chaining.
@@ -15894,16 +16620,104 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Number of days of history that must be retained.
+     * Optional. Number of days of history that must be retained.
      * </pre>
      *
-     * <code>int32 retention_period_days = 14;</code>
+     * <code>int32 retention_period_days = 14 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return This builder for chaining.
      */
     public Builder clearRetentionPeriodDays() {
       bitField0_ = (bitField0_ & ~0x00010000);
       retentionPeriodDays_ = 0;
+      onChanged();
+      return this;
+    }
+
+    private int activityDataRetentionPeriodDays_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. When set, overrides the retention period for activity data.
+     * Otherwise, the `retention_period_days` value is used for activity data as
+     * well.
+     * </pre>
+     *
+     * <code>
+     * optional int32 activity_data_retention_period_days = 27 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return Whether the activityDataRetentionPeriodDays field is set.
+     */
+    @java.lang.Override
+    public boolean hasActivityDataRetentionPeriodDays() {
+      return ((bitField0_ & 0x00020000) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. When set, overrides the retention period for activity data.
+     * Otherwise, the `retention_period_days` value is used for activity data as
+     * well.
+     * </pre>
+     *
+     * <code>
+     * optional int32 activity_data_retention_period_days = 27 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The activityDataRetentionPeriodDays.
+     */
+    @java.lang.Override
+    public int getActivityDataRetentionPeriodDays() {
+      return activityDataRetentionPeriodDays_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. When set, overrides the retention period for activity data.
+     * Otherwise, the `retention_period_days` value is used for activity data as
+     * well.
+     * </pre>
+     *
+     * <code>
+     * optional int32 activity_data_retention_period_days = 27 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @param value The activityDataRetentionPeriodDays to set.
+     * @return This builder for chaining.
+     */
+    public Builder setActivityDataRetentionPeriodDays(int value) {
+
+      activityDataRetentionPeriodDays_ = value;
+      bitField0_ |= 0x00020000;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. When set, overrides the retention period for activity data.
+     * Otherwise, the `retention_period_days` value is used for activity data as
+     * well.
+     * </pre>
+     *
+     * <code>
+     * optional int32 activity_data_retention_period_days = 27 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearActivityDataRetentionPeriodDays() {
+      bitField0_ = (bitField0_ & ~0x00020000);
+      activityDataRetentionPeriodDays_ = 0;
       onChanged();
       return this;
     }
@@ -15919,25 +16733,29 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Details of the linked dataset.
+     * Output only. Details of the linked dataset.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.DatasetConfig.Link link = 15;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.DatasetConfig.Link link = 15 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      *
      * @return Whether the link field is set.
      */
     public boolean hasLink() {
-      return ((bitField0_ & 0x00020000) != 0);
+      return ((bitField0_ & 0x00040000) != 0);
     }
 
     /**
      *
      *
      * <pre>
-     * Details of the linked dataset.
+     * Output only. Details of the linked dataset.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.DatasetConfig.Link link = 15;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.DatasetConfig.Link link = 15 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      *
      * @return The link.
      */
@@ -15955,10 +16773,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Details of the linked dataset.
+     * Output only. Details of the linked dataset.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.DatasetConfig.Link link = 15;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.DatasetConfig.Link link = 15 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public Builder setLink(com.google.cloud.storageinsights.v1.DatasetConfig.Link value) {
       if (linkBuilder_ == null) {
@@ -15969,7 +16789,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       } else {
         linkBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x00020000;
+      bitField0_ |= 0x00040000;
       onChanged();
       return this;
     }
@@ -15978,10 +16798,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Details of the linked dataset.
+     * Output only. Details of the linked dataset.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.DatasetConfig.Link link = 15;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.DatasetConfig.Link link = 15 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public Builder setLink(
         com.google.cloud.storageinsights.v1.DatasetConfig.Link.Builder builderForValue) {
@@ -15990,7 +16812,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       } else {
         linkBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x00020000;
+      bitField0_ |= 0x00040000;
       onChanged();
       return this;
     }
@@ -15999,14 +16821,16 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Details of the linked dataset.
+     * Output only. Details of the linked dataset.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.DatasetConfig.Link link = 15;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.DatasetConfig.Link link = 15 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public Builder mergeLink(com.google.cloud.storageinsights.v1.DatasetConfig.Link value) {
       if (linkBuilder_ == null) {
-        if (((bitField0_ & 0x00020000) != 0)
+        if (((bitField0_ & 0x00040000) != 0)
             && link_ != null
             && link_
                 != com.google.cloud.storageinsights.v1.DatasetConfig.Link.getDefaultInstance()) {
@@ -16018,7 +16842,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
         linkBuilder_.mergeFrom(value);
       }
       if (link_ != null) {
-        bitField0_ |= 0x00020000;
+        bitField0_ |= 0x00040000;
         onChanged();
       }
       return this;
@@ -16028,13 +16852,15 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Details of the linked dataset.
+     * Output only. Details of the linked dataset.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.DatasetConfig.Link link = 15;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.DatasetConfig.Link link = 15 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public Builder clearLink() {
-      bitField0_ = (bitField0_ & ~0x00020000);
+      bitField0_ = (bitField0_ & ~0x00040000);
       link_ = null;
       if (linkBuilder_ != null) {
         linkBuilder_.dispose();
@@ -16048,13 +16874,15 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Details of the linked dataset.
+     * Output only. Details of the linked dataset.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.DatasetConfig.Link link = 15;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.DatasetConfig.Link link = 15 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public com.google.cloud.storageinsights.v1.DatasetConfig.Link.Builder getLinkBuilder() {
-      bitField0_ |= 0x00020000;
+      bitField0_ |= 0x00040000;
       onChanged();
       return internalGetLinkFieldBuilder().getBuilder();
     }
@@ -16063,10 +16891,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Details of the linked dataset.
+     * Output only. Details of the linked dataset.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.DatasetConfig.Link link = 15;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.DatasetConfig.Link link = 15 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public com.google.cloud.storageinsights.v1.DatasetConfig.LinkOrBuilder getLinkOrBuilder() {
       if (linkBuilder_ != null) {
@@ -16082,10 +16912,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Details of the linked dataset.
+     * Output only. Details of the linked dataset.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.DatasetConfig.Link link = 15;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.DatasetConfig.Link link = 15 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     private com.google.protobuf.SingleFieldBuilder<
             com.google.cloud.storageinsights.v1.DatasetConfig.Link,
@@ -16115,25 +16947,29 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Identity used by this `datasetConfig`.
+     * Optional. Identity used by this `datasetConfig`.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.Identity identity = 16;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.Identity identity = 16 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
      *
      * @return Whether the identity field is set.
      */
     public boolean hasIdentity() {
-      return ((bitField0_ & 0x00040000) != 0);
+      return ((bitField0_ & 0x00080000) != 0);
     }
 
     /**
      *
      *
      * <pre>
-     * Identity used by this `datasetConfig`.
+     * Optional. Identity used by this `datasetConfig`.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.Identity identity = 16;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.Identity identity = 16 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
      *
      * @return The identity.
      */
@@ -16151,10 +16987,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Identity used by this `datasetConfig`.
+     * Optional. Identity used by this `datasetConfig`.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.Identity identity = 16;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.Identity identity = 16 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
      */
     public Builder setIdentity(com.google.cloud.storageinsights.v1.Identity value) {
       if (identityBuilder_ == null) {
@@ -16165,7 +17003,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       } else {
         identityBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x00040000;
+      bitField0_ |= 0x00080000;
       onChanged();
       return this;
     }
@@ -16174,10 +17012,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Identity used by this `datasetConfig`.
+     * Optional. Identity used by this `datasetConfig`.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.Identity identity = 16;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.Identity identity = 16 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
      */
     public Builder setIdentity(
         com.google.cloud.storageinsights.v1.Identity.Builder builderForValue) {
@@ -16186,7 +17026,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       } else {
         identityBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x00040000;
+      bitField0_ |= 0x00080000;
       onChanged();
       return this;
     }
@@ -16195,14 +17035,16 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Identity used by this `datasetConfig`.
+     * Optional. Identity used by this `datasetConfig`.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.Identity identity = 16;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.Identity identity = 16 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
      */
     public Builder mergeIdentity(com.google.cloud.storageinsights.v1.Identity value) {
       if (identityBuilder_ == null) {
-        if (((bitField0_ & 0x00040000) != 0)
+        if (((bitField0_ & 0x00080000) != 0)
             && identity_ != null
             && identity_ != com.google.cloud.storageinsights.v1.Identity.getDefaultInstance()) {
           getIdentityBuilder().mergeFrom(value);
@@ -16213,7 +17055,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
         identityBuilder_.mergeFrom(value);
       }
       if (identity_ != null) {
-        bitField0_ |= 0x00040000;
+        bitField0_ |= 0x00080000;
         onChanged();
       }
       return this;
@@ -16223,13 +17065,15 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Identity used by this `datasetConfig`.
+     * Optional. Identity used by this `datasetConfig`.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.Identity identity = 16;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.Identity identity = 16 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
      */
     public Builder clearIdentity() {
-      bitField0_ = (bitField0_ & ~0x00040000);
+      bitField0_ = (bitField0_ & ~0x00080000);
       identity_ = null;
       if (identityBuilder_ != null) {
         identityBuilder_.dispose();
@@ -16243,13 +17087,15 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Identity used by this `datasetConfig`.
+     * Optional. Identity used by this `datasetConfig`.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.Identity identity = 16;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.Identity identity = 16 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
      */
     public com.google.cloud.storageinsights.v1.Identity.Builder getIdentityBuilder() {
-      bitField0_ |= 0x00040000;
+      bitField0_ |= 0x00080000;
       onChanged();
       return internalGetIdentityFieldBuilder().getBuilder();
     }
@@ -16258,10 +17104,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Identity used by this `datasetConfig`.
+     * Optional. Identity used by this `datasetConfig`.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.Identity identity = 16;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.Identity identity = 16 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
      */
     public com.google.cloud.storageinsights.v1.IdentityOrBuilder getIdentityOrBuilder() {
       if (identityBuilder_ != null) {
@@ -16277,10 +17125,12 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Identity used by this `datasetConfig`.
+     * Optional. Identity used by this `datasetConfig`.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.Identity identity = 16;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.Identity identity = 16 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
      */
     private com.google.protobuf.SingleFieldBuilder<
             com.google.cloud.storageinsights.v1.Identity,
@@ -16316,7 +17166,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      * @return Whether the status field is set.
      */
     public boolean hasStatus() {
-      return ((bitField0_ & 0x00080000) != 0);
+      return ((bitField0_ & 0x00100000) != 0);
     }
 
     /**
@@ -16356,7 +17206,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       } else {
         statusBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x00080000;
+      bitField0_ |= 0x00100000;
       onChanged();
       return this;
     }
@@ -16376,7 +17226,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       } else {
         statusBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x00080000;
+      bitField0_ |= 0x00100000;
       onChanged();
       return this;
     }
@@ -16392,7 +17242,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      */
     public Builder mergeStatus(com.google.rpc.Status value) {
       if (statusBuilder_ == null) {
-        if (((bitField0_ & 0x00080000) != 0)
+        if (((bitField0_ & 0x00100000) != 0)
             && status_ != null
             && status_ != com.google.rpc.Status.getDefaultInstance()) {
           getStatusBuilder().mergeFrom(value);
@@ -16403,7 +17253,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
         statusBuilder_.mergeFrom(value);
       }
       if (status_ != null) {
-        bitField0_ |= 0x00080000;
+        bitField0_ |= 0x00100000;
         onChanged();
       }
       return this;
@@ -16419,7 +17269,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      * <code>.google.rpc.Status status = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      */
     public Builder clearStatus() {
-      bitField0_ = (bitField0_ & ~0x00080000);
+      bitField0_ = (bitField0_ & ~0x00100000);
       status_ = null;
       if (statusBuilder_ != null) {
         statusBuilder_.dispose();
@@ -16439,7 +17289,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      * <code>.google.rpc.Status status = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      */
     public com.google.rpc.Status.Builder getStatusBuilder() {
-      bitField0_ |= 0x00080000;
+      bitField0_ |= 0x00100000;
       onChanged();
       return internalGetStatusFieldBuilder().getBuilder();
     }
@@ -16520,7 +17370,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      */
     public Builder setDatasetConfigStateValue(int value) {
       datasetConfigState_ = value;
-      bitField0_ |= 0x00100000;
+      bitField0_ |= 0x00200000;
       onChanged();
       return this;
     }
@@ -16567,7 +17417,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       if (value == null) {
         throw new NullPointerException();
       }
-      bitField0_ |= 0x00100000;
+      bitField0_ |= 0x00200000;
       datasetConfigState_ = value.getNumber();
       onChanged();
       return this;
@@ -16587,7 +17437,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearDatasetConfigState() {
-      bitField0_ = (bitField0_ & ~0x00100000);
+      bitField0_ = (bitField0_ & ~0x00200000);
       datasetConfigState_ = 0;
       onChanged();
       return this;
@@ -16664,7 +17514,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       description_ = value;
-      bitField0_ |= 0x00200000;
+      bitField0_ |= 0x00400000;
       onChanged();
       return this;
     }
@@ -16684,7 +17534,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearDescription() {
       description_ = getDefaultInstance().getDescription();
-      bitField0_ = (bitField0_ & ~0x00200000);
+      bitField0_ = (bitField0_ & ~0x00400000);
       onChanged();
       return this;
     }
@@ -16709,7 +17559,7 @@ public final class DatasetConfig extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       description_ = value;
-      bitField0_ |= 0x00200000;
+      bitField0_ |= 0x00400000;
       onChanged();
       return this;
     }

@@ -19,7 +19,6 @@ package com.google.apps.meet.v2beta.samples;
 // [START meet_v2beta_generated_ConferenceRecordsService_Create_SetEndpoint_sync]
 import com.google.apps.meet.v2beta.ConferenceRecordsServiceClient;
 import com.google.apps.meet.v2beta.ConferenceRecordsServiceSettings;
-import com.google.apps.meet.v2beta.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     ConferenceRecordsServiceSettings conferenceRecordsServiceSettings =
         ConferenceRecordsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     ConferenceRecordsServiceClient conferenceRecordsServiceClient =
         ConferenceRecordsServiceClient.create(conferenceRecordsServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    conferenceRecordsServiceClient.close();
   }
 }
 // [END meet_v2beta_generated_ConferenceRecordsService_Create_SetEndpoint_sync]

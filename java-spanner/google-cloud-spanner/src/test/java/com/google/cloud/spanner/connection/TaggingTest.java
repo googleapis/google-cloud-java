@@ -20,6 +20,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assume.assumeTrue;
 
 import com.google.cloud.spanner.Dialect;
 import com.google.cloud.spanner.ErrorCode;
@@ -27,10 +28,12 @@ import com.google.cloud.spanner.MockSpannerServiceImpl;
 import com.google.cloud.spanner.ResultSet;
 import com.google.cloud.spanner.SpannerException;
 import com.google.cloud.spanner.Statement;
+import com.google.cloud.spanner.connection.StatementResult.ResultType;
 import com.google.spanner.v1.CommitRequest;
 import com.google.spanner.v1.ExecuteBatchDmlRequest;
 import com.google.spanner.v1.ExecuteSqlRequest;
 import java.util.Collections;
+import java.util.EnumSet;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -875,6 +878,64 @@ public class TaggingTest extends AbstractMockServerTest {
 
         mockSpanner.clearRequests();
       }
+    }
+  }
+
+  @Test
+  public void testQueryGuardsRejectCraftedPostgreSqlDmlHints() {
+    assumeTrue(dialect == Dialect.POSTGRESQL);
+
+    String[] craftedDmlPayloads =
+        new String[] {
+          "/*@ STATEMENT_TAG='*/ SELECT 1 /*' */ DELETE FROM t",
+          "/*@ x.y='*/ SELECT 1 /*' */ DELETE FROM t",
+          "DELETE FROM t /*@ force_index='*/ RETURNING /*' */",
+          "/*@ x.y = returning */ DELETE FROM t",
+          "DELETE FROM t /*@ x.y = returning */",
+        };
+    try (Connection connection = createConnection()) {
+      connection.setAutocommit(false);
+      for (String sql : craftedDmlPayloads) {
+        SpannerException queryEx =
+            assertThrows(
+                sql, SpannerException.class, () -> connection.executeQuery(Statement.of(sql)));
+        assertEquals(sql, ErrorCode.INVALID_ARGUMENT, queryEx.getErrorCode());
+
+        SpannerException executeEx =
+            assertThrows(
+                sql,
+                SpannerException.class,
+                () -> connection.execute(Statement.of(sql), EnumSet.of(ResultType.RESULT_SET)));
+        assertEquals(sql, ErrorCode.INVALID_ARGUMENT, executeEx.getErrorCode());
+      }
+      assertEquals(0, mockSpanner.countRequestsOfType(ExecuteSqlRequest.class));
+    }
+  }
+
+  @Test
+  public void testQuery_GoogleSqlEscapedStatementTagHint() {
+    assumeTrue(dialect == Dialect.GOOGLE_STANDARD_SQL);
+
+    String sql = SELECT_COUNT_STATEMENT.getSql();
+    try (Connection connection = createConnection()) {
+      //noinspection EmptyTryBlock
+      try (ResultSet ignore =
+          connection.executeQuery(
+              Statement.of("@{STATEMENT_TAG='\\' } DELETE FROM t -- \\''}" + sql))) {}
+      assertEquals(1, mockSpanner.countRequestsOfType(ExecuteSqlRequest.class));
+      ExecuteSqlRequest request = mockSpanner.getRequestsOfType(ExecuteSqlRequest.class).get(0);
+      assertEquals(sql, request.getSql());
+      assertEquals("\\' } DELETE FROM t -- \\'", request.getRequestOptions().getRequestTag());
+    }
+  }
+
+  @Test
+  public void testClientSideSetAutocommitWithStatementTagHint() {
+    try (Connection connection = createConnection()) {
+      connection.setAutocommit(true);
+      connection.execute(Statement.of(statementTagHint("tag-1") + "SET AUTOCOMMIT=false"));
+      assertFalse(connection.isAutocommit());
+      assertEquals(0, mockSpanner.countRequestsOfType(ExecuteSqlRequest.class));
     }
   }
 

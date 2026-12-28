@@ -31,9 +31,11 @@ public class SyncCreateUseHttpJsonTransport {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     VmMigrationSettings vmMigrationSettings = VmMigrationSettings.newHttpJsonBuilder().build();
     VmMigrationClient vmMigrationClient = VmMigrationClient.create(vmMigrationSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    vmMigrationClient.close();
   }
 }
 // [END vmmigration_v1_generated_VmMigration_Create_UseHttpJsonTransport_sync]

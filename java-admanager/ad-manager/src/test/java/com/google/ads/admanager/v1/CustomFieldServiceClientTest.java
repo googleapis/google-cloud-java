@@ -82,7 +82,6 @@ public class CustomFieldServiceClientTest {
     CustomField expectedResponse =
         CustomField.newBuilder()
             .setName(CustomFieldName.of("[NETWORK_CODE]", "[CUSTOM_FIELD]").toString())
-            .setCustomFieldId(-66688114)
             .setDisplayName("displayName1714148973")
             .setDescription("description-1724546052")
             .addAllOptions(new ArrayList<CustomFieldOption>())
@@ -130,7 +129,6 @@ public class CustomFieldServiceClientTest {
     CustomField expectedResponse =
         CustomField.newBuilder()
             .setName(CustomFieldName.of("[NETWORK_CODE]", "[CUSTOM_FIELD]").toString())
-            .setCustomFieldId(-66688114)
             .setDisplayName("displayName1714148973")
             .setDescription("description-1724546052")
             .addAllOptions(new ArrayList<CustomFieldOption>())
@@ -278,7 +276,6 @@ public class CustomFieldServiceClientTest {
     CustomField expectedResponse =
         CustomField.newBuilder()
             .setName(CustomFieldName.of("[NETWORK_CODE]", "[CUSTOM_FIELD]").toString())
-            .setCustomFieldId(-66688114)
             .setDisplayName("displayName1714148973")
             .setDescription("description-1724546052")
             .addAllOptions(new ArrayList<CustomFieldOption>())
@@ -328,7 +325,6 @@ public class CustomFieldServiceClientTest {
     CustomField expectedResponse =
         CustomField.newBuilder()
             .setName(CustomFieldName.of("[NETWORK_CODE]", "[CUSTOM_FIELD]").toString())
-            .setCustomFieldId(-66688114)
             .setDisplayName("displayName1714148973")
             .setDescription("description-1724546052")
             .addAllOptions(new ArrayList<CustomFieldOption>())
@@ -472,7 +468,6 @@ public class CustomFieldServiceClientTest {
     CustomField expectedResponse =
         CustomField.newBuilder()
             .setName(CustomFieldName.of("[NETWORK_CODE]", "[CUSTOM_FIELD]").toString())
-            .setCustomFieldId(-66688114)
             .setDisplayName("displayName1714148973")
             .setDescription("description-1724546052")
             .addAllOptions(new ArrayList<CustomFieldOption>())
@@ -482,7 +477,6 @@ public class CustomFieldServiceClientTest {
     CustomField customField =
         CustomField.newBuilder()
             .setName(CustomFieldName.of("[NETWORK_CODE]", "[CUSTOM_FIELD]").toString())
-            .setCustomFieldId(-66688114)
             .setDisplayName("displayName1714148973")
             .setDescription("description-1724546052")
             .addAllOptions(new ArrayList<CustomFieldOption>())
@@ -518,7 +512,6 @@ public class CustomFieldServiceClientTest {
       CustomField customField =
           CustomField.newBuilder()
               .setName(CustomFieldName.of("[NETWORK_CODE]", "[CUSTOM_FIELD]").toString())
-              .setCustomFieldId(-66688114)
               .setDisplayName("displayName1714148973")
               .setDescription("description-1724546052")
               .addAllOptions(new ArrayList<CustomFieldOption>())

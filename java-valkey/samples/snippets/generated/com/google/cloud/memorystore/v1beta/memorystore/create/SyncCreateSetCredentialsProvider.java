@@ -18,9 +18,9 @@ package com.google.cloud.memorystore.v1beta.samples;
 
 // [START memorystore_v1beta_generated_Memorystore_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.memorystore.v1beta.MemorystoreClient;
 import com.google.cloud.memorystore.v1beta.MemorystoreSettings;
-import com.google.cloud.memorystore.v1beta.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,12 +33,15 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     MemorystoreSettings memorystoreSettings =
         MemorystoreSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     MemorystoreClient memorystoreClient = MemorystoreClient.create(memorystoreSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    memorystoreClient.close();
   }
 }
 // [END memorystore_v1beta_generated_Memorystore_Create_SetCredentialsProvider_sync]

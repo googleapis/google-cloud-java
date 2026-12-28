@@ -85,6 +85,7 @@ import com.google.cloud.ServiceOptions;
 import com.google.cloud.Tuple;
 import com.google.cloud.http.CensusHttpModule;
 import com.google.cloud.http.HttpTransportOptions;
+import com.google.cloud.storage.HttpStorageOptions;
 import com.google.cloud.storage.HttpStorageRpcHasherHelper;
 import com.google.cloud.storage.StorageException;
 import com.google.cloud.storage.StorageOptions;
@@ -174,7 +175,14 @@ public class HttpStorageRpc implements StorageRpc {
     CensusHttpModule censusHttpModule = new CensusHttpModule(tracer, IS_RECORD_EVENTS);
     initializer = censusHttpModule.getHttpRequestInitializer(initializer);
     initializer = new InvocationIdInitializer(initializer, applicationName, tm);
-    HttpRequestInitializer baseBatchInitializer = censusHttpModule.getHttpRequestInitializer(null);
+    HttpStorageOptions httpOptions =
+        options instanceof HttpStorageOptions ? (HttpStorageOptions) options : null;
+    HttpRequestInitializer batchInitializer = censusHttpModule.getHttpRequestInitializer(null);
+    if (httpOptions != null) {
+      initializer = httpOptions.decorateWithMetrics(initializer);
+      batchInitializer = httpOptions.decorateWithMetrics(batchInitializer);
+    }
+    HttpRequestInitializer baseBatchInitializer = batchInitializer;
     batchRequestInitializer =
         request -> {
           baseBatchInitializer.initialize(request);
@@ -221,12 +229,13 @@ public class HttpStorageRpc implements StorageRpc {
             headers.set(e.getKey(), listValued ? ImmutableList.of(e.getValue()) : e.getValue());
           }
         };
-    signedUrlRequestFactory =
-        transport.createRequestFactory(
-            new InvocationIdInitializer(
-                censusHttpModule.getHttpRequestInitializer(signedUrlInitializer),
-                applicationName,
-                tm));
+    HttpRequestInitializer signedUrlFactoryInitializer =
+        new InvocationIdInitializer(
+            censusHttpModule.getHttpRequestInitializer(signedUrlInitializer), applicationName, tm);
+    if (httpOptions != null) {
+      signedUrlFactoryInitializer = httpOptions.decorateWithMetrics(signedUrlFactoryInitializer);
+    }
+    signedUrlRequestFactory = transport.createRequestFactory(signedUrlFactoryInitializer);
   }
 
   /**

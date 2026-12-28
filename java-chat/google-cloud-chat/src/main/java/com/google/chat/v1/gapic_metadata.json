@@ -10,6 +10,12 @@
         "grpc": {
           "libraryClient": "ChatServiceClient",
           "rpcs": {
+            "AppendStreamMessageContent": {
+              "methods": ["appendStreamMessageContent", "appendStreamMessageContentCallable"]
+            },
+            "CommitStreamMessage": {
+              "methods": ["commitStreamMessage", "commitStreamMessageCallable"]
+            },
             "CompleteImportSpace": {
               "methods": ["completeImportSpace", "completeImportSpaceCallable"]
             },
@@ -34,6 +40,9 @@
             "CreateSpace": {
               "methods": ["createSpace", "createSpace", "createSpaceCallable"]
             },
+            "CreateStreamMessage": {
+              "methods": ["createStreamMessage", "createStreamMessage", "createStreamMessage", "createStreamMessageCallable"]
+            },
             "DeleteCustomEmoji": {
               "methods": ["deleteCustomEmoji", "deleteCustomEmoji", "deleteCustomEmoji", "deleteCustomEmojiCallable"]
             },
@@ -54,6 +63,9 @@
             },
             "DeleteSpace": {
               "methods": ["deleteSpace", "deleteSpace", "deleteSpace", "deleteSpaceCallable"]
+            },
+            "DeleteStreamMessage": {
+              "methods": ["deleteStreamMessage", "deleteStreamMessage", "deleteStreamMessage", "deleteStreamMessageCallable"]
             },
             "FindDirectMessage": {
               "methods": ["findDirectMessage", "findDirectMessageCallable"]
@@ -88,6 +100,9 @@
             "GetSpaceReadState": {
               "methods": ["getSpaceReadState", "getSpaceReadState", "getSpaceReadState", "getSpaceReadStateCallable"]
             },
+            "GetThread": {
+              "methods": ["getThread", "getThread", "getThread", "getThreadCallable"]
+            },
             "GetThreadReadState": {
               "methods": ["getThreadReadState", "getThreadReadState", "getThreadReadState", "getThreadReadStateCallable"]
             },
@@ -117,6 +132,9 @@
             },
             "ListSpaces": {
               "methods": ["listSpaces", "listSpaces", "listSpacesPagedCallable", "listSpacesCallable"]
+            },
+            "ListThreads": {
+              "methods": ["listThreads", "listThreads", "listThreads", "listThreadsPagedCallable", "listThreadsCallable"]
             },
             "MarkAsActive": {
               "methods": ["markAsActive", "markAsActiveCallable"]
@@ -165,6 +183,12 @@
             },
             "UpdateSpaceReadState": {
               "methods": ["updateSpaceReadState", "updateSpaceReadState", "updateSpaceReadStateCallable"]
+            },
+            "UpdateStreamMessage": {
+              "methods": ["updateStreamMessage", "updateStreamMessage", "updateStreamMessageCallable"]
+            },
+            "UpdateThread": {
+              "methods": ["updateThread", "updateThread", "updateThreadCallable"]
             },
             "UpdateThreadReadState": {
               "methods": ["updateThreadReadState", "updateThreadReadState", "updateThreadReadStateCallable"]

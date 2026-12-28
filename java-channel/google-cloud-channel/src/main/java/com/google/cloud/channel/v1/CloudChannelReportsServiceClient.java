@@ -56,7 +56,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CloudChannelReportsServiceClient cloudChannelReportsServiceClient =
  *     CloudChannelReportsServiceClient.create()) {
  *   RunReportJobRequest request =
@@ -155,8 +155,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * CloudChannelReportsServiceSettings to create(). For example:
@@ -168,13 +169,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CloudChannelReportsServiceSettings cloudChannelReportsServiceSettings =
  *     CloudChannelReportsServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CloudChannelReportsServiceClient cloudChannelReportsServiceClient =
  *     CloudChannelReportsServiceClient.create(cloudChannelReportsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudChannelReportsServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -184,11 +188,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CloudChannelReportsServiceSettings cloudChannelReportsServiceSettings =
  *     CloudChannelReportsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CloudChannelReportsServiceClient cloudChannelReportsServiceClient =
  *     CloudChannelReportsServiceClient.create(cloudChannelReportsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudChannelReportsServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -199,11 +206,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * CloudChannelReportsServiceSettings cloudChannelReportsServiceSettings =
  *     CloudChannelReportsServiceSettings.newHttpJsonBuilder().build();
  * CloudChannelReportsServiceClient cloudChannelReportsServiceClient =
  *     CloudChannelReportsServiceClient.create(cloudChannelReportsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudChannelReportsServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -320,6 +329,16 @@ public class CloudChannelReportsServiceClient implements BackgroundResource {
    * <p>Deprecated: Please use [Export Channel Services data to
    * BigQuery](https://cloud.google.com/channel/docs/rebilling/export-data-to-bigquery) instead.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -327,7 +346,7 @@ public class CloudChannelReportsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelReportsServiceClient cloudChannelReportsServiceClient =
    *     CloudChannelReportsServiceClient.create()) {
    *   RunReportJobRequest request =
@@ -343,7 +362,6 @@ public class CloudChannelReportsServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -354,7 +372,16 @@ public class CloudChannelReportsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Begins generation of data for a given report. The report identifier is a UID (for example,
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code runReportJobAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudChannelReportsServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Begins generation of data for a given report. The report identifier is a UID (for example,
    * `613bf59q`).
    *
    * <p>Possible error codes:
@@ -390,7 +417,7 @@ public class CloudChannelReportsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelReportsServiceClient cloudChannelReportsServiceClient =
    *     CloudChannelReportsServiceClient.create()) {
    *   RunReportJobRequest request =
@@ -417,7 +444,15 @@ public class CloudChannelReportsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Begins generation of data for a given report. The report identifier is a UID (for example,
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code runReportJobAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudChannelReportsServiceSettings}.
+   *
+   * <p>Begins generation of data for a given report. The report identifier is a UID (for example,
    * `613bf59q`).
    *
    * <p>Possible error codes:
@@ -453,7 +488,7 @@ public class CloudChannelReportsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelReportsServiceClient cloudChannelReportsServiceClient =
    *     CloudChannelReportsServiceClient.create()) {
    *   RunReportJobRequest request =
@@ -492,7 +527,7 @@ public class CloudChannelReportsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelReportsServiceClient cloudChannelReportsServiceClient =
    *     CloudChannelReportsServiceClient.create()) {
    *   ReportJobName reportJob = ReportJobName.of("[ACCOUNT]", "[REPORT_JOB]");
@@ -534,7 +569,7 @@ public class CloudChannelReportsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelReportsServiceClient cloudChannelReportsServiceClient =
    *     CloudChannelReportsServiceClient.create()) {
    *   String reportJob = ReportJobName.of("[ACCOUNT]", "[REPORT_JOB]").toString();
@@ -573,7 +608,7 @@ public class CloudChannelReportsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelReportsServiceClient cloudChannelReportsServiceClient =
    *     CloudChannelReportsServiceClient.create()) {
    *   FetchReportResultsRequest request =
@@ -615,7 +650,7 @@ public class CloudChannelReportsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelReportsServiceClient cloudChannelReportsServiceClient =
    *     CloudChannelReportsServiceClient.create()) {
    *   FetchReportResultsRequest request =
@@ -644,7 +679,14 @@ public class CloudChannelReportsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves data generated by
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code fetchReportResults(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelReportsServiceSettings}.
+   *
+   * <p>Retrieves data generated by
    * [CloudChannelReportsService.RunReportJob][google.cloud.channel.v1.CloudChannelReportsService.RunReportJob].
    *
    * <p>Deprecated: Please use [Export Channel Services data to
@@ -657,7 +699,7 @@ public class CloudChannelReportsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelReportsServiceClient cloudChannelReportsServiceClient =
    *     CloudChannelReportsServiceClient.create()) {
    *   FetchReportResultsRequest request =
@@ -706,7 +748,7 @@ public class CloudChannelReportsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelReportsServiceClient cloudChannelReportsServiceClient =
    *     CloudChannelReportsServiceClient.create()) {
    *   String parent = "parent-995424086";
@@ -742,7 +784,7 @@ public class CloudChannelReportsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelReportsServiceClient cloudChannelReportsServiceClient =
    *     CloudChannelReportsServiceClient.create()) {
    *   ListReportsRequest request =
@@ -782,7 +824,7 @@ public class CloudChannelReportsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelReportsServiceClient cloudChannelReportsServiceClient =
    *     CloudChannelReportsServiceClient.create()) {
    *   ListReportsRequest request =
@@ -811,7 +853,14 @@ public class CloudChannelReportsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the reports that RunReportJob can run. These reports include an ID, a description, and
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listReports(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelReportsServiceSettings}.
+   *
+   * <p>Lists the reports that RunReportJob can run. These reports include an ID, a description, and
    * the list of columns that will be in the result.
    *
    * <p>Deprecated: Please use [Export Channel Services data to
@@ -824,7 +873,7 @@ public class CloudChannelReportsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelReportsServiceClient cloudChannelReportsServiceClient =
    *     CloudChannelReportsServiceClient.create()) {
    *   ListReportsRequest request =

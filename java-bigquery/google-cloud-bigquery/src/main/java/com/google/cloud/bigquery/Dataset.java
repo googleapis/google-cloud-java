@@ -29,6 +29,7 @@ import java.io.ObjectInputStream;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A Google BigQuery Dataset.
@@ -173,6 +174,13 @@ public class Dataset extends DatasetInfo {
     @Override
     public Builder setResourceTags(Map<String, String> resourceTags) {
       infoBuilder.setResourceTags(resourceTags);
+      return this;
+    }
+
+    /** {@inheritDoc} */
+    @Override
+    public Builder setIsCaseInsensitive(@Nullable Boolean isCaseInsensitive) {
+      infoBuilder.setIsCaseInsensitive(isCaseInsensitive);
       return this;
     }
 

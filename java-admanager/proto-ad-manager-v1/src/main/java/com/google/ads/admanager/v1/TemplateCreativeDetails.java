@@ -54,8 +54,12 @@ public final class TemplateCreativeDetails extends com.google.protobuf.Generated
   private TemplateCreativeDetails() {
     ampDestinationUrl_ = "";
     lockedOrientation_ = 0;
+    sslScanResult_ = 0;
+    sslManualOverride_ = 0;
+    creativeTemplate_ = "";
     destinationUrl_ = "";
     destinationUrlType_ = 0;
+    creativeTemplateVariableValues_ = java.util.Collections.emptyList();
   }
 
   public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
@@ -210,6 +214,255 @@ public final class TemplateCreativeDetails extends com.google.protobuf.Generated
         : result;
   }
 
+  public static final int SSL_SCAN_RESULT_FIELD_NUMBER = 4;
+  private int sslScanResult_ = 0;
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The SSL compatibility scan result of this creative.
+   * </pre>
+   *
+   * <code>
+   * optional .google.ads.admanager.v1.CreativeSslScanResultEnum.CreativeSslScanResult ssl_scan_result = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return Whether the sslScanResult field is set.
+   */
+  @java.lang.Override
+  public boolean hasSslScanResult() {
+    return ((bitField0_ & 0x00000004) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The SSL compatibility scan result of this creative.
+   * </pre>
+   *
+   * <code>
+   * optional .google.ads.admanager.v1.CreativeSslScanResultEnum.CreativeSslScanResult ssl_scan_result = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The enum numeric value on the wire for sslScanResult.
+   */
+  @java.lang.Override
+  public int getSslScanResultValue() {
+    return sslScanResult_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The SSL compatibility scan result of this creative.
+   * </pre>
+   *
+   * <code>
+   * optional .google.ads.admanager.v1.CreativeSslScanResultEnum.CreativeSslScanResult ssl_scan_result = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The sslScanResult.
+   */
+  @java.lang.Override
+  public com.google.ads.admanager.v1.CreativeSslScanResultEnum.CreativeSslScanResult
+      getSslScanResult() {
+    com.google.ads.admanager.v1.CreativeSslScanResultEnum.CreativeSslScanResult result =
+        com.google.ads.admanager.v1.CreativeSslScanResultEnum.CreativeSslScanResult.forNumber(
+            sslScanResult_);
+    return result == null
+        ? com.google.ads.admanager.v1.CreativeSslScanResultEnum.CreativeSslScanResult.UNRECOGNIZED
+        : result;
+  }
+
+  public static final int SSL_MANUAL_OVERRIDE_FIELD_NUMBER = 5;
+  private int sslManualOverride_ = 0;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The manual override for the SSL compatibility of this creative.
+   * </pre>
+   *
+   * <code>
+   * optional .google.ads.admanager.v1.CreativeSslOverrideEnum.CreativeSslOverride ssl_manual_override = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the sslManualOverride field is set.
+   */
+  @java.lang.Override
+  public boolean hasSslManualOverride() {
+    return ((bitField0_ & 0x00000008) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The manual override for the SSL compatibility of this creative.
+   * </pre>
+   *
+   * <code>
+   * optional .google.ads.admanager.v1.CreativeSslOverrideEnum.CreativeSslOverride ssl_manual_override = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The enum numeric value on the wire for sslManualOverride.
+   */
+  @java.lang.Override
+  public int getSslManualOverrideValue() {
+    return sslManualOverride_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The manual override for the SSL compatibility of this creative.
+   * </pre>
+   *
+   * <code>
+   * optional .google.ads.admanager.v1.CreativeSslOverrideEnum.CreativeSslOverride ssl_manual_override = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The sslManualOverride.
+   */
+  @java.lang.Override
+  public com.google.ads.admanager.v1.CreativeSslOverrideEnum.CreativeSslOverride
+      getSslManualOverride() {
+    com.google.ads.admanager.v1.CreativeSslOverrideEnum.CreativeSslOverride result =
+        com.google.ads.admanager.v1.CreativeSslOverrideEnum.CreativeSslOverride.forNumber(
+            sslManualOverride_);
+    return result == null
+        ? com.google.ads.admanager.v1.CreativeSslOverrideEnum.CreativeSslOverride.UNRECOGNIZED
+        : result;
+  }
+
+  public static final int CREATIVE_TEMPLATE_FIELD_NUMBER = 6;
+
+  @SuppressWarnings("serial")
+  private volatile java.lang.Object creativeTemplate_ = "";
+
+  /**
+   *
+   *
+   * <pre>
+   * Required. Immutable. The resource name of the
+   * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate] that this
+   * creative is created from. Format:
+   * `networks/{network_code}/creativeTemplates/{creative_template_id}`
+   * </pre>
+   *
+   * <code>
+   * optional string creative_template = 6 [(.google.api.field_behavior) = REQUIRED, (.google.api.field_behavior) = IMMUTABLE, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return Whether the creativeTemplate field is set.
+   */
+  @java.lang.Override
+  public boolean hasCreativeTemplate() {
+    return ((bitField0_ & 0x00000010) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Required. Immutable. The resource name of the
+   * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate] that this
+   * creative is created from. Format:
+   * `networks/{network_code}/creativeTemplates/{creative_template_id}`
+   * </pre>
+   *
+   * <code>
+   * optional string creative_template = 6 [(.google.api.field_behavior) = REQUIRED, (.google.api.field_behavior) = IMMUTABLE, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The creativeTemplate.
+   */
+  @java.lang.Override
+  public java.lang.String getCreativeTemplate() {
+    java.lang.Object ref = creativeTemplate_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      creativeTemplate_ = s;
+      return s;
+    }
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Required. Immutable. The resource name of the
+   * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate] that this
+   * creative is created from. Format:
+   * `networks/{network_code}/creativeTemplates/{creative_template_id}`
+   * </pre>
+   *
+   * <code>
+   * optional string creative_template = 6 [(.google.api.field_behavior) = REQUIRED, (.google.api.field_behavior) = IMMUTABLE, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The bytes for creativeTemplate.
+   */
+  @java.lang.Override
+  public com.google.protobuf.ByteString getCreativeTemplateBytes() {
+    java.lang.Object ref = creativeTemplate_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b =
+          com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+      creativeTemplate_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
+  public static final int NATIVE_ELIGIBLE_FIELD_NUMBER = 7;
+  private boolean nativeEligible_ = false;
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Whether this template creative is eligible for native
+   * adserving. This value is based on the
+   * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+   * </pre>
+   *
+   * <code>optional bool native_eligible = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+   *
+   * @return Whether the nativeEligible field is set.
+   */
+  @java.lang.Override
+  public boolean hasNativeEligible() {
+    return ((bitField0_ & 0x00000020) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Whether this template creative is eligible for native
+   * adserving. This value is based on the
+   * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+   * </pre>
+   *
+   * <code>optional bool native_eligible = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+   *
+   * @return The nativeEligible.
+   */
+  @java.lang.Override
+  public boolean getNativeEligible() {
+    return nativeEligible_;
+  }
+
   public static final int DESTINATION_URL_FIELD_NUMBER = 18;
 
   @SuppressWarnings("serial")
@@ -230,7 +483,7 @@ public final class TemplateCreativeDetails extends com.google.protobuf.Generated
    */
   @java.lang.Override
   public boolean hasDestinationUrl() {
-    return ((bitField0_ & 0x00000004) != 0);
+    return ((bitField0_ & 0x00000040) != 0);
   }
 
   /**
@@ -304,7 +557,7 @@ public final class TemplateCreativeDetails extends com.google.protobuf.Generated
    */
   @java.lang.Override
   public boolean hasDestinationUrlType() {
-    return ((bitField0_ & 0x00000008) != 0);
+    return ((bitField0_ & 0x00000080) != 0);
   }
 
   /**
@@ -352,6 +605,143 @@ public final class TemplateCreativeDetails extends com.google.protobuf.Generated
         : result;
   }
 
+  public static final int SAFE_FRAME_COMPATIBLE_FIELD_NUMBER = 9;
+  private boolean safeFrameCompatible_ = false;
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Whether the [Creative][google.ads.admanager.v1.Creative] is
+   * compatible for SafeFrame rendering. This value is based on the
+   * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+   * </pre>
+   *
+   * <code>optional bool safe_frame_compatible = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return Whether the safeFrameCompatible field is set.
+   */
+  @java.lang.Override
+  public boolean hasSafeFrameCompatible() {
+    return ((bitField0_ & 0x00000100) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Whether the [Creative][google.ads.admanager.v1.Creative] is
+   * compatible for SafeFrame rendering. This value is based on the
+   * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+   * </pre>
+   *
+   * <code>optional bool safe_frame_compatible = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The safeFrameCompatible.
+   */
+  @java.lang.Override
+  public boolean getSafeFrameCompatible() {
+    return safeFrameCompatible_;
+  }
+
+  public static final int CREATIVE_TEMPLATE_VARIABLE_VALUES_FIELD_NUMBER = 17;
+
+  @SuppressWarnings("serial")
+  private java.util.List<com.google.ads.admanager.v1.CreativeTemplateVariableValue>
+      creativeTemplateVariableValues_;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The values of the variables in the
+   * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+   * </pre>
+   *
+   * <code>
+   * repeated .google.ads.admanager.v1.CreativeTemplateVariableValue creative_template_variable_values = 17 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public java.util.List<com.google.ads.admanager.v1.CreativeTemplateVariableValue>
+      getCreativeTemplateVariableValuesList() {
+    return creativeTemplateVariableValues_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The values of the variables in the
+   * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+   * </pre>
+   *
+   * <code>
+   * repeated .google.ads.admanager.v1.CreativeTemplateVariableValue creative_template_variable_values = 17 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public java.util.List<
+          ? extends com.google.ads.admanager.v1.CreativeTemplateVariableValueOrBuilder>
+      getCreativeTemplateVariableValuesOrBuilderList() {
+    return creativeTemplateVariableValues_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The values of the variables in the
+   * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+   * </pre>
+   *
+   * <code>
+   * repeated .google.ads.admanager.v1.CreativeTemplateVariableValue creative_template_variable_values = 17 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public int getCreativeTemplateVariableValuesCount() {
+    return creativeTemplateVariableValues_.size();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The values of the variables in the
+   * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+   * </pre>
+   *
+   * <code>
+   * repeated .google.ads.admanager.v1.CreativeTemplateVariableValue creative_template_variable_values = 17 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.ads.admanager.v1.CreativeTemplateVariableValue
+      getCreativeTemplateVariableValues(int index) {
+    return creativeTemplateVariableValues_.get(index);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The values of the variables in the
+   * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+   * </pre>
+   *
+   * <code>
+   * repeated .google.ads.admanager.v1.CreativeTemplateVariableValue creative_template_variable_values = 17 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.ads.admanager.v1.CreativeTemplateVariableValueOrBuilder
+      getCreativeTemplateVariableValuesOrBuilder(int index) {
+    return creativeTemplateVariableValues_.get(index);
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -373,9 +763,27 @@ public final class TemplateCreativeDetails extends com.google.protobuf.Generated
       output.writeEnum(2, lockedOrientation_);
     }
     if (((bitField0_ & 0x00000004) != 0)) {
-      com.google.protobuf.GeneratedMessage.writeString(output, 18, destinationUrl_);
+      output.writeEnum(4, sslScanResult_);
     }
     if (((bitField0_ & 0x00000008) != 0)) {
+      output.writeEnum(5, sslManualOverride_);
+    }
+    if (((bitField0_ & 0x00000010) != 0)) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 6, creativeTemplate_);
+    }
+    if (((bitField0_ & 0x00000020) != 0)) {
+      output.writeBool(7, nativeEligible_);
+    }
+    if (((bitField0_ & 0x00000100) != 0)) {
+      output.writeBool(9, safeFrameCompatible_);
+    }
+    for (int i = 0; i < creativeTemplateVariableValues_.size(); i++) {
+      output.writeMessage(17, creativeTemplateVariableValues_.get(i));
+    }
+    if (((bitField0_ & 0x00000040) != 0)) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 18, destinationUrl_);
+    }
+    if (((bitField0_ & 0x00000080) != 0)) {
       output.writeEnum(19, destinationUrlType_);
     }
     getUnknownFields().writeTo(output);
@@ -394,9 +802,29 @@ public final class TemplateCreativeDetails extends com.google.protobuf.Generated
       size += com.google.protobuf.CodedOutputStream.computeEnumSize(2, lockedOrientation_);
     }
     if (((bitField0_ & 0x00000004) != 0)) {
-      size += com.google.protobuf.GeneratedMessage.computeStringSize(18, destinationUrl_);
+      size += com.google.protobuf.CodedOutputStream.computeEnumSize(4, sslScanResult_);
     }
     if (((bitField0_ & 0x00000008) != 0)) {
+      size += com.google.protobuf.CodedOutputStream.computeEnumSize(5, sslManualOverride_);
+    }
+    if (((bitField0_ & 0x00000010) != 0)) {
+      size += com.google.protobuf.GeneratedMessage.computeStringSize(6, creativeTemplate_);
+    }
+    if (((bitField0_ & 0x00000020) != 0)) {
+      size += com.google.protobuf.CodedOutputStream.computeBoolSize(7, nativeEligible_);
+    }
+    if (((bitField0_ & 0x00000100) != 0)) {
+      size += com.google.protobuf.CodedOutputStream.computeBoolSize(9, safeFrameCompatible_);
+    }
+    for (int i = 0; i < creativeTemplateVariableValues_.size(); i++) {
+      size +=
+          com.google.protobuf.CodedOutputStream.computeMessageSize(
+              17, creativeTemplateVariableValues_.get(i));
+    }
+    if (((bitField0_ & 0x00000040) != 0)) {
+      size += com.google.protobuf.GeneratedMessage.computeStringSize(18, destinationUrl_);
+    }
+    if (((bitField0_ & 0x00000080) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeEnumSize(19, destinationUrlType_);
     }
     size += getUnknownFields().getSerializedSize();
@@ -423,6 +851,22 @@ public final class TemplateCreativeDetails extends com.google.protobuf.Generated
     if (hasLockedOrientation()) {
       if (lockedOrientation_ != other.lockedOrientation_) return false;
     }
+    if (hasSslScanResult() != other.hasSslScanResult()) return false;
+    if (hasSslScanResult()) {
+      if (sslScanResult_ != other.sslScanResult_) return false;
+    }
+    if (hasSslManualOverride() != other.hasSslManualOverride()) return false;
+    if (hasSslManualOverride()) {
+      if (sslManualOverride_ != other.sslManualOverride_) return false;
+    }
+    if (hasCreativeTemplate() != other.hasCreativeTemplate()) return false;
+    if (hasCreativeTemplate()) {
+      if (!getCreativeTemplate().equals(other.getCreativeTemplate())) return false;
+    }
+    if (hasNativeEligible() != other.hasNativeEligible()) return false;
+    if (hasNativeEligible()) {
+      if (getNativeEligible() != other.getNativeEligible()) return false;
+    }
     if (hasDestinationUrl() != other.hasDestinationUrl()) return false;
     if (hasDestinationUrl()) {
       if (!getDestinationUrl().equals(other.getDestinationUrl())) return false;
@@ -431,6 +875,12 @@ public final class TemplateCreativeDetails extends com.google.protobuf.Generated
     if (hasDestinationUrlType()) {
       if (destinationUrlType_ != other.destinationUrlType_) return false;
     }
+    if (hasSafeFrameCompatible() != other.hasSafeFrameCompatible()) return false;
+    if (hasSafeFrameCompatible()) {
+      if (getSafeFrameCompatible() != other.getSafeFrameCompatible()) return false;
+    }
+    if (!getCreativeTemplateVariableValuesList()
+        .equals(other.getCreativeTemplateVariableValuesList())) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -450,6 +900,22 @@ public final class TemplateCreativeDetails extends com.google.protobuf.Generated
       hash = (37 * hash) + LOCKED_ORIENTATION_FIELD_NUMBER;
       hash = (53 * hash) + lockedOrientation_;
     }
+    if (hasSslScanResult()) {
+      hash = (37 * hash) + SSL_SCAN_RESULT_FIELD_NUMBER;
+      hash = (53 * hash) + sslScanResult_;
+    }
+    if (hasSslManualOverride()) {
+      hash = (37 * hash) + SSL_MANUAL_OVERRIDE_FIELD_NUMBER;
+      hash = (53 * hash) + sslManualOverride_;
+    }
+    if (hasCreativeTemplate()) {
+      hash = (37 * hash) + CREATIVE_TEMPLATE_FIELD_NUMBER;
+      hash = (53 * hash) + getCreativeTemplate().hashCode();
+    }
+    if (hasNativeEligible()) {
+      hash = (37 * hash) + NATIVE_ELIGIBLE_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(getNativeEligible());
+    }
     if (hasDestinationUrl()) {
       hash = (37 * hash) + DESTINATION_URL_FIELD_NUMBER;
       hash = (53 * hash) + getDestinationUrl().hashCode();
@@ -457,6 +923,14 @@ public final class TemplateCreativeDetails extends com.google.protobuf.Generated
     if (hasDestinationUrlType()) {
       hash = (37 * hash) + DESTINATION_URL_TYPE_FIELD_NUMBER;
       hash = (53 * hash) + destinationUrlType_;
+    }
+    if (hasSafeFrameCompatible()) {
+      hash = (37 * hash) + SAFE_FRAME_COMPATIBLE_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(getSafeFrameCompatible());
+    }
+    if (getCreativeTemplateVariableValuesCount() > 0) {
+      hash = (37 * hash) + CREATIVE_TEMPLATE_VARIABLE_VALUES_FIELD_NUMBER;
+      hash = (53 * hash) + getCreativeTemplateVariableValuesList().hashCode();
     }
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
@@ -600,8 +1074,20 @@ public final class TemplateCreativeDetails extends com.google.protobuf.Generated
       bitField0_ = 0;
       ampDestinationUrl_ = "";
       lockedOrientation_ = 0;
+      sslScanResult_ = 0;
+      sslManualOverride_ = 0;
+      creativeTemplate_ = "";
+      nativeEligible_ = false;
       destinationUrl_ = "";
       destinationUrlType_ = 0;
+      safeFrameCompatible_ = false;
+      if (creativeTemplateVariableValuesBuilder_ == null) {
+        creativeTemplateVariableValues_ = java.util.Collections.emptyList();
+      } else {
+        creativeTemplateVariableValues_ = null;
+        creativeTemplateVariableValuesBuilder_.clear();
+      }
+      bitField0_ = (bitField0_ & ~0x00000200);
       return this;
     }
 
@@ -629,11 +1115,26 @@ public final class TemplateCreativeDetails extends com.google.protobuf.Generated
     public com.google.ads.admanager.v1.TemplateCreativeDetails buildPartial() {
       com.google.ads.admanager.v1.TemplateCreativeDetails result =
           new com.google.ads.admanager.v1.TemplateCreativeDetails(this);
+      buildPartialRepeatedFields(result);
       if (bitField0_ != 0) {
         buildPartial0(result);
       }
       onBuilt();
       return result;
+    }
+
+    private void buildPartialRepeatedFields(
+        com.google.ads.admanager.v1.TemplateCreativeDetails result) {
+      if (creativeTemplateVariableValuesBuilder_ == null) {
+        if (((bitField0_ & 0x00000200) != 0)) {
+          creativeTemplateVariableValues_ =
+              java.util.Collections.unmodifiableList(creativeTemplateVariableValues_);
+          bitField0_ = (bitField0_ & ~0x00000200);
+        }
+        result.creativeTemplateVariableValues_ = creativeTemplateVariableValues_;
+      } else {
+        result.creativeTemplateVariableValues_ = creativeTemplateVariableValuesBuilder_.build();
+      }
     }
 
     private void buildPartial0(com.google.ads.admanager.v1.TemplateCreativeDetails result) {
@@ -648,12 +1149,32 @@ public final class TemplateCreativeDetails extends com.google.protobuf.Generated
         to_bitField0_ |= 0x00000002;
       }
       if (((from_bitField0_ & 0x00000004) != 0)) {
-        result.destinationUrl_ = destinationUrl_;
+        result.sslScanResult_ = sslScanResult_;
         to_bitField0_ |= 0x00000004;
       }
       if (((from_bitField0_ & 0x00000008) != 0)) {
-        result.destinationUrlType_ = destinationUrlType_;
+        result.sslManualOverride_ = sslManualOverride_;
         to_bitField0_ |= 0x00000008;
+      }
+      if (((from_bitField0_ & 0x00000010) != 0)) {
+        result.creativeTemplate_ = creativeTemplate_;
+        to_bitField0_ |= 0x00000010;
+      }
+      if (((from_bitField0_ & 0x00000020) != 0)) {
+        result.nativeEligible_ = nativeEligible_;
+        to_bitField0_ |= 0x00000020;
+      }
+      if (((from_bitField0_ & 0x00000040) != 0)) {
+        result.destinationUrl_ = destinationUrl_;
+        to_bitField0_ |= 0x00000040;
+      }
+      if (((from_bitField0_ & 0x00000080) != 0)) {
+        result.destinationUrlType_ = destinationUrlType_;
+        to_bitField0_ |= 0x00000080;
+      }
+      if (((from_bitField0_ & 0x00000100) != 0)) {
+        result.safeFrameCompatible_ = safeFrameCompatible_;
+        to_bitField0_ |= 0x00000100;
       }
       result.bitField0_ |= to_bitField0_;
     }
@@ -679,13 +1200,58 @@ public final class TemplateCreativeDetails extends com.google.protobuf.Generated
       if (other.hasLockedOrientation()) {
         setLockedOrientationValue(other.getLockedOrientationValue());
       }
+      if (other.hasSslScanResult()) {
+        setSslScanResultValue(other.getSslScanResultValue());
+      }
+      if (other.hasSslManualOverride()) {
+        setSslManualOverrideValue(other.getSslManualOverrideValue());
+      }
+      if (other.hasCreativeTemplate()) {
+        creativeTemplate_ = other.creativeTemplate_;
+        bitField0_ |= 0x00000010;
+        onChanged();
+      }
+      if (other.hasNativeEligible()) {
+        setNativeEligible(other.getNativeEligible());
+      }
       if (other.hasDestinationUrl()) {
         destinationUrl_ = other.destinationUrl_;
-        bitField0_ |= 0x00000004;
+        bitField0_ |= 0x00000040;
         onChanged();
       }
       if (other.hasDestinationUrlType()) {
         setDestinationUrlTypeValue(other.getDestinationUrlTypeValue());
+      }
+      if (other.hasSafeFrameCompatible()) {
+        setSafeFrameCompatible(other.getSafeFrameCompatible());
+      }
+      if (creativeTemplateVariableValuesBuilder_ == null) {
+        if (!other.creativeTemplateVariableValues_.isEmpty()) {
+          if (creativeTemplateVariableValues_.isEmpty()) {
+            creativeTemplateVariableValues_ = other.creativeTemplateVariableValues_;
+            bitField0_ = (bitField0_ & ~0x00000200);
+          } else {
+            ensureCreativeTemplateVariableValuesIsMutable();
+            creativeTemplateVariableValues_.addAll(other.creativeTemplateVariableValues_);
+          }
+          onChanged();
+        }
+      } else {
+        if (!other.creativeTemplateVariableValues_.isEmpty()) {
+          if (creativeTemplateVariableValuesBuilder_.isEmpty()) {
+            creativeTemplateVariableValuesBuilder_.dispose();
+            creativeTemplateVariableValuesBuilder_ = null;
+            creativeTemplateVariableValues_ = other.creativeTemplateVariableValues_;
+            bitField0_ = (bitField0_ & ~0x00000200);
+            creativeTemplateVariableValuesBuilder_ =
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders
+                    ? internalGetCreativeTemplateVariableValuesFieldBuilder()
+                    : null;
+          } else {
+            creativeTemplateVariableValuesBuilder_.addAllMessages(
+                other.creativeTemplateVariableValues_);
+          }
+        }
       }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
@@ -725,16 +1291,60 @@ public final class TemplateCreativeDetails extends com.google.protobuf.Generated
                 bitField0_ |= 0x00000002;
                 break;
               } // case 16
+            case 32:
+              {
+                sslScanResult_ = input.readEnum();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 32
+            case 40:
+              {
+                sslManualOverride_ = input.readEnum();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 40
+            case 50:
+              {
+                creativeTemplate_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 50
+            case 56:
+              {
+                nativeEligible_ = input.readBool();
+                bitField0_ |= 0x00000020;
+                break;
+              } // case 56
+            case 72:
+              {
+                safeFrameCompatible_ = input.readBool();
+                bitField0_ |= 0x00000100;
+                break;
+              } // case 72
+            case 138:
+              {
+                com.google.ads.admanager.v1.CreativeTemplateVariableValue m =
+                    input.readMessage(
+                        com.google.ads.admanager.v1.CreativeTemplateVariableValue.parser(),
+                        extensionRegistry);
+                if (creativeTemplateVariableValuesBuilder_ == null) {
+                  ensureCreativeTemplateVariableValuesIsMutable();
+                  creativeTemplateVariableValues_.add(m);
+                } else {
+                  creativeTemplateVariableValuesBuilder_.addMessage(m);
+                }
+                break;
+              } // case 138
             case 146:
               {
                 destinationUrl_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000004;
+                bitField0_ |= 0x00000040;
                 break;
               } // case 146
             case 152:
               {
                 destinationUrlType_ = input.readEnum();
-                bitField0_ |= 0x00000008;
+                bitField0_ |= 0x00000080;
                 break;
               } // case 152
             default:
@@ -1023,6 +1633,498 @@ public final class TemplateCreativeDetails extends com.google.protobuf.Generated
       return this;
     }
 
+    private int sslScanResult_ = 0;
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The SSL compatibility scan result of this creative.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.CreativeSslScanResultEnum.CreativeSslScanResult ssl_scan_result = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return Whether the sslScanResult field is set.
+     */
+    @java.lang.Override
+    public boolean hasSslScanResult() {
+      return ((bitField0_ & 0x00000004) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The SSL compatibility scan result of this creative.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.CreativeSslScanResultEnum.CreativeSslScanResult ssl_scan_result = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return The enum numeric value on the wire for sslScanResult.
+     */
+    @java.lang.Override
+    public int getSslScanResultValue() {
+      return sslScanResult_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The SSL compatibility scan result of this creative.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.CreativeSslScanResultEnum.CreativeSslScanResult ssl_scan_result = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @param value The enum numeric value on the wire for sslScanResult to set.
+     * @return This builder for chaining.
+     */
+    public Builder setSslScanResultValue(int value) {
+      sslScanResult_ = value;
+      bitField0_ |= 0x00000004;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The SSL compatibility scan result of this creative.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.CreativeSslScanResultEnum.CreativeSslScanResult ssl_scan_result = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return The sslScanResult.
+     */
+    @java.lang.Override
+    public com.google.ads.admanager.v1.CreativeSslScanResultEnum.CreativeSslScanResult
+        getSslScanResult() {
+      com.google.ads.admanager.v1.CreativeSslScanResultEnum.CreativeSslScanResult result =
+          com.google.ads.admanager.v1.CreativeSslScanResultEnum.CreativeSslScanResult.forNumber(
+              sslScanResult_);
+      return result == null
+          ? com.google.ads.admanager.v1.CreativeSslScanResultEnum.CreativeSslScanResult.UNRECOGNIZED
+          : result;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The SSL compatibility scan result of this creative.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.CreativeSslScanResultEnum.CreativeSslScanResult ssl_scan_result = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @param value The sslScanResult to set.
+     * @return This builder for chaining.
+     */
+    public Builder setSslScanResult(
+        com.google.ads.admanager.v1.CreativeSslScanResultEnum.CreativeSslScanResult value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      bitField0_ |= 0x00000004;
+      sslScanResult_ = value.getNumber();
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The SSL compatibility scan result of this creative.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.CreativeSslScanResultEnum.CreativeSslScanResult ssl_scan_result = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearSslScanResult() {
+      bitField0_ = (bitField0_ & ~0x00000004);
+      sslScanResult_ = 0;
+      onChanged();
+      return this;
+    }
+
+    private int sslManualOverride_ = 0;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The manual override for the SSL compatibility of this creative.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.CreativeSslOverrideEnum.CreativeSslOverride ssl_manual_override = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return Whether the sslManualOverride field is set.
+     */
+    @java.lang.Override
+    public boolean hasSslManualOverride() {
+      return ((bitField0_ & 0x00000008) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The manual override for the SSL compatibility of this creative.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.CreativeSslOverrideEnum.CreativeSslOverride ssl_manual_override = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The enum numeric value on the wire for sslManualOverride.
+     */
+    @java.lang.Override
+    public int getSslManualOverrideValue() {
+      return sslManualOverride_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The manual override for the SSL compatibility of this creative.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.CreativeSslOverrideEnum.CreativeSslOverride ssl_manual_override = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @param value The enum numeric value on the wire for sslManualOverride to set.
+     * @return This builder for chaining.
+     */
+    public Builder setSslManualOverrideValue(int value) {
+      sslManualOverride_ = value;
+      bitField0_ |= 0x00000008;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The manual override for the SSL compatibility of this creative.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.CreativeSslOverrideEnum.CreativeSslOverride ssl_manual_override = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The sslManualOverride.
+     */
+    @java.lang.Override
+    public com.google.ads.admanager.v1.CreativeSslOverrideEnum.CreativeSslOverride
+        getSslManualOverride() {
+      com.google.ads.admanager.v1.CreativeSslOverrideEnum.CreativeSslOverride result =
+          com.google.ads.admanager.v1.CreativeSslOverrideEnum.CreativeSslOverride.forNumber(
+              sslManualOverride_);
+      return result == null
+          ? com.google.ads.admanager.v1.CreativeSslOverrideEnum.CreativeSslOverride.UNRECOGNIZED
+          : result;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The manual override for the SSL compatibility of this creative.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.CreativeSslOverrideEnum.CreativeSslOverride ssl_manual_override = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @param value The sslManualOverride to set.
+     * @return This builder for chaining.
+     */
+    public Builder setSslManualOverride(
+        com.google.ads.admanager.v1.CreativeSslOverrideEnum.CreativeSslOverride value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      bitField0_ |= 0x00000008;
+      sslManualOverride_ = value.getNumber();
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The manual override for the SSL compatibility of this creative.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.CreativeSslOverrideEnum.CreativeSslOverride ssl_manual_override = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearSslManualOverride() {
+      bitField0_ = (bitField0_ & ~0x00000008);
+      sslManualOverride_ = 0;
+      onChanged();
+      return this;
+    }
+
+    private java.lang.Object creativeTemplate_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. Immutable. The resource name of the
+     * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate] that this
+     * creative is created from. Format:
+     * `networks/{network_code}/creativeTemplates/{creative_template_id}`
+     * </pre>
+     *
+     * <code>
+     * optional string creative_template = 6 [(.google.api.field_behavior) = REQUIRED, (.google.api.field_behavior) = IMMUTABLE, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return Whether the creativeTemplate field is set.
+     */
+    public boolean hasCreativeTemplate() {
+      return ((bitField0_ & 0x00000010) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. Immutable. The resource name of the
+     * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate] that this
+     * creative is created from. Format:
+     * `networks/{network_code}/creativeTemplates/{creative_template_id}`
+     * </pre>
+     *
+     * <code>
+     * optional string creative_template = 6 [(.google.api.field_behavior) = REQUIRED, (.google.api.field_behavior) = IMMUTABLE, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return The creativeTemplate.
+     */
+    public java.lang.String getCreativeTemplate() {
+      java.lang.Object ref = creativeTemplate_;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        creativeTemplate_ = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. Immutable. The resource name of the
+     * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate] that this
+     * creative is created from. Format:
+     * `networks/{network_code}/creativeTemplates/{creative_template_id}`
+     * </pre>
+     *
+     * <code>
+     * optional string creative_template = 6 [(.google.api.field_behavior) = REQUIRED, (.google.api.field_behavior) = IMMUTABLE, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return The bytes for creativeTemplate.
+     */
+    public com.google.protobuf.ByteString getCreativeTemplateBytes() {
+      java.lang.Object ref = creativeTemplate_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        creativeTemplate_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. Immutable. The resource name of the
+     * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate] that this
+     * creative is created from. Format:
+     * `networks/{network_code}/creativeTemplates/{creative_template_id}`
+     * </pre>
+     *
+     * <code>
+     * optional string creative_template = 6 [(.google.api.field_behavior) = REQUIRED, (.google.api.field_behavior) = IMMUTABLE, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param value The creativeTemplate to set.
+     * @return This builder for chaining.
+     */
+    public Builder setCreativeTemplate(java.lang.String value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      creativeTemplate_ = value;
+      bitField0_ |= 0x00000010;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. Immutable. The resource name of the
+     * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate] that this
+     * creative is created from. Format:
+     * `networks/{network_code}/creativeTemplates/{creative_template_id}`
+     * </pre>
+     *
+     * <code>
+     * optional string creative_template = 6 [(.google.api.field_behavior) = REQUIRED, (.google.api.field_behavior) = IMMUTABLE, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearCreativeTemplate() {
+      creativeTemplate_ = getDefaultInstance().getCreativeTemplate();
+      bitField0_ = (bitField0_ & ~0x00000010);
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. Immutable. The resource name of the
+     * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate] that this
+     * creative is created from. Format:
+     * `networks/{network_code}/creativeTemplates/{creative_template_id}`
+     * </pre>
+     *
+     * <code>
+     * optional string creative_template = 6 [(.google.api.field_behavior) = REQUIRED, (.google.api.field_behavior) = IMMUTABLE, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param value The bytes for creativeTemplate to set.
+     * @return This builder for chaining.
+     */
+    public Builder setCreativeTemplateBytes(com.google.protobuf.ByteString value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      checkByteStringIsUtf8(value);
+      creativeTemplate_ = value;
+      bitField0_ |= 0x00000010;
+      onChanged();
+      return this;
+    }
+
+    private boolean nativeEligible_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Whether this template creative is eligible for native
+     * adserving. This value is based on the
+     * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+     * </pre>
+     *
+     * <code>optional bool native_eligible = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     *
+     * @return Whether the nativeEligible field is set.
+     */
+    @java.lang.Override
+    public boolean hasNativeEligible() {
+      return ((bitField0_ & 0x00000020) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Whether this template creative is eligible for native
+     * adserving. This value is based on the
+     * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+     * </pre>
+     *
+     * <code>optional bool native_eligible = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     *
+     * @return The nativeEligible.
+     */
+    @java.lang.Override
+    public boolean getNativeEligible() {
+      return nativeEligible_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Whether this template creative is eligible for native
+     * adserving. This value is based on the
+     * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+     * </pre>
+     *
+     * <code>optional bool native_eligible = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     *
+     * @param value The nativeEligible to set.
+     * @return This builder for chaining.
+     */
+    public Builder setNativeEligible(boolean value) {
+
+      nativeEligible_ = value;
+      bitField0_ |= 0x00000020;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Whether this template creative is eligible for native
+     * adserving. This value is based on the
+     * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+     * </pre>
+     *
+     * <code>optional bool native_eligible = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearNativeEligible() {
+      bitField0_ = (bitField0_ & ~0x00000020);
+      nativeEligible_ = false;
+      onChanged();
+      return this;
+    }
+
     private java.lang.Object destinationUrl_ = "";
 
     /**
@@ -1039,7 +2141,7 @@ public final class TemplateCreativeDetails extends com.google.protobuf.Generated
      * @return Whether the destinationUrl field is set.
      */
     public boolean hasDestinationUrl() {
-      return ((bitField0_ & 0x00000004) != 0);
+      return ((bitField0_ & 0x00000040) != 0);
     }
 
     /**
@@ -1111,7 +2213,7 @@ public final class TemplateCreativeDetails extends com.google.protobuf.Generated
         throw new NullPointerException();
       }
       destinationUrl_ = value;
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000040;
       onChanged();
       return this;
     }
@@ -1131,7 +2233,7 @@ public final class TemplateCreativeDetails extends com.google.protobuf.Generated
      */
     public Builder clearDestinationUrl() {
       destinationUrl_ = getDefaultInstance().getDestinationUrl();
-      bitField0_ = (bitField0_ & ~0x00000004);
+      bitField0_ = (bitField0_ & ~0x00000040);
       onChanged();
       return this;
     }
@@ -1156,7 +2258,7 @@ public final class TemplateCreativeDetails extends com.google.protobuf.Generated
       }
       checkByteStringIsUtf8(value);
       destinationUrl_ = value;
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000040;
       onChanged();
       return this;
     }
@@ -1179,7 +2281,7 @@ public final class TemplateCreativeDetails extends com.google.protobuf.Generated
      */
     @java.lang.Override
     public boolean hasDestinationUrlType() {
-      return ((bitField0_ & 0x00000008) != 0);
+      return ((bitField0_ & 0x00000080) != 0);
     }
 
     /**
@@ -1218,7 +2320,7 @@ public final class TemplateCreativeDetails extends com.google.protobuf.Generated
      */
     public Builder setDestinationUrlTypeValue(int value) {
       destinationUrlType_ = value;
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000080;
       onChanged();
       return this;
     }
@@ -1270,7 +2372,7 @@ public final class TemplateCreativeDetails extends com.google.protobuf.Generated
       if (value == null) {
         throw new NullPointerException();
       }
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000080;
       destinationUrlType_ = value.getNumber();
       onChanged();
       return this;
@@ -1291,10 +2393,537 @@ public final class TemplateCreativeDetails extends com.google.protobuf.Generated
      * @return This builder for chaining.
      */
     public Builder clearDestinationUrlType() {
-      bitField0_ = (bitField0_ & ~0x00000008);
+      bitField0_ = (bitField0_ & ~0x00000080);
       destinationUrlType_ = 0;
       onChanged();
       return this;
+    }
+
+    private boolean safeFrameCompatible_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Whether the [Creative][google.ads.admanager.v1.Creative] is
+     * compatible for SafeFrame rendering. This value is based on the
+     * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+     * </pre>
+     *
+     * <code>optional bool safe_frame_compatible = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return Whether the safeFrameCompatible field is set.
+     */
+    @java.lang.Override
+    public boolean hasSafeFrameCompatible() {
+      return ((bitField0_ & 0x00000100) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Whether the [Creative][google.ads.admanager.v1.Creative] is
+     * compatible for SafeFrame rendering. This value is based on the
+     * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+     * </pre>
+     *
+     * <code>optional bool safe_frame_compatible = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return The safeFrameCompatible.
+     */
+    @java.lang.Override
+    public boolean getSafeFrameCompatible() {
+      return safeFrameCompatible_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Whether the [Creative][google.ads.admanager.v1.Creative] is
+     * compatible for SafeFrame rendering. This value is based on the
+     * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+     * </pre>
+     *
+     * <code>optional bool safe_frame_compatible = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @param value The safeFrameCompatible to set.
+     * @return This builder for chaining.
+     */
+    public Builder setSafeFrameCompatible(boolean value) {
+
+      safeFrameCompatible_ = value;
+      bitField0_ |= 0x00000100;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Whether the [Creative][google.ads.admanager.v1.Creative] is
+     * compatible for SafeFrame rendering. This value is based on the
+     * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+     * </pre>
+     *
+     * <code>optional bool safe_frame_compatible = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearSafeFrameCompatible() {
+      bitField0_ = (bitField0_ & ~0x00000100);
+      safeFrameCompatible_ = false;
+      onChanged();
+      return this;
+    }
+
+    private java.util.List<com.google.ads.admanager.v1.CreativeTemplateVariableValue>
+        creativeTemplateVariableValues_ = java.util.Collections.emptyList();
+
+    private void ensureCreativeTemplateVariableValuesIsMutable() {
+      if (!((bitField0_ & 0x00000200) != 0)) {
+        creativeTemplateVariableValues_ =
+            new java.util.ArrayList<com.google.ads.admanager.v1.CreativeTemplateVariableValue>(
+                creativeTemplateVariableValues_);
+        bitField0_ |= 0x00000200;
+      }
+    }
+
+    private com.google.protobuf.RepeatedFieldBuilder<
+            com.google.ads.admanager.v1.CreativeTemplateVariableValue,
+            com.google.ads.admanager.v1.CreativeTemplateVariableValue.Builder,
+            com.google.ads.admanager.v1.CreativeTemplateVariableValueOrBuilder>
+        creativeTemplateVariableValuesBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The values of the variables in the
+     * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.CreativeTemplateVariableValue creative_template_variable_values = 17 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public java.util.List<com.google.ads.admanager.v1.CreativeTemplateVariableValue>
+        getCreativeTemplateVariableValuesList() {
+      if (creativeTemplateVariableValuesBuilder_ == null) {
+        return java.util.Collections.unmodifiableList(creativeTemplateVariableValues_);
+      } else {
+        return creativeTemplateVariableValuesBuilder_.getMessageList();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The values of the variables in the
+     * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.CreativeTemplateVariableValue creative_template_variable_values = 17 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public int getCreativeTemplateVariableValuesCount() {
+      if (creativeTemplateVariableValuesBuilder_ == null) {
+        return creativeTemplateVariableValues_.size();
+      } else {
+        return creativeTemplateVariableValuesBuilder_.getCount();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The values of the variables in the
+     * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.CreativeTemplateVariableValue creative_template_variable_values = 17 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.ads.admanager.v1.CreativeTemplateVariableValue
+        getCreativeTemplateVariableValues(int index) {
+      if (creativeTemplateVariableValuesBuilder_ == null) {
+        return creativeTemplateVariableValues_.get(index);
+      } else {
+        return creativeTemplateVariableValuesBuilder_.getMessage(index);
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The values of the variables in the
+     * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.CreativeTemplateVariableValue creative_template_variable_values = 17 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setCreativeTemplateVariableValues(
+        int index, com.google.ads.admanager.v1.CreativeTemplateVariableValue value) {
+      if (creativeTemplateVariableValuesBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureCreativeTemplateVariableValuesIsMutable();
+        creativeTemplateVariableValues_.set(index, value);
+        onChanged();
+      } else {
+        creativeTemplateVariableValuesBuilder_.setMessage(index, value);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The values of the variables in the
+     * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.CreativeTemplateVariableValue creative_template_variable_values = 17 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setCreativeTemplateVariableValues(
+        int index,
+        com.google.ads.admanager.v1.CreativeTemplateVariableValue.Builder builderForValue) {
+      if (creativeTemplateVariableValuesBuilder_ == null) {
+        ensureCreativeTemplateVariableValuesIsMutable();
+        creativeTemplateVariableValues_.set(index, builderForValue.build());
+        onChanged();
+      } else {
+        creativeTemplateVariableValuesBuilder_.setMessage(index, builderForValue.build());
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The values of the variables in the
+     * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.CreativeTemplateVariableValue creative_template_variable_values = 17 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder addCreativeTemplateVariableValues(
+        com.google.ads.admanager.v1.CreativeTemplateVariableValue value) {
+      if (creativeTemplateVariableValuesBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureCreativeTemplateVariableValuesIsMutable();
+        creativeTemplateVariableValues_.add(value);
+        onChanged();
+      } else {
+        creativeTemplateVariableValuesBuilder_.addMessage(value);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The values of the variables in the
+     * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.CreativeTemplateVariableValue creative_template_variable_values = 17 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder addCreativeTemplateVariableValues(
+        int index, com.google.ads.admanager.v1.CreativeTemplateVariableValue value) {
+      if (creativeTemplateVariableValuesBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureCreativeTemplateVariableValuesIsMutable();
+        creativeTemplateVariableValues_.add(index, value);
+        onChanged();
+      } else {
+        creativeTemplateVariableValuesBuilder_.addMessage(index, value);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The values of the variables in the
+     * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.CreativeTemplateVariableValue creative_template_variable_values = 17 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder addCreativeTemplateVariableValues(
+        com.google.ads.admanager.v1.CreativeTemplateVariableValue.Builder builderForValue) {
+      if (creativeTemplateVariableValuesBuilder_ == null) {
+        ensureCreativeTemplateVariableValuesIsMutable();
+        creativeTemplateVariableValues_.add(builderForValue.build());
+        onChanged();
+      } else {
+        creativeTemplateVariableValuesBuilder_.addMessage(builderForValue.build());
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The values of the variables in the
+     * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.CreativeTemplateVariableValue creative_template_variable_values = 17 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder addCreativeTemplateVariableValues(
+        int index,
+        com.google.ads.admanager.v1.CreativeTemplateVariableValue.Builder builderForValue) {
+      if (creativeTemplateVariableValuesBuilder_ == null) {
+        ensureCreativeTemplateVariableValuesIsMutable();
+        creativeTemplateVariableValues_.add(index, builderForValue.build());
+        onChanged();
+      } else {
+        creativeTemplateVariableValuesBuilder_.addMessage(index, builderForValue.build());
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The values of the variables in the
+     * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.CreativeTemplateVariableValue creative_template_variable_values = 17 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder addAllCreativeTemplateVariableValues(
+        java.lang.Iterable<? extends com.google.ads.admanager.v1.CreativeTemplateVariableValue>
+            values) {
+      if (creativeTemplateVariableValuesBuilder_ == null) {
+        ensureCreativeTemplateVariableValuesIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, creativeTemplateVariableValues_);
+        onChanged();
+      } else {
+        creativeTemplateVariableValuesBuilder_.addAllMessages(values);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The values of the variables in the
+     * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.CreativeTemplateVariableValue creative_template_variable_values = 17 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder clearCreativeTemplateVariableValues() {
+      if (creativeTemplateVariableValuesBuilder_ == null) {
+        creativeTemplateVariableValues_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000200);
+        onChanged();
+      } else {
+        creativeTemplateVariableValuesBuilder_.clear();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The values of the variables in the
+     * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.CreativeTemplateVariableValue creative_template_variable_values = 17 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder removeCreativeTemplateVariableValues(int index) {
+      if (creativeTemplateVariableValuesBuilder_ == null) {
+        ensureCreativeTemplateVariableValuesIsMutable();
+        creativeTemplateVariableValues_.remove(index);
+        onChanged();
+      } else {
+        creativeTemplateVariableValuesBuilder_.remove(index);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The values of the variables in the
+     * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.CreativeTemplateVariableValue creative_template_variable_values = 17 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.ads.admanager.v1.CreativeTemplateVariableValue.Builder
+        getCreativeTemplateVariableValuesBuilder(int index) {
+      return internalGetCreativeTemplateVariableValuesFieldBuilder().getBuilder(index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The values of the variables in the
+     * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.CreativeTemplateVariableValue creative_template_variable_values = 17 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.ads.admanager.v1.CreativeTemplateVariableValueOrBuilder
+        getCreativeTemplateVariableValuesOrBuilder(int index) {
+      if (creativeTemplateVariableValuesBuilder_ == null) {
+        return creativeTemplateVariableValues_.get(index);
+      } else {
+        return creativeTemplateVariableValuesBuilder_.getMessageOrBuilder(index);
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The values of the variables in the
+     * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.CreativeTemplateVariableValue creative_template_variable_values = 17 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public java.util.List<
+            ? extends com.google.ads.admanager.v1.CreativeTemplateVariableValueOrBuilder>
+        getCreativeTemplateVariableValuesOrBuilderList() {
+      if (creativeTemplateVariableValuesBuilder_ != null) {
+        return creativeTemplateVariableValuesBuilder_.getMessageOrBuilderList();
+      } else {
+        return java.util.Collections.unmodifiableList(creativeTemplateVariableValues_);
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The values of the variables in the
+     * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.CreativeTemplateVariableValue creative_template_variable_values = 17 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.ads.admanager.v1.CreativeTemplateVariableValue.Builder
+        addCreativeTemplateVariableValuesBuilder() {
+      return internalGetCreativeTemplateVariableValuesFieldBuilder()
+          .addBuilder(
+              com.google.ads.admanager.v1.CreativeTemplateVariableValue.getDefaultInstance());
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The values of the variables in the
+     * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.CreativeTemplateVariableValue creative_template_variable_values = 17 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.ads.admanager.v1.CreativeTemplateVariableValue.Builder
+        addCreativeTemplateVariableValuesBuilder(int index) {
+      return internalGetCreativeTemplateVariableValuesFieldBuilder()
+          .addBuilder(
+              index,
+              com.google.ads.admanager.v1.CreativeTemplateVariableValue.getDefaultInstance());
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The values of the variables in the
+     * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.CreativeTemplateVariableValue creative_template_variable_values = 17 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public java.util.List<com.google.ads.admanager.v1.CreativeTemplateVariableValue.Builder>
+        getCreativeTemplateVariableValuesBuilderList() {
+      return internalGetCreativeTemplateVariableValuesFieldBuilder().getBuilderList();
+    }
+
+    private com.google.protobuf.RepeatedFieldBuilder<
+            com.google.ads.admanager.v1.CreativeTemplateVariableValue,
+            com.google.ads.admanager.v1.CreativeTemplateVariableValue.Builder,
+            com.google.ads.admanager.v1.CreativeTemplateVariableValueOrBuilder>
+        internalGetCreativeTemplateVariableValuesFieldBuilder() {
+      if (creativeTemplateVariableValuesBuilder_ == null) {
+        creativeTemplateVariableValuesBuilder_ =
+            new com.google.protobuf.RepeatedFieldBuilder<
+                com.google.ads.admanager.v1.CreativeTemplateVariableValue,
+                com.google.ads.admanager.v1.CreativeTemplateVariableValue.Builder,
+                com.google.ads.admanager.v1.CreativeTemplateVariableValueOrBuilder>(
+                creativeTemplateVariableValues_,
+                ((bitField0_ & 0x00000200) != 0),
+                getParentForChildren(),
+                isClean());
+        creativeTemplateVariableValues_ = null;
+      }
+      return creativeTemplateVariableValuesBuilder_;
     }
 
     // @@protoc_insertion_point(builder_scope:google.ads.admanager.v1.TemplateCreativeDetails)

@@ -87,6 +87,7 @@ class UrlIdentityPoolSubjectTokenSupplier implements IdentityPoolSubjectTokenSup
             .create()
             .createRequestFactory()
             .buildGetRequest(new GenericUrl(credentialSource.getCredentialLocation()));
+    request.setFollowRedirects(false);
     // Disable automatic logging by HttpRequest from google-http-java-client to prevent leakage
     // of sensitive tokens. Google Http Java Client will log if logging is enabled
     // (default on) and if the log level is set to `CONFIG`. Logging via

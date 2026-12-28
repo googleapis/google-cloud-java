@@ -19,7 +19,6 @@ package com.google.cloud.aiplatform.v1beta1.samples;
 // [START aiplatform_v1beta1_generated_MigrationService_Create_SetEndpoint_sync]
 import com.google.cloud.aiplatform.v1beta1.MigrationServiceClient;
 import com.google.cloud.aiplatform.v1beta1.MigrationServiceSettings;
-import com.google.cloud.aiplatform.v1beta1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     MigrationServiceSettings migrationServiceSettings =
         MigrationServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     MigrationServiceClient migrationServiceClient =
         MigrationServiceClient.create(migrationServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    migrationServiceClient.close();
   }
 }
 // [END aiplatform_v1beta1_generated_MigrationService_Create_SetEndpoint_sync]

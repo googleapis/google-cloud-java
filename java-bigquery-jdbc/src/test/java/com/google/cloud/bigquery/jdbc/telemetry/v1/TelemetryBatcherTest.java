@@ -21,9 +21,13 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 
+import com.google.api.client.http.HttpTransport;
 import com.google.api.client.http.LowLevelHttpRequest;
 import com.google.api.client.http.LowLevelHttpResponse;
+import com.google.api.client.http.javanet.NetHttpTransport;
 import com.google.api.client.testing.http.MockHttpTransport;
 import com.google.api.client.testing.http.MockLowLevelHttpRequest;
 import com.google.api.client.testing.http.MockLowLevelHttpResponse;
@@ -520,7 +524,10 @@ public class TelemetryBatcherTest {
               .build();
       TelemetryBatcher batcher =
           new TelemetryBatcher(
-              configuration, new ClearcutTransport(configuration), executorService, true);
+              configuration,
+              new ClearcutTransport(new NetHttpTransport(), configuration),
+              executorService,
+              true);
       batcher.offer(featureNamed("testFeature"));
 
       long start = System.currentTimeMillis();
@@ -531,6 +538,41 @@ public class TelemetryBatcherTest {
       assertTrue(elapsedMs < 5000, "close took " + elapsedMs + " ms");
       assertTrue(executorService.isShutdown());
     }
+  }
+
+  @Test
+  public void testCloseWithoutFlush_dropsBufferedMetricsSkipsFlushAndShutsDownTransport()
+      throws Exception {
+    AtomicInteger requestCount = new AtomicInteger();
+    MockHttpTransport mockTransport =
+        new MockHttpTransport() {
+          @Override
+          public LowLevelHttpRequest buildRequest(String method, String url) {
+            requestCount.incrementAndGet();
+            return new MockLowLevelHttpRequest(url);
+          }
+        };
+    TelemetryConfiguration config =
+        TelemetryConfiguration.newBuilder()
+            .setEnabled(true)
+            .setDriverEnvironment(driverEnvironment)
+            .build();
+
+    TelemetryBatcher batcher =
+        new TelemetryBatcher(
+            config, new ClearcutTransport(mockTransport, config), executorService, true);
+    batcher.offer(featureNamed("droppedFeature"));
+    batcher.close(false);
+
+    assertFalse(batcher.flush().isSuccess());
+    assertEquals(0, requestCount.get());
+    assertTrue(executorService.isShutdown());
+
+    HttpTransport owned = mock(HttpTransport.class);
+    TelemetryBatcher ownedBatcher =
+        new TelemetryBatcher(config, new ClearcutTransport(owned, config), null, false);
+    ownedBatcher.close(false);
+    verify(owned).shutdown();
   }
 
   @Test
@@ -597,6 +639,74 @@ public class TelemetryBatcherTest {
     assertEquals(2L, counts.get("a")); // existing key: the failed count is merged in
     assertFalse(counts.containsKey("b")); // new keys are dropped once the live map is at the cap
     assertFalse(counts.containsKey("c"));
+  }
+
+  @Test
+  public void testCloseWithoutFlush_duringInFlightFailedSendDoesNotBlockOrRequeue()
+      throws Exception {
+    CountDownLatch sendStarted = new CountDownLatch(1);
+    CountDownLatch allowSendToReturn = new CountDownLatch(1);
+    AtomicInteger requestCount = new AtomicInteger();
+    MockHttpTransport blockingTransport =
+        new MockHttpTransport() {
+          @Override
+          public LowLevelHttpRequest buildRequest(String method, String url) {
+            requestCount.incrementAndGet();
+            return new MockLowLevelHttpRequest(url) {
+              @Override
+              public LowLevelHttpResponse execute() throws IOException {
+                sendStarted.countDown();
+                try {
+                  assertTrue(allowSendToReturn.await(5, TimeUnit.SECONDS));
+                } catch (InterruptedException e) {
+                  Thread.currentThread().interrupt();
+                  throw new IOException("Interrupted during in-flight send", e);
+                }
+                MockLowLevelHttpResponse response = new MockLowLevelHttpResponse();
+                response.setStatusCode(500);
+                return response;
+              }
+            };
+          }
+        };
+    TelemetryConfiguration config =
+        TelemetryConfiguration.newBuilder()
+            .setEnabled(true)
+            .setDriverEnvironment(driverEnvironment)
+            .build();
+    TelemetryBatcher batcher =
+        new TelemetryBatcher(
+            config, new ClearcutTransport(blockingTransport, config), executorService, true);
+    batcher.offer(featureNamed("inFlightFeature"));
+
+    AtomicReference<TransportResult> inFlightResult = new AtomicReference<>();
+    CountDownLatch flushDone = new CountDownLatch(1);
+    Thread flushThread =
+        new Thread(
+            () -> {
+              inFlightResult.set(batcher.flush());
+              flushDone.countDown();
+            },
+            "test-in-flight-flush");
+    flushThread.setDaemon(true);
+    flushThread.start();
+
+    try {
+      assertTrue(sendStarted.await(5, TimeUnit.SECONDS));
+
+      // close(false) must not block waiting on flushLock held by the in-flight flush.
+      batcher.close(false);
+      assertEquals(1, flushDone.getCount());
+      assertTrue(executorService.isShutdown());
+    } finally {
+      allowSendToReturn.countDown();
+    }
+
+    assertTrue(flushDone.await(5, TimeUnit.SECONDS));
+    assertFalse(inFlightResult.get().isSuccess());
+    assertEquals(1, requestCount.get());
+    assertFalse(batcher.flush().isSuccess());
+    assertEquals(1, requestCount.get());
   }
 
   private static Message featureNamed(String name) {

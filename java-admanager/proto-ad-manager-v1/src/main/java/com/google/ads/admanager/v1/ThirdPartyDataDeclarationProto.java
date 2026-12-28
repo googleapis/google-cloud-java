@@ -58,18 +58,18 @@ public final class ThirdPartyDataDeclarationProto extends com.google.protobuf.Ge
           + "er.v1\032Dgoogle/ads/admanager/v1/third_par"
           + "ty_data_declaration_type_enum.proto\032\037goo"
           + "gle/api/field_behavior.proto\032\031google/api"
-          + "/resource.proto\"\351\001\n\031ThirdPartyDataDeclar"
+          + "/resource.proto\"\356\001\n\031ThirdPartyDataDeclar"
           + "ation\022x\n\020declaration_type\030\001 \001(\0162X.google"
           + ".ads.admanager.v1.ThirdPartyDataDeclarat"
           + "ionTypeEnum.ThirdPartyDataDeclarationTyp"
-          + "eB\004\342A\001\001\022R\n\025third_party_companies\030\002 \003(\tB3"
-          + "\342A\001\001\372A,\n*admanager.googleapis.com/ThirdP"
-          + "artyCompanyB\322\001\n\033com.google.ads.admanager"
-          + ".v1B\036ThirdPartyDataDeclarationProtoP\001Z@g"
-          + "oogle.golang.org/genproto/googleapis/ads"
-          + "/admanager/v1;admanager\252\002\027Google.Ads.AdM"
-          + "anager.V1\312\002\027Google\\Ads\\AdManager\\V1\352\002\032Go"
-          + "ogle::Ads::AdManager::V1b\006proto3"
+          + "eB\004\342A\001\001\022W\n\030rich_media_ads_companies\030\004 \003("
+          + "\tB5\342A\001\001\372A.\n,admanager.googleapis.com/Ric"
+          + "hMediaAdsCompanyB\322\001\n\033com.google.ads.adma"
+          + "nager.v1B\036ThirdPartyDataDeclarationProto"
+          + "P\001Z@google.golang.org/genproto/googleapi"
+          + "s/ads/admanager/v1;admanager\252\002\027Google.Ad"
+          + "s.AdManager.V1\312\002\027Google\\Ads\\AdManager\\V1"
+          + "\352\002\032Google::Ads::AdManager::V1b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -85,7 +85,7 @@ public final class ThirdPartyDataDeclarationProto extends com.google.protobuf.Ge
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_ThirdPartyDataDeclaration_descriptor,
             new java.lang.String[] {
-              "DeclarationType", "ThirdPartyCompanies",
+              "DeclarationType", "RichMediaAdsCompanies",
             });
     descriptor.resolveAllFeaturesImmutable();
     com.google.ads.admanager.v1.ThirdPartyDataDeclarationTypeEnumProto.getDescriptor();

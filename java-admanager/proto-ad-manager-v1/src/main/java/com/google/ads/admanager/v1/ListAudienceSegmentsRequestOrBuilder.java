@@ -135,6 +135,7 @@ public interface ListAudienceSegmentsRequestOrBuilder
    * **Filterable fields:**
    *
    * * `adIdSize`
+   * * `audienceSegmentCategories`
    * * `categoryIds`
    * * `dataProviderDisplayName`
    * * `displayName`
@@ -185,6 +186,7 @@ public interface ListAudienceSegmentsRequestOrBuilder
    * **Filterable fields:**
    *
    * * `adIdSize`
+   * * `audienceSegmentCategories`
    * * `categoryIds`
    * * `dataProviderDisplayName`
    * * `displayName`

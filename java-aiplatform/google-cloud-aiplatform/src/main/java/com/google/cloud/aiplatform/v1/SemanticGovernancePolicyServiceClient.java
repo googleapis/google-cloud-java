@@ -63,7 +63,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
  *     SemanticGovernancePolicyServiceClient.create()) {
  *   SemanticGovernancePolicyName name =
@@ -93,7 +93,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createSemanticGovernancePolicyAsync(CreateSemanticGovernancePolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createSemanticGovernancePolicyAsync(LocationName parent, SemanticGovernancePolicy semanticGovernancePolicy, String semanticGovernancePolicyId)
  *           <li><p> createSemanticGovernancePolicyAsync(String parent, SemanticGovernancePolicy semanticGovernancePolicy, String semanticGovernancePolicyId)
@@ -152,7 +152,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateSemanticGovernancePolicyAsync(UpdateSemanticGovernancePolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateSemanticGovernancePolicyAsync(SemanticGovernancePolicy semanticGovernancePolicy, FieldMask updateMask)
  *      </ul>
@@ -171,7 +171,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteSemanticGovernancePolicyAsync(DeleteSemanticGovernancePolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteSemanticGovernancePolicyAsync(SemanticGovernancePolicyName name)
  *           <li><p> deleteSemanticGovernancePolicyAsync(String name)
@@ -261,8 +261,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * SemanticGovernancePolicyServiceSettings to create(). For example:
@@ -274,13 +275,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SemanticGovernancePolicyServiceSettings semanticGovernancePolicyServiceSettings =
  *     SemanticGovernancePolicyServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
  *     SemanticGovernancePolicyServiceClient.create(semanticGovernancePolicyServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * semanticGovernancePolicyServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -290,11 +294,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SemanticGovernancePolicyServiceSettings semanticGovernancePolicyServiceSettings =
  *     SemanticGovernancePolicyServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
  *     SemanticGovernancePolicyServiceClient.create(semanticGovernancePolicyServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * semanticGovernancePolicyServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -370,6 +377,16 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
   /**
    * Creates a SemanticGovernancePolicy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -377,7 +394,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -399,7 +416,6 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    *     which will become the final component of the SemanticGovernancePolicy's resource name.
    *     <p>This value may be up to 63 characters, and valid characters are `[a-z0-9-]`. The first
    *     character cannot be a number or hyphen. The last character must be a letter or a number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           SemanticGovernancePolicy, CreateSemanticGovernancePolicyOperationMetadata>
@@ -420,6 +436,16 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
   /**
    * Creates a SemanticGovernancePolicy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -427,7 +453,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -449,7 +475,6 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    *     which will become the final component of the SemanticGovernancePolicy's resource name.
    *     <p>This value may be up to 63 characters, and valid characters are `[a-z0-9-]`. The first
    *     character cannot be a number or hyphen. The last character must be a letter or a number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           SemanticGovernancePolicy, CreateSemanticGovernancePolicyOperationMetadata>
@@ -470,6 +495,16 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
   /**
    * Creates a SemanticGovernancePolicy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -477,7 +512,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   CreateSemanticGovernancePolicyRequest request =
@@ -485,6 +520,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    *           .setParent(LocationName.of("[PROJECT]", "[LOCATION]").toString())
    *           .setSemanticGovernancePolicy(SemanticGovernancePolicy.newBuilder().build())
    *           .setSemanticGovernancePolicyId("semanticGovernancePolicyId1855395413")
+   *           .setIgnoreConflicts(true)
    *           .build();
    *   SemanticGovernancePolicy response =
    *       semanticGovernancePolicyServiceClient.createSemanticGovernancePolicyAsync(request).get();
@@ -492,7 +528,6 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           SemanticGovernancePolicy, CreateSemanticGovernancePolicyOperationMetadata>
@@ -502,7 +537,17 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a SemanticGovernancePolicy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createSemanticGovernancePolicyAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SemanticGovernancePolicyServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Creates a SemanticGovernancePolicy.
    *
    * <p>Sample code:
    *
@@ -511,7 +556,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   CreateSemanticGovernancePolicyRequest request =
@@ -519,6 +564,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    *           .setParent(LocationName.of("[PROJECT]", "[LOCATION]").toString())
    *           .setSemanticGovernancePolicy(SemanticGovernancePolicy.newBuilder().build())
    *           .setSemanticGovernancePolicyId("semanticGovernancePolicyId1855395413")
+   *           .setIgnoreConflicts(true)
    *           .build();
    *   OperationFuture<SemanticGovernancePolicy, CreateSemanticGovernancePolicyOperationMetadata>
    *       future =
@@ -540,7 +586,16 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a SemanticGovernancePolicy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createSemanticGovernancePolicyAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SemanticGovernancePolicyServiceSettings}.
+   *
+   * <p>Creates a SemanticGovernancePolicy.
    *
    * <p>Sample code:
    *
@@ -549,7 +604,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   CreateSemanticGovernancePolicyRequest request =
@@ -557,6 +612,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    *           .setParent(LocationName.of("[PROJECT]", "[LOCATION]").toString())
    *           .setSemanticGovernancePolicy(SemanticGovernancePolicy.newBuilder().build())
    *           .setSemanticGovernancePolicyId("semanticGovernancePolicyId1855395413")
+   *           .setIgnoreConflicts(true)
    *           .build();
    *   ApiFuture<Operation> future =
    *       semanticGovernancePolicyServiceClient
@@ -583,7 +639,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   SemanticGovernancePolicyName name =
@@ -618,7 +674,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   String name =
@@ -650,7 +706,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   GetSemanticGovernancePolicyRequest request =
@@ -675,7 +731,14 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a SemanticGovernancePolicy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getSemanticGovernancePolicy(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SemanticGovernancePolicyServiceSettings}.
+   *
+   * <p>Gets a SemanticGovernancePolicy.
    *
    * <p>Sample code:
    *
@@ -684,7 +747,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   GetSemanticGovernancePolicyRequest request =
@@ -719,7 +782,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -756,7 +819,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -791,7 +854,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   ListSemanticGovernancePoliciesRequest request =
@@ -828,7 +891,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   ListSemanticGovernancePoliciesRequest request =
@@ -856,7 +919,14 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists SemanticGovernancePolicies in a given location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSemanticGovernancePolicies(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SemanticGovernancePolicyServiceSettings}.
+   *
+   * <p>Lists SemanticGovernancePolicies in a given location.
    *
    * <p>Sample code:
    *
@@ -865,7 +935,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   ListSemanticGovernancePoliciesRequest request =
@@ -902,6 +972,16 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
   /**
    * Updates a SemanticGovernancePolicy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -909,7 +989,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   SemanticGovernancePolicy semanticGovernancePolicy =
@@ -932,7 +1012,6 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    *     overwritten if it is in the mask. If the mask is not present, then all fields that are
    *     populated in the request message will be overwritten. Set the `update_mask` to `&#42;` to
    *     override all fields.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           SemanticGovernancePolicy, UpdateSemanticGovernancePolicyOperationMetadata>
@@ -950,6 +1029,16 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
   /**
    * Updates a SemanticGovernancePolicy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -957,13 +1046,14 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   UpdateSemanticGovernancePolicyRequest request =
    *       UpdateSemanticGovernancePolicyRequest.newBuilder()
    *           .setSemanticGovernancePolicy(SemanticGovernancePolicy.newBuilder().build())
    *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .setIgnoreConflicts(true)
    *           .build();
    *   SemanticGovernancePolicy response =
    *       semanticGovernancePolicyServiceClient.updateSemanticGovernancePolicyAsync(request).get();
@@ -971,7 +1061,6 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           SemanticGovernancePolicy, UpdateSemanticGovernancePolicyOperationMetadata>
@@ -981,7 +1070,17 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a SemanticGovernancePolicy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateSemanticGovernancePolicyAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SemanticGovernancePolicyServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Updates a SemanticGovernancePolicy.
    *
    * <p>Sample code:
    *
@@ -990,13 +1089,14 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   UpdateSemanticGovernancePolicyRequest request =
    *       UpdateSemanticGovernancePolicyRequest.newBuilder()
    *           .setSemanticGovernancePolicy(SemanticGovernancePolicy.newBuilder().build())
    *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .setIgnoreConflicts(true)
    *           .build();
    *   OperationFuture<SemanticGovernancePolicy, UpdateSemanticGovernancePolicyOperationMetadata>
    *       future =
@@ -1018,7 +1118,16 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a SemanticGovernancePolicy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateSemanticGovernancePolicyAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SemanticGovernancePolicyServiceSettings}.
+   *
+   * <p>Updates a SemanticGovernancePolicy.
    *
    * <p>Sample code:
    *
@@ -1027,13 +1136,14 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   UpdateSemanticGovernancePolicyRequest request =
    *       UpdateSemanticGovernancePolicyRequest.newBuilder()
    *           .setSemanticGovernancePolicy(SemanticGovernancePolicy.newBuilder().build())
    *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .setIgnoreConflicts(true)
    *           .build();
    *   ApiFuture<Operation> future =
    *       semanticGovernancePolicyServiceClient
@@ -1053,6 +1163,16 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
   /**
    * Deletes a SemanticGovernancePolicy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1060,7 +1180,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   SemanticGovernancePolicyName name =
@@ -1072,7 +1192,6 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    *
    * @param name Required. The name of the SemanticGovernancePolicy resource to be deleted. Format:
    *     `projects/{project}/locations/{location}/semanticGovernancePolicies/{semantic_governance_policy}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteSemanticGovernancePolicyOperationMetadata>
       deleteSemanticGovernancePolicyAsync(@Nullable SemanticGovernancePolicyName name) {
@@ -1087,6 +1206,16 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
   /**
    * Deletes a SemanticGovernancePolicy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1094,7 +1223,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   String name =
@@ -1106,7 +1235,6 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    *
    * @param name Required. The name of the SemanticGovernancePolicy resource to be deleted. Format:
    *     `projects/{project}/locations/{location}/semanticGovernancePolicies/{semantic_governance_policy}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteSemanticGovernancePolicyOperationMetadata>
       deleteSemanticGovernancePolicyAsync(String name) {
@@ -1119,6 +1247,16 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
   /**
    * Deletes a SemanticGovernancePolicy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1126,7 +1264,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   DeleteSemanticGovernancePolicyRequest request =
@@ -1142,7 +1280,6 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteSemanticGovernancePolicyOperationMetadata>
       deleteSemanticGovernancePolicyAsync(DeleteSemanticGovernancePolicyRequest request) {
@@ -1151,7 +1288,17 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a SemanticGovernancePolicy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteSemanticGovernancePolicyAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SemanticGovernancePolicyServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Deletes a SemanticGovernancePolicy.
    *
    * <p>Sample code:
    *
@@ -1160,7 +1307,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   DeleteSemanticGovernancePolicyRequest request =
@@ -1190,7 +1337,16 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a SemanticGovernancePolicy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteSemanticGovernancePolicyAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SemanticGovernancePolicyServiceSettings}.
+   *
+   * <p>Deletes a SemanticGovernancePolicy.
    *
    * <p>Sample code:
    *
@@ -1199,7 +1355,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   DeleteSemanticGovernancePolicyRequest request =
@@ -1235,7 +1391,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1270,7 +1426,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1296,7 +1452,14 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SemanticGovernancePolicyServiceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -1305,7 +1468,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1346,7 +1509,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1363,7 +1526,13 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SemanticGovernancePolicyServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -1372,7 +1541,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1400,7 +1569,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -1425,7 +1594,13 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SemanticGovernancePolicyServiceSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -1436,7 +1611,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -1471,7 +1646,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -1495,7 +1670,13 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SemanticGovernancePolicyServiceSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -1505,7 +1686,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -1543,7 +1724,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -1568,8 +1749,15 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SemanticGovernancePolicyServiceSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
@@ -1582,7 +1770,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
    *     SemanticGovernancePolicyServiceClient.create()) {
    *   TestIamPermissionsRequest request =

@@ -107,6 +107,7 @@ public final class StsRequestHandler {
 
     HttpRequest httpRequest =
         httpRequestFactory.buildPostRequest(new GenericUrl(tokenExchangeEndpoint), content);
+    httpRequest.setFollowRedirects(false);
     // Disable automatic logging by HttpRequest from google-http-java-client to prevent leakage
     // of sensitive tokens. Google Http Java Client will log if logging is enabled (default on)
     // and if the log level is set to `CONFIG`. Logging via LoggingUtils

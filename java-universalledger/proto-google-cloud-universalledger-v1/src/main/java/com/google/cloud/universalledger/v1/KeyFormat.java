@@ -67,6 +67,28 @@ public enum KeyFormat implements com.google.protobuf.ProtocolMessageEnum {
    * <code>KEY_FORMAT_PEM_EC_P256_SHA256 = 2;</code>
    */
   KEY_FORMAT_PEM_EC_P256_SHA256(2),
+  /**
+   *
+   *
+   * <pre>
+   * A PEM-encoded ML-DSA-44 signing key intended to meet NIST's level 2
+   * security category for post-quantum cryptography.
+   * </pre>
+   *
+   * <code>KEY_FORMAT_PEM_ML_DSA44 = 5;</code>
+   */
+  KEY_FORMAT_PEM_ML_DSA44(5),
+  /**
+   *
+   *
+   * <pre>
+   * A PEM-encoded ML-DSA-65 signing key intended to meet NIST's level 3
+   * security category for post-quantum cryptography.
+   * </pre>
+   *
+   * <code>KEY_FORMAT_PEM_ML_DSA65 = 6;</code>
+   */
+  KEY_FORMAT_PEM_ML_DSA65(6),
   UNRECOGNIZED(-1),
   ;
 
@@ -117,6 +139,30 @@ public enum KeyFormat implements com.google.protobuf.ProtocolMessageEnum {
    */
   public static final int KEY_FORMAT_PEM_EC_P256_SHA256_VALUE = 2;
 
+  /**
+   *
+   *
+   * <pre>
+   * A PEM-encoded ML-DSA-44 signing key intended to meet NIST's level 2
+   * security category for post-quantum cryptography.
+   * </pre>
+   *
+   * <code>KEY_FORMAT_PEM_ML_DSA44 = 5;</code>
+   */
+  public static final int KEY_FORMAT_PEM_ML_DSA44_VALUE = 5;
+
+  /**
+   *
+   *
+   * <pre>
+   * A PEM-encoded ML-DSA-65 signing key intended to meet NIST's level 3
+   * security category for post-quantum cryptography.
+   * </pre>
+   *
+   * <code>KEY_FORMAT_PEM_ML_DSA65 = 6;</code>
+   */
+  public static final int KEY_FORMAT_PEM_ML_DSA65_VALUE = 6;
+
   public final int getNumber() {
     if (this == UNRECOGNIZED) {
       throw new java.lang.IllegalArgumentException(
@@ -147,6 +193,10 @@ public enum KeyFormat implements com.google.protobuf.ProtocolMessageEnum {
         return KEY_FORMAT_TINK_WIRE_FORMAT;
       case 2:
         return KEY_FORMAT_PEM_EC_P256_SHA256;
+      case 5:
+        return KEY_FORMAT_PEM_ML_DSA44;
+      case 6:
+        return KEY_FORMAT_PEM_ML_DSA65;
       default:
         return null;
     }

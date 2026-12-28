@@ -19,7 +19,6 @@ package com.google.cloud.orgpolicy.v2.samples;
 // [START orgpolicy_v2_generated_OrgPolicy_Create_SetEndpoint_sync]
 import com.google.cloud.orgpolicy.v2.OrgPolicyClient;
 import com.google.cloud.orgpolicy.v2.OrgPolicySettings;
-import com.google.cloud.orgpolicy.v2.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     OrgPolicySettings orgPolicySettings =
         OrgPolicySettings.newBuilder().setEndpoint(myEndpoint).build();
     OrgPolicyClient orgPolicyClient = OrgPolicyClient.create(orgPolicySettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    orgPolicyClient.close();
   }
 }
 // [END orgpolicy_v2_generated_OrgPolicy_Create_SetEndpoint_sync]

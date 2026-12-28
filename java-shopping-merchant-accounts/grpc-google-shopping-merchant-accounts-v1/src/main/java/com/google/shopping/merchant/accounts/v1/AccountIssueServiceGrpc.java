@@ -22,6 +22,10 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
  *
  * <pre>
  * Service to support `AccountIssueService` API.
+ * For more information, see [Account-level issues in Merchant
+ * Center](https://support.google.com/merchants/answer/12153802#account) and
+ * [View account
+ * issues](https://developers.google.com/merchant/api/guides/accounts/view-issues).
  * </pre>
  */
 @io.grpc.stub.annotations.GrpcGenerated
@@ -140,6 +144,10 @@ public final class AccountIssueServiceGrpc {
    *
    * <pre>
    * Service to support `AccountIssueService` API.
+   * For more information, see [Account-level issues in Merchant
+   * Center](https://support.google.com/merchants/answer/12153802#account) and
+   * [View account
+   * issues](https://developers.google.com/merchant/api/guides/accounts/view-issues).
    * </pre>
    */
   public interface AsyncService {
@@ -172,6 +180,10 @@ public final class AccountIssueServiceGrpc {
    *
    * <pre>
    * Service to support `AccountIssueService` API.
+   * For more information, see [Account-level issues in Merchant
+   * Center](https://support.google.com/merchants/answer/12153802#account) and
+   * [View account
+   * issues](https://developers.google.com/merchant/api/guides/accounts/view-issues).
    * </pre>
    */
   public abstract static class AccountIssueServiceImplBase
@@ -188,6 +200,10 @@ public final class AccountIssueServiceGrpc {
    *
    * <pre>
    * Service to support `AccountIssueService` API.
+   * For more information, see [Account-level issues in Merchant
+   * Center](https://support.google.com/merchants/answer/12153802#account) and
+   * [View account
+   * issues](https://developers.google.com/merchant/api/guides/accounts/view-issues).
    * </pre>
    */
   public static final class AccountIssueServiceStub
@@ -232,6 +248,10 @@ public final class AccountIssueServiceGrpc {
    *
    * <pre>
    * Service to support `AccountIssueService` API.
+   * For more information, see [Account-level issues in Merchant
+   * Center](https://support.google.com/merchants/answer/12153802#account) and
+   * [View account
+   * issues](https://developers.google.com/merchant/api/guides/accounts/view-issues).
    * </pre>
    */
   public static final class AccountIssueServiceBlockingV2Stub
@@ -273,6 +293,10 @@ public final class AccountIssueServiceGrpc {
    *
    * <pre>
    * Service to support `AccountIssueService` API.
+   * For more information, see [Account-level issues in Merchant
+   * Center](https://support.google.com/merchants/answer/12153802#account) and
+   * [View account
+   * issues](https://developers.google.com/merchant/api/guides/accounts/view-issues).
    * </pre>
    */
   public static final class AccountIssueServiceBlockingStub
@@ -313,6 +337,10 @@ public final class AccountIssueServiceGrpc {
    *
    * <pre>
    * Service to support `AccountIssueService` API.
+   * For more information, see [Account-level issues in Merchant
+   * Center](https://support.google.com/merchants/answer/12153802#account) and
+   * [View account
+   * issues](https://developers.google.com/merchant/api/guides/accounts/view-issues).
    * </pre>
    */
   public static final class AccountIssueServiceFutureStub

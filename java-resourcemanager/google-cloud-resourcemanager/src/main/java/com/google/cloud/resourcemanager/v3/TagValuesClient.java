@@ -58,7 +58,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
  *   TagValueName name = TagValueName.of("[TAG_VALUE]");
  *   TagValue response = tagValuesClient.getTagValue(name);
@@ -141,7 +141,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createTagValueAsync(CreateTagValueRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createTagValueAsync(TagValue tagValue)
  *      </ul>
@@ -160,7 +160,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateTagValueAsync(UpdateTagValueRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateTagValueAsync(TagValue tagValue, FieldMask updateMask)
  *      </ul>
@@ -179,7 +179,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteTagValueAsync(DeleteTagValueRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteTagValueAsync(TagValueName name)
  *           <li><p> deleteTagValueAsync(String name)
@@ -254,8 +254,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of TagValuesSettings to create().
  * For example:
@@ -267,12 +268,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * TagValuesSettings tagValuesSettings =
  *     TagValuesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * TagValuesClient tagValuesClient = TagValuesClient.create(tagValuesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * tagValuesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -282,10 +286,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * TagValuesSettings tagValuesSettings =
  *     TagValuesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * TagValuesClient tagValuesClient = TagValuesClient.create(tagValuesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * tagValuesClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -296,9 +303,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * TagValuesSettings tagValuesSettings = TagValuesSettings.newHttpJsonBuilder().build();
  * TagValuesClient tagValuesClient = TagValuesClient.create(tagValuesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * tagValuesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -388,7 +397,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   ResourceName parent = FolderName.of("[FOLDER]");
    *   for (TagValue element : tagValuesClient.listTagValues(parent).iterateAll()) {
@@ -419,7 +428,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   String parent = FolderName.of("[FOLDER]").toString();
    *   for (TagValue element : tagValuesClient.listTagValues(parent).iterateAll()) {
@@ -447,7 +456,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   ListTagValuesRequest request =
    *       ListTagValuesRequest.newBuilder()
@@ -479,7 +488,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   ListTagValuesRequest request =
    *       ListTagValuesRequest.newBuilder()
@@ -502,7 +511,14 @@ public class TagValuesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all TagValues for a specific TagKey.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTagValues(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TagValuesSettings}.
+   *
+   * <p>Lists all TagValues for a specific TagKey.
    *
    * <p>Sample code:
    *
@@ -511,7 +527,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   ListTagValuesRequest request =
    *       ListTagValuesRequest.newBuilder()
@@ -550,7 +566,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   TagValueName name = TagValueName.of("[TAG_VALUE]");
    *   TagValue response = tagValuesClient.getTagValue(name);
@@ -578,7 +594,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   String name = TagValueName.of("[TAG_VALUE]").toString();
    *   TagValue response = tagValuesClient.getTagValue(name);
@@ -605,7 +621,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   GetTagValueRequest request =
    *       GetTagValueRequest.newBuilder()
@@ -624,8 +640,14 @@ public class TagValuesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a TagValue. This method will return `PERMISSION_DENIED` if the value does not exist
-   * or the user does not have permission to view it.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTagValue(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TagValuesSettings}.
+   *
+   * <p>Retrieves a TagValue. This method will return `PERMISSION_DENIED` if the value does not
+   * exist or the user does not have permission to view it.
    *
    * <p>Sample code:
    *
@@ -634,7 +656,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   GetTagValueRequest request =
    *       GetTagValueRequest.newBuilder()
@@ -662,7 +684,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   TagValueName name = TagValueName.of("[TAG_VALUE]");
    *   TagValue response = tagValuesClient.getNamespacedTagValue(name);
@@ -696,7 +718,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   String name = TagValueName.of("[TAG_VALUE]").toString();
    *   TagValue response = tagValuesClient.getNamespacedTagValue(name);
@@ -728,7 +750,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   GetNamespacedTagValueRequest request =
    *       GetNamespacedTagValueRequest.newBuilder()
@@ -747,8 +769,15 @@ public class TagValuesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a TagValue by its namespaced name. This method will return `PERMISSION_DENIED` if the
-   * value does not exist or the user does not have permission to view it.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getNamespacedTagValue(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TagValuesSettings}.
+   *
+   * <p>Retrieves a TagValue by its namespaced name. This method will return `PERMISSION_DENIED` if
+   * the value does not exist or the user does not have permission to view it.
    *
    * <p>Sample code:
    *
@@ -757,7 +786,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   GetNamespacedTagValueRequest request =
    *       GetNamespacedTagValueRequest.newBuilder()
@@ -781,6 +810,16 @@ public class TagValuesClient implements BackgroundResource {
    * parameters is sent while the original request is in process the second request will receive an
    * error. A maximum of 1000 TagValues can exist under a TagKey at any given time.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -788,7 +827,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   TagValue tagValue = TagValue.newBuilder().build();
    *   TagValue response = tagValuesClient.createTagValueAsync(tagValue).get();
@@ -797,7 +836,6 @@ public class TagValuesClient implements BackgroundResource {
    *
    * @param tagValue Required. The TagValue to be created. Only fields `short_name`, `description`,
    *     and `parent` are considered during the creation request.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TagValue, CreateTagValueMetadata> createTagValueAsync(
       TagValue tagValue) {
@@ -812,6 +850,16 @@ public class TagValuesClient implements BackgroundResource {
    * parameters is sent while the original request is in process the second request will receive an
    * error. A maximum of 1000 TagValues can exist under a TagKey at any given time.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -819,7 +867,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   CreateTagValueRequest request =
    *       CreateTagValueRequest.newBuilder()
@@ -831,7 +879,6 @@ public class TagValuesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TagValue, CreateTagValueMetadata> createTagValueAsync(
       CreateTagValueRequest request) {
@@ -840,7 +887,16 @@ public class TagValuesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a TagValue as a child of the specified TagKey. If a another request with the same
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createTagValueAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TagValuesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a TagValue as a child of the specified TagKey. If a another request with the same
    * parameters is sent while the original request is in process the second request will receive an
    * error. A maximum of 1000 TagValues can exist under a TagKey at any given time.
    *
@@ -851,7 +907,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   CreateTagValueRequest request =
    *       CreateTagValueRequest.newBuilder()
@@ -872,7 +928,15 @@ public class TagValuesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a TagValue as a child of the specified TagKey. If a another request with the same
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createTagValueAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TagValuesSettings}.
+   *
+   * <p>Creates a TagValue as a child of the specified TagKey. If a another request with the same
    * parameters is sent while the original request is in process the second request will receive an
    * error. A maximum of 1000 TagValues can exist under a TagKey at any given time.
    *
@@ -883,7 +947,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   CreateTagValueRequest request =
    *       CreateTagValueRequest.newBuilder()
@@ -904,6 +968,16 @@ public class TagValuesClient implements BackgroundResource {
   /**
    * Updates the attributes of the TagValue resource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -911,7 +985,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   TagValue tagValue = TagValue.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -923,7 +997,6 @@ public class TagValuesClient implements BackgroundResource {
    *     `etag` fields can be updated by this request. If the `etag` field is nonempty, it must
    *     match the `etag` field of the existing ControlGroup. Otherwise, `ABORTED` will be returned.
    * @param updateMask Optional. Fields to be updated.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TagValue, UpdateTagValueMetadata> updateTagValueAsync(
       TagValue tagValue, FieldMask updateMask) {
@@ -936,6 +1009,16 @@ public class TagValuesClient implements BackgroundResource {
   /**
    * Updates the attributes of the TagValue resource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -943,7 +1026,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   UpdateTagValueRequest request =
    *       UpdateTagValueRequest.newBuilder()
@@ -956,7 +1039,6 @@ public class TagValuesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TagValue, UpdateTagValueMetadata> updateTagValueAsync(
       UpdateTagValueRequest request) {
@@ -965,7 +1047,16 @@ public class TagValuesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the attributes of the TagValue resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateTagValueAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TagValuesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the attributes of the TagValue resource.
    *
    * <p>Sample code:
    *
@@ -974,7 +1065,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   UpdateTagValueRequest request =
    *       UpdateTagValueRequest.newBuilder()
@@ -996,7 +1087,15 @@ public class TagValuesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the attributes of the TagValue resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateTagValueAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TagValuesSettings}.
+   *
+   * <p>Updates the attributes of the TagValue resource.
    *
    * <p>Sample code:
    *
@@ -1005,7 +1104,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   UpdateTagValueRequest request =
    *       UpdateTagValueRequest.newBuilder()
@@ -1027,6 +1126,16 @@ public class TagValuesClient implements BackgroundResource {
   /**
    * Deletes a TagValue. The TagValue cannot have any bindings when it is deleted.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1034,7 +1143,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   TagValueName name = TagValueName.of("[TAG_VALUE]");
    *   TagValue response = tagValuesClient.deleteTagValueAsync(name).get();
@@ -1042,7 +1151,6 @@ public class TagValuesClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Resource name for TagValue to be deleted in the format tagValues/456.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TagValue, DeleteTagValueMetadata> deleteTagValueAsync(
       @Nullable TagValueName name) {
@@ -1055,6 +1163,16 @@ public class TagValuesClient implements BackgroundResource {
   /**
    * Deletes a TagValue. The TagValue cannot have any bindings when it is deleted.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1062,7 +1180,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   String name = TagValueName.of("[TAG_VALUE]").toString();
    *   TagValue response = tagValuesClient.deleteTagValueAsync(name).get();
@@ -1070,7 +1188,6 @@ public class TagValuesClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Resource name for TagValue to be deleted in the format tagValues/456.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TagValue, DeleteTagValueMetadata> deleteTagValueAsync(String name) {
     DeleteTagValueRequest request = DeleteTagValueRequest.newBuilder().setName(name).build();
@@ -1081,6 +1198,16 @@ public class TagValuesClient implements BackgroundResource {
   /**
    * Deletes a TagValue. The TagValue cannot have any bindings when it is deleted.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1088,7 +1215,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   DeleteTagValueRequest request =
    *       DeleteTagValueRequest.newBuilder()
@@ -1101,7 +1228,6 @@ public class TagValuesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TagValue, DeleteTagValueMetadata> deleteTagValueAsync(
       DeleteTagValueRequest request) {
@@ -1110,7 +1236,16 @@ public class TagValuesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a TagValue. The TagValue cannot have any bindings when it is deleted.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteTagValueAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TagValuesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a TagValue. The TagValue cannot have any bindings when it is deleted.
    *
    * <p>Sample code:
    *
@@ -1119,7 +1254,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   DeleteTagValueRequest request =
    *       DeleteTagValueRequest.newBuilder()
@@ -1141,7 +1276,15 @@ public class TagValuesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a TagValue. The TagValue cannot have any bindings when it is deleted.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteTagValueAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TagValuesSettings}.
+   *
+   * <p>Deletes a TagValue. The TagValue cannot have any bindings when it is deleted.
    *
    * <p>Sample code:
    *
@@ -1150,7 +1293,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   DeleteTagValueRequest request =
    *       DeleteTagValueRequest.newBuilder()
@@ -1183,7 +1326,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   ResourceName resource = TagValueName.of("[TAG_VALUE]");
    *   Policy response = tagValuesClient.getIamPolicy(resource);
@@ -1217,7 +1360,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   String resource = FolderName.of("[FOLDER]").toString();
    *   Policy response = tagValuesClient.getIamPolicy(resource);
@@ -1248,7 +1391,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -1268,7 +1411,13 @@ public class TagValuesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a TagValue. The returned policy may be empty if no such
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TagValuesSettings}.
+   *
+   * <p>Gets the access control policy for a TagValue. The returned policy may be empty if no such
    * policy or resource exists. The `resource` field should be the TagValue's resource name. For
    * example: `tagValues/1234`. The caller must have the
    * `cloudresourcemanager.googleapis.com/tagValues.getIamPolicy` permission on the identified
@@ -1281,7 +1430,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -1311,7 +1460,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   ResourceName resource = TagValueName.of("[TAG_VALUE]");
    *   Policy policy = Policy.newBuilder().build();
@@ -1348,7 +1497,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   String resource = FolderName.of("[FOLDER]").toString();
    *   Policy policy = Policy.newBuilder().build();
@@ -1382,7 +1531,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -1403,7 +1552,13 @@ public class TagValuesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on a TagValue, replacing any existing policy. The `resource`
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TagValuesSettings}.
+   *
+   * <p>Sets the access control policy on a TagValue, replacing any existing policy. The `resource`
    * field should be the TagValue's resource name. For example: `tagValues/1234`. The caller must
    * have `resourcemanager.tagValues.setIamPolicy` permission on the identified tagValue.
    *
@@ -1414,7 +1569,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -1446,7 +1601,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   ResourceName resource = TagValueName.of("[TAG_VALUE]");
    *   List<String> permissions = new ArrayList<>();
@@ -1486,7 +1641,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   String resource = FolderName.of("[FOLDER]").toString();
    *   List<String> permissions = new ArrayList<>();
@@ -1526,7 +1681,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -1546,8 +1701,15 @@ public class TagValuesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified TagValue. The `resource` field should be
-   * the TagValue's resource name. For example: `tagValues/1234`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TagValuesSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified TagValue. The `resource` field should
+   * be the TagValue's resource name. For example: `tagValues/1234`.
    *
    * <p>There are no permissions required for making this API call.
    *
@@ -1558,7 +1720,7 @@ public class TagValuesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagValuesClient tagValuesClient = TagValuesClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()

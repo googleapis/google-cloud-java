@@ -245,7 +245,6 @@ public final class ListUsersRequest extends com.google.protobuf.GeneratedMessage
    * * `name`
    * * `role`
    * * `serviceAccount`
-   * * `userId`
    * </pre>
    *
    * <code>string filter = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -290,7 +289,6 @@ public final class ListUsersRequest extends com.google.protobuf.GeneratedMessage
    * * `name`
    * * `role`
    * * `serviceAccount`
-   * * `userId`
    * </pre>
    *
    * <code>string filter = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -1160,7 +1158,6 @@ public final class ListUsersRequest extends com.google.protobuf.GeneratedMessage
      * * `name`
      * * `role`
      * * `serviceAccount`
-     * * `userId`
      * </pre>
      *
      * <code>string filter = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -1204,7 +1201,6 @@ public final class ListUsersRequest extends com.google.protobuf.GeneratedMessage
      * * `name`
      * * `role`
      * * `serviceAccount`
-     * * `userId`
      * </pre>
      *
      * <code>string filter = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -1248,7 +1244,6 @@ public final class ListUsersRequest extends com.google.protobuf.GeneratedMessage
      * * `name`
      * * `role`
      * * `serviceAccount`
-     * * `userId`
      * </pre>
      *
      * <code>string filter = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -1291,7 +1286,6 @@ public final class ListUsersRequest extends com.google.protobuf.GeneratedMessage
      * * `name`
      * * `role`
      * * `serviceAccount`
-     * * `userId`
      * </pre>
      *
      * <code>string filter = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -1330,7 +1324,6 @@ public final class ListUsersRequest extends com.google.protobuf.GeneratedMessage
      * * `name`
      * * `role`
      * * `serviceAccount`
-     * * `userId`
      * </pre>
      *
      * <code>string filter = 4 [(.google.api.field_behavior) = OPTIONAL];</code>

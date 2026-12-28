@@ -24,7 +24,8 @@ package com.google.cloud.storageinsights.v1;
  *
  *
  * <pre>
- * Message for response to listing ReportConfigs
+ * Response message for
+ * [`ListReportConfigs`][google.cloud.storageinsights.v1.StorageInsights.ListReportConfigs]
  * </pre>
  *
  * Protobuf type {@code google.cloud.storageinsights.v1.ListReportConfigsResponse}
@@ -81,7 +82,7 @@ public final class ListReportConfigsResponse extends com.google.protobuf.Generat
    *
    *
    * <pre>
-   * The list of ReportConfig
+   * The list of `ReportConfig`
    * </pre>
    *
    * <code>repeated .google.cloud.storageinsights.v1.ReportConfig report_configs = 1;</code>
@@ -95,7 +96,7 @@ public final class ListReportConfigsResponse extends com.google.protobuf.Generat
    *
    *
    * <pre>
-   * The list of ReportConfig
+   * The list of `ReportConfig`
    * </pre>
    *
    * <code>repeated .google.cloud.storageinsights.v1.ReportConfig report_configs = 1;</code>
@@ -110,7 +111,7 @@ public final class ListReportConfigsResponse extends com.google.protobuf.Generat
    *
    *
    * <pre>
-   * The list of ReportConfig
+   * The list of `ReportConfig`
    * </pre>
    *
    * <code>repeated .google.cloud.storageinsights.v1.ReportConfig report_configs = 1;</code>
@@ -124,7 +125,7 @@ public final class ListReportConfigsResponse extends com.google.protobuf.Generat
    *
    *
    * <pre>
-   * The list of ReportConfig
+   * The list of `ReportConfig`
    * </pre>
    *
    * <code>repeated .google.cloud.storageinsights.v1.ReportConfig report_configs = 1;</code>
@@ -138,7 +139,7 @@ public final class ListReportConfigsResponse extends com.google.protobuf.Generat
    *
    *
    * <pre>
-   * The list of ReportConfig
+   * The list of `ReportConfig`
    * </pre>
    *
    * <code>repeated .google.cloud.storageinsights.v1.ReportConfig report_configs = 1;</code>
@@ -462,7 +463,8 @@ public final class ListReportConfigsResponse extends com.google.protobuf.Generat
    *
    *
    * <pre>
-   * Message for response to listing ReportConfigs
+   * Response message for
+   * [`ListReportConfigs`][google.cloud.storageinsights.v1.StorageInsights.ListReportConfigs]
    * </pre>
    *
    * Protobuf type {@code google.cloud.storageinsights.v1.ListReportConfigsResponse}
@@ -717,7 +719,7 @@ public final class ListReportConfigsResponse extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * The list of ReportConfig
+     * The list of `ReportConfig`
      * </pre>
      *
      * <code>repeated .google.cloud.storageinsights.v1.ReportConfig report_configs = 1;</code>
@@ -734,7 +736,7 @@ public final class ListReportConfigsResponse extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * The list of ReportConfig
+     * The list of `ReportConfig`
      * </pre>
      *
      * <code>repeated .google.cloud.storageinsights.v1.ReportConfig report_configs = 1;</code>
@@ -751,7 +753,7 @@ public final class ListReportConfigsResponse extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * The list of ReportConfig
+     * The list of `ReportConfig`
      * </pre>
      *
      * <code>repeated .google.cloud.storageinsights.v1.ReportConfig report_configs = 1;</code>
@@ -768,7 +770,7 @@ public final class ListReportConfigsResponse extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * The list of ReportConfig
+     * The list of `ReportConfig`
      * </pre>
      *
      * <code>repeated .google.cloud.storageinsights.v1.ReportConfig report_configs = 1;</code>
@@ -792,7 +794,7 @@ public final class ListReportConfigsResponse extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * The list of ReportConfig
+     * The list of `ReportConfig`
      * </pre>
      *
      * <code>repeated .google.cloud.storageinsights.v1.ReportConfig report_configs = 1;</code>
@@ -813,7 +815,7 @@ public final class ListReportConfigsResponse extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * The list of ReportConfig
+     * The list of `ReportConfig`
      * </pre>
      *
      * <code>repeated .google.cloud.storageinsights.v1.ReportConfig report_configs = 1;</code>
@@ -836,7 +838,7 @@ public final class ListReportConfigsResponse extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * The list of ReportConfig
+     * The list of `ReportConfig`
      * </pre>
      *
      * <code>repeated .google.cloud.storageinsights.v1.ReportConfig report_configs = 1;</code>
@@ -860,7 +862,7 @@ public final class ListReportConfigsResponse extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * The list of ReportConfig
+     * The list of `ReportConfig`
      * </pre>
      *
      * <code>repeated .google.cloud.storageinsights.v1.ReportConfig report_configs = 1;</code>
@@ -881,7 +883,7 @@ public final class ListReportConfigsResponse extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * The list of ReportConfig
+     * The list of `ReportConfig`
      * </pre>
      *
      * <code>repeated .google.cloud.storageinsights.v1.ReportConfig report_configs = 1;</code>
@@ -902,7 +904,7 @@ public final class ListReportConfigsResponse extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * The list of ReportConfig
+     * The list of `ReportConfig`
      * </pre>
      *
      * <code>repeated .google.cloud.storageinsights.v1.ReportConfig report_configs = 1;</code>
@@ -923,7 +925,7 @@ public final class ListReportConfigsResponse extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * The list of ReportConfig
+     * The list of `ReportConfig`
      * </pre>
      *
      * <code>repeated .google.cloud.storageinsights.v1.ReportConfig report_configs = 1;</code>
@@ -943,7 +945,7 @@ public final class ListReportConfigsResponse extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * The list of ReportConfig
+     * The list of `ReportConfig`
      * </pre>
      *
      * <code>repeated .google.cloud.storageinsights.v1.ReportConfig report_configs = 1;</code>
@@ -963,7 +965,7 @@ public final class ListReportConfigsResponse extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * The list of ReportConfig
+     * The list of `ReportConfig`
      * </pre>
      *
      * <code>repeated .google.cloud.storageinsights.v1.ReportConfig report_configs = 1;</code>
@@ -977,7 +979,7 @@ public final class ListReportConfigsResponse extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * The list of ReportConfig
+     * The list of `ReportConfig`
      * </pre>
      *
      * <code>repeated .google.cloud.storageinsights.v1.ReportConfig report_configs = 1;</code>
@@ -995,7 +997,7 @@ public final class ListReportConfigsResponse extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * The list of ReportConfig
+     * The list of `ReportConfig`
      * </pre>
      *
      * <code>repeated .google.cloud.storageinsights.v1.ReportConfig report_configs = 1;</code>
@@ -1013,7 +1015,7 @@ public final class ListReportConfigsResponse extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * The list of ReportConfig
+     * The list of `ReportConfig`
      * </pre>
      *
      * <code>repeated .google.cloud.storageinsights.v1.ReportConfig report_configs = 1;</code>
@@ -1027,7 +1029,7 @@ public final class ListReportConfigsResponse extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * The list of ReportConfig
+     * The list of `ReportConfig`
      * </pre>
      *
      * <code>repeated .google.cloud.storageinsights.v1.ReportConfig report_configs = 1;</code>
@@ -1042,7 +1044,7 @@ public final class ListReportConfigsResponse extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * The list of ReportConfig
+     * The list of `ReportConfig`
      * </pre>
      *
      * <code>repeated .google.cloud.storageinsights.v1.ReportConfig report_configs = 1;</code>

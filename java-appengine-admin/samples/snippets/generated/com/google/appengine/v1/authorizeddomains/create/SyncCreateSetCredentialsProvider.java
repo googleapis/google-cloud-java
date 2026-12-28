@@ -20,7 +20,7 @@ package com.google.appengine.v1.samples;
 import com.google.api.gax.core.FixedCredentialsProvider;
 import com.google.appengine.v1.AuthorizedDomainsClient;
 import com.google.appengine.v1.AuthorizedDomainsSettings;
-import com.google.appengine.v1.myCredentials;
+import com.google.auth.oauth2.GoogleCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     AuthorizedDomainsSettings authorizedDomainsSettings =
         AuthorizedDomainsSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     AuthorizedDomainsClient authorizedDomainsClient =
         AuthorizedDomainsClient.create(authorizedDomainsSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    authorizedDomainsClient.close();
   }
 }
 // [END appengine_v1_generated_AuthorizedDomains_Create_SetCredentialsProvider_sync]

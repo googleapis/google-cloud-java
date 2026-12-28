@@ -53,7 +53,6 @@ public final class EntitySignalsMapping extends com.google.protobuf.GeneratedMes
 
   private EntitySignalsMapping() {
     name_ = "";
-    taxonomyCategoryIds_ = emptyLongList();
     taxonomyCategories_ = com.google.protobuf.LazyStringArrayList.emptyList();
   }
 
@@ -70,63 +69,6 @@ public final class EntitySignalsMapping extends com.google.protobuf.GeneratedMes
         .ensureFieldAccessorsInitialized(
             com.google.ads.admanager.v1.EntitySignalsMapping.class,
             com.google.ads.admanager.v1.EntitySignalsMapping.Builder.class);
-  }
-
-  private int bitField0_;
-  private int entityCase_ = 0;
-
-  @SuppressWarnings("serial")
-  private java.lang.Object entity_;
-
-  public enum EntityCase
-      implements
-          com.google.protobuf.Internal.EnumLite,
-          com.google.protobuf.AbstractMessage.InternalOneOfEnum {
-    @java.lang.Deprecated
-    AUDIENCE_SEGMENT_ID(3),
-    @java.lang.Deprecated
-    CONTENT_BUNDLE_ID(4),
-    @java.lang.Deprecated
-    CUSTOM_TARGETING_VALUE_ID(5),
-    ENTITY_NOT_SET(0);
-    private final int value;
-
-    private EntityCase(int value) {
-      this.value = value;
-    }
-
-    /**
-     * @param value The number of the enum to look for.
-     * @return The enum associated with the given number.
-     * @deprecated Use {@link #forNumber(int)} instead.
-     */
-    @java.lang.Deprecated
-    public static EntityCase valueOf(int value) {
-      return forNumber(value);
-    }
-
-    public static EntityCase forNumber(int value) {
-      switch (value) {
-        case 3:
-          return AUDIENCE_SEGMENT_ID;
-        case 4:
-          return CONTENT_BUNDLE_ID;
-        case 5:
-          return CUSTOM_TARGETING_VALUE_ID;
-        case 0:
-          return ENTITY_NOT_SET;
-        default:
-          return null;
-      }
-    }
-
-    public int getNumber() {
-      return this.value;
-    }
-  };
-
-  public EntityCase getEntityCase() {
-    return EntityCase.forNumber(entityCase_);
   }
 
   private int entityNameCase_ = 0;
@@ -180,135 +122,6 @@ public final class EntitySignalsMapping extends com.google.protobuf.GeneratedMes
 
   public EntityNameCase getEntityNameCase() {
     return EntityNameCase.forNumber(entityNameCase_);
-  }
-
-  public static final int AUDIENCE_SEGMENT_ID_FIELD_NUMBER = 3;
-
-  /**
-   *
-   *
-   * <pre>
-   * Deprecated: ID of an AudienceSegment that this mapping belongs to.
-   * </pre>
-   *
-   * <code>int64 audience_segment_id = 3 [deprecated = true];</code>
-   *
-   * @deprecated google.ads.admanager.v1.EntitySignalsMapping.audience_segment_id is deprecated. See
-   *     google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=41
-   * @return Whether the audienceSegmentId field is set.
-   */
-  @java.lang.Override
-  @java.lang.Deprecated
-  public boolean hasAudienceSegmentId() {
-    return entityCase_ == 3;
-  }
-
-  /**
-   *
-   *
-   * <pre>
-   * Deprecated: ID of an AudienceSegment that this mapping belongs to.
-   * </pre>
-   *
-   * <code>int64 audience_segment_id = 3 [deprecated = true];</code>
-   *
-   * @deprecated google.ads.admanager.v1.EntitySignalsMapping.audience_segment_id is deprecated. See
-   *     google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=41
-   * @return The audienceSegmentId.
-   */
-  @java.lang.Override
-  @java.lang.Deprecated
-  public long getAudienceSegmentId() {
-    if (entityCase_ == 3) {
-      return (java.lang.Long) entity_;
-    }
-    return 0L;
-  }
-
-  public static final int CONTENT_BUNDLE_ID_FIELD_NUMBER = 4;
-
-  /**
-   *
-   *
-   * <pre>
-   * Deprecated: ID of a ContentBundle that this mapping belongs to.
-   * </pre>
-   *
-   * <code>int64 content_bundle_id = 4 [deprecated = true];</code>
-   *
-   * @deprecated google.ads.admanager.v1.EntitySignalsMapping.content_bundle_id is deprecated. See
-   *     google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=44
-   * @return Whether the contentBundleId field is set.
-   */
-  @java.lang.Override
-  @java.lang.Deprecated
-  public boolean hasContentBundleId() {
-    return entityCase_ == 4;
-  }
-
-  /**
-   *
-   *
-   * <pre>
-   * Deprecated: ID of a ContentBundle that this mapping belongs to.
-   * </pre>
-   *
-   * <code>int64 content_bundle_id = 4 [deprecated = true];</code>
-   *
-   * @deprecated google.ads.admanager.v1.EntitySignalsMapping.content_bundle_id is deprecated. See
-   *     google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=44
-   * @return The contentBundleId.
-   */
-  @java.lang.Override
-  @java.lang.Deprecated
-  public long getContentBundleId() {
-    if (entityCase_ == 4) {
-      return (java.lang.Long) entity_;
-    }
-    return 0L;
-  }
-
-  public static final int CUSTOM_TARGETING_VALUE_ID_FIELD_NUMBER = 5;
-
-  /**
-   *
-   *
-   * <pre>
-   * Deprecated: ID of a CustomTargetingValue that this mapping belongs to.
-   * </pre>
-   *
-   * <code>int64 custom_targeting_value_id = 5 [deprecated = true];</code>
-   *
-   * @deprecated google.ads.admanager.v1.EntitySignalsMapping.custom_targeting_value_id is
-   *     deprecated. See google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=47
-   * @return Whether the customTargetingValueId field is set.
-   */
-  @java.lang.Override
-  @java.lang.Deprecated
-  public boolean hasCustomTargetingValueId() {
-    return entityCase_ == 5;
-  }
-
-  /**
-   *
-   *
-   * <pre>
-   * Deprecated: ID of a CustomTargetingValue that this mapping belongs to.
-   * </pre>
-   *
-   * <code>int64 custom_targeting_value_id = 5 [deprecated = true];</code>
-   *
-   * @deprecated google.ads.admanager.v1.EntitySignalsMapping.custom_targeting_value_id is
-   *     deprecated. See google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=47
-   * @return The customTargetingValueId.
-   */
-  @java.lang.Override
-  @java.lang.Deprecated
-  public long getCustomTargetingValueId() {
-    if (entityCase_ == 5) {
-      return (java.lang.Long) entity_;
-    }
-    return 0L;
   }
 
   public static final int AUDIENCE_SEGMENT_FIELD_NUMBER = 10;
@@ -614,123 +427,6 @@ public final class EntitySignalsMapping extends com.google.protobuf.GeneratedMes
     }
   }
 
-  public static final int ENTITY_SIGNALS_MAPPING_ID_FIELD_NUMBER = 2;
-  private long entitySignalsMappingId_ = 0L;
-
-  /**
-   *
-   *
-   * <pre>
-   * Output only. Deprecated: `EntitySignalsMapping` ID.
-   * </pre>
-   *
-   * <code>
-   * optional int64 entity_signals_mapping_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.EntitySignalsMapping.entity_signals_mapping_id is
-   *     deprecated. See google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=83
-   * @return Whether the entitySignalsMappingId field is set.
-   */
-  @java.lang.Override
-  @java.lang.Deprecated
-  public boolean hasEntitySignalsMappingId() {
-    return ((bitField0_ & 0x00000001) != 0);
-  }
-
-  /**
-   *
-   *
-   * <pre>
-   * Output only. Deprecated: `EntitySignalsMapping` ID.
-   * </pre>
-   *
-   * <code>
-   * optional int64 entity_signals_mapping_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.EntitySignalsMapping.entity_signals_mapping_id is
-   *     deprecated. See google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=83
-   * @return The entitySignalsMappingId.
-   */
-  @java.lang.Override
-  @java.lang.Deprecated
-  public long getEntitySignalsMappingId() {
-    return entitySignalsMappingId_;
-  }
-
-  public static final int TAXONOMY_CATEGORY_IDS_FIELD_NUMBER = 6;
-
-  @SuppressWarnings("serial")
-  private com.google.protobuf.Internal.LongList taxonomyCategoryIds_ = emptyLongList();
-
-  /**
-   *
-   *
-   * <pre>
-   * Optional. Deprecated: The IDs of the categories that are associated with
-   * the referencing entity.
-   * </pre>
-   *
-   * <code>
-   * repeated int64 taxonomy_category_ids = 6 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.EntitySignalsMapping.taxonomy_category_ids is deprecated.
-   *     See google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=88
-   * @return A list containing the taxonomyCategoryIds.
-   */
-  @java.lang.Override
-  @java.lang.Deprecated
-  public java.util.List<java.lang.Long> getTaxonomyCategoryIdsList() {
-    return taxonomyCategoryIds_;
-  }
-
-  /**
-   *
-   *
-   * <pre>
-   * Optional. Deprecated: The IDs of the categories that are associated with
-   * the referencing entity.
-   * </pre>
-   *
-   * <code>
-   * repeated int64 taxonomy_category_ids = 6 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.EntitySignalsMapping.taxonomy_category_ids is deprecated.
-   *     See google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=88
-   * @return The count of taxonomyCategoryIds.
-   */
-  @java.lang.Deprecated
-  public int getTaxonomyCategoryIdsCount() {
-    return taxonomyCategoryIds_.size();
-  }
-
-  /**
-   *
-   *
-   * <pre>
-   * Optional. Deprecated: The IDs of the categories that are associated with
-   * the referencing entity.
-   * </pre>
-   *
-   * <code>
-   * repeated int64 taxonomy_category_ids = 6 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.EntitySignalsMapping.taxonomy_category_ids is deprecated.
-   *     See google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=88
-   * @param index The index of the element to return.
-   * @return The taxonomyCategoryIds at the given index.
-   */
-  @java.lang.Deprecated
-  public long getTaxonomyCategoryIds(int index) {
-    return taxonomyCategoryIds_.getLong(index);
-  }
-
-  private int taxonomyCategoryIdsMemoizedSerializedSize = -1;
-
   public static final int TAXONOMY_CATEGORIES_FIELD_NUMBER = 13;
 
   @SuppressWarnings("serial")
@@ -833,28 +529,8 @@ public final class EntitySignalsMapping extends com.google.protobuf.GeneratedMes
 
   @java.lang.Override
   public void writeTo(com.google.protobuf.CodedOutputStream output) throws java.io.IOException {
-    getSerializedSize();
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(name_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 1, name_);
-    }
-    if (((bitField0_ & 0x00000001) != 0)) {
-      output.writeInt64(2, entitySignalsMappingId_);
-    }
-    if (entityCase_ == 3) {
-      output.writeInt64(3, (long) ((java.lang.Long) entity_));
-    }
-    if (entityCase_ == 4) {
-      output.writeInt64(4, (long) ((java.lang.Long) entity_));
-    }
-    if (entityCase_ == 5) {
-      output.writeInt64(5, (long) ((java.lang.Long) entity_));
-    }
-    if (getTaxonomyCategoryIdsList().size() > 0) {
-      output.writeUInt32NoTag(50);
-      output.writeUInt32NoTag(taxonomyCategoryIdsMemoizedSerializedSize);
-    }
-    for (int i = 0; i < taxonomyCategoryIds_.size(); i++) {
-      output.writeInt64NoTag(taxonomyCategoryIds_.getLong(i));
     }
     if (entityNameCase_ == 10) {
       com.google.protobuf.GeneratedMessage.writeString(output, 10, entityName_);
@@ -879,38 +555,6 @@ public final class EntitySignalsMapping extends com.google.protobuf.GeneratedMes
     size = 0;
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(name_)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(1, name_);
-    }
-    if (((bitField0_ & 0x00000001) != 0)) {
-      size += com.google.protobuf.CodedOutputStream.computeInt64Size(2, entitySignalsMappingId_);
-    }
-    if (entityCase_ == 3) {
-      size +=
-          com.google.protobuf.CodedOutputStream.computeInt64Size(
-              3, (long) ((java.lang.Long) entity_));
-    }
-    if (entityCase_ == 4) {
-      size +=
-          com.google.protobuf.CodedOutputStream.computeInt64Size(
-              4, (long) ((java.lang.Long) entity_));
-    }
-    if (entityCase_ == 5) {
-      size +=
-          com.google.protobuf.CodedOutputStream.computeInt64Size(
-              5, (long) ((java.lang.Long) entity_));
-    }
-    {
-      int dataSize = 0;
-      for (int i = 0; i < taxonomyCategoryIds_.size(); i++) {
-        dataSize +=
-            com.google.protobuf.CodedOutputStream.computeInt64SizeNoTag(
-                taxonomyCategoryIds_.getLong(i));
-      }
-      size += dataSize;
-      if (!getTaxonomyCategoryIdsList().isEmpty()) {
-        size += 1;
-        size += com.google.protobuf.CodedOutputStream.computeInt32SizeNoTag(dataSize);
-      }
-      taxonomyCategoryIdsMemoizedSerializedSize = dataSize;
     }
     if (entityNameCase_ == 10) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(10, entityName_);
@@ -946,26 +590,7 @@ public final class EntitySignalsMapping extends com.google.protobuf.GeneratedMes
         (com.google.ads.admanager.v1.EntitySignalsMapping) obj;
 
     if (!getName().equals(other.getName())) return false;
-    if (hasEntitySignalsMappingId() != other.hasEntitySignalsMappingId()) return false;
-    if (hasEntitySignalsMappingId()) {
-      if (getEntitySignalsMappingId() != other.getEntitySignalsMappingId()) return false;
-    }
-    if (!getTaxonomyCategoryIdsList().equals(other.getTaxonomyCategoryIdsList())) return false;
     if (!getTaxonomyCategoriesList().equals(other.getTaxonomyCategoriesList())) return false;
-    if (!getEntityCase().equals(other.getEntityCase())) return false;
-    switch (entityCase_) {
-      case 3:
-        if (getAudienceSegmentId() != other.getAudienceSegmentId()) return false;
-        break;
-      case 4:
-        if (getContentBundleId() != other.getContentBundleId()) return false;
-        break;
-      case 5:
-        if (getCustomTargetingValueId() != other.getCustomTargetingValueId()) return false;
-        break;
-      case 0:
-      default:
-    }
     if (!getEntityNameCase().equals(other.getEntityNameCase())) return false;
     switch (entityNameCase_) {
       case 10:
@@ -993,33 +618,9 @@ public final class EntitySignalsMapping extends com.google.protobuf.GeneratedMes
     hash = (19 * hash) + getDescriptor().hashCode();
     hash = (37 * hash) + NAME_FIELD_NUMBER;
     hash = (53 * hash) + getName().hashCode();
-    if (hasEntitySignalsMappingId()) {
-      hash = (37 * hash) + ENTITY_SIGNALS_MAPPING_ID_FIELD_NUMBER;
-      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(getEntitySignalsMappingId());
-    }
-    if (getTaxonomyCategoryIdsCount() > 0) {
-      hash = (37 * hash) + TAXONOMY_CATEGORY_IDS_FIELD_NUMBER;
-      hash = (53 * hash) + getTaxonomyCategoryIdsList().hashCode();
-    }
     if (getTaxonomyCategoriesCount() > 0) {
       hash = (37 * hash) + TAXONOMY_CATEGORIES_FIELD_NUMBER;
       hash = (53 * hash) + getTaxonomyCategoriesList().hashCode();
-    }
-    switch (entityCase_) {
-      case 3:
-        hash = (37 * hash) + AUDIENCE_SEGMENT_ID_FIELD_NUMBER;
-        hash = (53 * hash) + com.google.protobuf.Internal.hashLong(getAudienceSegmentId());
-        break;
-      case 4:
-        hash = (37 * hash) + CONTENT_BUNDLE_ID_FIELD_NUMBER;
-        hash = (53 * hash) + com.google.protobuf.Internal.hashLong(getContentBundleId());
-        break;
-      case 5:
-        hash = (37 * hash) + CUSTOM_TARGETING_VALUE_ID_FIELD_NUMBER;
-        hash = (53 * hash) + com.google.protobuf.Internal.hashLong(getCustomTargetingValueId());
-        break;
-      case 0:
-      default:
     }
     switch (entityNameCase_) {
       case 10:
@@ -1178,11 +779,7 @@ public final class EntitySignalsMapping extends com.google.protobuf.GeneratedMes
       super.clear();
       bitField0_ = 0;
       name_ = "";
-      entitySignalsMappingId_ = 0L;
-      taxonomyCategoryIds_ = emptyLongList();
       taxonomyCategories_ = com.google.protobuf.LazyStringArrayList.emptyList();
-      entityCase_ = 0;
-      entity_ = null;
       entityNameCase_ = 0;
       entityName_ = null;
       return this;
@@ -1222,28 +819,16 @@ public final class EntitySignalsMapping extends com.google.protobuf.GeneratedMes
 
     private void buildPartial0(com.google.ads.admanager.v1.EntitySignalsMapping result) {
       int from_bitField0_ = bitField0_;
-      if (((from_bitField0_ & 0x00000040) != 0)) {
+      if (((from_bitField0_ & 0x00000008) != 0)) {
         result.name_ = name_;
       }
-      int to_bitField0_ = 0;
-      if (((from_bitField0_ & 0x00000080) != 0)) {
-        result.entitySignalsMappingId_ = entitySignalsMappingId_;
-        to_bitField0_ |= 0x00000001;
-      }
-      if (((from_bitField0_ & 0x00000100) != 0)) {
-        taxonomyCategoryIds_.makeImmutable();
-        result.taxonomyCategoryIds_ = taxonomyCategoryIds_;
-      }
-      if (((from_bitField0_ & 0x00000200) != 0)) {
+      if (((from_bitField0_ & 0x00000010) != 0)) {
         taxonomyCategories_.makeImmutable();
         result.taxonomyCategories_ = taxonomyCategories_;
       }
-      result.bitField0_ |= to_bitField0_;
     }
 
     private void buildPartialOneofs(com.google.ads.admanager.v1.EntitySignalsMapping result) {
-      result.entityCase_ = entityCase_;
-      result.entity_ = this.entity_;
       result.entityNameCase_ = entityNameCase_;
       result.entityName_ = this.entityName_;
     }
@@ -1263,53 +848,18 @@ public final class EntitySignalsMapping extends com.google.protobuf.GeneratedMes
         return this;
       if (!other.getName().isEmpty()) {
         name_ = other.name_;
-        bitField0_ |= 0x00000040;
-        onChanged();
-      }
-      if (other.hasEntitySignalsMappingId()) {
-        setEntitySignalsMappingId(other.getEntitySignalsMappingId());
-      }
-      if (!other.taxonomyCategoryIds_.isEmpty()) {
-        if (taxonomyCategoryIds_.isEmpty()) {
-          taxonomyCategoryIds_ = other.taxonomyCategoryIds_;
-          taxonomyCategoryIds_.makeImmutable();
-          bitField0_ |= 0x00000100;
-        } else {
-          ensureTaxonomyCategoryIdsIsMutable();
-          taxonomyCategoryIds_.addAll(other.taxonomyCategoryIds_);
-        }
+        bitField0_ |= 0x00000008;
         onChanged();
       }
       if (!other.taxonomyCategories_.isEmpty()) {
         if (taxonomyCategories_.isEmpty()) {
           taxonomyCategories_ = other.taxonomyCategories_;
-          bitField0_ |= 0x00000200;
+          bitField0_ |= 0x00000010;
         } else {
           ensureTaxonomyCategoriesIsMutable();
           taxonomyCategories_.addAll(other.taxonomyCategories_);
         }
         onChanged();
-      }
-      switch (other.getEntityCase()) {
-        case AUDIENCE_SEGMENT_ID:
-          {
-            setAudienceSegmentId(other.getAudienceSegmentId());
-            break;
-          }
-        case CONTENT_BUNDLE_ID:
-          {
-            setContentBundleId(other.getContentBundleId());
-            break;
-          }
-        case CUSTOM_TARGETING_VALUE_ID:
-          {
-            setCustomTargetingValueId(other.getCustomTargetingValueId());
-            break;
-          }
-        case ENTITY_NOT_SET:
-          {
-            break;
-          }
       }
       switch (other.getEntityNameCase()) {
         case AUDIENCE_SEGMENT:
@@ -1367,51 +917,9 @@ public final class EntitySignalsMapping extends com.google.protobuf.GeneratedMes
             case 10:
               {
                 name_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000040;
+                bitField0_ |= 0x00000008;
                 break;
               } // case 10
-            case 16:
-              {
-                entitySignalsMappingId_ = input.readInt64();
-                bitField0_ |= 0x00000080;
-                break;
-              } // case 16
-            case 24:
-              {
-                entity_ = input.readInt64();
-                entityCase_ = 3;
-                break;
-              } // case 24
-            case 32:
-              {
-                entity_ = input.readInt64();
-                entityCase_ = 4;
-                break;
-              } // case 32
-            case 40:
-              {
-                entity_ = input.readInt64();
-                entityCase_ = 5;
-                break;
-              } // case 40
-            case 48:
-              {
-                long v = input.readInt64();
-                ensureTaxonomyCategoryIdsIsMutable();
-                taxonomyCategoryIds_.addLong(v);
-                break;
-              } // case 48
-            case 50:
-              {
-                int length = input.readRawVarint32();
-                int limit = input.pushLimit(length);
-                ensureTaxonomyCategoryIdsIsMutable();
-                while (input.getBytesUntilLimit() > 0) {
-                  taxonomyCategoryIds_.addLong(input.readInt64());
-                }
-                input.popLimit(limit);
-                break;
-              } // case 50
             case 82:
               {
                 java.lang.String s = input.readStringRequireUtf8();
@@ -1457,20 +965,6 @@ public final class EntitySignalsMapping extends com.google.protobuf.GeneratedMes
       return this;
     }
 
-    private int entityCase_ = 0;
-    private java.lang.Object entity_;
-
-    public EntityCase getEntityCase() {
-      return EntityCase.forNumber(entityCase_);
-    }
-
-    public Builder clearEntity() {
-      entityCase_ = 0;
-      entity_ = null;
-      onChanged();
-      return this;
-    }
-
     private int entityNameCase_ = 0;
     private java.lang.Object entityName_;
 
@@ -1486,261 +980,6 @@ public final class EntitySignalsMapping extends com.google.protobuf.GeneratedMes
     }
 
     private int bitField0_;
-
-    /**
-     *
-     *
-     * <pre>
-     * Deprecated: ID of an AudienceSegment that this mapping belongs to.
-     * </pre>
-     *
-     * <code>int64 audience_segment_id = 3 [deprecated = true];</code>
-     *
-     * @deprecated google.ads.admanager.v1.EntitySignalsMapping.audience_segment_id is deprecated.
-     *     See google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=41
-     * @return Whether the audienceSegmentId field is set.
-     */
-    @java.lang.Deprecated
-    public boolean hasAudienceSegmentId() {
-      return entityCase_ == 3;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Deprecated: ID of an AudienceSegment that this mapping belongs to.
-     * </pre>
-     *
-     * <code>int64 audience_segment_id = 3 [deprecated = true];</code>
-     *
-     * @deprecated google.ads.admanager.v1.EntitySignalsMapping.audience_segment_id is deprecated.
-     *     See google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=41
-     * @return The audienceSegmentId.
-     */
-    @java.lang.Deprecated
-    public long getAudienceSegmentId() {
-      if (entityCase_ == 3) {
-        return (java.lang.Long) entity_;
-      }
-      return 0L;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Deprecated: ID of an AudienceSegment that this mapping belongs to.
-     * </pre>
-     *
-     * <code>int64 audience_segment_id = 3 [deprecated = true];</code>
-     *
-     * @deprecated google.ads.admanager.v1.EntitySignalsMapping.audience_segment_id is deprecated.
-     *     See google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=41
-     * @param value The audienceSegmentId to set.
-     * @return This builder for chaining.
-     */
-    @java.lang.Deprecated
-    public Builder setAudienceSegmentId(long value) {
-
-      entityCase_ = 3;
-      entity_ = value;
-      onChanged();
-      return this;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Deprecated: ID of an AudienceSegment that this mapping belongs to.
-     * </pre>
-     *
-     * <code>int64 audience_segment_id = 3 [deprecated = true];</code>
-     *
-     * @deprecated google.ads.admanager.v1.EntitySignalsMapping.audience_segment_id is deprecated.
-     *     See google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=41
-     * @return This builder for chaining.
-     */
-    @java.lang.Deprecated
-    public Builder clearAudienceSegmentId() {
-      if (entityCase_ == 3) {
-        entityCase_ = 0;
-        entity_ = null;
-        onChanged();
-      }
-      return this;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Deprecated: ID of a ContentBundle that this mapping belongs to.
-     * </pre>
-     *
-     * <code>int64 content_bundle_id = 4 [deprecated = true];</code>
-     *
-     * @deprecated google.ads.admanager.v1.EntitySignalsMapping.content_bundle_id is deprecated. See
-     *     google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=44
-     * @return Whether the contentBundleId field is set.
-     */
-    @java.lang.Deprecated
-    public boolean hasContentBundleId() {
-      return entityCase_ == 4;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Deprecated: ID of a ContentBundle that this mapping belongs to.
-     * </pre>
-     *
-     * <code>int64 content_bundle_id = 4 [deprecated = true];</code>
-     *
-     * @deprecated google.ads.admanager.v1.EntitySignalsMapping.content_bundle_id is deprecated. See
-     *     google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=44
-     * @return The contentBundleId.
-     */
-    @java.lang.Deprecated
-    public long getContentBundleId() {
-      if (entityCase_ == 4) {
-        return (java.lang.Long) entity_;
-      }
-      return 0L;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Deprecated: ID of a ContentBundle that this mapping belongs to.
-     * </pre>
-     *
-     * <code>int64 content_bundle_id = 4 [deprecated = true];</code>
-     *
-     * @deprecated google.ads.admanager.v1.EntitySignalsMapping.content_bundle_id is deprecated. See
-     *     google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=44
-     * @param value The contentBundleId to set.
-     * @return This builder for chaining.
-     */
-    @java.lang.Deprecated
-    public Builder setContentBundleId(long value) {
-
-      entityCase_ = 4;
-      entity_ = value;
-      onChanged();
-      return this;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Deprecated: ID of a ContentBundle that this mapping belongs to.
-     * </pre>
-     *
-     * <code>int64 content_bundle_id = 4 [deprecated = true];</code>
-     *
-     * @deprecated google.ads.admanager.v1.EntitySignalsMapping.content_bundle_id is deprecated. See
-     *     google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=44
-     * @return This builder for chaining.
-     */
-    @java.lang.Deprecated
-    public Builder clearContentBundleId() {
-      if (entityCase_ == 4) {
-        entityCase_ = 0;
-        entity_ = null;
-        onChanged();
-      }
-      return this;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Deprecated: ID of a CustomTargetingValue that this mapping belongs to.
-     * </pre>
-     *
-     * <code>int64 custom_targeting_value_id = 5 [deprecated = true];</code>
-     *
-     * @deprecated google.ads.admanager.v1.EntitySignalsMapping.custom_targeting_value_id is
-     *     deprecated. See google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=47
-     * @return Whether the customTargetingValueId field is set.
-     */
-    @java.lang.Deprecated
-    public boolean hasCustomTargetingValueId() {
-      return entityCase_ == 5;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Deprecated: ID of a CustomTargetingValue that this mapping belongs to.
-     * </pre>
-     *
-     * <code>int64 custom_targeting_value_id = 5 [deprecated = true];</code>
-     *
-     * @deprecated google.ads.admanager.v1.EntitySignalsMapping.custom_targeting_value_id is
-     *     deprecated. See google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=47
-     * @return The customTargetingValueId.
-     */
-    @java.lang.Deprecated
-    public long getCustomTargetingValueId() {
-      if (entityCase_ == 5) {
-        return (java.lang.Long) entity_;
-      }
-      return 0L;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Deprecated: ID of a CustomTargetingValue that this mapping belongs to.
-     * </pre>
-     *
-     * <code>int64 custom_targeting_value_id = 5 [deprecated = true];</code>
-     *
-     * @deprecated google.ads.admanager.v1.EntitySignalsMapping.custom_targeting_value_id is
-     *     deprecated. See google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=47
-     * @param value The customTargetingValueId to set.
-     * @return This builder for chaining.
-     */
-    @java.lang.Deprecated
-    public Builder setCustomTargetingValueId(long value) {
-
-      entityCase_ = 5;
-      entity_ = value;
-      onChanged();
-      return this;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Deprecated: ID of a CustomTargetingValue that this mapping belongs to.
-     * </pre>
-     *
-     * <code>int64 custom_targeting_value_id = 5 [deprecated = true];</code>
-     *
-     * @deprecated google.ads.admanager.v1.EntitySignalsMapping.custom_targeting_value_id is
-     *     deprecated. See google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=47
-     * @return This builder for chaining.
-     */
-    @java.lang.Deprecated
-    public Builder clearCustomTargetingValueId() {
-      if (entityCase_ == 5) {
-        entityCase_ = 0;
-        entity_ = null;
-        onChanged();
-      }
-      return this;
-    }
 
     /**
      *
@@ -2284,7 +1523,7 @@ public final class EntitySignalsMapping extends com.google.protobuf.GeneratedMes
         throw new NullPointerException();
       }
       name_ = value;
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000008;
       onChanged();
       return this;
     }
@@ -2304,7 +1543,7 @@ public final class EntitySignalsMapping extends com.google.protobuf.GeneratedMes
      */
     public Builder clearName() {
       name_ = getDefaultInstance().getName();
-      bitField0_ = (bitField0_ & ~0x00000040);
+      bitField0_ = (bitField0_ & ~0x00000008);
       onChanged();
       return this;
     }
@@ -2329,278 +1568,7 @@ public final class EntitySignalsMapping extends com.google.protobuf.GeneratedMes
       }
       checkByteStringIsUtf8(value);
       name_ = value;
-      bitField0_ |= 0x00000040;
-      onChanged();
-      return this;
-    }
-
-    private long entitySignalsMappingId_;
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: `EntitySignalsMapping` ID.
-     * </pre>
-     *
-     * <code>
-     * optional int64 entity_signals_mapping_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.EntitySignalsMapping.entity_signals_mapping_id is
-     *     deprecated. See google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=83
-     * @return Whether the entitySignalsMappingId field is set.
-     */
-    @java.lang.Override
-    @java.lang.Deprecated
-    public boolean hasEntitySignalsMappingId() {
-      return ((bitField0_ & 0x00000080) != 0);
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: `EntitySignalsMapping` ID.
-     * </pre>
-     *
-     * <code>
-     * optional int64 entity_signals_mapping_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.EntitySignalsMapping.entity_signals_mapping_id is
-     *     deprecated. See google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=83
-     * @return The entitySignalsMappingId.
-     */
-    @java.lang.Override
-    @java.lang.Deprecated
-    public long getEntitySignalsMappingId() {
-      return entitySignalsMappingId_;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: `EntitySignalsMapping` ID.
-     * </pre>
-     *
-     * <code>
-     * optional int64 entity_signals_mapping_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.EntitySignalsMapping.entity_signals_mapping_id is
-     *     deprecated. See google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=83
-     * @param value The entitySignalsMappingId to set.
-     * @return This builder for chaining.
-     */
-    @java.lang.Deprecated
-    public Builder setEntitySignalsMappingId(long value) {
-
-      entitySignalsMappingId_ = value;
-      bitField0_ |= 0x00000080;
-      onChanged();
-      return this;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: `EntitySignalsMapping` ID.
-     * </pre>
-     *
-     * <code>
-     * optional int64 entity_signals_mapping_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.EntitySignalsMapping.entity_signals_mapping_id is
-     *     deprecated. See google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=83
-     * @return This builder for chaining.
-     */
-    @java.lang.Deprecated
-    public Builder clearEntitySignalsMappingId() {
-      bitField0_ = (bitField0_ & ~0x00000080);
-      entitySignalsMappingId_ = 0L;
-      onChanged();
-      return this;
-    }
-
-    private com.google.protobuf.Internal.LongList taxonomyCategoryIds_ = emptyLongList();
-
-    private void ensureTaxonomyCategoryIdsIsMutable() {
-      if (!taxonomyCategoryIds_.isModifiable()) {
-        taxonomyCategoryIds_ = makeMutableCopy(taxonomyCategoryIds_);
-      }
-      bitField0_ |= 0x00000100;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Optional. Deprecated: The IDs of the categories that are associated with
-     * the referencing entity.
-     * </pre>
-     *
-     * <code>
-     * repeated int64 taxonomy_category_ids = 6 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.EntitySignalsMapping.taxonomy_category_ids is deprecated.
-     *     See google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=88
-     * @return A list containing the taxonomyCategoryIds.
-     */
-    @java.lang.Deprecated
-    public java.util.List<java.lang.Long> getTaxonomyCategoryIdsList() {
-      taxonomyCategoryIds_.makeImmutable();
-      return taxonomyCategoryIds_;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Optional. Deprecated: The IDs of the categories that are associated with
-     * the referencing entity.
-     * </pre>
-     *
-     * <code>
-     * repeated int64 taxonomy_category_ids = 6 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.EntitySignalsMapping.taxonomy_category_ids is deprecated.
-     *     See google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=88
-     * @return The count of taxonomyCategoryIds.
-     */
-    @java.lang.Deprecated
-    public int getTaxonomyCategoryIdsCount() {
-      return taxonomyCategoryIds_.size();
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Optional. Deprecated: The IDs of the categories that are associated with
-     * the referencing entity.
-     * </pre>
-     *
-     * <code>
-     * repeated int64 taxonomy_category_ids = 6 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.EntitySignalsMapping.taxonomy_category_ids is deprecated.
-     *     See google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=88
-     * @param index The index of the element to return.
-     * @return The taxonomyCategoryIds at the given index.
-     */
-    @java.lang.Deprecated
-    public long getTaxonomyCategoryIds(int index) {
-      return taxonomyCategoryIds_.getLong(index);
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Optional. Deprecated: The IDs of the categories that are associated with
-     * the referencing entity.
-     * </pre>
-     *
-     * <code>
-     * repeated int64 taxonomy_category_ids = 6 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.EntitySignalsMapping.taxonomy_category_ids is deprecated.
-     *     See google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=88
-     * @param index The index to set the value at.
-     * @param value The taxonomyCategoryIds to set.
-     * @return This builder for chaining.
-     */
-    @java.lang.Deprecated
-    public Builder setTaxonomyCategoryIds(int index, long value) {
-
-      ensureTaxonomyCategoryIdsIsMutable();
-      taxonomyCategoryIds_.setLong(index, value);
-      bitField0_ |= 0x00000100;
-      onChanged();
-      return this;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Optional. Deprecated: The IDs of the categories that are associated with
-     * the referencing entity.
-     * </pre>
-     *
-     * <code>
-     * repeated int64 taxonomy_category_ids = 6 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.EntitySignalsMapping.taxonomy_category_ids is deprecated.
-     *     See google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=88
-     * @param value The taxonomyCategoryIds to add.
-     * @return This builder for chaining.
-     */
-    @java.lang.Deprecated
-    public Builder addTaxonomyCategoryIds(long value) {
-
-      ensureTaxonomyCategoryIdsIsMutable();
-      taxonomyCategoryIds_.addLong(value);
-      bitField0_ |= 0x00000100;
-      onChanged();
-      return this;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Optional. Deprecated: The IDs of the categories that are associated with
-     * the referencing entity.
-     * </pre>
-     *
-     * <code>
-     * repeated int64 taxonomy_category_ids = 6 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.EntitySignalsMapping.taxonomy_category_ids is deprecated.
-     *     See google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=88
-     * @param values The taxonomyCategoryIds to add.
-     * @return This builder for chaining.
-     */
-    @java.lang.Deprecated
-    public Builder addAllTaxonomyCategoryIds(java.lang.Iterable<? extends java.lang.Long> values) {
-      ensureTaxonomyCategoryIdsIsMutable();
-      com.google.protobuf.AbstractMessageLite.Builder.addAll(values, taxonomyCategoryIds_);
-      bitField0_ |= 0x00000100;
-      onChanged();
-      return this;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Optional. Deprecated: The IDs of the categories that are associated with
-     * the referencing entity.
-     * </pre>
-     *
-     * <code>
-     * repeated int64 taxonomy_category_ids = 6 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.EntitySignalsMapping.taxonomy_category_ids is deprecated.
-     *     See google/ads/admanager/v1/entity_signals_mapping_messages.proto;l=88
-     * @return This builder for chaining.
-     */
-    @java.lang.Deprecated
-    public Builder clearTaxonomyCategoryIds() {
-      taxonomyCategoryIds_ = emptyLongList();
-      bitField0_ = (bitField0_ & ~0x00000100);
+      bitField0_ |= 0x00000008;
       onChanged();
       return this;
     }
@@ -2612,7 +1580,7 @@ public final class EntitySignalsMapping extends com.google.protobuf.GeneratedMes
       if (!taxonomyCategories_.isModifiable()) {
         taxonomyCategories_ = new com.google.protobuf.LazyStringArrayList(taxonomyCategories_);
       }
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000010;
     }
 
     /**
@@ -2722,7 +1690,7 @@ public final class EntitySignalsMapping extends com.google.protobuf.GeneratedMes
       }
       ensureTaxonomyCategoriesIsMutable();
       taxonomyCategories_.set(index, value);
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000010;
       onChanged();
       return this;
     }
@@ -2750,7 +1718,7 @@ public final class EntitySignalsMapping extends com.google.protobuf.GeneratedMes
       }
       ensureTaxonomyCategoriesIsMutable();
       taxonomyCategories_.add(value);
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000010;
       onChanged();
       return this;
     }
@@ -2775,7 +1743,7 @@ public final class EntitySignalsMapping extends com.google.protobuf.GeneratedMes
     public Builder addAllTaxonomyCategories(java.lang.Iterable<java.lang.String> values) {
       ensureTaxonomyCategoriesIsMutable();
       com.google.protobuf.AbstractMessageLite.Builder.addAll(values, taxonomyCategories_);
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000010;
       onChanged();
       return this;
     }
@@ -2798,7 +1766,7 @@ public final class EntitySignalsMapping extends com.google.protobuf.GeneratedMes
      */
     public Builder clearTaxonomyCategories() {
       taxonomyCategories_ = com.google.protobuf.LazyStringArrayList.emptyList();
-      bitField0_ = (bitField0_ & ~0x00000200);
+      bitField0_ = (bitField0_ & ~0x00000010);
       ;
       onChanged();
       return this;
@@ -2828,7 +1796,7 @@ public final class EntitySignalsMapping extends com.google.protobuf.GeneratedMes
       checkByteStringIsUtf8(value);
       ensureTaxonomyCategoriesIsMutable();
       taxonomyCategories_.add(value);
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000010;
       onChanged();
       return this;
     }

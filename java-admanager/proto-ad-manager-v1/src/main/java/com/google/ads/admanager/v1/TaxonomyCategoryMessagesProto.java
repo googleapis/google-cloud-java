@@ -56,32 +56,35 @@ public final class TaxonomyCategoryMessagesProto extends com.google.protobuf.Gen
       "\n"
           + "8google/ads/admanager/v1/taxonomy_category_messages.proto\022\027google.ads.admanager"
           + ".v1\0320google/ads/admanager/v1/taxonomy_ty"
-          + "pe_enum.proto\032\037google/api/field_behavior.proto\032\031google/api/resource.proto\"\360\004\n"
+          + "pe_enum.proto\032\037google/api/field_behavior.proto\032\031google/api/resource.proto\"\202\006\n"
           + "\020TaxonomyCategory\022\022\n"
-          + "\004name\030\001 \001(\tB\004\342A\001\010\022)\n"
-          + "\024taxonomy_category_id\030\002"
-          + " \001(\003B\006\030\001\342A\001\003H\000\210\001\001\022\037\n"
-          + "\014display_name\030\003 \001(\tB\004\342A\001\003H\001\210\001\001\022 \n\r"
-          + "grouping_only\030\005 \001(\010B\004\342A\001\003H\002\210\001\001\022.\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\022\037\n"
+          + "\014display_name\030\003 \001(\tB\004\342A\001\003H\000\210\001\001\022 \n\r"
+          + "grouping_only\030\005 \001(\010B\004\342A\001\003H\001\210\001\001\0220\n"
           + "\033parent_taxonomy_category_id\030\006"
-          + " \001(\003B\004\342A\001\003H\003\210\001\001\022X\n\r"
-          + "taxonomy_type\030\t \001(\01626.google.ads.admanager.v"
-          + "1.TaxonomyTypeEnum.TaxonomyTypeB\004\342A\001\003H\004\210\001\001\022\034\n"
-          + "\016ancestor_names\030\007 \003(\tB\004\342A\001\003\022,\n"
-          + "\036ancestor_taxonomy_category_ids\030\010"
-          + " \003(\003B\004\342A\001\003:\225\001\352A\221\001\n"
-          + ")admanager.googleapis.com/TaxonomyCategory\022>networks/{network_code}/taxono"
-          + "myCategories/{taxonomy_category}*\022taxonomyCategories2\020taxonomyCategoryB\027\n"
-          + "\025_taxonomy_category_idB\017\n\r"
+          + " \001(\003B\006\030\001\342A\001\003H\002\210\001\001\022Y\n"
+          + "\030parent_taxonomy_category\030\n"
+          + " \001(\tB2\342A\001\003\372A+\n"
+          + ")admanager.googleapis.com/TaxonomyCategoryH\003\210\001\001\022X\n\r"
+          + "taxonomy_type\030\t \001(\01626.google.ads.a"
+          + "dmanager.v1.TaxonomyTypeEnum.TaxonomyTypeB\004\342A\001\003H\004\210\001\001\022\034\n"
+          + "\016ancestor_names\030\007 \003(\tB\004\342A\001\003\022.\n"
+          + "\036ancestor_taxonomy_category_ids\030\010 \003(\003B\006\030\001\342A\001\003\022X\n"
+          + "\034ancestor_taxonomy_categories\030\013 \003(\tB2\342A\001\003\372A+\n"
+          + ")admanager.googleapis.com/TaxonomyCategory:\225\001\352A\221\001\n"
+          + ")admanager.googleapis.com/TaxonomyCategory\022>networks"
+          + "/{network_code}/taxonomyCategories/{taxo"
+          + "nomy_category}*\022taxonomyCategories2\020taxonomyCategoryB\017\n\r"
           + "_display_nameB\020\n"
           + "\016_grouping_onlyB\036\n"
-          + "\034_parent_taxonomy_category_idB\020\n"
+          + "\034_parent_taxonomy_category_idB\033\n"
+          + "\031_parent_taxonomy_categoryB\020\n"
           + "\016_taxonomy_typeB\321\001\n"
-          + "\033com.google.ads.admanager.v1B\035TaxonomyCategoryMessagesPr"
-          + "otoP\001Z@google.golang.org/genproto/google"
-          + "apis/ads/admanager/v1;admanager\252\002\027Google"
-          + ".Ads.AdManager.V1\312\002\027Google\\Ads\\AdManager"
-          + "\\V1\352\002\032Google::Ads::AdManager::V1b\006proto3"
+          + "\033com.google.ads.admanager.v1B\035TaxonomyCategoryMessagesProtoP\001Z@google."
+          + "golang.org/genproto/googleapis/ads/adman"
+          + "ager/v1;admanager\252\002\027Google.Ads.AdManager"
+          + ".V1\312\002\027Google\\Ads\\AdManager\\V1\352\002\032Google::"
+          + "Ads::AdManager::V1b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -98,13 +101,14 @@ public final class TaxonomyCategoryMessagesProto extends com.google.protobuf.Gen
             internal_static_google_ads_admanager_v1_TaxonomyCategory_descriptor,
             new java.lang.String[] {
               "Name",
-              "TaxonomyCategoryId",
               "DisplayName",
               "GroupingOnly",
               "ParentTaxonomyCategoryId",
+              "ParentTaxonomyCategory",
               "TaxonomyType",
               "AncestorNames",
               "AncestorTaxonomyCategoryIds",
+              "AncestorTaxonomyCategories",
             });
     descriptor.resolveAllFeaturesImmutable();
     com.google.ads.admanager.v1.TaxonomyTypeEnumProto.getDescriptor();
@@ -114,6 +118,7 @@ public final class TaxonomyCategoryMessagesProto extends com.google.protobuf.Gen
         com.google.protobuf.ExtensionRegistry.newInstance();
     registry.add(com.google.api.FieldBehaviorProto.fieldBehavior);
     registry.add(com.google.api.ResourceProto.resource);
+    registry.add(com.google.api.ResourceProto.resourceReference);
     com.google.protobuf.Descriptors.FileDescriptor.internalUpdateFileDescriptor(
         descriptor, registry);
   }

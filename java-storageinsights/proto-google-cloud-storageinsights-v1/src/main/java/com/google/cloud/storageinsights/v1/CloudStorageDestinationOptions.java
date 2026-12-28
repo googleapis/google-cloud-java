@@ -24,8 +24,7 @@ package com.google.cloud.storageinsights.v1;
  *
  *
  * <pre>
- * Options to store reports in storage systems.
- * Next ID: 3
+ * Options to store inventory reports in Cloud Storage.
  * </pre>
  *
  * Protobuf type {@code google.cloud.storageinsights.v1.CloudStorageDestinationOptions}
@@ -81,10 +80,10 @@ public final class CloudStorageDestinationOptions extends com.google.protobuf.Ge
    *
    *
    * <pre>
-   * Destination bucket.
+   * Optional. The destination bucket for the inventory reports.
    * </pre>
    *
-   * <code>string bucket = 1;</code>
+   * <code>string bucket = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return The bucket.
    */
@@ -105,10 +104,10 @@ public final class CloudStorageDestinationOptions extends com.google.protobuf.Ge
    *
    *
    * <pre>
-   * Destination bucket.
+   * Optional. The destination bucket for the inventory reports.
    * </pre>
    *
-   * <code>string bucket = 1;</code>
+   * <code>string bucket = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return The bytes for bucket.
    */
@@ -134,11 +133,11 @@ public final class CloudStorageDestinationOptions extends com.google.protobuf.Ge
    *
    *
    * <pre>
-   * Destination path is the path in the bucket where the report should be
-   * generated.
+   * Optional. The destination path within the bucket where the inventory
+   * reports are stored.
    * </pre>
    *
-   * <code>string destination_path = 2;</code>
+   * <code>string destination_path = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return The destinationPath.
    */
@@ -159,11 +158,11 @@ public final class CloudStorageDestinationOptions extends com.google.protobuf.Ge
    *
    *
    * <pre>
-   * Destination path is the path in the bucket where the report should be
-   * generated.
+   * Optional. The destination path within the bucket where the inventory
+   * reports are stored.
    * </pre>
    *
-   * <code>string destination_path = 2;</code>
+   * <code>string destination_path = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return The bytes for destinationPath.
    */
@@ -355,8 +354,7 @@ public final class CloudStorageDestinationOptions extends com.google.protobuf.Ge
    *
    *
    * <pre>
-   * Options to store reports in storage systems.
-   * Next ID: 3
+   * Options to store inventory reports in Cloud Storage.
    * </pre>
    *
    * Protobuf type {@code google.cloud.storageinsights.v1.CloudStorageDestinationOptions}
@@ -530,10 +528,10 @@ public final class CloudStorageDestinationOptions extends com.google.protobuf.Ge
      *
      *
      * <pre>
-     * Destination bucket.
+     * Optional. The destination bucket for the inventory reports.
      * </pre>
      *
-     * <code>string bucket = 1;</code>
+     * <code>string bucket = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return The bucket.
      */
@@ -553,10 +551,10 @@ public final class CloudStorageDestinationOptions extends com.google.protobuf.Ge
      *
      *
      * <pre>
-     * Destination bucket.
+     * Optional. The destination bucket for the inventory reports.
      * </pre>
      *
-     * <code>string bucket = 1;</code>
+     * <code>string bucket = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return The bytes for bucket.
      */
@@ -576,10 +574,10 @@ public final class CloudStorageDestinationOptions extends com.google.protobuf.Ge
      *
      *
      * <pre>
-     * Destination bucket.
+     * Optional. The destination bucket for the inventory reports.
      * </pre>
      *
-     * <code>string bucket = 1;</code>
+     * <code>string bucket = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @param value The bucket to set.
      * @return This builder for chaining.
@@ -598,10 +596,10 @@ public final class CloudStorageDestinationOptions extends com.google.protobuf.Ge
      *
      *
      * <pre>
-     * Destination bucket.
+     * Optional. The destination bucket for the inventory reports.
      * </pre>
      *
-     * <code>string bucket = 1;</code>
+     * <code>string bucket = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return This builder for chaining.
      */
@@ -616,10 +614,10 @@ public final class CloudStorageDestinationOptions extends com.google.protobuf.Ge
      *
      *
      * <pre>
-     * Destination bucket.
+     * Optional. The destination bucket for the inventory reports.
      * </pre>
      *
-     * <code>string bucket = 1;</code>
+     * <code>string bucket = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @param value The bytes for bucket to set.
      * @return This builder for chaining.
@@ -641,11 +639,11 @@ public final class CloudStorageDestinationOptions extends com.google.protobuf.Ge
      *
      *
      * <pre>
-     * Destination path is the path in the bucket where the report should be
-     * generated.
+     * Optional. The destination path within the bucket where the inventory
+     * reports are stored.
      * </pre>
      *
-     * <code>string destination_path = 2;</code>
+     * <code>string destination_path = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return The destinationPath.
      */
@@ -665,11 +663,11 @@ public final class CloudStorageDestinationOptions extends com.google.protobuf.Ge
      *
      *
      * <pre>
-     * Destination path is the path in the bucket where the report should be
-     * generated.
+     * Optional. The destination path within the bucket where the inventory
+     * reports are stored.
      * </pre>
      *
-     * <code>string destination_path = 2;</code>
+     * <code>string destination_path = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return The bytes for destinationPath.
      */
@@ -689,11 +687,11 @@ public final class CloudStorageDestinationOptions extends com.google.protobuf.Ge
      *
      *
      * <pre>
-     * Destination path is the path in the bucket where the report should be
-     * generated.
+     * Optional. The destination path within the bucket where the inventory
+     * reports are stored.
      * </pre>
      *
-     * <code>string destination_path = 2;</code>
+     * <code>string destination_path = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @param value The destinationPath to set.
      * @return This builder for chaining.
@@ -712,11 +710,11 @@ public final class CloudStorageDestinationOptions extends com.google.protobuf.Ge
      *
      *
      * <pre>
-     * Destination path is the path in the bucket where the report should be
-     * generated.
+     * Optional. The destination path within the bucket where the inventory
+     * reports are stored.
      * </pre>
      *
-     * <code>string destination_path = 2;</code>
+     * <code>string destination_path = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return This builder for chaining.
      */
@@ -731,11 +729,11 @@ public final class CloudStorageDestinationOptions extends com.google.protobuf.Ge
      *
      *
      * <pre>
-     * Destination path is the path in the bucket where the report should be
-     * generated.
+     * Optional. The destination path within the bucket where the inventory
+     * reports are stored.
      * </pre>
      *
-     * <code>string destination_path = 2;</code>
+     * <code>string destination_path = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @param value The bytes for destinationPath to set.
      * @return This builder for chaining.

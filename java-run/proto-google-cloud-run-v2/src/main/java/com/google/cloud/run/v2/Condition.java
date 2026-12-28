@@ -1930,14 +1930,14 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * type is used to communicate the status of the reconciliation process.
-   * See also:
+   * Output only. type is used to communicate the status of the reconciliation
+   * process. See also:
    * https://github.com/knative/serving/blob/main/docs/spec/errors.md#error-conditions-and-reporting
    * Types common to all resources include:
    * * "Ready": True when the Resource is ready.
    * </pre>
    *
-   * <code>string type = 1;</code>
+   * <code>string type = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
    *
    * @return The type.
    */
@@ -1958,14 +1958,14 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * type is used to communicate the status of the reconciliation process.
-   * See also:
+   * Output only. type is used to communicate the status of the reconciliation
+   * process. See also:
    * https://github.com/knative/serving/blob/main/docs/spec/errors.md#error-conditions-and-reporting
    * Types common to all resources include:
    * * "Ready": True when the Resource is ready.
    * </pre>
    *
-   * <code>string type = 1;</code>
+   * <code>string type = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
    *
    * @return The bytes for type.
    */
@@ -1989,10 +1989,12 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * State of the condition.
+   * Output only. State of the condition.
    * </pre>
    *
-   * <code>.google.cloud.run.v2.Condition.State state = 2;</code>
+   * <code>
+   * .google.cloud.run.v2.Condition.State state = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
    *
    * @return The enum numeric value on the wire for state.
    */
@@ -2005,10 +2007,12 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * State of the condition.
+   * Output only. State of the condition.
    * </pre>
    *
-   * <code>.google.cloud.run.v2.Condition.State state = 2;</code>
+   * <code>
+   * .google.cloud.run.v2.Condition.State state = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
    *
    * @return The state.
    */
@@ -2028,10 +2032,11 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Human readable message indicating details about the current status.
+   * Output only. Human readable message indicating details about the current
+   * status.
    * </pre>
    *
-   * <code>string message = 3;</code>
+   * <code>string message = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
    *
    * @return The message.
    */
@@ -2052,10 +2057,11 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Human readable message indicating details about the current status.
+   * Output only. Human readable message indicating details about the current
+   * status.
    * </pre>
    *
-   * <code>string message = 3;</code>
+   * <code>string message = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
    *
    * @return The bytes for message.
    */
@@ -2079,10 +2085,13 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Last time the condition transitioned from one status to another.
+   * Output only. Last time the condition transitioned from one status to
+   * another.
    * </pre>
    *
-   * <code>.google.protobuf.Timestamp last_transition_time = 4;</code>
+   * <code>
+   * .google.protobuf.Timestamp last_transition_time = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
    *
    * @return Whether the lastTransitionTime field is set.
    */
@@ -2095,10 +2104,13 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Last time the condition transitioned from one status to another.
+   * Output only. Last time the condition transitioned from one status to
+   * another.
    * </pre>
    *
-   * <code>.google.protobuf.Timestamp last_transition_time = 4;</code>
+   * <code>
+   * .google.protobuf.Timestamp last_transition_time = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
    *
    * @return The lastTransitionTime.
    */
@@ -2113,10 +2125,13 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Last time the condition transitioned from one status to another.
+   * Output only. Last time the condition transitioned from one status to
+   * another.
    * </pre>
    *
-   * <code>.google.protobuf.Timestamp last_transition_time = 4;</code>
+   * <code>
+   * .google.protobuf.Timestamp last_transition_time = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
    */
   @java.lang.Override
   public com.google.protobuf.TimestampOrBuilder getLastTransitionTimeOrBuilder() {
@@ -2132,10 +2147,13 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * How to interpret failures of this condition, one of Error, Warning, Info
+   * Output only. How to interpret failures of this condition, one of Error,
+   * Warning, Info
    * </pre>
    *
-   * <code>.google.cloud.run.v2.Condition.Severity severity = 5;</code>
+   * <code>
+   * .google.cloud.run.v2.Condition.Severity severity = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
    *
    * @return The enum numeric value on the wire for severity.
    */
@@ -2148,10 +2166,13 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * How to interpret failures of this condition, one of Error, Warning, Info
+   * Output only. How to interpret failures of this condition, one of Error,
+   * Warning, Info
    * </pre>
    *
-   * <code>.google.cloud.run.v2.Condition.Severity severity = 5;</code>
+   * <code>
+   * .google.cloud.run.v2.Condition.Severity severity = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
    *
    * @return The severity.
    */
@@ -2980,14 +3001,14 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * type is used to communicate the status of the reconciliation process.
-     * See also:
+     * Output only. type is used to communicate the status of the reconciliation
+     * process. See also:
      * https://github.com/knative/serving/blob/main/docs/spec/errors.md#error-conditions-and-reporting
      * Types common to all resources include:
      * * "Ready": True when the Resource is ready.
      * </pre>
      *
-     * <code>string type = 1;</code>
+     * <code>string type = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      *
      * @return The type.
      */
@@ -3007,14 +3028,14 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * type is used to communicate the status of the reconciliation process.
-     * See also:
+     * Output only. type is used to communicate the status of the reconciliation
+     * process. See also:
      * https://github.com/knative/serving/blob/main/docs/spec/errors.md#error-conditions-and-reporting
      * Types common to all resources include:
      * * "Ready": True when the Resource is ready.
      * </pre>
      *
-     * <code>string type = 1;</code>
+     * <code>string type = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      *
      * @return The bytes for type.
      */
@@ -3034,14 +3055,14 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * type is used to communicate the status of the reconciliation process.
-     * See also:
+     * Output only. type is used to communicate the status of the reconciliation
+     * process. See also:
      * https://github.com/knative/serving/blob/main/docs/spec/errors.md#error-conditions-and-reporting
      * Types common to all resources include:
      * * "Ready": True when the Resource is ready.
      * </pre>
      *
-     * <code>string type = 1;</code>
+     * <code>string type = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      *
      * @param value The type to set.
      * @return This builder for chaining.
@@ -3060,14 +3081,14 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * type is used to communicate the status of the reconciliation process.
-     * See also:
+     * Output only. type is used to communicate the status of the reconciliation
+     * process. See also:
      * https://github.com/knative/serving/blob/main/docs/spec/errors.md#error-conditions-and-reporting
      * Types common to all resources include:
      * * "Ready": True when the Resource is ready.
      * </pre>
      *
-     * <code>string type = 1;</code>
+     * <code>string type = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      *
      * @return This builder for chaining.
      */
@@ -3082,14 +3103,14 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * type is used to communicate the status of the reconciliation process.
-     * See also:
+     * Output only. type is used to communicate the status of the reconciliation
+     * process. See also:
      * https://github.com/knative/serving/blob/main/docs/spec/errors.md#error-conditions-and-reporting
      * Types common to all resources include:
      * * "Ready": True when the Resource is ready.
      * </pre>
      *
-     * <code>string type = 1;</code>
+     * <code>string type = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      *
      * @param value The bytes for type to set.
      * @return This builder for chaining.
@@ -3111,10 +3132,12 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * State of the condition.
+     * Output only. State of the condition.
      * </pre>
      *
-     * <code>.google.cloud.run.v2.Condition.State state = 2;</code>
+     * <code>
+     * .google.cloud.run.v2.Condition.State state = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      *
      * @return The enum numeric value on the wire for state.
      */
@@ -3127,10 +3150,12 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * State of the condition.
+     * Output only. State of the condition.
      * </pre>
      *
-     * <code>.google.cloud.run.v2.Condition.State state = 2;</code>
+     * <code>
+     * .google.cloud.run.v2.Condition.State state = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      *
      * @param value The enum numeric value on the wire for state to set.
      * @return This builder for chaining.
@@ -3146,10 +3171,12 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * State of the condition.
+     * Output only. State of the condition.
      * </pre>
      *
-     * <code>.google.cloud.run.v2.Condition.State state = 2;</code>
+     * <code>
+     * .google.cloud.run.v2.Condition.State state = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      *
      * @return The state.
      */
@@ -3164,10 +3191,12 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * State of the condition.
+     * Output only. State of the condition.
      * </pre>
      *
-     * <code>.google.cloud.run.v2.Condition.State state = 2;</code>
+     * <code>
+     * .google.cloud.run.v2.Condition.State state = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      *
      * @param value The state to set.
      * @return This builder for chaining.
@@ -3186,10 +3215,12 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * State of the condition.
+     * Output only. State of the condition.
      * </pre>
      *
-     * <code>.google.cloud.run.v2.Condition.State state = 2;</code>
+     * <code>
+     * .google.cloud.run.v2.Condition.State state = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      *
      * @return This builder for chaining.
      */
@@ -3206,10 +3237,11 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Human readable message indicating details about the current status.
+     * Output only. Human readable message indicating details about the current
+     * status.
      * </pre>
      *
-     * <code>string message = 3;</code>
+     * <code>string message = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      *
      * @return The message.
      */
@@ -3229,10 +3261,11 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Human readable message indicating details about the current status.
+     * Output only. Human readable message indicating details about the current
+     * status.
      * </pre>
      *
-     * <code>string message = 3;</code>
+     * <code>string message = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      *
      * @return The bytes for message.
      */
@@ -3252,10 +3285,11 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Human readable message indicating details about the current status.
+     * Output only. Human readable message indicating details about the current
+     * status.
      * </pre>
      *
-     * <code>string message = 3;</code>
+     * <code>string message = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      *
      * @param value The message to set.
      * @return This builder for chaining.
@@ -3274,10 +3308,11 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Human readable message indicating details about the current status.
+     * Output only. Human readable message indicating details about the current
+     * status.
      * </pre>
      *
-     * <code>string message = 3;</code>
+     * <code>string message = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      *
      * @return This builder for chaining.
      */
@@ -3292,10 +3327,11 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Human readable message indicating details about the current status.
+     * Output only. Human readable message indicating details about the current
+     * status.
      * </pre>
      *
-     * <code>string message = 3;</code>
+     * <code>string message = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      *
      * @param value The bytes for message to set.
      * @return This builder for chaining.
@@ -3322,10 +3358,13 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Last time the condition transitioned from one status to another.
+     * Output only. Last time the condition transitioned from one status to
+     * another.
      * </pre>
      *
-     * <code>.google.protobuf.Timestamp last_transition_time = 4;</code>
+     * <code>
+     * .google.protobuf.Timestamp last_transition_time = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      *
      * @return Whether the lastTransitionTime field is set.
      */
@@ -3337,10 +3376,13 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Last time the condition transitioned from one status to another.
+     * Output only. Last time the condition transitioned from one status to
+     * another.
      * </pre>
      *
-     * <code>.google.protobuf.Timestamp last_transition_time = 4;</code>
+     * <code>
+     * .google.protobuf.Timestamp last_transition_time = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      *
      * @return The lastTransitionTime.
      */
@@ -3358,10 +3400,13 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Last time the condition transitioned from one status to another.
+     * Output only. Last time the condition transitioned from one status to
+     * another.
      * </pre>
      *
-     * <code>.google.protobuf.Timestamp last_transition_time = 4;</code>
+     * <code>
+     * .google.protobuf.Timestamp last_transition_time = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public Builder setLastTransitionTime(com.google.protobuf.Timestamp value) {
       if (lastTransitionTimeBuilder_ == null) {
@@ -3381,10 +3426,13 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Last time the condition transitioned from one status to another.
+     * Output only. Last time the condition transitioned from one status to
+     * another.
      * </pre>
      *
-     * <code>.google.protobuf.Timestamp last_transition_time = 4;</code>
+     * <code>
+     * .google.protobuf.Timestamp last_transition_time = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public Builder setLastTransitionTime(com.google.protobuf.Timestamp.Builder builderForValue) {
       if (lastTransitionTimeBuilder_ == null) {
@@ -3401,10 +3449,13 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Last time the condition transitioned from one status to another.
+     * Output only. Last time the condition transitioned from one status to
+     * another.
      * </pre>
      *
-     * <code>.google.protobuf.Timestamp last_transition_time = 4;</code>
+     * <code>
+     * .google.protobuf.Timestamp last_transition_time = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public Builder mergeLastTransitionTime(com.google.protobuf.Timestamp value) {
       if (lastTransitionTimeBuilder_ == null) {
@@ -3429,10 +3480,13 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Last time the condition transitioned from one status to another.
+     * Output only. Last time the condition transitioned from one status to
+     * another.
      * </pre>
      *
-     * <code>.google.protobuf.Timestamp last_transition_time = 4;</code>
+     * <code>
+     * .google.protobuf.Timestamp last_transition_time = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public Builder clearLastTransitionTime() {
       bitField0_ = (bitField0_ & ~0x00000008);
@@ -3449,10 +3503,13 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Last time the condition transitioned from one status to another.
+     * Output only. Last time the condition transitioned from one status to
+     * another.
      * </pre>
      *
-     * <code>.google.protobuf.Timestamp last_transition_time = 4;</code>
+     * <code>
+     * .google.protobuf.Timestamp last_transition_time = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public com.google.protobuf.Timestamp.Builder getLastTransitionTimeBuilder() {
       bitField0_ |= 0x00000008;
@@ -3464,10 +3521,13 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Last time the condition transitioned from one status to another.
+     * Output only. Last time the condition transitioned from one status to
+     * another.
      * </pre>
      *
-     * <code>.google.protobuf.Timestamp last_transition_time = 4;</code>
+     * <code>
+     * .google.protobuf.Timestamp last_transition_time = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     public com.google.protobuf.TimestampOrBuilder getLastTransitionTimeOrBuilder() {
       if (lastTransitionTimeBuilder_ != null) {
@@ -3483,10 +3543,13 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Last time the condition transitioned from one status to another.
+     * Output only. Last time the condition transitioned from one status to
+     * another.
      * </pre>
      *
-     * <code>.google.protobuf.Timestamp last_transition_time = 4;</code>
+     * <code>
+     * .google.protobuf.Timestamp last_transition_time = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      */
     private com.google.protobuf.SingleFieldBuilder<
             com.google.protobuf.Timestamp,
@@ -3511,10 +3574,13 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * How to interpret failures of this condition, one of Error, Warning, Info
+     * Output only. How to interpret failures of this condition, one of Error,
+     * Warning, Info
      * </pre>
      *
-     * <code>.google.cloud.run.v2.Condition.Severity severity = 5;</code>
+     * <code>
+     * .google.cloud.run.v2.Condition.Severity severity = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      *
      * @return The enum numeric value on the wire for severity.
      */
@@ -3527,10 +3593,13 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * How to interpret failures of this condition, one of Error, Warning, Info
+     * Output only. How to interpret failures of this condition, one of Error,
+     * Warning, Info
      * </pre>
      *
-     * <code>.google.cloud.run.v2.Condition.Severity severity = 5;</code>
+     * <code>
+     * .google.cloud.run.v2.Condition.Severity severity = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      *
      * @param value The enum numeric value on the wire for severity to set.
      * @return This builder for chaining.
@@ -3546,10 +3615,13 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * How to interpret failures of this condition, one of Error, Warning, Info
+     * Output only. How to interpret failures of this condition, one of Error,
+     * Warning, Info
      * </pre>
      *
-     * <code>.google.cloud.run.v2.Condition.Severity severity = 5;</code>
+     * <code>
+     * .google.cloud.run.v2.Condition.Severity severity = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      *
      * @return The severity.
      */
@@ -3564,10 +3636,13 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * How to interpret failures of this condition, one of Error, Warning, Info
+     * Output only. How to interpret failures of this condition, one of Error,
+     * Warning, Info
      * </pre>
      *
-     * <code>.google.cloud.run.v2.Condition.Severity severity = 5;</code>
+     * <code>
+     * .google.cloud.run.v2.Condition.Severity severity = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      *
      * @param value The severity to set.
      * @return This builder for chaining.
@@ -3586,10 +3661,13 @@ public final class Condition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * How to interpret failures of this condition, one of Error, Warning, Info
+     * Output only. How to interpret failures of this condition, one of Error,
+     * Warning, Info
      * </pre>
      *
-     * <code>.google.cloud.run.v2.Condition.Severity severity = 5;</code>
+     * <code>
+     * .google.cloud.run.v2.Condition.Severity severity = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
      *
      * @return This builder for chaining.
      */

@@ -123,4 +123,17 @@ public interface BatchResumeLineItemsRequestOrBuilder
    * @return The bytes of the names at the given index.
    */
   com.google.protobuf.ByteString getNamesBytes(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Whether to allow overbooking when resuming line items.
+   * </pre>
+   *
+   * <code>bool allow_overbook = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return The allowOverbook.
+   */
+  boolean getAllowOverbook();
 }

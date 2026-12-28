@@ -18,9 +18,9 @@ package com.google.cloud.workflows.executions.v1beta.samples;
 
 // [START workflowexecutions_v1beta_generated_Executions_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.workflows.executions.v1beta.ExecutionsClient;
 import com.google.cloud.workflows.executions.v1beta.ExecutionsSettings;
-import com.google.cloud.workflows.executions.v1beta.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,12 +33,15 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     ExecutionsSettings executionsSettings =
         ExecutionsSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     ExecutionsClient executionsClient = ExecutionsClient.create(executionsSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    executionsClient.close();
   }
 }
 // [END workflowexecutions_v1beta_generated_Executions_Create_SetCredentialsProvider_sync]

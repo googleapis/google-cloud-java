@@ -18,9 +18,9 @@ package com.google.chat.v1.samples;
 
 // [START chat_v1_generated_ChatService_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.chat.v1.ChatServiceClient;
 import com.google.chat.v1.ChatServiceSettings;
-import com.google.chat.v1.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,12 +33,15 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     ChatServiceSettings chatServiceSettings =
         ChatServiceSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     ChatServiceClient chatServiceClient = ChatServiceClient.create(chatServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    chatServiceClient.close();
   }
 }
 // [END chat_v1_generated_ChatService_Create_SetCredentialsProvider_sync]

@@ -131,51 +131,6 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
     }
   }
 
-  public static final int PRIVATE_AUCTION_ID_FIELD_NUMBER = 2;
-  private long privateAuctionId_ = 0L;
-
-  /**
-   *
-   *
-   * <pre>
-   * Output only. Deprecated: `PrivateAuction` ID.
-   * </pre>
-   *
-   * <code>
-   * optional int64 private_auction_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.PrivateAuction.private_auction_id is deprecated. See
-   *     google/ads/admanager/v1/private_auction_messages.proto;l=45
-   * @return Whether the privateAuctionId field is set.
-   */
-  @java.lang.Override
-  @java.lang.Deprecated
-  public boolean hasPrivateAuctionId() {
-    return ((bitField0_ & 0x00000001) != 0);
-  }
-
-  /**
-   *
-   *
-   * <pre>
-   * Output only. Deprecated: `PrivateAuction` ID.
-   * </pre>
-   *
-   * <code>
-   * optional int64 private_auction_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.PrivateAuction.private_auction_id is deprecated. See
-   *     google/ads/admanager/v1/private_auction_messages.proto;l=45
-   * @return The privateAuctionId.
-   */
-  @java.lang.Override
-  @java.lang.Deprecated
-  public long getPrivateAuctionId() {
-    return privateAuctionId_;
-  }
-
   public static final int DISPLAY_NAME_FIELD_NUMBER = 3;
 
   @SuppressWarnings("serial")
@@ -195,7 +150,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasDisplayName() {
-    return ((bitField0_ & 0x00000002) != 0);
+    return ((bitField0_ & 0x00000001) != 0);
   }
 
   /**
@@ -267,7 +222,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasDescription() {
-    return ((bitField0_ & 0x00000004) != 0);
+    return ((bitField0_ & 0x00000002) != 0);
   }
 
   /**
@@ -416,7 +371,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasArchived() {
-    return ((bitField0_ & 0x00000008) != 0);
+    return ((bitField0_ & 0x00000004) != 0);
   }
 
   /**
@@ -453,7 +408,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasCreateTime() {
-    return ((bitField0_ & 0x00000010) != 0);
+    return ((bitField0_ & 0x00000008) != 0);
   }
 
   /**
@@ -508,7 +463,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasUpdateTime() {
-    return ((bitField0_ & 0x00000020) != 0);
+    return ((bitField0_ & 0x00000010) != 0);
   }
 
   /**
@@ -563,21 +518,18 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
       com.google.protobuf.GeneratedMessage.writeString(output, 1, name_);
     }
     if (((bitField0_ & 0x00000001) != 0)) {
-      output.writeInt64(2, privateAuctionId_);
-    }
-    if (((bitField0_ & 0x00000002) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 3, displayName_);
     }
-    if (((bitField0_ & 0x00000004) != 0)) {
+    if (((bitField0_ & 0x00000002) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 4, description_);
     }
-    if (((bitField0_ & 0x00000008) != 0)) {
+    if (((bitField0_ & 0x00000004) != 0)) {
       output.writeBool(6, archived_);
     }
-    if (((bitField0_ & 0x00000010) != 0)) {
+    if (((bitField0_ & 0x00000008) != 0)) {
       output.writeMessage(7, getCreateTime());
     }
-    if (((bitField0_ & 0x00000020) != 0)) {
+    if (((bitField0_ & 0x00000010) != 0)) {
       output.writeMessage(8, getUpdateTime());
     }
     for (int i = 0; i < sellerContactUsers_.size(); i++) {
@@ -596,21 +548,18 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
       size += com.google.protobuf.GeneratedMessage.computeStringSize(1, name_);
     }
     if (((bitField0_ & 0x00000001) != 0)) {
-      size += com.google.protobuf.CodedOutputStream.computeInt64Size(2, privateAuctionId_);
-    }
-    if (((bitField0_ & 0x00000002) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(3, displayName_);
     }
-    if (((bitField0_ & 0x00000004) != 0)) {
+    if (((bitField0_ & 0x00000002) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(4, description_);
     }
-    if (((bitField0_ & 0x00000008) != 0)) {
+    if (((bitField0_ & 0x00000004) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeBoolSize(6, archived_);
     }
-    if (((bitField0_ & 0x00000010) != 0)) {
+    if (((bitField0_ & 0x00000008) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(7, getCreateTime());
     }
-    if (((bitField0_ & 0x00000020) != 0)) {
+    if (((bitField0_ & 0x00000010) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(8, getUpdateTime());
     }
     {
@@ -638,10 +587,6 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
         (com.google.ads.admanager.v1.PrivateAuction) obj;
 
     if (!getName().equals(other.getName())) return false;
-    if (hasPrivateAuctionId() != other.hasPrivateAuctionId()) return false;
-    if (hasPrivateAuctionId()) {
-      if (getPrivateAuctionId() != other.getPrivateAuctionId()) return false;
-    }
     if (hasDisplayName() != other.hasDisplayName()) return false;
     if (hasDisplayName()) {
       if (!getDisplayName().equals(other.getDisplayName())) return false;
@@ -676,10 +621,6 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
     hash = (19 * hash) + getDescriptor().hashCode();
     hash = (37 * hash) + NAME_FIELD_NUMBER;
     hash = (53 * hash) + getName().hashCode();
-    if (hasPrivateAuctionId()) {
-      hash = (37 * hash) + PRIVATE_AUCTION_ID_FIELD_NUMBER;
-      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(getPrivateAuctionId());
-    }
     if (hasDisplayName()) {
       hash = (37 * hash) + DISPLAY_NAME_FIELD_NUMBER;
       hash = (53 * hash) + getDisplayName().hashCode();
@@ -855,7 +796,6 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
       super.clear();
       bitField0_ = 0;
       name_ = "";
-      privateAuctionId_ = 0L;
       displayName_ = "";
       description_ = "";
       sellerContactUsers_ = com.google.protobuf.LazyStringArrayList.emptyList();
@@ -911,32 +851,28 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
       }
       int to_bitField0_ = 0;
       if (((from_bitField0_ & 0x00000002) != 0)) {
-        result.privateAuctionId_ = privateAuctionId_;
+        result.displayName_ = displayName_;
         to_bitField0_ |= 0x00000001;
       }
       if (((from_bitField0_ & 0x00000004) != 0)) {
-        result.displayName_ = displayName_;
+        result.description_ = description_;
         to_bitField0_ |= 0x00000002;
       }
       if (((from_bitField0_ & 0x00000008) != 0)) {
-        result.description_ = description_;
-        to_bitField0_ |= 0x00000004;
-      }
-      if (((from_bitField0_ & 0x00000010) != 0)) {
         sellerContactUsers_.makeImmutable();
         result.sellerContactUsers_ = sellerContactUsers_;
       }
-      if (((from_bitField0_ & 0x00000020) != 0)) {
+      if (((from_bitField0_ & 0x00000010) != 0)) {
         result.archived_ = archived_;
+        to_bitField0_ |= 0x00000004;
+      }
+      if (((from_bitField0_ & 0x00000020) != 0)) {
+        result.createTime_ = createTimeBuilder_ == null ? createTime_ : createTimeBuilder_.build();
         to_bitField0_ |= 0x00000008;
       }
       if (((from_bitField0_ & 0x00000040) != 0)) {
-        result.createTime_ = createTimeBuilder_ == null ? createTime_ : createTimeBuilder_.build();
-        to_bitField0_ |= 0x00000010;
-      }
-      if (((from_bitField0_ & 0x00000080) != 0)) {
         result.updateTime_ = updateTimeBuilder_ == null ? updateTime_ : updateTimeBuilder_.build();
-        to_bitField0_ |= 0x00000020;
+        to_bitField0_ |= 0x00000010;
       }
       result.bitField0_ |= to_bitField0_;
     }
@@ -958,23 +894,20 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
         bitField0_ |= 0x00000001;
         onChanged();
       }
-      if (other.hasPrivateAuctionId()) {
-        setPrivateAuctionId(other.getPrivateAuctionId());
-      }
       if (other.hasDisplayName()) {
         displayName_ = other.displayName_;
-        bitField0_ |= 0x00000004;
+        bitField0_ |= 0x00000002;
         onChanged();
       }
       if (other.hasDescription()) {
         description_ = other.description_;
-        bitField0_ |= 0x00000008;
+        bitField0_ |= 0x00000004;
         onChanged();
       }
       if (!other.sellerContactUsers_.isEmpty()) {
         if (sellerContactUsers_.isEmpty()) {
           sellerContactUsers_ = other.sellerContactUsers_;
-          bitField0_ |= 0x00000010;
+          bitField0_ |= 0x00000008;
         } else {
           ensureSellerContactUsersIsMutable();
           sellerContactUsers_.addAll(other.sellerContactUsers_);
@@ -1022,42 +955,36 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
                 bitField0_ |= 0x00000001;
                 break;
               } // case 10
-            case 16:
-              {
-                privateAuctionId_ = input.readInt64();
-                bitField0_ |= 0x00000002;
-                break;
-              } // case 16
             case 26:
               {
                 displayName_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000004;
+                bitField0_ |= 0x00000002;
                 break;
               } // case 26
             case 34:
               {
                 description_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000008;
+                bitField0_ |= 0x00000004;
                 break;
               } // case 34
             case 48:
               {
                 archived_ = input.readBool();
-                bitField0_ |= 0x00000020;
+                bitField0_ |= 0x00000010;
                 break;
               } // case 48
             case 58:
               {
                 input.readMessage(
                     internalGetCreateTimeFieldBuilder().getBuilder(), extensionRegistry);
-                bitField0_ |= 0x00000040;
+                bitField0_ |= 0x00000020;
                 break;
               } // case 58
             case 66:
               {
                 input.readMessage(
                     internalGetUpdateTimeFieldBuilder().getBuilder(), extensionRegistry);
-                bitField0_ |= 0x00000080;
+                bitField0_ |= 0x00000040;
                 break;
               } // case 66
             case 74:
@@ -1207,98 +1134,6 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
       return this;
     }
 
-    private long privateAuctionId_;
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: `PrivateAuction` ID.
-     * </pre>
-     *
-     * <code>
-     * optional int64 private_auction_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.PrivateAuction.private_auction_id is deprecated. See
-     *     google/ads/admanager/v1/private_auction_messages.proto;l=45
-     * @return Whether the privateAuctionId field is set.
-     */
-    @java.lang.Override
-    @java.lang.Deprecated
-    public boolean hasPrivateAuctionId() {
-      return ((bitField0_ & 0x00000002) != 0);
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: `PrivateAuction` ID.
-     * </pre>
-     *
-     * <code>
-     * optional int64 private_auction_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.PrivateAuction.private_auction_id is deprecated. See
-     *     google/ads/admanager/v1/private_auction_messages.proto;l=45
-     * @return The privateAuctionId.
-     */
-    @java.lang.Override
-    @java.lang.Deprecated
-    public long getPrivateAuctionId() {
-      return privateAuctionId_;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: `PrivateAuction` ID.
-     * </pre>
-     *
-     * <code>
-     * optional int64 private_auction_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.PrivateAuction.private_auction_id is deprecated. See
-     *     google/ads/admanager/v1/private_auction_messages.proto;l=45
-     * @param value The privateAuctionId to set.
-     * @return This builder for chaining.
-     */
-    @java.lang.Deprecated
-    public Builder setPrivateAuctionId(long value) {
-
-      privateAuctionId_ = value;
-      bitField0_ |= 0x00000002;
-      onChanged();
-      return this;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: `PrivateAuction` ID.
-     * </pre>
-     *
-     * <code>
-     * optional int64 private_auction_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.PrivateAuction.private_auction_id is deprecated. See
-     *     google/ads/admanager/v1/private_auction_messages.proto;l=45
-     * @return This builder for chaining.
-     */
-    @java.lang.Deprecated
-    public Builder clearPrivateAuctionId() {
-      bitField0_ = (bitField0_ & ~0x00000002);
-      privateAuctionId_ = 0L;
-      onChanged();
-      return this;
-    }
-
     private java.lang.Object displayName_ = "";
 
     /**
@@ -1314,7 +1149,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
      * @return Whether the displayName field is set.
      */
     public boolean hasDisplayName() {
-      return ((bitField0_ & 0x00000004) != 0);
+      return ((bitField0_ & 0x00000002) != 0);
     }
 
     /**
@@ -1383,7 +1218,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       displayName_ = value;
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000002;
       onChanged();
       return this;
     }
@@ -1402,7 +1237,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearDisplayName() {
       displayName_ = getDefaultInstance().getDisplayName();
-      bitField0_ = (bitField0_ & ~0x00000004);
+      bitField0_ = (bitField0_ & ~0x00000002);
       onChanged();
       return this;
     }
@@ -1426,7 +1261,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       displayName_ = value;
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000002;
       onChanged();
       return this;
     }
@@ -1446,7 +1281,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
      * @return Whether the description field is set.
      */
     public boolean hasDescription() {
-      return ((bitField0_ & 0x00000008) != 0);
+      return ((bitField0_ & 0x00000004) != 0);
     }
 
     /**
@@ -1515,7 +1350,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       description_ = value;
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000004;
       onChanged();
       return this;
     }
@@ -1534,7 +1369,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearDescription() {
       description_ = getDefaultInstance().getDescription();
-      bitField0_ = (bitField0_ & ~0x00000008);
+      bitField0_ = (bitField0_ & ~0x00000004);
       onChanged();
       return this;
     }
@@ -1558,7 +1393,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       description_ = value;
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000004;
       onChanged();
       return this;
     }
@@ -1570,7 +1405,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
       if (!sellerContactUsers_.isModifiable()) {
         sellerContactUsers_ = new com.google.protobuf.LazyStringArrayList(sellerContactUsers_);
       }
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000008;
     }
 
     /**
@@ -1670,7 +1505,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
       }
       ensureSellerContactUsersIsMutable();
       sellerContactUsers_.set(index, value);
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000008;
       onChanged();
       return this;
     }
@@ -1696,7 +1531,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
       }
       ensureSellerContactUsersIsMutable();
       sellerContactUsers_.add(value);
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000008;
       onChanged();
       return this;
     }
@@ -1719,7 +1554,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
     public Builder addAllSellerContactUsers(java.lang.Iterable<java.lang.String> values) {
       ensureSellerContactUsersIsMutable();
       com.google.protobuf.AbstractMessageLite.Builder.addAll(values, sellerContactUsers_);
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000008;
       onChanged();
       return this;
     }
@@ -1740,7 +1575,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearSellerContactUsers() {
       sellerContactUsers_ = com.google.protobuf.LazyStringArrayList.emptyList();
-      bitField0_ = (bitField0_ & ~0x00000010);
+      bitField0_ = (bitField0_ & ~0x00000008);
       ;
       onChanged();
       return this;
@@ -1768,7 +1603,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
       checkByteStringIsUtf8(value);
       ensureSellerContactUsersIsMutable();
       sellerContactUsers_.add(value);
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000008;
       onChanged();
       return this;
     }
@@ -1788,7 +1623,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasArchived() {
-      return ((bitField0_ & 0x00000020) != 0);
+      return ((bitField0_ & 0x00000010) != 0);
     }
 
     /**
@@ -1822,7 +1657,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
     public Builder setArchived(boolean value) {
 
       archived_ = value;
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000010;
       onChanged();
       return this;
     }
@@ -1839,7 +1674,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearArchived() {
-      bitField0_ = (bitField0_ & ~0x00000020);
+      bitField0_ = (bitField0_ & ~0x00000010);
       archived_ = false;
       onChanged();
       return this;
@@ -1866,7 +1701,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
      * @return Whether the createTime field is set.
      */
     public boolean hasCreateTime() {
-      return ((bitField0_ & 0x00000040) != 0);
+      return ((bitField0_ & 0x00000020) != 0);
     }
 
     /**
@@ -1912,7 +1747,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
       } else {
         createTimeBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000020;
       onChanged();
       return this;
     }
@@ -1934,7 +1769,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
       } else {
         createTimeBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000020;
       onChanged();
       return this;
     }
@@ -1952,7 +1787,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
      */
     public Builder mergeCreateTime(com.google.protobuf.Timestamp value) {
       if (createTimeBuilder_ == null) {
-        if (((bitField0_ & 0x00000040) != 0)
+        if (((bitField0_ & 0x00000020) != 0)
             && createTime_ != null
             && createTime_ != com.google.protobuf.Timestamp.getDefaultInstance()) {
           getCreateTimeBuilder().mergeFrom(value);
@@ -1963,7 +1798,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
         createTimeBuilder_.mergeFrom(value);
       }
       if (createTime_ != null) {
-        bitField0_ |= 0x00000040;
+        bitField0_ |= 0x00000020;
         onChanged();
       }
       return this;
@@ -1981,7 +1816,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public Builder clearCreateTime() {
-      bitField0_ = (bitField0_ & ~0x00000040);
+      bitField0_ = (bitField0_ & ~0x00000020);
       createTime_ = null;
       if (createTimeBuilder_ != null) {
         createTimeBuilder_.dispose();
@@ -2003,7 +1838,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public com.google.protobuf.Timestamp.Builder getCreateTimeBuilder() {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000020;
       onChanged();
       return internalGetCreateTimeFieldBuilder().getBuilder();
     }
@@ -2078,7 +1913,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
      * @return Whether the updateTime field is set.
      */
     public boolean hasUpdateTime() {
-      return ((bitField0_ & 0x00000080) != 0);
+      return ((bitField0_ & 0x00000040) != 0);
     }
 
     /**
@@ -2124,7 +1959,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
       } else {
         updateTimeBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000040;
       onChanged();
       return this;
     }
@@ -2146,7 +1981,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
       } else {
         updateTimeBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000040;
       onChanged();
       return this;
     }
@@ -2164,7 +1999,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
      */
     public Builder mergeUpdateTime(com.google.protobuf.Timestamp value) {
       if (updateTimeBuilder_ == null) {
-        if (((bitField0_ & 0x00000080) != 0)
+        if (((bitField0_ & 0x00000040) != 0)
             && updateTime_ != null
             && updateTime_ != com.google.protobuf.Timestamp.getDefaultInstance()) {
           getUpdateTimeBuilder().mergeFrom(value);
@@ -2175,7 +2010,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
         updateTimeBuilder_.mergeFrom(value);
       }
       if (updateTime_ != null) {
-        bitField0_ |= 0x00000080;
+        bitField0_ |= 0x00000040;
         onChanged();
       }
       return this;
@@ -2193,7 +2028,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public Builder clearUpdateTime() {
-      bitField0_ = (bitField0_ & ~0x00000080);
+      bitField0_ = (bitField0_ & ~0x00000040);
       updateTime_ = null;
       if (updateTimeBuilder_ != null) {
         updateTimeBuilder_.dispose();
@@ -2215,7 +2050,7 @@ public final class PrivateAuction extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public com.google.protobuf.Timestamp.Builder getUpdateTimeBuilder() {
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000040;
       onChanged();
       return internalGetUpdateTimeFieldBuilder().getBuilder();
     }

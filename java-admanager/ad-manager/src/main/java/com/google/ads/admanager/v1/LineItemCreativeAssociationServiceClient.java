@@ -48,7 +48,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
  *     LineItemCreativeAssociationServiceClient.create()) {
  *   LineItemCreativeAssociationName name =
@@ -258,8 +258,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * LineItemCreativeAssociationServiceSettings to create(). For example:
@@ -271,13 +272,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * LineItemCreativeAssociationServiceSettings lineItemCreativeAssociationServiceSettings =
  *     LineItemCreativeAssociationServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
  *     LineItemCreativeAssociationServiceClient.create(lineItemCreativeAssociationServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * lineItemCreativeAssociationServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -287,11 +291,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * LineItemCreativeAssociationServiceSettings lineItemCreativeAssociationServiceSettings =
  *     LineItemCreativeAssociationServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
  *     LineItemCreativeAssociationServiceClient.create(lineItemCreativeAssociationServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * lineItemCreativeAssociationServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -363,7 +370,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   LineItemCreativeAssociationName name =
@@ -397,7 +404,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   String name =
@@ -429,7 +436,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   GetLineItemCreativeAssociationRequest request =
@@ -453,7 +460,14 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `LineItemCreativeAssociation` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getLineItemCreativeAssociation(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LineItemCreativeAssociationServiceSettings}.
+   *
+   * <p>Retrieves a `LineItemCreativeAssociation` object.
    *
    * <p>Sample code:
    *
@@ -462,7 +476,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   GetLineItemCreativeAssociationRequest request =
@@ -496,7 +510,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   LineItemName parent = LineItemName.of("[NETWORK_CODE]", "[LINE_ITEM]");
@@ -535,7 +549,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   String parent = LineItemName.of("[NETWORK_CODE]", "[LINE_ITEM]").toString();
@@ -572,7 +586,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   ListLineItemCreativeAssociationsRequest request =
@@ -612,7 +626,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   ListLineItemCreativeAssociationsRequest request =
@@ -643,7 +657,14 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `LineItemCreativeAssociation` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLineItemCreativeAssociations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LineItemCreativeAssociationServiceSettings}.
+   *
+   * <p>Lists `LineItemCreativeAssociation` objects.
    *
    * <p>Sample code:
    *
@@ -652,7 +673,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   ListLineItemCreativeAssociationsRequest request =
@@ -699,7 +720,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   LineItemName parent = LineItemName.of("[NETWORK_CODE]", "[LINE_ITEM]");
@@ -737,7 +758,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   String parent = LineItemName.of("[NETWORK_CODE]", "[LINE_ITEM]").toString();
@@ -775,7 +796,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   CreateLineItemCreativeAssociationRequest request =
@@ -798,7 +819,14 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a `LineItemCreativeAssociation` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createLineItemCreativeAssociation(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LineItemCreativeAssociationServiceSettings}.
+   *
+   * <p>Creates a `LineItemCreativeAssociation` object.
    *
    * <p>Sample code:
    *
@@ -807,7 +835,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   CreateLineItemCreativeAssociationRequest request =
@@ -840,7 +868,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   LineItemName parent = LineItemName.of("[NETWORK_CODE]", "[LINE_ITEM]");
@@ -882,7 +910,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   String parent = LineItemName.of("[NETWORK_CODE]", "[LINE_ITEM]").toString();
@@ -924,7 +952,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   BatchCreateLineItemCreativeAssociationsRequest request =
@@ -948,7 +976,14 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates `LineItemCreativeAssociation` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchCreateLineItemCreativeAssociations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LineItemCreativeAssociationServiceSettings}.
+   *
+   * <p>Creates `LineItemCreativeAssociation` objects.
    *
    * <p>Sample code:
    *
@@ -957,7 +992,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   BatchCreateLineItemCreativeAssociationsRequest request =
@@ -992,7 +1027,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   LineItemCreativeAssociation lineItemCreativeAssociation =
@@ -1030,7 +1065,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   UpdateLineItemCreativeAssociationRequest request =
@@ -1053,7 +1088,14 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `LineItemCreativeAssociation` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateLineItemCreativeAssociation(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LineItemCreativeAssociationServiceSettings}.
+   *
+   * <p>Updates a `LineItemCreativeAssociation` object.
    *
    * <p>Sample code:
    *
@@ -1062,7 +1104,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   UpdateLineItemCreativeAssociationRequest request =
@@ -1095,7 +1137,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   LineItemName parent = LineItemName.of("[NETWORK_CODE]", "[LINE_ITEM]");
@@ -1137,7 +1179,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   String parent = LineItemName.of("[NETWORK_CODE]", "[LINE_ITEM]").toString();
@@ -1179,7 +1221,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   BatchUpdateLineItemCreativeAssociationsRequest request =
@@ -1203,7 +1245,14 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch updates `LineItemCreativeAssociation` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchUpdateLineItemCreativeAssociations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LineItemCreativeAssociationServiceSettings}.
+   *
+   * <p>Batch updates `LineItemCreativeAssociation` objects.
    *
    * <p>Sample code:
    *
@@ -1212,7 +1261,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   BatchUpdateLineItemCreativeAssociationsRequest request =
@@ -1247,7 +1296,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   LineItemName parent = LineItemName.of("[NETWORK_CODE]", "[LINE_ITEM]");
@@ -1289,7 +1338,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   String parent = LineItemName.of("[NETWORK_CODE]", "[LINE_ITEM]").toString();
@@ -1331,7 +1380,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   BatchActivateLineItemCreativeAssociationsRequest request =
@@ -1356,7 +1405,14 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Activate a list of `LineItemCreativeAssociation` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchActivateLineItemCreativeAssociations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LineItemCreativeAssociationServiceSettings}.
+   *
+   * <p>Activate a list of `LineItemCreativeAssociation` objects.
    *
    * <p>Sample code:
    *
@@ -1365,7 +1421,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   BatchActivateLineItemCreativeAssociationsRequest request =
@@ -1400,7 +1456,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   LineItemName parent = LineItemName.of("[NETWORK_CODE]", "[LINE_ITEM]");
@@ -1443,7 +1499,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   String parent = LineItemName.of("[NETWORK_CODE]", "[LINE_ITEM]").toString();
@@ -1485,7 +1541,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   BatchDeactivateLineItemCreativeAssociationsRequest request =
@@ -1510,7 +1566,14 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deactivates a list of `LineItemCreativeAssociation` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchDeactivateLineItemCreativeAssociations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LineItemCreativeAssociationServiceSettings}.
+   *
+   * <p>Deactivates a list of `LineItemCreativeAssociation` objects.
    *
    * <p>Sample code:
    *
@@ -1519,7 +1582,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   BatchDeactivateLineItemCreativeAssociationsRequest request =
@@ -1554,7 +1617,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   LineItemName parent = LineItemName.of("[NETWORK_CODE]", "[LINE_ITEM]");
@@ -1595,7 +1658,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   String parent = LineItemName.of("[NETWORK_CODE]", "[LINE_ITEM]").toString();
@@ -1635,7 +1698,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   BatchDeleteLineItemCreativeAssociationsRequest request =
@@ -1657,7 +1720,14 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a list of `LineItemCreativeAssociation` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchDeleteLineItemCreativeAssociations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LineItemCreativeAssociationServiceSettings}.
+   *
+   * <p>Deletes a list of `LineItemCreativeAssociation` objects.
    *
    * <p>Sample code:
    *
@@ -1666,7 +1736,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   BatchDeleteLineItemCreativeAssociationsRequest request =
@@ -1700,7 +1770,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   LineItemCreativeAssociationName name =
@@ -1739,7 +1809,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   String name =
@@ -1779,7 +1849,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   PreviewLineItemCreativeAssociationRequest request =
@@ -1804,7 +1874,14 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetch previews for the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * previewLineItemCreativeAssociation(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LineItemCreativeAssociationServiceSettings}.
+   *
+   * <p>Fetch previews for the
    * [LineItemCreativeAssociation][google.ads.admanager.v1.LineItemCreativeAssociation].
    *
    * <p>Sample code:
@@ -1814,7 +1891,7 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
    *     LineItemCreativeAssociationServiceClient.create()) {
    *   PreviewLineItemCreativeAssociationRequest request =

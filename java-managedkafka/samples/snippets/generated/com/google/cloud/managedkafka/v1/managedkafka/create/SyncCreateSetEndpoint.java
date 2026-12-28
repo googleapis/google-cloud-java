@@ -19,7 +19,6 @@ package com.google.cloud.managedkafka.v1.samples;
 // [START managedkafka_v1_generated_ManagedKafka_Create_SetEndpoint_sync]
 import com.google.cloud.managedkafka.v1.ManagedKafkaClient;
 import com.google.cloud.managedkafka.v1.ManagedKafkaSettings;
-import com.google.cloud.managedkafka.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     ManagedKafkaSettings managedKafkaSettings =
         ManagedKafkaSettings.newBuilder().setEndpoint(myEndpoint).build();
     ManagedKafkaClient managedKafkaClient = ManagedKafkaClient.create(managedKafkaSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    managedKafkaClient.close();
   }
 }
 // [END managedkafka_v1_generated_ManagedKafka_Create_SetEndpoint_sync]

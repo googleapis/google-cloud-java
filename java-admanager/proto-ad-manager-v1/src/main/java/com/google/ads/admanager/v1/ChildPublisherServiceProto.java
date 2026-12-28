@@ -104,14 +104,6 @@ public final class ChildPublisherServiceProto extends com.google.protobuf.Genera
       internal_static_google_ads_admanager_v1_BatchWithdrawChildPublishersResponse_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_ads_admanager_v1_BatchWithdrawChildPublishersResponse_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
-      internal_static_google_ads_admanager_v1_BatchRejectChildPublishersRequest_descriptor;
-  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_google_ads_admanager_v1_BatchRejectChildPublishersRequest_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
-      internal_static_google_ads_admanager_v1_BatchRejectChildPublishersResponse_descriptor;
-  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_google_ads_admanager_v1_BatchRejectChildPublishersResponse_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor getDescriptor() {
     return descriptor;
@@ -199,13 +191,7 @@ public final class ChildPublisherServiceProto extends com.google.protobuf.Genera
           + " admanager.googleapis.com/Network\022?\n"
           + "\005names\030\002 \003(\tB0\342A\001\002\372A)\n"
           + "\'admanager.googleapis.com/ChildPublisher\"&\n"
-          + "$BatchWithdrawChildPublishersResponse\"\237\001\n"
-          + "!BatchRejectChildPublishersRequest\0229\n"
-          + "\006parent\030\001 \001(\tB)\342A\001\002\372A\"\n"
-          + " admanager.googleapis.com/Network\022?\n"
-          + "\005names\030\002 \003(\tB0\342A\001\002\372A)\n"
-          + "\'admanager.googleapis.com/ChildPublisher\"$\n"
-          + "\"BatchRejectChildPublishersResponse2\246\023\n"
+          + "$BatchWithdrawChildPublishersResponse2\277\021\n"
           + "\025ChildPublisherService\022\247\001\n"
           + "\021GetChildPublisher\0221.google.ads.admana"
           + "ger.v1.GetChildPublisherRequest\032\'.google"
@@ -242,22 +228,19 @@ public final class ChildPublisherServiceProto extends com.google.protobuf.Genera
           + "egotiateChildPublisherAgreementsRequest\032I.google.ads.admanager.v1.BatchRenegotia"
           + "teChildPublisherAgreementsResponse\"_\332A\017p"
           + "arent,requests\202\323\344\223\002G\"B/v1/{parent=networ"
-          + "ks/*}/childPublishers:batchRenegotiateAgreements:\001*\022\344\001\n"
-          + "\032BatchRejectChildPublishers\022:.google.ads.admanager.v1.BatchReject"
-          + "ChildPublishersRequest\032;.google.ads.admanager.v1.BatchRejectChildPublishersRespo"
-          + "nse\"M\332A\014parent,names\202\323\344\223\0028\"3/v1/{parent="
-          + "networks/*}/childPublishers:batchReject:\001*\022\354\001\n"
-          + "\034BatchWithdrawChildPublishers\022<.google.ads.admanager.v1.BatchWithdrawChild"
-          + "PublishersRequest\032=.google.ads.admanager.v1.BatchWithdrawChildPublishersResponse"
-          + "\"O\332A\014parent,names\202\323\344\223\002:\"5/v1/{parent=net"
-          + "works/*}/childPublishers:batchWithdraw:\001"
-          + "*\032z\312A\030admanager.googleapis.com\322A\\https:/"
-          + "/www.googleapis.com/auth/admanager,https"
-          + "://www.googleapis.com/auth/admanager.readonlyB\316\001\n"
-          + "\033com.google.ads.admanager.v1B\032ChildPublisherServiceProtoP\001Z@google.gola"
-          + "ng.org/genproto/googleapis/ads/admanager"
-          + "/v1;admanager\252\002\027Google.Ads.AdManager.V1\312"
-          + "\002\027Google\\Ads\\AdManager\\V1\352\002\032Google::Ads::AdManager::V1b\006proto3"
+          + "ks/*}/childPublishers:batchRenegotiateAgreements:\001*\022\354\001\n"
+          + "\034BatchWithdrawChildPublishers\022<.google.ads.admanager.v1.BatchWith"
+          + "drawChildPublishersRequest\032=.google.ads.admanager.v1.BatchWithdrawChildPublisher"
+          + "sResponse\"O\332A\014parent,names\202\323\344\223\002:\"5/v1/{p"
+          + "arent=networks/*}/childPublishers:batchW"
+          + "ithdraw:\001*\032z\312A\030admanager.googleapis.com\322"
+          + "A\\https://www.googleapis.com/auth/admana"
+          + "ger,https://www.googleapis.com/auth/admanager.readonlyB\316\001\n"
+          + "\033com.google.ads.admanager.v1B\032ChildPublisherServiceProtoP\001Z@go"
+          + "ogle.golang.org/genproto/googleapis/ads/"
+          + "admanager/v1;admanager\252\002\027Google.Ads.AdMa"
+          + "nager.V1\312\002\027Google\\Ads\\AdManager\\V1\352\002\032Goo"
+          + "gle::Ads::AdManager::V1b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -398,20 +381,6 @@ public final class ChildPublisherServiceProto extends com.google.protobuf.Genera
     internal_static_google_ads_admanager_v1_BatchWithdrawChildPublishersResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchWithdrawChildPublishersResponse_descriptor,
-            new java.lang.String[] {});
-    internal_static_google_ads_admanager_v1_BatchRejectChildPublishersRequest_descriptor =
-        getDescriptor().getMessageType(16);
-    internal_static_google_ads_admanager_v1_BatchRejectChildPublishersRequest_fieldAccessorTable =
-        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-            internal_static_google_ads_admanager_v1_BatchRejectChildPublishersRequest_descriptor,
-            new java.lang.String[] {
-              "Parent", "Names",
-            });
-    internal_static_google_ads_admanager_v1_BatchRejectChildPublishersResponse_descriptor =
-        getDescriptor().getMessageType(17);
-    internal_static_google_ads_admanager_v1_BatchRejectChildPublishersResponse_fieldAccessorTable =
-        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-            internal_static_google_ads_admanager_v1_BatchRejectChildPublishersResponse_descriptor,
             new java.lang.String[] {});
     descriptor.resolveAllFeaturesImmutable();
     com.google.ads.admanager.v1.ChildPublisherMessagesProto.getDescriptor();

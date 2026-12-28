@@ -243,6 +243,7 @@ class HttpRequestRunnable<RequestT, ResponseT> implements Runnable {
       actualHttpMethod = HttpMethods.POST;
     }
     HttpRequest httpRequest = requestFactory.buildRequest(actualHttpMethod, url, httpContent);
+    httpRequest.setFollowRedirects(false);
     if (originalHttpMethod != null && !originalHttpMethod.equals(actualHttpMethod)) {
       HttpHeadersUtils.setHeader(
           httpRequest.getHeaders(), "X-HTTP-Method-Override", originalHttpMethod);

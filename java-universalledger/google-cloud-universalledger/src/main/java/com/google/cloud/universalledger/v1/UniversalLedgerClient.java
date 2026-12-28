@@ -51,7 +51,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (UniversalLedgerClient universalLedgerClient = UniversalLedgerClient.create()) {
  *   String endpoint = "endpoint1741102485";
  *   ByteString serializedSignedTransaction = ByteString.EMPTY;
@@ -206,8 +206,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of UniversalLedgerSettings to
  * create(). For example:
@@ -219,13 +220,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * UniversalLedgerSettings universalLedgerSettings =
  *     UniversalLedgerSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * UniversalLedgerClient universalLedgerClient =
  *     UniversalLedgerClient.create(universalLedgerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * universalLedgerClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -235,11 +239,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * UniversalLedgerSettings universalLedgerSettings =
  *     UniversalLedgerSettings.newBuilder().setEndpoint(myEndpoint).build();
  * UniversalLedgerClient universalLedgerClient =
  *     UniversalLedgerClient.create(universalLedgerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * universalLedgerClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -250,11 +257,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * UniversalLedgerSettings universalLedgerSettings =
  *     UniversalLedgerSettings.newHttpJsonBuilder().build();
  * UniversalLedgerClient universalLedgerClient =
  *     UniversalLedgerClient.create(universalLedgerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * universalLedgerClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -324,7 +333,7 @@ public class UniversalLedgerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UniversalLedgerClient universalLedgerClient = UniversalLedgerClient.create()) {
    *   String endpoint = "endpoint1741102485";
    *   ByteString serializedSignedTransaction = ByteString.EMPTY;
@@ -365,7 +374,7 @@ public class UniversalLedgerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UniversalLedgerClient universalLedgerClient = UniversalLedgerClient.create()) {
    *   SubmitTransactionRequest request =
    *       SubmitTransactionRequest.newBuilder()
@@ -385,8 +394,15 @@ public class UniversalLedgerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Submits a transaction to the network. The request is first validated for basic correctness. If
-   * validation fails, the request will fail immediately. If validation succeeds, this method
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code submitTransaction(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UniversalLedgerSettings}.
+   *
+   * <p>Submits a transaction to the network. The request is first validated for basic correctness.
+   * If validation fails, the request will fail immediately. If validation succeeds, this method
    * returns only after the transaction has been replicated across a majority of validators in the
    * network, or until the request fails.
    *
@@ -397,7 +413,7 @@ public class UniversalLedgerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UniversalLedgerClient universalLedgerClient = UniversalLedgerClient.create()) {
    *   SubmitTransactionRequest request =
    *       SubmitTransactionRequest.newBuilder()
@@ -427,7 +443,7 @@ public class UniversalLedgerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UniversalLedgerClient universalLedgerClient = UniversalLedgerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Endpoint element : universalLedgerClient.listEndpoints(parent).iterateAll()) {
@@ -459,7 +475,7 @@ public class UniversalLedgerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UniversalLedgerClient universalLedgerClient = UniversalLedgerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Endpoint element : universalLedgerClient.listEndpoints(parent).iterateAll()) {
@@ -488,7 +504,7 @@ public class UniversalLedgerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UniversalLedgerClient universalLedgerClient = UniversalLedgerClient.create()) {
    *   ListEndpointsRequest request =
    *       ListEndpointsRequest.newBuilder()
@@ -520,7 +536,7 @@ public class UniversalLedgerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UniversalLedgerClient universalLedgerClient = UniversalLedgerClient.create()) {
    *   ListEndpointsRequest request =
    *       ListEndpointsRequest.newBuilder()
@@ -544,7 +560,14 @@ public class UniversalLedgerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all endpoints for a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listEndpoints(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UniversalLedgerSettings}.
+   *
+   * <p>Lists all endpoints for a given project and location.
    *
    * <p>Sample code:
    *
@@ -553,7 +576,7 @@ public class UniversalLedgerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UniversalLedgerClient universalLedgerClient = UniversalLedgerClient.create()) {
    *   ListEndpointsRequest request =
    *       ListEndpointsRequest.newBuilder()
@@ -592,7 +615,7 @@ public class UniversalLedgerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UniversalLedgerClient universalLedgerClient = UniversalLedgerClient.create()) {
    *   EndpointName name = EndpointName.of("[PROJECT]", "[LOCATION]", "[ENDPOINT]");
    *   Endpoint response = universalLedgerClient.getEndpoint(name);
@@ -620,7 +643,7 @@ public class UniversalLedgerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UniversalLedgerClient universalLedgerClient = UniversalLedgerClient.create()) {
    *   String name = EndpointName.of("[PROJECT]", "[LOCATION]", "[ENDPOINT]").toString();
    *   Endpoint response = universalLedgerClient.getEndpoint(name);
@@ -647,7 +670,7 @@ public class UniversalLedgerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UniversalLedgerClient universalLedgerClient = UniversalLedgerClient.create()) {
    *   GetEndpointRequest request =
    *       GetEndpointRequest.newBuilder()
@@ -666,7 +689,13 @@ public class UniversalLedgerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of a specific endpoint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getEndpoint(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link UniversalLedgerSettings}.
+   *
+   * <p>Gets the details of a specific endpoint.
    *
    * <p>Sample code:
    *
@@ -675,7 +704,7 @@ public class UniversalLedgerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UniversalLedgerClient universalLedgerClient = UniversalLedgerClient.create()) {
    *   GetEndpointRequest request =
    *       GetEndpointRequest.newBuilder()
@@ -704,7 +733,7 @@ public class UniversalLedgerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UniversalLedgerClient universalLedgerClient = UniversalLedgerClient.create()) {
    *   String endpoint = "endpoint1741102485";
    *   ByteString serializedSignedOperationalTransaction = ByteString.EMPTY;
@@ -746,7 +775,7 @@ public class UniversalLedgerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UniversalLedgerClient universalLedgerClient = UniversalLedgerClient.create()) {
    *   SubmitOperationalTransactionRequest request =
    *       SubmitOperationalTransactionRequest.newBuilder()
@@ -768,7 +797,14 @@ public class UniversalLedgerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Submits an operational transaction to the network. This method returns only after the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * submitOperationalTransaction(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UniversalLedgerSettings}.
+   *
+   * <p>Submits an operational transaction to the network. This method returns only after the
    * transaction has been replicated across a majority of validators in the network, or if the
    * transaction fails.
    *
@@ -779,7 +815,7 @@ public class UniversalLedgerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UniversalLedgerClient universalLedgerClient = UniversalLedgerClient.create()) {
    *   SubmitOperationalTransactionRequest request =
    *       SubmitOperationalTransactionRequest.newBuilder()
@@ -814,7 +850,7 @@ public class UniversalLedgerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UniversalLedgerClient universalLedgerClient = UniversalLedgerClient.create()) {
    *   String endpoint = "endpoint1741102485";
    *   String transactionDigestHex = "transactionDigestHex602545529";
@@ -855,7 +891,7 @@ public class UniversalLedgerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UniversalLedgerClient universalLedgerClient = UniversalLedgerClient.create()) {
    *   QueryTransactionStateRequest request =
    *       QueryTransactionStateRequest.newBuilder()
@@ -878,7 +914,14 @@ public class UniversalLedgerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deprecated: Use the [QueryData][google.cloud.universalledger.v1.UniversalLedger.QueryData]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code queryTransactionState(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UniversalLedgerSettings}.
+   *
+   * <p>Deprecated: Use the [QueryData][google.cloud.universalledger.v1.UniversalLedger.QueryData]
    * method instead. Queries the state of a transaction. This method can be called for any
    * transaction submitted to the network. The returned transaction details may vary between calls,
    * because an endpoint may route requests to different validators within the network and region,
@@ -891,7 +934,7 @@ public class UniversalLedgerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UniversalLedgerClient universalLedgerClient = UniversalLedgerClient.create()) {
    *   QueryTransactionStateRequest request =
    *       QueryTransactionStateRequest.newBuilder()
@@ -928,7 +971,7 @@ public class UniversalLedgerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UniversalLedgerClient universalLedgerClient = UniversalLedgerClient.create()) {
    *   String endpoint = "endpoint1741102485";
    *   String accountId = "accountId-1827029976";
@@ -965,7 +1008,7 @@ public class UniversalLedgerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UniversalLedgerClient universalLedgerClient = UniversalLedgerClient.create()) {
    *   QueryAccountRequest request =
    *       QueryAccountRequest.newBuilder()
@@ -988,7 +1031,13 @@ public class UniversalLedgerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deprecated: Use the [QueryData][google.cloud.universalledger.v1.UniversalLedger.QueryData]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code queryAccount(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link UniversalLedgerSettings}.
+   *
+   * <p>Deprecated: Use the [QueryData][google.cloud.universalledger.v1.UniversalLedger.QueryData]
    * method instead. Queries all the information stored about an account in the network. The
    * returned account details may vary between calls, because an endpoint may route requests to
    * different validators within the network and region, and the validators may not be at the same
@@ -1001,7 +1050,7 @@ public class UniversalLedgerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UniversalLedgerClient universalLedgerClient = UniversalLedgerClient.create()) {
    *   QueryAccountRequest request =
    *       QueryAccountRequest.newBuilder()
@@ -1039,7 +1088,7 @@ public class UniversalLedgerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UniversalLedgerClient universalLedgerClient = UniversalLedgerClient.create()) {
    *   String endpoint = "endpoint1741102485";
    *   ByteString serializedSignedQueryRequest = ByteString.EMPTY;
@@ -1081,7 +1130,7 @@ public class UniversalLedgerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UniversalLedgerClient universalLedgerClient = UniversalLedgerClient.create()) {
    *   QueryDataRequest request =
    *       QueryDataRequest.newBuilder()
@@ -1101,7 +1150,13 @@ public class UniversalLedgerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Queries the network for information stored on the ledger, such as accounts and transactions.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code queryData(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link UniversalLedgerSettings}.
+   *
+   * <p>Queries the network for information stored on the ledger, such as accounts and transactions.
    *
    * <p>Access to certain sensitive fields, such as account balances, may be restricted based on the
    * identity of the sender derived from the signature in the request. If the sender lacks
@@ -1115,7 +1170,7 @@ public class UniversalLedgerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UniversalLedgerClient universalLedgerClient = UniversalLedgerClient.create()) {
    *   QueryDataRequest request =
    *       QueryDataRequest.newBuilder()

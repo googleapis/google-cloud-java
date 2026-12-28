@@ -18,9 +18,9 @@ package com.google.cloud.telcoautomation.v1alpha1.samples;
 
 // [START telcoautomation_v1alpha1_generated_TelcoAutomation_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.telcoautomation.v1alpha1.TelcoAutomationClient;
 import com.google.cloud.telcoautomation.v1alpha1.TelcoAutomationSettings;
-import com.google.cloud.telcoautomation.v1alpha1.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     TelcoAutomationSettings telcoAutomationSettings =
         TelcoAutomationSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     TelcoAutomationClient telcoAutomationClient =
         TelcoAutomationClient.create(telcoAutomationSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    telcoAutomationClient.close();
   }
 }
 // [END telcoautomation_v1alpha1_generated_TelcoAutomation_Create_SetCredentialsProvider_sync]

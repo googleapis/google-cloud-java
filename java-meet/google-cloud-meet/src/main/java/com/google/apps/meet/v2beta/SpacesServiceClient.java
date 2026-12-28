@@ -49,7 +49,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
  *   Space space = Space.newBuilder().build();
  *   Space response = spacesServiceClient.createSpace(space);
@@ -281,8 +281,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of SpacesServiceSettings to
  * create(). For example:
@@ -294,12 +295,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SpacesServiceSettings spacesServiceSettings =
  *     SpacesServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SpacesServiceClient spacesServiceClient = SpacesServiceClient.create(spacesServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * spacesServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -309,10 +313,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SpacesServiceSettings spacesServiceSettings =
  *     SpacesServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SpacesServiceClient spacesServiceClient = SpacesServiceClient.create(spacesServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * spacesServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -323,10 +330,12 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * SpacesServiceSettings spacesServiceSettings =
  *     SpacesServiceSettings.newHttpJsonBuilder().build();
  * SpacesServiceClient spacesServiceClient = SpacesServiceClient.create(spacesServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * spacesServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -394,7 +403,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   Space space = Space.newBuilder().build();
    *   Space response = spacesServiceClient.createSpace(space);
@@ -421,7 +430,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   CreateSpaceRequest request =
    *       CreateSpaceRequest.newBuilder().setSpace(Space.newBuilder().build()).build();
@@ -438,7 +447,13 @@ public class SpacesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a space.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createSpace(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SpacesServiceSettings}.
+   *
+   * <p>Creates a space.
    *
    * <p>Sample code:
    *
@@ -447,7 +462,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   CreateSpaceRequest request =
    *       CreateSpaceRequest.newBuilder().setSpace(Space.newBuilder().build()).build();
@@ -475,7 +490,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   SpaceName name = SpaceName.of("[SPACE]");
    *   Space response = spacesServiceClient.getSpace(name);
@@ -516,7 +531,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   String name = SpaceName.of("[SPACE]").toString();
    *   Space response = spacesServiceClient.getSpace(name);
@@ -556,7 +571,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   GetSpaceRequest request =
    *       GetSpaceRequest.newBuilder().setName(SpaceName.of("[SPACE]").toString()).build();
@@ -573,7 +588,13 @@ public class SpacesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details about a meeting space.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSpace(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link SpacesServiceSettings}.
+   *
+   * <p>Gets details about a meeting space.
    *
    * <p>For an example, see [Get a meeting
    * space](https://developers.google.com/workspace/meet/api/guides/meeting-spaces#get-meeting-space).
@@ -585,7 +606,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   GetSpaceRequest request =
    *       GetSpaceRequest.newBuilder().setName(SpaceName.of("[SPACE]").toString()).build();
@@ -613,7 +634,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   Space space = Space.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -648,7 +669,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   UpdateSpaceRequest request =
    *       UpdateSpaceRequest.newBuilder()
@@ -668,7 +689,13 @@ public class SpacesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates details about a meeting space.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSpace(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SpacesServiceSettings}.
+   *
+   * <p>Updates details about a meeting space.
    *
    * <p>For an example, see [Update a meeting
    * space](https://developers.google.com/workspace/meet/api/guides/meeting-spaces#update-meeting-space).
@@ -680,7 +707,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   UpdateSpaceRequest request =
    *       UpdateSpaceRequest.newBuilder()
@@ -717,7 +744,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   SpaceName name = SpaceName.of("[SPACE]");
    *   ConnectActiveConferenceResponse response = spacesServiceClient.connectActiveConference(name);
@@ -755,7 +782,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   String name = SpaceName.of("[SPACE]").toString();
    *   ConnectActiveConferenceResponse response = spacesServiceClient.connectActiveConference(name);
@@ -791,7 +818,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   ConnectActiveConferenceRequest request =
    *       ConnectActiveConferenceRequest.newBuilder()
@@ -814,7 +841,14 @@ public class SpacesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * [Developer Preview](https://developers.google.com/workspace/preview): Broker a WebRTC
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code connectActiveConference(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SpacesServiceSettings}.
+   *
+   * <p>[Developer Preview](https://developers.google.com/workspace/preview): Broker a WebRTC
    * connection to the active conference of a space.
    *
    * <p>On success, clients must use the resulting SDP (Session Description Protocol) answer to
@@ -832,7 +866,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   ConnectActiveConferenceRequest request =
    *       ConnectActiveConferenceRequest.newBuilder()
@@ -866,7 +900,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   SpaceName name = SpaceName.of("[SPACE]");
    *   spacesServiceClient.endActiveConference(name);
@@ -903,7 +937,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   String name = SpaceName.of("[SPACE]").toString();
    *   spacesServiceClient.endActiveConference(name);
@@ -938,7 +972,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   EndActiveConferenceRequest request =
    *       EndActiveConferenceRequest.newBuilder()
@@ -957,7 +991,14 @@ public class SpacesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Ends an active conference (if there's one).
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code endActiveConference(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SpacesServiceSettings}.
+   *
+   * <p>Ends an active conference (if there's one).
    *
    * <p>For an example, see [End active
    * conference](https://developers.google.com/workspace/meet/api/guides/meeting-spaces#end-active-conference).
@@ -969,7 +1010,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   EndActiveConferenceRequest request =
    *       EndActiveConferenceRequest.newBuilder()
@@ -1001,7 +1042,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   SpaceName parent = SpaceName.of("[SPACE]");
    *   Member member = Member.newBuilder().build();
@@ -1037,7 +1078,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   String parent = SpaceName.of("[SPACE]").toString();
    *   Member member = Member.newBuilder().build();
@@ -1070,7 +1111,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   CreateMemberRequest request =
    *       CreateMemberRequest.newBuilder()
@@ -1090,7 +1131,13 @@ public class SpacesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a member.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createMember(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SpacesServiceSettings}.
+   *
+   * <p>Creates a member.
    *
    * <p>This API supports the `fields` parameter in
    * [SystemParameterContext](https://cloud.google.com/apis/docs/system-parameters). When the
@@ -1103,7 +1150,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   CreateMemberRequest request =
    *       CreateMemberRequest.newBuilder()
@@ -1135,7 +1182,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   MemberName name = MemberName.of("[SPACE]", "[MEMBER]");
    *   Member response = spacesServiceClient.getMember(name);
@@ -1166,7 +1213,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   String name = MemberName.of("[SPACE]", "[MEMBER]").toString();
    *   Member response = spacesServiceClient.getMember(name);
@@ -1196,7 +1243,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   GetMemberRequest request =
    *       GetMemberRequest.newBuilder()
@@ -1215,7 +1262,13 @@ public class SpacesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a member.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getMember(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SpacesServiceSettings}.
+   *
+   * <p>Gets a member.
    *
    * <p>This API supports the `fields` parameter in
    * [SystemParameterContext](https://cloud.google.com/apis/docs/system-parameters). When the
@@ -1228,7 +1281,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   GetMemberRequest request =
    *       GetMemberRequest.newBuilder()
@@ -1259,7 +1312,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   SpaceName parent = SpaceName.of("[SPACE]");
    *   for (Member element : spacesServiceClient.listMembers(parent).iterateAll()) {
@@ -1294,7 +1347,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   String parent = SpaceName.of("[SPACE]").toString();
    *   for (Member element : spacesServiceClient.listMembers(parent).iterateAll()) {
@@ -1326,7 +1379,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   ListMembersRequest request =
    *       ListMembersRequest.newBuilder()
@@ -1362,7 +1415,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   ListMembersRequest request =
    *       ListMembersRequest.newBuilder()
@@ -1385,7 +1438,14 @@ public class SpacesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists members.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMembers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SpacesServiceSettings}.
+   *
+   * <p>Lists members.
    *
    * <p>This API supports the `fields` parameter in
    * [SystemParameterContext](https://cloud.google.com/apis/docs/system-parameters). When the
@@ -1398,7 +1458,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   ListMembersRequest request =
    *       ListMembersRequest.newBuilder()
@@ -1436,7 +1496,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   MemberName name = MemberName.of("[SPACE]", "[MEMBER]");
    *   spacesServiceClient.deleteMember(name);
@@ -1463,7 +1523,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   String name = MemberName.of("[SPACE]", "[MEMBER]").toString();
    *   spacesServiceClient.deleteMember(name);
@@ -1489,7 +1549,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   DeleteMemberRequest request =
    *       DeleteMemberRequest.newBuilder()
@@ -1508,7 +1568,13 @@ public class SpacesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the member who was previously assigned roles in the space.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteMember(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SpacesServiceSettings}.
+   *
+   * <p>Deletes the member who was previously assigned roles in the space.
    *
    * <p>Sample code:
    *
@@ -1517,7 +1583,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   DeleteMemberRequest request =
    *       DeleteMemberRequest.newBuilder()
@@ -1544,7 +1610,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   Member member = Member.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1579,7 +1645,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   UpdateMemberRequest request =
    *       UpdateMemberRequest.newBuilder()
@@ -1599,7 +1665,13 @@ public class SpacesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a member.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateMember(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SpacesServiceSettings}.
+   *
+   * <p>Updates a member.
    *
    * <p>Sample code:
    *
@@ -1608,7 +1680,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   UpdateMemberRequest request =
    *       UpdateMemberRequest.newBuilder()
@@ -1636,7 +1708,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   BatchUpdateMembersRequest request =
    *       BatchUpdateMembersRequest.newBuilder()
@@ -1657,7 +1729,14 @@ public class SpacesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates members of one space within a batch.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchUpdateMembers(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SpacesServiceSettings}.
+   *
+   * <p>Updates members of one space within a batch.
    *
    * <p>Sample code:
    *
@@ -1666,7 +1745,7 @@ public class SpacesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
    *   BatchUpdateMembersRequest request =
    *       BatchUpdateMembersRequest.newBuilder()

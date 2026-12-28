@@ -19,7 +19,6 @@ package com.google.cloud.alloydb.v1beta.samples;
 // [START alloydb_v1beta_generated_AlloyDBAdmin_Create_SetEndpoint_sync]
 import com.google.cloud.alloydb.v1beta.AlloyDBAdminClient;
 import com.google.cloud.alloydb.v1beta.AlloyDBAdminSettings;
-import com.google.cloud.alloydb.v1beta.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     AlloyDBAdminSettings alloyDBAdminSettings =
         AlloyDBAdminSettings.newBuilder().setEndpoint(myEndpoint).build();
     AlloyDBAdminClient alloyDBAdminClient = AlloyDBAdminClient.create(alloyDBAdminSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    alloyDBAdminClient.close();
   }
 }
 // [END alloydb_v1beta_generated_AlloyDBAdmin_Create_SetEndpoint_sync]

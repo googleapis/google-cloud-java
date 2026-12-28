@@ -169,32 +169,35 @@ public final class ProposalMessagesProto extends com.google.protobuf.GeneratedFi
           + "\017seller_contacts\030\005 \003(\tB)\342A\001\001\372A\"\n"
           + " admanager.googleapis.com/ContactB\n\n"
           + "\010_companyB\007\n"
-          + "\005_type\"\235\004\n"
+          + "\005_type\"\214\005\n"
           + "\027ProposalMarketplaceInfo\022\'\n"
           + "\024marketplace_order_id\030\001 \001(\tB\004\342A\001\003H\000\210\001\001\022!\n"
           + "\016draft_proposal\030\003 \001(\010B\004\342A\001\003H\001\210\001\001\022w\n"
           + "\022negotiation_status\030\004 \001(\0162P.google.ads.admanager"
           + ".v1.ProposalNegotiationStatusEnum.ProposalNegotiationStatusB\004\342A\001\003H\002\210\001\001\022&\n"
           + "\023marketplace_comment\030\005 \001(\tB\004\342A\001\001H\003\210\001\001\022)\n"
-          + "\026new_version_from_buyer\030\007 \001(\010B\004\342A\001\003H\004\210\001\001\022#\n"
-          + "\020buyer_account_id\030\t \001(\003B\004\342A\001\002H\005\210\001\001\022$\n"
+          + "\026new_version_from_buyer\030\007 \001(\010B\004\342A\001\003H\004\210\001\001\022%\n"
+          + "\020buyer_account_id\030\t \001(\003B\006\030\001\342A\001\001H\005\210\001\001\022$\n"
           + "\021partner_client_id\030\n"
-          + " \001(\tB\004\342A\001\003H\006\210\001\001B\027\n"
+          + " \001(\tB\004\342A\001\003H\006\210\001\001\022T\n"
+          + "\022programmatic_buyer\030\014 \001(\tB3\342A\001\001\372A,\n"
+          + "*admanager.googleapis.com/ProgrammaticBuyerH\007\210\001\001B\027\n"
           + "\025_marketplace_order_idB\021\n"
           + "\017_draft_proposalB\025\n"
           + "\023_negotiation_statusB\026\n"
           + "\024_marketplace_commentB\031\n"
           + "\027_new_version_from_buyerB\023\n"
           + "\021_buyer_account_idB\024\n"
-          + "\022_partner_client_id\"\374\002\n"
+          + "\022_partner_client_idB\025\n"
+          + "\023_programmatic_buyer\"\374\002\n"
           + "\022MarketplaceComment\022A\n"
           + "\010proposal\030\001 \001(\tB*\342A\001\003\372A#\n"
           + "!admanager.googleapis.com/ProposalH\000\210\001\001\022\032\n"
           + "\007comment\030\002 \001(\tB\004\342A\001\003H\001\210\001\001\0225\n"
           + "\013create_time\030\003"
           + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022\\\n"
-          + "\016commenter_role\030\004 \001(\01629.google.ads."
-          + "admanager.v1.MarketplaceComment.CommenterRoleB\004\342A\001\003H\002\210\001\001\"F\n\r"
+          + "\016commenter_role\030\004 \001(\01629.google.ads.admanager"
+          + ".v1.MarketplaceComment.CommenterRoleB\004\342A\001\003H\002\210\001\001\"F\n\r"
           + "CommenterRole\022\036\n"
           + "\032COMMENTER_ROLE_UNSPECIFIED\020\000\022\t\n"
           + "\005BUYER\020\001\022\n\n"
@@ -202,11 +205,10 @@ public final class ProposalMessagesProto extends com.google.protobuf.GeneratedFi
           + "\t_proposalB\n\n"
           + "\010_commentB\021\n"
           + "\017_commenter_roleB\311\001\n"
-          + "\033com.google.ads.admanager.v1B\025ProposalMessagesProtoP\001Z@google.go"
-          + "lang.org/genproto/googleapis/ads/admanag"
-          + "er/v1;admanager\252\002\027Google.Ads.AdManager.V"
-          + "1\312\002\027Google\\Ads\\AdManager\\V1\352\002\032Google::Ad"
-          + "s::AdManager::V1b\006proto3"
+          + "\033com.google.ads.admanager.v1B\025ProposalMessagesProtoP\001Z@google.golang.org/"
+          + "genproto/googleapis/ads/admanager/v1;adm"
+          + "anager\252\002\027Google.Ads.AdManager.V1\312\002\027Googl"
+          + "e\\Ads\\AdManager\\V1\352\002\032Google::Ads::AdManager::V1b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -293,6 +295,7 @@ public final class ProposalMessagesProto extends com.google.protobuf.GeneratedFi
               "NewVersionFromBuyer",
               "BuyerAccountId",
               "PartnerClientId",
+              "ProgrammaticBuyer",
             });
     internal_static_google_ads_admanager_v1_MarketplaceComment_descriptor =
         getDescriptor().getMessageType(4);

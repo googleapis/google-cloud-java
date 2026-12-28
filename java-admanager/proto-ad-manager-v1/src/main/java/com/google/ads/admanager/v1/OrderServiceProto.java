@@ -41,14 +41,6 @@ public final class OrderServiceProto extends com.google.protobuf.GeneratedFile {
   }
 
   static final com.google.protobuf.Descriptors.Descriptor
-      internal_static_google_ads_admanager_v1_BatchApproveAndOverbookOrdersRequest_descriptor;
-  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_google_ads_admanager_v1_BatchApproveAndOverbookOrdersRequest_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
-      internal_static_google_ads_admanager_v1_BatchApproveAndOverbookOrdersResponse_descriptor;
-  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_google_ads_admanager_v1_BatchApproveAndOverbookOrdersResponse_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_ads_admanager_v1_BatchApproveOrdersRequest_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_ads_admanager_v1_BatchApproveOrdersRequest_fieldAccessorTable;
@@ -65,14 +57,6 @@ public final class OrderServiceProto extends com.google.protobuf.GeneratedFile {
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_ads_admanager_v1_BatchSubmitOrdersForApprovalResponse_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
-      internal_static_google_ads_admanager_v1_BatchSubmitOrdersForApprovalAndOverbookRequest_descriptor;
-  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_google_ads_admanager_v1_BatchSubmitOrdersForApprovalAndOverbookRequest_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
-      internal_static_google_ads_admanager_v1_BatchSubmitOrdersForApprovalAndOverbookResponse_descriptor;
-  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_google_ads_admanager_v1_BatchSubmitOrdersForApprovalAndOverbookResponse_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_ads_admanager_v1_BatchPauseOrdersRequest_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_ads_admanager_v1_BatchPauseOrdersRequest_fieldAccessorTable;
@@ -88,14 +72,6 @@ public final class OrderServiceProto extends com.google.protobuf.GeneratedFile {
       internal_static_google_ads_admanager_v1_BatchResumeOrdersResponse_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_ads_admanager_v1_BatchResumeOrdersResponse_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
-      internal_static_google_ads_admanager_v1_BatchResumeAndOverbookOrdersRequest_descriptor;
-  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_google_ads_admanager_v1_BatchResumeAndOverbookOrdersRequest_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
-      internal_static_google_ads_admanager_v1_BatchResumeAndOverbookOrdersResponse_descriptor;
-  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_google_ads_admanager_v1_BatchResumeAndOverbookOrdersResponse_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_ads_admanager_v1_BatchApproveOrdersWithoutReservationRequest_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -219,53 +195,37 @@ public final class OrderServiceProto extends com.google.protobuf.GeneratedFile {
           + "ds/admanager/v1/order_messages.proto\032\034go"
           + "ogle/api/annotations.proto\032\027google/api/c"
           + "lient.proto\032\037google/api/field_behavior.proto\032\031google/api/resource.proto\032"
-          + " google/protobuf/field_mask.proto\"\275\001\n"
-          + "$BatchApproveAndOverbookOrdersRequest\0229\n"
-          + "\006parent\030\001 \001(\tB)\342A\001\002\372A\"\n"
-          + " admanager.googleapis.com/Network\0226\n"
-          + "\005names\030\002 \003(\tB\'\342A\001\002\372A \n"
-          + "\036admanager.googleapis.com/Order\022\"\n"
-          + "\024skip_inventory_check\030\003 \001(\010B\004\342A\001\001\"\'\n"
-          + "%BatchApproveAndOverbookOrdersResponse\"\262\001\n"
+          + " google/protobuf/field_mask.proto\"\320\001\n"
           + "\031BatchApproveOrdersRequest\0229\n"
           + "\006parent\030\001 \001(\tB)\342A\001\002\372A\"\n"
           + " admanager.googleapis.com/Network\0226\n"
           + "\005names\030\002 \003(\tB\'\342A\001\002\372A \n"
           + "\036admanager.googleapis.com/Order\022\"\n"
-          + "\024skip_inventory_check\030\003 \001(\010B\004\342A\001\001\"\034\n"
-          + "\032BatchApproveOrdersResponse\"\274\001\n"
+          + "\024skip_inventory_check\030\003 \001(\010B\004\342A\001\001\022\034\n"
+          + "\016allow_overbook\030\004 \001(\010B\004\342A\001\001\"\034\n"
+          + "\032BatchApproveOrdersResponse\"\332\001\n"
           + "#BatchSubmitOrdersForApprovalRequest\0229\n"
           + "\006parent\030\001 \001(\tB)\342A\001\002\372A\"\n"
           + " admanager.googleapis.com/Network\0226\n"
           + "\005names\030\002 \003(\tB\'\342A\001\002\372A \n"
           + "\036admanager.googleapis.com/Order\022\"\n"
-          + "\024skip_inventory_check\030\003 \001(\010B\004\342A\001\001\"&\n"
-          + "$BatchSubmitOrdersForApprovalResponse\"\243\001\n"
-          + ".BatchSubmitOrdersForApprovalAndOverbookRequest\0229\n"
-          + "\006parent\030\001 \001(\tB)\342A\001\002\372A\"\n"
-          + " admanager.googleapis.com/Network\0226\n"
-          + "\005names\030\002 \003(\tB\'\342A\001\002\372A \n"
-          + "\036admanager.googleapis.com/Order\"1\n"
-          + "/BatchSubmitOrdersForApprovalAndOverbookResponse\"\214\001\n"
+          + "\024skip_inventory_check\030\003 \001(\010B\004\342A\001\001\022\034\n"
+          + "\016allow_overbook\030\004 \001(\010B\004\342A\001\001\"&\n"
+          + "$BatchSubmitOrdersForApprovalResponse\"\214\001\n"
           + "\027BatchPauseOrdersRequest\0229\n"
           + "\006parent\030\001 \001(\tB)\342A\001\002\372A\"\n"
           + " admanager.googleapis.com/Network\0226\n"
           + "\005names\030\002 \003(\tB\'\342A\001\002\372A \n"
           + "\036admanager.googleapis.com/Order\"\032\n"
-          + "\030BatchPauseOrdersResponse\"\261\001\n"
+          + "\030BatchPauseOrdersResponse\"\317\001\n"
           + "\030BatchResumeOrdersRequest\0229\n"
           + "\006parent\030\001 \001(\tB)\342A\001\002\372A\"\n"
           + " admanager.googleapis.com/Network\0226\n"
           + "\005names\030\002 \003(\tB\'\342A\001\002\372A \n"
           + "\036admanager.googleapis.com/Order\022\"\n"
-          + "\024skip_inventory_check\030\003 \001(\010B\004\342A\001\001\"\033\n"
-          + "\031BatchResumeOrdersResponse\"\230\001\n"
-          + "#BatchResumeAndOverbookOrdersRequest\0229\n"
-          + "\006parent\030\001 \001(\tB)\342A\001\002\372A\"\n"
-          + " admanager.googleapis.com/Network\0226\n"
-          + "\005names\030\002 \003(\tB\'\342A\001\002\372A \n"
-          + "\036admanager.googleapis.com/Order\"&\n"
-          + "$BatchResumeAndOverbookOrdersResponse\"\240\001\n"
+          + "\024skip_inventory_check\030\003 \001(\010B\004\342A\001\001\022\034\n"
+          + "\016allow_overbook\030\004 \001(\010B\004\342A\001\001\"\033\n"
+          + "\031BatchResumeOrdersResponse\"\240\001\n"
           + "+BatchApproveOrdersWithoutReservationRequest\0229\n"
           + "\006parent\030\001 \001(\tB)\342A\001\002\372A\"\n"
           + " admanager.googleapis.com/Network\0226\n"
@@ -355,60 +315,43 @@ public final class OrderServiceProto extends com.google.protobuf.GeneratedFile {
           + "\030BatchUpdateOrdersRequest\0229\n"
           + "\006parent\030\001 \001(\tB)\342A\001\002\372A\"\n"
           + " admanager.googleapis.com/Network\022C\n"
-          + "\010requests\030\002 \003(\013"
-          + "2+.google.ads.admanager.v1.UpdateOrderRequestB\004\342A\001\002\"K\n"
+          + "\010requests\030\002"
+          + " \003(\0132+.google.ads.admanager.v1.UpdateOrderRequestB\004\342A\001\002\"K\n"
           + "\031BatchUpdateOrdersResponse\022.\n"
-          + "\006orders\030\001 \003(\0132\036.google.ads.admanager.v1.Order2\241$\n"
+          + "\006orders\030\001 \003(\0132\036.google.ads.admanager.v1.Order2\244\036\n"
           + "\014OrderService\022\203\001\n"
-          + "\010GetOrder\022(.google.ads.admanager.v1.GetOrderRequest"
-          + "\032\036.google.ads.admanager.v1.Order\"-\332A\004name\202\323\344\223\002"
+          + "\010GetOrder\022(.google.ads.admanager.v1.GetOrderRe"
+          + "quest\032\036.google.ads.admanager.v1.Order\"-\332A\004name\202\323\344\223\002"
           + " \022\036/v1/{name=networks/*/orders/*}\022\226\001\n\n"
-          + "ListOrders\022*.google.ads.admanager.v1"
-          + ".ListOrdersRequest\032+.google.ads.admanager.v1.ListOrdersResponse\"/\332A\006parent\202\323\344\223\002"
+          + "ListOrders\022*.google.ads.admanager.v1.ListOrdersRequest\032+.google.ads.adm"
+          + "anager.v1.ListOrdersResponse\"/\332A\006parent\202\323\344\223\002"
           + " \022\036/v1/{parent=networks/*}/orders\022\303\001\n"
-          + "\021BatchCreateOrders\0221.google.ads.admanager.v1"
-          + ".BatchCreateOrdersRequest\0322.google.ads.a"
-          + "dmanager.v1.BatchCreateOrdersResponse\"G\332"
-          + "A\017parent,requests\202\323\344\223\002/\"*/v1/{parent=networks/*}/orders:batchCreate:\001*\022\303\001\n"
-          + "\021BatchUpdateOrders\0221.google.ads.admanager.v1.B"
-          + "atchUpdateOrdersRequest\0322.google.ads.adm"
-          + "anager.v1.BatchUpdateOrdersResponse\"G\332A\017"
-          + "parent,requests\202\323\344\223\002/\"*/v1/{parent=networks/*}/orders:batchUpdate:\001*\022\304\001\n"
-          + "\022BatchApproveOrders\0222.google.ads.admanager.v1.Ba"
-          + "tchApproveOrdersRequest\0323.google.ads.adm"
-          + "anager.v1.BatchApproveOrdersResponse\"E\332A"
-          + "\014parent,names\202\323\344\223\0020\"+/v1/{parent=networks/*}/orders:batchApprove:\001*\022\360\001\n"
-          + "\035BatchApproveAndOverbookOrders\022=.google.ads.adman"
-          + "ager.v1.BatchApproveAndOverbookOrdersRequest\032>.google.ads.admanager.v1.BatchAppr"
-          + "oveAndOverbookOrdersResponse\"P\332A\014parent,"
-          + "names\202\323\344\223\002;\"6/v1/{parent=networks/*}/orders:batchApproveAndOverbook:\001*\022\354\001\n"
-          + "\034BatchSubmitOrdersForApproval\022<.google.ads.adm"
-          + "anager.v1.BatchSubmitOrdersForApprovalRequest\032=.google.ads.admanager.v1.BatchSub"
-          + "mitOrdersForApprovalResponse\"O\332A\014parent,"
-          + "names\202\323\344\223\002:\"5/v1/{parent=networks/*}/orders:batchSubmitForApproval:\001*\022\230\002\n"
-          + "\'BatchSubmitOrdersForApprovalAndOverbook\022G.goog"
-          + "le.ads.admanager.v1.BatchSubmitOrdersForApprovalAndOverbookRequest\032H.google.ads."
-          + "admanager.v1.BatchSubmitOrdersForApprova"
-          + "lAndOverbookResponse\"Z\332A\014parent,names\202\323\344"
-          + "\223\002E\"@/v1/{parent=networks/*}/orders:batchSubmitForApprovalAndOverbook:\001*\022\320\002\n"
-          + "5BatchSubmitOrdersForApprovalWithoutReservat"
-          + "ionChanges\022U.google.ads.admanager.v1.BatchSubmitOrdersForApprovalWithoutReservat"
-          + "ionChangesRequest\032V.google.ads.admanager.v1.BatchSubmitOrdersForApprovalWithoutR"
-          + "eservationChangesResponse\"h\332A\014parent,nam"
-          + "es\202\323\344\223\002S\"N/v1/{parent=networks/*}/orders"
-          + ":batchSubmitForApprovalWithoutReservationChanges:\001*\022\274\001\n"
-          + "\020BatchPauseOrders\0220.google.ads.admanager.v1.BatchPauseOrdersReque"
-          + "st\0321.google.ads.admanager.v1.BatchPauseO"
-          + "rdersResponse\"C\332A\014parent,names\202\323\344\223\002.\")/v"
-          + "1/{parent=networks/*}/orders:batchPause:\001*\022\300\001\n"
-          + "\021BatchResumeOrders\0221.google.ads.admanager.v1.BatchResumeOrdersRequest\0322.go"
-          + "ogle.ads.admanager.v1.BatchResumeOrdersR"
-          + "esponse\"D\332A\014parent,names\202\323\344\223\002/\"*/v1/{par"
-          + "ent=networks/*}/orders:batchResume:\001*\022\354\001\n"
-          + "\034BatchResumeAndOverbookOrders\022<.google.ads.admanager.v1.BatchResumeAndOverbookO"
-          + "rdersRequest\032=.google.ads.admanager.v1.B"
-          + "atchResumeAndOverbookOrdersResponse\"O\332A\014"
-          + "parent,names\202\323\344\223\002:\"5/v1/{parent=networks/*}/orders:batchResumeAndOverbook:\001*\022\214\002\n"
+          + "\021BatchCreateOrders\0221.google.ads.admanag"
+          + "er.v1.BatchCreateOrdersRequest\0322.google.ads.admanager.v1.BatchCreateOrdersRespon"
+          + "se\"G\332A\017parent,requests\202\323\344\223\002/\"*/v1/{parent=networks/*}/orders:batchCreate:\001*\022\303\001\n"
+          + "\021BatchUpdateOrders\0221.google.ads.admanager"
+          + ".v1.BatchUpdateOrdersRequest\0322.google.ads.admanager.v1.BatchUpdateOrdersResponse"
+          + "\"G\332A\017parent,requests\202\323\344\223\002/\"*/v1/{parent=networks/*}/orders:batchUpdate:\001*\022\304\001\n"
+          + "\022BatchApproveOrders\0222.google.ads.admanager."
+          + "v1.BatchApproveOrdersRequest\0323.google.ads.admanager.v1.BatchApproveOrdersRespons"
+          + "e\"E\332A\014parent,names\202\323\344\223\0020\"+/v1/{parent=networks/*}/orders:batchApprove:\001*\022\354\001\n"
+          + "\034BatchSubmitOrdersForApproval\022<.google.ads.a"
+          + "dmanager.v1.BatchSubmitOrdersForApprovalRequest\032=.google.ads.admanager.v1.BatchS"
+          + "ubmitOrdersForApprovalResponse\"O\332A\014paren"
+          + "t,names\202\323\344\223\002:\"5/v1/{parent=networks/*}/orders:batchSubmitForApproval:\001*\022\320\002\n"
+          + "5BatchSubmitOrdersForApprovalWithoutReservati"
+          + "onChanges\022U.google.ads.admanager.v1.BatchSubmitOrdersForApprovalWithoutReservati"
+          + "onChangesRequest\032V.google.ads.admanager.v1.BatchSubmitOrdersForApprovalWithoutRe"
+          + "servationChangesResponse\"h\332A\014parent,name"
+          + "s\202\323\344\223\002S\"N/v1/{parent=networks/*}/orders:"
+          + "batchSubmitForApprovalWithoutReservationChanges:\001*\022\274\001\n"
+          + "\020BatchPauseOrders\0220.google.ads.admanager.v1.BatchPauseOrdersReques"
+          + "t\0321.google.ads.admanager.v1.BatchPauseOr"
+          + "dersResponse\"C\332A\014parent,names\202\323\344\223\002.\")/v1"
+          + "/{parent=networks/*}/orders:batchPause:\001*\022\300\001\n"
+          + "\021BatchResumeOrders\0221.google.ads.admanager.v1.BatchResumeOrdersRequest\0322.goo"
+          + "gle.ads.admanager.v1.BatchResumeOrdersRe"
+          + "sponse\"D\332A\014parent,names\202\323\344\223\002/\"*/v1/{parent=networks/*}/orders:batchResume:\001*\022\214\002\n"
           + "$BatchApproveOrdersWithoutReservation\022D.google.ads.admanager.v1.BatchApproveOrde"
           + "rsWithoutReservationRequest\032E.google.ads.admanager.v1.BatchApproveOrdersWithoutR"
           + "eservationResponse\"W\332A\014parent,names\202\323\344\223\002"
@@ -460,64 +403,36 @@ public final class OrderServiceProto extends com.google.protobuf.GeneratedFile {
               com.google.api.ResourceProto.getDescriptor(),
               com.google.protobuf.FieldMaskProto.getDescriptor(),
             });
-    internal_static_google_ads_admanager_v1_BatchApproveAndOverbookOrdersRequest_descriptor =
-        getDescriptor().getMessageType(0);
-    internal_static_google_ads_admanager_v1_BatchApproveAndOverbookOrdersRequest_fieldAccessorTable =
-        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-            internal_static_google_ads_admanager_v1_BatchApproveAndOverbookOrdersRequest_descriptor,
-            new java.lang.String[] {
-              "Parent", "Names", "SkipInventoryCheck",
-            });
-    internal_static_google_ads_admanager_v1_BatchApproveAndOverbookOrdersResponse_descriptor =
-        getDescriptor().getMessageType(1);
-    internal_static_google_ads_admanager_v1_BatchApproveAndOverbookOrdersResponse_fieldAccessorTable =
-        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-            internal_static_google_ads_admanager_v1_BatchApproveAndOverbookOrdersResponse_descriptor,
-            new java.lang.String[] {});
     internal_static_google_ads_admanager_v1_BatchApproveOrdersRequest_descriptor =
-        getDescriptor().getMessageType(2);
+        getDescriptor().getMessageType(0);
     internal_static_google_ads_admanager_v1_BatchApproveOrdersRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchApproveOrdersRequest_descriptor,
             new java.lang.String[] {
-              "Parent", "Names", "SkipInventoryCheck",
+              "Parent", "Names", "SkipInventoryCheck", "AllowOverbook",
             });
     internal_static_google_ads_admanager_v1_BatchApproveOrdersResponse_descriptor =
-        getDescriptor().getMessageType(3);
+        getDescriptor().getMessageType(1);
     internal_static_google_ads_admanager_v1_BatchApproveOrdersResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchApproveOrdersResponse_descriptor,
             new java.lang.String[] {});
     internal_static_google_ads_admanager_v1_BatchSubmitOrdersForApprovalRequest_descriptor =
-        getDescriptor().getMessageType(4);
+        getDescriptor().getMessageType(2);
     internal_static_google_ads_admanager_v1_BatchSubmitOrdersForApprovalRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchSubmitOrdersForApprovalRequest_descriptor,
             new java.lang.String[] {
-              "Parent", "Names", "SkipInventoryCheck",
+              "Parent", "Names", "SkipInventoryCheck", "AllowOverbook",
             });
     internal_static_google_ads_admanager_v1_BatchSubmitOrdersForApprovalResponse_descriptor =
-        getDescriptor().getMessageType(5);
+        getDescriptor().getMessageType(3);
     internal_static_google_ads_admanager_v1_BatchSubmitOrdersForApprovalResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchSubmitOrdersForApprovalResponse_descriptor,
             new java.lang.String[] {});
-    internal_static_google_ads_admanager_v1_BatchSubmitOrdersForApprovalAndOverbookRequest_descriptor =
-        getDescriptor().getMessageType(6);
-    internal_static_google_ads_admanager_v1_BatchSubmitOrdersForApprovalAndOverbookRequest_fieldAccessorTable =
-        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-            internal_static_google_ads_admanager_v1_BatchSubmitOrdersForApprovalAndOverbookRequest_descriptor,
-            new java.lang.String[] {
-              "Parent", "Names",
-            });
-    internal_static_google_ads_admanager_v1_BatchSubmitOrdersForApprovalAndOverbookResponse_descriptor =
-        getDescriptor().getMessageType(7);
-    internal_static_google_ads_admanager_v1_BatchSubmitOrdersForApprovalAndOverbookResponse_fieldAccessorTable =
-        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-            internal_static_google_ads_admanager_v1_BatchSubmitOrdersForApprovalAndOverbookResponse_descriptor,
-            new java.lang.String[] {});
     internal_static_google_ads_admanager_v1_BatchPauseOrdersRequest_descriptor =
-        getDescriptor().getMessageType(8);
+        getDescriptor().getMessageType(4);
     internal_static_google_ads_admanager_v1_BatchPauseOrdersRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchPauseOrdersRequest_descriptor,
@@ -525,41 +440,27 @@ public final class OrderServiceProto extends com.google.protobuf.GeneratedFile {
               "Parent", "Names",
             });
     internal_static_google_ads_admanager_v1_BatchPauseOrdersResponse_descriptor =
-        getDescriptor().getMessageType(9);
+        getDescriptor().getMessageType(5);
     internal_static_google_ads_admanager_v1_BatchPauseOrdersResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchPauseOrdersResponse_descriptor,
             new java.lang.String[] {});
     internal_static_google_ads_admanager_v1_BatchResumeOrdersRequest_descriptor =
-        getDescriptor().getMessageType(10);
+        getDescriptor().getMessageType(6);
     internal_static_google_ads_admanager_v1_BatchResumeOrdersRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchResumeOrdersRequest_descriptor,
             new java.lang.String[] {
-              "Parent", "Names", "SkipInventoryCheck",
+              "Parent", "Names", "SkipInventoryCheck", "AllowOverbook",
             });
     internal_static_google_ads_admanager_v1_BatchResumeOrdersResponse_descriptor =
-        getDescriptor().getMessageType(11);
+        getDescriptor().getMessageType(7);
     internal_static_google_ads_admanager_v1_BatchResumeOrdersResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchResumeOrdersResponse_descriptor,
             new java.lang.String[] {});
-    internal_static_google_ads_admanager_v1_BatchResumeAndOverbookOrdersRequest_descriptor =
-        getDescriptor().getMessageType(12);
-    internal_static_google_ads_admanager_v1_BatchResumeAndOverbookOrdersRequest_fieldAccessorTable =
-        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-            internal_static_google_ads_admanager_v1_BatchResumeAndOverbookOrdersRequest_descriptor,
-            new java.lang.String[] {
-              "Parent", "Names",
-            });
-    internal_static_google_ads_admanager_v1_BatchResumeAndOverbookOrdersResponse_descriptor =
-        getDescriptor().getMessageType(13);
-    internal_static_google_ads_admanager_v1_BatchResumeAndOverbookOrdersResponse_fieldAccessorTable =
-        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-            internal_static_google_ads_admanager_v1_BatchResumeAndOverbookOrdersResponse_descriptor,
-            new java.lang.String[] {});
     internal_static_google_ads_admanager_v1_BatchApproveOrdersWithoutReservationRequest_descriptor =
-        getDescriptor().getMessageType(14);
+        getDescriptor().getMessageType(8);
     internal_static_google_ads_admanager_v1_BatchApproveOrdersWithoutReservationRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchApproveOrdersWithoutReservationRequest_descriptor,
@@ -567,13 +468,13 @@ public final class OrderServiceProto extends com.google.protobuf.GeneratedFile {
               "Parent", "Names",
             });
     internal_static_google_ads_admanager_v1_BatchApproveOrdersWithoutReservationResponse_descriptor =
-        getDescriptor().getMessageType(15);
+        getDescriptor().getMessageType(9);
     internal_static_google_ads_admanager_v1_BatchApproveOrdersWithoutReservationResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchApproveOrdersWithoutReservationResponse_descriptor,
             new java.lang.String[] {});
     internal_static_google_ads_admanager_v1_BatchArchiveOrdersRequest_descriptor =
-        getDescriptor().getMessageType(16);
+        getDescriptor().getMessageType(10);
     internal_static_google_ads_admanager_v1_BatchArchiveOrdersRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchArchiveOrdersRequest_descriptor,
@@ -581,13 +482,13 @@ public final class OrderServiceProto extends com.google.protobuf.GeneratedFile {
               "Parent", "Names",
             });
     internal_static_google_ads_admanager_v1_BatchArchiveOrdersResponse_descriptor =
-        getDescriptor().getMessageType(17);
+        getDescriptor().getMessageType(11);
     internal_static_google_ads_admanager_v1_BatchArchiveOrdersResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchArchiveOrdersResponse_descriptor,
             new java.lang.String[] {});
     internal_static_google_ads_admanager_v1_BatchUnarchiveOrdersRequest_descriptor =
-        getDescriptor().getMessageType(18);
+        getDescriptor().getMessageType(12);
     internal_static_google_ads_admanager_v1_BatchUnarchiveOrdersRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchUnarchiveOrdersRequest_descriptor,
@@ -595,13 +496,13 @@ public final class OrderServiceProto extends com.google.protobuf.GeneratedFile {
               "Parent", "Names",
             });
     internal_static_google_ads_admanager_v1_BatchUnarchiveOrdersResponse_descriptor =
-        getDescriptor().getMessageType(19);
+        getDescriptor().getMessageType(13);
     internal_static_google_ads_admanager_v1_BatchUnarchiveOrdersResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchUnarchiveOrdersResponse_descriptor,
             new java.lang.String[] {});
     internal_static_google_ads_admanager_v1_BatchDeleteOrdersRequest_descriptor =
-        getDescriptor().getMessageType(20);
+        getDescriptor().getMessageType(14);
     internal_static_google_ads_admanager_v1_BatchDeleteOrdersRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchDeleteOrdersRequest_descriptor,
@@ -609,13 +510,13 @@ public final class OrderServiceProto extends com.google.protobuf.GeneratedFile {
               "Parent", "Names",
             });
     internal_static_google_ads_admanager_v1_BatchDeleteOrdersResponse_descriptor =
-        getDescriptor().getMessageType(21);
+        getDescriptor().getMessageType(15);
     internal_static_google_ads_admanager_v1_BatchDeleteOrdersResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchDeleteOrdersResponse_descriptor,
             new java.lang.String[] {});
     internal_static_google_ads_admanager_v1_BatchDisapproveOrdersRequest_descriptor =
-        getDescriptor().getMessageType(22);
+        getDescriptor().getMessageType(16);
     internal_static_google_ads_admanager_v1_BatchDisapproveOrdersRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchDisapproveOrdersRequest_descriptor,
@@ -623,13 +524,13 @@ public final class OrderServiceProto extends com.google.protobuf.GeneratedFile {
               "Parent", "Names",
             });
     internal_static_google_ads_admanager_v1_BatchDisapproveOrdersResponse_descriptor =
-        getDescriptor().getMessageType(23);
+        getDescriptor().getMessageType(17);
     internal_static_google_ads_admanager_v1_BatchDisapproveOrdersResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchDisapproveOrdersResponse_descriptor,
             new java.lang.String[] {});
     internal_static_google_ads_admanager_v1_BatchDisapproveOrdersWithoutReservationChangesRequest_descriptor =
-        getDescriptor().getMessageType(24);
+        getDescriptor().getMessageType(18);
     internal_static_google_ads_admanager_v1_BatchDisapproveOrdersWithoutReservationChangesRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchDisapproveOrdersWithoutReservationChangesRequest_descriptor,
@@ -637,13 +538,13 @@ public final class OrderServiceProto extends com.google.protobuf.GeneratedFile {
               "Parent", "Names",
             });
     internal_static_google_ads_admanager_v1_BatchDisapproveOrdersWithoutReservationChangesResponse_descriptor =
-        getDescriptor().getMessageType(25);
+        getDescriptor().getMessageType(19);
     internal_static_google_ads_admanager_v1_BatchDisapproveOrdersWithoutReservationChangesResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchDisapproveOrdersWithoutReservationChangesResponse_descriptor,
             new java.lang.String[] {});
     internal_static_google_ads_admanager_v1_BatchRetractOrdersRequest_descriptor =
-        getDescriptor().getMessageType(26);
+        getDescriptor().getMessageType(20);
     internal_static_google_ads_admanager_v1_BatchRetractOrdersRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchRetractOrdersRequest_descriptor,
@@ -651,13 +552,13 @@ public final class OrderServiceProto extends com.google.protobuf.GeneratedFile {
               "Parent", "Names",
             });
     internal_static_google_ads_admanager_v1_BatchRetractOrdersResponse_descriptor =
-        getDescriptor().getMessageType(27);
+        getDescriptor().getMessageType(21);
     internal_static_google_ads_admanager_v1_BatchRetractOrdersResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchRetractOrdersResponse_descriptor,
             new java.lang.String[] {});
     internal_static_google_ads_admanager_v1_BatchRetractOrdersWithoutReservationChangesRequest_descriptor =
-        getDescriptor().getMessageType(28);
+        getDescriptor().getMessageType(22);
     internal_static_google_ads_admanager_v1_BatchRetractOrdersWithoutReservationChangesRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchRetractOrdersWithoutReservationChangesRequest_descriptor,
@@ -665,13 +566,13 @@ public final class OrderServiceProto extends com.google.protobuf.GeneratedFile {
               "Parent", "Names",
             });
     internal_static_google_ads_admanager_v1_BatchRetractOrdersWithoutReservationChangesResponse_descriptor =
-        getDescriptor().getMessageType(29);
+        getDescriptor().getMessageType(23);
     internal_static_google_ads_admanager_v1_BatchRetractOrdersWithoutReservationChangesResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchRetractOrdersWithoutReservationChangesResponse_descriptor,
             new java.lang.String[] {});
     internal_static_google_ads_admanager_v1_BatchSubmitOrdersForApprovalWithoutReservationChangesRequest_descriptor =
-        getDescriptor().getMessageType(30);
+        getDescriptor().getMessageType(24);
     internal_static_google_ads_admanager_v1_BatchSubmitOrdersForApprovalWithoutReservationChangesRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchSubmitOrdersForApprovalWithoutReservationChangesRequest_descriptor,
@@ -679,13 +580,13 @@ public final class OrderServiceProto extends com.google.protobuf.GeneratedFile {
               "Parent", "Names",
             });
     internal_static_google_ads_admanager_v1_BatchSubmitOrdersForApprovalWithoutReservationChangesResponse_descriptor =
-        getDescriptor().getMessageType(31);
+        getDescriptor().getMessageType(25);
     internal_static_google_ads_admanager_v1_BatchSubmitOrdersForApprovalWithoutReservationChangesResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchSubmitOrdersForApprovalWithoutReservationChangesResponse_descriptor,
             new java.lang.String[] {});
     internal_static_google_ads_admanager_v1_GetOrderRequest_descriptor =
-        getDescriptor().getMessageType(32);
+        getDescriptor().getMessageType(26);
     internal_static_google_ads_admanager_v1_GetOrderRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_GetOrderRequest_descriptor,
@@ -693,7 +594,7 @@ public final class OrderServiceProto extends com.google.protobuf.GeneratedFile {
               "Name",
             });
     internal_static_google_ads_admanager_v1_ListOrdersRequest_descriptor =
-        getDescriptor().getMessageType(33);
+        getDescriptor().getMessageType(27);
     internal_static_google_ads_admanager_v1_ListOrdersRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_ListOrdersRequest_descriptor,
@@ -701,7 +602,7 @@ public final class OrderServiceProto extends com.google.protobuf.GeneratedFile {
               "Parent", "PageSize", "PageToken", "Filter", "OrderBy", "Skip",
             });
     internal_static_google_ads_admanager_v1_ListOrdersResponse_descriptor =
-        getDescriptor().getMessageType(34);
+        getDescriptor().getMessageType(28);
     internal_static_google_ads_admanager_v1_ListOrdersResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_ListOrdersResponse_descriptor,
@@ -709,7 +610,7 @@ public final class OrderServiceProto extends com.google.protobuf.GeneratedFile {
               "Orders", "NextPageToken", "TotalSize",
             });
     internal_static_google_ads_admanager_v1_CreateOrderRequest_descriptor =
-        getDescriptor().getMessageType(35);
+        getDescriptor().getMessageType(29);
     internal_static_google_ads_admanager_v1_CreateOrderRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_CreateOrderRequest_descriptor,
@@ -717,7 +618,7 @@ public final class OrderServiceProto extends com.google.protobuf.GeneratedFile {
               "Parent", "Order",
             });
     internal_static_google_ads_admanager_v1_UpdateOrderRequest_descriptor =
-        getDescriptor().getMessageType(36);
+        getDescriptor().getMessageType(30);
     internal_static_google_ads_admanager_v1_UpdateOrderRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_UpdateOrderRequest_descriptor,
@@ -725,7 +626,7 @@ public final class OrderServiceProto extends com.google.protobuf.GeneratedFile {
               "Order", "UpdateMask",
             });
     internal_static_google_ads_admanager_v1_BatchCreateOrdersRequest_descriptor =
-        getDescriptor().getMessageType(37);
+        getDescriptor().getMessageType(31);
     internal_static_google_ads_admanager_v1_BatchCreateOrdersRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchCreateOrdersRequest_descriptor,
@@ -733,7 +634,7 @@ public final class OrderServiceProto extends com.google.protobuf.GeneratedFile {
               "Parent", "Requests",
             });
     internal_static_google_ads_admanager_v1_BatchCreateOrdersResponse_descriptor =
-        getDescriptor().getMessageType(38);
+        getDescriptor().getMessageType(32);
     internal_static_google_ads_admanager_v1_BatchCreateOrdersResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchCreateOrdersResponse_descriptor,
@@ -741,7 +642,7 @@ public final class OrderServiceProto extends com.google.protobuf.GeneratedFile {
               "Orders",
             });
     internal_static_google_ads_admanager_v1_BatchUpdateOrdersRequest_descriptor =
-        getDescriptor().getMessageType(39);
+        getDescriptor().getMessageType(33);
     internal_static_google_ads_admanager_v1_BatchUpdateOrdersRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchUpdateOrdersRequest_descriptor,
@@ -749,7 +650,7 @@ public final class OrderServiceProto extends com.google.protobuf.GeneratedFile {
               "Parent", "Requests",
             });
     internal_static_google_ads_admanager_v1_BatchUpdateOrdersResponse_descriptor =
-        getDescriptor().getMessageType(40);
+        getDescriptor().getMessageType(34);
     internal_static_google_ads_admanager_v1_BatchUpdateOrdersResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_BatchUpdateOrdersResponse_descriptor,

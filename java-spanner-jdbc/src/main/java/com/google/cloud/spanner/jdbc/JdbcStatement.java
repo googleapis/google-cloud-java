@@ -16,8 +16,6 @@
 
 package com.google.cloud.spanner.jdbc;
 
-import static com.google.cloud.spanner.jdbc.JdbcConnection.NO_GENERATED_KEY_COLUMNS;
-
 import com.google.cloud.spanner.Options;
 import com.google.cloud.spanner.Options.QueryOption;
 import com.google.cloud.spanner.PartitionOptions;
@@ -39,11 +37,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-import java.util.stream.Collectors;
 
 /** Implementation of {@link java.sql.Statement} for Google Cloud Spanner. */
 class JdbcStatement extends AbstractJdbcStatement implements CloudSpannerJdbcStatement {
-  static final ImmutableList<String> ALL_COLUMNS = ImmutableList.of("*");
 
   enum BatchType {
     NONE,
@@ -82,10 +78,10 @@ class JdbcStatement extends AbstractJdbcStatement implements CloudSpannerJdbcSta
    */
   @Override
   public int executeUpdate(String sql) throws SQLException {
-    return executeUpdate(sql, NO_GENERATED_KEY_COLUMNS);
+    return executeUpdate(sql, GeneratedKeysColumns.NONE);
   }
 
-  private int executeUpdate(String sql, ImmutableList<String> generatedKeysColumns)
+  private int executeUpdate(String sql, GeneratedKeysColumns generatedKeysColumns)
       throws SQLException {
     return checkedCast(executeLargeUpdate(sql, generatedKeysColumns));
   }
@@ -98,15 +94,15 @@ class JdbcStatement extends AbstractJdbcStatement implements CloudSpannerJdbcSta
    */
   @Override
   public long executeLargeUpdate(String sql) throws SQLException {
-    return executeLargeUpdate(sql, NO_GENERATED_KEY_COLUMNS);
+    return executeLargeUpdate(sql, GeneratedKeysColumns.NONE);
   }
 
-  private long executeLargeUpdate(String sql, ImmutableList<String> generatedKeysColumns)
+  private long executeLargeUpdate(String sql, GeneratedKeysColumns generatedKeysColumns)
       throws SQLException {
     return executeLargeUpdate(Statement.of(sql), generatedKeysColumns);
   }
 
-  protected long executeLargeUpdate(Statement statement, ImmutableList<String> generatedKeysColumns)
+  protected long executeLargeUpdate(Statement statement, GeneratedKeysColumns generatedKeysColumns)
       throws SQLException {
     Preconditions.checkNotNull(generatedKeysColumns);
     checkClosed();
@@ -115,7 +111,7 @@ class JdbcStatement extends AbstractJdbcStatement implements CloudSpannerJdbcSta
     StatementResult result = execute(statementWithReturningClause);
     switch (result.getResultType()) {
       case RESULT_SET:
-        if (generatedKeysColumns.isEmpty()) {
+        if (generatedKeysColumns.isNone()) {
           // Close the result set as we are not going to return it to the user. This prevents the
           // underlying session from potentially being leaked.
           throw closeResultSetAndCreateInvalidQueryException(result);
@@ -190,31 +186,33 @@ class JdbcStatement extends AbstractJdbcStatement implements CloudSpannerJdbcSta
    *   <li>The DML statement does not already contain a THEN RETURN/RETURNING clause
    * </ol>
    */
-  Statement addReturningToStatement(Statement statement, ImmutableList<String> generatedKeysColumns)
+  Statement addReturningToStatement(Statement statement, GeneratedKeysColumns generatedKeysColumns)
       throws SQLException {
-    if (Preconditions.checkNotNull(generatedKeysColumns).isEmpty()) {
+    if (Preconditions.checkNotNull(generatedKeysColumns).isNone()) {
       return statement;
     }
     // Check if the statement is a DML statement or not.
     ParsedStatement parsedStatement = getConnection().getParser().parse(statement);
     if (parsedStatement.isUpdate() && !parsedStatement.hasReturningClause()) {
-      if (generatedKeysColumns.size() == 1
-          && ALL_COLUMNS.get(0).equals(generatedKeysColumns.get(0))) {
+      if (generatedKeysColumns.isAll()) {
         // Add a 'THEN RETURN/RETURNING *' clause to the statement.
         return statement.toBuilder()
             .replace(statement.getSql() + getReturningAllColumnsClause())
             .build();
       }
       // Add a 'THEN RETURN/RETURNING col1, col2, ...' to the statement.
-      // The column names will be quoted using the dialect-specific identifier quoting character.
-      return statement.toBuilder()
-          .replace(
-              generatedKeysColumns.stream()
-                  .map(this::quoteColumn)
-                  .collect(
-                      Collectors.joining(
-                          ", ", statement.getSql() + getReturningClause() + " ", "")))
-          .build();
+      // The column names will be quoted and escaped using the dialect-specific identifier quoting
+      // rules.
+      StringBuilder builder =
+          new StringBuilder(statement.getSql()).append(getReturningClause()).append(' ');
+      ImmutableList<String> columnNames = generatedKeysColumns.getColumnNames();
+      for (int index = 0; index < columnNames.size(); index++) {
+        if (index > 0) {
+          builder.append(", ");
+        }
+        builder.append(quoteColumn(columnNames.get(index)));
+      }
+      return statement.toBuilder().replace(builder.toString()).build();
     }
     return statement;
   }
@@ -241,23 +239,21 @@ class JdbcStatement extends AbstractJdbcStatement implements CloudSpannerJdbcSta
     }
   }
 
-  /** Adds dialect-specific quotes to the given column name. */
-  String quoteColumn(String column) {
-    switch (getConnection().getDialect()) {
-      case POSTGRESQL:
-        return "\"" + column + "\"";
-      case GOOGLE_STANDARD_SQL:
-      default:
-        return "`" + column + "`";
+  /** Quotes and escapes the given column name using the dialect-specific identifier rules. */
+  String quoteColumn(String column) throws SQLException {
+    try {
+      return getConnection().getParser().quoteIdentifier(column);
+    } catch (SpannerException spannerException) {
+      throw JdbcSqlExceptionFactory.of(spannerException);
     }
   }
 
   @Override
   public boolean execute(String sql) throws SQLException {
-    return executeStatement(Statement.of(sql), NO_GENERATED_KEY_COLUMNS);
+    return executeStatement(Statement.of(sql), GeneratedKeysColumns.NONE);
   }
 
-  boolean executeStatement(Statement statement, ImmutableList<String> generatedKeysColumns)
+  boolean executeStatement(Statement statement, GeneratedKeysColumns generatedKeysColumns)
       throws SQLException {
     checkClosed();
     // This will return the same Statement instance if no THEN RETURN clause is added to the
@@ -537,8 +533,8 @@ class JdbcStatement extends AbstractJdbcStatement implements CloudSpannerJdbcSta
     return executeUpdate(
         sql,
         autoGeneratedKeys == java.sql.Statement.RETURN_GENERATED_KEYS
-            ? ALL_COLUMNS
-            : NO_GENERATED_KEY_COLUMNS);
+            ? GeneratedKeysColumns.ALL
+            : GeneratedKeysColumns.NONE);
   }
 
   @Override
@@ -546,14 +542,13 @@ class JdbcStatement extends AbstractJdbcStatement implements CloudSpannerJdbcSta
     // This should preferably have returned an error, but the initial version of the driver just
     // accepted and ignored this. Starting to throw an error now would be a breaking change.
     // TODO: Consider throwing an Unsupported error for the next major version bump.
-    return executeUpdate(sql, NO_GENERATED_KEY_COLUMNS);
+    return executeUpdate(sql, GeneratedKeysColumns.NONE);
   }
 
   @Override
   public int executeUpdate(String sql, String[] columnNames) throws SQLException {
-    return executeUpdate(
-        sql,
-        isNullOrEmpty(columnNames) ? NO_GENERATED_KEY_COLUMNS : ImmutableList.copyOf(columnNames));
+    checkClosed();
+    return executeUpdate(sql, GeneratedKeysColumns.of(columnNames));
   }
 
   @Override
@@ -561,8 +556,8 @@ class JdbcStatement extends AbstractJdbcStatement implements CloudSpannerJdbcSta
     return executeLargeUpdate(
         sql,
         autoGeneratedKeys == java.sql.Statement.RETURN_GENERATED_KEYS
-            ? ALL_COLUMNS
-            : NO_GENERATED_KEY_COLUMNS);
+            ? GeneratedKeysColumns.ALL
+            : GeneratedKeysColumns.NONE);
   }
 
   @Override
@@ -570,14 +565,13 @@ class JdbcStatement extends AbstractJdbcStatement implements CloudSpannerJdbcSta
     // This should preferably have returned an error, but the initial version of the driver just
     // accepted and ignored this. Starting to throw an error now would be a breaking change.
     // TODO: Consider throwing an Unsupported error for the next major version bump.
-    return executeLargeUpdate(sql, NO_GENERATED_KEY_COLUMNS);
+    return executeLargeUpdate(sql, GeneratedKeysColumns.NONE);
   }
 
   @Override
   public long executeLargeUpdate(String sql, String[] columnNames) throws SQLException {
-    return executeLargeUpdate(
-        sql,
-        isNullOrEmpty(columnNames) ? NO_GENERATED_KEY_COLUMNS : ImmutableList.copyOf(columnNames));
+    checkClosed();
+    return executeLargeUpdate(sql, GeneratedKeysColumns.of(columnNames));
   }
 
   @Override
@@ -585,8 +579,8 @@ class JdbcStatement extends AbstractJdbcStatement implements CloudSpannerJdbcSta
     return executeStatement(
         Statement.of(sql),
         autoGeneratedKeys == java.sql.Statement.RETURN_GENERATED_KEYS
-            ? ALL_COLUMNS
-            : NO_GENERATED_KEY_COLUMNS);
+            ? GeneratedKeysColumns.ALL
+            : GeneratedKeysColumns.NONE);
   }
 
   @Override
@@ -594,18 +588,13 @@ class JdbcStatement extends AbstractJdbcStatement implements CloudSpannerJdbcSta
     // This should preferably have returned an error, but the initial version of the driver just
     // accepted and ignored this. Starting to throw an error now would be a breaking change.
     // TODO: Consider throwing an Unsupported error for the next major version bump.
-    return executeStatement(Statement.of(sql), NO_GENERATED_KEY_COLUMNS);
+    return executeStatement(Statement.of(sql), GeneratedKeysColumns.NONE);
   }
 
   @Override
   public boolean execute(String sql, String[] columnNames) throws SQLException {
-    return executeStatement(
-        Statement.of(sql),
-        isNullOrEmpty(columnNames) ? NO_GENERATED_KEY_COLUMNS : ImmutableList.copyOf(columnNames));
-  }
-
-  static boolean isNullOrEmpty(String[] columnNames) {
-    return columnNames == null || columnNames.length == 0;
+    checkClosed();
+    return executeStatement(Statement.of(sql), GeneratedKeysColumns.of(columnNames));
   }
 
   @Override

@@ -54,7 +54,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
  *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
  *   DataPolicy dataPolicy = DataPolicy.newBuilder().build();
@@ -255,8 +255,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of DataPolicyServiceSettings to
  * create(). For example:
@@ -268,13 +269,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DataPolicyServiceSettings dataPolicyServiceSettings =
  *     DataPolicyServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DataPolicyServiceClient dataPolicyServiceClient =
  *     DataPolicyServiceClient.create(dataPolicyServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataPolicyServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -284,11 +288,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DataPolicyServiceSettings dataPolicyServiceSettings =
  *     DataPolicyServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DataPolicyServiceClient dataPolicyServiceClient =
  *     DataPolicyServiceClient.create(dataPolicyServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataPolicyServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -299,11 +306,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DataPolicyServiceSettings dataPolicyServiceSettings =
  *     DataPolicyServiceSettings.newHttpJsonBuilder().build();
  * DataPolicyServiceClient dataPolicyServiceClient =
  *     DataPolicyServiceClient.create(dataPolicyServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataPolicyServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -372,7 +381,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   DataPolicy dataPolicy = DataPolicy.newBuilder().build();
@@ -413,7 +422,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   DataPolicy dataPolicy = DataPolicy.newBuilder().build();
@@ -454,7 +463,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   CreateDataPolicyRequest request =
    *       CreateDataPolicyRequest.newBuilder()
@@ -475,8 +484,15 @@ public class DataPolicyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new data policy under a project with the given `data_policy_id` (used as the display
-   * name), and data policy type.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDataPolicy(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataPolicyServiceSettings}.
+   *
+   * <p>Creates a new data policy under a project with the given `data_policy_id` (used as the
+   * display name), and data policy type.
    *
    * <p>Sample code:
    *
@@ -485,7 +501,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   CreateDataPolicyRequest request =
    *       CreateDataPolicyRequest.newBuilder()
@@ -517,7 +533,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   DataPolicyName dataPolicy = DataPolicyName.of("[PROJECT]", "[LOCATION]", "[DATA_POLICY]");
    *   List<String> grantees = new ArrayList<>();
@@ -563,7 +579,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   String dataPolicy = DataPolicyName.of("[PROJECT]", "[LOCATION]", "[DATA_POLICY]").toString();
    *   List<String> grantees = new ArrayList<>();
@@ -606,7 +622,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   AddGranteesRequest request =
    *       AddGranteesRequest.newBuilder()
@@ -627,9 +643,15 @@ public class DataPolicyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Adds new grantees to a data policy. The new grantees will be added to the existing grantees. If
-   * the request contains a duplicate grantee, the grantee will be ignored. If the request contains
-   * a grantee that already exists, the grantee will be ignored.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code addGrantees(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataPolicyServiceSettings}.
+   *
+   * <p>Adds new grantees to a data policy. The new grantees will be added to the existing grantees.
+   * If the request contains a duplicate grantee, the grantee will be ignored. If the request
+   * contains a grantee that already exists, the grantee will be ignored.
    *
    * <p>Sample code:
    *
@@ -638,7 +660,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   AddGranteesRequest request =
    *       AddGranteesRequest.newBuilder()
@@ -669,7 +691,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   DataPolicyName dataPolicy = DataPolicyName.of("[PROJECT]", "[LOCATION]", "[DATA_POLICY]");
    *   List<String> grantees = new ArrayList<>();
@@ -715,7 +737,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   String dataPolicy = DataPolicyName.of("[PROJECT]", "[LOCATION]", "[DATA_POLICY]").toString();
    *   List<String> grantees = new ArrayList<>();
@@ -760,7 +782,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   RemoveGranteesRequest request =
    *       RemoveGranteesRequest.newBuilder()
@@ -781,8 +803,14 @@ public class DataPolicyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Removes grantees from a data policy. The grantees will be removed from the existing grantees.
-   * If the request contains a grantee that does not exist, the grantee will be ignored.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code removeGrantees(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataPolicyServiceSettings}.
+   *
+   * <p>Removes grantees from a data policy. The grantees will be removed from the existing
+   * grantees. If the request contains a grantee that does not exist, the grantee will be ignored.
    *
    * <p>Sample code:
    *
@@ -791,7 +819,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   RemoveGranteesRequest request =
    *       RemoveGranteesRequest.newBuilder()
@@ -822,7 +850,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   DataPolicy dataPolicy = DataPolicy.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -861,7 +889,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   UpdateDataPolicyRequest request =
    *       UpdateDataPolicyRequest.newBuilder()
@@ -881,7 +909,14 @@ public class DataPolicyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the metadata for an existing data policy. The target data policy can be specified by
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateDataPolicy(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataPolicyServiceSettings}.
+   *
+   * <p>Updates the metadata for an existing data policy. The target data policy can be specified by
    * the resource name.
    *
    * <p>Sample code:
@@ -891,7 +926,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   UpdateDataPolicyRequest request =
    *       UpdateDataPolicyRequest.newBuilder()
@@ -920,7 +955,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   DataPolicyName name = DataPolicyName.of("[PROJECT]", "[LOCATION]", "[DATA_POLICY]");
    *   dataPolicyServiceClient.deleteDataPolicy(name);
@@ -948,7 +983,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   String name = DataPolicyName.of("[PROJECT]", "[LOCATION]", "[DATA_POLICY]").toString();
    *   dataPolicyServiceClient.deleteDataPolicy(name);
@@ -975,7 +1010,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   DeleteDataPolicyRequest request =
    *       DeleteDataPolicyRequest.newBuilder()
@@ -994,7 +1029,14 @@ public class DataPolicyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the data policy specified by its resource name.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteDataPolicy(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataPolicyServiceSettings}.
+   *
+   * <p>Deletes the data policy specified by its resource name.
    *
    * <p>Sample code:
    *
@@ -1003,7 +1045,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   DeleteDataPolicyRequest request =
    *       DeleteDataPolicyRequest.newBuilder()
@@ -1031,7 +1073,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   DataPolicyName name = DataPolicyName.of("[PROJECT]", "[LOCATION]", "[DATA_POLICY]");
    *   DataPolicy response = dataPolicyServiceClient.getDataPolicy(name);
@@ -1059,7 +1101,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   String name = DataPolicyName.of("[PROJECT]", "[LOCATION]", "[DATA_POLICY]").toString();
    *   DataPolicy response = dataPolicyServiceClient.getDataPolicy(name);
@@ -1086,7 +1128,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   GetDataPolicyRequest request =
    *       GetDataPolicyRequest.newBuilder()
@@ -1105,7 +1147,13 @@ public class DataPolicyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the data policy specified by its resource name.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDataPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataPolicyServiceSettings}.
+   *
+   * <p>Gets the data policy specified by its resource name.
    *
    * <p>Sample code:
    *
@@ -1114,7 +1162,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   GetDataPolicyRequest request =
    *       GetDataPolicyRequest.newBuilder()
@@ -1142,7 +1190,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DataPolicy element : dataPolicyServiceClient.listDataPolicies(parent).iterateAll()) {
@@ -1174,7 +1222,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (DataPolicy element : dataPolicyServiceClient.listDataPolicies(parent).iterateAll()) {
@@ -1204,7 +1252,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   ListDataPoliciesRequest request =
    *       ListDataPoliciesRequest.newBuilder()
@@ -1236,7 +1284,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   ListDataPoliciesRequest request =
    *       ListDataPoliciesRequest.newBuilder()
@@ -1260,7 +1308,14 @@ public class DataPolicyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all of the data policies in the specified parent project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDataPolicies(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataPolicyServiceSettings}.
+   *
+   * <p>List all of the data policies in the specified parent project.
    *
    * <p>Sample code:
    *
@@ -1269,7 +1324,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   ListDataPoliciesRequest request =
    *       ListDataPoliciesRequest.newBuilder()
@@ -1309,7 +1364,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -1329,7 +1384,13 @@ public class DataPolicyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the IAM policy for the specified data policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataPolicyServiceSettings}.
+   *
+   * <p>Gets the IAM policy for the specified data policy.
    *
    * <p>Sample code:
    *
@@ -1338,7 +1399,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -1366,7 +1427,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -1387,7 +1448,13 @@ public class DataPolicyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the IAM policy for the specified data policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataPolicyServiceSettings}.
+   *
+   * <p>Sets the IAM policy for the specified data policy.
    *
    * <p>Sample code:
    *
@@ -1396,7 +1463,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -1425,7 +1492,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -1445,7 +1512,14 @@ public class DataPolicyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the caller's permission on the specified data policy resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataPolicyServiceSettings}.
+   *
+   * <p>Returns the caller's permission on the specified data policy resource.
    *
    * <p>Sample code:
    *
@@ -1454,7 +1528,7 @@ public class DataPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPolicyServiceClient dataPolicyServiceClient = DataPolicyServiceClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()

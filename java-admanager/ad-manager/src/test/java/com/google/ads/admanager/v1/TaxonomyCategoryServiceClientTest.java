@@ -81,12 +81,14 @@ public class TaxonomyCategoryServiceClientTest {
     TaxonomyCategory expectedResponse =
         TaxonomyCategory.newBuilder()
             .setName(TaxonomyCategoryName.of("[NETWORK_CODE]", "[TAXONOMY_CATEGORY]").toString())
-            .setTaxonomyCategoryId(28298254)
             .setDisplayName("displayName1714148973")
             .setGroupingOnly(true)
             .setParentTaxonomyCategoryId(-1790260093)
+            .setParentTaxonomyCategory(
+                TaxonomyCategoryName.of("[NETWORK_CODE]", "[TAXONOMY_CATEGORY]").toString())
             .addAllAncestorNames(new ArrayList<String>())
             .addAllAncestorTaxonomyCategoryIds(new ArrayList<Long>())
+            .addAllAncestorTaxonomyCategories(new ArrayList<String>())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -131,12 +133,14 @@ public class TaxonomyCategoryServiceClientTest {
     TaxonomyCategory expectedResponse =
         TaxonomyCategory.newBuilder()
             .setName(TaxonomyCategoryName.of("[NETWORK_CODE]", "[TAXONOMY_CATEGORY]").toString())
-            .setTaxonomyCategoryId(28298254)
             .setDisplayName("displayName1714148973")
             .setGroupingOnly(true)
             .setParentTaxonomyCategoryId(-1790260093)
+            .setParentTaxonomyCategory(
+                TaxonomyCategoryName.of("[NETWORK_CODE]", "[TAXONOMY_CATEGORY]").toString())
             .addAllAncestorNames(new ArrayList<String>())
             .addAllAncestorTaxonomyCategoryIds(new ArrayList<Long>())
+            .addAllAncestorTaxonomyCategories(new ArrayList<String>())
             .build();
     mockService.addResponse(expectedResponse);
 

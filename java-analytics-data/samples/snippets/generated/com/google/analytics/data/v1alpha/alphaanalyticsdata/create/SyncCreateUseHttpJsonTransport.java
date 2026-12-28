@@ -31,11 +31,13 @@ public class SyncCreateUseHttpJsonTransport {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     AlphaAnalyticsDataSettings alphaAnalyticsDataSettings =
         AlphaAnalyticsDataSettings.newHttpJsonBuilder().build();
     AlphaAnalyticsDataClient alphaAnalyticsDataClient =
         AlphaAnalyticsDataClient.create(alphaAnalyticsDataSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    alphaAnalyticsDataClient.close();
   }
 }
 // [END analyticsdata_v1alpha_generated_AlphaAnalyticsData_Create_UseHttpJsonTransport_sync]

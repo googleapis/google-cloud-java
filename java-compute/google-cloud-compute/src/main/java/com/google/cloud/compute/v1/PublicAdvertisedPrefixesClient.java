@@ -50,7 +50,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
  *     PublicAdvertisedPrefixesClient.create()) {
  *   String project = "project-309310695";
@@ -79,7 +79,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> announceAsync(AnnouncePublicAdvertisedPrefixeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> announceAsync(String project, String publicAdvertisedPrefix)
  *      </ul>
@@ -98,7 +98,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAsync(DeletePublicAdvertisedPrefixeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String publicAdvertisedPrefix)
  *      </ul>
@@ -135,7 +135,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> insertAsync(InsertPublicAdvertisedPrefixeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, PublicAdvertisedPrefix publicAdvertisedPrefixResource)
  *      </ul>
@@ -173,7 +173,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> patchAsync(PatchPublicAdvertisedPrefixeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> patchAsync(String project, String publicAdvertisedPrefix, PublicAdvertisedPrefix publicAdvertisedPrefixResource)
  *      </ul>
@@ -192,7 +192,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> withdrawAsync(WithdrawPublicAdvertisedPrefixeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> withdrawAsync(String project, String publicAdvertisedPrefix)
  *      </ul>
@@ -208,8 +208,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * PublicAdvertisedPrefixesSettings to create(). For example:
@@ -221,13 +222,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * PublicAdvertisedPrefixesSettings publicAdvertisedPrefixesSettings =
  *     PublicAdvertisedPrefixesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
  *     PublicAdvertisedPrefixesClient.create(publicAdvertisedPrefixesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * publicAdvertisedPrefixesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -237,11 +241,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * PublicAdvertisedPrefixesSettings publicAdvertisedPrefixesSettings =
  *     PublicAdvertisedPrefixesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
  *     PublicAdvertisedPrefixesClient.create(publicAdvertisedPrefixesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * publicAdvertisedPrefixesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -303,6 +310,16 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
   /**
    * Announces the specified PublicAdvertisedPrefix
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -310,7 +327,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   String project = "project-309310695";
@@ -323,7 +340,6 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param publicAdvertisedPrefix The name of the public advertised prefix. It should comply with
    *     RFC1035.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> announceAsync(
       String project, String publicAdvertisedPrefix) {
@@ -339,6 +355,16 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
   /**
    * Announces the specified PublicAdvertisedPrefix
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -346,7 +372,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   AnnouncePublicAdvertisedPrefixeRequest request =
@@ -360,7 +386,6 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> announceAsync(
       AnnouncePublicAdvertisedPrefixeRequest request) {
@@ -369,7 +394,16 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Announces the specified PublicAdvertisedPrefix
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code announceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PublicAdvertisedPrefixesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Announces the specified PublicAdvertisedPrefix
    *
    * <p>Sample code:
    *
@@ -378,7 +412,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   AnnouncePublicAdvertisedPrefixeRequest request =
@@ -401,7 +435,15 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Announces the specified PublicAdvertisedPrefix
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code announceAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PublicAdvertisedPrefixesSettings}.
+   *
+   * <p>Announces the specified PublicAdvertisedPrefix
    *
    * <p>Sample code:
    *
@@ -410,7 +452,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   AnnouncePublicAdvertisedPrefixeRequest request =
@@ -434,6 +476,16 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
   /**
    * Deletes the specified PublicAdvertisedPrefix
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -441,7 +493,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   String project = "project-309310695";
@@ -453,7 +505,6 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    *
    * @param project Project ID for this request.
    * @param publicAdvertisedPrefix Name of the PublicAdvertisedPrefix resource to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       String project, String publicAdvertisedPrefix) {
@@ -469,6 +520,16 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
   /**
    * Deletes the specified PublicAdvertisedPrefix
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -476,7 +537,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   DeletePublicAdvertisedPrefixeRequest request =
@@ -490,7 +551,6 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       DeletePublicAdvertisedPrefixeRequest request) {
@@ -499,7 +559,16 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified PublicAdvertisedPrefix
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PublicAdvertisedPrefixesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the specified PublicAdvertisedPrefix
    *
    * <p>Sample code:
    *
@@ -508,7 +577,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   DeletePublicAdvertisedPrefixeRequest request =
@@ -531,7 +600,15 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified PublicAdvertisedPrefix
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PublicAdvertisedPrefixesSettings}.
+   *
+   * <p>Deletes the specified PublicAdvertisedPrefix
    *
    * <p>Sample code:
    *
@@ -540,7 +617,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   DeletePublicAdvertisedPrefixeRequest request =
@@ -571,7 +648,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   String project = "project-309310695";
@@ -605,7 +682,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   GetPublicAdvertisedPrefixeRequest request =
@@ -626,7 +703,13 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified PublicAdvertisedPrefix resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link PublicAdvertisedPrefixesSettings}.
+   *
+   * <p>Returns the specified PublicAdvertisedPrefix resource.
    *
    * <p>Sample code:
    *
@@ -635,7 +718,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   GetPublicAdvertisedPrefixeRequest request =
@@ -660,6 +743,16 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * Creates a PublicAdvertisedPrefix in the specified project using the parameters that are
    * included in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -667,7 +760,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   String project = "project-309310695";
@@ -680,7 +773,6 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    *
    * @param project Project ID for this request.
    * @param publicAdvertisedPrefixResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       String project, PublicAdvertisedPrefix publicAdvertisedPrefixResource) {
@@ -697,6 +789,16 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * Creates a PublicAdvertisedPrefix in the specified project using the parameters that are
    * included in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -704,7 +806,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   InsertPublicAdvertisedPrefixeRequest request =
@@ -718,7 +820,6 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       InsertPublicAdvertisedPrefixeRequest request) {
@@ -727,7 +828,16 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a PublicAdvertisedPrefix in the specified project using the parameters that are
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code insertAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PublicAdvertisedPrefixesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a PublicAdvertisedPrefix in the specified project using the parameters that are
    * included in the request.
    *
    * <p>Sample code:
@@ -737,7 +847,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   InsertPublicAdvertisedPrefixeRequest request =
@@ -760,7 +870,15 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a PublicAdvertisedPrefix in the specified project using the parameters that are
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code insertAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PublicAdvertisedPrefixesSettings}.
+   *
+   * <p>Creates a PublicAdvertisedPrefix in the specified project using the parameters that are
    * included in the request.
    *
    * <p>Sample code:
@@ -770,7 +888,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   InsertPublicAdvertisedPrefixeRequest request =
@@ -801,7 +919,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   String project = "project-309310695";
@@ -832,7 +950,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   ListPublicAdvertisedPrefixesRequest request =
@@ -868,7 +986,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   ListPublicAdvertisedPrefixesRequest request =
@@ -895,7 +1013,14 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the PublicAdvertisedPrefixes for a project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PublicAdvertisedPrefixesSettings}.
+   *
+   * <p>Lists the PublicAdvertisedPrefixes for a project.
    *
    * <p>Sample code:
    *
@@ -904,7 +1029,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   ListPublicAdvertisedPrefixesRequest request =
@@ -941,6 +1066,16 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * Patches the specified Router resource with the data included in the request. This method
    * supportsPATCH semantics and usesJSON merge patch format and processing rules.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -948,7 +1083,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   String project = "project-309310695";
@@ -965,7 +1100,6 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param publicAdvertisedPrefix Name of the PublicAdvertisedPrefix resource to patch.
    * @param publicAdvertisedPrefixResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> patchAsync(
       String project,
@@ -985,6 +1119,16 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * Patches the specified Router resource with the data included in the request. This method
    * supportsPATCH semantics and usesJSON merge patch format and processing rules.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -992,7 +1136,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   PatchPublicAdvertisedPrefixeRequest request =
@@ -1007,7 +1151,6 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> patchAsync(
       PatchPublicAdvertisedPrefixeRequest request) {
@@ -1016,7 +1159,16 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Patches the specified Router resource with the data included in the request. This method
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code patchAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PublicAdvertisedPrefixesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Patches the specified Router resource with the data included in the request. This method
    * supportsPATCH semantics and usesJSON merge patch format and processing rules.
    *
    * <p>Sample code:
@@ -1026,7 +1178,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   PatchPublicAdvertisedPrefixeRequest request =
@@ -1050,7 +1202,15 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Patches the specified Router resource with the data included in the request. This method
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code patchAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PublicAdvertisedPrefixesSettings}.
+   *
+   * <p>Patches the specified Router resource with the data included in the request. This method
    * supportsPATCH semantics and usesJSON merge patch format and processing rules.
    *
    * <p>Sample code:
@@ -1060,7 +1220,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   PatchPublicAdvertisedPrefixeRequest request =
@@ -1085,6 +1245,16 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
   /**
    * Withdraws the specified PublicAdvertisedPrefix
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1092,7 +1262,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   String project = "project-309310695";
@@ -1105,7 +1275,6 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param publicAdvertisedPrefix The name of the public advertised prefix. It should comply with
    *     RFC1035.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> withdrawAsync(
       String project, String publicAdvertisedPrefix) {
@@ -1121,6 +1290,16 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
   /**
    * Withdraws the specified PublicAdvertisedPrefix
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1128,7 +1307,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   WithdrawPublicAdvertisedPrefixeRequest request =
@@ -1142,7 +1321,6 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> withdrawAsync(
       WithdrawPublicAdvertisedPrefixeRequest request) {
@@ -1151,7 +1329,16 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Withdraws the specified PublicAdvertisedPrefix
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code withdrawAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PublicAdvertisedPrefixesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Withdraws the specified PublicAdvertisedPrefix
    *
    * <p>Sample code:
    *
@@ -1160,7 +1347,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   WithdrawPublicAdvertisedPrefixeRequest request =
@@ -1183,7 +1370,15 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Withdraws the specified PublicAdvertisedPrefix
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code withdrawAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PublicAdvertisedPrefixesSettings}.
+   *
+   * <p>Withdraws the specified PublicAdvertisedPrefix
    *
    * <p>Sample code:
    *
@@ -1192,7 +1387,7 @@ public class PublicAdvertisedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicAdvertisedPrefixesClient publicAdvertisedPrefixesClient =
    *     PublicAdvertisedPrefixesClient.create()) {
    *   WithdrawPublicAdvertisedPrefixeRequest request =

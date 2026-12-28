@@ -19,7 +19,6 @@ package com.google.cloud.bigquery.reservation.v1.samples;
 // [START bigqueryreservation_v1_generated_ReservationService_Create_SetEndpoint_sync]
 import com.google.cloud.bigquery.reservation.v1.ReservationServiceClient;
 import com.google.cloud.bigquery.reservation.v1.ReservationServiceSettings;
-import com.google.cloud.bigquery.reservation.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     ReservationServiceSettings reservationServiceSettings =
         ReservationServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     ReservationServiceClient reservationServiceClient =
         ReservationServiceClient.create(reservationServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    reservationServiceClient.close();
   }
 }
 // [END bigqueryreservation_v1_generated_ReservationService_Create_SetEndpoint_sync]

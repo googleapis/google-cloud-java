@@ -19,7 +19,6 @@ package com.google.cloud.asset.v1p2beta1.samples;
 // [START cloudasset_v1p2beta1_generated_AssetService_Create_SetEndpoint_sync]
 import com.google.cloud.asset.v1p2beta1.AssetServiceClient;
 import com.google.cloud.asset.v1p2beta1.AssetServiceSettings;
-import com.google.cloud.asset.v1p2beta1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     AssetServiceSettings assetServiceSettings =
         AssetServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     AssetServiceClient assetServiceClient = AssetServiceClient.create(assetServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    assetServiceClient.close();
   }
 }
 // [END cloudasset_v1p2beta1_generated_AssetService_Create_SetEndpoint_sync]

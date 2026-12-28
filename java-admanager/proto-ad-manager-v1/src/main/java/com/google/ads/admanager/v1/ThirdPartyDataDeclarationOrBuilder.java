@@ -63,65 +63,73 @@ public interface ThirdPartyDataDeclarationOrBuilder
    *
    *
    * <pre>
-   * Optional. A list of ThirdPartyCompanies associated with this entity.
-   * Format: "networks/{network_code}/thirdPartyCompanies/{third_party_company}"
+   * Optional. A list of
+   * [RichMediaAdsCompany][google.ads.admanager.v1.RichMediaAdsCompany]
+   * resources associated with this entity. Format:
+   * `networks/{network_code}/richMediaAdsCompanies/{rich_media_ads_company}`
    * </pre>
    *
    * <code>
-   * repeated string third_party_companies = 2 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * repeated string rich_media_ads_companies = 4 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
    * </code>
    *
-   * @return A list containing the thirdPartyCompanies.
+   * @return A list containing the richMediaAdsCompanies.
    */
-  java.util.List<java.lang.String> getThirdPartyCompaniesList();
+  java.util.List<java.lang.String> getRichMediaAdsCompaniesList();
 
   /**
    *
    *
    * <pre>
-   * Optional. A list of ThirdPartyCompanies associated with this entity.
-   * Format: "networks/{network_code}/thirdPartyCompanies/{third_party_company}"
+   * Optional. A list of
+   * [RichMediaAdsCompany][google.ads.admanager.v1.RichMediaAdsCompany]
+   * resources associated with this entity. Format:
+   * `networks/{network_code}/richMediaAdsCompanies/{rich_media_ads_company}`
    * </pre>
    *
    * <code>
-   * repeated string third_party_companies = 2 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * repeated string rich_media_ads_companies = 4 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
    * </code>
    *
-   * @return The count of thirdPartyCompanies.
+   * @return The count of richMediaAdsCompanies.
    */
-  int getThirdPartyCompaniesCount();
+  int getRichMediaAdsCompaniesCount();
 
   /**
    *
    *
    * <pre>
-   * Optional. A list of ThirdPartyCompanies associated with this entity.
-   * Format: "networks/{network_code}/thirdPartyCompanies/{third_party_company}"
+   * Optional. A list of
+   * [RichMediaAdsCompany][google.ads.admanager.v1.RichMediaAdsCompany]
+   * resources associated with this entity. Format:
+   * `networks/{network_code}/richMediaAdsCompanies/{rich_media_ads_company}`
    * </pre>
    *
    * <code>
-   * repeated string third_party_companies = 2 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * repeated string rich_media_ads_companies = 4 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
    * </code>
    *
    * @param index The index of the element to return.
-   * @return The thirdPartyCompanies at the given index.
+   * @return The richMediaAdsCompanies at the given index.
    */
-  java.lang.String getThirdPartyCompanies(int index);
+  java.lang.String getRichMediaAdsCompanies(int index);
 
   /**
    *
    *
    * <pre>
-   * Optional. A list of ThirdPartyCompanies associated with this entity.
-   * Format: "networks/{network_code}/thirdPartyCompanies/{third_party_company}"
+   * Optional. A list of
+   * [RichMediaAdsCompany][google.ads.admanager.v1.RichMediaAdsCompany]
+   * resources associated with this entity. Format:
+   * `networks/{network_code}/richMediaAdsCompanies/{rich_media_ads_company}`
    * </pre>
    *
    * <code>
-   * repeated string third_party_companies = 2 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * repeated string rich_media_ads_companies = 4 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
    * </code>
    *
    * @param index The index of the value to return.
-   * @return The bytes of the thirdPartyCompanies at the given index.
+   * @return The bytes of the richMediaAdsCompanies at the given index.
    */
-  com.google.protobuf.ByteString getThirdPartyCompaniesBytes(int index);
+  com.google.protobuf.ByteString getRichMediaAdsCompaniesBytes(int index);
 }

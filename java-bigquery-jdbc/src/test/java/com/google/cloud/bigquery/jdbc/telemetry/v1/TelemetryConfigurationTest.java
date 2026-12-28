@@ -81,4 +81,30 @@ public class TelemetryConfigurationTest {
     assertNotEquals(config1, null);
     assertNotEquals(config1, "string");
   }
+
+  @Test
+  public void testToBuilder_copiesAllFields() {
+    DriverEnvironment environment =
+        DriverEnvironment.newBuilder()
+            .setDriverName("BigQuery JDBC")
+            .setDriverVersion("1.0.0")
+            .build();
+    TelemetryConfiguration original =
+        TelemetryConfiguration.newBuilder()
+            .setEnabled(true)
+            .setLogSource(42)
+            .setEndpointUrl("https://custom.endpoint.example/log")
+            .setUploadIntervalMs(15_000L)
+            .setBatchSizeThreshold(25)
+            .build();
+
+    TelemetryConfiguration updated = original.toBuilder().setDriverEnvironment(environment).build();
+
+    assertEquals(original.isEnabled(), updated.isEnabled());
+    assertEquals(original.getLogSource(), updated.getLogSource());
+    assertEquals(original.getEndpointUrl(), updated.getEndpointUrl());
+    assertEquals(original.getUploadIntervalMs(), updated.getUploadIntervalMs());
+    assertEquals(original.getBatchSizeThreshold(), updated.getBatchSizeThreshold());
+    assertEquals(environment, updated.getDriverEnvironment());
+  }
 }

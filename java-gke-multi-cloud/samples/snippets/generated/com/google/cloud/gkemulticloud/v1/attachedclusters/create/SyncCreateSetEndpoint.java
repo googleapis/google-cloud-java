@@ -19,7 +19,6 @@ package com.google.cloud.gkemulticloud.v1.samples;
 // [START gkemulticloud_v1_generated_AttachedClusters_Create_SetEndpoint_sync]
 import com.google.cloud.gkemulticloud.v1.AttachedClustersClient;
 import com.google.cloud.gkemulticloud.v1.AttachedClustersSettings;
-import com.google.cloud.gkemulticloud.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     AttachedClustersSettings attachedClustersSettings =
         AttachedClustersSettings.newBuilder().setEndpoint(myEndpoint).build();
     AttachedClustersClient attachedClustersClient =
         AttachedClustersClient.create(attachedClustersSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    attachedClustersClient.close();
   }
 }
 // [END gkemulticloud_v1_generated_AttachedClusters_Create_SetEndpoint_sync]

@@ -19,7 +19,6 @@ package com.google.cloud.aiplatform.v1beta1.samples;
 // [START aiplatform_v1beta1_generated_ExtensionRegistryService_Create_SetEndpoint_sync]
 import com.google.cloud.aiplatform.v1beta1.ExtensionRegistryServiceClient;
 import com.google.cloud.aiplatform.v1beta1.ExtensionRegistryServiceSettings;
-import com.google.cloud.aiplatform.v1beta1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     ExtensionRegistryServiceSettings extensionRegistryServiceSettings =
         ExtensionRegistryServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     ExtensionRegistryServiceClient extensionRegistryServiceClient =
         ExtensionRegistryServiceClient.create(extensionRegistryServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    extensionRegistryServiceClient.close();
   }
 }
 // [END aiplatform_v1beta1_generated_ExtensionRegistryService_Create_SetEndpoint_sync]

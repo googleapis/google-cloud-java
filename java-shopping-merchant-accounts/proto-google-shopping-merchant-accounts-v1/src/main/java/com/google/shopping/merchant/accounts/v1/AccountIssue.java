@@ -26,7 +26,9 @@ package com.google.shopping.merchant.accounts.v1;
  * <pre>
  * Issues with your Merchant Center account that can impact all your products.
  * For more information, see [Account-level issues in Merchant
- * Center](https://support.google.com/merchants/answer/12153802?sjid=17798438912526418908-EU#account).
+ * Center](https://support.google.com/merchants/answer/12153802#account) and
+ * [View account
+ * issues](https://developers.google.com/merchant/api/guides/accounts/view-issues).
  * </pre>
  *
  * Protobuf type {@code google.shopping.merchant.accounts.v1.AccountIssue}
@@ -3062,7 +3064,9 @@ public final class AccountIssue extends com.google.protobuf.GeneratedMessage
    * <pre>
    * Issues with your Merchant Center account that can impact all your products.
    * For more information, see [Account-level issues in Merchant
-   * Center](https://support.google.com/merchants/answer/12153802?sjid=17798438912526418908-EU#account).
+   * Center](https://support.google.com/merchants/answer/12153802#account) and
+   * [View account
+   * issues](https://developers.google.com/merchant/api/guides/accounts/view-issues).
    * </pre>
    *
    * Protobuf type {@code google.shopping.merchant.accounts.v1.AccountIssue}

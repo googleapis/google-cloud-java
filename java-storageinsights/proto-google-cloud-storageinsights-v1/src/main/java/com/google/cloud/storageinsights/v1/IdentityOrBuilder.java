@@ -56,10 +56,12 @@ public interface IdentityOrBuilder
    *
    *
    * <pre>
-   * Type of identity to use for the datasetConfig.
+   * Optional. Type of identity to use for the datasetConfig.
    * </pre>
    *
-   * <code>.google.cloud.storageinsights.v1.Identity.IdentityType type = 2;</code>
+   * <code>
+   * .google.cloud.storageinsights.v1.Identity.IdentityType type = 2 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
    *
    * @return The enum numeric value on the wire for type.
    */
@@ -69,10 +71,12 @@ public interface IdentityOrBuilder
    *
    *
    * <pre>
-   * Type of identity to use for the datasetConfig.
+   * Optional. Type of identity to use for the datasetConfig.
    * </pre>
    *
-   * <code>.google.cloud.storageinsights.v1.Identity.IdentityType type = 2;</code>
+   * <code>
+   * .google.cloud.storageinsights.v1.Identity.IdentityType type = 2 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
    *
    * @return The type.
    */

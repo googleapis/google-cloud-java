@@ -399,13 +399,13 @@ try (SecretManagerServiceClient client = SecretManagerServiceClient.create(setti
 ```
 
 #### Option 4: Disabling Conscrypt Globally
-To disable Conscrypt across HTTP/JSON transports created by `gax-httpjson` and `google-cloud-core-http` (including handwritten clients, GAPIC REST channels, and mTLS transports) without changing application code, set the JVM system property before client or transport initialization:
+To disable Conscrypt across Google Cloud Java HTTP/JSON transports (including handwritten clients, GAPIC REST channels, and mTLS transports) without changing application code, set the JVM system property before client or transport initialization:
 
 ```bash
 java -Dcom.google.api.gax.httpjson.disableConscrypt=true -jar my-application.jar
 ```
 
-When set to `true` (case-insensitive, trimmed), `gax-httpjson` skips loading Conscrypt and leaves TLS to the JVM's default configured security provider. Changing the property at runtime does not reconfigure already-constructed clients or cached transports. Older versions of `gax-httpjson` ignore unknown system properties, so confirm the opt-out with `FINE` logging (see [Section 3.2](#32-verifying-httpjson-connections)). Note that `google-cloud-bigquery-jdbc` proxy and custom truststore transports are tracked in a separate follow-up and do not yet honor this opt-out.
+When set to `true` (case-insensitive, trimmed), `gax-httpjson` skips loading Conscrypt and leaves TLS to the JVM's default configured security provider. Changing the property at runtime does not reconfigure already-constructed clients or cached transports. Older versions of `gax-httpjson` ignore unknown system properties, so confirm the opt-out with `FINE` logging (see [Section 3.2](#32-verifying-httpjson-connections)).
 
 ---
 
@@ -420,7 +420,7 @@ java \
   -jar my-application.jar
 ```
 
-- **HTTP/JSON transport**: `-Dcom.google.api.gax.httpjson.disableConscrypt=true` prevents `gax-httpjson` from loading Conscrypt so HTTP/JSON transports use the JVM's default TLS provider (such as `BCJSSE` or `SunJSSE` in RHEL FIPS mode). Note that `google-cloud-bigquery-jdbc` proxy and custom truststore transports are tracked in a separate follow-up and do not yet honor this opt-out.
+- **HTTP/JSON transport**: `-Dcom.google.api.gax.httpjson.disableConscrypt=true` prevents HTTP/JSON transports from loading Conscrypt so connections use the JVM's default TLS provider (such as `BCJSSE` or `SunJSSE` in RHEL FIPS mode).
 - **gRPC transport**: `-Dio.grpc.netty.shaded.io.netty.handler.ssl.noOpenSsl=true` disables Netty's shaded BoringSSL provider so gRPC falls back to the JVM's configured TLS provider.
 
 ---

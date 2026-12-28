@@ -19,6 +19,7 @@ package com.google.cloud.spanner;
 import static com.google.cloud.spanner.SpannerExceptionFactory.asSpannerException;
 import static com.google.common.base.Preconditions.checkState;
 
+import com.google.api.core.ApiFuture;
 import com.google.api.core.InternalApi;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.protobuf.Value;
@@ -28,6 +29,7 @@ import com.google.spanner.v1.ResultSetStats;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.concurrent.ScheduledExecutorService;
 import org.jspecify.annotations.Nullable;
 
 @VisibleForTesting
@@ -131,6 +133,12 @@ class GrpcResultSet extends AbstractResultSet<List<Object>>
   @InternalApi
   public boolean initiateStreaming(AsyncResultSet.StreamMessageListener streamMessageListener) {
     return iterator.initiateStreaming(streamMessageListener);
+  }
+
+  ApiFuture<Boolean> initiateStreamingAsync(
+      AsyncResultSet.StreamMessageListener streamMessageListener,
+      ScheduledExecutorService scheduler) {
+    return iterator.initiateStreamingAsync(streamMessageListener, scheduler);
   }
 
   @Override

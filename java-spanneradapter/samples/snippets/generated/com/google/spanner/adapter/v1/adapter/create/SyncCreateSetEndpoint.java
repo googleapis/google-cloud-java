@@ -19,7 +19,6 @@ package com.google.spanner.adapter.v1.samples;
 // [START spanner_v1_generated_Adapter_Create_SetEndpoint_sync]
 import com.google.spanner.adapter.v1.AdapterClient;
 import com.google.spanner.adapter.v1.AdapterSettings;
-import com.google.spanner.adapter.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,9 +31,12 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     AdapterSettings adapterSettings = AdapterSettings.newBuilder().setEndpoint(myEndpoint).build();
     AdapterClient adapterClient = AdapterClient.create(adapterSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    adapterClient.close();
   }
 }
 // [END spanner_v1_generated_Adapter_Create_SetEndpoint_sync]

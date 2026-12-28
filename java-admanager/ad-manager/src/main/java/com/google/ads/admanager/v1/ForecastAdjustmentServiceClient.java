@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
  *     ForecastAdjustmentServiceClient.create()) {
  *   ForecastAdjustmentName name =
@@ -237,8 +237,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * ForecastAdjustmentServiceSettings to create(). For example:
@@ -250,13 +251,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ForecastAdjustmentServiceSettings forecastAdjustmentServiceSettings =
  *     ForecastAdjustmentServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
  *     ForecastAdjustmentServiceClient.create(forecastAdjustmentServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * forecastAdjustmentServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -266,11 +270,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ForecastAdjustmentServiceSettings forecastAdjustmentServiceSettings =
  *     ForecastAdjustmentServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
  *     ForecastAdjustmentServiceClient.create(forecastAdjustmentServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * forecastAdjustmentServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -339,7 +346,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   ForecastAdjustmentName name =
@@ -371,7 +378,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   String name = ForecastAdjustmentName.of("[NETWORK_CODE]", "[FORECAST_ADJUSTMENT]").toString();
@@ -400,7 +407,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   GetForecastAdjustmentRequest request =
@@ -421,7 +428,14 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `ForecastAdjustment` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getForecastAdjustment(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ForecastAdjustmentServiceSettings}.
+   *
+   * <p>Retrieves a `ForecastAdjustment` object.
    *
    * <p>Sample code:
    *
@@ -430,7 +444,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   GetForecastAdjustmentRequest request =
@@ -461,7 +475,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -496,7 +510,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -528,7 +542,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   ListForecastAdjustmentsRequest request =
@@ -566,7 +580,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   ListForecastAdjustmentsRequest request =
@@ -596,7 +610,14 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `ForecastAdjustment` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listForecastAdjustments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ForecastAdjustmentServiceSettings}.
+   *
+   * <p>Lists `ForecastAdjustment` objects.
    *
    * <p>Sample code:
    *
@@ -605,7 +626,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   ListForecastAdjustmentsRequest request =
@@ -649,7 +670,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -685,7 +706,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -721,7 +742,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   CreateForecastAdjustmentRequest request =
@@ -744,7 +765,14 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a `ForecastAdjustment` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createForecastAdjustment(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ForecastAdjustmentServiceSettings}.
+   *
+   * <p>Creates a `ForecastAdjustment` object.
    *
    * <p>Sample code:
    *
@@ -753,7 +781,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   CreateForecastAdjustmentRequest request =
@@ -784,7 +812,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -822,7 +850,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -860,7 +888,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   BatchCreateForecastAdjustmentsRequest request =
@@ -883,7 +911,14 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates `ForecastAdjustment` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchCreateForecastAdjustments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ForecastAdjustmentServiceSettings}.
+   *
+   * <p>Creates `ForecastAdjustment` objects.
    *
    * <p>Sample code:
    *
@@ -892,7 +927,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   BatchCreateForecastAdjustmentsRequest request =
@@ -926,7 +961,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -938,6 +973,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    *
    * @param parent Required. Format: `networks/{network_code}`
    * @param names Required. The resource names of the `ForecastAdjustment` objects to activate.
+   *     Format: `networks/{network_code}/forecastAdjustments/{forecastAdjustmentId}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchActivateForecastAdjustmentsResponse batchActivateForecastAdjustments(
@@ -961,7 +997,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -973,6 +1009,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    *
    * @param parent Required. Format: `networks/{network_code}`
    * @param names Required. The resource names of the `ForecastAdjustment` objects to activate.
+   *     Format: `networks/{network_code}/forecastAdjustments/{forecastAdjustmentId}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchActivateForecastAdjustmentsResponse batchActivateForecastAdjustments(
@@ -996,7 +1033,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   BatchActivateForecastAdjustmentsRequest request =
@@ -1019,7 +1056,14 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Activates a list of `ForecastAdjustment` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchActivateForecastAdjustments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ForecastAdjustmentServiceSettings}.
+   *
+   * <p>Activates a list of `ForecastAdjustment` objects.
    *
    * <p>Sample code:
    *
@@ -1028,7 +1072,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   BatchActivateForecastAdjustmentsRequest request =
@@ -1062,7 +1106,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -1074,6 +1118,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    *
    * @param parent Required. Format: `networks/{network_code}`
    * @param names Required. The resource names of the `ForecastAdjustment` objects to deactivate.
+   *     Format: `networks/{network_code}/forecastAdjustments/{forecastAdjustmentId}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchDeactivateForecastAdjustmentsResponse batchDeactivateForecastAdjustments(
@@ -1097,7 +1142,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1109,6 +1154,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    *
    * @param parent Required. Format: `networks/{network_code}`
    * @param names Required. The resource names of the `ForecastAdjustment` objects to deactivate.
+   *     Format: `networks/{network_code}/forecastAdjustments/{forecastAdjustmentId}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchDeactivateForecastAdjustmentsResponse batchDeactivateForecastAdjustments(
@@ -1132,7 +1178,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   BatchDeactivateForecastAdjustmentsRequest request =
@@ -1155,7 +1201,14 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deactivates a list of `ForecastAdjustment` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchDeactivateForecastAdjustments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ForecastAdjustmentServiceSettings}.
+   *
+   * <p>Deactivates a list of `ForecastAdjustment` objects.
    *
    * <p>Sample code:
    *
@@ -1164,7 +1217,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   BatchDeactivateForecastAdjustmentsRequest request =
@@ -1198,7 +1251,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   ForecastAdjustment forecastAdjustment = ForecastAdjustment.newBuilder().build();
@@ -1235,7 +1288,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   UpdateForecastAdjustmentRequest request =
@@ -1258,7 +1311,14 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `ForecastAdjustment` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateForecastAdjustment(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ForecastAdjustmentServiceSettings}.
+   *
+   * <p>Updates a `ForecastAdjustment` object.
    *
    * <p>Sample code:
    *
@@ -1267,7 +1327,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   UpdateForecastAdjustmentRequest request =
@@ -1298,7 +1358,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -1336,7 +1396,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1374,7 +1434,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   BatchUpdateForecastAdjustmentsRequest request =
@@ -1397,7 +1457,14 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch updates `ForecastAdjustment` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchUpdateForecastAdjustments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ForecastAdjustmentServiceSettings}.
+   *
+   * <p>Batch updates `ForecastAdjustment` objects.
    *
    * <p>Sample code:
    *
@@ -1406,7 +1473,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   BatchUpdateForecastAdjustmentsRequest request =
@@ -1440,7 +1507,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -1478,7 +1545,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1516,7 +1583,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   CalculateDailyAdOpportunityCountsRequest request =
@@ -1539,7 +1606,14 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Calculates daily ad opportunity counts for a prospective `ForecastAdjustment` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * calculateDailyAdOpportunityCounts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ForecastAdjustmentServiceSettings}.
+   *
+   * <p>Calculates daily ad opportunity counts for a prospective `ForecastAdjustment` object.
    *
    * <p>Sample code:
    *
@@ -1548,7 +1622,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
    *     ForecastAdjustmentServiceClient.create()) {
    *   CalculateDailyAdOpportunityCountsRequest request =

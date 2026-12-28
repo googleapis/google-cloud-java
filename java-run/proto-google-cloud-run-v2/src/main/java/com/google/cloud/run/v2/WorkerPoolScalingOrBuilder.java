@@ -30,6 +30,92 @@ public interface WorkerPoolScalingOrBuilder
    *
    *
    * <pre>
+   * Optional. The minimum count of instances distributed among revisions based
+   * on the specified instance split percentages.
+   * </pre>
+   *
+   * <code>optional int32 min_instance_count = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return Whether the minInstanceCount field is set.
+   */
+  boolean hasMinInstanceCount();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The minimum count of instances distributed among revisions based
+   * on the specified instance split percentages.
+   * </pre>
+   *
+   * <code>optional int32 min_instance_count = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return The minInstanceCount.
+   */
+  int getMinInstanceCount();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The maximum count of instances distributed among revisions based
+   * on the specified instance split percentages.
+   * </pre>
+   *
+   * <code>optional int32 max_instance_count = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return Whether the maxInstanceCount field is set.
+   */
+  boolean hasMaxInstanceCount();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The maximum count of instances distributed among revisions based
+   * on the specified instance split percentages.
+   * </pre>
+   *
+   * <code>optional int32 max_instance_count = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return The maxInstanceCount.
+   */
+  int getMaxInstanceCount();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The scaling mode for the worker pool.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.run.v2.WorkerPoolScaling.ScalingMode scaling_mode = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The enum numeric value on the wire for scalingMode.
+   */
+  int getScalingModeValue();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The scaling mode for the worker pool.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.run.v2.WorkerPoolScaling.ScalingMode scaling_mode = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The scalingMode.
+   */
+  com.google.cloud.run.v2.WorkerPoolScaling.ScalingMode getScalingMode();
+
+  /**
+   *
+   *
+   * <pre>
    * Optional. The total number of instances in manual scaling mode.
    * </pre>
    *
@@ -53,4 +139,47 @@ public interface WorkerPoolScalingOrBuilder
    * @return The manualInstanceCount.
    */
   int getManualInstanceCount();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The CPU scaling settings for the worker pool.
+   * </pre>
+   *
+   * <code>
+   * optional .google.cloud.run.v2.CpuScaling cpu_scaling = 8 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the cpuScaling field is set.
+   */
+  boolean hasCpuScaling();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The CPU scaling settings for the worker pool.
+   * </pre>
+   *
+   * <code>
+   * optional .google.cloud.run.v2.CpuScaling cpu_scaling = 8 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The cpuScaling.
+   */
+  com.google.cloud.run.v2.CpuScaling getCpuScaling();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The CPU scaling settings for the worker pool.
+   * </pre>
+   *
+   * <code>
+   * optional .google.cloud.run.v2.CpuScaling cpu_scaling = 8 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  com.google.cloud.run.v2.CpuScalingOrBuilder getCpuScalingOrBuilder();
 }

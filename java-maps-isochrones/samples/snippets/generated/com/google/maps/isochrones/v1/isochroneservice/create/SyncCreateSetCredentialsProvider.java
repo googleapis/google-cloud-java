@@ -18,9 +18,9 @@ package com.google.maps.isochrones.v1.samples;
 
 // [START isochrones_v1_generated_IsochroneService_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.maps.isochrones.v1.IsochroneServiceClient;
 import com.google.maps.isochrones.v1.IsochroneServiceSettings;
-import com.google.maps.isochrones.v1.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     IsochroneServiceSettings isochroneServiceSettings =
         IsochroneServiceSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     IsochroneServiceClient isochroneServiceClient =
         IsochroneServiceClient.create(isochroneServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    isochroneServiceClient.close();
   }
 }
 // [END isochrones_v1_generated_IsochroneService_Create_SetCredentialsProvider_sync]

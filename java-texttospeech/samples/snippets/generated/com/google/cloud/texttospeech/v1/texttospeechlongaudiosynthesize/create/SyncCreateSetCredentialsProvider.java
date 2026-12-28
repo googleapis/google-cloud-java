@@ -18,9 +18,9 @@ package com.google.cloud.texttospeech.v1.samples;
 
 // [START texttospeech_v1_generated_TextToSpeechLongAudioSynthesize_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.texttospeech.v1.TextToSpeechLongAudioSynthesizeClient;
 import com.google.cloud.texttospeech.v1.TextToSpeechLongAudioSynthesizeSettings;
-import com.google.cloud.texttospeech.v1.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     TextToSpeechLongAudioSynthesizeSettings textToSpeechLongAudioSynthesizeSettings =
         TextToSpeechLongAudioSynthesizeSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     TextToSpeechLongAudioSynthesizeClient textToSpeechLongAudioSynthesizeClient =
         TextToSpeechLongAudioSynthesizeClient.create(textToSpeechLongAudioSynthesizeSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    textToSpeechLongAudioSynthesizeClient.close();
   }
 }
 // [END texttospeech_v1_generated_TextToSpeechLongAudioSynthesize_Create_SetCredentialsProvider_sync]

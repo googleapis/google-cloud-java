@@ -19,7 +19,6 @@ package com.google.cloud.documentai.v1beta3.samples;
 // [START documentai_v1beta3_generated_DocumentProcessorService_Create_SetEndpoint_sync]
 import com.google.cloud.documentai.v1beta3.DocumentProcessorServiceClient;
 import com.google.cloud.documentai.v1beta3.DocumentProcessorServiceSettings;
-import com.google.cloud.documentai.v1beta3.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     DocumentProcessorServiceSettings documentProcessorServiceSettings =
         DocumentProcessorServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     DocumentProcessorServiceClient documentProcessorServiceClient =
         DocumentProcessorServiceClient.create(documentProcessorServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    documentProcessorServiceClient.close();
   }
 }
 // [END documentai_v1beta3_generated_DocumentProcessorService_Create_SetEndpoint_sync]

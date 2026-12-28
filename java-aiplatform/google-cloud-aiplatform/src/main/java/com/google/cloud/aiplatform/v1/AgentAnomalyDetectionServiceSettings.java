@@ -20,6 +20,8 @@ import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.
 import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListAgentAnomalyDetectionScopesPagedResponse;
 import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListAnalyzedInvocationsPagedResponse;
 import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListAnalyzedSessionsPagedResponse;
+import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListDetectorRevisionsPagedResponse;
+import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListDetectorsPagedResponse;
 import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListLocationsPagedResponse;
 import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListMonitoredAgentsPagedResponse;
 
@@ -67,8 +69,8 @@ import org.jspecify.annotations.Nullable;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of getAgentAnomalyDetectionScope:
  *
  * <pre>{@code
@@ -76,7 +78,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AgentAnomalyDetectionServiceSettings.Builder agentAnomalyDetectionServiceSettingsBuilder =
  *     AgentAnomalyDetectionServiceSettings.newBuilder();
  * agentAnomalyDetectionServiceSettingsBuilder
@@ -99,20 +101,22 @@ import org.jspecify.annotations.Nullable;
  *     agentAnomalyDetectionServiceSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for enableMonitoredAgent:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * enableMonitoredAgent:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AgentAnomalyDetectionServiceSettings.Builder agentAnomalyDetectionServiceSettingsBuilder =
  *     AgentAnomalyDetectionServiceSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
@@ -226,6 +230,52 @@ public class AgentAnomalyDetectionServiceSettings
       listAgentAnomalyDetectionScopesSettings() {
     return ((AgentAnomalyDetectionServiceStubSettings) getStubSettings())
         .listAgentAnomalyDetectionScopesSettings();
+  }
+
+  /** Returns the object with the settings used for calls to createDetector. */
+  public UnaryCallSettings<CreateDetectorRequest, Detector> createDetectorSettings() {
+    return ((AgentAnomalyDetectionServiceStubSettings) getStubSettings()).createDetectorSettings();
+  }
+
+  /** Returns the object with the settings used for calls to listDetectors. */
+  public PagedCallSettings<ListDetectorsRequest, ListDetectorsResponse, ListDetectorsPagedResponse>
+      listDetectorsSettings() {
+    return ((AgentAnomalyDetectionServiceStubSettings) getStubSettings()).listDetectorsSettings();
+  }
+
+  /** Returns the object with the settings used for calls to getDetector. */
+  public UnaryCallSettings<GetDetectorRequest, Detector> getDetectorSettings() {
+    return ((AgentAnomalyDetectionServiceStubSettings) getStubSettings()).getDetectorSettings();
+  }
+
+  /** Returns the object with the settings used for calls to listDetectorRevisions. */
+  public PagedCallSettings<
+          ListDetectorRevisionsRequest,
+          ListDetectorRevisionsResponse,
+          ListDetectorRevisionsPagedResponse>
+      listDetectorRevisionsSettings() {
+    return ((AgentAnomalyDetectionServiceStubSettings) getStubSettings())
+        .listDetectorRevisionsSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateDetector. */
+  public UnaryCallSettings<UpdateDetectorRequest, Detector> updateDetectorSettings() {
+    return ((AgentAnomalyDetectionServiceStubSettings) getStubSettings()).updateDetectorSettings();
+  }
+
+  /** Returns the object with the settings used for calls to enableDetector. */
+  public UnaryCallSettings<EnableDetectorRequest, Detector> enableDetectorSettings() {
+    return ((AgentAnomalyDetectionServiceStubSettings) getStubSettings()).enableDetectorSettings();
+  }
+
+  /** Returns the object with the settings used for calls to disableDetector. */
+  public UnaryCallSettings<DisableDetectorRequest, Detector> disableDetectorSettings() {
+    return ((AgentAnomalyDetectionServiceStubSettings) getStubSettings()).disableDetectorSettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteDetector. */
+  public UnaryCallSettings<DeleteDetectorRequest, Empty> deleteDetectorSettings() {
+    return ((AgentAnomalyDetectionServiceStubSettings) getStubSettings()).deleteDetectorSettings();
   }
 
   /** Returns the object with the settings used for calls to listAnalyzedSessions. */
@@ -496,6 +546,52 @@ public class AgentAnomalyDetectionServiceSettings
             ListAgentAnomalyDetectionScopesPagedResponse>
         listAgentAnomalyDetectionScopesSettings() {
       return getStubSettingsBuilder().listAgentAnomalyDetectionScopesSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to createDetector. */
+    public UnaryCallSettings.Builder<CreateDetectorRequest, Detector> createDetectorSettings() {
+      return getStubSettingsBuilder().createDetectorSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to listDetectors. */
+    public PagedCallSettings.Builder<
+            ListDetectorsRequest, ListDetectorsResponse, ListDetectorsPagedResponse>
+        listDetectorsSettings() {
+      return getStubSettingsBuilder().listDetectorsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to getDetector. */
+    public UnaryCallSettings.Builder<GetDetectorRequest, Detector> getDetectorSettings() {
+      return getStubSettingsBuilder().getDetectorSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to listDetectorRevisions. */
+    public PagedCallSettings.Builder<
+            ListDetectorRevisionsRequest,
+            ListDetectorRevisionsResponse,
+            ListDetectorRevisionsPagedResponse>
+        listDetectorRevisionsSettings() {
+      return getStubSettingsBuilder().listDetectorRevisionsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateDetector. */
+    public UnaryCallSettings.Builder<UpdateDetectorRequest, Detector> updateDetectorSettings() {
+      return getStubSettingsBuilder().updateDetectorSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to enableDetector. */
+    public UnaryCallSettings.Builder<EnableDetectorRequest, Detector> enableDetectorSettings() {
+      return getStubSettingsBuilder().enableDetectorSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to disableDetector. */
+    public UnaryCallSettings.Builder<DisableDetectorRequest, Detector> disableDetectorSettings() {
+      return getStubSettingsBuilder().disableDetectorSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteDetector. */
+    public UnaryCallSettings.Builder<DeleteDetectorRequest, Empty> deleteDetectorSettings() {
+      return getStubSettingsBuilder().deleteDetectorSettings();
     }
 
     /** Returns the builder for the settings used for calls to listAnalyzedSessions. */

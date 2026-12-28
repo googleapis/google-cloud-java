@@ -113,7 +113,7 @@ class SampleCodeWriterTest {
             "// - It may require correct/in-range values for request initialization.\n",
             "// - It may require specifying regional endpoints when creating the service client as"
                 + " shown in\n",
-            "// https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library\n",
+            "// https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library\n",
             "ClientSettings clientSettings = ClientSettings.newBuilder().build();\n",
             "try (boolean aBool = false) {\n",
             "  int x = 3;\n",
@@ -151,7 +151,7 @@ class SampleCodeWriterTest {
             "    // - It may require specifying regional endpoints when creating the service client"
                 + " as shown in\n",
             "    //"
-                + " https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library\n",
+                + " https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library\n",
             "    ClientSettings clientSettings = ClientSettings.newBuilder().build();\n",
             "    try (boolean aBool = false) {\n",
             "      int x = 3;\n",

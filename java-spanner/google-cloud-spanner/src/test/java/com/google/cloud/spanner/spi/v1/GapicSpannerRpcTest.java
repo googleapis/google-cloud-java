@@ -57,7 +57,6 @@ import com.google.cloud.grpc.fallback.GcpFallbackState;
 import com.google.cloud.spanner.BuiltInMetricsConstant;
 import com.google.cloud.spanner.DatabaseClient;
 import com.google.cloud.spanner.DatabaseId;
-import com.google.cloud.spanner.Dialect;
 import com.google.cloud.spanner.ErrorCode;
 import com.google.cloud.spanner.MockSpannerServiceImpl;
 import com.google.cloud.spanner.MockSpannerServiceImpl.SimulatedExecutionTime;
@@ -173,11 +172,9 @@ import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
-import org.junit.runners.Parameterized.Parameter;
-import org.junit.runners.Parameterized.Parameters;
+import org.junit.runners.JUnit4;
 
-@RunWith(Parameterized.class)
+@RunWith(JUnit4.class)
 public class GapicSpannerRpcTest {
 
   private static final Statement SELECT1AND2 =
@@ -258,13 +255,6 @@ public class GapicSpannerRpcTest {
   private static boolean isRouteToLeader;
   private static boolean isEndToEndTracing;
   private static boolean isTraceContextPresent;
-
-  @Parameter public Dialect dialect;
-
-  @Parameters(name = "dialect = {0}")
-  public static Object[] data() {
-    return Dialect.values();
-  }
 
   @Before
   public void startServer() throws Exception {

@@ -19,7 +19,6 @@ package com.google.api.servicecontrol.v1.samples;
 // [START servicecontrol_v1_generated_QuotaController_Create_SetEndpoint_sync]
 import com.google.api.servicecontrol.v1.QuotaControllerClient;
 import com.google.api.servicecontrol.v1.QuotaControllerSettings;
-import com.google.api.servicecontrol.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     QuotaControllerSettings quotaControllerSettings =
         QuotaControllerSettings.newBuilder().setEndpoint(myEndpoint).build();
     QuotaControllerClient quotaControllerClient =
         QuotaControllerClient.create(quotaControllerSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    quotaControllerClient.close();
   }
 }
 // [END servicecontrol_v1_generated_QuotaController_Create_SetEndpoint_sync]

@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DocumentSchemaServiceClient documentSchemaServiceClient =
  *     DocumentSchemaServiceClient.create()) {
  *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -169,8 +169,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of DocumentSchemaServiceSettings
  * to create(). For example:
@@ -182,13 +183,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DocumentSchemaServiceSettings documentSchemaServiceSettings =
  *     DocumentSchemaServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DocumentSchemaServiceClient documentSchemaServiceClient =
  *     DocumentSchemaServiceClient.create(documentSchemaServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * documentSchemaServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -198,11 +202,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DocumentSchemaServiceSettings documentSchemaServiceSettings =
  *     DocumentSchemaServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DocumentSchemaServiceClient documentSchemaServiceClient =
  *     DocumentSchemaServiceClient.create(documentSchemaServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * documentSchemaServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -213,11 +220,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DocumentSchemaServiceSettings documentSchemaServiceSettings =
  *     DocumentSchemaServiceSettings.newHttpJsonBuilder().build();
  * DocumentSchemaServiceClient documentSchemaServiceClient =
  *     DocumentSchemaServiceClient.create(documentSchemaServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * documentSchemaServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -284,7 +293,7 @@ public class DocumentSchemaServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentSchemaServiceClient documentSchemaServiceClient =
    *     DocumentSchemaServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -319,7 +328,7 @@ public class DocumentSchemaServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentSchemaServiceClient documentSchemaServiceClient =
    *     DocumentSchemaServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -353,7 +362,7 @@ public class DocumentSchemaServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentSchemaServiceClient documentSchemaServiceClient =
    *     DocumentSchemaServiceClient.create()) {
    *   CreateDocumentSchemaRequest request =
@@ -374,7 +383,14 @@ public class DocumentSchemaServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a document schema.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDocumentSchema(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DocumentSchemaServiceSettings}.
+   *
+   * <p>Creates a document schema.
    *
    * <p>Sample code:
    *
@@ -383,7 +399,7 @@ public class DocumentSchemaServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentSchemaServiceClient documentSchemaServiceClient =
    *     DocumentSchemaServiceClient.create()) {
    *   CreateDocumentSchemaRequest request =
@@ -418,7 +434,7 @@ public class DocumentSchemaServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentSchemaServiceClient documentSchemaServiceClient =
    *     DocumentSchemaServiceClient.create()) {
    *   DocumentSchemaName name =
@@ -459,7 +475,7 @@ public class DocumentSchemaServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentSchemaServiceClient documentSchemaServiceClient =
    *     DocumentSchemaServiceClient.create()) {
    *   String name =
@@ -499,7 +515,7 @@ public class DocumentSchemaServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentSchemaServiceClient documentSchemaServiceClient =
    *     DocumentSchemaServiceClient.create()) {
    *   UpdateDocumentSchemaRequest request =
@@ -521,7 +537,14 @@ public class DocumentSchemaServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a Document Schema. Returns INVALID_ARGUMENT if the name of the Document Schema is
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateDocumentSchema(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DocumentSchemaServiceSettings}.
+   *
+   * <p>Updates a Document Schema. Returns INVALID_ARGUMENT if the name of the Document Schema is
    * non-empty and does not equal the existing name. Supports only appending new properties, adding
    * new ENUM possible values, and updating the
    * [EnumTypeOptions.validation_check_disabled][google.cloud.contentwarehouse.v1.EnumTypeOptions.validation_check_disabled]
@@ -534,7 +557,7 @@ public class DocumentSchemaServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentSchemaServiceClient documentSchemaServiceClient =
    *     DocumentSchemaServiceClient.create()) {
    *   UpdateDocumentSchemaRequest request =
@@ -566,7 +589,7 @@ public class DocumentSchemaServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentSchemaServiceClient documentSchemaServiceClient =
    *     DocumentSchemaServiceClient.create()) {
    *   DocumentSchemaName name =
@@ -597,7 +620,7 @@ public class DocumentSchemaServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentSchemaServiceClient documentSchemaServiceClient =
    *     DocumentSchemaServiceClient.create()) {
    *   String name =
@@ -625,7 +648,7 @@ public class DocumentSchemaServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentSchemaServiceClient documentSchemaServiceClient =
    *     DocumentSchemaServiceClient.create()) {
    *   GetDocumentSchemaRequest request =
@@ -646,7 +669,14 @@ public class DocumentSchemaServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a document schema. Returns NOT_FOUND if the document schema does not exist.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDocumentSchema(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DocumentSchemaServiceSettings}.
+   *
+   * <p>Gets a document schema. Returns NOT_FOUND if the document schema does not exist.
    *
    * <p>Sample code:
    *
@@ -655,7 +685,7 @@ public class DocumentSchemaServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentSchemaServiceClient documentSchemaServiceClient =
    *     DocumentSchemaServiceClient.create()) {
    *   GetDocumentSchemaRequest request =
@@ -686,7 +716,7 @@ public class DocumentSchemaServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentSchemaServiceClient documentSchemaServiceClient =
    *     DocumentSchemaServiceClient.create()) {
    *   DocumentSchemaName name =
@@ -718,7 +748,7 @@ public class DocumentSchemaServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentSchemaServiceClient documentSchemaServiceClient =
    *     DocumentSchemaServiceClient.create()) {
    *   String name =
@@ -748,7 +778,7 @@ public class DocumentSchemaServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentSchemaServiceClient documentSchemaServiceClient =
    *     DocumentSchemaServiceClient.create()) {
    *   DeleteDocumentSchemaRequest request =
@@ -769,7 +799,14 @@ public class DocumentSchemaServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a document schema. Returns NOT_FOUND if the document schema does not exist. Returns
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteDocumentSchema(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DocumentSchemaServiceSettings}.
+   *
+   * <p>Deletes a document schema. Returns NOT_FOUND if the document schema does not exist. Returns
    * BAD_REQUEST if the document schema has documents depending on it.
    *
    * <p>Sample code:
@@ -779,7 +816,7 @@ public class DocumentSchemaServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentSchemaServiceClient documentSchemaServiceClient =
    *     DocumentSchemaServiceClient.create()) {
    *   DeleteDocumentSchemaRequest request =
@@ -809,7 +846,7 @@ public class DocumentSchemaServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentSchemaServiceClient documentSchemaServiceClient =
    *     DocumentSchemaServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -843,7 +880,7 @@ public class DocumentSchemaServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentSchemaServiceClient documentSchemaServiceClient =
    *     DocumentSchemaServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -875,7 +912,7 @@ public class DocumentSchemaServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentSchemaServiceClient documentSchemaServiceClient =
    *     DocumentSchemaServiceClient.create()) {
    *   ListDocumentSchemasRequest request =
@@ -910,7 +947,7 @@ public class DocumentSchemaServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentSchemaServiceClient documentSchemaServiceClient =
    *     DocumentSchemaServiceClient.create()) {
    *   ListDocumentSchemasRequest request =
@@ -935,7 +972,14 @@ public class DocumentSchemaServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists document schemas.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDocumentSchemas(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DocumentSchemaServiceSettings}.
+   *
+   * <p>Lists document schemas.
    *
    * <p>Sample code:
    *
@@ -944,7 +988,7 @@ public class DocumentSchemaServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentSchemaServiceClient documentSchemaServiceClient =
    *     DocumentSchemaServiceClient.create()) {
    *   ListDocumentSchemasRequest request =

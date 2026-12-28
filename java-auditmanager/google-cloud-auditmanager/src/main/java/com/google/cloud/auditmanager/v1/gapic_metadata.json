@@ -13,6 +13,9 @@
             "CreateAuditSchedule": {
               "methods": ["createAuditSchedule", "createAuditSchedule", "createAuditSchedule", "createAuditSchedule", "createAuditScheduleCallable"]
             },
+            "DownloadCertifications": {
+              "methods": ["downloadCertifications", "downloadCertifications", "downloadCertificationsCallable"]
+            },
             "EnrollResource": {
               "methods": ["enrollResource", "enrollResource", "enrollResourceCallable"]
             },

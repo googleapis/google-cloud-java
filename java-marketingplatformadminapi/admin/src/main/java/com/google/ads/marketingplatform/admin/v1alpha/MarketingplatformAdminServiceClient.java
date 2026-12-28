@@ -49,7 +49,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
  *     MarketingplatformAdminServiceClient.create()) {
  *   OrganizationName name = OrganizationName.of("[ORGANIZATION]");
@@ -486,8 +486,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * MarketingplatformAdminServiceSettings to create(). For example:
@@ -499,13 +500,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * MarketingplatformAdminServiceSettings marketingplatformAdminServiceSettings =
  *     MarketingplatformAdminServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
  *     MarketingplatformAdminServiceClient.create(marketingplatformAdminServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * marketingplatformAdminServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -515,11 +519,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * MarketingplatformAdminServiceSettings marketingplatformAdminServiceSettings =
  *     MarketingplatformAdminServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
  *     MarketingplatformAdminServiceClient.create(marketingplatformAdminServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * marketingplatformAdminServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -530,11 +537,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * MarketingplatformAdminServiceSettings marketingplatformAdminServiceSettings =
  *     MarketingplatformAdminServiceSettings.newHttpJsonBuilder().build();
  * MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
  *     MarketingplatformAdminServiceClient.create(marketingplatformAdminServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * marketingplatformAdminServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -606,7 +615,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   OrganizationName name = OrganizationName.of("[ORGANIZATION]");
@@ -634,7 +643,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String name = OrganizationName.of("[ORGANIZATION]").toString();
@@ -661,7 +670,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   GetOrganizationRequest request =
@@ -681,7 +690,13 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Looks up a single organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getOrganization(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Looks up a single organization.
    *
    * <p>Sample code:
    *
@@ -690,7 +705,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   GetOrganizationRequest request =
@@ -719,7 +734,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ListOrganizationsRequest request =
@@ -752,7 +767,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ListOrganizationsRequest request =
@@ -776,7 +791,14 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of organizations that the user has access to.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listOrganizations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Returns a list of organizations that the user has access to.
    *
    * <p>Sample code:
    *
@@ -785,7 +807,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ListOrganizationsRequest request =
@@ -828,7 +850,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   FindSalesPartnerManagedClientsRequest request =
@@ -851,7 +873,14 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of clients managed by the sales partner organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * findSalesPartnerManagedClients(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Returns a list of clients managed by the sales partner organization.
    *
    * <p>User needs to be an OrgAdmin/BillingAdmin on the sales partner organization in order to view
    * the end clients.
@@ -863,7 +892,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   FindSalesPartnerManagedClientsRequest request =
@@ -898,7 +927,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
@@ -934,7 +963,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]").toString();
@@ -967,7 +996,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ListAnalyticsAccountLinksRequest request =
@@ -1003,7 +1032,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ListAnalyticsAccountLinksRequest request =
@@ -1031,7 +1060,14 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the Google Analytics accounts link to the specified Google Marketing Platform
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAnalyticsAccountLinks(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Lists the Google Analytics accounts link to the specified Google Marketing Platform
    * organization.
    *
    * <p>Sample code:
@@ -1041,7 +1077,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ListAnalyticsAccountLinksRequest request =
@@ -1086,7 +1122,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
@@ -1127,7 +1163,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]").toString();
@@ -1168,7 +1204,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   CreateAnalyticsAccountLinkRequest request =
@@ -1191,7 +1227,15 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates the link between the Analytics account and the Google Marketing Platform organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createAnalyticsAccountLink(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Creates the link between the Analytics account and the Google Marketing Platform
+   * organization.
    *
    * <p>User needs to be an org user, and admin on the Analytics account to create the link. If the
    * account is already linked to an organization, user needs to unlink the account from the current
@@ -1204,7 +1248,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   CreateAnalyticsAccountLinkRequest request =
@@ -1241,7 +1285,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   AnalyticsAccountLinkName name =
@@ -1277,7 +1321,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String name =
@@ -1311,7 +1355,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   DeleteAnalyticsAccountLinkRequest request =
@@ -1333,7 +1377,14 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the AnalyticsAccountLink, which detaches the Analytics account from the Google
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteAnalyticsAccountLink(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Deletes the AnalyticsAccountLink, which detaches the Analytics account from the Google
    * Marketing Platform organization.
    *
    * <p>User needs to be an org user, and admin on the Analytics account in order to delete the
@@ -1346,7 +1397,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   DeleteAnalyticsAccountLinkRequest request =
@@ -1380,7 +1431,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String analyticsAccountLink = "analyticsAccountLink-397570975";
@@ -1413,7 +1464,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   SetPropertyServiceLevelRequest request =
@@ -1437,7 +1488,14 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the service level for an Analytics property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setPropertyServiceLevel(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Updates the service level for an Analytics property.
    *
    * <p>Sample code:
    *
@@ -1446,7 +1504,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   SetPropertyServiceLevelRequest request =
@@ -1485,7 +1543,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String organization = "organization1178922291";
@@ -1522,7 +1580,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ReportPropertyUsageRequest request =
@@ -1544,7 +1602,15 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the usage and billing data for properties within the organization for the specified month.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code reportPropertyUsage(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Gets the usage and billing data for properties within the organization for the specified
+   * month.
    *
    * <p>Per direct client org, user needs to be OrgAdmin/BillingAdmin on the organization in order
    * to view the billing and usage data.
@@ -1560,7 +1626,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ReportPropertyUsageRequest request =
@@ -1591,7 +1657,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   UserGroupName name = UserGroupName.of("[ORGANIZATION]", "[USER_GROUP]");
@@ -1620,7 +1686,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String name = UserGroupName.of("[ORGANIZATION]", "[USER_GROUP]").toString();
@@ -1648,7 +1714,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   GetUserGroupRequest request =
@@ -1668,7 +1734,13 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Looks up a single user group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getUserGroup(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Looks up a single user group.
    *
    * <p>Sample code:
    *
@@ -1677,7 +1749,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   GetUserGroupRequest request =
@@ -1706,7 +1778,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
@@ -1740,7 +1812,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]").toString();
@@ -1771,7 +1843,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ListUserGroupsRequest request =
@@ -1805,7 +1877,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ListUserGroupsRequest request =
@@ -1830,7 +1902,14 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of user groups in the specified GMP organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listUserGroups(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Returns a list of user groups in the specified GMP organization.
    *
    * <p>Sample code:
    *
@@ -1839,7 +1918,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ListUserGroupsRequest request =
@@ -1880,7 +1959,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
@@ -1914,7 +1993,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]").toString();
@@ -1945,7 +2024,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   CreateUserGroupRequest request =
@@ -1966,7 +2045,13 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a user group in the specified GMP organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createUserGroup(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Creates a user group in the specified GMP organization.
    *
    * <p>Sample code:
    *
@@ -1975,7 +2060,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   CreateUserGroupRequest request =
@@ -2005,7 +2090,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   UserGroup userGroup = UserGroup.newBuilder().build();
@@ -2041,7 +2126,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   UpdateUserGroupRequest request =
@@ -2062,7 +2147,13 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a user group in the specified GMP organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateUserGroup(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Updates a user group in the specified GMP organization.
    *
    * <p>Sample code:
    *
@@ -2071,7 +2162,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   UpdateUserGroupRequest request =
@@ -2101,7 +2192,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   UserGroupName name = UserGroupName.of("[ORGANIZATION]", "[USER_GROUP]");
@@ -2130,7 +2221,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String name = UserGroupName.of("[ORGANIZATION]", "[USER_GROUP]").toString();
@@ -2158,7 +2249,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   DeleteUserGroupRequest request =
@@ -2178,7 +2269,13 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a user group in the specified GMP organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteUserGroup(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Deletes a user group in the specified GMP organization.
    *
    * <p>Sample code:
    *
@@ -2187,7 +2284,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   DeleteUserGroupRequest request =
@@ -2216,7 +2313,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   UserGroupMemberName name =
@@ -2248,7 +2345,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String name = UserGroupMemberName.of("[ORGANIZATION]", "[USER_GROUP]", "[MEMBER]").toString();
@@ -2277,7 +2374,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   GetUserGroupMemberRequest request =
@@ -2298,7 +2395,14 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Looks up a single user group member.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getUserGroupMember(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Looks up a single user group member.
    *
    * <p>Sample code:
    *
@@ -2307,7 +2411,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   GetUserGroupMemberRequest request =
@@ -2338,7 +2442,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   UserGroupName parent = UserGroupName.of("[ORGANIZATION]", "[USER_GROUP]");
@@ -2373,7 +2477,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String parent = UserGroupName.of("[ORGANIZATION]", "[USER_GROUP]").toString();
@@ -2405,7 +2509,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ListUserGroupMembersRequest request =
@@ -2440,7 +2544,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ListUserGroupMembersRequest request =
@@ -2467,7 +2571,14 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of members in the specified user group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listUserGroupMembers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Returns a list of members in the specified user group.
    *
    * <p>Sample code:
    *
@@ -2476,7 +2587,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ListUserGroupMembersRequest request =
@@ -2517,7 +2628,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   UserGroupName parent = UserGroupName.of("[ORGANIZATION]", "[USER_GROUP]");
@@ -2553,7 +2664,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String parent = UserGroupName.of("[ORGANIZATION]", "[USER_GROUP]").toString();
@@ -2589,7 +2700,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   CreateUserGroupMemberRequest request =
@@ -2610,7 +2721,14 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Adds a member to the specified GMP user group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createUserGroupMember(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Adds a member to the specified GMP user group.
    *
    * <p>Sample code:
    *
@@ -2619,7 +2737,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   CreateUserGroupMemberRequest request =
@@ -2650,7 +2768,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   UserGroupMember userGroupMember = UserGroupMember.newBuilder().build();
@@ -2687,7 +2805,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   UpdateUserGroupMemberRequest request =
@@ -2708,7 +2826,14 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a member in the specified GMP user group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateUserGroupMember(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Updates a member in the specified GMP user group.
    *
    * <p>Sample code:
    *
@@ -2717,7 +2842,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   UpdateUserGroupMemberRequest request =
@@ -2748,7 +2873,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   UserGroupMemberName name =
@@ -2780,7 +2905,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String name = UserGroupMemberName.of("[ORGANIZATION]", "[USER_GROUP]", "[MEMBER]").toString();
@@ -2809,7 +2934,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   DeleteUserGroupMemberRequest request =
@@ -2830,7 +2955,14 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a member in the specified GMP user group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteUserGroupMember(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Deletes a member in the specified GMP user group.
    *
    * <p>Sample code:
    *
@@ -2839,7 +2971,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   DeleteUserGroupMemberRequest request =
@@ -2869,7 +3001,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   AdminAccessBindingName name =
@@ -2901,7 +3033,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String name =
@@ -2931,7 +3063,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   GetAdminAccessBindingRequest request =
@@ -2953,7 +3085,14 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Looks up a single admin access binding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAdminAccessBinding(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Looks up a single admin access binding.
    *
    * <p>Sample code:
    *
@@ -2962,7 +3101,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   GetAdminAccessBindingRequest request =
@@ -2993,7 +3132,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
@@ -3028,7 +3167,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]").toString();
@@ -3060,7 +3199,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ListAdminAccessBindingsRequest request =
@@ -3095,7 +3234,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ListAdminAccessBindingsRequest request =
@@ -3122,7 +3261,14 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of admin access bindings in the specified GMP organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAdminAccessBindings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Returns a list of admin access bindings in the specified GMP organization.
    *
    * <p>Sample code:
    *
@@ -3131,7 +3277,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   ListAdminAccessBindingsRequest request =
@@ -3172,7 +3318,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
@@ -3209,7 +3355,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]").toString();
@@ -3246,7 +3392,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   CreateAdminAccessBindingRequest request =
@@ -3269,7 +3415,14 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an admin access binding in the specified GMP organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createAdminAccessBinding(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Creates an admin access binding in the specified GMP organization.
    *
    * <p>Sample code:
    *
@@ -3278,7 +3431,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   CreateAdminAccessBindingRequest request =
@@ -3311,7 +3464,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   AdminAccessBinding adminAccessBinding = AdminAccessBinding.newBuilder().build();
@@ -3349,7 +3502,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   UpdateAdminAccessBindingRequest request =
@@ -3372,7 +3525,14 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an admin access binding in the specified GMP organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateAdminAccessBinding(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Updates an admin access binding in the specified GMP organization.
    *
    * <p>Sample code:
    *
@@ -3381,7 +3541,7 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
    *     MarketingplatformAdminServiceClient.create()) {
    *   UpdateAdminAccessBindingRequest request =

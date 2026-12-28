@@ -22,10 +22,15 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.CALLS_REAL_METHODS;
+import static org.mockito.Mockito.mockStatic;
+import static org.mockito.Mockito.never;
 
 import com.google.api.client.http.GenericUrl;
 import com.google.api.client.http.HttpResponse;
 import com.google.api.client.http.HttpTransport;
+import com.google.api.gax.httpjson.HttpJsonConscryptUtils;
 import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.cloud.bigquery.exception.BigQueryJdbcRuntimeException;
 import com.google.cloud.bigquery.jdbc.utils.TestUtilities;
@@ -39,7 +44,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
-import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
@@ -49,12 +53,39 @@ import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.SSLHandshakeException;
 import javax.net.ssl.SSLSocket;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.parallel.ResourceLock;
+import org.junit.jupiter.api.parallel.Resources;
+import org.mockito.MockedStatic;
 
+@ResourceLock(Resources.SYSTEM_PROPERTIES)
 public class BigQueryJdbcProxyUtilityTest {
+  private static final String DISABLE_CONSCRYPT_PROPERTY =
+      "com.google.api.gax.httpjson.disableConscrypt";
+
+  private String previousDisableConscryptProperty;
+
+  @BeforeEach
+  public void setUp() {
+    previousDisableConscryptProperty = System.getProperty(DISABLE_CONSCRYPT_PROPERTY);
+    System.clearProperty(DISABLE_CONSCRYPT_PROPERTY);
+  }
+
+  @AfterEach
+  public void tearDown() {
+    if (previousDisableConscryptProperty == null) {
+      System.clearProperty(DISABLE_CONSCRYPT_PROPERTY);
+    } else {
+      System.setProperty(DISABLE_CONSCRYPT_PROPERTY, previousDisableConscryptProperty);
+    }
+  }
+
   @Test
   public void testParsingAllProxyProperties() {
     Map<String, String> result =
@@ -225,6 +256,55 @@ public class BigQueryJdbcProxyUtilityTest {
                 + "ProxyPort=3128;",
             null);
     assertThat(trimmed.get(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME)).isEqualTo("127.0.0.1");
+  }
+
+  @Test
+  public void testTryParseProxyProperties_validAndInvalidConfigurations() {
+    assertThat(BigQueryJdbcProxyUtility.tryParseProxyProperties(new DataSource()))
+        .isEqualTo(Optional.of(Collections.emptyMap()));
+
+    DataSource validDs = new DataSource();
+    validDs.setProxyHost(" 127.0.0.1 ");
+    validDs.setProxyPort("8080");
+    validDs.setProxyUid("user");
+    validDs.setProxyPwd("pass");
+    Optional<Map<String, String>> valid = BigQueryJdbcProxyUtility.tryParseProxyProperties(validDs);
+    assertThat(valid.isPresent()).isTrue();
+    assertThat(valid.get()).containsEntry("ProxyHost", "127.0.0.1");
+    assertThat(valid.get()).containsEntry("ProxyPort", "8080");
+    assertThat(valid.get()).containsEntry("ProxyUid", "user");
+    assertThat(valid.get()).containsEntry("ProxyPwd", "pass");
+
+    DataSource blankHost = new DataSource();
+    blankHost.setProxyHost("   ");
+    blankHost.setProxyPort("8080");
+    assertThat(BigQueryJdbcProxyUtility.tryParseProxyProperties(blankHost).isPresent()).isFalse();
+
+    DataSource whitespaceHost = new DataSource();
+    whitespaceHost.setProxyHost("proxy corp");
+    whitespaceHost.setProxyPort("8080");
+    assertThat(BigQueryJdbcProxyUtility.tryParseProxyProperties(whitespaceHost).isPresent())
+        .isFalse();
+
+    DataSource missingPort = new DataSource();
+    missingPort.setProxyHost("127.0.0.1");
+    assertThat(BigQueryJdbcProxyUtility.tryParseProxyProperties(missingPort).isPresent()).isFalse();
+
+    DataSource badPort = new DataSource();
+    badPort.setProxyHost("127.0.0.1");
+    badPort.setProxyPort("99999");
+    assertThat(BigQueryJdbcProxyUtility.tryParseProxyProperties(badPort).isPresent()).isFalse();
+
+    DataSource missingPwd = new DataSource();
+    missingPwd.setProxyHost("127.0.0.1");
+    missingPwd.setProxyPort("8080");
+    missingPwd.setProxyUid("user");
+    assertThat(BigQueryJdbcProxyUtility.tryParseProxyProperties(missingPwd).isPresent()).isFalse();
+
+    DataSource authOnly = new DataSource();
+    authOnly.setProxyUid("user");
+    authOnly.setProxyPwd("pass");
+    assertThat(BigQueryJdbcProxyUtility.tryParseProxyProperties(authOnly).isPresent()).isFalse();
   }
 
   @Test
@@ -584,6 +664,61 @@ public class BigQueryJdbcProxyUtilityTest {
   }
 
   @Test
+  public void
+      testGetHttpTransportOptions_withProxyAndNoTrustStore_disabledBySystemProperty_skipsConscryptSslConfig() {
+    System.setProperty(DISABLE_CONSCRYPT_PROPERTY, "true");
+    Map<String, String> proxyProperties = new HashMap<>();
+    proxyProperties.put(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME, "127.0.0.1");
+    proxyProperties.put(BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME, "3128");
+
+    try (MockedStatic<BigQueryJdbcProxyUtility> mocked =
+        mockStatic(BigQueryJdbcProxyUtility.class, CALLS_REAL_METHODS)) {
+      BigQueryJdbcProxyUtility.getHttpTransportOptions(
+          proxyProperties, null, null, null, null, null, null, "TestClass");
+
+      // With a proxy and no custom truststore, BigQueryJdbcProxyUtility normally calls
+      // createSslConfig(..., conscryptProvider) to configure Conscrypt. When disabled, it must
+      // skip createSslConfig(...) so Apache HttpClient keeps the JVM's default SSLContext.
+      mocked.verify(
+          () -> BigQueryJdbcProxyUtility.createSslConfig(any(), any(), any(), any(), any()),
+          never());
+    }
+  }
+
+  @Test
+  public void
+      testGetHttpTransportOptions_withSslTrustStore_disabledBySystemProperty_passesNullSslProvider()
+          throws Exception {
+    System.setProperty(DISABLE_CONSCRYPT_PROPERTY, "true");
+    String trustStorePath = TestUtilities.getTestResourcePath("localhost-truststore.jks");
+
+    try (MockedStatic<BigQueryJdbcProxyUtility> mocked =
+        mockStatic(BigQueryJdbcProxyUtility.class, CALLS_REAL_METHODS)) {
+      BigQueryJdbcProxyUtility.getHttpTransportOptions(
+          Collections.<String, String>emptyMap(),
+          trustStorePath,
+          "changeit",
+          "JKS",
+          null,
+          null,
+          null,
+          "TestClass");
+
+      // With a custom truststore and Conscrypt disabled, BigQueryJdbcProxyUtility still loads the
+      // truststore via createSslConfig(...) but passes null for sslProvider so
+      // SSLContext.getInstance("TLS") uses the JVM's default TLS provider instead of Conscrypt.
+      mocked.verify(
+          () ->
+              BigQueryJdbcProxyUtility.createSslConfig(
+                  trustStorePath,
+                  "changeit",
+                  "JKS",
+                  /* sslTrustStoreProvider= */ null,
+                  /* sslProvider= */ null));
+    }
+  }
+
+  @Test
   public void testGetHttpTransportOptions_withSslTrustStore_worksWithoutConscrypt()
       throws Exception {
     SSLContext serverSslContext = TestUtilities.createLocalhostServerSslContext();
@@ -598,15 +733,14 @@ public class BigQueryJdbcProxyUtilityTest {
         });
     server.start();
     try {
-      // Load the driver classes the way they are loaded when conscrypt-openjdk-uber is excluded.
-      Class<?> utilityClass =
-          Class.forName(
-              BigQueryJdbcProxyUtility.class.getName(),
-              true,
-              new ConscryptHidingClassLoader(getClass().getClassLoader()));
-      Field conscryptProvider = utilityClass.getDeclaredField("CONSCRYPT_PROVIDER");
-      conscryptProvider.setAccessible(true);
-      assertNull(conscryptProvider.get(null));
+      // Load the driver and HttpJsonConscryptUtils as when conscrypt-openjdk-uber is excluded.
+      ClassLoader loader = new ConscryptHidingClassLoader(getClass().getClassLoader());
+      Class<?> conscryptUtilsClass =
+          Class.forName(HttpJsonConscryptUtils.class.getName(), true, loader);
+      Method getConscryptProvider = conscryptUtilsClass.getMethod("getConscryptProvider");
+      assertNull(getConscryptProvider.invoke(null));
+
+      Class<?> utilityClass = Class.forName(BigQueryJdbcProxyUtility.class.getName(), true, loader);
       Method getHttpTransportOptions =
           utilityClass.getDeclaredMethod(
               "getHttpTransportOptions",
@@ -652,10 +786,13 @@ public class BigQueryJdbcProxyUtilityTest {
   }
 
   /**
-   * Defines the driver's classes itself and reports Conscrypt as missing, as on a classpath without
-   * conscrypt-openjdk-uber. All other classes come from the parent class loader.
+   * Defines the driver's classes and {@link HttpJsonConscryptUtils} itself and reports Conscrypt as
+   * missing, as on a classpath without conscrypt-openjdk-uber. All other classes come from the
+   * parent class loader.
    */
   private static final class ConscryptHidingClassLoader extends ClassLoader {
+    private static final String CONSCRYPT_UTILS_PREFIX = HttpJsonConscryptUtils.class.getName();
+
     ConscryptHidingClassLoader(ClassLoader parent) {
       super(parent);
     }
@@ -665,7 +802,9 @@ public class BigQueryJdbcProxyUtilityTest {
       if (name.startsWith("org.conscrypt.")) {
         throw new ClassNotFoundException(name);
       }
-      if (!name.startsWith("com.google.cloud.bigquery.jdbc.")) {
+      if (!name.startsWith("com.google.cloud.bigquery.jdbc.")
+          && !name.equals(CONSCRYPT_UTILS_PREFIX)
+          && !name.startsWith(CONSCRYPT_UTILS_PREFIX + "$")) {
         return super.loadClass(name, resolve);
       }
       synchronized (getClassLoadingLock(name)) {
