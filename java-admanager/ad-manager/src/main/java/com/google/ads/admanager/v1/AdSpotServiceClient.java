@@ -356,7 +356,13 @@ public class AdSpotServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves an `AdSpot` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAdSpot(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AdSpotServiceSettings}.
+   *
+   * <p>Retrieves an `AdSpot` object.
    *
    * <p>Sample code:
    *
@@ -514,7 +520,14 @@ public class AdSpotServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `AdSpot` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAdSpots(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AdSpotServiceSettings}.
+   *
+   * <p>Lists `AdSpot` objects.
    *
    * <p>Sample code:
    *
@@ -647,7 +660,13 @@ public class AdSpotServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an `AdSpot` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createAdSpot(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AdSpotServiceSettings}.
+   *
+   * <p>Creates an `AdSpot` object.
    *
    * <p>Sample code:
    *
@@ -775,7 +794,14 @@ public class AdSpotServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch creates `AdSpot` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchCreateAdSpots(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AdSpotServiceSettings}.
+   *
+   * <p>Batch creates `AdSpot` objects.
    *
    * <p>Sample code:
    *
@@ -864,7 +890,13 @@ public class AdSpotServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an `AdSpot` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateAdSpot(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AdSpotServiceSettings}.
+   *
+   * <p>Updates an `AdSpot` object.
    *
    * <p>Sample code:
    *
@@ -992,7 +1024,14 @@ public class AdSpotServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch updates `AdSpot` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchUpdateAdSpots(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AdSpotServiceSettings}.
+   *
+   * <p>Batch updates `AdSpot` objects.
    *
    * <p>Sample code:
    *

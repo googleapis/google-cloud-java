@@ -229,7 +229,14 @@ public class DestinationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * This method performs a destination lookup and returns a list of destinations.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code searchDestinations(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DestinationServiceSettings}.
+   *
+   * <p>This method performs a destination lookup and returns a list of destinations.
    *
    * <p>Sample code:
    *

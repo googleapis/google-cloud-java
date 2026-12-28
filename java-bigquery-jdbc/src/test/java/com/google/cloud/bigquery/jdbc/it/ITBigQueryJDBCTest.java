@@ -40,9 +40,15 @@ import com.google.cloud.bigquery.jdbc.BigQueryDriver;
 import com.google.cloud.bigquery.jdbc.DataSource;
 import com.google.cloud.bigquery.jdbc.OpenTelemetryJulHandler;
 import com.google.common.collect.ImmutableMap;
+import io.opentelemetry.sdk.OpenTelemetrySdk;
+import io.opentelemetry.sdk.logs.SdkLoggerProvider;
+import io.opentelemetry.sdk.logs.export.SimpleLogRecordProcessor;
+import io.opentelemetry.sdk.testing.exporter.InMemoryLogRecordExporter;
 import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.Date;
 import java.sql.Driver;
@@ -64,16 +70,24 @@ import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.util.Calendar;
+import java.util.Collections;
+import java.util.List;
 import java.util.Properties;
 import java.util.Random;
 import java.util.TimeZone;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.TimeUnit;
 import java.util.function.BiFunction;
+import java.util.logging.Handler;
+import java.util.logging.Level;
+import java.util.logging.LogRecord;
+import java.util.logging.Logger;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
@@ -2257,6 +2271,21 @@ public class ITBigQueryJDBCTest extends ITBase {
   }
 
   @Test
+  public void testDataSourceEmptyMapSettersPreserveUrlTimeZoneQueryProperty() throws SQLException {
+    DataSource dataSource = new DataSource();
+    dataSource.setURL(
+        ITBigQueryJDBCTest.connection_uri + "QueryProperties=time_zone=America/New_York;");
+    dataSource.setQueryProperties(Collections.emptyMap());
+
+    try (Connection connection = dataSource.getConnection();
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery("SELECT @@time_zone")) {
+      assertTrue(resultSet.next());
+      assertEquals("America/New_York", resultSet.getString(1));
+    }
+  }
+
+  @Test
   @Tag("disable_universe_domain")
   public void testQueryPropertySessionIdSetsStatementSession()
       throws SQLException, InterruptedException {
@@ -3097,6 +3126,89 @@ public class ITBigQueryJDBCTest extends ITBase {
           f.delete();
         }
       }
+    }
+  }
+
+  @Test
+  public void testExternalJulHandlerAndRuntimeOtelLoggingE2E(@TempDir Path tempDir)
+      throws Exception {
+    Logger parent = DriverManager.getDriver(connection_uri).getParentLogger();
+    Level originalLevel = parent.getLevel();
+    boolean originalUseParentHandlers = parent.getUseParentHandlers();
+    Path unusedLogDir = tempDir.resolve("unused-logs");
+    String urlWithLogPath = connection_uri + "LogPath=" + unusedLogDir + ";";
+
+    List<LogRecord> julRecords = new CopyOnWriteArrayList<>();
+    Handler externalHandler =
+        new Handler() {
+          @Override
+          public void publish(LogRecord record) {
+            julRecords.add(record);
+          }
+
+          @Override
+          public void flush() {}
+
+          @Override
+          public void close() {}
+        };
+    externalHandler.setLevel(Level.ALL);
+
+    InMemoryLogRecordExporter otelLogExporter = InMemoryLogRecordExporter.create();
+    try (SdkLoggerProvider loggerProvider =
+        SdkLoggerProvider.builder()
+            .addLogRecordProcessor(SimpleLogRecordProcessor.create(otelLogExporter))
+            .build()) {
+      OpenTelemetrySdk otelSdk =
+          OpenTelemetrySdk.builder().setLoggerProvider(loggerProvider).build();
+
+      // 1. External JUL handler + LogPath with omitted LogLevel must not create disk log files
+      // while still delivering driver logs to the external handler.
+      parent.setLevel(null);
+      parent.addHandler(externalHandler);
+      try (Connection conn = DriverManager.getConnection(urlWithLogPath);
+          Statement stmt = conn.createStatement();
+          ResultSet rs = stmt.executeQuery("SELECT 1")) {
+        assertTrue(rs.next());
+        assertEquals(1, rs.getInt(1));
+      }
+      assertTrue(
+          julRecords.stream()
+              .anyMatch(r -> r.getMessage() != null && r.getMessage().contains("Driver info :")),
+          "External JUL handler should receive driver logs");
+      assertFalse(Files.exists(unusedLogDir), "Omitted LogLevel must not create disk log files");
+
+      // 2. Runtime Logger.setLevel(...) with customOpenTelemetry and omitted LogLevel exports live
+      // query logs to OTel without creating disk logs, and lowering back to OFF stops export.
+      parent.removeHandler(externalHandler);
+      parent.setLevel(null);
+      DataSource ds = DataSource.fromUrl(urlWithLogPath);
+      ds.setCustomOpenTelemetry(otelSdk);
+      try (Connection conn = ds.getConnection();
+          Statement stmt = conn.createStatement()) {
+        assertTrue(otelLogExporter.getFinishedLogRecordItems().isEmpty());
+
+        parent.setLevel(Level.FINE);
+        try (ResultSet rs = stmt.executeQuery("SELECT 1")) {
+          assertTrue(rs.next());
+          assertEquals(1, rs.getInt(1));
+        }
+        assertFalse(
+            otelLogExporter.getFinishedLogRecordItems().isEmpty(),
+            "Runtime setLevel(FINE) should export query logs to OpenTelemetry");
+        assertFalse(Files.exists(unusedLogDir), "Runtime setLevel must not create disk log files");
+
+        parent.setLevel(Level.OFF);
+        int countAtOff = otelLogExporter.getFinishedLogRecordItems().size();
+        try (ResultSet rs = stmt.executeQuery("SELECT 1")) {
+          assertTrue(rs.next());
+        }
+        assertEquals(countAtOff, otelLogExporter.getFinishedLogRecordItems().size());
+      }
+    } finally {
+      parent.removeHandler(externalHandler);
+      parent.setUseParentHandlers(originalUseParentHandlers);
+      parent.setLevel(originalLevel);
     }
   }
 

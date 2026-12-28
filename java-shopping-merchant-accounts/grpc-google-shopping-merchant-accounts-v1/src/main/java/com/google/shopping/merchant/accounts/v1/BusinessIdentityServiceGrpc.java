@@ -23,6 +23,9 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
  * <pre>
  * Service to support [business
  * identity](https://support.google.com/merchants/answer/12564247) API.
+ * For information about managing Merchant Center account business identity,
+ * see [Manage business
+ * identity](https://developers.google.com/merchant/api/guides/accounts/business-identity).
  * </pre>
  */
 @io.grpc.stub.annotations.GrpcGenerated
@@ -199,6 +202,9 @@ public final class BusinessIdentityServiceGrpc {
    * <pre>
    * Service to support [business
    * identity](https://support.google.com/merchants/answer/12564247) API.
+   * For information about managing Merchant Center account business identity,
+   * see [Manage business
+   * identity](https://developers.google.com/merchant/api/guides/accounts/business-identity).
    * </pre>
    */
   public interface AsyncService {
@@ -241,6 +247,9 @@ public final class BusinessIdentityServiceGrpc {
    * <pre>
    * Service to support [business
    * identity](https://support.google.com/merchants/answer/12564247) API.
+   * For information about managing Merchant Center account business identity,
+   * see [Manage business
+   * identity](https://developers.google.com/merchant/api/guides/accounts/business-identity).
    * </pre>
    */
   public abstract static class BusinessIdentityServiceImplBase
@@ -258,6 +267,9 @@ public final class BusinessIdentityServiceGrpc {
    * <pre>
    * Service to support [business
    * identity](https://support.google.com/merchants/answer/12564247) API.
+   * For information about managing Merchant Center account business identity,
+   * see [Manage business
+   * identity](https://developers.google.com/merchant/api/guides/accounts/business-identity).
    * </pre>
    */
   public static final class BusinessIdentityServiceStub
@@ -314,6 +326,9 @@ public final class BusinessIdentityServiceGrpc {
    * <pre>
    * Service to support [business
    * identity](https://support.google.com/merchants/answer/12564247) API.
+   * For information about managing Merchant Center account business identity,
+   * see [Manage business
+   * identity](https://developers.google.com/merchant/api/guides/accounts/business-identity).
    * </pre>
    */
   public static final class BusinessIdentityServiceBlockingV2Stub
@@ -365,6 +380,9 @@ public final class BusinessIdentityServiceGrpc {
    * <pre>
    * Service to support [business
    * identity](https://support.google.com/merchants/answer/12564247) API.
+   * For information about managing Merchant Center account business identity,
+   * see [Manage business
+   * identity](https://developers.google.com/merchant/api/guides/accounts/business-identity).
    * </pre>
    */
   public static final class BusinessIdentityServiceBlockingStub
@@ -415,6 +433,9 @@ public final class BusinessIdentityServiceGrpc {
    * <pre>
    * Service to support [business
    * identity](https://support.google.com/merchants/answer/12564247) API.
+   * For information about managing Merchant Center account business identity,
+   * see [Manage business
+   * identity](https://developers.google.com/merchant/api/guides/accounts/business-identity).
    * </pre>
    */
   public static final class BusinessIdentityServiceFutureStub

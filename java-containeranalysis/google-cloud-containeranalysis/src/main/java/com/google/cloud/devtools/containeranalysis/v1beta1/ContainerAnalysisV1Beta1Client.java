@@ -460,7 +460,13 @@ public class ContainerAnalysisV1Beta1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified note or occurrence. Requires
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ContainerAnalysisV1Beta1Settings}.
+   *
+   * <p>Sets the access control policy on the specified note or occurrence. Requires
    * `containeranalysis.notes.setIamPolicy` or `containeranalysis.occurrences.setIamPolicy`
    * permission if the resource is a note or an occurrence, respectively.
    *
@@ -636,7 +642,13 @@ public class ContainerAnalysisV1Beta1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a note or an occurrence resource. Requires
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ContainerAnalysisV1Beta1Settings}.
+   *
+   * <p>Gets the access control policy for a note or an occurrence resource. Requires
    * `containeranalysis.notes.setIamPolicy` or `containeranalysis.occurrences.setIamPolicy`
    * permission if the resource is a note or occurrence, respectively.
    *
@@ -826,7 +838,14 @@ public class ContainerAnalysisV1Beta1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the permissions that a caller has on the specified note or occurrence. Requires list
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContainerAnalysisV1Beta1Settings}.
+   *
+   * <p>Returns the permissions that a caller has on the specified note or occurrence. Requires list
    * permission on the project (for example, `containeranalysis.notes.list`).
    *
    * <p>The resource takes the format `projects/[PROJECT_ID]/notes/[NOTE_ID]` for notes and
@@ -890,7 +909,14 @@ public class ContainerAnalysisV1Beta1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a summary of the packages within a given resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code generatePackagesSummary(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContainerAnalysisV1Beta1Settings}.
+   *
+   * <p>Gets a summary of the packages within a given resource.
    *
    * <p>Sample code:
    *
@@ -944,7 +970,13 @@ public class ContainerAnalysisV1Beta1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generates an SBOM and other dependency information for the given resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code exportSBOM(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ContainerAnalysisV1Beta1Settings}.
+   *
+   * <p>Generates an SBOM and other dependency information for the given resource.
    *
    * <p>Sample code:
    *

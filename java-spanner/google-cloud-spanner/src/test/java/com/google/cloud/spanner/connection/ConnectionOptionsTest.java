@@ -39,12 +39,14 @@ import com.google.auth.Credentials;
 import com.google.auth.oauth2.GoogleCredentials;
 import com.google.auth.oauth2.ServiceAccountCredentials;
 import com.google.cloud.NoCredentials;
+import com.google.cloud.Timestamp;
 import com.google.cloud.spanner.Dialect;
 import com.google.cloud.spanner.ErrorCode;
 import com.google.cloud.spanner.ForceCloseSpannerFunction;
 import com.google.cloud.spanner.Spanner;
 import com.google.cloud.spanner.SpannerException;
 import com.google.cloud.spanner.SpannerOptions;
+import com.google.cloud.spanner.TimestampBound;
 import com.google.cloud.spanner.connection.ConnectionOptions.StartupPropertyPolicy;
 import com.google.cloud.spanner.connection.SpannerPool.CheckAndCloseSpannersMode;
 import com.google.cloud.spanner.connection.SpannerPool.SpannerPoolKey;
@@ -2345,6 +2347,98 @@ public class ConnectionOptionsTest {
             .setCredentials(NoCredentials.getInstance())
             .build();
     assertNull(defaultOptions.getGrpcKeepAliveTimeout());
+  }
+
+  @Test
+  public void testReadOnlyStalenessOption() {
+    String baseUri =
+        "cloudspanner:/projects/test-project-123/instances/test-instance/databases/test-database";
+
+    ConnectionOptions defaultOptions =
+        ConnectionOptions.newBuilder()
+            .setUri(baseUri)
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+    assertEquals(
+        TimestampBound.strong(),
+        defaultOptions.getInitialConnectionPropertyValue(ConnectionProperties.READ_ONLY_STALENESS));
+
+    ConnectionOptions strongOptions =
+        ConnectionOptions.newBuilder()
+            .setUri(baseUri + "?read_only_staleness=STRONG")
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+    assertEquals(
+        TimestampBound.strong(),
+        strongOptions.getInitialConnectionPropertyValue(ConnectionProperties.READ_ONLY_STALENESS));
+
+    ConnectionOptions readTimestampOptions =
+        ConnectionOptions.newBuilder()
+            .setUri(baseUri + "?read_only_staleness=READ_TIMESTAMP 2018-10-01T23:11:15.10001Z")
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+    assertEquals(
+        TimestampBound.ofReadTimestamp(Timestamp.parseTimestamp("2018-10-01T23:11:15.10001Z")),
+        readTimestampOptions.getInitialConnectionPropertyValue(
+            ConnectionProperties.READ_ONLY_STALENESS));
+
+    ConnectionOptions readTimestampOffsetOptions =
+        ConnectionOptions.newBuilder()
+            .setUri(
+                baseUri
+                    + "?read_only_staleness=READ_TIMESTAMP 2018-10-01T23:11:15+02:00;readonly=true")
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+    assertEquals(
+        TimestampBound.ofReadTimestamp(Timestamp.parseTimestamp("2018-10-01T21:11:15Z")),
+        readTimestampOffsetOptions.getInitialConnectionPropertyValue(
+            ConnectionProperties.READ_ONLY_STALENESS));
+    assertTrue(readTimestampOffsetOptions.isReadOnly());
+
+    ConnectionOptions minReadTimestampOptions =
+        ConnectionOptions.newBuilder()
+            .setUri(baseUri + "?read_only_staleness=MIN_READ_TIMESTAMP 2018-10-01T23:11:15Z")
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+    assertEquals(
+        TimestampBound.ofMinReadTimestamp(Timestamp.parseTimestamp("2018-10-01T23:11:15Z")),
+        minReadTimestampOptions.getInitialConnectionPropertyValue(
+            ConnectionProperties.READ_ONLY_STALENESS));
+
+    ConnectionOptions exactStalenessOptions =
+        ConnectionOptions.newBuilder()
+            .setUri(baseUri + "?read_only_staleness=EXACT_STALENESS 10s")
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+    assertEquals(
+        TimestampBound.ofExactStaleness(10L, TimeUnit.SECONDS),
+        exactStalenessOptions.getInitialConnectionPropertyValue(
+            ConnectionProperties.READ_ONLY_STALENESS));
+
+    ConnectionOptions maxStalenessOptions =
+        ConnectionOptions.newBuilder()
+            .setUri(baseUri + "?read_only_staleness=MAX_STALENESS 100ms")
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+    assertEquals(
+        TimestampBound.ofMaxStaleness(100L, TimeUnit.MILLISECONDS),
+        maxStalenessOptions.getInitialConnectionPropertyValue(
+            ConnectionProperties.READ_ONLY_STALENESS));
+
+    SpannerException invalidException =
+        assertThrows(
+            SpannerException.class,
+            () ->
+                ConnectionOptions.newBuilder()
+                    .setUri(
+                        baseUri
+                            + "?read_only_staleness=READ_TIMESTAMP 2018-10-01T23:11:    15.10001Z")
+                    .setCredentials(NoCredentials.getInstance())
+                    .build());
+    assertEquals(ErrorCode.INVALID_ARGUMENT, invalidException.getErrorCode());
+    assertTrue(
+        invalidException.getMessage(),
+        invalidException.getMessage().contains("Invalid value for property read_only_staleness"));
   }
 
   @Test

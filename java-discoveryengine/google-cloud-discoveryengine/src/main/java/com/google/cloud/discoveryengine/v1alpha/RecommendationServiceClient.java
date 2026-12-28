@@ -243,7 +243,13 @@ public class RecommendationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Makes a recommendation, which requires a contextual user event.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code recommend(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RecommendationServiceSettings}.
+   *
+   * <p>Makes a recommendation, which requires a contextual user event.
    *
    * <p>Sample code:
    *

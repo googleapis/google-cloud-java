@@ -30,6 +30,7 @@ import com.google.spanner.v1.RequestOptions.ClientContext;
 import com.google.spanner.v1.TransactionSelector;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.LongSupplier;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
@@ -83,8 +84,10 @@ abstract class ReadOrQueryRequest {
   /**
    * Indicates whether the most recently configured {@link TransactionSelector} carries an inlined
    * {@code begin} option. The underlying protobuf {@code Builder} is only accessed from {@code
-   * startStream()}, whereas this field is {@code volatile} so {@link #isWithBeginTransaction()} can
-   * be read safely from a concurrent {@link GrpcResultSet#close()} call.
+   * resolveTransactionSelectorAsync}, {@code applyResolvedTransactionSelector}, and {@code
+   * startStream()} (serialized by {@code streamLock} in {@link ResumableStreamIterator}), whereas
+   * this field is {@code volatile} so {@link #isWithBeginTransaction()} can be read safely from a
+   * concurrent {@link GrpcResultSet#close()} call.
    */
   private volatile boolean withBeginTransaction;
 
@@ -136,6 +139,12 @@ abstract class ReadOrQueryRequest {
   }
 
   abstract void setTransactionInternal(TransactionSelector selector);
+
+  /**
+   * Assigns a per-transaction sequence number right before sending a query when none is set yet.
+   * Read requests do not carry sequence numbers and ignore this call.
+   */
+  void setSeqnoIfUnset(LongSupplier seqnoSupplier) {}
 
   abstract SpannerRpc.StreamingCall start(
       SpannerRpc rpc,
@@ -240,6 +249,13 @@ abstract class ReadOrQueryRequest {
     @Override
     void setTransactionInternal(TransactionSelector selector) {
       builder.setTransaction(selector);
+    }
+
+    @Override
+    void setSeqnoIfUnset(LongSupplier seqnoSupplier) {
+      if (builder.getSeqno() == 0L) {
+        builder.setSeqno(seqnoSupplier.getAsLong());
+      }
     }
 
     @Override

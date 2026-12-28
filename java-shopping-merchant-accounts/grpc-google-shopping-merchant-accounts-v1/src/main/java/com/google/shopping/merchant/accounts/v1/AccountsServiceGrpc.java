@@ -22,6 +22,16 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
  *
  * <pre>
  * Service to support Accounts API.
+ * For information about managing Merchant Center accounts, see [Sign up for
+ * Merchant Center](https://support.google.com/merchants/answer/188924), [Manage
+ * accounts and
+ * settings](https://developers.google.com/merchant/api/guides/accounts/overview),
+ * [Create
+ * accounts](https://developers.google.com/merchant/api/guides/accounts/create-accounts),
+ * [Create test
+ * accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts),
+ * and [Filter accounts you can
+ * access](https://developers.google.com/merchant/api/guides/accounts/filter).
  * </pre>
  */
 @io.grpc.stub.annotations.GrpcGenerated
@@ -423,6 +433,16 @@ public final class AccountsServiceGrpc {
    *
    * <pre>
    * Service to support Accounts API.
+   * For information about managing Merchant Center accounts, see [Sign up for
+   * Merchant Center](https://support.google.com/merchants/answer/188924), [Manage
+   * accounts and
+   * settings](https://developers.google.com/merchant/api/guides/accounts/overview),
+   * [Create
+   * accounts](https://developers.google.com/merchant/api/guides/accounts/create-accounts),
+   * [Create test
+   * accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts),
+   * and [Filter accounts you can
+   * access](https://developers.google.com/merchant/api/guides/accounts/filter).
    * </pre>
    */
   public interface AsyncService {
@@ -449,6 +469,8 @@ public final class AccountsServiceGrpc {
      * <pre>
      * Creates a Merchant Center account with additional configuration. Adds the
      * user that makes the request as an admin for the new account.
+     * For step-by-step instructions, see [Create
+     * accounts](https://developers.google.com/merchant/api/guides/accounts/create-accounts).
      * </pre>
      */
     default void createAndConfigureAccount(
@@ -475,6 +497,8 @@ public final class AccountsServiceGrpc {
      *   Google surfaces. They are strictly for testing environments.
      * - Separate Environment: Test accounts operate in a sandbox-like manner,
      *   isolated from live serving and real user traffic.
+     * For more information, see [Create test
+     * accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts).
      * </pre>
      */
     default void createTestAccount(
@@ -532,6 +556,9 @@ public final class AccountsServiceGrpc {
      * ID. To list several sub-accounts, you should use the
      * `accounts.listSubaccounts` method, which is more suitable for advanced
      * accounts use case.
+     * For more information, see
+     * [Filter accounts you can
+     * access](https://developers.google.com/merchant/api/guides/accounts/filter).
      * </pre>
      */
     default void listAccounts(
@@ -568,6 +595,16 @@ public final class AccountsServiceGrpc {
    *
    * <pre>
    * Service to support Accounts API.
+   * For information about managing Merchant Center accounts, see [Sign up for
+   * Merchant Center](https://support.google.com/merchants/answer/188924), [Manage
+   * accounts and
+   * settings](https://developers.google.com/merchant/api/guides/accounts/overview),
+   * [Create
+   * accounts](https://developers.google.com/merchant/api/guides/accounts/create-accounts),
+   * [Create test
+   * accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts),
+   * and [Filter accounts you can
+   * access](https://developers.google.com/merchant/api/guides/accounts/filter).
    * </pre>
    */
   public abstract static class AccountsServiceImplBase
@@ -584,6 +621,16 @@ public final class AccountsServiceGrpc {
    *
    * <pre>
    * Service to support Accounts API.
+   * For information about managing Merchant Center accounts, see [Sign up for
+   * Merchant Center](https://support.google.com/merchants/answer/188924), [Manage
+   * accounts and
+   * settings](https://developers.google.com/merchant/api/guides/accounts/overview),
+   * [Create
+   * accounts](https://developers.google.com/merchant/api/guides/accounts/create-accounts),
+   * [Create test
+   * accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts),
+   * and [Filter accounts you can
+   * access](https://developers.google.com/merchant/api/guides/accounts/filter).
    * </pre>
    */
   public static final class AccountsServiceStub
@@ -620,6 +667,8 @@ public final class AccountsServiceGrpc {
      * <pre>
      * Creates a Merchant Center account with additional configuration. Adds the
      * user that makes the request as an admin for the new account.
+     * For step-by-step instructions, see [Create
+     * accounts](https://developers.google.com/merchant/api/guides/accounts/create-accounts).
      * </pre>
      */
     public void createAndConfigureAccount(
@@ -648,6 +697,8 @@ public final class AccountsServiceGrpc {
      *   Google surfaces. They are strictly for testing environments.
      * - Separate Environment: Test accounts operate in a sandbox-like manner,
      *   isolated from live serving and real user traffic.
+     * For more information, see [Create test
+     * accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts).
      * </pre>
      */
     public void createTestAccount(
@@ -711,6 +762,9 @@ public final class AccountsServiceGrpc {
      * ID. To list several sub-accounts, you should use the
      * `accounts.listSubaccounts` method, which is more suitable for advanced
      * accounts use case.
+     * For more information, see
+     * [Filter accounts you can
+     * access](https://developers.google.com/merchant/api/guides/accounts/filter).
      * </pre>
      */
     public void listAccounts(
@@ -751,6 +805,16 @@ public final class AccountsServiceGrpc {
    *
    * <pre>
    * Service to support Accounts API.
+   * For information about managing Merchant Center accounts, see [Sign up for
+   * Merchant Center](https://support.google.com/merchants/answer/188924), [Manage
+   * accounts and
+   * settings](https://developers.google.com/merchant/api/guides/accounts/overview),
+   * [Create
+   * accounts](https://developers.google.com/merchant/api/guides/accounts/create-accounts),
+   * [Create test
+   * accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts),
+   * and [Filter accounts you can
+   * access](https://developers.google.com/merchant/api/guides/accounts/filter).
    * </pre>
    */
   public static final class AccountsServiceBlockingV2Stub
@@ -788,6 +852,8 @@ public final class AccountsServiceGrpc {
      * <pre>
      * Creates a Merchant Center account with additional configuration. Adds the
      * user that makes the request as an admin for the new account.
+     * For step-by-step instructions, see [Create
+     * accounts](https://developers.google.com/merchant/api/guides/accounts/create-accounts).
      * </pre>
      */
     public com.google.shopping.merchant.accounts.v1.Account createAndConfigureAccount(
@@ -813,6 +879,8 @@ public final class AccountsServiceGrpc {
      *   Google surfaces. They are strictly for testing environments.
      * - Separate Environment: Test accounts operate in a sandbox-like manner,
      *   isolated from live serving and real user traffic.
+     * For more information, see [Create test
+     * accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts).
      * </pre>
      */
     public com.google.shopping.merchant.accounts.v1.Account createTestAccount(
@@ -868,6 +936,9 @@ public final class AccountsServiceGrpc {
      * ID. To list several sub-accounts, you should use the
      * `accounts.listSubaccounts` method, which is more suitable for advanced
      * accounts use case.
+     * For more information, see
+     * [Filter accounts you can
+     * access](https://developers.google.com/merchant/api/guides/accounts/filter).
      * </pre>
      */
     public com.google.shopping.merchant.accounts.v1.ListAccountsResponse listAccounts(
@@ -901,6 +972,16 @@ public final class AccountsServiceGrpc {
    *
    * <pre>
    * Service to support Accounts API.
+   * For information about managing Merchant Center accounts, see [Sign up for
+   * Merchant Center](https://support.google.com/merchants/answer/188924), [Manage
+   * accounts and
+   * settings](https://developers.google.com/merchant/api/guides/accounts/overview),
+   * [Create
+   * accounts](https://developers.google.com/merchant/api/guides/accounts/create-accounts),
+   * [Create test
+   * accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts),
+   * and [Filter accounts you can
+   * access](https://developers.google.com/merchant/api/guides/accounts/filter).
    * </pre>
    */
   public static final class AccountsServiceBlockingStub
@@ -936,6 +1017,8 @@ public final class AccountsServiceGrpc {
      * <pre>
      * Creates a Merchant Center account with additional configuration. Adds the
      * user that makes the request as an admin for the new account.
+     * For step-by-step instructions, see [Create
+     * accounts](https://developers.google.com/merchant/api/guides/accounts/create-accounts).
      * </pre>
      */
     public com.google.shopping.merchant.accounts.v1.Account createAndConfigureAccount(
@@ -960,6 +1043,8 @@ public final class AccountsServiceGrpc {
      *   Google surfaces. They are strictly for testing environments.
      * - Separate Environment: Test accounts operate in a sandbox-like manner,
      *   isolated from live serving and real user traffic.
+     * For more information, see [Create test
+     * accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts).
      * </pre>
      */
     public com.google.shopping.merchant.accounts.v1.Account createTestAccount(
@@ -1012,6 +1097,9 @@ public final class AccountsServiceGrpc {
      * ID. To list several sub-accounts, you should use the
      * `accounts.listSubaccounts` method, which is more suitable for advanced
      * accounts use case.
+     * For more information, see
+     * [Filter accounts you can
+     * access](https://developers.google.com/merchant/api/guides/accounts/filter).
      * </pre>
      */
     public com.google.shopping.merchant.accounts.v1.ListAccountsResponse listAccounts(
@@ -1043,6 +1131,16 @@ public final class AccountsServiceGrpc {
    *
    * <pre>
    * Service to support Accounts API.
+   * For information about managing Merchant Center accounts, see [Sign up for
+   * Merchant Center](https://support.google.com/merchants/answer/188924), [Manage
+   * accounts and
+   * settings](https://developers.google.com/merchant/api/guides/accounts/overview),
+   * [Create
+   * accounts](https://developers.google.com/merchant/api/guides/accounts/create-accounts),
+   * [Create test
+   * accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts),
+   * and [Filter accounts you can
+   * access](https://developers.google.com/merchant/api/guides/accounts/filter).
    * </pre>
    */
   public static final class AccountsServiceFutureStub
@@ -1079,6 +1177,8 @@ public final class AccountsServiceGrpc {
      * <pre>
      * Creates a Merchant Center account with additional configuration. Adds the
      * user that makes the request as an admin for the new account.
+     * For step-by-step instructions, see [Create
+     * accounts](https://developers.google.com/merchant/api/guides/accounts/create-accounts).
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<
@@ -1105,6 +1205,8 @@ public final class AccountsServiceGrpc {
      *   Google surfaces. They are strictly for testing environments.
      * - Separate Environment: Test accounts operate in a sandbox-like manner,
      *   isolated from live serving and real user traffic.
+     * For more information, see [Create test
+     * accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts).
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<
@@ -1160,6 +1262,9 @@ public final class AccountsServiceGrpc {
      * ID. To list several sub-accounts, you should use the
      * `accounts.listSubaccounts` method, which is more suitable for advanced
      * accounts use case.
+     * For more information, see
+     * [Filter accounts you can
+     * access](https://developers.google.com/merchant/api/guides/accounts/filter).
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<

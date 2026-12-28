@@ -223,7 +223,13 @@ public class AreaInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * This method lets you retrieve insights about areas using a variety of filter such as: area,
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code computeInsights(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AreaInsightsSettings}.
+   *
+   * <p>This method lets you retrieve insights about areas using a variety of filter such as: area,
    * place type, operating status, price level and ratings. Currently "count" and "places" insights
    * are supported. With "count" insights you can answer questions such as "How many restaurant are
    * located in California that are operational, are inexpensive and have an average rating of at

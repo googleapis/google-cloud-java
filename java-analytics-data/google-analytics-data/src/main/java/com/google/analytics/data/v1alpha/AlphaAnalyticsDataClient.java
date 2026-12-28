@@ -587,8 +587,14 @@ public class AlphaAnalyticsDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a customized funnel report of your Google Analytics event data. The data returned from
-   * the API is as a table with columns for the requested dimensions and metrics.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code runFunnelReport(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AlphaAnalyticsDataSettings}.
+   *
+   * <p>Returns a customized funnel report of your Google Analytics event data. The data returned
+   * from the API is as a table with columns for the requested dimensions and metrics.
    *
    * <p>Funnel exploration lets you visualize the steps your users take to complete a task and
    * quickly see how well they are succeeding or failing at each step. For example, how do prospects
@@ -659,6 +665,16 @@ public class AlphaAnalyticsDataClient implements BackgroundResource {
    * To give your feedback on this API, complete the [Google Analytics Audience Export API
    * Feedback](https://forms.gle/EeA5u5LW6PEggtCEA) form.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -678,7 +694,6 @@ public class AlphaAnalyticsDataClient implements BackgroundResource {
    * @param parent Required. The parent resource where this audience list will be created. Format:
    *     `properties/{property}`
    * @param audienceList Required. The audience list to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AudienceList, AudienceListMetadata> createAudienceListAsync(
       @Nullable PropertyName parent, AudienceList audienceList) {
@@ -715,6 +730,16 @@ public class AlphaAnalyticsDataClient implements BackgroundResource {
    * To give your feedback on this API, complete the [Google Analytics Audience Export API
    * Feedback](https://forms.gle/EeA5u5LW6PEggtCEA) form.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -734,7 +759,6 @@ public class AlphaAnalyticsDataClient implements BackgroundResource {
    * @param parent Required. The parent resource where this audience list will be created. Format:
    *     `properties/{property}`
    * @param audienceList Required. The audience list to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AudienceList, AudienceListMetadata> createAudienceListAsync(
       String parent, AudienceList audienceList) {
@@ -771,6 +795,16 @@ public class AlphaAnalyticsDataClient implements BackgroundResource {
    * To give your feedback on this API, complete the [Google Analytics Audience Export API
    * Feedback](https://forms.gle/EeA5u5LW6PEggtCEA) form.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -790,7 +824,6 @@ public class AlphaAnalyticsDataClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AudienceList, AudienceListMetadata> createAudienceListAsync(
       CreateAudienceListRequest request) {
@@ -799,10 +832,19 @@ public class AlphaAnalyticsDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an audience list for later retrieval. This method quickly returns the audience list's
-   * resource name and initiates a long running asynchronous request to form an audience list. To
-   * list the users in an audience list, first create the audience list through this method and then
-   * send the audience resource name to the `QueryAudienceList` method.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createAudienceListAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AlphaAnalyticsDataSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates an audience list for later retrieval. This method quickly returns the audience
+   * list's resource name and initiates a long running asynchronous request to form an audience
+   * list. To list the users in an audience list, first create the audience list through this method
+   * and then send the audience resource name to the `QueryAudienceList` method.
    *
    * <p>See [Creating an Audience
    * List](https://developers.google.com/analytics/devguides/reporting/data/v1/audience-list-basics)
@@ -850,10 +892,18 @@ public class AlphaAnalyticsDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an audience list for later retrieval. This method quickly returns the audience list's
-   * resource name and initiates a long running asynchronous request to form an audience list. To
-   * list the users in an audience list, first create the audience list through this method and then
-   * send the audience resource name to the `QueryAudienceList` method.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createAudienceListAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AlphaAnalyticsDataSettings}.
+   *
+   * <p>Creates an audience list for later retrieval. This method quickly returns the audience
+   * list's resource name and initiates a long running asynchronous request to form an audience
+   * list. To list the users in an audience list, first create the audience list through this method
+   * and then send the audience resource name to the `QueryAudienceList` method.
    *
    * <p>See [Creating an Audience
    * List](https://developers.google.com/analytics/devguides/reporting/data/v1/audience-list-basics)
@@ -989,10 +1039,17 @@ public class AlphaAnalyticsDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves an audience list of users. After creating an audience, the users are not immediately
-   * available for listing. First, a request to `CreateAudienceList` is necessary to create an
-   * audience list of users, and then second, this method is used to retrieve the users in the
-   * audience list.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code queryAudienceList(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AlphaAnalyticsDataSettings}.
+   *
+   * <p>Retrieves an audience list of users. After creating an audience, the users are not
+   * immediately available for listing. First, a request to `CreateAudienceList` is necessary to
+   * create an audience list of users, and then second, this method is used to retrieve the users in
+   * the audience list.
    *
    * <p>See [Creating an Audience
    * List](https://developers.google.com/analytics/devguides/reporting/data/v1/audience-list-basics)
@@ -1149,7 +1206,13 @@ public class AlphaAnalyticsDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets configuration metadata about a specific audience list. This method can be used to
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAudienceList(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AlphaAnalyticsDataSettings}.
+   *
+   * <p>Gets configuration metadata about a specific audience list. This method can be used to
    * understand an audience list after it has been created.
    *
    * <p>See [Creating an Audience
@@ -1363,7 +1426,14 @@ public class AlphaAnalyticsDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all audience lists for a property. This method can be used for you to find and reuse
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAudienceLists(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AlphaAnalyticsDataSettings}.
+   *
+   * <p>Lists all audience lists for a property. This method can be used for you to find and reuse
    * existing audience lists rather than creating unnecessary new audience lists. The same audience
    * can have multiple audience lists that represent the list of users that were in an audience on
    * different days.
@@ -1552,7 +1622,14 @@ public class AlphaAnalyticsDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a recurring audience list. Recurring audience lists produces new audience lists each
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createRecurringAudienceList(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AlphaAnalyticsDataSettings}.
+   *
+   * <p>Creates a recurring audience list. Recurring audience lists produces new audience lists each
    * day. Audience lists are users in an audience at the time of the list's creation.
    *
    * <p>A recurring audience list ensures that you have audience list based on the most recent data
@@ -1707,8 +1784,15 @@ public class AlphaAnalyticsDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets configuration metadata about a specific recurring audience list. This method can be used
-   * to understand a recurring audience list's state after it has been created. For example, a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getRecurringAudienceList(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AlphaAnalyticsDataSettings}.
+   *
+   * <p>Gets configuration metadata about a specific recurring audience list. This method can be
+   * used to understand a recurring audience list's state after it has been created. For example, a
    * recurring audience list resource will generate audience list instances for each day, and this
    * method can be used to get the resource name of the most recent audience list instance.
    *
@@ -1910,11 +1994,18 @@ public class AlphaAnalyticsDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all recurring audience lists for a property. This method can be used for you to find and
-   * reuse existing recurring audience lists rather than creating unnecessary new recurring audience
-   * lists. The same audience can have multiple recurring audience lists that represent different
-   * dimension combinations; for example, just the dimension `deviceId` or both the dimensions
-   * `deviceId` and `userId`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRecurringAudienceLists(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AlphaAnalyticsDataSettings}.
+   *
+   * <p>Lists all recurring audience lists for a property. This method can be used for you to find
+   * and reuse existing recurring audience lists rather than creating unnecessary new recurring
+   * audience lists. The same audience can have multiple recurring audience lists that represent
+   * different dimension combinations; for example, just the dimension `deviceId` or both the
+   * dimensions `deviceId` and `userId`.
    *
    * <p>This method is introduced at alpha stability with the intention of gathering feedback on
    * syntax and capabilities before entering beta. To give your feedback on this API, complete the
@@ -2049,7 +2140,14 @@ public class AlphaAnalyticsDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get all property quotas organized by quota category for a given property. This will charge 1
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getPropertyQuotasSnapshot(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AlphaAnalyticsDataSettings}.
+   *
+   * <p>Get all property quotas organized by quota category for a given property. This will charge 1
    * property quota from the category with the most quota.
    *
    * <p>Sample code:
@@ -2089,6 +2187,16 @@ public class AlphaAnalyticsDataClient implements BackgroundResource {
    * <p>A report task created by one user can be listed and queried by all users who have access to
    * the property.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2108,7 +2216,6 @@ public class AlphaAnalyticsDataClient implements BackgroundResource {
    * @param parent Required. The parent resource where this report task will be created. Format:
    *     `properties/{propertyId}`
    * @param reportTask Required. The report task configuration to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ReportTask, ReportTaskMetadata> createReportTaskAsync(
       @Nullable PropertyName parent, ReportTask reportTask) {
@@ -2132,6 +2239,16 @@ public class AlphaAnalyticsDataClient implements BackgroundResource {
    * <p>A report task created by one user can be listed and queried by all users who have access to
    * the property.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2151,7 +2268,6 @@ public class AlphaAnalyticsDataClient implements BackgroundResource {
    * @param parent Required. The parent resource where this report task will be created. Format:
    *     `properties/{propertyId}`
    * @param reportTask Required. The report task configuration to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ReportTask, ReportTaskMetadata> createReportTaskAsync(
       String parent, ReportTask reportTask) {
@@ -2172,6 +2288,16 @@ public class AlphaAnalyticsDataClient implements BackgroundResource {
    * <p>A report task created by one user can be listed and queried by all users who have access to
    * the property.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2191,7 +2317,6 @@ public class AlphaAnalyticsDataClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ReportTask, ReportTaskMetadata> createReportTaskAsync(
       CreateReportTaskRequest request) {
@@ -2200,7 +2325,16 @@ public class AlphaAnalyticsDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Initiates the creation of a report task. This method quickly returns a report task and
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createReportTaskAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AlphaAnalyticsDataSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Initiates the creation of a report task. This method quickly returns a report task and
    * initiates a long running asynchronous request to form a customized report of your Google
    * Analytics event data.
    *
@@ -2238,7 +2372,15 @@ public class AlphaAnalyticsDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Initiates the creation of a report task. This method quickly returns a report task and
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createReportTaskAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AlphaAnalyticsDataSettings}.
+   *
+   * <p>Initiates the creation of a report task. This method quickly returns a report task and
    * initiates a long running asynchronous request to form a customized report of your Google
    * Analytics event data.
    *
@@ -2338,7 +2480,13 @@ public class AlphaAnalyticsDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a report task's content. After requesting the `CreateReportTask`, you are able to
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code queryReportTask(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AlphaAnalyticsDataSettings}.
+   *
+   * <p>Retrieves a report task's content. After requesting the `CreateReportTask`, you are able to
    * retrieve the report content once the report is ACTIVE. This method will return an error if the
    * report task's state is not `ACTIVE`. A query response will return the tabular row &amp; column
    * values of the report.
@@ -2458,7 +2606,13 @@ public class AlphaAnalyticsDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets report metadata about a specific report task. After creating a report task, use this
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getReportTask(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AlphaAnalyticsDataSettings}.
+   *
+   * <p>Gets report metadata about a specific report task. After creating a report task, use this
    * method to check its processing state or inspect its report definition.
    *
    * <p>Sample code:
@@ -2613,7 +2767,14 @@ public class AlphaAnalyticsDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all report tasks for a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listReportTasks(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AlphaAnalyticsDataSettings}.
+   *
+   * <p>Lists all report tasks for a property.
    *
    * <p>Sample code:
    *
@@ -2691,7 +2852,13 @@ public class AlphaAnalyticsDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Provides a chat interface for interacting with Google Analytics data through the API.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code chat(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link AlphaAnalyticsDataSettings}.
+   *
+   * <p>Provides a chat interface for interacting with Google Analytics data through the API.
    *
    * <p>This product uses AI and may display inaccurate info. Your chat activity may be used to
    * improve the product and your use is subject to Google's
@@ -2775,7 +2942,13 @@ public class AlphaAnalyticsDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a customized report of your Google Analytics event data. Reports contain statistics
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code runReport(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AlphaAnalyticsDataSettings}.
+   *
+   * <p>Returns a customized report of your Google Analytics event data. Reports contain statistics
    * derived from data collected by the Google Analytics tracking code. The data returned from the
    * API is as a table with columns for the requested dimensions and metrics. Metrics are individual
    * measurements of user activity on your property, such as active users or event count. Dimensions
@@ -2934,9 +3107,15 @@ public class AlphaAnalyticsDataClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns metadata for dimensions and metrics available in reporting methods. Used to explore the
-   * dimensions and metrics. In this method, a Google Analytics property identifier is specified in
-   * the request, and the metadata response includes Custom dimensions and metrics as well as
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getMetadata(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AlphaAnalyticsDataSettings}.
+   *
+   * <p>Returns metadata for dimensions and metrics available in reporting methods. Used to explore
+   * the dimensions and metrics. In this method, a Google Analytics property identifier is specified
+   * in the request, and the metadata response includes Custom dimensions and metrics as well as
    * Universal metadata.
    *
    * <p>For example if a custom metric with parameter name `levels_unlocked` is registered to a

@@ -389,7 +389,14 @@ public class UserListDirectLicenseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a user list direct license.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createUserListDirectLicense(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UserListDirectLicenseServiceSettings}.
+   *
+   * <p>Creates a user list direct license.
    *
    * <p>This feature is only available to data partners.
    *
@@ -528,7 +535,14 @@ public class UserListDirectLicenseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a user list direct license.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getUserListDirectLicense(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UserListDirectLicenseServiceSettings}.
+   *
+   * <p>Retrieves a user list direct license.
    *
    * <p>This feature is only available to data partners.
    *
@@ -637,7 +651,14 @@ public class UserListDirectLicenseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a user list direct license.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateUserListDirectLicense(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UserListDirectLicenseServiceSettings}.
+   *
+   * <p>Updates a user list direct license.
    *
    * <p>This feature is only available to data partners.
    *
@@ -821,7 +842,14 @@ public class UserListDirectLicenseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all user list direct licenses owned by the parent account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listUserListDirectLicenses(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UserListDirectLicenseServiceSettings}.
+   *
+   * <p>Lists all user list direct licenses owned by the parent account.
    *
    * <p>This feature is only available to data partners.
    *

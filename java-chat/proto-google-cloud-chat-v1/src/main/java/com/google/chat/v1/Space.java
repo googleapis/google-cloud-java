@@ -61,6 +61,7 @@ public final class Space extends com.google.protobuf.GeneratedMessage
     spaceHistoryState_ = 0;
     customer_ = "";
     spaceUri_ = "";
+    sessionState_ = 0;
   }
 
   public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
@@ -829,6 +830,178 @@ public final class Space extends com.google.protobuf.GeneratedMessage
     }
 
     // @@protoc_insertion_point(enum_scope:google.chat.v1.Space.PredefinedPermissionSettings)
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Session state of the space.
+   * </pre>
+   *
+   * Protobuf enum {@code google.chat.v1.Space.SpaceSessionState}
+   */
+  public enum SpaceSessionState implements com.google.protobuf.ProtocolMessageEnum {
+    /**
+     *
+     *
+     * <pre>
+     * Unspecified. Don't use.
+     * </pre>
+     *
+     * <code>SPACE_SESSION_STATE_UNSPECIFIED = 0;</code>
+     */
+    SPACE_SESSION_STATE_UNSPECIFIED(0),
+    /**
+     *
+     *
+     * <pre>
+     * Space does not have session support.
+     * </pre>
+     *
+     * <code>NOT_SUPPORTED = 1;</code>
+     */
+    NOT_SUPPORTED(1),
+    /**
+     *
+     *
+     * <pre>
+     * Space supports session based on threads.
+     * </pre>
+     *
+     * <code>THREAD = 2;</code>
+     */
+    THREAD(2),
+    UNRECOGNIZED(-1),
+    ;
+
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+          com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+          /* major= */ 4,
+          /* minor= */ 33,
+          /* patch= */ 6,
+          /* suffix= */ "",
+          "SpaceSessionState");
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Unspecified. Don't use.
+     * </pre>
+     *
+     * <code>SPACE_SESSION_STATE_UNSPECIFIED = 0;</code>
+     */
+    public static final int SPACE_SESSION_STATE_UNSPECIFIED_VALUE = 0;
+
+    /**
+     *
+     *
+     * <pre>
+     * Space does not have session support.
+     * </pre>
+     *
+     * <code>NOT_SUPPORTED = 1;</code>
+     */
+    public static final int NOT_SUPPORTED_VALUE = 1;
+
+    /**
+     *
+     *
+     * <pre>
+     * Space supports session based on threads.
+     * </pre>
+     *
+     * <code>THREAD = 2;</code>
+     */
+    public static final int THREAD_VALUE = 2;
+
+    public final int getNumber() {
+      if (this == UNRECOGNIZED) {
+        throw new java.lang.IllegalArgumentException(
+            "Can't get the number of an unknown enum value.");
+      }
+      return value;
+    }
+
+    /**
+     * @param value The numeric wire value of the corresponding enum entry.
+     * @return The enum associated with the given numeric wire value.
+     * @deprecated Use {@link #forNumber(int)} instead.
+     */
+    @java.lang.Deprecated
+    public static SpaceSessionState valueOf(int value) {
+      return forNumber(value);
+    }
+
+    /**
+     * @param value The numeric wire value of the corresponding enum entry.
+     * @return The enum associated with the given numeric wire value.
+     */
+    public static SpaceSessionState forNumber(int value) {
+      switch (value) {
+        case 0:
+          return SPACE_SESSION_STATE_UNSPECIFIED;
+        case 1:
+          return NOT_SUPPORTED;
+        case 2:
+          return THREAD;
+        default:
+          return null;
+      }
+    }
+
+    public static com.google.protobuf.Internal.EnumLiteMap<SpaceSessionState>
+        internalGetValueMap() {
+      return internalValueMap;
+    }
+
+    private static final com.google.protobuf.Internal.EnumLiteMap<SpaceSessionState>
+        internalValueMap =
+            new com.google.protobuf.Internal.EnumLiteMap<SpaceSessionState>() {
+              public SpaceSessionState findValueByNumber(int number) {
+                return SpaceSessionState.forNumber(number);
+              }
+            };
+
+    public final com.google.protobuf.Descriptors.EnumValueDescriptor getValueDescriptor() {
+      if (this == UNRECOGNIZED) {
+        throw new java.lang.IllegalStateException(
+            "Can't get the descriptor of an unrecognized enum value.");
+      }
+      return getDescriptor().getValues().get(ordinal());
+    }
+
+    public final com.google.protobuf.Descriptors.EnumDescriptor getDescriptorForType() {
+      return getDescriptor();
+    }
+
+    public static com.google.protobuf.Descriptors.EnumDescriptor getDescriptor() {
+      return com.google.chat.v1.Space.getDescriptor().getEnumTypes().get(4);
+    }
+
+    private static final SpaceSessionState[] VALUES = values();
+
+    public static SpaceSessionState valueOf(
+        com.google.protobuf.Descriptors.EnumValueDescriptor desc) {
+      if (desc.getType() != getDescriptor()) {
+        throw new java.lang.IllegalArgumentException("EnumValueDescriptor is not for this type.");
+      }
+      if (desc.getIndex() == -1) {
+        return UNRECOGNIZED;
+      }
+      return VALUES[desc.getIndex()];
+    }
+
+    private final int value;
+
+    private SpaceSessionState(int value) {
+      this.value = value;
+    }
+
+    // @@protoc_insertion_point(enum_scope:google.chat.v1.Space.SpaceSessionState)
   }
 
   public interface SpaceDetailsOrBuilder
@@ -12125,7 +12298,7 @@ public final class Space extends com.google.protobuf.GeneratedMessage
    * .google.chat.v1.Space.Type type = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
    * </code>
    *
-   * @deprecated google.chat.v1.Space.type is deprecated. See google/chat/v1/space.proto;l=331
+   * @deprecated google.chat.v1.Space.type is deprecated. See google/chat/v1/space.proto;l=343
    * @return The enum numeric value on the wire for type.
    */
   @java.lang.Override
@@ -12146,7 +12319,7 @@ public final class Space extends com.google.protobuf.GeneratedMessage
    * .google.chat.v1.Space.Type type = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
    * </code>
    *
-   * @deprecated google.chat.v1.Space.type is deprecated. See google/chat/v1/space.proto;l=331
+   * @deprecated google.chat.v1.Space.type is deprecated. See google/chat/v1/space.proto;l=343
    * @return The type.
    */
   @java.lang.Override
@@ -12232,7 +12405,7 @@ public final class Space extends com.google.protobuf.GeneratedMessage
    *
    * <code>bool threaded = 5 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];</code>
    *
-   * @deprecated google.chat.v1.Space.threaded is deprecated. See google/chat/v1/space.proto;l=343
+   * @deprecated google.chat.v1.Space.threaded is deprecated. See google/chat/v1/space.proto;l=355
    * @return The threaded.
    */
   @java.lang.Override
@@ -13168,6 +13341,109 @@ public final class Space extends com.google.protobuf.GeneratedMessage
     return com.google.chat.v1.Space.PermissionSettings.getDefaultInstance();
   }
 
+  public static final int SESSION_STATE_FIELD_NUMBER = 29;
+  private int sessionState_ = 0;
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Session state of the space.
+   * </pre>
+   *
+   * <code>
+   * .google.chat.v1.Space.SpaceSessionState session_state = 29 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The enum numeric value on the wire for sessionState.
+   */
+  @java.lang.Override
+  public int getSessionStateValue() {
+    return sessionState_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Session state of the space.
+   * </pre>
+   *
+   * <code>
+   * .google.chat.v1.Space.SpaceSessionState session_state = 29 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The sessionState.
+   */
+  @java.lang.Override
+  public com.google.chat.v1.Space.SpaceSessionState getSessionState() {
+    com.google.chat.v1.Space.SpaceSessionState result =
+        com.google.chat.v1.Space.SpaceSessionState.forNumber(sessionState_);
+    return result == null ? com.google.chat.v1.Space.SpaceSessionState.UNRECOGNIZED : result;
+  }
+
+  public static final int SESSION_ENABLE_TIME_FIELD_NUMBER = 30;
+  private com.google.protobuf.Timestamp sessionEnableTime_;
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Timestamp at which the space's session support status becomes
+   * supported. Unset if the space does not have session support enabled.
+   * </pre>
+   *
+   * <code>
+   * .google.protobuf.Timestamp session_enable_time = 30 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return Whether the sessionEnableTime field is set.
+   */
+  @java.lang.Override
+  public boolean hasSessionEnableTime() {
+    return ((bitField0_ & 0x00000040) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Timestamp at which the space's session support status becomes
+   * supported. Unset if the space does not have session support enabled.
+   * </pre>
+   *
+   * <code>
+   * .google.protobuf.Timestamp session_enable_time = 30 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The sessionEnableTime.
+   */
+  @java.lang.Override
+  public com.google.protobuf.Timestamp getSessionEnableTime() {
+    return sessionEnableTime_ == null
+        ? com.google.protobuf.Timestamp.getDefaultInstance()
+        : sessionEnableTime_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Timestamp at which the space's session support status becomes
+   * supported. Unset if the space does not have session support enabled.
+   * </pre>
+   *
+   * <code>
+   * .google.protobuf.Timestamp session_enable_time = 30 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.protobuf.TimestampOrBuilder getSessionEnableTimeOrBuilder() {
+    return sessionEnableTime_ == null
+        ? com.google.protobuf.Timestamp.getDefaultInstance()
+        : sessionEnableTime_;
+  }
+
   public static final int IMPORT_MODE_EXPIRE_TIME_FIELD_NUMBER = 28;
   private com.google.protobuf.Timestamp importModeExpireTime_;
 
@@ -13192,7 +13468,7 @@ public final class Space extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasImportModeExpireTime() {
-    return ((bitField0_ & 0x00000040) != 0);
+    return ((bitField0_ & 0x00000080) != 0);
   }
 
   /**
@@ -13323,8 +13599,15 @@ public final class Space extends com.google.protobuf.GeneratedMessage
       output.writeMessage(
           27, (com.google.chat.v1.Space.PermissionSettings) spacePermissionSettings_);
     }
-    if (((bitField0_ & 0x00000040) != 0)) {
+    if (((bitField0_ & 0x00000080) != 0)) {
       output.writeMessage(28, getImportModeExpireTime());
+    }
+    if (sessionState_
+        != com.google.chat.v1.Space.SpaceSessionState.SPACE_SESSION_STATE_UNSPECIFIED.getNumber()) {
+      output.writeEnum(29, sessionState_);
+    }
+    if (((bitField0_ & 0x00000040) != 0)) {
+      output.writeMessage(30, getSessionEnableTime());
     }
     getUnknownFields().writeTo(output);
   }
@@ -13402,9 +13685,16 @@ public final class Space extends com.google.protobuf.GeneratedMessage
           com.google.protobuf.CodedOutputStream.computeMessageSize(
               27, (com.google.chat.v1.Space.PermissionSettings) spacePermissionSettings_);
     }
-    if (((bitField0_ & 0x00000040) != 0)) {
+    if (((bitField0_ & 0x00000080) != 0)) {
       size +=
           com.google.protobuf.CodedOutputStream.computeMessageSize(28, getImportModeExpireTime());
+    }
+    if (sessionState_
+        != com.google.chat.v1.Space.SpaceSessionState.SPACE_SESSION_STATE_UNSPECIFIED.getNumber()) {
+      size += com.google.protobuf.CodedOutputStream.computeEnumSize(29, sessionState_);
+    }
+    if (((bitField0_ & 0x00000040) != 0)) {
+      size += com.google.protobuf.CodedOutputStream.computeMessageSize(30, getSessionEnableTime());
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -13457,6 +13747,11 @@ public final class Space extends com.google.protobuf.GeneratedMessage
       if (!getCustomer().equals(other.getCustomer())) return false;
     }
     if (!getSpaceUri().equals(other.getSpaceUri())) return false;
+    if (sessionState_ != other.sessionState_) return false;
+    if (hasSessionEnableTime() != other.hasSessionEnableTime()) return false;
+    if (hasSessionEnableTime()) {
+      if (!getSessionEnableTime().equals(other.getSessionEnableTime())) return false;
+    }
     if (hasImportModeExpireTime() != other.hasImportModeExpireTime()) return false;
     if (hasImportModeExpireTime()) {
       if (!getImportModeExpireTime().equals(other.getImportModeExpireTime())) return false;
@@ -13533,6 +13828,12 @@ public final class Space extends com.google.protobuf.GeneratedMessage
     }
     hash = (37 * hash) + SPACE_URI_FIELD_NUMBER;
     hash = (53 * hash) + getSpaceUri().hashCode();
+    hash = (37 * hash) + SESSION_STATE_FIELD_NUMBER;
+    hash = (53 * hash) + sessionState_;
+    if (hasSessionEnableTime()) {
+      hash = (37 * hash) + SESSION_ENABLE_TIME_FIELD_NUMBER;
+      hash = (53 * hash) + getSessionEnableTime().hashCode();
+    }
     if (hasImportModeExpireTime()) {
       hash = (37 * hash) + IMPORT_MODE_EXPIRE_TIME_FIELD_NUMBER;
       hash = (53 * hash) + getImportModeExpireTime().hashCode();
@@ -13692,6 +13993,7 @@ public final class Space extends com.google.protobuf.GeneratedMessage
         internalGetLastActiveTimeFieldBuilder();
         internalGetMembershipCountFieldBuilder();
         internalGetAccessSettingsFieldBuilder();
+        internalGetSessionEnableTimeFieldBuilder();
         internalGetImportModeExpireTimeFieldBuilder();
       }
     }
@@ -13740,6 +14042,12 @@ public final class Space extends com.google.protobuf.GeneratedMessage
       spaceUri_ = "";
       if (permissionSettingsBuilder_ != null) {
         permissionSettingsBuilder_.clear();
+      }
+      sessionState_ = 0;
+      sessionEnableTime_ = null;
+      if (sessionEnableTimeBuilder_ != null) {
+        sessionEnableTimeBuilder_.dispose();
+        sessionEnableTimeBuilder_ = null;
       }
       importModeExpireTime_ = null;
       if (importModeExpireTimeBuilder_ != null) {
@@ -13849,11 +14157,21 @@ public final class Space extends com.google.protobuf.GeneratedMessage
         result.spaceUri_ = spaceUri_;
       }
       if (((from_bitField0_ & 0x00100000) != 0)) {
+        result.sessionState_ = sessionState_;
+      }
+      if (((from_bitField0_ & 0x00200000) != 0)) {
+        result.sessionEnableTime_ =
+            sessionEnableTimeBuilder_ == null
+                ? sessionEnableTime_
+                : sessionEnableTimeBuilder_.build();
+        to_bitField0_ |= 0x00000040;
+      }
+      if (((from_bitField0_ & 0x00400000) != 0)) {
         result.importModeExpireTime_ =
             importModeExpireTimeBuilder_ == null
                 ? importModeExpireTime_
                 : importModeExpireTimeBuilder_.build();
-        to_bitField0_ |= 0x00000040;
+        to_bitField0_ |= 0x00000080;
       }
       result.bitField0_ |= to_bitField0_;
     }
@@ -13939,6 +14257,12 @@ public final class Space extends com.google.protobuf.GeneratedMessage
         spaceUri_ = other.spaceUri_;
         bitField0_ |= 0x00020000;
         onChanged();
+      }
+      if (other.sessionState_ != 0) {
+        setSessionStateValue(other.getSessionStateValue());
+      }
+      if (other.hasSessionEnableTime()) {
+        mergeSessionEnableTime(other.getSessionEnableTime());
       }
       if (other.hasImportModeExpireTime()) {
         mergeImportModeExpireTime(other.getImportModeExpireTime());
@@ -14116,9 +14440,22 @@ public final class Space extends com.google.protobuf.GeneratedMessage
               {
                 input.readMessage(
                     internalGetImportModeExpireTimeFieldBuilder().getBuilder(), extensionRegistry);
-                bitField0_ |= 0x00100000;
+                bitField0_ |= 0x00400000;
                 break;
               } // case 226
+            case 232:
+              {
+                sessionState_ = input.readEnum();
+                bitField0_ |= 0x00100000;
+                break;
+              } // case 232
+            case 242:
+              {
+                input.readMessage(
+                    internalGetSessionEnableTimeFieldBuilder().getBuilder(), extensionRegistry);
+                bitField0_ |= 0x00200000;
+                break;
+              } // case 242
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -14322,7 +14659,7 @@ public final class Space extends com.google.protobuf.GeneratedMessage
      * .google.chat.v1.Space.Type type = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
      * </code>
      *
-     * @deprecated google.chat.v1.Space.type is deprecated. See google/chat/v1/space.proto;l=331
+     * @deprecated google.chat.v1.Space.type is deprecated. See google/chat/v1/space.proto;l=343
      * @return The enum numeric value on the wire for type.
      */
     @java.lang.Override
@@ -14343,7 +14680,7 @@ public final class Space extends com.google.protobuf.GeneratedMessage
      * .google.chat.v1.Space.Type type = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
      * </code>
      *
-     * @deprecated google.chat.v1.Space.type is deprecated. See google/chat/v1/space.proto;l=331
+     * @deprecated google.chat.v1.Space.type is deprecated. See google/chat/v1/space.proto;l=343
      * @param value The enum numeric value on the wire for type to set.
      * @return This builder for chaining.
      */
@@ -14367,7 +14704,7 @@ public final class Space extends com.google.protobuf.GeneratedMessage
      * .google.chat.v1.Space.Type type = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
      * </code>
      *
-     * @deprecated google.chat.v1.Space.type is deprecated. See google/chat/v1/space.proto;l=331
+     * @deprecated google.chat.v1.Space.type is deprecated. See google/chat/v1/space.proto;l=343
      * @return The type.
      */
     @java.lang.Override
@@ -14389,7 +14726,7 @@ public final class Space extends com.google.protobuf.GeneratedMessage
      * .google.chat.v1.Space.Type type = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
      * </code>
      *
-     * @deprecated google.chat.v1.Space.type is deprecated. See google/chat/v1/space.proto;l=331
+     * @deprecated google.chat.v1.Space.type is deprecated. See google/chat/v1/space.proto;l=343
      * @param value The type to set.
      * @return This builder for chaining.
      */
@@ -14416,7 +14753,7 @@ public final class Space extends com.google.protobuf.GeneratedMessage
      * .google.chat.v1.Space.Type type = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
      * </code>
      *
-     * @deprecated google.chat.v1.Space.type is deprecated. See google/chat/v1/space.proto;l=331
+     * @deprecated google.chat.v1.Space.type is deprecated. See google/chat/v1/space.proto;l=343
      * @return This builder for chaining.
      */
     @java.lang.Deprecated
@@ -14609,7 +14946,7 @@ public final class Space extends com.google.protobuf.GeneratedMessage
      * <code>bool threaded = 5 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
      * </code>
      *
-     * @deprecated google.chat.v1.Space.threaded is deprecated. See google/chat/v1/space.proto;l=343
+     * @deprecated google.chat.v1.Space.threaded is deprecated. See google/chat/v1/space.proto;l=355
      * @return The threaded.
      */
     @java.lang.Override
@@ -14629,7 +14966,7 @@ public final class Space extends com.google.protobuf.GeneratedMessage
      * <code>bool threaded = 5 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
      * </code>
      *
-     * @deprecated google.chat.v1.Space.threaded is deprecated. See google/chat/v1/space.proto;l=343
+     * @deprecated google.chat.v1.Space.threaded is deprecated. See google/chat/v1/space.proto;l=355
      * @param value The threaded to set.
      * @return This builder for chaining.
      */
@@ -14653,7 +14990,7 @@ public final class Space extends com.google.protobuf.GeneratedMessage
      * <code>bool threaded = 5 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
      * </code>
      *
-     * @deprecated google.chat.v1.Space.threaded is deprecated. See google/chat/v1/space.proto;l=343
+     * @deprecated google.chat.v1.Space.threaded is deprecated. See google/chat/v1/space.proto;l=355
      * @return This builder for chaining.
      */
     @java.lang.Deprecated
@@ -17322,6 +17659,332 @@ public final class Space extends com.google.protobuf.GeneratedMessage
       return permissionSettingsBuilder_;
     }
 
+    private int sessionState_ = 0;
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Session state of the space.
+     * </pre>
+     *
+     * <code>
+     * .google.chat.v1.Space.SpaceSessionState session_state = 29 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return The enum numeric value on the wire for sessionState.
+     */
+    @java.lang.Override
+    public int getSessionStateValue() {
+      return sessionState_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Session state of the space.
+     * </pre>
+     *
+     * <code>
+     * .google.chat.v1.Space.SpaceSessionState session_state = 29 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @param value The enum numeric value on the wire for sessionState to set.
+     * @return This builder for chaining.
+     */
+    public Builder setSessionStateValue(int value) {
+      sessionState_ = value;
+      bitField0_ |= 0x00100000;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Session state of the space.
+     * </pre>
+     *
+     * <code>
+     * .google.chat.v1.Space.SpaceSessionState session_state = 29 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return The sessionState.
+     */
+    @java.lang.Override
+    public com.google.chat.v1.Space.SpaceSessionState getSessionState() {
+      com.google.chat.v1.Space.SpaceSessionState result =
+          com.google.chat.v1.Space.SpaceSessionState.forNumber(sessionState_);
+      return result == null ? com.google.chat.v1.Space.SpaceSessionState.UNRECOGNIZED : result;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Session state of the space.
+     * </pre>
+     *
+     * <code>
+     * .google.chat.v1.Space.SpaceSessionState session_state = 29 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @param value The sessionState to set.
+     * @return This builder for chaining.
+     */
+    public Builder setSessionState(com.google.chat.v1.Space.SpaceSessionState value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      bitField0_ |= 0x00100000;
+      sessionState_ = value.getNumber();
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Session state of the space.
+     * </pre>
+     *
+     * <code>
+     * .google.chat.v1.Space.SpaceSessionState session_state = 29 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearSessionState() {
+      bitField0_ = (bitField0_ & ~0x00100000);
+      sessionState_ = 0;
+      onChanged();
+      return this;
+    }
+
+    private com.google.protobuf.Timestamp sessionEnableTime_;
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.protobuf.Timestamp,
+            com.google.protobuf.Timestamp.Builder,
+            com.google.protobuf.TimestampOrBuilder>
+        sessionEnableTimeBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Timestamp at which the space's session support status becomes
+     * supported. Unset if the space does not have session support enabled.
+     * </pre>
+     *
+     * <code>
+     * .google.protobuf.Timestamp session_enable_time = 30 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return Whether the sessionEnableTime field is set.
+     */
+    public boolean hasSessionEnableTime() {
+      return ((bitField0_ & 0x00200000) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Timestamp at which the space's session support status becomes
+     * supported. Unset if the space does not have session support enabled.
+     * </pre>
+     *
+     * <code>
+     * .google.protobuf.Timestamp session_enable_time = 30 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return The sessionEnableTime.
+     */
+    public com.google.protobuf.Timestamp getSessionEnableTime() {
+      if (sessionEnableTimeBuilder_ == null) {
+        return sessionEnableTime_ == null
+            ? com.google.protobuf.Timestamp.getDefaultInstance()
+            : sessionEnableTime_;
+      } else {
+        return sessionEnableTimeBuilder_.getMessage();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Timestamp at which the space's session support status becomes
+     * supported. Unset if the space does not have session support enabled.
+     * </pre>
+     *
+     * <code>
+     * .google.protobuf.Timestamp session_enable_time = 30 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder setSessionEnableTime(com.google.protobuf.Timestamp value) {
+      if (sessionEnableTimeBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        sessionEnableTime_ = value;
+      } else {
+        sessionEnableTimeBuilder_.setMessage(value);
+      }
+      bitField0_ |= 0x00200000;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Timestamp at which the space's session support status becomes
+     * supported. Unset if the space does not have session support enabled.
+     * </pre>
+     *
+     * <code>
+     * .google.protobuf.Timestamp session_enable_time = 30 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder setSessionEnableTime(com.google.protobuf.Timestamp.Builder builderForValue) {
+      if (sessionEnableTimeBuilder_ == null) {
+        sessionEnableTime_ = builderForValue.build();
+      } else {
+        sessionEnableTimeBuilder_.setMessage(builderForValue.build());
+      }
+      bitField0_ |= 0x00200000;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Timestamp at which the space's session support status becomes
+     * supported. Unset if the space does not have session support enabled.
+     * </pre>
+     *
+     * <code>
+     * .google.protobuf.Timestamp session_enable_time = 30 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder mergeSessionEnableTime(com.google.protobuf.Timestamp value) {
+      if (sessionEnableTimeBuilder_ == null) {
+        if (((bitField0_ & 0x00200000) != 0)
+            && sessionEnableTime_ != null
+            && sessionEnableTime_ != com.google.protobuf.Timestamp.getDefaultInstance()) {
+          getSessionEnableTimeBuilder().mergeFrom(value);
+        } else {
+          sessionEnableTime_ = value;
+        }
+      } else {
+        sessionEnableTimeBuilder_.mergeFrom(value);
+      }
+      if (sessionEnableTime_ != null) {
+        bitField0_ |= 0x00200000;
+        onChanged();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Timestamp at which the space's session support status becomes
+     * supported. Unset if the space does not have session support enabled.
+     * </pre>
+     *
+     * <code>
+     * .google.protobuf.Timestamp session_enable_time = 30 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder clearSessionEnableTime() {
+      bitField0_ = (bitField0_ & ~0x00200000);
+      sessionEnableTime_ = null;
+      if (sessionEnableTimeBuilder_ != null) {
+        sessionEnableTimeBuilder_.dispose();
+        sessionEnableTimeBuilder_ = null;
+      }
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Timestamp at which the space's session support status becomes
+     * supported. Unset if the space does not have session support enabled.
+     * </pre>
+     *
+     * <code>
+     * .google.protobuf.Timestamp session_enable_time = 30 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public com.google.protobuf.Timestamp.Builder getSessionEnableTimeBuilder() {
+      bitField0_ |= 0x00200000;
+      onChanged();
+      return internalGetSessionEnableTimeFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Timestamp at which the space's session support status becomes
+     * supported. Unset if the space does not have session support enabled.
+     * </pre>
+     *
+     * <code>
+     * .google.protobuf.Timestamp session_enable_time = 30 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public com.google.protobuf.TimestampOrBuilder getSessionEnableTimeOrBuilder() {
+      if (sessionEnableTimeBuilder_ != null) {
+        return sessionEnableTimeBuilder_.getMessageOrBuilder();
+      } else {
+        return sessionEnableTime_ == null
+            ? com.google.protobuf.Timestamp.getDefaultInstance()
+            : sessionEnableTime_;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Timestamp at which the space's session support status becomes
+     * supported. Unset if the space does not have session support enabled.
+     * </pre>
+     *
+     * <code>
+     * .google.protobuf.Timestamp session_enable_time = 30 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.protobuf.Timestamp,
+            com.google.protobuf.Timestamp.Builder,
+            com.google.protobuf.TimestampOrBuilder>
+        internalGetSessionEnableTimeFieldBuilder() {
+      if (sessionEnableTimeBuilder_ == null) {
+        sessionEnableTimeBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.protobuf.Timestamp,
+                com.google.protobuf.Timestamp.Builder,
+                com.google.protobuf.TimestampOrBuilder>(
+                getSessionEnableTime(), getParentForChildren(), isClean());
+        sessionEnableTime_ = null;
+      }
+      return sessionEnableTimeBuilder_;
+    }
+
     private com.google.protobuf.Timestamp importModeExpireTime_;
     private com.google.protobuf.SingleFieldBuilder<
             com.google.protobuf.Timestamp,
@@ -17349,7 +18012,7 @@ public final class Space extends com.google.protobuf.GeneratedMessage
      * @return Whether the importModeExpireTime field is set.
      */
     public boolean hasImportModeExpireTime() {
-      return ((bitField0_ & 0x00100000) != 0);
+      return ((bitField0_ & 0x00400000) != 0);
     }
 
     /**
@@ -17407,7 +18070,7 @@ public final class Space extends com.google.protobuf.GeneratedMessage
       } else {
         importModeExpireTimeBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x00100000;
+      bitField0_ |= 0x00400000;
       onChanged();
       return this;
     }
@@ -17435,7 +18098,7 @@ public final class Space extends com.google.protobuf.GeneratedMessage
       } else {
         importModeExpireTimeBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x00100000;
+      bitField0_ |= 0x00400000;
       onChanged();
       return this;
     }
@@ -17459,7 +18122,7 @@ public final class Space extends com.google.protobuf.GeneratedMessage
      */
     public Builder mergeImportModeExpireTime(com.google.protobuf.Timestamp value) {
       if (importModeExpireTimeBuilder_ == null) {
-        if (((bitField0_ & 0x00100000) != 0)
+        if (((bitField0_ & 0x00400000) != 0)
             && importModeExpireTime_ != null
             && importModeExpireTime_ != com.google.protobuf.Timestamp.getDefaultInstance()) {
           getImportModeExpireTimeBuilder().mergeFrom(value);
@@ -17470,7 +18133,7 @@ public final class Space extends com.google.protobuf.GeneratedMessage
         importModeExpireTimeBuilder_.mergeFrom(value);
       }
       if (importModeExpireTime_ != null) {
-        bitField0_ |= 0x00100000;
+        bitField0_ |= 0x00400000;
         onChanged();
       }
       return this;
@@ -17494,7 +18157,7 @@ public final class Space extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public Builder clearImportModeExpireTime() {
-      bitField0_ = (bitField0_ & ~0x00100000);
+      bitField0_ = (bitField0_ & ~0x00400000);
       importModeExpireTime_ = null;
       if (importModeExpireTimeBuilder_ != null) {
         importModeExpireTimeBuilder_.dispose();
@@ -17522,7 +18185,7 @@ public final class Space extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public com.google.protobuf.Timestamp.Builder getImportModeExpireTimeBuilder() {
-      bitField0_ |= 0x00100000;
+      bitField0_ |= 0x00400000;
       onChanged();
       return internalGetImportModeExpireTimeFieldBuilder().getBuilder();
     }

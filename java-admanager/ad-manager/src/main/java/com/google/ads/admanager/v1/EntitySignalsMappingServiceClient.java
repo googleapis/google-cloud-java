@@ -380,7 +380,14 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `EntitySignalsMapping` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getEntitySignalsMapping(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EntitySignalsMappingServiceSettings}.
+   *
+   * <p>Retrieves a `EntitySignalsMapping` object.
    *
    * <p>Sample code:
    *
@@ -557,7 +564,14 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `EntitySignalsMapping` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listEntitySignalsMappings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EntitySignalsMappingServiceSettings}.
+   *
+   * <p>Lists `EntitySignalsMapping` objects.
    *
    * <p>Sample code:
    *
@@ -707,7 +721,14 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an `EntitySignalsMapping` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createEntitySignalsMapping(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EntitySignalsMappingServiceSettings}.
+   *
+   * <p>Creates an `EntitySignalsMapping` object.
    *
    * <p>Sample code:
    *
@@ -810,7 +831,14 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an `EntitySignalsMapping` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateEntitySignalsMapping(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EntitySignalsMappingServiceSettings}.
+   *
+   * <p>Updates an `EntitySignalsMapping` object.
    *
    * <p>Sample code:
    *
@@ -951,7 +979,14 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates `EntitySignalsMapping` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchCreateEntitySignalsMappings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EntitySignalsMappingServiceSettings}.
+   *
+   * <p>Creates `EntitySignalsMapping` objects.
    *
    * <p>Sample code:
    *
@@ -1093,7 +1128,14 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch updates `EntitySignalsMapping` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchUpdateEntitySignalsMappings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EntitySignalsMappingServiceSettings}.
+   *
+   * <p>Batch updates `EntitySignalsMapping` objects.
    *
    * <p>Sample code:
    *

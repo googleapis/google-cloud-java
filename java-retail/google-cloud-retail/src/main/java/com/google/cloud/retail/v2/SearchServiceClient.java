@@ -354,7 +354,14 @@ public class SearchServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Performs a search.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code search(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SearchServiceSettings}.
+   *
+   * <p>Performs a search.
    *
    * <p>This feature is only available for users who have Retail Search enabled. Enable Retail
    * Search on Cloud Console before using this feature.

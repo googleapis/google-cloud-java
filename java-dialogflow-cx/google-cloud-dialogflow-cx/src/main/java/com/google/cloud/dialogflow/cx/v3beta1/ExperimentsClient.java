@@ -490,7 +490,14 @@ public class ExperimentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the list of all experiments in the specified
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listExperiments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ExperimentsSettings}.
+   *
+   * <p>Returns the list of all experiments in the specified
    * [Environment][google.cloud.dialogflow.cx.v3beta1.Environment].
    *
    * <p>Sample code:
@@ -624,7 +631,13 @@ public class ExperimentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the specified [Experiment][google.cloud.dialogflow.cx.v3beta1.Experiment].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getExperiment(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ExperimentsSettings}.
+   *
+   * <p>Retrieves the specified [Experiment][google.cloud.dialogflow.cx.v3beta1.Experiment].
    *
    * <p>Sample code:
    *
@@ -756,7 +769,14 @@ public class ExperimentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an [Experiment][google.cloud.dialogflow.cx.v3beta1.Experiment] in the specified
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createExperiment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ExperimentsSettings}.
+   *
+   * <p>Creates an [Experiment][google.cloud.dialogflow.cx.v3beta1.Experiment] in the specified
    * [Environment][google.cloud.dialogflow.cx.v3beta1.Environment].
    *
    * <p>Sample code:
@@ -849,7 +869,14 @@ public class ExperimentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified [Experiment][google.cloud.dialogflow.cx.v3beta1.Experiment].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateExperiment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ExperimentsSettings}.
+   *
+   * <p>Updates the specified [Experiment][google.cloud.dialogflow.cx.v3beta1.Experiment].
    *
    * <p>Sample code:
    *
@@ -969,7 +996,14 @@ public class ExperimentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified [Experiment][google.cloud.dialogflow.cx.v3beta1.Experiment].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteExperiment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ExperimentsSettings}.
+   *
+   * <p>Deletes the specified [Experiment][google.cloud.dialogflow.cx.v3beta1.Experiment].
    *
    * <p>Sample code:
    *
@@ -1091,8 +1125,14 @@ public class ExperimentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Starts the specified [Experiment][google.cloud.dialogflow.cx.v3beta1.Experiment]. This rpc only
-   * changes the state of experiment from PENDING to RUNNING.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code startExperiment(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ExperimentsSettings}.
+   *
+   * <p>Starts the specified [Experiment][google.cloud.dialogflow.cx.v3beta1.Experiment]. This rpc
+   * only changes the state of experiment from PENDING to RUNNING.
    *
    * <p>Sample code:
    *
@@ -1215,8 +1255,14 @@ public class ExperimentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Stops the specified [Experiment][google.cloud.dialogflow.cx.v3beta1.Experiment]. This rpc only
-   * changes the state of experiment from RUNNING to DONE.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code stopExperiment(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ExperimentsSettings}.
+   *
+   * <p>Stops the specified [Experiment][google.cloud.dialogflow.cx.v3beta1.Experiment]. This rpc
+   * only changes the state of experiment from RUNNING to DONE.
    *
    * <p>Sample code:
    *
@@ -1337,7 +1383,14 @@ public class ExperimentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ExperimentsSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -1413,7 +1466,13 @@ public class ExperimentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ExperimentsSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *

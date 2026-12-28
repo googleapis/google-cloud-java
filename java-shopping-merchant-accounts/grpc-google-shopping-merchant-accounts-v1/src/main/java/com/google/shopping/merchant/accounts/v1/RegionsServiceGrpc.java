@@ -24,6 +24,11 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
  * Manages regions configuration.
  * This API defines the following resource model:
  * - [Region][google.shopping.merchant.accounts.v1.Region]
+ * For more information, see
+ * [Create and update
+ * regions](https://developers.google.com/merchant/api/guides/accounts/regions)
+ * and [Manage region
+ * batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).
  * </pre>
  */
 @io.grpc.stub.annotations.GrpcGenerated
@@ -466,6 +471,11 @@ public final class RegionsServiceGrpc {
    * Manages regions configuration.
    * This API defines the following resource model:
    * - [Region][google.shopping.merchant.accounts.v1.Region]
+   * For more information, see
+   * [Create and update
+   * regions](https://developers.google.com/merchant/api/guides/accounts/regions)
+   * and [Manage region
+   * batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).
    * </pre>
    */
   public interface AsyncService {
@@ -506,6 +516,9 @@ public final class RegionsServiceGrpc {
      * <pre>
      * Creates one or more regions in your Merchant Center account.
      * Executing this method requires admin access.
+     * For more information, see
+     * [Manage region
+     * batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).
      * </pre>
      */
     default void batchCreateRegions(
@@ -539,6 +552,9 @@ public final class RegionsServiceGrpc {
      * <pre>
      * Updates one or more regions in your Merchant Center account.
      * Executing this method requires admin access.
+     * For more information, see
+     * [Manage region
+     * batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).
      * </pre>
      */
     default void batchUpdateRegions(
@@ -571,6 +587,9 @@ public final class RegionsServiceGrpc {
      * <pre>
      * Deletes multiple regions by name from your Merchant Center account.
      * Executing this method requires admin access.
+     * For more information, see
+     * [Manage region
+     * batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).
      * </pre>
      */
     default void batchDeleteRegions(
@@ -603,6 +622,11 @@ public final class RegionsServiceGrpc {
    * Manages regions configuration.
    * This API defines the following resource model:
    * - [Region][google.shopping.merchant.accounts.v1.Region]
+   * For more information, see
+   * [Create and update
+   * regions](https://developers.google.com/merchant/api/guides/accounts/regions)
+   * and [Manage region
+   * batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).
    * </pre>
    */
   public abstract static class RegionsServiceImplBase
@@ -621,6 +645,11 @@ public final class RegionsServiceGrpc {
    * Manages regions configuration.
    * This API defines the following resource model:
    * - [Region][google.shopping.merchant.accounts.v1.Region]
+   * For more information, see
+   * [Create and update
+   * regions](https://developers.google.com/merchant/api/guides/accounts/regions)
+   * and [Manage region
+   * batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).
    * </pre>
    */
   public static final class RegionsServiceStub
@@ -673,6 +702,9 @@ public final class RegionsServiceGrpc {
      * <pre>
      * Creates one or more regions in your Merchant Center account.
      * Executing this method requires admin access.
+     * For more information, see
+     * [Manage region
+     * batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).
      * </pre>
      */
     public void batchCreateRegions(
@@ -710,6 +742,9 @@ public final class RegionsServiceGrpc {
      * <pre>
      * Updates one or more regions in your Merchant Center account.
      * Executing this method requires admin access.
+     * For more information, see
+     * [Manage region
+     * batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).
      * </pre>
      */
     public void batchUpdateRegions(
@@ -746,6 +781,9 @@ public final class RegionsServiceGrpc {
      * <pre>
      * Deletes multiple regions by name from your Merchant Center account.
      * Executing this method requires admin access.
+     * For more information, see
+     * [Manage region
+     * batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).
      * </pre>
      */
     public void batchDeleteRegions(
@@ -782,6 +820,11 @@ public final class RegionsServiceGrpc {
    * Manages regions configuration.
    * This API defines the following resource model:
    * - [Region][google.shopping.merchant.accounts.v1.Region]
+   * For more information, see
+   * [Create and update
+   * regions](https://developers.google.com/merchant/api/guides/accounts/regions)
+   * and [Manage region
+   * batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).
    * </pre>
    */
   public static final class RegionsServiceBlockingV2Stub
@@ -831,6 +874,9 @@ public final class RegionsServiceGrpc {
      * <pre>
      * Creates one or more regions in your Merchant Center account.
      * Executing this method requires admin access.
+     * For more information, see
+     * [Manage region
+     * batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).
      * </pre>
      */
     public com.google.shopping.merchant.accounts.v1.BatchCreateRegionsResponse batchCreateRegions(
@@ -861,6 +907,9 @@ public final class RegionsServiceGrpc {
      * <pre>
      * Updates one or more regions in your Merchant Center account.
      * Executing this method requires admin access.
+     * For more information, see
+     * [Manage region
+     * batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).
      * </pre>
      */
     public com.google.shopping.merchant.accounts.v1.BatchUpdateRegionsResponse batchUpdateRegions(
@@ -891,6 +940,9 @@ public final class RegionsServiceGrpc {
      * <pre>
      * Deletes multiple regions by name from your Merchant Center account.
      * Executing this method requires admin access.
+     * For more information, see
+     * [Manage region
+     * batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).
      * </pre>
      */
     public com.google.protobuf.Empty batchDeleteRegions(
@@ -922,6 +974,11 @@ public final class RegionsServiceGrpc {
    * Manages regions configuration.
    * This API defines the following resource model:
    * - [Region][google.shopping.merchant.accounts.v1.Region]
+   * For more information, see
+   * [Create and update
+   * regions](https://developers.google.com/merchant/api/guides/accounts/regions)
+   * and [Manage region
+   * batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).
    * </pre>
    */
   public static final class RegionsServiceBlockingStub
@@ -969,6 +1026,9 @@ public final class RegionsServiceGrpc {
      * <pre>
      * Creates one or more regions in your Merchant Center account.
      * Executing this method requires admin access.
+     * For more information, see
+     * [Manage region
+     * batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).
      * </pre>
      */
     public com.google.shopping.merchant.accounts.v1.BatchCreateRegionsResponse batchCreateRegions(
@@ -997,6 +1057,9 @@ public final class RegionsServiceGrpc {
      * <pre>
      * Updates one or more regions in your Merchant Center account.
      * Executing this method requires admin access.
+     * For more information, see
+     * [Manage region
+     * batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).
      * </pre>
      */
     public com.google.shopping.merchant.accounts.v1.BatchUpdateRegionsResponse batchUpdateRegions(
@@ -1025,6 +1088,9 @@ public final class RegionsServiceGrpc {
      * <pre>
      * Deletes multiple regions by name from your Merchant Center account.
      * Executing this method requires admin access.
+     * For more information, see
+     * [Manage region
+     * batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).
      * </pre>
      */
     public com.google.protobuf.Empty batchDeleteRegions(
@@ -1054,6 +1120,11 @@ public final class RegionsServiceGrpc {
    * Manages regions configuration.
    * This API defines the following resource model:
    * - [Region][google.shopping.merchant.accounts.v1.Region]
+   * For more information, see
+   * [Create and update
+   * regions](https://developers.google.com/merchant/api/guides/accounts/regions)
+   * and [Manage region
+   * batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).
    * </pre>
    */
   public static final class RegionsServiceFutureStub
@@ -1103,6 +1174,9 @@ public final class RegionsServiceGrpc {
      * <pre>
      * Creates one or more regions in your Merchant Center account.
      * Executing this method requires admin access.
+     * For more information, see
+     * [Manage region
+     * batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<
@@ -1134,6 +1208,9 @@ public final class RegionsServiceGrpc {
      * <pre>
      * Updates one or more regions in your Merchant Center account.
      * Executing this method requires admin access.
+     * For more information, see
+     * [Manage region
+     * batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<
@@ -1164,6 +1241,9 @@ public final class RegionsServiceGrpc {
      * <pre>
      * Deletes multiple regions by name from your Merchant Center account.
      * Executing this method requires admin access.
+     * For more information, see
+     * [Manage region
+     * batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<com.google.protobuf.Empty>

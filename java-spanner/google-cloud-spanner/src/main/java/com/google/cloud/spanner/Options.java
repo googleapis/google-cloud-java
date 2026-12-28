@@ -868,6 +868,9 @@ public final class Options implements Serializable {
     if (prefetchChunks != null) {
       b.append("prefetchChunks: ").append(prefetchChunks).append(' ');
     }
+    if (bufferRows != null) {
+      b.append("bufferRows: ").append(bufferRows).append(' ');
+    }
     if (pageSize != null) {
       b.append("pageSize: ").append(pageSize).append(' ');
     }
@@ -919,17 +922,18 @@ public final class Options implements Serializable {
       b.append("isolationLevel: ").append(isolationLevel).append(' ');
     }
     if (reqId != null) {
-      b.append("requestId: ").append(reqId.toString());
+      b.append("requestId: ").append(reqId).append(' ');
     }
     if (readLockMode != null) {
       b.append("readLockMode: ").append(readLockMode).append(' ');
+    }
+    if (beginTransactionOption != null) {
+      b.append("beginTransactionOption: ").append(beginTransactionOption).append(' ');
     }
     return b.toString();
   }
 
   @Override
-  // Since Options mandates checking hasXX() before XX() is called, the equals & hashCode look more
-  // complicated than usual.
   public boolean equals(Object o) {
     if (this == o) {
       return true;
@@ -939,110 +943,58 @@ public final class Options implements Serializable {
     }
 
     Options that = (Options) o;
-    return Objects.equals(withCommitStats, that.withCommitStats)
+    return withCommitStats == that.withCommitStats
         && Objects.equals(maxCommitDelay, that.maxCommitDelay)
-        && (!hasLimit() && !that.hasLimit()
-            || hasLimit() && that.hasLimit() && Objects.equals(limit(), that.limit()))
-        && (!hasPrefetchChunks() && !that.hasPrefetchChunks()
-            || hasPrefetchChunks()
-                && that.hasPrefetchChunks()
-                && Objects.equals(prefetchChunks(), that.prefetchChunks()))
-        && (!hasBufferRows() && !that.hasBufferRows()
-            || hasBufferRows()
-                && that.hasBufferRows()
-                && Objects.equals(bufferRows(), that.bufferRows()))
-        && (!hasPageSize() && !that.hasPageSize()
-            || hasPageSize() && that.hasPageSize() && Objects.equals(pageSize(), that.pageSize()))
-        && Objects.equals(pageToken(), that.pageToken())
-        && Objects.equals(filter(), that.filter())
-        && Objects.equals(priority(), that.priority())
-        && Objects.equals(clientContext(), that.clientContext())
-        && Objects.equals(tag(), that.tag())
-        && Objects.equals(etag(), that.etag())
-        && Objects.equals(validateOnly(), that.validateOnly())
-        && Objects.equals(withExcludeTxnFromChangeStreams(), that.withExcludeTxnFromChangeStreams())
-        && Objects.equals(dataBoostEnabled(), that.dataBoostEnabled())
-        && Objects.equals(directedReadOptions(), that.directedReadOptions())
-        && Objects.equals(orderBy(), that.orderBy())
-        && Objects.equals(isLastStatement(), that.isLastStatement())
-        && Objects.equals(lockHint(), that.lockHint())
-        && Objects.equals(isolationLevel(), that.isolationLevel())
-        && Objects.equals(reqId(), that.reqId())
-        && Objects.equals(readLockMode(), that.readLockMode());
+        && Objects.equals(limit, that.limit)
+        && Objects.equals(prefetchChunks, that.prefetchChunks)
+        && Objects.equals(bufferRows, that.bufferRows)
+        && Objects.equals(pageSize, that.pageSize)
+        && Objects.equals(pageToken, that.pageToken)
+        && Objects.equals(filter, that.filter)
+        && priority == that.priority
+        && Objects.equals(clientContext, that.clientContext)
+        && Objects.equals(tag, that.tag)
+        && Objects.equals(etag, that.etag)
+        && Objects.equals(validateOnly, that.validateOnly)
+        && Objects.equals(withExcludeTxnFromChangeStreams, that.withExcludeTxnFromChangeStreams)
+        && Objects.equals(dataBoostEnabled, that.dataBoostEnabled)
+        && Objects.equals(directedReadOptions, that.directedReadOptions)
+        && decodeMode == that.decodeMode
+        && orderBy == that.orderBy
+        && Objects.equals(lastStatement, that.lastStatement)
+        && lockHint == that.lockHint
+        && isolationLevel == that.isolationLevel
+        && Objects.equals(reqId, that.reqId)
+        && readLockMode == that.readLockMode
+        && beginTransactionOption == that.beginTransactionOption;
   }
 
   @Override
   public int hashCode() {
-    int result = 31;
-    if (withCommitStats) {
-      result = 31 * result + 1231;
-    }
-    if (maxCommitDelay != null) {
-      result = 31 * result + maxCommitDelay.hashCode();
-    }
-    if (limit != null) {
-      result = 31 * result + limit.hashCode();
-    }
-    if (prefetchChunks != null) {
-      result = 31 * result + prefetchChunks.hashCode();
-    }
-    if (bufferRows != null) {
-      result = 31 * result + bufferRows.hashCode();
-    }
-    if (pageSize != null) {
-      result = 31 * result + pageSize.hashCode();
-    }
-    if (pageToken != null) {
-      result = 31 * result + pageToken.hashCode();
-    }
-    if (filter != null) {
-      result = 31 * result + filter.hashCode();
-    }
-    if (priority != null) {
-      result = 31 * result + priority.hashCode();
-    }
-    if (clientContext != null) {
-      result = 31 * result + clientContext.hashCode();
-    }
-    if (tag != null) {
-      result = 31 * result + tag.hashCode();
-    }
-    if (etag != null) {
-      result = 31 * result + etag.hashCode();
-    }
-    if (validateOnly != null) {
-      result = 31 * result + validateOnly.hashCode();
-    }
-    if (withExcludeTxnFromChangeStreams != null) {
-      result = 31 * result + withExcludeTxnFromChangeStreams.hashCode();
-    }
-    if (dataBoostEnabled != null) {
-      result = 31 * result + dataBoostEnabled.hashCode();
-    }
-    if (directedReadOptions != null) {
-      result = 31 * result + directedReadOptions.hashCode();
-    }
-    if (decodeMode != null) {
-      result = 31 * result + decodeMode.hashCode();
-    }
-    if (orderBy != null) {
-      result = 31 * result + orderBy.hashCode();
-    }
-    if (lastStatement != null) {
-      result = 31 * result + lastStatement.hashCode();
-    }
-    if (lockHint != null) {
-      result = 31 * result + lockHint.hashCode();
-    }
-    if (isolationLevel != null) {
-      result = 31 * result + isolationLevel.hashCode();
-    }
-    if (reqId != null) {
-      result = 31 * result + reqId.hashCode();
-    }
-    if (readLockMode != null) {
-      result = 31 * result + readLockMode.hashCode();
-    }
+    int result = Boolean.hashCode(withCommitStats);
+    result = 31 * result + Objects.hashCode(maxCommitDelay);
+    result = 31 * result + Objects.hashCode(limit);
+    result = 31 * result + Objects.hashCode(prefetchChunks);
+    result = 31 * result + Objects.hashCode(bufferRows);
+    result = 31 * result + Objects.hashCode(pageSize);
+    result = 31 * result + Objects.hashCode(pageToken);
+    result = 31 * result + Objects.hashCode(filter);
+    result = 31 * result + Objects.hashCode(priority);
+    result = 31 * result + Objects.hashCode(clientContext);
+    result = 31 * result + Objects.hashCode(tag);
+    result = 31 * result + Objects.hashCode(etag);
+    result = 31 * result + Objects.hashCode(validateOnly);
+    result = 31 * result + Objects.hashCode(withExcludeTxnFromChangeStreams);
+    result = 31 * result + Objects.hashCode(dataBoostEnabled);
+    result = 31 * result + Objects.hashCode(directedReadOptions);
+    result = 31 * result + Objects.hashCode(decodeMode);
+    result = 31 * result + Objects.hashCode(orderBy);
+    result = 31 * result + Objects.hashCode(lastStatement);
+    result = 31 * result + Objects.hashCode(lockHint);
+    result = 31 * result + Objects.hashCode(isolationLevel);
+    result = 31 * result + Objects.hashCode(reqId);
+    result = 31 * result + Objects.hashCode(readLockMode);
+    result = 31 * result + Objects.hashCode(beginTransactionOption);
     return result;
   }
 
@@ -1226,6 +1178,11 @@ public final class Options implements Serializable {
     }
 
     @Override
+    public int hashCode() {
+      return Objects.hashCode(filter);
+    }
+
+    @Override
     public boolean equals(Object o) {
       if (o == this) return true;
       if (!(o instanceof FilterOption)) return false;
@@ -1268,7 +1225,7 @@ public final class Options implements Serializable {
 
     @Override
     public int hashCode() {
-      return this.reqId.hashCode();
+      return Objects.hashCode(this.reqId);
     }
 
     @Override

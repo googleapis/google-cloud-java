@@ -29,7 +29,6 @@ import com.google.cloud.spanner.AbstractResultSet.CloseableIterator;
 import com.google.cloud.spanner.AsyncResultSet.CallbackResponse;
 import com.google.cloud.spanner.AsyncResultSet.CursorState;
 import com.google.cloud.spanner.AsyncResultSet.ReadyCallback;
-import com.google.cloud.spanner.ErrorHandler.DefaultErrorHandler;
 import com.google.cloud.spanner.XGoogSpannerRequestId.NoopRequestIdCreator;
 import com.google.cloud.spanner.spi.v1.SpannerRpc;
 import com.google.cloud.spanner.v1.stub.SpannerStubSettings;
@@ -216,7 +215,6 @@ final class AsyncResultSetImplTestUtil {
               "query",
               parentSpan,
               tracer,
-              DefaultErrorHandler.INSTANCE,
               retrySettings,
               SpannerStubSettings.newBuilder().executeStreamingSqlSettings().getRetryableCodes(),
               NoopRequestIdCreator.INSTANCE) {

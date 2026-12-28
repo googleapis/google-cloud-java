@@ -268,7 +268,14 @@ public class TemplatesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Cloud Dataflow job from a template. Do not enter confidential information when you
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createJobFromTemplate(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TemplatesServiceSettings}.
+   *
+   * <p>Creates a Cloud Dataflow job from a template. Do not enter confidential information when you
    * supply string values using the API.
    *
    * <p>To create a job, we recommend using `projects.locations.templates.create` with a [regional
@@ -342,7 +349,13 @@ public class TemplatesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Launches a template.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code launchTemplate(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TemplatesServiceSettings}.
+   *
+   * <p>Launches a template.
    *
    * <p>To launch a template, we recommend using `projects.locations.templates.launch` with a
    * [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints). Using
@@ -413,7 +426,13 @@ public class TemplatesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get the template associated with a template.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTemplate(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TemplatesServiceSettings}.
+   *
+   * <p>Get the template associated with a template.
    *
    * <p>To get the template, we recommend using `projects.locations.templates.get` with a [regional
    * endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints). Using

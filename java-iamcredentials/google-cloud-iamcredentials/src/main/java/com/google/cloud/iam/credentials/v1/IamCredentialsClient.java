@@ -404,7 +404,14 @@ public class IamCredentialsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generates an OAuth 2.0 access token for a service account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code generateAccessToken(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IamCredentialsSettings}.
+   *
+   * <p>Generates an OAuth 2.0 access token for a service account.
    *
    * <p>Sample code:
    *
@@ -574,7 +581,13 @@ public class IamCredentialsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generates an OpenID Connect ID token for a service account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code generateIdToken(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link IamCredentialsSettings}.
+   *
+   * <p>Generates an OpenID Connect ID token for a service account.
    *
    * <p>Sample code:
    *
@@ -727,7 +740,13 @@ public class IamCredentialsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Signs a blob using a service account's system-managed private key.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code signBlob(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link IamCredentialsSettings}.
+   *
+   * <p>Signs a blob using a service account's system-managed private key.
    *
    * <p>Sample code:
    *
@@ -878,7 +897,13 @@ public class IamCredentialsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Signs a JWT using a service account's system-managed private key.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code signJwt(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link IamCredentialsSettings}.
+   *
+   * <p>Signs a JWT using a service account's system-managed private key.
    *
    * <p>Sample code:
    *

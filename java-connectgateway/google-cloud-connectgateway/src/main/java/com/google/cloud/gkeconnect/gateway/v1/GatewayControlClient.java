@@ -208,8 +208,15 @@ public class GatewayControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * GenerateCredentials provides connection information that allows a user to access the specified
-   * membership using Connect Gateway.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code generateCredentials(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GatewayControlSettings}.
+   *
+   * <p>GenerateCredentials provides connection information that allows a user to access the
+   * specified membership using Connect Gateway.
    *
    * <p>Sample code:
    *

@@ -38,6 +38,10 @@ import org.jspecify.annotations.Nullable;
 /**
  * Service Description: Service to support `AccountIssueService` API.
  *
+ * <p>For more information, see [Account-level issues in Merchant
+ * Center](https://support.google.com/merchants/answer/12153802#account) and [View account
+ * issues](https://developers.google.com/merchant/api/guides/accounts/view-issues).
+ *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
  *
@@ -366,7 +370,14 @@ public class AccountIssueServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all account issues of a Merchant Center account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAccountIssues(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccountIssueServiceSettings}.
+   *
+   * <p>Lists all account issues of a Merchant Center account.
    *
    * <p>When called on a multi-client account, this method only returns issues belonging to that
    * account, not its sub-accounts. To retrieve issues for sub-accounts, you must first call the

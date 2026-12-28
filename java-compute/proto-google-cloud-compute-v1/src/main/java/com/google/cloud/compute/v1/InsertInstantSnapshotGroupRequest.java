@@ -303,12 +303,6 @@ public final class InsertInstantSnapshotGroupRequest extends com.google.protobuf
   private volatile java.lang.Object sourceConsistencyGroup_ = "";
 
   /**
-   *
-   *
-   * <pre>
-   * begin_interface: MixerMutationRequestBuilder
-   * </pre>
-   *
    * <code>optional string source_consistency_group = 531359348;</code>
    *
    * @return Whether the sourceConsistencyGroup field is set.
@@ -319,12 +313,6 @@ public final class InsertInstantSnapshotGroupRequest extends com.google.protobuf
   }
 
   /**
-   *
-   *
-   * <pre>
-   * begin_interface: MixerMutationRequestBuilder
-   * </pre>
-   *
    * <code>optional string source_consistency_group = 531359348;</code>
    *
    * @return The sourceConsistencyGroup.
@@ -343,12 +331,6 @@ public final class InsertInstantSnapshotGroupRequest extends com.google.protobuf
   }
 
   /**
-   *
-   *
-   * <pre>
-   * begin_interface: MixerMutationRequestBuilder
-   * </pre>
-   *
    * <code>optional string source_consistency_group = 531359348;</code>
    *
    * @return The bytes for sourceConsistencyGroup.
@@ -1414,12 +1396,6 @@ public final class InsertInstantSnapshotGroupRequest extends com.google.protobuf
     private java.lang.Object sourceConsistencyGroup_ = "";
 
     /**
-     *
-     *
-     * <pre>
-     * begin_interface: MixerMutationRequestBuilder
-     * </pre>
-     *
      * <code>optional string source_consistency_group = 531359348;</code>
      *
      * @return Whether the sourceConsistencyGroup field is set.
@@ -1429,12 +1405,6 @@ public final class InsertInstantSnapshotGroupRequest extends com.google.protobuf
     }
 
     /**
-     *
-     *
-     * <pre>
-     * begin_interface: MixerMutationRequestBuilder
-     * </pre>
-     *
      * <code>optional string source_consistency_group = 531359348;</code>
      *
      * @return The sourceConsistencyGroup.
@@ -1452,12 +1422,6 @@ public final class InsertInstantSnapshotGroupRequest extends com.google.protobuf
     }
 
     /**
-     *
-     *
-     * <pre>
-     * begin_interface: MixerMutationRequestBuilder
-     * </pre>
-     *
      * <code>optional string source_consistency_group = 531359348;</code>
      *
      * @return The bytes for sourceConsistencyGroup.
@@ -1475,12 +1439,6 @@ public final class InsertInstantSnapshotGroupRequest extends com.google.protobuf
     }
 
     /**
-     *
-     *
-     * <pre>
-     * begin_interface: MixerMutationRequestBuilder
-     * </pre>
-     *
      * <code>optional string source_consistency_group = 531359348;</code>
      *
      * @param value The sourceConsistencyGroup to set.
@@ -1497,12 +1455,6 @@ public final class InsertInstantSnapshotGroupRequest extends com.google.protobuf
     }
 
     /**
-     *
-     *
-     * <pre>
-     * begin_interface: MixerMutationRequestBuilder
-     * </pre>
-     *
      * <code>optional string source_consistency_group = 531359348;</code>
      *
      * @return This builder for chaining.
@@ -1515,12 +1467,6 @@ public final class InsertInstantSnapshotGroupRequest extends com.google.protobuf
     }
 
     /**
-     *
-     *
-     * <pre>
-     * begin_interface: MixerMutationRequestBuilder
-     * </pre>
-     *
      * <code>optional string source_consistency_group = 531359348;</code>
      *
      * @param value The bytes for sourceConsistencyGroup to set.

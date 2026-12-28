@@ -805,7 +805,14 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists queues.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listQueues(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudTasksSettings}.
+   *
+   * <p>Lists queues.
    *
    * <p>Queues are returned in lexicographical order.
    *
@@ -931,7 +938,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a queue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getQueue(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Gets a queue.
    *
    * <p>Sample code:
    *
@@ -1080,7 +1093,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a queue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createQueue(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Creates a queue.
    *
    * <p>Queues created with this method allow tasks to live for a maximum of 31 days. After a task
    * is 31 days old, the task will be deleted regardless of whether it was dispatched or not.
@@ -1196,7 +1215,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a queue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateQueue(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Updates a queue.
    *
    * <p>This method creates the queue if it does not exist and updates the queue if it does exist.
    *
@@ -1358,7 +1383,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a queue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteQueue(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Deletes a queue.
    *
    * <p>This command will delete the queue even if it has tasks in it.
    *
@@ -1497,7 +1528,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Purges a queue by deleting all of its tasks.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code purgeQueue(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Purges a queue by deleting all of its tasks.
    *
    * <p>All tasks created before this method is called are permanently deleted.
    *
@@ -1630,7 +1667,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Pauses the queue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code pauseQueue(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Pauses the queue.
    *
    * <p>If a queue is paused then the system will stop dispatching tasks until the queue is resumed
    * via [ResumeQueue][google.cloud.tasks.v2beta3.CloudTasks.ResumeQueue]. Tasks can still be added
@@ -1776,7 +1819,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Resume a queue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code resumeQueue(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Resume a queue.
    *
    * <p>This method resumes a queue after it has been
    * [PAUSED][google.cloud.tasks.v2beta3.Queue.State.PAUSED] or
@@ -1927,7 +1976,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a [Queue][google.cloud.tasks.v2beta3.Queue]. Returns an
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Gets the access control policy for a [Queue][google.cloud.tasks.v2beta3.Queue]. Returns an
    * empty policy if the resource exists and does not have a policy set.
    *
    * <p>Authorization requires the following [Google IAM](https://cloud.google.com/iam) permission
@@ -2097,7 +2152,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy for a [Queue][google.cloud.tasks.v2beta3.Queue]. Replaces any
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Sets the access control policy for a [Queue][google.cloud.tasks.v2beta3.Queue]. Replaces any
    * existing policy.
    *
    * <p>Note: The Cloud Console does not check queue-level IAM permissions yet. Project-level
@@ -2263,7 +2324,14 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on a [Queue][google.cloud.tasks.v2beta3.Queue]. If the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudTasksSettings}.
+   *
+   * <p>Returns permissions that a caller has on a [Queue][google.cloud.tasks.v2beta3.Queue]. If the
    * resource does not exist, this will return an empty set of permissions, not a
    * [NOT_FOUND][google.rpc.Code.NOT_FOUND] error.
    *
@@ -2449,7 +2517,14 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the tasks in a queue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTasks(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudTasksSettings}.
+   *
+   * <p>Lists the tasks in a queue.
    *
    * <p>By default, only the [BASIC][google.cloud.tasks.v2beta3.Task.View.BASIC] view is retrieved
    * due to performance considerations;
@@ -2586,7 +2661,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a task.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTask(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Gets a task.
    *
    * <p>After a task is successfully executed or has exhausted its retry attempts, the task is
    * deleted. A `GetTask` request for a deleted task returns a `NOT_FOUND` error.
@@ -2770,7 +2851,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a task and adds it to a queue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createTask(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Creates a task and adds it to a queue.
    *
    * <p>Tasks cannot be updated after creation; there is no UpdateTask command.
    *
@@ -2809,6 +2896,16 @@ public class CloudTasksClient implements BackgroundResource {
    * <p>All tasks must be for the same queue. A maximum of 100 tasks can be created in a single
    * batch.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2832,7 +2929,6 @@ public class CloudTasksClient implements BackgroundResource {
    *     field of each CreateTaskRequest will be the same. This validation happens on the client
    *     side as well as in the handler. BatchCreateTasksRequest.parent will also be the same value
    *     as the individual CreateTaskRequest.parent . The maximum number of requests is 100.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BatchCreateTasksResponse, BatchCreateTasksMetadata>
       batchCreateTasksAsync(@Nullable QueueName parent, List<CreateTaskRequest> requests) {
@@ -2850,6 +2946,16 @@ public class CloudTasksClient implements BackgroundResource {
    *
    * <p>All tasks must be for the same queue. A maximum of 100 tasks can be created in a single
    * batch.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -2874,7 +2980,6 @@ public class CloudTasksClient implements BackgroundResource {
    *     field of each CreateTaskRequest will be the same. This validation happens on the client
    *     side as well as in the handler. BatchCreateTasksRequest.parent will also be the same value
    *     as the individual CreateTaskRequest.parent . The maximum number of requests is 100.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BatchCreateTasksResponse, BatchCreateTasksMetadata>
       batchCreateTasksAsync(String parent, List<CreateTaskRequest> requests) {
@@ -2889,6 +2994,16 @@ public class CloudTasksClient implements BackgroundResource {
    *
    * <p>All tasks must be for the same queue. A maximum of 100 tasks can be created in a single
    * batch.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -2910,7 +3025,6 @@ public class CloudTasksClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BatchCreateTasksResponse, BatchCreateTasksMetadata>
       batchCreateTasksAsync(BatchCreateTasksRequest request) {
@@ -2919,7 +3033,16 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a batch of tasks and adds them to a queue. This call is not atomic.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code batchCreateTasksAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudTasksSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a batch of tasks and adds them to a queue. This call is not atomic.
    *
    * <p>All tasks must be for the same queue. A maximum of 100 tasks can be created in a single
    * batch.
@@ -2954,7 +3077,15 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a batch of tasks and adds them to a queue. This call is not atomic.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code batchCreateTasksAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudTasksSettings}.
+   *
+   * <p>Creates a batch of tasks and adds them to a queue. This call is not atomic.
    *
    * <p>All tasks must be for the same queue. A maximum of 100 tasks can be created in a single
    * batch.
@@ -3078,7 +3209,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a task.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteTask(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Deletes a task.
    *
    * <p>A task can be deleted if it is scheduled or dispatched. A task cannot be deleted if it has
    * executed successfully or permanently failed.
@@ -3112,6 +3249,16 @@ public class CloudTasksClient implements BackgroundResource {
    * can still succeed for others. The metadata field of google.longrunning.Operation contains
    * details of failed deletions. A maximum of 1000 tasks can be deleted in a batch.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3132,7 +3279,6 @@ public class CloudTasksClient implements BackgroundResource {
    * @param names Required. The names of the tasks to delete. A maximum of 1000 tasks can be deleted
    *     in a batch. For example: Format:
    *     `projects/PROJECT_ID/locations/LOCATION_ID/queues/QUEUE_ID/tasks/TASK_ID`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, BatchDeleteTasksMetadata> batchDeleteTasksAsync(
       @Nullable QueueName parent, List<String> names) {
@@ -3149,6 +3295,16 @@ public class CloudTasksClient implements BackgroundResource {
    * Deletes a batch of tasks. This is a non-atomic operation: if deletion fails for some tasks, it
    * can still succeed for others. The metadata field of google.longrunning.Operation contains
    * details of failed deletions. A maximum of 1000 tasks can be deleted in a batch.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -3170,7 +3326,6 @@ public class CloudTasksClient implements BackgroundResource {
    * @param names Required. The names of the tasks to delete. A maximum of 1000 tasks can be deleted
    *     in a batch. For example: Format:
    *     `projects/PROJECT_ID/locations/LOCATION_ID/queues/QUEUE_ID/tasks/TASK_ID`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, BatchDeleteTasksMetadata> batchDeleteTasksAsync(
       String parent, List<String> names) {
@@ -3184,6 +3339,16 @@ public class CloudTasksClient implements BackgroundResource {
    * Deletes a batch of tasks. This is a non-atomic operation: if deletion fails for some tasks, it
    * can still succeed for others. The metadata field of google.longrunning.Operation contains
    * details of failed deletions. A maximum of 1000 tasks can be deleted in a batch.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -3205,7 +3370,6 @@ public class CloudTasksClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, BatchDeleteTasksMetadata> batchDeleteTasksAsync(
       BatchDeleteTasksRequest request) {
@@ -3214,8 +3378,17 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a batch of tasks. This is a non-atomic operation: if deletion fails for some tasks, it
-   * can still succeed for others. The metadata field of google.longrunning.Operation contains
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code batchDeleteTasksAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudTasksSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a batch of tasks. This is a non-atomic operation: if deletion fails for some tasks,
+   * it can still succeed for others. The metadata field of google.longrunning.Operation contains
    * details of failed deletions. A maximum of 1000 tasks can be deleted in a batch.
    *
    * <p>Sample code:
@@ -3247,8 +3420,16 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a batch of tasks. This is a non-atomic operation: if deletion fails for some tasks, it
-   * can still succeed for others. The metadata field of google.longrunning.Operation contains
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code batchDeleteTasksAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudTasksSettings}.
+   *
+   * <p>Deletes a batch of tasks. This is a non-atomic operation: if deletion fails for some tasks,
+   * it can still succeed for others. The metadata field of google.longrunning.Operation contains
    * details of failed deletions. A maximum of 1000 tasks can be deleted in a batch.
    *
    * <p>Sample code:
@@ -3427,7 +3608,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Forces a task to run now.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code runTask(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Forces a task to run now.
    *
    * <p>When this method is called, Cloud Tasks will dispatch the task, even if the task is already
    * running, the queue has reached its [RateLimits][google.cloud.tasks.v2beta3.RateLimits] or is
@@ -3545,7 +3732,14 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates or Updates a CMEK config.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCmekConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudTasksSettings}.
+   *
+   * <p>Creates or Updates a CMEK config.
    *
    * <p>Updates the Customer Managed Encryption Key associated with the Cloud Tasks location
    * (Creates if the key does not already exist). All new tasks created in the location will be
@@ -3670,7 +3864,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the CMEK config.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCmekConfig(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Gets the CMEK config.
    *
    * <p>Gets the Customer Managed Encryption Key configured with the Cloud Tasks lcoation. By
    * default there is no kms_key configured.
@@ -3791,7 +3991,14 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudTasksSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -3867,7 +4074,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *

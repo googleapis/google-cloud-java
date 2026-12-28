@@ -311,7 +311,14 @@ public class OrderTrackingSignalsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates new order tracking signal.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createOrderTrackingSignal(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrderTrackingSignalsServiceSettings}.
+   *
+   * <p>Creates new order tracking signal.
    *
    * <p>Sample code:
    *

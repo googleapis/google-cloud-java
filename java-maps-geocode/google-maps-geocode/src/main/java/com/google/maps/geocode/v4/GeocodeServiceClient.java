@@ -250,7 +250,13 @@ public class GeocodeServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * This method performs an address geocode, which maps an address to a LatLng. It also provides
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code geocodeAddress(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link GeocodeServiceSettings}.
+   *
+   * <p>This method performs an address geocode, which maps an address to a LatLng. It also provides
    * structured information about the address.
    *
    * <p>Sample code:
@@ -314,7 +320,13 @@ public class GeocodeServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * This method performs a location geocode, which maps a LatLng to an address. It also provides
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code geocodeLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link GeocodeServiceSettings}.
+   *
+   * <p>This method performs a location geocode, which maps a LatLng to an address. It also provides
    * structured information about the address.
    *
    * <p>Sample code:
@@ -377,7 +389,13 @@ public class GeocodeServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * This method performs a geocode lookup using a place ID.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code geocodePlace(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link GeocodeServiceSettings}.
+   *
+   * <p>This method performs a geocode lookup using a place ID.
    *
    * <p>Sample code:
    *

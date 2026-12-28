@@ -380,7 +380,13 @@ public class DataSourcesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the data source configuration for the given account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDataSource(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataSourcesServiceSettings}.
+   *
+   * <p>Retrieves the data source configuration for the given account.
    *
    * <p>Sample code:
    *
@@ -532,7 +538,14 @@ public class DataSourcesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the configurations for data sources for the given account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDataSources(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataSourcesServiceSettings}.
+   *
+   * <p>Lists the configurations for data sources for the given account.
    *
    * <p>Sample code:
    *
@@ -667,8 +680,15 @@ public class DataSourcesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates the new data source configuration for the given account. This method always creates a
-   * new data source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDataSource(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataSourcesServiceSettings}.
+   *
+   * <p>Creates the new data source configuration for the given account. This method always creates
+   * a new data source.
    *
    * <p>Sample code:
    *
@@ -765,8 +785,15 @@ public class DataSourcesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the existing data source configuration. The fields that are set in the update mask but
-   * not provided in the resource will be deleted.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateDataSource(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataSourcesServiceSettings}.
+   *
+   * <p>Updates the existing data source configuration. The fields that are set in the update mask
+   * but not provided in the resource will be deleted.
    *
    * <p>Sample code:
    *
@@ -878,7 +905,14 @@ public class DataSourcesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a data source from your Merchant Center account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteDataSource(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataSourcesServiceSettings}.
+   *
+   * <p>Deletes a data source from your Merchant Center account.
    *
    * <p>Sample code:
    *
@@ -937,7 +971,13 @@ public class DataSourcesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Performs the data fetch immediately (even outside fetch schedule) on a data source from your
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code fetchDataSource(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataSourcesServiceSettings}.
+   *
+   * <p>Performs the data fetch immediately (even outside fetch schedule) on a data source from your
    * Merchant Center Account. If you need to call this method more than once per day, you should use
    * the Products service to update your product data instead. This method only works on data
    * sources with a file input set.

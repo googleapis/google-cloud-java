@@ -405,10 +405,17 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a host project registration. A Google cloud project can be registered as a host project
-   * if it is not attached as a runtime project to another host project. A project can have only one
-   * host project registration at a time. Subsequent register calls for the same project will fail
-   * until the existing registration is deleted.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createHostProjectRegistration(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link HostProjectRegistrationServiceSettings}.
+   *
+   * <p>Create a host project registration. A Google cloud project can be registered as a host
+   * project if it is not attached as a runtime project to another host project. A project can have
+   * only one host project registration at a time. Subsequent register calls for the same project
+   * will fail until the existing registration is deleted.
    *
    * <p>Sample code:
    *
@@ -542,7 +549,14 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a host project registration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getHostProjectRegistration(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link HostProjectRegistrationServiceSettings}.
+   *
+   * <p>Get a host project registration.
    *
    * <p>Sample code:
    *
@@ -721,7 +735,14 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists host project registrations.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listHostProjectRegistrations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link HostProjectRegistrationServiceSettings}.
+   *
+   * <p>Lists host project registrations.
    *
    * <p>Sample code:
    *
@@ -861,7 +882,14 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link HostProjectRegistrationServiceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -940,7 +968,13 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link HostProjectRegistrationServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *

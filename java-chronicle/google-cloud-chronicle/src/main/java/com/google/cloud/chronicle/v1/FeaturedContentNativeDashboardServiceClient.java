@@ -366,7 +366,14 @@ public class FeaturedContentNativeDashboardServiceClient implements BackgroundRe
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a native dashboard featured content.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getFeaturedContentNativeDashboard(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FeaturedContentNativeDashboardServiceSettings}.
+   *
+   * <p>Get a native dashboard featured content.
    *
    * <p>Sample code:
    *
@@ -556,7 +563,14 @@ public class FeaturedContentNativeDashboardServiceClient implements BackgroundRe
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all native dashboards featured content.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFeaturedContentNativeDashboards(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FeaturedContentNativeDashboardServiceSettings}.
+   *
+   * <p>List all native dashboards featured content.
    *
    * <p>Sample code:
    *
@@ -713,7 +727,14 @@ public class FeaturedContentNativeDashboardServiceClient implements BackgroundRe
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Install a native dashboard featured content.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * installFeaturedContentNativeDashboard(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FeaturedContentNativeDashboardServiceSettings}.
+   *
+   * <p>Install a native dashboard featured content.
    *
    * <p>Sample code:
    *

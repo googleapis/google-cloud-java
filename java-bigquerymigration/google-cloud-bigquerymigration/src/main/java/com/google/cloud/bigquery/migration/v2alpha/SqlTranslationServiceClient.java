@@ -316,7 +316,13 @@ public class SqlTranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Translates input queries from source dialects to GoogleSQL.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code translateQuery(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SqlTranslationServiceSettings}.
+   *
+   * <p>Translates input queries from source dialects to GoogleSQL.
    *
    * <p>Sample code:
    *

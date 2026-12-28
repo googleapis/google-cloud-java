@@ -1495,8 +1495,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Finds potentially sensitive info in content. This method has limits on input size, processing
-   * time, and output size.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code inspectContent(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DlpServiceSettings}.
+   *
+   * <p>Finds potentially sensitive info in content. This method has limits on input size,
+   * processing time, and output size.
    *
    * <p>When no InfoTypes or CustomInfoTypes are specified in this request, the system will
    * automatically choose what detectors to run. By default this may be all types, but may change
@@ -1582,7 +1588,13 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Redacts potentially sensitive info from an image. This method has limits on input size,
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code redactImage(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DlpServiceSettings}.
+   *
+   * <p>Redacts potentially sensitive info from an image. This method has limits on input size,
    * processing time, and output size. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/redacting-sensitive-data-images to
    * learn more.
@@ -1668,7 +1680,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * De-identifies potentially sensitive info from a ContentItem. This method has limits on input
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deidentifyContent(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>De-identifies potentially sensitive info from a ContentItem. This method has limits on input
    * size and output size. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/deidentify-sensitive-data to learn
    * more.
@@ -1746,7 +1765,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Re-identifies content that has been de-identified. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code reidentifyContent(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Re-identifies content that has been de-identified. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/pseudonymization#re-identification_in_free_text_code_example
    * to learn more.
    *
@@ -1844,7 +1870,13 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of the sensitive information types that the DLP API supports. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listInfoTypes(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DlpServiceSettings}.
+   *
+   * <p>Returns a list of the sensitive information types that the DLP API supports. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/infotypes-reference to learn more.
    *
    * <p>Sample code:
@@ -2134,7 +2166,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an InspectTemplate for reusing frequently used configuration for inspecting content,
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createInspectTemplate(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Creates an InspectTemplate for reusing frequently used configuration for inspecting content,
    * images, and storage. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-templates to learn more.
    *
@@ -2287,7 +2326,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the InspectTemplate. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateInspectTemplate(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Updates the InspectTemplate. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-templates to learn more.
    *
    * <p>Sample code:
@@ -2421,7 +2467,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an InspectTemplate. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getInspectTemplate(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Gets an InspectTemplate. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-templates to learn more.
    *
    * <p>Sample code:
@@ -2738,7 +2791,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists InspectTemplates. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listInspectTemplates(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Lists InspectTemplates. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-templates to learn more.
    *
    * <p>Sample code:
@@ -2880,7 +2940,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an InspectTemplate. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteInspectTemplate(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Deletes an InspectTemplate. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-templates to learn more.
    *
    * <p>Sample code:
@@ -3182,7 +3249,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a DeidentifyTemplate for reusing frequently used configuration for de-identifying
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createDeidentifyTemplate(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Creates a DeidentifyTemplate for reusing frequently used configuration for de-identifying
    * content, images, and storage. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-templates-deid to learn
    * more.
@@ -3342,7 +3416,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the DeidentifyTemplate. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateDeidentifyTemplate(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Updates the DeidentifyTemplate. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-templates-deid to learn
    * more.
    *
@@ -3480,7 +3561,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a DeidentifyTemplate. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDeidentifyTemplate(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Gets a DeidentifyTemplate. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-templates-deid to learn
    * more.
    *
@@ -3811,7 +3899,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists DeidentifyTemplates. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDeidentifyTemplates(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Lists DeidentifyTemplates. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-templates-deid to learn
    * more.
    *
@@ -3957,7 +4052,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a DeidentifyTemplate. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteDeidentifyTemplate(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Deletes a DeidentifyTemplate. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-templates-deid to learn
    * more.
    *
@@ -4148,8 +4250,15 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a job trigger to run DLP actions such as scanning storage for sensitive information on
-   * a set schedule. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createJobTrigger(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Creates a job trigger to run DLP actions such as scanning storage for sensitive information
+   * on a set schedule. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-job-triggers to learn
    * more.
    *
@@ -4293,7 +4402,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a job trigger. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateJobTrigger(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Updates a job trigger. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-job-triggers to learn
    * more.
    *
@@ -4422,7 +4538,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Inspect hybrid content and store findings to a trigger. The inspection will be processed
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code hybridInspectJobTrigger(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Inspect hybrid content and store findings to a trigger. The inspection will be processed
    * asynchronously. To review the findings monitor the jobs within the trigger.
    *
    * <p>Sample code:
@@ -4546,7 +4669,13 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a job trigger. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getJobTrigger(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DlpServiceSettings}.
+   *
+   * <p>Gets a job trigger. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-job-triggers to learn
    * more.
    *
@@ -4770,7 +4899,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists job triggers. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listJobTriggers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Lists job triggers. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-job-triggers to learn
    * more.
    *
@@ -4905,7 +5041,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a job trigger. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteJobTrigger(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Deletes a job trigger. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-job-triggers to learn
    * more.
    *
@@ -4965,7 +5108,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Activate a job trigger. Causes the immediate execute of a trigger instead of waiting on the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code activateJobTrigger(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Activate a job trigger. Causes the immediate execute of a trigger instead of waiting on the
    * trigger event to occur.
    *
    * <p>Sample code:
@@ -5104,7 +5254,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a config for discovery to scan and profile storage.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDiscoveryConfig(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Creates a config for discovery to scan and profile storage.
    *
    * <p>Sample code:
    *
@@ -5245,7 +5402,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a discovery configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateDiscoveryConfig(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Updates a discovery configuration.
    *
    * <p>Sample code:
    *
@@ -5368,7 +5532,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a discovery configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDiscoveryConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Gets a discovery configuration.
    *
    * <p>Sample code:
    *
@@ -5536,7 +5707,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists discovery configurations.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDiscoveryConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Lists discovery configurations.
    *
    * <p>Sample code:
    *
@@ -5667,7 +5845,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a discovery configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteDiscoveryConfig(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Deletes a discovery configuration.
    *
    * <p>Sample code:
    *
@@ -6007,7 +6192,13 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new job to inspect storage or calculate risk metrics. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDlpJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DlpServiceSettings}.
+   *
+   * <p>Creates a new job to inspect storage or calculate risk metrics. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/inspecting-storage and
    * https://docs.cloud.google.com/sensitive-data-protection/docs/compute-risk-analysis to learn
    * more.
@@ -6241,7 +6432,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists DlpJobs that match the specified filter in the request. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDlpJobs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Lists DlpJobs that match the specified filter in the request. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/inspecting-storage and
    * https://docs.cloud.google.com/sensitive-data-protection/docs/compute-risk-analysis to learn
    * more.
@@ -6376,7 +6574,13 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the latest state of a long-running DlpJob. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDlpJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DlpServiceSettings}.
+   *
+   * <p>Gets the latest state of a long-running DlpJob. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/inspecting-storage and
    * https://docs.cloud.google.com/sensitive-data-protection/docs/compute-risk-analysis to learn
    * more.
@@ -6499,8 +6703,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a long-running DlpJob. This method indicates that the client is no longer interested in
-   * the DlpJob result. The job will be canceled if possible. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteDlpJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DlpServiceSettings}.
+   *
+   * <p>Deletes a long-running DlpJob. This method indicates that the client is no longer interested
+   * in the DlpJob result. The job will be canceled if possible. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/inspecting-storage and
    * https://docs.cloud.google.com/sensitive-data-protection/docs/compute-risk-analysis to learn
    * more.
@@ -6562,7 +6772,13 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Starts asynchronous cancellation on a long-running DlpJob. The server makes a best effort to
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code cancelDlpJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DlpServiceSettings}.
+   *
+   * <p>Starts asynchronous cancellation on a long-running DlpJob. The server makes a best effort to
    * cancel the DlpJob, but success is not guaranteed. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/inspecting-storage and
    * https://docs.cloud.google.com/sensitive-data-protection/docs/compute-risk-analysis to learn
@@ -6847,7 +7063,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a pre-built stored infoType to be used for inspection. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createStoredInfoType(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Creates a pre-built stored infoType to be used for inspection. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-stored-infotypes to learn
    * more.
    *
@@ -7006,8 +7229,15 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the stored infoType by creating a new version. The existing version will continue to be
-   * used until the new version is ready. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateStoredInfoType(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Updates the stored infoType by creating a new version. The existing version will continue to
+   * be used until the new version is ready. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-stored-infotypes to learn
    * more.
    *
@@ -7144,7 +7374,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a stored infoType. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getStoredInfoType(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Gets a stored infoType. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-stored-infotypes to learn
    * more.
    *
@@ -7456,7 +7693,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists stored infoTypes. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listStoredInfoTypes(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Lists stored infoTypes. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-stored-infotypes to learn
    * more.
    *
@@ -7602,7 +7846,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a stored infoType. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteStoredInfoType(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Deletes a stored infoType. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-stored-infotypes to learn
    * more.
    *
@@ -7801,7 +8052,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists project data profiles for an organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listProjectDataProfiles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Lists project data profiles for an organization.
    *
    * <p>Sample code:
    *
@@ -8010,7 +8268,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists table data profiles for an organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTableDataProfiles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Lists table data profiles for an organization.
    *
    * <p>Sample code:
    *
@@ -8222,7 +8487,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists column data profiles for an organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listColumnDataProfiles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Lists column data profiles for an organization.
    *
    * <p>Sample code:
    *
@@ -8358,7 +8630,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a project data profile.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getProjectDataProfile(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Gets a project data profile.
    *
    * <p>Sample code:
    *
@@ -8561,7 +8840,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists file store data profiles for an organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFileStoreDataProfiles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Lists file store data profiles for an organization.
    *
    * <p>Sample code:
    *
@@ -8698,7 +8984,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a file store data profile.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getFileStoreDataProfile(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Gets a file store data profile.
    *
    * <p>Sample code:
    *
@@ -8825,7 +9118,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a FileStoreDataProfile. Will not prevent the profile from being regenerated if the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteFileStoreDataProfile(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Delete a FileStoreDataProfile. Will not prevent the profile from being regenerated if the
    * resource is still included in a discovery configuration.
    *
    * <p>Sample code:
@@ -8952,7 +9252,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a table data profile.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTableDataProfile(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Gets a table data profile.
    *
    * <p>Sample code:
    *
@@ -9078,7 +9385,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a column data profile.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getColumnDataProfile(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Gets a column data profile.
    *
    * <p>Sample code:
    *
@@ -9205,8 +9519,15 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a TableDataProfile. Will not prevent the profile from being regenerated if the table is
-   * still included in a discovery configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteTableDataProfile(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Delete a TableDataProfile. Will not prevent the profile from being regenerated if the table
+   * is still included in a discovery configuration.
    *
    * <p>Sample code:
    *
@@ -9331,7 +9652,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Inspect hybrid content and store findings to a job. To review the findings, inspect the job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code hybridInspectDlpJob(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Inspect hybrid content and store findings to a job. To review the findings, inspect the job.
    * Inspection will occur asynchronously.
    *
    * <p>Sample code:
@@ -9395,7 +9723,13 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Finish a running hybrid DlpJob. Triggers the finalization steps and running of any enabled
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code finishDlpJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DlpServiceSettings}.
+   *
+   * <p>Finish a running hybrid DlpJob. Triggers the finalization steps and running of any enabled
    * actions that have not yet run.
    *
    * <p>Sample code:
@@ -9560,7 +9894,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a Connection to an external data source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createConnection(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Create a Connection to an external data source.
    *
    * <p>Sample code:
    *
@@ -9678,7 +10019,13 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a Connection by name.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getConnection(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DlpServiceSettings}.
+   *
+   * <p>Get a Connection by name.
    *
    * <p>Sample code:
    *
@@ -9874,7 +10221,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Connections in a parent. Use SearchConnections to see all connections within an
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listConnections(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Lists Connections in a parent. Use SearchConnections to see all connections within an
    * organization.
    *
    * <p>Sample code:
@@ -10077,7 +10431,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Searches for Connections in a parent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchConnections(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Searches for Connections in a parent.
    *
    * <p>Sample code:
    *
@@ -10207,7 +10568,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a Connection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteConnection(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Delete a Connection.
    *
    * <p>Sample code:
    *
@@ -10328,7 +10696,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a Connection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateConnection(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Update a Connection.
    *
    * <p>Sample code:
    *
@@ -10460,7 +10835,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a ContentPolicy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createContentPolicy(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Create a ContentPolicy.
    *
    * <p>Sample code:
    *
@@ -10598,7 +10980,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a ContentPolicy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateContentPolicy(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Update a ContentPolicy.
    *
    * <p>Sample code:
    *
@@ -10714,7 +11103,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a ContentPolicy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getContentPolicy(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Get a ContentPolicy.
    *
    * <p>Sample code:
    *
@@ -10871,7 +11267,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists ContentPolicies in a parent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listContentPolicies(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Lists ContentPolicies in a parent.
    *
    * <p>Sample code:
    *
@@ -10998,7 +11401,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a ContentPolicy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteContentPolicy(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Delete a ContentPolicy.
    *
    * <p>Sample code:
    *

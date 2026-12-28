@@ -262,7 +262,13 @@ public class ServiceControllerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Checks whether an operation on a service should be allowed to proceed based on the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code check(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link ServiceControllerSettings}.
+   *
+   * <p>Checks whether an operation on a service should be allowed to proceed based on the
    * configuration of the service and related policies. It must be called before the operation is
    * executed.
    *
@@ -346,7 +352,13 @@ public class ServiceControllerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Reports operation results to Google Service Control, such as logs and metrics. It should be
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code report(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link ServiceControllerSettings}.
+   *
+   * <p>Reports operation results to Google Service Control, such as logs and metrics. It should be
    * called after an operation is completed.
    *
    * <p>If feasible, the client should aggregate reporting data for up to 5 seconds to reduce API

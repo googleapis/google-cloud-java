@@ -276,8 +276,14 @@ public class BudgetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new budget. See [Quotas and limits](https://cloud.google.com/billing/quotas) for more
-   * information on the limits of the number of budgets you can create.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createBudget(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BudgetServiceSettings}.
+   *
+   * <p>Creates a new budget. See [Quotas and limits](https://cloud.google.com/billing/quotas) for
+   * more information on the limits of the number of budgets you can create.
    *
    * <p>Sample code:
    *
@@ -337,7 +343,13 @@ public class BudgetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a budget and returns the updated budget.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateBudget(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BudgetServiceSettings}.
+   *
+   * <p>Updates a budget and returns the updated budget.
    *
    * <p>WARNING: There are some fields exposed on the Google Cloud Console that aren't available on
    * this API. Budget fields that are not exposed in this API will not be changed by this method.
@@ -400,7 +412,13 @@ public class BudgetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a budget.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBudget(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BudgetServiceSettings}.
+   *
+   * <p>Returns a budget.
    *
    * <p>WARNING: There are some fields exposed on the Google Cloud Console that aren't available on
    * this API. When reading from the API, you will not see these fields in the return value, though
@@ -505,7 +523,14 @@ public class BudgetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of budgets for a billing account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBudgets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BudgetServiceSettings}.
+   *
+   * <p>Returns a list of budgets for a billing account.
    *
    * <p>WARNING: There are some fields exposed on the Google Cloud Console that aren't available on
    * this API. When reading from the API, you will not see these fields in the return value, though
@@ -576,7 +601,13 @@ public class BudgetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a budget. Returns successfully if already deleted.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteBudget(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BudgetServiceSettings}.
+   *
+   * <p>Deletes a budget. Returns successfully if already deleted.
    *
    * <p>Sample code:
    *

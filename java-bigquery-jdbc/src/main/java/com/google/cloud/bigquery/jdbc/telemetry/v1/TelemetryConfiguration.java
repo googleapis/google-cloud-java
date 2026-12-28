@@ -166,14 +166,31 @@ final class TelemetryConfiguration {
       return this;
     }
 
+    /**
+     * Resolves the enabled state with precedence: JVM system property &gt; environment variable
+     * &gt; connection property.
+     */
     Builder resolveProperties(Properties connectionProperties) {
-      // 1. Connection Properties (lowest precedence)
       if (connectionProperties != null) {
         String enableStr = connectionProperties.getProperty("EnableDiagnosticTelemetry");
         this.enabled = TelemetryPropertyUtility.convertStringToBoolean(enableStr, this.enabled);
       }
+      return applyGlobalOverrides();
+    }
 
-      // 2. Environment Variables (overrides connection properties)
+    /**
+     * Resolves the enabled state with precedence: JVM system property &gt; environment variable
+     * &gt; explicit connection setting.
+     */
+    Builder resolveEnabled(Boolean explicitEnabled) {
+      if (explicitEnabled != null) {
+        this.enabled = explicitEnabled;
+      }
+      return applyGlobalOverrides();
+    }
+
+    private Builder applyGlobalOverrides() {
+      // Environment variable overrides connection-level settings.
       try {
         String envEnabled = System.getenv("BIGQUERY_JDBC_TELEMETRY_ENABLED");
         this.enabled = TelemetryPropertyUtility.convertStringToBoolean(envEnabled, enabled);
@@ -181,7 +198,7 @@ final class TelemetryConfiguration {
         // Ignore and proceed
       }
 
-      // 3. JVM System Properties (highest precedence)
+      // JVM system property takes highest precedence over both connection and environment settings.
       try {
         String sysEnabled = System.getProperty("BIGQUERY_JDBC_TELEMETRY_ENABLED");
         this.enabled = TelemetryPropertyUtility.convertStringToBoolean(sysEnabled, enabled);

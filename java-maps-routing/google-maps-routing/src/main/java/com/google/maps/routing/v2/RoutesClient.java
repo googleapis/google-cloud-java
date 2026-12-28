@@ -315,7 +315,13 @@ public class RoutesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the primary route along with optional alternate routes, given a set of terminal and
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code computeRoutes(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RoutesSettings}.
+   *
+   * <p>Returns the primary route along with optional alternate routes, given a set of terminal and
    * intermediate waypoints.
    *
    * <p>&#42;&#42;NOTE:&#42;&#42; This method requires that you specify a response field mask in the

@@ -360,6 +360,16 @@ public class DataStoreServiceClient implements BackgroundResource {
    * serve these documents for Search, or Recommendation use case, an
    * [Engine][google.cloud.discoveryengine.v1alpha.Engine] needs to be created separately.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -387,7 +397,6 @@ public class DataStoreServiceClient implements BackgroundResource {
    *     name.
    *     <p>This field must conform to [RFC-1034](https://tools.ietf.org/html/rfc1034) standard with
    *     a length limit of 63 characters. Otherwise, an INVALID_ARGUMENT error is returned.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DataStore, CreateDataStoreMetadata> createDataStoreAsync(
       @Nullable CollectionName parent, DataStore dataStore, String dataStoreId) {
@@ -407,6 +416,16 @@ public class DataStoreServiceClient implements BackgroundResource {
    * <p>DataStore is for storing [Documents][google.cloud.discoveryengine.v1alpha.Document]. To
    * serve these documents for Search, or Recommendation use case, an
    * [Engine][google.cloud.discoveryengine.v1alpha.Engine] needs to be created separately.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -435,7 +454,6 @@ public class DataStoreServiceClient implements BackgroundResource {
    *     name.
    *     <p>This field must conform to [RFC-1034](https://tools.ietf.org/html/rfc1034) standard with
    *     a length limit of 63 characters. Otherwise, an INVALID_ARGUMENT error is returned.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DataStore, CreateDataStoreMetadata> createDataStoreAsync(
       String parent, DataStore dataStore, String dataStoreId) {
@@ -455,6 +473,16 @@ public class DataStoreServiceClient implements BackgroundResource {
    * <p>DataStore is for storing [Documents][google.cloud.discoveryengine.v1alpha.Document]. To
    * serve these documents for Search, or Recommendation use case, an
    * [Engine][google.cloud.discoveryengine.v1alpha.Engine] needs to be created separately.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -478,7 +506,6 @@ public class DataStoreServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DataStore, CreateDataStoreMetadata> createDataStoreAsync(
       CreateDataStoreRequest request) {
@@ -487,7 +514,16 @@ public class DataStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [DataStore][google.cloud.discoveryengine.v1alpha.DataStore].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createDataStoreAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataStoreServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a [DataStore][google.cloud.discoveryengine.v1alpha.DataStore].
    *
    * <p>DataStore is for storing [Documents][google.cloud.discoveryengine.v1alpha.Document]. To
    * serve these documents for Search, or Recommendation use case, an
@@ -524,7 +560,15 @@ public class DataStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [DataStore][google.cloud.discoveryengine.v1alpha.DataStore].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createDataStoreAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataStoreServiceSettings}.
+   *
+   * <p>Creates a [DataStore][google.cloud.discoveryengine.v1alpha.DataStore].
    *
    * <p>DataStore is for storing [Documents][google.cloud.discoveryengine.v1alpha.Document]. To
    * serve these documents for Search, or Recommendation use case, an
@@ -661,7 +705,13 @@ public class DataStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a [DataStore][google.cloud.discoveryengine.v1alpha.DataStore].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDataStore(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataStoreServiceSettings}.
+   *
+   * <p>Gets a [DataStore][google.cloud.discoveryengine.v1alpha.DataStore].
    *
    * <p>Sample code:
    *
@@ -830,8 +880,15 @@ public class DataStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the [DataStore][google.cloud.discoveryengine.v1alpha.DataStore]s associated with the
-   * project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDataStores(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataStoreServiceSettings}.
+   *
+   * <p>Lists all the [DataStore][google.cloud.discoveryengine.v1alpha.DataStore]s associated with
+   * the project.
    *
    * <p>Sample code:
    *
@@ -874,6 +931,16 @@ public class DataStoreServiceClient implements BackgroundResource {
   /**
    * Deletes a [DataStore][google.cloud.discoveryengine.v1alpha.DataStore].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -897,7 +964,6 @@ public class DataStoreServiceClient implements BackgroundResource {
    *     it exists, a PERMISSION_DENIED error is returned.
    *     <p>If the [DataStore][google.cloud.discoveryengine.v1alpha.DataStore] to delete does not
    *     exist, a NOT_FOUND error is returned.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteDataStoreMetadata> deleteDataStoreAsync(
       @Nullable DataStoreName name) {
@@ -909,6 +975,16 @@ public class DataStoreServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes a [DataStore][google.cloud.discoveryengine.v1alpha.DataStore].
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -934,7 +1010,6 @@ public class DataStoreServiceClient implements BackgroundResource {
    *     it exists, a PERMISSION_DENIED error is returned.
    *     <p>If the [DataStore][google.cloud.discoveryengine.v1alpha.DataStore] to delete does not
    *     exist, a NOT_FOUND error is returned.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteDataStoreMetadata> deleteDataStoreAsync(String name) {
     DeleteDataStoreRequest request = DeleteDataStoreRequest.newBuilder().setName(name).build();
@@ -944,6 +1019,16 @@ public class DataStoreServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes a [DataStore][google.cloud.discoveryengine.v1alpha.DataStore].
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -966,7 +1051,6 @@ public class DataStoreServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteDataStoreMetadata> deleteDataStoreAsync(
       DeleteDataStoreRequest request) {
@@ -975,7 +1059,16 @@ public class DataStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a [DataStore][google.cloud.discoveryengine.v1alpha.DataStore].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteDataStoreAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataStoreServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a [DataStore][google.cloud.discoveryengine.v1alpha.DataStore].
    *
    * <p>Sample code:
    *
@@ -1007,7 +1100,15 @@ public class DataStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a [DataStore][google.cloud.discoveryengine.v1alpha.DataStore].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteDataStoreAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataStoreServiceSettings}.
+   *
+   * <p>Deletes a [DataStore][google.cloud.discoveryengine.v1alpha.DataStore].
    *
    * <p>Sample code:
    *
@@ -1107,7 +1208,13 @@ public class DataStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a [DataStore][google.cloud.discoveryengine.v1alpha.DataStore]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateDataStore(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataStoreServiceSettings}.
+   *
+   * <p>Updates a [DataStore][google.cloud.discoveryengine.v1alpha.DataStore]
    *
    * <p>Sample code:
    *
@@ -1236,7 +1343,14 @@ public class DataStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getDocumentProcessingConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataStoreServiceSettings}.
+   *
+   * <p>Gets a
    * [DocumentProcessingConfig][google.cloud.discoveryengine.v1alpha.DocumentProcessingConfig].
    *
    * <p>Sample code:
@@ -1362,7 +1476,14 @@ public class DataStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateDocumentProcessingConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataStoreServiceSettings}.
+   *
+   * <p>Updates the
    * [DocumentProcessingConfig][google.cloud.discoveryengine.v1alpha.DocumentProcessingConfig].
    * [DocumentProcessingConfig][google.cloud.discoveryengine.v1alpha.DocumentProcessingConfig] is a
    * singleon resource of [DataStore][google.cloud.discoveryengine.v1alpha.DataStore]. It's empty

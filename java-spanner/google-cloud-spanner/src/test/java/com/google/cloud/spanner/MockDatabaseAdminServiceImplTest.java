@@ -16,6 +16,7 @@
 
 package com.google.cloud.spanner;
 
+import static com.google.cloud.spanner.OperationCallSettingsTestHelper.createFixedDelayPollAlgorithm;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.truth.Truth.assertThat;
 
@@ -24,9 +25,9 @@ import com.google.api.gax.grpc.testing.LocalChannelProvider;
 import com.google.api.gax.grpc.testing.MockServiceHelper;
 import com.google.api.gax.longrunning.OperationFuture;
 import com.google.api.gax.longrunning.OperationTimedPollAlgorithm;
-import com.google.api.gax.retrying.RetrySettings;
 import com.google.api.gax.rpc.ApiException;
 import com.google.api.gax.rpc.CancelledException;
+import com.google.api.gax.rpc.OperationCallSettings;
 import com.google.api.gax.rpc.StatusCode;
 import com.google.api.gax.rpc.StatusCode.Code;
 import com.google.cloud.spanner.OperationFutureUtil.FakeStatusCode;
@@ -145,48 +146,15 @@ public class MockDatabaseAdminServiceImplTest {
         DatabaseAdminSettings.newBuilder()
             .setTransportChannelProvider(channelProvider)
             .setCredentialsProvider(NoCredentialsProvider.create());
-    settingsBuilder
-        .createBackupOperationSettings()
-        .setPollingAlgorithm(
-            OperationTimedPollAlgorithm.create(
-                RetrySettings.newBuilder()
-                    .setInitialRpcTimeoutDuration(Duration.ofMillis(20L))
-                    .setInitialRetryDelayDuration(Duration.ofMillis(10L))
-                    .setMaxRetryDelayDuration(Duration.ofMillis(150L))
-                    .setMaxRpcTimeoutDuration(Duration.ofMillis(150L))
-                    .setMaxAttempts(10)
-                    .setTotalTimeoutDuration(Duration.ofMillis(5000L))
-                    .setRetryDelayMultiplier(1.3)
-                    .setRpcTimeoutMultiplier(1.3)
-                    .build()));
-    settingsBuilder
-        .createDatabaseOperationSettings()
-        .setPollingAlgorithm(
-            OperationTimedPollAlgorithm.create(
-                RetrySettings.newBuilder()
-                    .setInitialRpcTimeoutDuration(Duration.ofMillis(20L))
-                    .setInitialRetryDelayDuration(Duration.ofMillis(10L))
-                    .setMaxRetryDelayDuration(Duration.ofMillis(150L))
-                    .setMaxRpcTimeoutDuration(Duration.ofMillis(150L))
-                    .setMaxAttempts(10)
-                    .setTotalTimeoutDuration(Duration.ofMillis(5000L))
-                    .setRetryDelayMultiplier(1.3)
-                    .setRpcTimeoutMultiplier(1.3)
-                    .build()));
-    settingsBuilder
-        .restoreDatabaseOperationSettings()
-        .setPollingAlgorithm(
-            OperationTimedPollAlgorithm.create(
-                RetrySettings.newBuilder()
-                    .setInitialRpcTimeoutDuration(Duration.ofMillis(20L))
-                    .setInitialRetryDelayDuration(Duration.ofMillis(10L))
-                    .setMaxRetryDelayDuration(Duration.ofMillis(150L))
-                    .setMaxRpcTimeoutDuration(Duration.ofMillis(150L))
-                    .setMaxAttempts(10)
-                    .setTotalTimeoutDuration(Duration.ofMillis(5000L))
-                    .setRetryDelayMultiplier(1.3)
-                    .setRpcTimeoutMultiplier(1.3)
-                    .build()));
+    OperationTimedPollAlgorithm pollingAlgorithm =
+        createFixedDelayPollAlgorithm(Duration.ofMillis(1L));
+    for (OperationCallSettings.Builder<?, ?, ?> operationSettings :
+        Arrays.asList(
+            settingsBuilder.createBackupOperationSettings(),
+            settingsBuilder.createDatabaseOperationSettings(),
+            settingsBuilder.restoreDatabaseOperationSettings())) {
+      operationSettings.setPollingAlgorithm(pollingAlgorithm);
+    }
     client = DatabaseAdminClient.create(settingsBuilder.build());
   }
 

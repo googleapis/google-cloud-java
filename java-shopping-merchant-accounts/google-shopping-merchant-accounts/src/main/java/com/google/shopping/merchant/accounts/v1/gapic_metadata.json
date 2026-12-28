@@ -257,6 +257,30 @@
         }
       }
     },
+    "LoyaltyProgramService": {
+      "clients": {
+        "grpc": {
+          "libraryClient": "LoyaltyProgramServiceClient",
+          "rpcs": {
+            "CreateLoyaltyProgram": {
+              "methods": ["createLoyaltyProgram", "createLoyaltyProgram", "createLoyaltyProgram", "createLoyaltyProgramCallable"]
+            },
+            "DeleteLoyaltyProgram": {
+              "methods": ["deleteLoyaltyProgram", "deleteLoyaltyProgram", "deleteLoyaltyProgram", "deleteLoyaltyProgramCallable"]
+            },
+            "GetLoyaltyProgram": {
+              "methods": ["getLoyaltyProgram", "getLoyaltyProgram", "getLoyaltyProgram", "getLoyaltyProgramCallable"]
+            },
+            "ListLoyaltyPrograms": {
+              "methods": ["listLoyaltyPrograms", "listLoyaltyPrograms", "listLoyaltyPrograms", "listLoyaltyProgramsPagedCallable", "listLoyaltyProgramsCallable"]
+            },
+            "UpdateLoyaltyProgram": {
+              "methods": ["updateLoyaltyProgram", "updateLoyaltyProgram", "updateLoyaltyProgramCallable"]
+            }
+          }
+        }
+      }
+    },
     "OmnichannelSettingsService": {
       "clients": {
         "grpc": {

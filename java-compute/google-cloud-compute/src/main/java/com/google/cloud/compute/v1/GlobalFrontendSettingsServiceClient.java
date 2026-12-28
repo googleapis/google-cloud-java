@@ -257,7 +257,13 @@ public class GlobalFrontendSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the Global Frontend Billing Bundle Settings for a project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link GlobalFrontendSettingsServiceSettings}.
+   *
+   * <p>Gets the Global Frontend Billing Bundle Settings for a project.
    *
    * <p>Sample code:
    *
@@ -355,7 +361,13 @@ public class GlobalFrontendSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the Global Frontend Billing Bundle Settings for a project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code patch(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link GlobalFrontendSettingsServiceSettings}.
+   *
+   * <p>Updates the Global Frontend Billing Bundle Settings for a project.
    *
    * <p>Sample code:
    *

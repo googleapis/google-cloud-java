@@ -461,7 +461,13 @@ public class ControlServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Control.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createControl(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ControlServiceSettings}.
+   *
+   * <p>Creates a Control.
    *
    * <p>By default 1000 controls are allowed for a data store. A request can be submitted to adjust
    * this limit. If the [Control][google.cloud.discoveryengine.v1.Control] to create already exists,
@@ -597,7 +603,13 @@ public class ControlServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a Control.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteControl(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ControlServiceSettings}.
+   *
+   * <p>Deletes a Control.
    *
    * <p>If the [Control][google.cloud.discoveryengine.v1.Control] to delete does not exist, a
    * NOT_FOUND error is returned.
@@ -703,7 +715,13 @@ public class ControlServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a Control.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateControl(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ControlServiceSettings}.
+   *
+   * <p>Updates a Control.
    *
    * <p>[Control][google.cloud.discoveryengine.v1.Control] action type cannot be changed. If the
    * [Control][google.cloud.discoveryengine.v1.Control] to update does not exist, a NOT_FOUND error
@@ -826,7 +844,13 @@ public class ControlServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a Control.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getControl(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ControlServiceSettings}.
+   *
+   * <p>Gets a Control.
    *
    * <p>Sample code:
    *
@@ -1031,7 +1055,14 @@ public class ControlServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all Controls by their parent [DataStore][google.cloud.discoveryengine.v1.DataStore].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listControls(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ControlServiceSettings}.
+   *
+   * <p>Lists all Controls by their parent [DataStore][google.cloud.discoveryengine.v1.DataStore].
    *
    * <p>Sample code:
    *

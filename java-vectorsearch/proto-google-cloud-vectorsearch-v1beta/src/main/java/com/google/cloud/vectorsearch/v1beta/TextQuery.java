@@ -90,7 +90,7 @@ public final class TextQuery extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Defaults to `STANDARD`.
+     * Defaults to `TEXT`.
      * </pre>
      *
      * <code>MATCH_TYPE_UNSPECIFIED = 0;</code>
@@ -135,7 +135,7 @@ public final class TextQuery extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Defaults to `STANDARD`.
+     * Defaults to `TEXT`.
      * </pre>
      *
      * <code>MATCH_TYPE_UNSPECIFIED = 0;</code>
@@ -379,7 +379,7 @@ public final class TextQuery extends com.google.protobuf.GeneratedMessage
    *
    * <pre>
    * Optional. The matching strategy to apply for this query. If unset, defaults
-   * to `STANDARD`.
+   * to `TEXT`.
    * </pre>
    *
    * <code>
@@ -398,7 +398,7 @@ public final class TextQuery extends com.google.protobuf.GeneratedMessage
    *
    * <pre>
    * Optional. The matching strategy to apply for this query. If unset, defaults
-   * to `STANDARD`.
+   * to `TEXT`.
    * </pre>
    *
    * <code>
@@ -1198,7 +1198,7 @@ public final class TextQuery extends com.google.protobuf.GeneratedMessage
      *
      * <pre>
      * Optional. The matching strategy to apply for this query. If unset, defaults
-     * to `STANDARD`.
+     * to `TEXT`.
      * </pre>
      *
      * <code>
@@ -1217,7 +1217,7 @@ public final class TextQuery extends com.google.protobuf.GeneratedMessage
      *
      * <pre>
      * Optional. The matching strategy to apply for this query. If unset, defaults
-     * to `STANDARD`.
+     * to `TEXT`.
      * </pre>
      *
      * <code>
@@ -1239,7 +1239,7 @@ public final class TextQuery extends com.google.protobuf.GeneratedMessage
      *
      * <pre>
      * Optional. The matching strategy to apply for this query. If unset, defaults
-     * to `STANDARD`.
+     * to `TEXT`.
      * </pre>
      *
      * <code>
@@ -1262,7 +1262,7 @@ public final class TextQuery extends com.google.protobuf.GeneratedMessage
      *
      * <pre>
      * Optional. The matching strategy to apply for this query. If unset, defaults
-     * to `STANDARD`.
+     * to `TEXT`.
      * </pre>
      *
      * <code>
@@ -1287,7 +1287,7 @@ public final class TextQuery extends com.google.protobuf.GeneratedMessage
      *
      * <pre>
      * Optional. The matching strategy to apply for this query. If unset, defaults
-     * to `STANDARD`.
+     * to `TEXT`.
      * </pre>
      *
      * <code>

@@ -25,6 +25,11 @@ package com.google.shopping.merchant.accounts.v1;
  *
  * <pre>
  * Collection of information related to a Local Feed Partnership (LFP) provider.
+ *
+ * For more information, see [Manage Local Feeds Partnership (LFP)
+ * providers](https://developers.google.com/merchant/api/guides/accounts/manage-lfp-providers)
+ * and [Manage local feeds
+ * partnership](https://developers.google.com/merchant/api/guides/local-feeds-partnership/overview).
  * </pre>
  *
  * Protobuf type {@code google.shopping.merchant.accounts.v1.LfpProvider}
@@ -418,6 +423,11 @@ public final class LfpProvider extends com.google.protobuf.GeneratedMessage
    *
    * <pre>
    * Collection of information related to a Local Feed Partnership (LFP) provider.
+   *
+   * For more information, see [Manage Local Feeds Partnership (LFP)
+   * providers](https://developers.google.com/merchant/api/guides/accounts/manage-lfp-providers)
+   * and [Manage local feeds
+   * partnership](https://developers.google.com/merchant/api/guides/local-feeds-partnership/overview).
    * </pre>
    *
    * Protobuf type {@code google.shopping.merchant.accounts.v1.LfpProvider}

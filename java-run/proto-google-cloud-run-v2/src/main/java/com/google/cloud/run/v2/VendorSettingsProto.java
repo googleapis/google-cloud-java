@@ -69,6 +69,10 @@ public final class VendorSettingsProto extends com.google.protobuf.GeneratedFile
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_run_v2_ServiceScaling_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_run_v2_CpuScaling_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_run_v2_CpuScaling_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_run_v2_WorkerPoolScaling_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_run_v2_WorkerPoolScaling_fieldAccessorTable;
@@ -147,10 +151,26 @@ public final class VendorSettingsProto extends com.google.protobuf.GeneratedFile
           + "\030SCALING_MODE_UNSPECIFIED\020\000\022\r\n"
           + "\tAUTOMATIC\020\001\022\n\n"
           + "\006MANUAL\020\002B\030\n"
-          + "\026_manual_instance_count\"W\n"
-          + "\021WorkerPoolScaling\022(\n"
-          + "\025manual_instance_count\030\006 \001(\005B\004\342A\001\001H\000\210\001\001B\030\n"
-          + "\026_manual_instance_count\")\n"
+          + "\026_manual_instance_count\"D\n\n"
+          + "CpuScaling\022\"\n"
+          + "\017cpu_utilization\030\001 \001(\002B\004\342A\001\001H\000\210\001\001B\022\n"
+          + "\020_cpu_utilization\"\274\003\n"
+          + "\021WorkerPoolScaling\022%\n"
+          + "\022min_instance_count\030\001 \001(\005B\004\342A\001\001H\000\210\001\001\022%\n"
+          + "\022max_instance_count\030\002 \001(\005B\004\342A\001\001H\001\210\001\001\022N\n"
+          + "\014scaling_mode\030\005 \001("
+          + "\01622.google.cloud.run.v2.WorkerPoolScaling.ScalingModeB\004\342A\001\001\022(\n"
+          + "\025manual_instance_count\030\006 \001(\005B\004\342A\001\001H\002\210\001\001\022?\n"
+          + "\013cpu_scaling\030\010 \001"
+          + "(\0132\037.google.cloud.run.v2.CpuScalingB\004\342A\001\001H\003\210\001\001\"F\n"
+          + "\013ScalingMode\022\034\n"
+          + "\030SCALING_MODE_UNSPECIFIED\020\000\022\r\n"
+          + "\tAUTOMATIC\020\001\022\n\n"
+          + "\006MANUAL\020\002B\025\n"
+          + "\023_min_instance_countB\025\n"
+          + "\023_max_instance_countB\030\n"
+          + "\026_manual_instance_countB\016\n"
+          + "\014_cpu_scaling\")\n"
           + "\014NodeSelector\022\031\n"
           + "\013accelerator\030\001 \001(\tB\004\342A\001\002\"\336\003\n"
           + "\013BuildConfig\0226\n"
@@ -163,8 +183,8 @@ public final class VendorSettingsProto extends com.google.protobuf.GeneratedFile
           + "\030enable_automatic_updates\030\006 \001(\010B\004\342A\001\001\022G\n"
           + "\013worker_pool\030\007 \001(\tB2\342A\001\001\372A+\n"
           + ")cloudbuild.googleapis.com/BuildWorkerPool\022_\n"
-          + "\025environment_variables\030\010 \003(\0132:.google.cloud."
-          + "run.v2.BuildConfig.EnvironmentVariablesEntryB\004\342A\001\001\022\035\n"
+          + "\025environment_variables\030\010 \003(\0132:.google.cloud.run.v2.Build"
+          + "Config.EnvironmentVariablesEntryB\004\342A\001\001\022\035\n"
           + "\017service_account\030\t \001(\tB\004\342A\001\001\032;\n"
           + "\031EnvironmentVariablesEntry\022\013\n"
           + "\003key\030\001 \001(\t\022\r\n"
@@ -202,14 +222,14 @@ public final class VendorSettingsProto extends com.google.protobuf.GeneratedFile
           + "\033FUNCTIONAL_TYPE_UNSPECIFIED\020\000\022\031\n"
           + "\025FUNCTIONAL_TYPE_AGENT\020\001\022\036\n"
           + "\032FUNCTIONAL_TYPE_MCP_SERVER\020\002B\374\002\n"
-          + "\027com.google.cloud.run.v2B\023V"
-          + "endorSettingsProtoP\001Z)cloud.google.com/go/run/apiv2/runpb;runpb\352Ac\n"
-          + ")binaryauthorization.googleapis.com/Policy\022\031projects/"
-          + "{project}/policy\022\033locations/{location}/policy\352A\\\n"
-          + "#networkservices.googleapis.com"
-          + "/Mesh\0225projects/{project}/locations/{location}/meshes/{mesh}\352AY\n"
-          + "\037cloudbuild.googleapis.com/Build\0226projects/{project}/loc"
-          + "ations/{location}/builds/{build}b\006proto3"
+          + "\027com.google.cloud.run.v2B\023VendorSetting"
+          + "sProtoP\001Z)cloud.google.com/go/run/apiv2/runpb;runpb\352Ac\n"
+          + ")binaryauthorization.goog"
+          + "leapis.com/Policy\022\031projects/{project}/policy\022\033locations/{location}/policy\352A\\\n"
+          + "#networkservices.googleapis.com/Mesh\0225proje"
+          + "cts/{project}/locations/{location}/meshes/{mesh}\352AY\n"
+          + "\037cloudbuild.googleapis.com/Build\0226projects/{project}/locations/{loca"
+          + "tion}/builds/{build}b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -272,22 +292,33 @@ public final class VendorSettingsProto extends com.google.protobuf.GeneratedFile
             new java.lang.String[] {
               "MinInstanceCount", "ScalingMode", "MaxInstanceCount", "ManualInstanceCount",
             });
+    internal_static_google_cloud_run_v2_CpuScaling_descriptor = getDescriptor().getMessageType(6);
+    internal_static_google_cloud_run_v2_CpuScaling_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_run_v2_CpuScaling_descriptor,
+            new java.lang.String[] {
+              "CpuUtilization",
+            });
     internal_static_google_cloud_run_v2_WorkerPoolScaling_descriptor =
-        getDescriptor().getMessageType(6);
+        getDescriptor().getMessageType(7);
     internal_static_google_cloud_run_v2_WorkerPoolScaling_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_run_v2_WorkerPoolScaling_descriptor,
             new java.lang.String[] {
+              "MinInstanceCount",
+              "MaxInstanceCount",
+              "ScalingMode",
               "ManualInstanceCount",
+              "CpuScaling",
             });
-    internal_static_google_cloud_run_v2_NodeSelector_descriptor = getDescriptor().getMessageType(7);
+    internal_static_google_cloud_run_v2_NodeSelector_descriptor = getDescriptor().getMessageType(8);
     internal_static_google_cloud_run_v2_NodeSelector_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_run_v2_NodeSelector_descriptor,
             new java.lang.String[] {
               "Accelerator",
             });
-    internal_static_google_cloud_run_v2_BuildConfig_descriptor = getDescriptor().getMessageType(8);
+    internal_static_google_cloud_run_v2_BuildConfig_descriptor = getDescriptor().getMessageType(9);
     internal_static_google_cloud_run_v2_BuildConfig_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_run_v2_BuildConfig_descriptor,
@@ -311,7 +342,7 @@ public final class VendorSettingsProto extends com.google.protobuf.GeneratedFile
               "Key", "Value",
             });
     internal_static_google_cloud_run_v2_WorkloadIdentityConfig_descriptor =
-        getDescriptor().getMessageType(9);
+        getDescriptor().getMessageType(10);
     internal_static_google_cloud_run_v2_WorkloadIdentityConfig_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_run_v2_WorkloadIdentityConfig_descriptor,

@@ -18,9 +18,7 @@ package com.google.cloud.spanner;
 
 import static com.google.common.base.Preconditions.checkState;
 
-import com.google.cloud.grpc.GcpManagedChannel.ChannelAffinityRef;
 import com.google.cloud.spanner.spi.v1.SpannerRpc;
-import com.google.cloud.spanner.spi.v1.SpannerRpc.Option;
 import com.google.spanner.v1.TransactionOptions;
 import com.google.spanner.v1.TransactionSelector;
 import java.util.Map;
@@ -62,7 +60,7 @@ class SingleReadContext extends AbstractReadContext {
   @GuardedBy("lock")
   private boolean used;
 
-  private Map<SpannerRpc.Option, ?> channelHint;
+  private final Map<SpannerRpc.Option, ?> channelHint;
 
   SingleReadContext(Builder builder) {
     super(builder);
@@ -106,16 +104,5 @@ class SingleReadContext extends AbstractReadContext {
   @Override
   Map<SpannerRpc.Option, ?> getTransactionChannelHint() {
     return channelHint;
-  }
-
-  @Override
-  boolean prepareRetryOnDifferentGrpcChannel() {
-    ChannelAffinityRef channelAffinityRef =
-        Option.CHANNEL_ID_AFFINITY.getChannelAffinityRef(channelHint);
-    if (session.getIsMultiplexed() && channelAffinityRef != null) {
-      channelAffinityRef.useDifferentChannelOnNextCall();
-      return true;
-    }
-    return super.prepareRetryOnDifferentGrpcChannel();
   }
 }

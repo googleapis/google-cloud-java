@@ -651,7 +651,14 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a device registry that contains devices.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDeviceRegistry(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeviceManagerSettings}.
+   *
+   * <p>Creates a device registry that contains devices.
    *
    * <p>Sample code:
    *
@@ -766,7 +773,14 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a device registry configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDeviceRegistry(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeviceManagerSettings}.
+   *
+   * <p>Gets a device registry configuration.
    *
    * <p>Sample code:
    *
@@ -862,7 +876,14 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a device registry configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateDeviceRegistry(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeviceManagerSettings}.
+   *
+   * <p>Updates a device registry configuration.
    *
    * <p>Sample code:
    *
@@ -978,7 +999,14 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a device registry configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteDeviceRegistry(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeviceManagerSettings}.
+   *
+   * <p>Deletes a device registry configuration.
    *
    * <p>Sample code:
    *
@@ -1136,7 +1164,14 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists device registries.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDeviceRegistries(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeviceManagerSettings}.
+   *
+   * <p>Lists device registries.
    *
    * <p>Sample code:
    *
@@ -1270,7 +1305,13 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a device in a device registry.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDevice(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DeviceManagerSettings}.
+   *
+   * <p>Creates a device in a device registry.
    *
    * <p>Sample code:
    *
@@ -1385,7 +1426,13 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details about a device.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDevice(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DeviceManagerSettings}.
+   *
+   * <p>Gets details about a device.
    *
    * <p>Sample code:
    *
@@ -1477,7 +1524,13 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a device.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateDevice(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DeviceManagerSettings}.
+   *
+   * <p>Updates a device.
    *
    * <p>Sample code:
    *
@@ -1591,7 +1644,13 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a device.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteDevice(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DeviceManagerSettings}.
+   *
+   * <p>Deletes a device.
    *
    * <p>Sample code:
    *
@@ -1752,7 +1811,14 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List devices in a device registry.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDevices(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeviceManagerSettings}.
+   *
+   * <p>List devices in a device registry.
    *
    * <p>Sample code:
    *
@@ -1897,7 +1963,14 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Modifies the configuration for the device, which is eventually sent from the Cloud IoT Core
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * modifyCloudToDeviceConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeviceManagerSettings}.
+   *
+   * <p>Modifies the configuration for the device, which is eventually sent from the Cloud IoT Core
    * servers. Returns the modified configuration version and its metadata.
    *
    * <p>Sample code:
@@ -2028,7 +2101,14 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the last few versions of the device configuration in descending order (i.e.: newest
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * listDeviceConfigVersions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeviceManagerSettings}.
+   *
+   * <p>Lists the last few versions of the device configuration in descending order (i.e.: newest
    * first).
    *
    * <p>Sample code:
@@ -2147,7 +2227,14 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the last few versions of the device state in descending order (i.e.: newest first).
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listDeviceStates(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeviceManagerSettings}.
+   *
+   * <p>Lists the last few versions of the device state in descending order (i.e.: newest first).
    *
    * <p>Sample code:
    *
@@ -2276,7 +2363,13 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replaces any existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DeviceManagerSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replaces any existing policy.
    *
    * <p>Sample code:
    *
@@ -2395,8 +2488,14 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policy if the resource exists
-   * and does not have a policy set.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DeviceManagerSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policy if the resource
+   * exists and does not have a policy set.
    *
    * <p>Sample code:
    *
@@ -2531,7 +2630,14 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If the resource does not
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeviceManagerSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If the resource does not
    * exist, this will return an empty set of permissions, not a NOT_FOUND error.
    *
    * <p>Sample code:
@@ -2792,16 +2898,23 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sends a command to the specified device. In order for a device to be able to receive commands,
-   * it must: 1) be connected to Cloud IoT Core using the MQTT protocol, and 2) be subscribed to the
-   * group of MQTT topics specified by /devices/{device-id}/commands/#. This subscription will
-   * receive commands at the top-level topic /devices/{device-id}/commands as well as commands for
-   * subfolders, like /devices/{device-id}/commands/subfolder. Note that subscribing to specific
-   * subfolders is not supported. If the command could not be delivered to the device, this method
-   * will return an error; in particular, if the device is not subscribed, this method will return
-   * FAILED_PRECONDITION. Otherwise, this method will return OK. If the subscription is QoS 1, at
-   * least once delivery will be guaranteed; for QoS 0, no acknowledgment will be expected from the
-   * device.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code sendCommandToDevice(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeviceManagerSettings}.
+   *
+   * <p>Sends a command to the specified device. In order for a device to be able to receive
+   * commands, it must: 1) be connected to Cloud IoT Core using the MQTT protocol, and 2) be
+   * subscribed to the group of MQTT topics specified by /devices/{device-id}/commands/#. This
+   * subscription will receive commands at the top-level topic /devices/{device-id}/commands as well
+   * as commands for subfolders, like /devices/{device-id}/commands/subfolder. Note that subscribing
+   * to specific subfolders is not supported. If the command could not be delivered to the device,
+   * this method will return an error; in particular, if the device is not subscribed, this method
+   * will return FAILED_PRECONDITION. Otherwise, this method will return OK. If the subscription is
+   * QoS 1, at least once delivery will be guaranteed; for QoS 0, no acknowledgment will be expected
+   * from the device.
    *
    * <p>Sample code:
    *
@@ -2943,7 +3056,14 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Associates the device with the gateway.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code bindDeviceToGateway(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeviceManagerSettings}.
+   *
+   * <p>Associates the device with the gateway.
    *
    * <p>Sample code:
    *
@@ -3086,7 +3206,14 @@ public class DeviceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the association between the device and the gateway.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code unbindDeviceFromGateway(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeviceManagerSettings}.
+   *
+   * <p>Deletes the association between the device and the gateway.
    *
    * <p>Sample code:
    *

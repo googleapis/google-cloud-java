@@ -411,7 +411,13 @@ public class UserEventServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Writes a single user event.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code writeUserEvent(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link UserEventServiceSettings}.
+   *
+   * <p>Writes a single user event.
    *
    * <p>Sample code:
    *
@@ -576,7 +582,14 @@ public class UserEventServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Writes a single user event from the browser. This uses a GET request to due to browser
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code collectUserEvent(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UserEventServiceSettings}.
+   *
+   * <p>Writes a single user event from the browser. This uses a GET request to due to browser
    * restriction of POST-ing to a 3rd party domain.
    *
    * <p>This method is used only by the Recommendations AI JavaScript pixel. Users should not call
@@ -792,7 +805,14 @@ public class UserEventServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a list of user events within a time range, with potential filtering.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listUserEvents(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UserEventServiceSettings}.
+   *
+   * <p>Gets a list of user events within a time range, with potential filtering.
    *
    * <p>Sample code:
    *
@@ -839,6 +859,16 @@ public class UserEventServiceClient implements BackgroundResource {
    * of events specified by the filter, this operation could take hours or days to complete. To test
    * a filter, use the list command first.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -879,7 +909,6 @@ public class UserEventServiceClient implements BackgroundResource {
    * @param force Optional. The default value is false. Override this flag to true to actually
    *     perform the purge. If the field is not set to true, a sampling of events to be deleted will
    *     be returned.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PurgeUserEventsResponse, PurgeUserEventsMetadata>
       purgeUserEventsAsync(@Nullable EventStoreName parent, String filter, boolean force) {
@@ -897,6 +926,16 @@ public class UserEventServiceClient implements BackgroundResource {
    * Deletes permanently all user events specified by the filter provided. Depending on the number
    * of events specified by the filter, this operation could take hours or days to complete. To test
    * a filter, use the list command first.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -938,7 +977,6 @@ public class UserEventServiceClient implements BackgroundResource {
    * @param force Optional. The default value is false. Override this flag to true to actually
    *     perform the purge. If the field is not set to true, a sampling of events to be deleted will
    *     be returned.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PurgeUserEventsResponse, PurgeUserEventsMetadata>
       purgeUserEventsAsync(String parent, String filter, boolean force) {
@@ -956,6 +994,16 @@ public class UserEventServiceClient implements BackgroundResource {
    * Deletes permanently all user events specified by the filter provided. Depending on the number
    * of events specified by the filter, this operation could take hours or days to complete. To test
    * a filter, use the list command first.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -979,7 +1027,6 @@ public class UserEventServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PurgeUserEventsResponse, PurgeUserEventsMetadata>
       purgeUserEventsAsync(PurgeUserEventsRequest request) {
@@ -988,9 +1035,18 @@ public class UserEventServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes permanently all user events specified by the filter provided. Depending on the number
-   * of events specified by the filter, this operation could take hours or days to complete. To test
-   * a filter, use the list command first.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code purgeUserEventsAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * UserEventServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes permanently all user events specified by the filter provided. Depending on the
+   * number of events specified by the filter, this operation could take hours or days to complete.
+   * To test a filter, use the list command first.
    *
    * <p>Sample code:
    *
@@ -1024,9 +1080,17 @@ public class UserEventServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes permanently all user events specified by the filter provided. Depending on the number
-   * of events specified by the filter, this operation could take hours or days to complete. To test
-   * a filter, use the list command first.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code purgeUserEventsAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * UserEventServiceSettings}.
+   *
+   * <p>Deletes permanently all user events specified by the filter provided. Depending on the
+   * number of events specified by the filter, this operation could take hours or days to complete.
+   * To test a filter, use the list command first.
    *
    * <p>Sample code:
    *
@@ -1064,6 +1128,16 @@ public class UserEventServiceClient implements BackgroundResource {
    * <p>Operation.response is of type ImportResponse. Note that it is possible for a subset of the
    * items to be successfully inserted. Operation.metadata is of type ImportMetadata.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1094,7 +1168,6 @@ public class UserEventServiceClient implements BackgroundResource {
    *     the desired input config is catalog_inline_source.
    * @param inputConfig Required. The desired input location of the data.
    * @param errorsConfig Optional. The desired location of errors incurred during the Import.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImportUserEventsResponse, ImportMetadata> importUserEventsAsync(
       @Nullable EventStoreName parent,
@@ -1118,6 +1191,16 @@ public class UserEventServiceClient implements BackgroundResource {
    *
    * <p>Operation.response is of type ImportResponse. Note that it is possible for a subset of the
    * items to be successfully inserted. Operation.metadata is of type ImportMetadata.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1149,7 +1232,6 @@ public class UserEventServiceClient implements BackgroundResource {
    *     the desired input config is catalog_inline_source.
    * @param inputConfig Required. The desired input location of the data.
    * @param errorsConfig Optional. The desired location of errors incurred during the Import.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImportUserEventsResponse, ImportMetadata> importUserEventsAsync(
       String parent, String requestId, InputConfig inputConfig, ImportErrorsConfig errorsConfig) {
@@ -1170,6 +1252,16 @@ public class UserEventServiceClient implements BackgroundResource {
    *
    * <p>Operation.response is of type ImportResponse. Note that it is possible for a subset of the
    * items to be successfully inserted. Operation.metadata is of type ImportMetadata.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1195,7 +1287,6 @@ public class UserEventServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImportUserEventsResponse, ImportMetadata> importUserEventsAsync(
       ImportUserEventsRequest request) {
@@ -1204,8 +1295,17 @@ public class UserEventServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Bulk import of User events. Request processing might be synchronous. Events that already exist
-   * are skipped. Use this method for backfilling historical user events.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code importUserEventsAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * UserEventServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Bulk import of User events. Request processing might be synchronous. Events that already
+   * exist are skipped. Use this method for backfilling historical user events.
    *
    * <p>Operation.response is of type ImportResponse. Note that it is possible for a subset of the
    * items to be successfully inserted. Operation.metadata is of type ImportMetadata.
@@ -1242,8 +1342,16 @@ public class UserEventServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Bulk import of User events. Request processing might be synchronous. Events that already exist
-   * are skipped. Use this method for backfilling historical user events.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code importUserEventsAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * UserEventServiceSettings}.
+   *
+   * <p>Bulk import of User events. Request processing might be synchronous. Events that already
+   * exist are skipped. Use this method for backfilling historical user events.
    *
    * <p>Operation.response is of type ImportResponse. Note that it is possible for a subset of the
    * items to be successfully inserted. Operation.metadata is of type ImportMetadata.

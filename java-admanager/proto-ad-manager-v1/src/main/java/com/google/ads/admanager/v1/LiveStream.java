@@ -855,6 +855,51 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
     }
   }
 
+  public static final int SLATE_HEVC_TRANSCODE_ENABLED_FIELD_NUMBER = 60;
+  private boolean slateHevcTranscodeEnabled_ = false;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Whether HEVC transcode readiness checks are enabled for the
+   * slates of this live stream. When enabled, activating the live stream
+   * verifies that its slates are transcoded for HEVC in addition to non-HEVC
+   * formats.
+   * </pre>
+   *
+   * <code>
+   * optional bool slate_hevc_transcode_enabled = 60 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the slateHevcTranscodeEnabled field is set.
+   */
+  @java.lang.Override
+  public boolean hasSlateHevcTranscodeEnabled() {
+    return ((bitField0_ & 0x00000200) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Whether HEVC transcode readiness checks are enabled for the
+   * slates of this live stream. When enabled, activating the live stream
+   * verifies that its slates are transcoded for HEVC in addition to non-HEVC
+   * formats.
+   * </pre>
+   *
+   * <code>
+   * optional bool slate_hevc_transcode_enabled = 60 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The slateHevcTranscodeEnabled.
+   */
+  @java.lang.Override
+  public boolean getSlateHevcTranscodeEnabled() {
+    return slateHevcTranscodeEnabled_;
+  }
+
   public static final int DVR_WINDOW_DURATION_FIELD_NUMBER = 59;
   private com.google.protobuf.Duration dvrWindowDuration_;
 
@@ -875,7 +920,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasDvrWindowDuration() {
-    return ((bitField0_ & 0x00000200) != 0);
+    return ((bitField0_ & 0x00000400) != 0);
   }
 
   /**
@@ -939,7 +984,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasEnableDaiAuthenticationKeys() {
-    return ((bitField0_ & 0x00000400) != 0);
+    return ((bitField0_ & 0x00000800) != 0);
   }
 
   /**
@@ -981,7 +1026,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasAdBreakFillType() {
-    return ((bitField0_ & 0x00000800) != 0);
+    return ((bitField0_ & 0x00001000) != 0);
   }
 
   /**
@@ -1051,7 +1096,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasUnderfillAdBreakFillType() {
-    return ((bitField0_ & 0x00001000) != 0);
+    return ((bitField0_ & 0x00002000) != 0);
   }
 
   /**
@@ -1127,7 +1172,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasAdHolidayDuration() {
-    return ((bitField0_ & 0x00002000) != 0);
+    return ((bitField0_ & 0x00004000) != 0);
   }
 
   /**
@@ -1192,7 +1237,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasEnableMaxFillerDuration() {
-    return ((bitField0_ & 0x00004000) != 0);
+    return ((bitField0_ & 0x00008000) != 0);
   }
 
   /**
@@ -1234,7 +1279,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasMaxFillerDuration() {
-    return ((bitField0_ & 0x00008000) != 0);
+    return ((bitField0_ & 0x00010000) != 0);
   }
 
   /**
@@ -1301,7 +1346,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasPodServingSegmentDuration() {
-    return ((bitField0_ & 0x00010000) != 0);
+    return ((bitField0_ & 0x00020000) != 0);
   }
 
   /**
@@ -1365,7 +1410,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasEnableDurationlessAdBreaks() {
-    return ((bitField0_ & 0x00020000) != 0);
+    return ((bitField0_ & 0x00040000) != 0);
   }
 
   /**
@@ -1406,7 +1451,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasDefaultAdBreakDuration() {
-    return ((bitField0_ & 0x00040000) != 0);
+    return ((bitField0_ & 0x00080000) != 0);
   }
 
   /**
@@ -1655,7 +1700,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasAdMediaDeliveryConfig() {
-    return ((bitField0_ & 0x00080000) != 0);
+    return ((bitField0_ & 0x00100000) != 0);
   }
 
   /**
@@ -1733,7 +1778,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasPrerollSettings() {
-    return ((bitField0_ & 0x00100000) != 0);
+    return ((bitField0_ & 0x00200000) != 0);
   }
 
   /**
@@ -1795,7 +1840,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasHlsSettings() {
-    return ((bitField0_ & 0x00200000) != 0);
+    return ((bitField0_ & 0x00400000) != 0);
   }
 
   /**
@@ -1858,7 +1903,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasAllowlistedIpsEnabled() {
-    return ((bitField0_ & 0x00400000) != 0);
+    return ((bitField0_ & 0x00800000) != 0);
   }
 
   /**
@@ -1900,7 +1945,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasDynamicAdInsertionType() {
-    return ((bitField0_ & 0x00800000) != 0);
+    return ((bitField0_ & 0x01000000) != 0);
   }
 
   /**
@@ -1968,7 +2013,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasRelativePlaylistDeliveryEnabled() {
-    return ((bitField0_ & 0x01000000) != 0);
+    return ((bitField0_ & 0x02000000) != 0);
   }
 
   /**
@@ -2010,7 +2055,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasStreamingFormat() {
-    return ((bitField0_ & 0x02000000) != 0);
+    return ((bitField0_ & 0x04000000) != 0);
   }
 
   /**
@@ -2074,7 +2119,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasPrefetchEnabled() {
-    return ((bitField0_ & 0x04000000) != 0);
+    return ((bitField0_ & 0x08000000) != 0);
   }
 
   /**
@@ -2111,7 +2156,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasPrefetchSettings() {
-    return ((bitField0_ & 0x08000000) != 0);
+    return ((bitField0_ & 0x10000000) != 0);
   }
 
   /**
@@ -2172,7 +2217,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasForcedCueInEnabled() {
-    return ((bitField0_ & 0x10000000) != 0);
+    return ((bitField0_ & 0x20000000) != 0);
   }
 
   /**
@@ -2215,7 +2260,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasShortSegmentDroppingEnabled() {
-    return ((bitField0_ & 0x20000000) != 0);
+    return ((bitField0_ & 0x40000000) != 0);
   }
 
   /**
@@ -2260,7 +2305,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasCustomAssetKey() {
-    return ((bitField0_ & 0x40000000) != 0);
+    return ((bitField0_ & 0x80000000) != 0);
   }
 
   /**
@@ -2631,7 +2676,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasAdBreakMarkupTypesEnabled() {
-    return ((bitField0_ & 0x80000000) != 0);
+    return ((bitField1_ & 0x00000001) != 0);
   }
 
   /**
@@ -2672,7 +2717,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasLiveStreamConditioning() {
-    return ((bitField1_ & 0x00000001) != 0);
+    return ((bitField1_ & 0x00000002) != 0);
   }
 
   /**
@@ -2733,7 +2778,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasEarlyBreakNotificationMultiBreakSchedulingEnabled() {
-    return ((bitField1_ & 0x00000002) != 0);
+    return ((bitField1_ & 0x00000004) != 0);
   }
 
   /**
@@ -2774,7 +2819,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasAdPodTrimTolerance() {
-    return ((bitField1_ & 0x00000004) != 0);
+    return ((bitField1_ & 0x00000008) != 0);
   }
 
   /**
@@ -2838,7 +2883,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasEffectiveAssetKey() {
-    return ((bitField1_ & 0x00000008) != 0);
+    return ((bitField1_ & 0x00000010) != 0);
   }
 
   /**
@@ -2913,7 +2958,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasAuxiliaryAdSettings() {
-    return ((bitField1_ & 0x00000010) != 0);
+    return ((bitField1_ & 0x00000020) != 0);
   }
 
   /**
@@ -3006,31 +3051,31 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
     if (((bitField0_ & 0x00000100) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 12, slate_);
     }
-    if (((bitField0_ & 0x00000400) != 0)) {
+    if (((bitField0_ & 0x00000800) != 0)) {
       output.writeBool(14, enableDaiAuthenticationKeys_);
     }
-    if (((bitField0_ & 0x00000800) != 0)) {
+    if (((bitField0_ & 0x00001000) != 0)) {
       output.writeEnum(15, adBreakFillType_);
     }
-    if (((bitField0_ & 0x00001000) != 0)) {
+    if (((bitField0_ & 0x00002000) != 0)) {
       output.writeEnum(16, underfillAdBreakFillType_);
     }
-    if (((bitField0_ & 0x00002000) != 0)) {
+    if (((bitField0_ & 0x00004000) != 0)) {
       output.writeMessage(17, getAdHolidayDuration());
     }
-    if (((bitField0_ & 0x00004000) != 0)) {
+    if (((bitField0_ & 0x00008000) != 0)) {
       output.writeBool(18, enableMaxFillerDuration_);
     }
-    if (((bitField0_ & 0x00008000) != 0)) {
+    if (((bitField0_ & 0x00010000) != 0)) {
       output.writeMessage(19, getMaxFillerDuration());
     }
-    if (((bitField0_ & 0x00010000) != 0)) {
+    if (((bitField0_ & 0x00020000) != 0)) {
       output.writeMessage(20, getPodServingSegmentDuration());
     }
-    if (((bitField0_ & 0x00020000) != 0)) {
+    if (((bitField0_ & 0x00040000) != 0)) {
       output.writeBool(21, enableDurationlessAdBreaks_);
     }
-    if (((bitField0_ & 0x00040000) != 0)) {
+    if (((bitField0_ & 0x00080000) != 0)) {
       output.writeMessage(22, getDefaultAdBreakDuration());
     }
     for (int i = 0; i < daiAuthenticationKeys_.size(); i++) {
@@ -3041,40 +3086,40 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       com.google.protobuf.GeneratedMessage.writeString(
           output, 26, sourceContentConfigurations_.getRaw(i));
     }
-    if (((bitField0_ & 0x00080000) != 0)) {
+    if (((bitField0_ & 0x00100000) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 27, adMediaDeliveryConfig_);
     }
-    if (((bitField0_ & 0x00100000) != 0)) {
+    if (((bitField0_ & 0x00200000) != 0)) {
       output.writeMessage(28, getPrerollSettings());
     }
-    if (((bitField0_ & 0x00200000) != 0)) {
+    if (((bitField0_ & 0x00400000) != 0)) {
       output.writeMessage(29, getHlsSettings());
     }
-    if (((bitField0_ & 0x00400000) != 0)) {
+    if (((bitField0_ & 0x00800000) != 0)) {
       output.writeBool(30, allowlistedIpsEnabled_);
     }
-    if (((bitField0_ & 0x00800000) != 0)) {
+    if (((bitField0_ & 0x01000000) != 0)) {
       output.writeEnum(31, dynamicAdInsertionType_);
     }
-    if (((bitField0_ & 0x01000000) != 0)) {
+    if (((bitField0_ & 0x02000000) != 0)) {
       output.writeBool(33, relativePlaylistDeliveryEnabled_);
     }
-    if (((bitField0_ & 0x02000000) != 0)) {
+    if (((bitField0_ & 0x04000000) != 0)) {
       output.writeEnum(34, streamingFormat_);
     }
-    if (((bitField0_ & 0x04000000) != 0)) {
+    if (((bitField0_ & 0x08000000) != 0)) {
       output.writeBool(35, prefetchEnabled_);
     }
-    if (((bitField0_ & 0x08000000) != 0)) {
+    if (((bitField0_ & 0x10000000) != 0)) {
       output.writeMessage(36, getPrefetchSettings());
     }
-    if (((bitField0_ & 0x10000000) != 0)) {
+    if (((bitField0_ & 0x20000000) != 0)) {
       output.writeBool(37, forcedCueInEnabled_);
     }
-    if (((bitField0_ & 0x20000000) != 0)) {
+    if (((bitField0_ & 0x40000000) != 0)) {
       output.writeBool(38, shortSegmentDroppingEnabled_);
     }
-    if (((bitField0_ & 0x40000000) != 0)) {
+    if (((bitField0_ & 0x80000000) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 39, customAssetKey_);
     }
     for (int i = 0; i < daiEncodingProfiles_.size(); i++) {
@@ -3091,26 +3136,29 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
     for (int i = 0; i < adBreakMarkups_.size(); i++) {
       output.writeEnumNoTag(adBreakMarkups_.getInt(i));
     }
-    if (((bitField0_ & 0x80000000) != 0)) {
+    if (((bitField1_ & 0x00000001) != 0)) {
       output.writeBool(43, adBreakMarkupTypesEnabled_);
     }
-    if (((bitField1_ & 0x00000001) != 0)) {
+    if (((bitField1_ & 0x00000002) != 0)) {
       output.writeMessage(46, getLiveStreamConditioning());
     }
-    if (((bitField1_ & 0x00000002) != 0)) {
+    if (((bitField1_ & 0x00000004) != 0)) {
       output.writeBool(54, earlyBreakNotificationMultiBreakSchedulingEnabled_);
     }
-    if (((bitField1_ & 0x00000004) != 0)) {
+    if (((bitField1_ & 0x00000008) != 0)) {
       output.writeMessage(55, getAdPodTrimTolerance());
     }
-    if (((bitField1_ & 0x00000008) != 0)) {
+    if (((bitField1_ & 0x00000010) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 56, effectiveAssetKey_);
     }
-    if (((bitField1_ & 0x00000010) != 0)) {
+    if (((bitField1_ & 0x00000020) != 0)) {
       output.writeMessage(57, getAuxiliaryAdSettings());
     }
-    if (((bitField0_ & 0x00000200) != 0)) {
+    if (((bitField0_ & 0x00000400) != 0)) {
       output.writeMessage(59, getDvrWindowDuration());
+    }
+    if (((bitField0_ & 0x00000200) != 0)) {
+      output.writeBool(60, slateHevcTranscodeEnabled_);
     }
     getUnknownFields().writeTo(output);
   }
@@ -3167,35 +3215,35 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
     if (((bitField0_ & 0x00000100) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(12, slate_);
     }
-    if (((bitField0_ & 0x00000400) != 0)) {
+    if (((bitField0_ & 0x00000800) != 0)) {
       size +=
           com.google.protobuf.CodedOutputStream.computeBoolSize(14, enableDaiAuthenticationKeys_);
     }
-    if (((bitField0_ & 0x00000800) != 0)) {
+    if (((bitField0_ & 0x00001000) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeEnumSize(15, adBreakFillType_);
     }
-    if (((bitField0_ & 0x00001000) != 0)) {
+    if (((bitField0_ & 0x00002000) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeEnumSize(16, underfillAdBreakFillType_);
     }
-    if (((bitField0_ & 0x00002000) != 0)) {
+    if (((bitField0_ & 0x00004000) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(17, getAdHolidayDuration());
     }
-    if (((bitField0_ & 0x00004000) != 0)) {
+    if (((bitField0_ & 0x00008000) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeBoolSize(18, enableMaxFillerDuration_);
     }
-    if (((bitField0_ & 0x00008000) != 0)) {
+    if (((bitField0_ & 0x00010000) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(19, getMaxFillerDuration());
     }
-    if (((bitField0_ & 0x00010000) != 0)) {
+    if (((bitField0_ & 0x00020000) != 0)) {
       size +=
           com.google.protobuf.CodedOutputStream.computeMessageSize(
               20, getPodServingSegmentDuration());
     }
-    if (((bitField0_ & 0x00020000) != 0)) {
+    if (((bitField0_ & 0x00040000) != 0)) {
       size +=
           com.google.protobuf.CodedOutputStream.computeBoolSize(21, enableDurationlessAdBreaks_);
     }
-    if (((bitField0_ & 0x00040000) != 0)) {
+    if (((bitField0_ & 0x00080000) != 0)) {
       size +=
           com.google.protobuf.CodedOutputStream.computeMessageSize(22, getDefaultAdBreakDuration());
     }
@@ -3215,43 +3263,43 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       size += dataSize;
       size += 2 * getSourceContentConfigurationsList().size();
     }
-    if (((bitField0_ & 0x00080000) != 0)) {
+    if (((bitField0_ & 0x00100000) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(27, adMediaDeliveryConfig_);
     }
-    if (((bitField0_ & 0x00100000) != 0)) {
+    if (((bitField0_ & 0x00200000) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(28, getPrerollSettings());
     }
-    if (((bitField0_ & 0x00200000) != 0)) {
+    if (((bitField0_ & 0x00400000) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(29, getHlsSettings());
     }
-    if (((bitField0_ & 0x00400000) != 0)) {
+    if (((bitField0_ & 0x00800000) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeBoolSize(30, allowlistedIpsEnabled_);
     }
-    if (((bitField0_ & 0x00800000) != 0)) {
+    if (((bitField0_ & 0x01000000) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeEnumSize(31, dynamicAdInsertionType_);
     }
-    if (((bitField0_ & 0x01000000) != 0)) {
+    if (((bitField0_ & 0x02000000) != 0)) {
       size +=
           com.google.protobuf.CodedOutputStream.computeBoolSize(
               33, relativePlaylistDeliveryEnabled_);
     }
-    if (((bitField0_ & 0x02000000) != 0)) {
+    if (((bitField0_ & 0x04000000) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeEnumSize(34, streamingFormat_);
     }
-    if (((bitField0_ & 0x04000000) != 0)) {
+    if (((bitField0_ & 0x08000000) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeBoolSize(35, prefetchEnabled_);
     }
-    if (((bitField0_ & 0x08000000) != 0)) {
+    if (((bitField0_ & 0x10000000) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(36, getPrefetchSettings());
     }
-    if (((bitField0_ & 0x10000000) != 0)) {
+    if (((bitField0_ & 0x20000000) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeBoolSize(37, forcedCueInEnabled_);
     }
-    if (((bitField0_ & 0x20000000) != 0)) {
+    if (((bitField0_ & 0x40000000) != 0)) {
       size +=
           com.google.protobuf.CodedOutputStream.computeBoolSize(38, shortSegmentDroppingEnabled_);
     }
-    if (((bitField0_ & 0x40000000) != 0)) {
+    if (((bitField0_ & 0x80000000) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(39, customAssetKey_);
     }
     {
@@ -3283,30 +3331,33 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       }
       adBreakMarkupsMemoizedSerializedSize = dataSize;
     }
-    if (((bitField0_ & 0x80000000) != 0)) {
+    if (((bitField1_ & 0x00000001) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeBoolSize(43, adBreakMarkupTypesEnabled_);
     }
-    if (((bitField1_ & 0x00000001) != 0)) {
+    if (((bitField1_ & 0x00000002) != 0)) {
       size +=
           com.google.protobuf.CodedOutputStream.computeMessageSize(46, getLiveStreamConditioning());
     }
-    if (((bitField1_ & 0x00000002) != 0)) {
+    if (((bitField1_ & 0x00000004) != 0)) {
       size +=
           com.google.protobuf.CodedOutputStream.computeBoolSize(
               54, earlyBreakNotificationMultiBreakSchedulingEnabled_);
     }
-    if (((bitField1_ & 0x00000004) != 0)) {
+    if (((bitField1_ & 0x00000008) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(55, getAdPodTrimTolerance());
     }
-    if (((bitField1_ & 0x00000008) != 0)) {
+    if (((bitField1_ & 0x00000010) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(56, effectiveAssetKey_);
     }
-    if (((bitField1_ & 0x00000010) != 0)) {
+    if (((bitField1_ & 0x00000020) != 0)) {
       size +=
           com.google.protobuf.CodedOutputStream.computeMessageSize(57, getAuxiliaryAdSettings());
     }
-    if (((bitField0_ & 0x00000200) != 0)) {
+    if (((bitField0_ & 0x00000400) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(59, getDvrWindowDuration());
+    }
+    if (((bitField0_ & 0x00000200) != 0)) {
+      size += com.google.protobuf.CodedOutputStream.computeBoolSize(60, slateHevcTranscodeEnabled_);
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -3361,6 +3412,10 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
     if (hasSlate() != other.hasSlate()) return false;
     if (hasSlate()) {
       if (!getSlate().equals(other.getSlate())) return false;
+    }
+    if (hasSlateHevcTranscodeEnabled() != other.hasSlateHevcTranscodeEnabled()) return false;
+    if (hasSlateHevcTranscodeEnabled()) {
+      if (getSlateHevcTranscodeEnabled() != other.getSlateHevcTranscodeEnabled()) return false;
     }
     if (hasDvrWindowDuration() != other.hasDvrWindowDuration()) return false;
     if (hasDvrWindowDuration()) {
@@ -3542,6 +3597,10 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
     if (hasSlate()) {
       hash = (37 * hash) + SLATE_FIELD_NUMBER;
       hash = (53 * hash) + getSlate().hashCode();
+    }
+    if (hasSlateHevcTranscodeEnabled()) {
+      hash = (37 * hash) + SLATE_HEVC_TRANSCODE_ENABLED_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(getSlateHevcTranscodeEnabled());
     }
     if (hasDvrWindowDuration()) {
       hash = (37 * hash) + DVR_WINDOW_DURATION_FIELD_NUMBER;
@@ -3879,6 +3938,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       adTags_ = com.google.protobuf.LazyStringArrayList.emptyList();
       assetKey_ = "";
       slate_ = "";
+      slateHevcTranscodeEnabled_ = false;
       dvrWindowDuration_ = null;
       if (dvrWindowDurationBuilder_ != null) {
         dvrWindowDurationBuilder_.dispose();
@@ -4044,100 +4104,100 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
         to_bitField0_ |= 0x00000100;
       }
       if (((from_bitField0_ & 0x00001000) != 0)) {
+        result.slateHevcTranscodeEnabled_ = slateHevcTranscodeEnabled_;
+        to_bitField0_ |= 0x00000200;
+      }
+      if (((from_bitField0_ & 0x00002000) != 0)) {
         result.dvrWindowDuration_ =
             dvrWindowDurationBuilder_ == null
                 ? dvrWindowDuration_
                 : dvrWindowDurationBuilder_.build();
-        to_bitField0_ |= 0x00000200;
-      }
-      if (((from_bitField0_ & 0x00002000) != 0)) {
-        result.enableDaiAuthenticationKeys_ = enableDaiAuthenticationKeys_;
         to_bitField0_ |= 0x00000400;
       }
       if (((from_bitField0_ & 0x00004000) != 0)) {
-        result.adBreakFillType_ = adBreakFillType_;
+        result.enableDaiAuthenticationKeys_ = enableDaiAuthenticationKeys_;
         to_bitField0_ |= 0x00000800;
       }
       if (((from_bitField0_ & 0x00008000) != 0)) {
-        result.underfillAdBreakFillType_ = underfillAdBreakFillType_;
+        result.adBreakFillType_ = adBreakFillType_;
         to_bitField0_ |= 0x00001000;
       }
       if (((from_bitField0_ & 0x00010000) != 0)) {
+        result.underfillAdBreakFillType_ = underfillAdBreakFillType_;
+        to_bitField0_ |= 0x00002000;
+      }
+      if (((from_bitField0_ & 0x00020000) != 0)) {
         result.adHolidayDuration_ =
             adHolidayDurationBuilder_ == null
                 ? adHolidayDuration_
                 : adHolidayDurationBuilder_.build();
-        to_bitField0_ |= 0x00002000;
-      }
-      if (((from_bitField0_ & 0x00020000) != 0)) {
-        result.enableMaxFillerDuration_ = enableMaxFillerDuration_;
         to_bitField0_ |= 0x00004000;
       }
       if (((from_bitField0_ & 0x00040000) != 0)) {
+        result.enableMaxFillerDuration_ = enableMaxFillerDuration_;
+        to_bitField0_ |= 0x00008000;
+      }
+      if (((from_bitField0_ & 0x00080000) != 0)) {
         result.maxFillerDuration_ =
             maxFillerDurationBuilder_ == null
                 ? maxFillerDuration_
                 : maxFillerDurationBuilder_.build();
-        to_bitField0_ |= 0x00008000;
+        to_bitField0_ |= 0x00010000;
       }
-      if (((from_bitField0_ & 0x00080000) != 0)) {
+      if (((from_bitField0_ & 0x00100000) != 0)) {
         result.podServingSegmentDuration_ =
             podServingSegmentDurationBuilder_ == null
                 ? podServingSegmentDuration_
                 : podServingSegmentDurationBuilder_.build();
-        to_bitField0_ |= 0x00010000;
-      }
-      if (((from_bitField0_ & 0x00100000) != 0)) {
-        result.enableDurationlessAdBreaks_ = enableDurationlessAdBreaks_;
         to_bitField0_ |= 0x00020000;
       }
       if (((from_bitField0_ & 0x00200000) != 0)) {
+        result.enableDurationlessAdBreaks_ = enableDurationlessAdBreaks_;
+        to_bitField0_ |= 0x00040000;
+      }
+      if (((from_bitField0_ & 0x00400000) != 0)) {
         result.defaultAdBreakDuration_ =
             defaultAdBreakDurationBuilder_ == null
                 ? defaultAdBreakDuration_
                 : defaultAdBreakDurationBuilder_.build();
-        to_bitField0_ |= 0x00040000;
+        to_bitField0_ |= 0x00080000;
       }
-      if (((from_bitField0_ & 0x00400000) != 0)) {
+      if (((from_bitField0_ & 0x00800000) != 0)) {
         daiAuthenticationKeys_.makeImmutable();
         result.daiAuthenticationKeys_ = daiAuthenticationKeys_;
       }
-      if (((from_bitField0_ & 0x00800000) != 0)) {
+      if (((from_bitField0_ & 0x01000000) != 0)) {
         sourceContentConfigurations_.makeImmutable();
         result.sourceContentConfigurations_ = sourceContentConfigurations_;
       }
-      if (((from_bitField0_ & 0x01000000) != 0)) {
-        result.adMediaDeliveryConfig_ = adMediaDeliveryConfig_;
-        to_bitField0_ |= 0x00080000;
-      }
       if (((from_bitField0_ & 0x02000000) != 0)) {
-        result.prerollSettings_ =
-            prerollSettingsBuilder_ == null ? prerollSettings_ : prerollSettingsBuilder_.build();
+        result.adMediaDeliveryConfig_ = adMediaDeliveryConfig_;
         to_bitField0_ |= 0x00100000;
       }
       if (((from_bitField0_ & 0x04000000) != 0)) {
-        result.hlsSettings_ =
-            hlsSettingsBuilder_ == null ? hlsSettings_ : hlsSettingsBuilder_.build();
+        result.prerollSettings_ =
+            prerollSettingsBuilder_ == null ? prerollSettings_ : prerollSettingsBuilder_.build();
         to_bitField0_ |= 0x00200000;
       }
       if (((from_bitField0_ & 0x08000000) != 0)) {
-        result.allowlistedIpsEnabled_ = allowlistedIpsEnabled_;
+        result.hlsSettings_ =
+            hlsSettingsBuilder_ == null ? hlsSettings_ : hlsSettingsBuilder_.build();
         to_bitField0_ |= 0x00400000;
       }
       if (((from_bitField0_ & 0x10000000) != 0)) {
-        result.dynamicAdInsertionType_ = dynamicAdInsertionType_;
+        result.allowlistedIpsEnabled_ = allowlistedIpsEnabled_;
         to_bitField0_ |= 0x00800000;
       }
       if (((from_bitField0_ & 0x20000000) != 0)) {
-        result.relativePlaylistDeliveryEnabled_ = relativePlaylistDeliveryEnabled_;
+        result.dynamicAdInsertionType_ = dynamicAdInsertionType_;
         to_bitField0_ |= 0x01000000;
       }
       if (((from_bitField0_ & 0x40000000) != 0)) {
-        result.streamingFormat_ = streamingFormat_;
+        result.relativePlaylistDeliveryEnabled_ = relativePlaylistDeliveryEnabled_;
         to_bitField0_ |= 0x02000000;
       }
       if (((from_bitField0_ & 0x80000000) != 0)) {
-        result.prefetchEnabled_ = prefetchEnabled_;
+        result.streamingFormat_ = streamingFormat_;
         to_bitField0_ |= 0x04000000;
       }
       result.bitField0_ |= to_bitField0_;
@@ -4147,68 +4207,72 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       int from_bitField1_ = bitField1_;
       int to_bitField0_ = 0;
       if (((from_bitField1_ & 0x00000001) != 0)) {
-        result.prefetchSettings_ =
-            prefetchSettingsBuilder_ == null ? prefetchSettings_ : prefetchSettingsBuilder_.build();
+        result.prefetchEnabled_ = prefetchEnabled_;
         to_bitField0_ |= 0x08000000;
       }
       if (((from_bitField1_ & 0x00000002) != 0)) {
-        result.forcedCueInEnabled_ = forcedCueInEnabled_;
+        result.prefetchSettings_ =
+            prefetchSettingsBuilder_ == null ? prefetchSettings_ : prefetchSettingsBuilder_.build();
         to_bitField0_ |= 0x10000000;
       }
       if (((from_bitField1_ & 0x00000004) != 0)) {
-        result.shortSegmentDroppingEnabled_ = shortSegmentDroppingEnabled_;
+        result.forcedCueInEnabled_ = forcedCueInEnabled_;
         to_bitField0_ |= 0x20000000;
       }
       if (((from_bitField1_ & 0x00000008) != 0)) {
-        result.customAssetKey_ = customAssetKey_;
+        result.shortSegmentDroppingEnabled_ = shortSegmentDroppingEnabled_;
         to_bitField0_ |= 0x40000000;
       }
       if (((from_bitField1_ & 0x00000010) != 0)) {
+        result.customAssetKey_ = customAssetKey_;
+        to_bitField0_ |= 0x80000000;
+      }
+      if (((from_bitField1_ & 0x00000020) != 0)) {
         daiEncodingProfiles_.makeImmutable();
         result.daiEncodingProfiles_ = daiEncodingProfiles_;
       }
-      if (((from_bitField1_ & 0x00000020) != 0)) {
+      if (((from_bitField1_ & 0x00000040) != 0)) {
         segmentUrlAuthenticationKeys_.makeImmutable();
         result.segmentUrlAuthenticationKeys_ = segmentUrlAuthenticationKeys_;
       }
-      if (((from_bitField1_ & 0x00000040) != 0)) {
+      if (((from_bitField1_ & 0x00000080) != 0)) {
         adBreakMarkups_.makeImmutable();
         result.adBreakMarkups_ = adBreakMarkups_;
       }
-      if (((from_bitField1_ & 0x00000080) != 0)) {
-        result.adBreakMarkupTypesEnabled_ = adBreakMarkupTypesEnabled_;
-        to_bitField0_ |= 0x80000000;
-      }
       int to_bitField1_ = 0;
       if (((from_bitField1_ & 0x00000100) != 0)) {
+        result.adBreakMarkupTypesEnabled_ = adBreakMarkupTypesEnabled_;
+        to_bitField1_ |= 0x00000001;
+      }
+      if (((from_bitField1_ & 0x00000200) != 0)) {
         result.liveStreamConditioning_ =
             liveStreamConditioningBuilder_ == null
                 ? liveStreamConditioning_
                 : liveStreamConditioningBuilder_.build();
-        to_bitField1_ |= 0x00000001;
-      }
-      if (((from_bitField1_ & 0x00000200) != 0)) {
-        result.earlyBreakNotificationMultiBreakSchedulingEnabled_ =
-            earlyBreakNotificationMultiBreakSchedulingEnabled_;
         to_bitField1_ |= 0x00000002;
       }
       if (((from_bitField1_ & 0x00000400) != 0)) {
+        result.earlyBreakNotificationMultiBreakSchedulingEnabled_ =
+            earlyBreakNotificationMultiBreakSchedulingEnabled_;
+        to_bitField1_ |= 0x00000004;
+      }
+      if (((from_bitField1_ & 0x00000800) != 0)) {
         result.adPodTrimTolerance_ =
             adPodTrimToleranceBuilder_ == null
                 ? adPodTrimTolerance_
                 : adPodTrimToleranceBuilder_.build();
-        to_bitField1_ |= 0x00000004;
-      }
-      if (((from_bitField1_ & 0x00000800) != 0)) {
-        result.effectiveAssetKey_ = effectiveAssetKey_;
         to_bitField1_ |= 0x00000008;
       }
       if (((from_bitField1_ & 0x00001000) != 0)) {
+        result.effectiveAssetKey_ = effectiveAssetKey_;
+        to_bitField1_ |= 0x00000010;
+      }
+      if (((from_bitField1_ & 0x00002000) != 0)) {
         result.auxiliaryAdSettings_ =
             auxiliaryAdSettingsBuilder_ == null
                 ? auxiliaryAdSettings_
                 : auxiliaryAdSettingsBuilder_.build();
-        to_bitField1_ |= 0x00000010;
+        to_bitField1_ |= 0x00000020;
       }
       result.bitField0_ |= to_bitField0_;
       result.bitField1_ |= to_bitField1_;
@@ -4284,6 +4348,9 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
         bitField0_ |= 0x00000800;
         onChanged();
       }
+      if (other.hasSlateHevcTranscodeEnabled()) {
+        setSlateHevcTranscodeEnabled(other.getSlateHevcTranscodeEnabled());
+      }
       if (other.hasDvrWindowDuration()) {
         mergeDvrWindowDuration(other.getDvrWindowDuration());
       }
@@ -4317,7 +4384,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       if (!other.daiAuthenticationKeys_.isEmpty()) {
         if (daiAuthenticationKeys_.isEmpty()) {
           daiAuthenticationKeys_ = other.daiAuthenticationKeys_;
-          bitField0_ |= 0x00400000;
+          bitField0_ |= 0x00800000;
         } else {
           ensureDaiAuthenticationKeysIsMutable();
           daiAuthenticationKeys_.addAll(other.daiAuthenticationKeys_);
@@ -4327,7 +4394,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       if (!other.sourceContentConfigurations_.isEmpty()) {
         if (sourceContentConfigurations_.isEmpty()) {
           sourceContentConfigurations_ = other.sourceContentConfigurations_;
-          bitField0_ |= 0x00800000;
+          bitField0_ |= 0x01000000;
         } else {
           ensureSourceContentConfigurationsIsMutable();
           sourceContentConfigurations_.addAll(other.sourceContentConfigurations_);
@@ -4336,7 +4403,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       }
       if (other.hasAdMediaDeliveryConfig()) {
         adMediaDeliveryConfig_ = other.adMediaDeliveryConfig_;
-        bitField0_ |= 0x01000000;
+        bitField0_ |= 0x02000000;
         onChanged();
       }
       if (other.hasPrerollSettings()) {
@@ -4371,13 +4438,13 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       }
       if (other.hasCustomAssetKey()) {
         customAssetKey_ = other.customAssetKey_;
-        bitField1_ |= 0x00000008;
+        bitField1_ |= 0x00000010;
         onChanged();
       }
       if (!other.daiEncodingProfiles_.isEmpty()) {
         if (daiEncodingProfiles_.isEmpty()) {
           daiEncodingProfiles_ = other.daiEncodingProfiles_;
-          bitField1_ |= 0x00000010;
+          bitField1_ |= 0x00000020;
         } else {
           ensureDaiEncodingProfilesIsMutable();
           daiEncodingProfiles_.addAll(other.daiEncodingProfiles_);
@@ -4387,7 +4454,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       if (!other.segmentUrlAuthenticationKeys_.isEmpty()) {
         if (segmentUrlAuthenticationKeys_.isEmpty()) {
           segmentUrlAuthenticationKeys_ = other.segmentUrlAuthenticationKeys_;
-          bitField1_ |= 0x00000020;
+          bitField1_ |= 0x00000040;
         } else {
           ensureSegmentUrlAuthenticationKeysIsMutable();
           segmentUrlAuthenticationKeys_.addAll(other.segmentUrlAuthenticationKeys_);
@@ -4398,7 +4465,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
         if (adBreakMarkups_.isEmpty()) {
           adBreakMarkups_ = other.adBreakMarkups_;
           adBreakMarkups_.makeImmutable();
-          bitField1_ |= 0x00000040;
+          bitField1_ |= 0x00000080;
         } else {
           ensureAdBreakMarkupsIsMutable();
           adBreakMarkups_.addAll(other.adBreakMarkups_);
@@ -4420,7 +4487,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       }
       if (other.hasEffectiveAssetKey()) {
         effectiveAssetKey_ = other.effectiveAssetKey_;
-        bitField1_ |= 0x00000800;
+        bitField1_ |= 0x00001000;
         onChanged();
       }
       if (other.hasAuxiliaryAdSettings()) {
@@ -4532,39 +4599,39 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
             case 112:
               {
                 enableDaiAuthenticationKeys_ = input.readBool();
-                bitField0_ |= 0x00002000;
+                bitField0_ |= 0x00004000;
                 break;
               } // case 112
             case 120:
               {
                 adBreakFillType_ = input.readEnum();
-                bitField0_ |= 0x00004000;
+                bitField0_ |= 0x00008000;
                 break;
               } // case 120
             case 128:
               {
                 underfillAdBreakFillType_ = input.readEnum();
-                bitField0_ |= 0x00008000;
+                bitField0_ |= 0x00010000;
                 break;
               } // case 128
             case 138:
               {
                 input.readMessage(
                     internalGetAdHolidayDurationFieldBuilder().getBuilder(), extensionRegistry);
-                bitField0_ |= 0x00010000;
+                bitField0_ |= 0x00020000;
                 break;
               } // case 138
             case 144:
               {
                 enableMaxFillerDuration_ = input.readBool();
-                bitField0_ |= 0x00020000;
+                bitField0_ |= 0x00040000;
                 break;
               } // case 144
             case 154:
               {
                 input.readMessage(
                     internalGetMaxFillerDurationFieldBuilder().getBuilder(), extensionRegistry);
-                bitField0_ |= 0x00040000;
+                bitField0_ |= 0x00080000;
                 break;
               } // case 154
             case 162:
@@ -4572,13 +4639,13 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
                 input.readMessage(
                     internalGetPodServingSegmentDurationFieldBuilder().getBuilder(),
                     extensionRegistry);
-                bitField0_ |= 0x00080000;
+                bitField0_ |= 0x00100000;
                 break;
               } // case 162
             case 168:
               {
                 enableDurationlessAdBreaks_ = input.readBool();
-                bitField0_ |= 0x00100000;
+                bitField0_ |= 0x00200000;
                 break;
               } // case 168
             case 178:
@@ -4586,7 +4653,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
                 input.readMessage(
                     internalGetDefaultAdBreakDurationFieldBuilder().getBuilder(),
                     extensionRegistry);
-                bitField0_ |= 0x00200000;
+                bitField0_ |= 0x00400000;
                 break;
               } // case 178
             case 194:
@@ -4606,76 +4673,76 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
             case 218:
               {
                 adMediaDeliveryConfig_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x01000000;
+                bitField0_ |= 0x02000000;
                 break;
               } // case 218
             case 226:
               {
                 input.readMessage(
                     internalGetPrerollSettingsFieldBuilder().getBuilder(), extensionRegistry);
-                bitField0_ |= 0x02000000;
+                bitField0_ |= 0x04000000;
                 break;
               } // case 226
             case 234:
               {
                 input.readMessage(
                     internalGetHlsSettingsFieldBuilder().getBuilder(), extensionRegistry);
-                bitField0_ |= 0x04000000;
+                bitField0_ |= 0x08000000;
                 break;
               } // case 234
             case 240:
               {
                 allowlistedIpsEnabled_ = input.readBool();
-                bitField0_ |= 0x08000000;
+                bitField0_ |= 0x10000000;
                 break;
               } // case 240
             case 248:
               {
                 dynamicAdInsertionType_ = input.readEnum();
-                bitField0_ |= 0x10000000;
+                bitField0_ |= 0x20000000;
                 break;
               } // case 248
             case 264:
               {
                 relativePlaylistDeliveryEnabled_ = input.readBool();
-                bitField0_ |= 0x20000000;
+                bitField0_ |= 0x40000000;
                 break;
               } // case 264
             case 272:
               {
                 streamingFormat_ = input.readEnum();
-                bitField0_ |= 0x40000000;
+                bitField0_ |= 0x80000000;
                 break;
               } // case 272
             case 280:
               {
                 prefetchEnabled_ = input.readBool();
-                bitField0_ |= 0x80000000;
+                bitField1_ |= 0x00000001;
                 break;
               } // case 280
             case 290:
               {
                 input.readMessage(
                     internalGetPrefetchSettingsFieldBuilder().getBuilder(), extensionRegistry);
-                bitField1_ |= 0x00000001;
+                bitField1_ |= 0x00000002;
                 break;
               } // case 290
             case 296:
               {
                 forcedCueInEnabled_ = input.readBool();
-                bitField1_ |= 0x00000002;
+                bitField1_ |= 0x00000004;
                 break;
               } // case 296
             case 304:
               {
                 shortSegmentDroppingEnabled_ = input.readBool();
-                bitField1_ |= 0x00000004;
+                bitField1_ |= 0x00000008;
                 break;
               } // case 304
             case 314:
               {
                 customAssetKey_ = input.readStringRequireUtf8();
-                bitField1_ |= 0x00000008;
+                bitField1_ |= 0x00000010;
                 break;
               } // case 314
             case 322:
@@ -4713,7 +4780,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
             case 344:
               {
                 adBreakMarkupTypesEnabled_ = input.readBool();
-                bitField1_ |= 0x00000080;
+                bitField1_ |= 0x00000100;
                 break;
               } // case 344
             case 370:
@@ -4721,42 +4788,48 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
                 input.readMessage(
                     internalGetLiveStreamConditioningFieldBuilder().getBuilder(),
                     extensionRegistry);
-                bitField1_ |= 0x00000100;
+                bitField1_ |= 0x00000200;
                 break;
               } // case 370
             case 432:
               {
                 earlyBreakNotificationMultiBreakSchedulingEnabled_ = input.readBool();
-                bitField1_ |= 0x00000200;
+                bitField1_ |= 0x00000400;
                 break;
               } // case 432
             case 442:
               {
                 input.readMessage(
                     internalGetAdPodTrimToleranceFieldBuilder().getBuilder(), extensionRegistry);
-                bitField1_ |= 0x00000400;
+                bitField1_ |= 0x00000800;
                 break;
               } // case 442
             case 450:
               {
                 effectiveAssetKey_ = input.readStringRequireUtf8();
-                bitField1_ |= 0x00000800;
+                bitField1_ |= 0x00001000;
                 break;
               } // case 450
             case 458:
               {
                 input.readMessage(
                     internalGetAuxiliaryAdSettingsFieldBuilder().getBuilder(), extensionRegistry);
-                bitField1_ |= 0x00001000;
+                bitField1_ |= 0x00002000;
                 break;
               } // case 458
             case 474:
               {
                 input.readMessage(
                     internalGetDvrWindowDurationFieldBuilder().getBuilder(), extensionRegistry);
-                bitField0_ |= 0x00001000;
+                bitField0_ |= 0x00002000;
                 break;
               } // case 474
+            case 480:
+              {
+                slateHevcTranscodeEnabled_ = input.readBool();
+                bitField0_ |= 0x00001000;
+                break;
+              } // case 480
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -6797,6 +6870,98 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       return this;
     }
 
+    private boolean slateHevcTranscodeEnabled_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Whether HEVC transcode readiness checks are enabled for the
+     * slates of this live stream. When enabled, activating the live stream
+     * verifies that its slates are transcoded for HEVC in addition to non-HEVC
+     * formats.
+     * </pre>
+     *
+     * <code>
+     * optional bool slate_hevc_transcode_enabled = 60 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return Whether the slateHevcTranscodeEnabled field is set.
+     */
+    @java.lang.Override
+    public boolean hasSlateHevcTranscodeEnabled() {
+      return ((bitField0_ & 0x00001000) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Whether HEVC transcode readiness checks are enabled for the
+     * slates of this live stream. When enabled, activating the live stream
+     * verifies that its slates are transcoded for HEVC in addition to non-HEVC
+     * formats.
+     * </pre>
+     *
+     * <code>
+     * optional bool slate_hevc_transcode_enabled = 60 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The slateHevcTranscodeEnabled.
+     */
+    @java.lang.Override
+    public boolean getSlateHevcTranscodeEnabled() {
+      return slateHevcTranscodeEnabled_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Whether HEVC transcode readiness checks are enabled for the
+     * slates of this live stream. When enabled, activating the live stream
+     * verifies that its slates are transcoded for HEVC in addition to non-HEVC
+     * formats.
+     * </pre>
+     *
+     * <code>
+     * optional bool slate_hevc_transcode_enabled = 60 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @param value The slateHevcTranscodeEnabled to set.
+     * @return This builder for chaining.
+     */
+    public Builder setSlateHevcTranscodeEnabled(boolean value) {
+
+      slateHevcTranscodeEnabled_ = value;
+      bitField0_ |= 0x00001000;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Whether HEVC transcode readiness checks are enabled for the
+     * slates of this live stream. When enabled, activating the live stream
+     * verifies that its slates are transcoded for HEVC in addition to non-HEVC
+     * formats.
+     * </pre>
+     *
+     * <code>
+     * optional bool slate_hevc_transcode_enabled = 60 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearSlateHevcTranscodeEnabled() {
+      bitField0_ = (bitField0_ & ~0x00001000);
+      slateHevcTranscodeEnabled_ = false;
+      onChanged();
+      return this;
+    }
+
     private com.google.protobuf.Duration dvrWindowDuration_;
     private com.google.protobuf.SingleFieldBuilder<
             com.google.protobuf.Duration,
@@ -6820,7 +6985,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * @return Whether the dvrWindowDuration field is set.
      */
     public boolean hasDvrWindowDuration() {
-      return ((bitField0_ & 0x00001000) != 0);
+      return ((bitField0_ & 0x00002000) != 0);
     }
 
     /**
@@ -6870,7 +7035,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       } else {
         dvrWindowDurationBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x00001000;
+      bitField0_ |= 0x00002000;
       onChanged();
       return this;
     }
@@ -6894,7 +7059,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       } else {
         dvrWindowDurationBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x00001000;
+      bitField0_ |= 0x00002000;
       onChanged();
       return this;
     }
@@ -6914,7 +7079,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     public Builder mergeDvrWindowDuration(com.google.protobuf.Duration value) {
       if (dvrWindowDurationBuilder_ == null) {
-        if (((bitField0_ & 0x00001000) != 0)
+        if (((bitField0_ & 0x00002000) != 0)
             && dvrWindowDuration_ != null
             && dvrWindowDuration_ != com.google.protobuf.Duration.getDefaultInstance()) {
           getDvrWindowDurationBuilder().mergeFrom(value);
@@ -6925,7 +7090,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
         dvrWindowDurationBuilder_.mergeFrom(value);
       }
       if (dvrWindowDuration_ != null) {
-        bitField0_ |= 0x00001000;
+        bitField0_ |= 0x00002000;
         onChanged();
       }
       return this;
@@ -6945,7 +7110,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public Builder clearDvrWindowDuration() {
-      bitField0_ = (bitField0_ & ~0x00001000);
+      bitField0_ = (bitField0_ & ~0x00002000);
       dvrWindowDuration_ = null;
       if (dvrWindowDurationBuilder_ != null) {
         dvrWindowDurationBuilder_.dispose();
@@ -6969,7 +7134,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public com.google.protobuf.Duration.Builder getDvrWindowDurationBuilder() {
-      bitField0_ |= 0x00001000;
+      bitField0_ |= 0x00002000;
       onChanged();
       return internalGetDvrWindowDurationFieldBuilder().getBuilder();
     }
@@ -7045,7 +7210,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasEnableDaiAuthenticationKeys() {
-      return ((bitField0_ & 0x00002000) != 0);
+      return ((bitField0_ & 0x00004000) != 0);
     }
 
     /**
@@ -7085,7 +7250,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
     public Builder setEnableDaiAuthenticationKeys(boolean value) {
 
       enableDaiAuthenticationKeys_ = value;
-      bitField0_ |= 0x00002000;
+      bitField0_ |= 0x00004000;
       onChanged();
       return this;
     }
@@ -7105,7 +7270,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearEnableDaiAuthenticationKeys() {
-      bitField0_ = (bitField0_ & ~0x00002000);
+      bitField0_ = (bitField0_ & ~0x00004000);
       enableDaiAuthenticationKeys_ = false;
       onChanged();
       return this;
@@ -7130,7 +7295,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasAdBreakFillType() {
-      return ((bitField0_ & 0x00004000) != 0);
+      return ((bitField0_ & 0x00008000) != 0);
     }
 
     /**
@@ -7171,7 +7336,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     public Builder setAdBreakFillTypeValue(int value) {
       adBreakFillType_ = value;
-      bitField0_ |= 0x00004000;
+      bitField0_ |= 0x00008000;
       onChanged();
       return this;
     }
@@ -7222,7 +7387,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       if (value == null) {
         throw new NullPointerException();
       }
-      bitField0_ |= 0x00004000;
+      bitField0_ |= 0x00008000;
       adBreakFillType_ = value.getNumber();
       onChanged();
       return this;
@@ -7244,7 +7409,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearAdBreakFillType() {
-      bitField0_ = (bitField0_ & ~0x00004000);
+      bitField0_ = (bitField0_ & ~0x00008000);
       adBreakFillType_ = 0;
       onChanged();
       return this;
@@ -7272,7 +7437,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasUnderfillAdBreakFillType() {
-      return ((bitField0_ & 0x00008000) != 0);
+      return ((bitField0_ & 0x00010000) != 0);
     }
 
     /**
@@ -7319,7 +7484,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     public Builder setUnderfillAdBreakFillTypeValue(int value) {
       underfillAdBreakFillType_ = value;
-      bitField0_ |= 0x00008000;
+      bitField0_ |= 0x00010000;
       onChanged();
       return this;
     }
@@ -7377,7 +7542,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       if (value == null) {
         throw new NullPointerException();
       }
-      bitField0_ |= 0x00008000;
+      bitField0_ |= 0x00010000;
       underfillAdBreakFillType_ = value.getNumber();
       onChanged();
       return this;
@@ -7402,7 +7567,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearUnderfillAdBreakFillType() {
-      bitField0_ = (bitField0_ & ~0x00008000);
+      bitField0_ = (bitField0_ & ~0x00010000);
       underfillAdBreakFillType_ = 0;
       onChanged();
       return this;
@@ -7432,7 +7597,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * @return Whether the adHolidayDuration field is set.
      */
     public boolean hasAdHolidayDuration() {
-      return ((bitField0_ & 0x00010000) != 0);
+      return ((bitField0_ & 0x00020000) != 0);
     }
 
     /**
@@ -7484,7 +7649,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       } else {
         adHolidayDurationBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x00010000;
+      bitField0_ |= 0x00020000;
       onChanged();
       return this;
     }
@@ -7509,7 +7674,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       } else {
         adHolidayDurationBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x00010000;
+      bitField0_ |= 0x00020000;
       onChanged();
       return this;
     }
@@ -7530,7 +7695,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     public Builder mergeAdHolidayDuration(com.google.protobuf.Duration value) {
       if (adHolidayDurationBuilder_ == null) {
-        if (((bitField0_ & 0x00010000) != 0)
+        if (((bitField0_ & 0x00020000) != 0)
             && adHolidayDuration_ != null
             && adHolidayDuration_ != com.google.protobuf.Duration.getDefaultInstance()) {
           getAdHolidayDurationBuilder().mergeFrom(value);
@@ -7541,7 +7706,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
         adHolidayDurationBuilder_.mergeFrom(value);
       }
       if (adHolidayDuration_ != null) {
-        bitField0_ |= 0x00010000;
+        bitField0_ |= 0x00020000;
         onChanged();
       }
       return this;
@@ -7562,7 +7727,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public Builder clearAdHolidayDuration() {
-      bitField0_ = (bitField0_ & ~0x00010000);
+      bitField0_ = (bitField0_ & ~0x00020000);
       adHolidayDuration_ = null;
       if (adHolidayDurationBuilder_ != null) {
         adHolidayDurationBuilder_.dispose();
@@ -7587,7 +7752,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public com.google.protobuf.Duration.Builder getAdHolidayDurationBuilder() {
-      bitField0_ |= 0x00010000;
+      bitField0_ |= 0x00020000;
       onChanged();
       return internalGetAdHolidayDurationFieldBuilder().getBuilder();
     }
@@ -7665,7 +7830,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasEnableMaxFillerDuration() {
-      return ((bitField0_ & 0x00020000) != 0);
+      return ((bitField0_ & 0x00040000) != 0);
     }
 
     /**
@@ -7705,7 +7870,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
     public Builder setEnableMaxFillerDuration(boolean value) {
 
       enableMaxFillerDuration_ = value;
-      bitField0_ |= 0x00020000;
+      bitField0_ |= 0x00040000;
       onChanged();
       return this;
     }
@@ -7725,7 +7890,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearEnableMaxFillerDuration() {
-      bitField0_ = (bitField0_ & ~0x00020000);
+      bitField0_ = (bitField0_ & ~0x00040000);
       enableMaxFillerDuration_ = false;
       onChanged();
       return this;
@@ -7755,7 +7920,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * @return Whether the maxFillerDuration field is set.
      */
     public boolean hasMaxFillerDuration() {
-      return ((bitField0_ & 0x00040000) != 0);
+      return ((bitField0_ & 0x00080000) != 0);
     }
 
     /**
@@ -7807,7 +7972,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       } else {
         maxFillerDurationBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x00040000;
+      bitField0_ |= 0x00080000;
       onChanged();
       return this;
     }
@@ -7832,7 +7997,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       } else {
         maxFillerDurationBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x00040000;
+      bitField0_ |= 0x00080000;
       onChanged();
       return this;
     }
@@ -7853,7 +8018,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     public Builder mergeMaxFillerDuration(com.google.protobuf.Duration value) {
       if (maxFillerDurationBuilder_ == null) {
-        if (((bitField0_ & 0x00040000) != 0)
+        if (((bitField0_ & 0x00080000) != 0)
             && maxFillerDuration_ != null
             && maxFillerDuration_ != com.google.protobuf.Duration.getDefaultInstance()) {
           getMaxFillerDurationBuilder().mergeFrom(value);
@@ -7864,7 +8029,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
         maxFillerDurationBuilder_.mergeFrom(value);
       }
       if (maxFillerDuration_ != null) {
-        bitField0_ |= 0x00040000;
+        bitField0_ |= 0x00080000;
         onChanged();
       }
       return this;
@@ -7885,7 +8050,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public Builder clearMaxFillerDuration() {
-      bitField0_ = (bitField0_ & ~0x00040000);
+      bitField0_ = (bitField0_ & ~0x00080000);
       maxFillerDuration_ = null;
       if (maxFillerDurationBuilder_ != null) {
         maxFillerDurationBuilder_.dispose();
@@ -7910,7 +8075,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public com.google.protobuf.Duration.Builder getMaxFillerDurationBuilder() {
-      bitField0_ |= 0x00040000;
+      bitField0_ |= 0x00080000;
       onChanged();
       return internalGetMaxFillerDurationFieldBuilder().getBuilder();
     }
@@ -7993,7 +8158,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * @return Whether the podServingSegmentDuration field is set.
      */
     public boolean hasPodServingSegmentDuration() {
-      return ((bitField0_ & 0x00080000) != 0);
+      return ((bitField0_ & 0x00100000) != 0);
     }
 
     /**
@@ -8043,7 +8208,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       } else {
         podServingSegmentDurationBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x00080000;
+      bitField0_ |= 0x00100000;
       onChanged();
       return this;
     }
@@ -8068,7 +8233,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       } else {
         podServingSegmentDurationBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x00080000;
+      bitField0_ |= 0x00100000;
       onChanged();
       return this;
     }
@@ -8088,7 +8253,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     public Builder mergePodServingSegmentDuration(com.google.protobuf.Duration value) {
       if (podServingSegmentDurationBuilder_ == null) {
-        if (((bitField0_ & 0x00080000) != 0)
+        if (((bitField0_ & 0x00100000) != 0)
             && podServingSegmentDuration_ != null
             && podServingSegmentDuration_ != com.google.protobuf.Duration.getDefaultInstance()) {
           getPodServingSegmentDurationBuilder().mergeFrom(value);
@@ -8099,7 +8264,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
         podServingSegmentDurationBuilder_.mergeFrom(value);
       }
       if (podServingSegmentDuration_ != null) {
-        bitField0_ |= 0x00080000;
+        bitField0_ |= 0x00100000;
         onChanged();
       }
       return this;
@@ -8119,7 +8284,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public Builder clearPodServingSegmentDuration() {
-      bitField0_ = (bitField0_ & ~0x00080000);
+      bitField0_ = (bitField0_ & ~0x00100000);
       podServingSegmentDuration_ = null;
       if (podServingSegmentDurationBuilder_ != null) {
         podServingSegmentDurationBuilder_.dispose();
@@ -8143,7 +8308,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public com.google.protobuf.Duration.Builder getPodServingSegmentDurationBuilder() {
-      bitField0_ |= 0x00080000;
+      bitField0_ |= 0x00100000;
       onChanged();
       return internalGetPodServingSegmentDurationFieldBuilder().getBuilder();
     }
@@ -8219,7 +8384,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasEnableDurationlessAdBreaks() {
-      return ((bitField0_ & 0x00100000) != 0);
+      return ((bitField0_ & 0x00200000) != 0);
     }
 
     /**
@@ -8259,7 +8424,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
     public Builder setEnableDurationlessAdBreaks(boolean value) {
 
       enableDurationlessAdBreaks_ = value;
-      bitField0_ |= 0x00100000;
+      bitField0_ |= 0x00200000;
       onChanged();
       return this;
     }
@@ -8279,7 +8444,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearEnableDurationlessAdBreaks() {
-      bitField0_ = (bitField0_ & ~0x00100000);
+      bitField0_ = (bitField0_ & ~0x00200000);
       enableDurationlessAdBreaks_ = false;
       onChanged();
       return this;
@@ -8307,7 +8472,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * @return Whether the defaultAdBreakDuration field is set.
      */
     public boolean hasDefaultAdBreakDuration() {
-      return ((bitField0_ & 0x00200000) != 0);
+      return ((bitField0_ & 0x00400000) != 0);
     }
 
     /**
@@ -8355,7 +8520,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       } else {
         defaultAdBreakDurationBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x00200000;
+      bitField0_ |= 0x00400000;
       onChanged();
       return this;
     }
@@ -8378,7 +8543,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       } else {
         defaultAdBreakDurationBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x00200000;
+      bitField0_ |= 0x00400000;
       onChanged();
       return this;
     }
@@ -8397,7 +8562,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     public Builder mergeDefaultAdBreakDuration(com.google.protobuf.Duration value) {
       if (defaultAdBreakDurationBuilder_ == null) {
-        if (((bitField0_ & 0x00200000) != 0)
+        if (((bitField0_ & 0x00400000) != 0)
             && defaultAdBreakDuration_ != null
             && defaultAdBreakDuration_ != com.google.protobuf.Duration.getDefaultInstance()) {
           getDefaultAdBreakDurationBuilder().mergeFrom(value);
@@ -8408,7 +8573,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
         defaultAdBreakDurationBuilder_.mergeFrom(value);
       }
       if (defaultAdBreakDuration_ != null) {
-        bitField0_ |= 0x00200000;
+        bitField0_ |= 0x00400000;
         onChanged();
       }
       return this;
@@ -8427,7 +8592,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public Builder clearDefaultAdBreakDuration() {
-      bitField0_ = (bitField0_ & ~0x00200000);
+      bitField0_ = (bitField0_ & ~0x00400000);
       defaultAdBreakDuration_ = null;
       if (defaultAdBreakDurationBuilder_ != null) {
         defaultAdBreakDurationBuilder_.dispose();
@@ -8450,7 +8615,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public com.google.protobuf.Duration.Builder getDefaultAdBreakDurationBuilder() {
-      bitField0_ |= 0x00200000;
+      bitField0_ |= 0x00400000;
       onChanged();
       return internalGetDefaultAdBreakDurationFieldBuilder().getBuilder();
     }
@@ -8514,7 +8679,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
         daiAuthenticationKeys_ =
             new com.google.protobuf.LazyStringArrayList(daiAuthenticationKeys_);
       }
-      bitField0_ |= 0x00400000;
+      bitField0_ |= 0x00800000;
     }
 
     /**
@@ -8629,7 +8794,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       }
       ensureDaiAuthenticationKeysIsMutable();
       daiAuthenticationKeys_.set(index, value);
-      bitField0_ |= 0x00400000;
+      bitField0_ |= 0x00800000;
       onChanged();
       return this;
     }
@@ -8658,7 +8823,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       }
       ensureDaiAuthenticationKeysIsMutable();
       daiAuthenticationKeys_.add(value);
-      bitField0_ |= 0x00400000;
+      bitField0_ |= 0x00800000;
       onChanged();
       return this;
     }
@@ -8684,7 +8849,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
     public Builder addAllDaiAuthenticationKeys(java.lang.Iterable<java.lang.String> values) {
       ensureDaiAuthenticationKeysIsMutable();
       com.google.protobuf.AbstractMessageLite.Builder.addAll(values, daiAuthenticationKeys_);
-      bitField0_ |= 0x00400000;
+      bitField0_ |= 0x00800000;
       onChanged();
       return this;
     }
@@ -8708,7 +8873,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearDaiAuthenticationKeys() {
       daiAuthenticationKeys_ = com.google.protobuf.LazyStringArrayList.emptyList();
-      bitField0_ = (bitField0_ & ~0x00400000);
+      bitField0_ = (bitField0_ & ~0x00800000);
       ;
       onChanged();
       return this;
@@ -8739,7 +8904,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       checkByteStringIsUtf8(value);
       ensureDaiAuthenticationKeysIsMutable();
       daiAuthenticationKeys_.add(value);
-      bitField0_ |= 0x00400000;
+      bitField0_ |= 0x00800000;
       onChanged();
       return this;
     }
@@ -8752,7 +8917,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
         sourceContentConfigurations_ =
             new com.google.protobuf.LazyStringArrayList(sourceContentConfigurations_);
       }
-      bitField0_ |= 0x00800000;
+      bitField0_ |= 0x01000000;
     }
 
     /**
@@ -8867,7 +9032,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       }
       ensureSourceContentConfigurationsIsMutable();
       sourceContentConfigurations_.set(index, value);
-      bitField0_ |= 0x00800000;
+      bitField0_ |= 0x01000000;
       onChanged();
       return this;
     }
@@ -8896,7 +9061,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       }
       ensureSourceContentConfigurationsIsMutable();
       sourceContentConfigurations_.add(value);
-      bitField0_ |= 0x00800000;
+      bitField0_ |= 0x01000000;
       onChanged();
       return this;
     }
@@ -8922,7 +9087,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
     public Builder addAllSourceContentConfigurations(java.lang.Iterable<java.lang.String> values) {
       ensureSourceContentConfigurationsIsMutable();
       com.google.protobuf.AbstractMessageLite.Builder.addAll(values, sourceContentConfigurations_);
-      bitField0_ |= 0x00800000;
+      bitField0_ |= 0x01000000;
       onChanged();
       return this;
     }
@@ -8946,7 +9111,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearSourceContentConfigurations() {
       sourceContentConfigurations_ = com.google.protobuf.LazyStringArrayList.emptyList();
-      bitField0_ = (bitField0_ & ~0x00800000);
+      bitField0_ = (bitField0_ & ~0x01000000);
       ;
       onChanged();
       return this;
@@ -8977,7 +9142,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       checkByteStringIsUtf8(value);
       ensureSourceContentConfigurationsIsMutable();
       sourceContentConfigurations_.add(value);
-      bitField0_ |= 0x00800000;
+      bitField0_ |= 0x01000000;
       onChanged();
       return this;
     }
@@ -9000,7 +9165,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * @return Whether the adMediaDeliveryConfig field is set.
      */
     public boolean hasAdMediaDeliveryConfig() {
-      return ((bitField0_ & 0x01000000) != 0);
+      return ((bitField0_ & 0x02000000) != 0);
     }
 
     /**
@@ -9078,7 +9243,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       adMediaDeliveryConfig_ = value;
-      bitField0_ |= 0x01000000;
+      bitField0_ |= 0x02000000;
       onChanged();
       return this;
     }
@@ -9100,7 +9265,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearAdMediaDeliveryConfig() {
       adMediaDeliveryConfig_ = getDefaultInstance().getAdMediaDeliveryConfig();
-      bitField0_ = (bitField0_ & ~0x01000000);
+      bitField0_ = (bitField0_ & ~0x02000000);
       onChanged();
       return this;
     }
@@ -9127,7 +9292,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       adMediaDeliveryConfig_ = value;
-      bitField0_ |= 0x01000000;
+      bitField0_ |= 0x02000000;
       onChanged();
       return this;
     }
@@ -9154,7 +9319,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * @return Whether the prerollSettings field is set.
      */
     public boolean hasPrerollSettings() {
-      return ((bitField0_ & 0x02000000) != 0);
+      return ((bitField0_ & 0x04000000) != 0);
     }
 
     /**
@@ -9202,7 +9367,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       } else {
         prerollSettingsBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x02000000;
+      bitField0_ |= 0x04000000;
       onChanged();
       return this;
     }
@@ -9226,7 +9391,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       } else {
         prerollSettingsBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x02000000;
+      bitField0_ |= 0x04000000;
       onChanged();
       return this;
     }
@@ -9245,7 +9410,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     public Builder mergePrerollSettings(com.google.ads.admanager.v1.PrerollSettings value) {
       if (prerollSettingsBuilder_ == null) {
-        if (((bitField0_ & 0x02000000) != 0)
+        if (((bitField0_ & 0x04000000) != 0)
             && prerollSettings_ != null
             && prerollSettings_
                 != com.google.ads.admanager.v1.PrerollSettings.getDefaultInstance()) {
@@ -9257,7 +9422,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
         prerollSettingsBuilder_.mergeFrom(value);
       }
       if (prerollSettings_ != null) {
-        bitField0_ |= 0x02000000;
+        bitField0_ |= 0x04000000;
         onChanged();
       }
       return this;
@@ -9276,7 +9441,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public Builder clearPrerollSettings() {
-      bitField0_ = (bitField0_ & ~0x02000000);
+      bitField0_ = (bitField0_ & ~0x04000000);
       prerollSettings_ = null;
       if (prerollSettingsBuilder_ != null) {
         prerollSettingsBuilder_.dispose();
@@ -9299,7 +9464,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public com.google.ads.admanager.v1.PrerollSettings.Builder getPrerollSettingsBuilder() {
-      bitField0_ |= 0x02000000;
+      bitField0_ |= 0x04000000;
       onChanged();
       return internalGetPrerollSettingsFieldBuilder().getBuilder();
     }
@@ -9377,7 +9542,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * @return Whether the hlsSettings field is set.
      */
     public boolean hasHlsSettings() {
-      return ((bitField0_ & 0x04000000) != 0);
+      return ((bitField0_ & 0x08000000) != 0);
     }
 
     /**
@@ -9425,7 +9590,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       } else {
         hlsSettingsBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x04000000;
+      bitField0_ |= 0x08000000;
       onChanged();
       return this;
     }
@@ -9448,7 +9613,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       } else {
         hlsSettingsBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x04000000;
+      bitField0_ |= 0x08000000;
       onChanged();
       return this;
     }
@@ -9467,7 +9632,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     public Builder mergeHlsSettings(com.google.ads.admanager.v1.HlsSettings value) {
       if (hlsSettingsBuilder_ == null) {
-        if (((bitField0_ & 0x04000000) != 0)
+        if (((bitField0_ & 0x08000000) != 0)
             && hlsSettings_ != null
             && hlsSettings_ != com.google.ads.admanager.v1.HlsSettings.getDefaultInstance()) {
           getHlsSettingsBuilder().mergeFrom(value);
@@ -9478,7 +9643,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
         hlsSettingsBuilder_.mergeFrom(value);
       }
       if (hlsSettings_ != null) {
-        bitField0_ |= 0x04000000;
+        bitField0_ |= 0x08000000;
         onChanged();
       }
       return this;
@@ -9497,7 +9662,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public Builder clearHlsSettings() {
-      bitField0_ = (bitField0_ & ~0x04000000);
+      bitField0_ = (bitField0_ & ~0x08000000);
       hlsSettings_ = null;
       if (hlsSettingsBuilder_ != null) {
         hlsSettingsBuilder_.dispose();
@@ -9520,7 +9685,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public com.google.ads.admanager.v1.HlsSettings.Builder getHlsSettingsBuilder() {
-      bitField0_ |= 0x04000000;
+      bitField0_ |= 0x08000000;
       onChanged();
       return internalGetHlsSettingsFieldBuilder().getBuilder();
     }
@@ -9595,7 +9760,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasAllowlistedIpsEnabled() {
-      return ((bitField0_ & 0x08000000) != 0);
+      return ((bitField0_ & 0x10000000) != 0);
     }
 
     /**
@@ -9637,7 +9802,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
     public Builder setAllowlistedIpsEnabled(boolean value) {
 
       allowlistedIpsEnabled_ = value;
-      bitField0_ |= 0x08000000;
+      bitField0_ |= 0x10000000;
       onChanged();
       return this;
     }
@@ -9658,7 +9823,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearAllowlistedIpsEnabled() {
-      bitField0_ = (bitField0_ & ~0x08000000);
+      bitField0_ = (bitField0_ & ~0x10000000);
       allowlistedIpsEnabled_ = false;
       onChanged();
       return this;
@@ -9682,7 +9847,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasDynamicAdInsertionType() {
-      return ((bitField0_ & 0x10000000) != 0);
+      return ((bitField0_ & 0x20000000) != 0);
     }
 
     /**
@@ -9721,7 +9886,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     public Builder setDynamicAdInsertionTypeValue(int value) {
       dynamicAdInsertionType_ = value;
-      bitField0_ |= 0x10000000;
+      bitField0_ |= 0x20000000;
       onChanged();
       return this;
     }
@@ -9772,7 +9937,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       if (value == null) {
         throw new NullPointerException();
       }
-      bitField0_ |= 0x10000000;
+      bitField0_ |= 0x20000000;
       dynamicAdInsertionType_ = value.getNumber();
       onChanged();
       return this;
@@ -9793,7 +9958,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearDynamicAdInsertionType() {
-      bitField0_ = (bitField0_ & ~0x10000000);
+      bitField0_ = (bitField0_ & ~0x20000000);
       dynamicAdInsertionType_ = 0;
       onChanged();
       return this;
@@ -9819,7 +9984,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasRelativePlaylistDeliveryEnabled() {
-      return ((bitField0_ & 0x20000000) != 0);
+      return ((bitField0_ & 0x40000000) != 0);
     }
 
     /**
@@ -9863,7 +10028,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
     public Builder setRelativePlaylistDeliveryEnabled(boolean value) {
 
       relativePlaylistDeliveryEnabled_ = value;
-      bitField0_ |= 0x20000000;
+      bitField0_ |= 0x40000000;
       onChanged();
       return this;
     }
@@ -9885,7 +10050,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearRelativePlaylistDeliveryEnabled() {
-      bitField0_ = (bitField0_ & ~0x20000000);
+      bitField0_ = (bitField0_ & ~0x40000000);
       relativePlaylistDeliveryEnabled_ = false;
       onChanged();
       return this;
@@ -9908,7 +10073,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasStreamingFormat() {
-      return ((bitField0_ & 0x40000000) != 0);
+      return ((bitField0_ & 0x80000000) != 0);
     }
 
     /**
@@ -9945,7 +10110,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     public Builder setStreamingFormatValue(int value) {
       streamingFormat_ = value;
-      bitField0_ |= 0x40000000;
+      bitField0_ |= 0x80000000;
       onChanged();
       return this;
     }
@@ -9998,7 +10163,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       if (value == null) {
         throw new NullPointerException();
       }
-      bitField0_ |= 0x40000000;
+      bitField0_ |= 0x80000000;
       streamingFormat_ = value.getNumber();
       onChanged();
       return this;
@@ -10018,7 +10183,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearStreamingFormat() {
-      bitField0_ = (bitField0_ & ~0x40000000);
+      bitField0_ = (bitField0_ & ~0x80000000);
       streamingFormat_ = 0;
       onChanged();
       return this;
@@ -10039,7 +10204,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasPrefetchEnabled() {
-      return ((bitField0_ & 0x80000000) != 0);
+      return ((bitField1_ & 0x00000001) != 0);
     }
 
     /**
@@ -10073,7 +10238,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
     public Builder setPrefetchEnabled(boolean value) {
 
       prefetchEnabled_ = value;
-      bitField0_ |= 0x80000000;
+      bitField1_ |= 0x00000001;
       onChanged();
       return this;
     }
@@ -10090,7 +10255,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearPrefetchEnabled() {
-      bitField0_ = (bitField0_ & ~0x80000000);
+      bitField1_ = (bitField1_ & ~0x00000001);
       prefetchEnabled_ = false;
       onChanged();
       return this;
@@ -10117,7 +10282,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * @return Whether the prefetchSettings field is set.
      */
     public boolean hasPrefetchSettings() {
-      return ((bitField1_ & 0x00000001) != 0);
+      return ((bitField1_ & 0x00000002) != 0);
     }
 
     /**
@@ -10163,7 +10328,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       } else {
         prefetchSettingsBuilder_.setMessage(value);
       }
-      bitField1_ |= 0x00000001;
+      bitField1_ |= 0x00000002;
       onChanged();
       return this;
     }
@@ -10186,7 +10351,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       } else {
         prefetchSettingsBuilder_.setMessage(builderForValue.build());
       }
-      bitField1_ |= 0x00000001;
+      bitField1_ |= 0x00000002;
       onChanged();
       return this;
     }
@@ -10204,7 +10369,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     public Builder mergePrefetchSettings(com.google.ads.admanager.v1.PrefetchSettings value) {
       if (prefetchSettingsBuilder_ == null) {
-        if (((bitField1_ & 0x00000001) != 0)
+        if (((bitField1_ & 0x00000002) != 0)
             && prefetchSettings_ != null
             && prefetchSettings_
                 != com.google.ads.admanager.v1.PrefetchSettings.getDefaultInstance()) {
@@ -10216,7 +10381,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
         prefetchSettingsBuilder_.mergeFrom(value);
       }
       if (prefetchSettings_ != null) {
-        bitField1_ |= 0x00000001;
+        bitField1_ |= 0x00000002;
         onChanged();
       }
       return this;
@@ -10234,7 +10399,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public Builder clearPrefetchSettings() {
-      bitField1_ = (bitField1_ & ~0x00000001);
+      bitField1_ = (bitField1_ & ~0x00000002);
       prefetchSettings_ = null;
       if (prefetchSettingsBuilder_ != null) {
         prefetchSettingsBuilder_.dispose();
@@ -10256,7 +10421,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public com.google.ads.admanager.v1.PrefetchSettings.Builder getPrefetchSettingsBuilder() {
-      bitField1_ |= 0x00000001;
+      bitField1_ |= 0x00000002;
       onChanged();
       return internalGetPrefetchSettingsFieldBuilder().getBuilder();
     }
@@ -10329,7 +10494,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasForcedCueInEnabled() {
-      return ((bitField1_ & 0x00000002) != 0);
+      return ((bitField1_ & 0x00000004) != 0);
     }
 
     /**
@@ -10371,7 +10536,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
     public Builder setForcedCueInEnabled(boolean value) {
 
       forcedCueInEnabled_ = value;
-      bitField1_ |= 0x00000002;
+      bitField1_ |= 0x00000004;
       onChanged();
       return this;
     }
@@ -10392,7 +10557,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearForcedCueInEnabled() {
-      bitField1_ = (bitField1_ & ~0x00000002);
+      bitField1_ = (bitField1_ & ~0x00000004);
       forcedCueInEnabled_ = false;
       onChanged();
       return this;
@@ -10417,7 +10582,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasShortSegmentDroppingEnabled() {
-      return ((bitField1_ & 0x00000004) != 0);
+      return ((bitField1_ & 0x00000008) != 0);
     }
 
     /**
@@ -10459,7 +10624,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
     public Builder setShortSegmentDroppingEnabled(boolean value) {
 
       shortSegmentDroppingEnabled_ = value;
-      bitField1_ |= 0x00000004;
+      bitField1_ |= 0x00000008;
       onChanged();
       return this;
     }
@@ -10480,7 +10645,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearShortSegmentDroppingEnabled() {
-      bitField1_ = (bitField1_ & ~0x00000004);
+      bitField1_ = (bitField1_ & ~0x00000008);
       shortSegmentDroppingEnabled_ = false;
       onChanged();
       return this;
@@ -10505,7 +10670,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * @return Whether the customAssetKey field is set.
      */
     public boolean hasCustomAssetKey() {
-      return ((bitField1_ & 0x00000008) != 0);
+      return ((bitField1_ & 0x00000010) != 0);
     }
 
     /**
@@ -10586,7 +10751,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       customAssetKey_ = value;
-      bitField1_ |= 0x00000008;
+      bitField1_ |= 0x00000010;
       onChanged();
       return this;
     }
@@ -10609,7 +10774,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearCustomAssetKey() {
       customAssetKey_ = getDefaultInstance().getCustomAssetKey();
-      bitField1_ = (bitField1_ & ~0x00000008);
+      bitField1_ = (bitField1_ & ~0x00000010);
       onChanged();
       return this;
     }
@@ -10637,7 +10802,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       customAssetKey_ = value;
-      bitField1_ |= 0x00000008;
+      bitField1_ |= 0x00000010;
       onChanged();
       return this;
     }
@@ -10649,7 +10814,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       if (!daiEncodingProfiles_.isModifiable()) {
         daiEncodingProfiles_ = new com.google.protobuf.LazyStringArrayList(daiEncodingProfiles_);
       }
-      bitField1_ |= 0x00000010;
+      bitField1_ |= 0x00000020;
     }
 
     /**
@@ -10754,7 +10919,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       }
       ensureDaiEncodingProfilesIsMutable();
       daiEncodingProfiles_.set(index, value);
-      bitField1_ |= 0x00000010;
+      bitField1_ |= 0x00000020;
       onChanged();
       return this;
     }
@@ -10781,7 +10946,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       }
       ensureDaiEncodingProfilesIsMutable();
       daiEncodingProfiles_.add(value);
-      bitField1_ |= 0x00000010;
+      bitField1_ |= 0x00000020;
       onChanged();
       return this;
     }
@@ -10805,7 +10970,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
     public Builder addAllDaiEncodingProfiles(java.lang.Iterable<java.lang.String> values) {
       ensureDaiEncodingProfilesIsMutable();
       com.google.protobuf.AbstractMessageLite.Builder.addAll(values, daiEncodingProfiles_);
-      bitField1_ |= 0x00000010;
+      bitField1_ |= 0x00000020;
       onChanged();
       return this;
     }
@@ -10827,7 +10992,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearDaiEncodingProfiles() {
       daiEncodingProfiles_ = com.google.protobuf.LazyStringArrayList.emptyList();
-      bitField1_ = (bitField1_ & ~0x00000010);
+      bitField1_ = (bitField1_ & ~0x00000020);
       ;
       onChanged();
       return this;
@@ -10856,7 +11021,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       checkByteStringIsUtf8(value);
       ensureDaiEncodingProfilesIsMutable();
       daiEncodingProfiles_.add(value);
-      bitField1_ |= 0x00000010;
+      bitField1_ |= 0x00000020;
       onChanged();
       return this;
     }
@@ -10869,7 +11034,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
         segmentUrlAuthenticationKeys_ =
             new com.google.protobuf.LazyStringArrayList(segmentUrlAuthenticationKeys_);
       }
-      bitField1_ |= 0x00000020;
+      bitField1_ |= 0x00000040;
     }
 
     /**
@@ -10974,7 +11139,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       }
       ensureSegmentUrlAuthenticationKeysIsMutable();
       segmentUrlAuthenticationKeys_.set(index, value);
-      bitField1_ |= 0x00000020;
+      bitField1_ |= 0x00000040;
       onChanged();
       return this;
     }
@@ -11001,7 +11166,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       }
       ensureSegmentUrlAuthenticationKeysIsMutable();
       segmentUrlAuthenticationKeys_.add(value);
-      bitField1_ |= 0x00000020;
+      bitField1_ |= 0x00000040;
       onChanged();
       return this;
     }
@@ -11025,7 +11190,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
     public Builder addAllSegmentUrlAuthenticationKeys(java.lang.Iterable<java.lang.String> values) {
       ensureSegmentUrlAuthenticationKeysIsMutable();
       com.google.protobuf.AbstractMessageLite.Builder.addAll(values, segmentUrlAuthenticationKeys_);
-      bitField1_ |= 0x00000020;
+      bitField1_ |= 0x00000040;
       onChanged();
       return this;
     }
@@ -11047,7 +11212,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearSegmentUrlAuthenticationKeys() {
       segmentUrlAuthenticationKeys_ = com.google.protobuf.LazyStringArrayList.emptyList();
-      bitField1_ = (bitField1_ & ~0x00000020);
+      bitField1_ = (bitField1_ & ~0x00000040);
       ;
       onChanged();
       return this;
@@ -11076,7 +11241,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       checkByteStringIsUtf8(value);
       ensureSegmentUrlAuthenticationKeysIsMutable();
       segmentUrlAuthenticationKeys_.add(value);
-      bitField1_ |= 0x00000020;
+      bitField1_ |= 0x00000040;
       onChanged();
       return this;
     }
@@ -11087,7 +11252,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       if (!adBreakMarkups_.isModifiable()) {
         adBreakMarkups_ = makeMutableCopy(adBreakMarkups_);
       }
-      bitField1_ |= 0x00000040;
+      bitField1_ |= 0x00000080;
     }
 
     /**
@@ -11245,7 +11410,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearAdBreakMarkups() {
       adBreakMarkups_ = emptyIntList();
-      bitField1_ = (bitField1_ & ~0x00000040);
+      bitField1_ = (bitField1_ & ~0x00000080);
       onChanged();
       return this;
     }
@@ -11376,7 +11541,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasAdBreakMarkupTypesEnabled() {
-      return ((bitField1_ & 0x00000080) != 0);
+      return ((bitField1_ & 0x00000100) != 0);
     }
 
     /**
@@ -11418,7 +11583,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
     public Builder setAdBreakMarkupTypesEnabled(boolean value) {
 
       adBreakMarkupTypesEnabled_ = value;
-      bitField1_ |= 0x00000080;
+      bitField1_ |= 0x00000100;
       onChanged();
       return this;
     }
@@ -11439,7 +11604,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearAdBreakMarkupTypesEnabled() {
-      bitField1_ = (bitField1_ & ~0x00000080);
+      bitField1_ = (bitField1_ & ~0x00000100);
       adBreakMarkupTypesEnabled_ = false;
       onChanged();
       return this;
@@ -11466,7 +11631,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * @return Whether the liveStreamConditioning field is set.
      */
     public boolean hasLiveStreamConditioning() {
-      return ((bitField1_ & 0x00000100) != 0);
+      return ((bitField1_ & 0x00000200) != 0);
     }
 
     /**
@@ -11513,7 +11678,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       } else {
         liveStreamConditioningBuilder_.setMessage(value);
       }
-      bitField1_ |= 0x00000100;
+      bitField1_ |= 0x00000200;
       onChanged();
       return this;
     }
@@ -11536,7 +11701,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       } else {
         liveStreamConditioningBuilder_.setMessage(builderForValue.build());
       }
-      bitField1_ |= 0x00000100;
+      bitField1_ |= 0x00000200;
       onChanged();
       return this;
     }
@@ -11555,7 +11720,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
     public Builder mergeLiveStreamConditioning(
         com.google.ads.admanager.v1.LiveStreamConditioning value) {
       if (liveStreamConditioningBuilder_ == null) {
-        if (((bitField1_ & 0x00000100) != 0)
+        if (((bitField1_ & 0x00000200) != 0)
             && liveStreamConditioning_ != null
             && liveStreamConditioning_
                 != com.google.ads.admanager.v1.LiveStreamConditioning.getDefaultInstance()) {
@@ -11567,7 +11732,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
         liveStreamConditioningBuilder_.mergeFrom(value);
       }
       if (liveStreamConditioning_ != null) {
-        bitField1_ |= 0x00000100;
+        bitField1_ |= 0x00000200;
         onChanged();
       }
       return this;
@@ -11585,7 +11750,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public Builder clearLiveStreamConditioning() {
-      bitField1_ = (bitField1_ & ~0x00000100);
+      bitField1_ = (bitField1_ & ~0x00000200);
       liveStreamConditioning_ = null;
       if (liveStreamConditioningBuilder_ != null) {
         liveStreamConditioningBuilder_.dispose();
@@ -11608,7 +11773,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     public com.google.ads.admanager.v1.LiveStreamConditioning.Builder
         getLiveStreamConditioningBuilder() {
-      bitField1_ |= 0x00000100;
+      bitField1_ |= 0x00000200;
       onChanged();
       return internalGetLiveStreamConditioningFieldBuilder().getBuilder();
     }
@@ -11681,7 +11846,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasEarlyBreakNotificationMultiBreakSchedulingEnabled() {
-      return ((bitField1_ & 0x00000200) != 0);
+      return ((bitField1_ & 0x00000400) != 0);
     }
 
     /**
@@ -11721,7 +11886,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
     public Builder setEarlyBreakNotificationMultiBreakSchedulingEnabled(boolean value) {
 
       earlyBreakNotificationMultiBreakSchedulingEnabled_ = value;
-      bitField1_ |= 0x00000200;
+      bitField1_ |= 0x00000400;
       onChanged();
       return this;
     }
@@ -11741,7 +11906,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearEarlyBreakNotificationMultiBreakSchedulingEnabled() {
-      bitField1_ = (bitField1_ & ~0x00000200);
+      bitField1_ = (bitField1_ & ~0x00000400);
       earlyBreakNotificationMultiBreakSchedulingEnabled_ = false;
       onChanged();
       return this;
@@ -11769,7 +11934,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * @return Whether the adPodTrimTolerance field is set.
      */
     public boolean hasAdPodTrimTolerance() {
-      return ((bitField1_ & 0x00000400) != 0);
+      return ((bitField1_ & 0x00000800) != 0);
     }
 
     /**
@@ -11817,7 +11982,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       } else {
         adPodTrimToleranceBuilder_.setMessage(value);
       }
-      bitField1_ |= 0x00000400;
+      bitField1_ |= 0x00000800;
       onChanged();
       return this;
     }
@@ -11840,7 +12005,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       } else {
         adPodTrimToleranceBuilder_.setMessage(builderForValue.build());
       }
-      bitField1_ |= 0x00000400;
+      bitField1_ |= 0x00000800;
       onChanged();
       return this;
     }
@@ -11859,7 +12024,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     public Builder mergeAdPodTrimTolerance(com.google.protobuf.Duration value) {
       if (adPodTrimToleranceBuilder_ == null) {
-        if (((bitField1_ & 0x00000400) != 0)
+        if (((bitField1_ & 0x00000800) != 0)
             && adPodTrimTolerance_ != null
             && adPodTrimTolerance_ != com.google.protobuf.Duration.getDefaultInstance()) {
           getAdPodTrimToleranceBuilder().mergeFrom(value);
@@ -11870,7 +12035,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
         adPodTrimToleranceBuilder_.mergeFrom(value);
       }
       if (adPodTrimTolerance_ != null) {
-        bitField1_ |= 0x00000400;
+        bitField1_ |= 0x00000800;
         onChanged();
       }
       return this;
@@ -11889,7 +12054,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public Builder clearAdPodTrimTolerance() {
-      bitField1_ = (bitField1_ & ~0x00000400);
+      bitField1_ = (bitField1_ & ~0x00000800);
       adPodTrimTolerance_ = null;
       if (adPodTrimToleranceBuilder_ != null) {
         adPodTrimToleranceBuilder_.dispose();
@@ -11912,7 +12077,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public com.google.protobuf.Duration.Builder getAdPodTrimToleranceBuilder() {
-      bitField1_ |= 0x00000400;
+      bitField1_ |= 0x00000800;
       onChanged();
       return internalGetAdPodTrimToleranceFieldBuilder().getBuilder();
     }
@@ -11985,7 +12150,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * @return Whether the effectiveAssetKey field is set.
      */
     public boolean hasEffectiveAssetKey() {
-      return ((bitField1_ & 0x00000800) != 0);
+      return ((bitField1_ & 0x00001000) != 0);
     }
 
     /**
@@ -12060,7 +12225,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       effectiveAssetKey_ = value;
-      bitField1_ |= 0x00000800;
+      bitField1_ |= 0x00001000;
       onChanged();
       return this;
     }
@@ -12081,7 +12246,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearEffectiveAssetKey() {
       effectiveAssetKey_ = getDefaultInstance().getEffectiveAssetKey();
-      bitField1_ = (bitField1_ & ~0x00000800);
+      bitField1_ = (bitField1_ & ~0x00001000);
       onChanged();
       return this;
     }
@@ -12107,7 +12272,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       effectiveAssetKey_ = value;
-      bitField1_ |= 0x00000800;
+      bitField1_ |= 0x00001000;
       onChanged();
       return this;
     }
@@ -12133,7 +12298,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * @return Whether the auxiliaryAdSettings field is set.
      */
     public boolean hasAuxiliaryAdSettings() {
-      return ((bitField1_ & 0x00001000) != 0);
+      return ((bitField1_ & 0x00002000) != 0);
     }
 
     /**
@@ -12179,7 +12344,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       } else {
         auxiliaryAdSettingsBuilder_.setMessage(value);
       }
-      bitField1_ |= 0x00001000;
+      bitField1_ |= 0x00002000;
       onChanged();
       return this;
     }
@@ -12202,7 +12367,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
       } else {
         auxiliaryAdSettingsBuilder_.setMessage(builderForValue.build());
       }
-      bitField1_ |= 0x00001000;
+      bitField1_ |= 0x00002000;
       onChanged();
       return this;
     }
@@ -12220,7 +12385,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      */
     public Builder mergeAuxiliaryAdSettings(com.google.ads.admanager.v1.AuxiliaryAdSettings value) {
       if (auxiliaryAdSettingsBuilder_ == null) {
-        if (((bitField1_ & 0x00001000) != 0)
+        if (((bitField1_ & 0x00002000) != 0)
             && auxiliaryAdSettings_ != null
             && auxiliaryAdSettings_
                 != com.google.ads.admanager.v1.AuxiliaryAdSettings.getDefaultInstance()) {
@@ -12232,7 +12397,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
         auxiliaryAdSettingsBuilder_.mergeFrom(value);
       }
       if (auxiliaryAdSettings_ != null) {
-        bitField1_ |= 0x00001000;
+        bitField1_ |= 0x00002000;
         onChanged();
       }
       return this;
@@ -12250,7 +12415,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public Builder clearAuxiliaryAdSettings() {
-      bitField1_ = (bitField1_ & ~0x00001000);
+      bitField1_ = (bitField1_ & ~0x00002000);
       auxiliaryAdSettings_ = null;
       if (auxiliaryAdSettingsBuilder_ != null) {
         auxiliaryAdSettingsBuilder_.dispose();
@@ -12272,7 +12437,7 @@ public final class LiveStream extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public com.google.ads.admanager.v1.AuxiliaryAdSettings.Builder getAuxiliaryAdSettingsBuilder() {
-      bitField1_ |= 0x00001000;
+      bitField1_ |= 0x00002000;
       onChanged();
       return internalGetAuxiliaryAdSettingsFieldBuilder().getBuilder();
     }

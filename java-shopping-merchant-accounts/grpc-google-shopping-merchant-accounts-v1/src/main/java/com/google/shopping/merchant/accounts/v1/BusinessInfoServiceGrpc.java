@@ -22,6 +22,10 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
  *
  * <pre>
  * Service to support business info API.
+ * For more information, see [Add your business
+ * information](https://support.google.com/merchants/answer/14286818#add_bus_info)
+ * and [Update your business
+ * information](https://developers.google.com/merchant/api/guides/accounts/create-accounts#update_your_business_information).
  * </pre>
  */
 @io.grpc.stub.annotations.GrpcGenerated
@@ -188,6 +192,10 @@ public final class BusinessInfoServiceGrpc {
    *
    * <pre>
    * Service to support business info API.
+   * For more information, see [Add your business
+   * information](https://support.google.com/merchants/answer/14286818#add_bus_info)
+   * and [Update your business
+   * information](https://developers.google.com/merchant/api/guides/accounts/create-accounts#update_your_business_information).
    * </pre>
    */
   public interface AsyncService {
@@ -229,6 +237,10 @@ public final class BusinessInfoServiceGrpc {
    *
    * <pre>
    * Service to support business info API.
+   * For more information, see [Add your business
+   * information](https://support.google.com/merchants/answer/14286818#add_bus_info)
+   * and [Update your business
+   * information](https://developers.google.com/merchant/api/guides/accounts/create-accounts#update_your_business_information).
    * </pre>
    */
   public abstract static class BusinessInfoServiceImplBase
@@ -245,6 +257,10 @@ public final class BusinessInfoServiceGrpc {
    *
    * <pre>
    * Service to support business info API.
+   * For more information, see [Add your business
+   * information](https://support.google.com/merchants/answer/14286818#add_bus_info)
+   * and [Update your business
+   * information](https://developers.google.com/merchant/api/guides/accounts/create-accounts#update_your_business_information).
    * </pre>
    */
   public static final class BusinessInfoServiceStub
@@ -300,6 +316,10 @@ public final class BusinessInfoServiceGrpc {
    *
    * <pre>
    * Service to support business info API.
+   * For more information, see [Add your business
+   * information](https://support.google.com/merchants/answer/14286818#add_bus_info)
+   * and [Update your business
+   * information](https://developers.google.com/merchant/api/guides/accounts/create-accounts#update_your_business_information).
    * </pre>
    */
   public static final class BusinessInfoServiceBlockingV2Stub
@@ -350,6 +370,10 @@ public final class BusinessInfoServiceGrpc {
    *
    * <pre>
    * Service to support business info API.
+   * For more information, see [Add your business
+   * information](https://support.google.com/merchants/answer/14286818#add_bus_info)
+   * and [Update your business
+   * information](https://developers.google.com/merchant/api/guides/accounts/create-accounts#update_your_business_information).
    * </pre>
    */
   public static final class BusinessInfoServiceBlockingStub
@@ -398,6 +422,10 @@ public final class BusinessInfoServiceGrpc {
    *
    * <pre>
    * Service to support business info API.
+   * For more information, see [Add your business
+   * information](https://support.google.com/merchants/answer/14286818#add_bus_info)
+   * and [Update your business
+   * information](https://developers.google.com/merchant/api/guides/accounts/create-accounts#update_your_business_information).
    * </pre>
    */
   public static final class BusinessInfoServiceFutureStub

@@ -284,7 +284,13 @@ public class ProfilerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * CreateProfile creates a new profile resource in the online mode.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createProfile(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ProfilerServiceSettings}.
+   *
+   * <p>CreateProfile creates a new profile resource in the online mode.
    *
    * <p>_Direct use of this API is discouraged, please use a [supported profiler
    * agent](https://cloud.google.com/profiler/docs/about-profiler#profiling_agent) instead for
@@ -431,7 +437,14 @@ public class ProfilerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * CreateOfflineProfile creates a new profile resource in the offline mode. The client provides
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createOfflineProfile(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProfilerServiceSettings}.
+   *
+   * <p>CreateOfflineProfile creates a new profile resource in the offline mode. The client provides
    * the profile to create along with the profile bytes, the server records it.
    *
    * <p>_Direct use of this API is discouraged, please use a [supported profiler
@@ -537,7 +550,13 @@ public class ProfilerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * UpdateProfile updates the profile bytes and labels on the profile resource created in the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateProfile(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ProfilerServiceSettings}.
+   *
+   * <p>UpdateProfile updates the profile bytes and labels on the profile resource created in the
    * online mode. Updating the bytes for profiles created in the offline mode is currently not
    * supported: the profile content must be provided at the time of the profile creation.
    *

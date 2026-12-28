@@ -20,6 +20,8 @@ import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.
 import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListAgentAnomalyDetectionScopesPagedResponse;
 import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListAnalyzedInvocationsPagedResponse;
 import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListAnalyzedSessionsPagedResponse;
+import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListDetectorRevisionsPagedResponse;
+import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListDetectorsPagedResponse;
 import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListLocationsPagedResponse;
 import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListMonitoredAgentsPagedResponse;
 
@@ -60,15 +62,21 @@ import com.google.cloud.aiplatform.v1.ClearTrainingDataRequest;
 import com.google.cloud.aiplatform.v1.ClearTrainingDataResponse;
 import com.google.cloud.aiplatform.v1.CreateAgentAnomalyDetectionScopeOperationMetadata;
 import com.google.cloud.aiplatform.v1.CreateAgentAnomalyDetectionScopeRequest;
+import com.google.cloud.aiplatform.v1.CreateDetectorRequest;
 import com.google.cloud.aiplatform.v1.DeleteAgentAnomalyDetectionScopeOperationMetadata;
 import com.google.cloud.aiplatform.v1.DeleteAgentAnomalyDetectionScopeRequest;
+import com.google.cloud.aiplatform.v1.DeleteDetectorRequest;
+import com.google.cloud.aiplatform.v1.Detector;
+import com.google.cloud.aiplatform.v1.DisableDetectorRequest;
 import com.google.cloud.aiplatform.v1.DisableMonitoredAgentOperationMetadata;
 import com.google.cloud.aiplatform.v1.DisableMonitoredAgentRequest;
+import com.google.cloud.aiplatform.v1.EnableDetectorRequest;
 import com.google.cloud.aiplatform.v1.EnableMonitoredAgentOperationMetadata;
 import com.google.cloud.aiplatform.v1.EnableMonitoredAgentRequest;
 import com.google.cloud.aiplatform.v1.GetAgentAnomalyDetectionScopeRequest;
 import com.google.cloud.aiplatform.v1.GetAnalyzedInvocationRequest;
 import com.google.cloud.aiplatform.v1.GetAnalyzedSessionRequest;
+import com.google.cloud.aiplatform.v1.GetDetectorRequest;
 import com.google.cloud.aiplatform.v1.GetMonitoredAgentRequest;
 import com.google.cloud.aiplatform.v1.ListAgentAnomalyDetectionScopesRequest;
 import com.google.cloud.aiplatform.v1.ListAgentAnomalyDetectionScopesResponse;
@@ -76,9 +84,14 @@ import com.google.cloud.aiplatform.v1.ListAnalyzedInvocationsRequest;
 import com.google.cloud.aiplatform.v1.ListAnalyzedInvocationsResponse;
 import com.google.cloud.aiplatform.v1.ListAnalyzedSessionsRequest;
 import com.google.cloud.aiplatform.v1.ListAnalyzedSessionsResponse;
+import com.google.cloud.aiplatform.v1.ListDetectorRevisionsRequest;
+import com.google.cloud.aiplatform.v1.ListDetectorRevisionsResponse;
+import com.google.cloud.aiplatform.v1.ListDetectorsRequest;
+import com.google.cloud.aiplatform.v1.ListDetectorsResponse;
 import com.google.cloud.aiplatform.v1.ListMonitoredAgentsRequest;
 import com.google.cloud.aiplatform.v1.ListMonitoredAgentsResponse;
 import com.google.cloud.aiplatform.v1.MonitoredAgent;
+import com.google.cloud.aiplatform.v1.UpdateDetectorRequest;
 import com.google.cloud.location.GetLocationRequest;
 import com.google.cloud.location.ListLocationsRequest;
 import com.google.cloud.location.ListLocationsResponse;
@@ -225,6 +238,20 @@ public class AgentAnomalyDetectionServiceStubSettings
           ListAgentAnomalyDetectionScopesResponse,
           ListAgentAnomalyDetectionScopesPagedResponse>
       listAgentAnomalyDetectionScopesSettings;
+  private final UnaryCallSettings<CreateDetectorRequest, Detector> createDetectorSettings;
+  private final PagedCallSettings<
+          ListDetectorsRequest, ListDetectorsResponse, ListDetectorsPagedResponse>
+      listDetectorsSettings;
+  private final UnaryCallSettings<GetDetectorRequest, Detector> getDetectorSettings;
+  private final PagedCallSettings<
+          ListDetectorRevisionsRequest,
+          ListDetectorRevisionsResponse,
+          ListDetectorRevisionsPagedResponse>
+      listDetectorRevisionsSettings;
+  private final UnaryCallSettings<UpdateDetectorRequest, Detector> updateDetectorSettings;
+  private final UnaryCallSettings<EnableDetectorRequest, Detector> enableDetectorSettings;
+  private final UnaryCallSettings<DisableDetectorRequest, Detector> disableDetectorSettings;
+  private final UnaryCallSettings<DeleteDetectorRequest, Empty> deleteDetectorSettings;
   private final PagedCallSettings<
           ListAnalyzedSessionsRequest,
           ListAnalyzedSessionsResponse,
@@ -339,6 +366,78 @@ public class AgentAnomalyDetectionServiceStubSettings
             public Iterable<AgentAnomalyDetectionScope> extractResources(
                 ListAgentAnomalyDetectionScopesResponse payload) {
               return payload.getAgentAnomalyDetectionScopesList();
+            }
+          };
+
+  private static final PagedListDescriptor<ListDetectorsRequest, ListDetectorsResponse, Detector>
+      LIST_DETECTORS_PAGE_STR_DESC =
+          new PagedListDescriptor<ListDetectorsRequest, ListDetectorsResponse, Detector>() {
+            @Override
+            public String emptyToken() {
+              return "";
+            }
+
+            @Override
+            public ListDetectorsRequest injectToken(ListDetectorsRequest payload, String token) {
+              return ListDetectorsRequest.newBuilder(payload).setPageToken(token).build();
+            }
+
+            @Override
+            public ListDetectorsRequest injectPageSize(ListDetectorsRequest payload, int pageSize) {
+              return ListDetectorsRequest.newBuilder(payload).setPageSize(pageSize).build();
+            }
+
+            @Override
+            public Integer extractPageSize(ListDetectorsRequest payload) {
+              return payload.getPageSize();
+            }
+
+            @Override
+            public String extractNextToken(ListDetectorsResponse payload) {
+              return payload.getNextPageToken();
+            }
+
+            @Override
+            public Iterable<Detector> extractResources(ListDetectorsResponse payload) {
+              return payload.getDetectorsList();
+            }
+          };
+
+  private static final PagedListDescriptor<
+          ListDetectorRevisionsRequest, ListDetectorRevisionsResponse, Detector>
+      LIST_DETECTOR_REVISIONS_PAGE_STR_DESC =
+          new PagedListDescriptor<
+              ListDetectorRevisionsRequest, ListDetectorRevisionsResponse, Detector>() {
+            @Override
+            public String emptyToken() {
+              return "";
+            }
+
+            @Override
+            public ListDetectorRevisionsRequest injectToken(
+                ListDetectorRevisionsRequest payload, String token) {
+              return ListDetectorRevisionsRequest.newBuilder(payload).setPageToken(token).build();
+            }
+
+            @Override
+            public ListDetectorRevisionsRequest injectPageSize(
+                ListDetectorRevisionsRequest payload, int pageSize) {
+              return ListDetectorRevisionsRequest.newBuilder(payload).setPageSize(pageSize).build();
+            }
+
+            @Override
+            public Integer extractPageSize(ListDetectorRevisionsRequest payload) {
+              return payload.getPageSize();
+            }
+
+            @Override
+            public String extractNextToken(ListDetectorRevisionsResponse payload) {
+              return payload.getNextPageToken();
+            }
+
+            @Override
+            public Iterable<Detector> extractResources(ListDetectorRevisionsResponse payload) {
+              return payload.getDetectorsList();
             }
           };
 
@@ -560,6 +659,46 @@ public class AgentAnomalyDetectionServiceStubSettings
           };
 
   private static final PagedListResponseFactory<
+          ListDetectorsRequest, ListDetectorsResponse, ListDetectorsPagedResponse>
+      LIST_DETECTORS_PAGE_STR_FACT =
+          new PagedListResponseFactory<
+              ListDetectorsRequest, ListDetectorsResponse, ListDetectorsPagedResponse>() {
+            @Override
+            public ApiFuture<ListDetectorsPagedResponse> getFuturePagedResponse(
+                UnaryCallable<ListDetectorsRequest, ListDetectorsResponse> callable,
+                ListDetectorsRequest request,
+                ApiCallContext context,
+                ApiFuture<ListDetectorsResponse> futureResponse) {
+              PageContext<ListDetectorsRequest, ListDetectorsResponse, Detector> pageContext =
+                  PageContext.create(callable, LIST_DETECTORS_PAGE_STR_DESC, request, context);
+              return ListDetectorsPagedResponse.createAsync(pageContext, futureResponse);
+            }
+          };
+
+  private static final PagedListResponseFactory<
+          ListDetectorRevisionsRequest,
+          ListDetectorRevisionsResponse,
+          ListDetectorRevisionsPagedResponse>
+      LIST_DETECTOR_REVISIONS_PAGE_STR_FACT =
+          new PagedListResponseFactory<
+              ListDetectorRevisionsRequest,
+              ListDetectorRevisionsResponse,
+              ListDetectorRevisionsPagedResponse>() {
+            @Override
+            public ApiFuture<ListDetectorRevisionsPagedResponse> getFuturePagedResponse(
+                UnaryCallable<ListDetectorRevisionsRequest, ListDetectorRevisionsResponse> callable,
+                ListDetectorRevisionsRequest request,
+                ApiCallContext context,
+                ApiFuture<ListDetectorRevisionsResponse> futureResponse) {
+              PageContext<ListDetectorRevisionsRequest, ListDetectorRevisionsResponse, Detector>
+                  pageContext =
+                      PageContext.create(
+                          callable, LIST_DETECTOR_REVISIONS_PAGE_STR_DESC, request, context);
+              return ListDetectorRevisionsPagedResponse.createAsync(pageContext, futureResponse);
+            }
+          };
+
+  private static final PagedListResponseFactory<
           ListAnalyzedSessionsRequest,
           ListAnalyzedSessionsResponse,
           ListAnalyzedSessionsPagedResponse>
@@ -735,6 +874,51 @@ public class AgentAnomalyDetectionServiceStubSettings
           ListAgentAnomalyDetectionScopesPagedResponse>
       listAgentAnomalyDetectionScopesSettings() {
     return listAgentAnomalyDetectionScopesSettings;
+  }
+
+  /** Returns the object with the settings used for calls to createDetector. */
+  public UnaryCallSettings<CreateDetectorRequest, Detector> createDetectorSettings() {
+    return createDetectorSettings;
+  }
+
+  /** Returns the object with the settings used for calls to listDetectors. */
+  public PagedCallSettings<ListDetectorsRequest, ListDetectorsResponse, ListDetectorsPagedResponse>
+      listDetectorsSettings() {
+    return listDetectorsSettings;
+  }
+
+  /** Returns the object with the settings used for calls to getDetector. */
+  public UnaryCallSettings<GetDetectorRequest, Detector> getDetectorSettings() {
+    return getDetectorSettings;
+  }
+
+  /** Returns the object with the settings used for calls to listDetectorRevisions. */
+  public PagedCallSettings<
+          ListDetectorRevisionsRequest,
+          ListDetectorRevisionsResponse,
+          ListDetectorRevisionsPagedResponse>
+      listDetectorRevisionsSettings() {
+    return listDetectorRevisionsSettings;
+  }
+
+  /** Returns the object with the settings used for calls to updateDetector. */
+  public UnaryCallSettings<UpdateDetectorRequest, Detector> updateDetectorSettings() {
+    return updateDetectorSettings;
+  }
+
+  /** Returns the object with the settings used for calls to enableDetector. */
+  public UnaryCallSettings<EnableDetectorRequest, Detector> enableDetectorSettings() {
+    return enableDetectorSettings;
+  }
+
+  /** Returns the object with the settings used for calls to disableDetector. */
+  public UnaryCallSettings<DisableDetectorRequest, Detector> disableDetectorSettings() {
+    return disableDetectorSettings;
+  }
+
+  /** Returns the object with the settings used for calls to deleteDetector. */
+  public UnaryCallSettings<DeleteDetectorRequest, Empty> deleteDetectorSettings() {
+    return deleteDetectorSettings;
   }
 
   /** Returns the object with the settings used for calls to listAnalyzedSessions. */
@@ -917,6 +1101,14 @@ public class AgentAnomalyDetectionServiceStubSettings
         settingsBuilder.createAgentAnomalyDetectionScopeOperationSettings().build();
     listAgentAnomalyDetectionScopesSettings =
         settingsBuilder.listAgentAnomalyDetectionScopesSettings().build();
+    createDetectorSettings = settingsBuilder.createDetectorSettings().build();
+    listDetectorsSettings = settingsBuilder.listDetectorsSettings().build();
+    getDetectorSettings = settingsBuilder.getDetectorSettings().build();
+    listDetectorRevisionsSettings = settingsBuilder.listDetectorRevisionsSettings().build();
+    updateDetectorSettings = settingsBuilder.updateDetectorSettings().build();
+    enableDetectorSettings = settingsBuilder.enableDetectorSettings().build();
+    disableDetectorSettings = settingsBuilder.disableDetectorSettings().build();
+    deleteDetectorSettings = settingsBuilder.deleteDetectorSettings().build();
     listAnalyzedSessionsSettings = settingsBuilder.listAnalyzedSessionsSettings().build();
     getAnalyzedSessionSettings = settingsBuilder.getAnalyzedSessionSettings().build();
     listAnalyzedInvocationsSettings = settingsBuilder.listAnalyzedInvocationsSettings().build();
@@ -984,6 +1176,21 @@ public class AgentAnomalyDetectionServiceStubSettings
             ListAgentAnomalyDetectionScopesResponse,
             ListAgentAnomalyDetectionScopesPagedResponse>
         listAgentAnomalyDetectionScopesSettings;
+    private final UnaryCallSettings.Builder<CreateDetectorRequest, Detector> createDetectorSettings;
+    private final PagedCallSettings.Builder<
+            ListDetectorsRequest, ListDetectorsResponse, ListDetectorsPagedResponse>
+        listDetectorsSettings;
+    private final UnaryCallSettings.Builder<GetDetectorRequest, Detector> getDetectorSettings;
+    private final PagedCallSettings.Builder<
+            ListDetectorRevisionsRequest,
+            ListDetectorRevisionsResponse,
+            ListDetectorRevisionsPagedResponse>
+        listDetectorRevisionsSettings;
+    private final UnaryCallSettings.Builder<UpdateDetectorRequest, Detector> updateDetectorSettings;
+    private final UnaryCallSettings.Builder<EnableDetectorRequest, Detector> enableDetectorSettings;
+    private final UnaryCallSettings.Builder<DisableDetectorRequest, Detector>
+        disableDetectorSettings;
+    private final UnaryCallSettings.Builder<DeleteDetectorRequest, Empty> deleteDetectorSettings;
     private final PagedCallSettings.Builder<
             ListAnalyzedSessionsRequest,
             ListAnalyzedSessionsResponse,
@@ -1057,6 +1264,15 @@ public class AgentAnomalyDetectionServiceStubSettings
       createAgentAnomalyDetectionScopeOperationSettings = OperationCallSettings.newBuilder();
       listAgentAnomalyDetectionScopesSettings =
           PagedCallSettings.newBuilder(LIST_AGENT_ANOMALY_DETECTION_SCOPES_PAGE_STR_FACT);
+      createDetectorSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      listDetectorsSettings = PagedCallSettings.newBuilder(LIST_DETECTORS_PAGE_STR_FACT);
+      getDetectorSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      listDetectorRevisionsSettings =
+          PagedCallSettings.newBuilder(LIST_DETECTOR_REVISIONS_PAGE_STR_FACT);
+      updateDetectorSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      enableDetectorSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      disableDetectorSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      deleteDetectorSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       listAnalyzedSessionsSettings =
           PagedCallSettings.newBuilder(LIST_ANALYZED_SESSIONS_PAGE_STR_FACT);
       getAnalyzedSessionSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
@@ -1083,6 +1299,14 @@ public class AgentAnomalyDetectionServiceStubSettings
               deleteAgentAnomalyDetectionScopeSettings,
               createAgentAnomalyDetectionScopeSettings,
               listAgentAnomalyDetectionScopesSettings,
+              createDetectorSettings,
+              listDetectorsSettings,
+              getDetectorSettings,
+              listDetectorRevisionsSettings,
+              updateDetectorSettings,
+              enableDetectorSettings,
+              disableDetectorSettings,
+              deleteDetectorSettings,
               listAnalyzedSessionsSettings,
               getAnalyzedSessionSettings,
               listAnalyzedInvocationsSettings,
@@ -1120,6 +1344,14 @@ public class AgentAnomalyDetectionServiceStubSettings
           settings.createAgentAnomalyDetectionScopeOperationSettings.toBuilder();
       listAgentAnomalyDetectionScopesSettings =
           settings.listAgentAnomalyDetectionScopesSettings.toBuilder();
+      createDetectorSettings = settings.createDetectorSettings.toBuilder();
+      listDetectorsSettings = settings.listDetectorsSettings.toBuilder();
+      getDetectorSettings = settings.getDetectorSettings.toBuilder();
+      listDetectorRevisionsSettings = settings.listDetectorRevisionsSettings.toBuilder();
+      updateDetectorSettings = settings.updateDetectorSettings.toBuilder();
+      enableDetectorSettings = settings.enableDetectorSettings.toBuilder();
+      disableDetectorSettings = settings.disableDetectorSettings.toBuilder();
+      deleteDetectorSettings = settings.deleteDetectorSettings.toBuilder();
       listAnalyzedSessionsSettings = settings.listAnalyzedSessionsSettings.toBuilder();
       getAnalyzedSessionSettings = settings.getAnalyzedSessionSettings.toBuilder();
       listAnalyzedInvocationsSettings = settings.listAnalyzedInvocationsSettings.toBuilder();
@@ -1143,6 +1375,14 @@ public class AgentAnomalyDetectionServiceStubSettings
               deleteAgentAnomalyDetectionScopeSettings,
               createAgentAnomalyDetectionScopeSettings,
               listAgentAnomalyDetectionScopesSettings,
+              createDetectorSettings,
+              listDetectorsSettings,
+              getDetectorSettings,
+              listDetectorRevisionsSettings,
+              updateDetectorSettings,
+              enableDetectorSettings,
+              disableDetectorSettings,
+              deleteDetectorSettings,
               listAnalyzedSessionsSettings,
               getAnalyzedSessionSettings,
               listAnalyzedInvocationsSettings,
@@ -1206,6 +1446,46 @@ public class AgentAnomalyDetectionServiceStubSettings
 
       builder
           .listAgentAnomalyDetectionScopesSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .createDetectorSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .listDetectorsSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .getDetectorSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .listDetectorRevisionsSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .updateDetectorSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .enableDetectorSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .disableDetectorSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .deleteDetectorSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
 
@@ -1496,6 +1776,52 @@ public class AgentAnomalyDetectionServiceStubSettings
             ListAgentAnomalyDetectionScopesPagedResponse>
         listAgentAnomalyDetectionScopesSettings() {
       return listAgentAnomalyDetectionScopesSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to createDetector. */
+    public UnaryCallSettings.Builder<CreateDetectorRequest, Detector> createDetectorSettings() {
+      return createDetectorSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to listDetectors. */
+    public PagedCallSettings.Builder<
+            ListDetectorsRequest, ListDetectorsResponse, ListDetectorsPagedResponse>
+        listDetectorsSettings() {
+      return listDetectorsSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to getDetector. */
+    public UnaryCallSettings.Builder<GetDetectorRequest, Detector> getDetectorSettings() {
+      return getDetectorSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to listDetectorRevisions. */
+    public PagedCallSettings.Builder<
+            ListDetectorRevisionsRequest,
+            ListDetectorRevisionsResponse,
+            ListDetectorRevisionsPagedResponse>
+        listDetectorRevisionsSettings() {
+      return listDetectorRevisionsSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to updateDetector. */
+    public UnaryCallSettings.Builder<UpdateDetectorRequest, Detector> updateDetectorSettings() {
+      return updateDetectorSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to enableDetector. */
+    public UnaryCallSettings.Builder<EnableDetectorRequest, Detector> enableDetectorSettings() {
+      return enableDetectorSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to disableDetector. */
+    public UnaryCallSettings.Builder<DisableDetectorRequest, Detector> disableDetectorSettings() {
+      return disableDetectorSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to deleteDetector. */
+    public UnaryCallSettings.Builder<DeleteDetectorRequest, Empty> deleteDetectorSettings() {
+      return deleteDetectorSettings;
     }
 
     /** Returns the builder for the settings used for calls to listAnalyzedSessions. */

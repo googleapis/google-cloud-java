@@ -105,11 +105,13 @@ public final class CdnSecurityPolicyTypeEnum extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * Security policy for access content on Google Cloud Media CDN.
+     * Deprecated: Cloud Media CDN is no longer supported; use `AKAMAI` or
+     * `NONE` instead.
      * </pre>
      *
-     * <code>CLOUD_MEDIA = 2;</code>
+     * <code>CLOUD_MEDIA = 2 [deprecated = true];</code>
      */
+    @java.lang.Deprecated
     CLOUD_MEDIA(2),
     /**
      *
@@ -160,12 +162,13 @@ public final class CdnSecurityPolicyTypeEnum extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * Security policy for access content on Google Cloud Media CDN.
+     * Deprecated: Cloud Media CDN is no longer supported; use `AKAMAI` or
+     * `NONE` instead.
      * </pre>
      *
-     * <code>CLOUD_MEDIA = 2;</code>
+     * <code>CLOUD_MEDIA = 2 [deprecated = true];</code>
      */
-    public static final int CLOUD_MEDIA_VALUE = 2;
+    @java.lang.Deprecated public static final int CLOUD_MEDIA_VALUE = 2;
 
     /**
      *

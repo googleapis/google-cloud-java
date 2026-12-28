@@ -45,6 +45,10 @@ public final class SiteMessagesProto extends com.google.protobuf.GeneratedFile {
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_ads_admanager_v1_Site_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_ads_admanager_v1_Site_DeactivationDetails_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_ads_admanager_v1_Site_DeactivationDetails_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_ads_admanager_v1_DisapprovalReason_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_ads_admanager_v1_DisapprovalReason_fieldAccessorTable;
@@ -62,7 +66,7 @@ public final class SiteMessagesProto extends com.google.protobuf.GeneratedFile {
           + "proto\022\027google.ads.admanager.v1\032(google/a"
           + "ds/admanager/v1/site_enums.proto\032\037google"
           + "/api/field_behavior.proto\032\031google/api/re"
-          + "source.proto\032\037google/protobuf/timestamp.proto\"\206\004\n"
+          + "source.proto\032\037google/protobuf/timestamp.proto\"\331\007\n"
           + "\004Site\022\022\n"
           + "\004name\030\001 \001(\tB\004\342A\001\010\022\026\n"
           + "\003url\030\003 \001(\tB\004\342A\001\002H\000\210\001\001\022%\n"
@@ -71,25 +75,37 @@ public final class SiteMessagesProto extends com.google.protobuf.GeneratedFile {
           + "lStatusEnum.SiteApprovalStatusB\004\342A\001\003H\002\210\001\001\022J\n"
           + "\033approval_status_update_time\030\006"
           + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003H\003\210\001\001\022M\n"
-          + "\023disapproval_reasons\030\007 \003(\0132*.google.ads."
-          + "admanager.v1.DisapprovalReasonB\004\342A\001\003:U\352AR\n"
-          + "\035admanager.googleapis.com/Site\022$networ"
-          + "ks/{network_code}/sites/{site}*\005sites2\004siteB\006\n"
+          + "\023disapproval_reasons\030\007"
+          + " \003(\0132*.google.ads.admanager.v1.DisapprovalReasonB\004\342A\001\003\022U\n"
+          + "\024deactivation_details\030\t \001(\01321.google.ads."
+          + "admanager.v1.Site.DeactivationDetailsB\004\342A\001\003\032\371\002\n"
+          + "\023DeactivationDetails\022e\n"
+          + "\006status\030\004 \001(\0162J.google.ads.admanager.v1.SiteDeacti"
+          + "vationStatusEnum.SiteDeactivationStatusB\004\342A\001\003H\000\210\001\001\022e\n"
+          + "\006reason\030\001 \001(\0162J.google.ads."
+          + "admanager.v1.SiteDeactivationReasonEnum.SiteDeactivationReasonB\004\342A\001\003H\001\210\001\001\0228\n"
+          + "\016detection_time\030\002"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022D\n"
+          + "\032expected_deactivation_time\030\003"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003B\t\n"
+          + "\007_statusB\t\n"
+          + "\007_reason:U\352AR\n"
+          + "\035admanager."
+          + "googleapis.com/Site\022$networks/{network_code}/sites/{site}*\005sites2\004siteB\006\n"
           + "\004_urlB\025\n"
           + "\023_child_network_codeB\022\n"
           + "\020_approval_statusB\036\n"
           + "\034_approval_status_update_time\"\247\001\n"
           + "\021DisapprovalReason\022a\n"
-          + "\004type\030\001 \001(\0162H.google.ads.admanager.v1.SiteDisappr"
-          + "ovalReasonEnum.SiteDisapprovalReasonB\004\342A\001\003H\000\210\001\001\022\032\n"
+          + "\004type\030\001 \001(\0162H.google.a"
+          + "ds.admanager.v1.SiteDisapprovalReasonEnum.SiteDisapprovalReasonB\004\342A\001\003H\000\210\001\001\022\032\n"
           + "\007details\030\002 \001(\tB\004\342A\001\003H\001\210\001\001B\007\n"
           + "\005_typeB\n\n"
           + "\010_detailsB\305\001\n"
-          + "\033com.google.ads.admanager.v1B\021SiteMessagesProtoP\001Z@google.go"
-          + "lang.org/genproto/googleapis/ads/admanag"
-          + "er/v1;admanager\252\002\027Google.Ads.AdManager.V"
-          + "1\312\002\027Google\\Ads\\AdManager\\V1\352\002\032Google::Ad"
-          + "s::AdManager::V1b\006proto3"
+          + "\033com.google.ads.admanager.v1B\021SiteMessagesProtoP\001Z@google.golang.org/genp"
+          + "roto/googleapis/ads/admanager/v1;admanag"
+          + "er\252\002\027Google.Ads.AdManager.V1\312\002\027Google\\Ad"
+          + "s\\AdManager\\V1\352\002\032Google::Ads::AdManager::V1b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -111,6 +127,15 @@ public final class SiteMessagesProto extends com.google.protobuf.GeneratedFile {
               "ApprovalStatus",
               "ApprovalStatusUpdateTime",
               "DisapprovalReasons",
+              "DeactivationDetails",
+            });
+    internal_static_google_ads_admanager_v1_Site_DeactivationDetails_descriptor =
+        internal_static_google_ads_admanager_v1_Site_descriptor.getNestedType(0);
+    internal_static_google_ads_admanager_v1_Site_DeactivationDetails_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_ads_admanager_v1_Site_DeactivationDetails_descriptor,
+            new java.lang.String[] {
+              "Status", "Reason", "DetectionTime", "ExpectedDeactivationTime",
             });
     internal_static_google_ads_admanager_v1_DisapprovalReason_descriptor =
         getDescriptor().getMessageType(1);

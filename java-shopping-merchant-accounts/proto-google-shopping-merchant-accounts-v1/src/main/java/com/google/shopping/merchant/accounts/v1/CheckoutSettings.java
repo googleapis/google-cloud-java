@@ -26,6 +26,11 @@ package com.google.shopping.merchant.accounts.v1;
  * <pre>
  * [CheckoutSettings](https://support.google.com/merchants/answer/13945960) for
  * a specific merchant.
+ *
+ * For more information, see [Add a checkout link for your
+ * products](https://support.google.com/merchants/answer/13945960) and [Manage
+ * checkout
+ * settings](https://developers.google.com/merchant/api/guides/products/checkout-settings).
  * </pre>
  *
  * Protobuf type {@code google.shopping.merchant.accounts.v1.CheckoutSettings}
@@ -1363,6 +1368,11 @@ public final class CheckoutSettings extends com.google.protobuf.GeneratedMessage
    * <pre>
    * [CheckoutSettings](https://support.google.com/merchants/answer/13945960) for
    * a specific merchant.
+   *
+   * For more information, see [Add a checkout link for your
+   * products](https://support.google.com/merchants/answer/13945960) and [Manage
+   * checkout
+   * settings](https://developers.google.com/merchant/api/guides/products/checkout-settings).
    * </pre>
    *
    * Protobuf type {@code google.shopping.merchant.accounts.v1.CheckoutSettings}

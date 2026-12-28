@@ -343,8 +343,15 @@ public class IngestionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Uploads a list of [AudienceMember][google.ads.datamanager.v1.AudienceMember] resources to the
-   * provided [Destination][google.ads.datamanager.v1.Destination].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code ingestAudienceMembers(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IngestionServiceSettings}.
+   *
+   * <p>Uploads a list of [AudienceMember][google.ads.datamanager.v1.AudienceMember] resources to
+   * the provided [Destination][google.ads.datamanager.v1.Destination].
    *
    * <p>Sample code:
    *
@@ -414,8 +421,15 @@ public class IngestionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Removes a list of [AudienceMember][google.ads.datamanager.v1.AudienceMember] resources from the
-   * provided [Destination][google.ads.datamanager.v1.Destination].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code removeAudienceMembers(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IngestionServiceSettings}.
+   *
+   * <p>Removes a list of [AudienceMember][google.ads.datamanager.v1.AudienceMember] resources from
+   * the provided [Destination][google.ads.datamanager.v1.Destination].
    *
    * <p>Sample code:
    *
@@ -480,7 +494,14 @@ public class IngestionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Removes all audience members from the provided destinations.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * removeAllAudienceMembers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IngestionServiceSettings}.
+   *
+   * <p>Removes all audience members from the provided destinations.
    *
    * <p>Sample code:
    *
@@ -545,7 +566,13 @@ public class IngestionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Uploads a list of [Event][google.ads.datamanager.v1.Event] resources from the provided
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code ingestEvents(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link IngestionServiceSettings}.
+   *
+   * <p>Uploads a list of [Event][google.ads.datamanager.v1.Event] resources from the provided
    * [Destination][google.ads.datamanager.v1.Destination].
    *
    * <p>Sample code:
@@ -617,7 +644,13 @@ public class IngestionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Uploads a list of users to the provided destinations. Unlike
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code ingestUsers(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link IngestionServiceSettings}.
+   *
+   * <p>Uploads a list of users to the provided destinations. Unlike
    * [IngestAudienceMembers][google.ads.datamanager.v1.IngestionService.IngestAudienceMembers]
    * (which adds users to specific advertiser audience lists for targeting), `IngestUsers` ingests
    * account level identity linkage data (for example, user identifiers linked to mobile IDs)
@@ -689,7 +722,13 @@ public class IngestionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Removes a list of users from the provided destinations.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code removeUsers(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link IngestionServiceSettings}.
+   *
+   * <p>Removes a list of users from the provided destinations.
    *
    * <p>This feature is only available to accounts on an allowlist.
    *
@@ -766,7 +805,14 @@ public class IngestionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Uploads a list of [AdEvent][google.ads.datamanager.v1.AdEvent] resources to Google Analytics.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code ingestAdEvents(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link IngestionServiceSettings}.
+   *
+   * <p>Uploads a list of [AdEvent][google.ads.datamanager.v1.AdEvent] resources to Google
+   * Analytics.
    *
    * <p>This feature is only available to accounts on an allowlist.
    *
@@ -838,7 +884,14 @@ public class IngestionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the status of a request given request id.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code retrieveRequestStatus(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IngestionServiceSettings}.
+   *
+   * <p>Gets the status of a request given request id.
    *
    * <p>Sample code:
    *

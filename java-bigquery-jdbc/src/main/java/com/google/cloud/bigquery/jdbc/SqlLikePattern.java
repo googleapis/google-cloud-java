@@ -24,7 +24,8 @@ import javax.annotation.Nullable;
  *
  * <p>Supports {@code %} (zero or more characters), {@code _} (any single Unicode code point), and
  * {@code \} escape sequences ({@code \%}, {@code \_}, {@code \\}), using an iterative two-pointer
- * matcher with US-ASCII case-insensitive comparison.
+ * matcher with either exact case-sensitive or locale-independent US-ASCII case-insensitive
+ * comparison.
  */
 final class SqlLikePattern {
   // 8x BigQuery's 1,024-character dataset and table ID limit.
@@ -39,11 +40,14 @@ final class SqlLikePattern {
   private final TokenKind[] kinds;
   private final int[] literals;
   private final int[] minRemaining;
+  private final boolean caseSensitive;
 
-  private SqlLikePattern(TokenKind[] kinds, int[] literals, int[] minRemaining) {
+  private SqlLikePattern(
+      TokenKind[] kinds, int[] literals, int[] minRemaining, boolean caseSensitive) {
     this.kinds = kinds;
     this.literals = literals;
     this.minRemaining = minRemaining;
+    this.caseSensitive = caseSensitive;
   }
 
   private static void validate(String sqlLikePattern) throws BigQueryJdbcException {
@@ -63,8 +67,23 @@ final class SqlLikePattern {
     }
   }
 
+  /** Compiles a pattern using exact Unicode code-point comparison (case-sensitive). */
   @Nullable
-  static SqlLikePattern compile(@Nullable String sqlLikePattern) throws BigQueryJdbcException {
+  static SqlLikePattern compileCaseSensitive(@Nullable String sqlLikePattern)
+      throws BigQueryJdbcException {
+    return compile(sqlLikePattern, true);
+  }
+
+  /** Compiles a pattern using locale-independent US-ASCII case-insensitive comparison. */
+  @Nullable
+  static SqlLikePattern compileAsciiCaseInsensitive(@Nullable String sqlLikePattern)
+      throws BigQueryJdbcException {
+    return compile(sqlLikePattern, false);
+  }
+
+  @Nullable
+  private static SqlLikePattern compile(@Nullable String sqlLikePattern, boolean caseSensitive)
+      throws BigQueryJdbcException {
     if (sqlLikePattern == null) {
       return null;
     }
@@ -100,7 +119,7 @@ final class SqlLikePattern {
         count++;
       } else {
         tmpKinds[count] = TokenKind.LITERAL;
-        tmpLiterals[count] = foldAsciiLower(cp);
+        tmpLiterals[count] = caseSensitive ? cp : foldAsciiLower(cp);
         count++;
         escaped = false;
       }
@@ -117,7 +136,7 @@ final class SqlLikePattern {
           minRemaining[idx + 1] + (normalizedKinds[idx] == TokenKind.ANY_SEQ ? 0 : 1);
     }
 
-    return new SqlLikePattern(normalizedKinds, normalizedLiterals, minRemaining);
+    return new SqlLikePattern(normalizedKinds, normalizedLiterals, minRemaining, caseSensitive);
   }
 
   /**
@@ -179,7 +198,8 @@ final class SqlLikePattern {
       }
       if (p < patLen) {
         int cp = input.codePointAt(t);
-        if (this.kinds[p] == TokenKind.ANY_ONE || this.literals[p] == foldAsciiLower(cp)) {
+        if (this.kinds[p] == TokenKind.ANY_ONE
+            || this.literals[p] == (this.caseSensitive ? cp : foldAsciiLower(cp))) {
           p++;
           t += Character.charCount(cp);
           continue;

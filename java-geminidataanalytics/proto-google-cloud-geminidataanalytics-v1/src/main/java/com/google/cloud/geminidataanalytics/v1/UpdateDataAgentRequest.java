@@ -79,12 +79,13 @@ public final class UpdateDataAgentRequest extends com.google.protobuf.GeneratedM
    *
    * <pre>
    * Optional. Field mask is used to specify the fields to be overwritten in the
-   * DataAgent resource by the update.
-   * The fields specified in the update_mask are relative to the resource, not
-   * the full request. A field will be overwritten if it is in the mask. If the
-   * user does not provide a mask then all fields with non-default values
-   * present in the request will be overwritten. If a wildcard mask is provided,
-   * all fields will be overwritten.
+   * `DataAgent` resource by the update.
+   * The fields specified in `update_mask` are relative to the resource, not
+   * the full request (for example, `display_name`, `description`, or
+   * `data_analytics_agent.staging_context`). A field is overwritten if it is
+   * in the mask. Currently, `update_mask` must specify at least one valid
+   * field path; omitting `update_mask`, passing an empty mask, or passing a
+   * wildcard mask such as `*` returns `INVALID_ARGUMENT`.
    * </pre>
    *
    * <code>.google.protobuf.FieldMask update_mask = 1 [(.google.api.field_behavior) = OPTIONAL];
@@ -102,12 +103,13 @@ public final class UpdateDataAgentRequest extends com.google.protobuf.GeneratedM
    *
    * <pre>
    * Optional. Field mask is used to specify the fields to be overwritten in the
-   * DataAgent resource by the update.
-   * The fields specified in the update_mask are relative to the resource, not
-   * the full request. A field will be overwritten if it is in the mask. If the
-   * user does not provide a mask then all fields with non-default values
-   * present in the request will be overwritten. If a wildcard mask is provided,
-   * all fields will be overwritten.
+   * `DataAgent` resource by the update.
+   * The fields specified in `update_mask` are relative to the resource, not
+   * the full request (for example, `display_name`, `description`, or
+   * `data_analytics_agent.staging_context`). A field is overwritten if it is
+   * in the mask. Currently, `update_mask` must specify at least one valid
+   * field path; omitting `update_mask`, passing an empty mask, or passing a
+   * wildcard mask such as `*` returns `INVALID_ARGUMENT`.
    * </pre>
    *
    * <code>.google.protobuf.FieldMask update_mask = 1 [(.google.api.field_behavior) = OPTIONAL];
@@ -125,12 +127,13 @@ public final class UpdateDataAgentRequest extends com.google.protobuf.GeneratedM
    *
    * <pre>
    * Optional. Field mask is used to specify the fields to be overwritten in the
-   * DataAgent resource by the update.
-   * The fields specified in the update_mask are relative to the resource, not
-   * the full request. A field will be overwritten if it is in the mask. If the
-   * user does not provide a mask then all fields with non-default values
-   * present in the request will be overwritten. If a wildcard mask is provided,
-   * all fields will be overwritten.
+   * `DataAgent` resource by the update.
+   * The fields specified in `update_mask` are relative to the resource, not
+   * the full request (for example, `display_name`, `description`, or
+   * `data_analytics_agent.staging_context`). A field is overwritten if it is
+   * in the mask. Currently, `update_mask` must specify at least one valid
+   * field path; omitting `update_mask`, passing an empty mask, or passing a
+   * wildcard mask such as `*` returns `INVALID_ARGUMENT`.
    * </pre>
    *
    * <code>.google.protobuf.FieldMask update_mask = 1 [(.google.api.field_behavior) = OPTIONAL];
@@ -685,12 +688,13 @@ public final class UpdateDataAgentRequest extends com.google.protobuf.GeneratedM
      *
      * <pre>
      * Optional. Field mask is used to specify the fields to be overwritten in the
-     * DataAgent resource by the update.
-     * The fields specified in the update_mask are relative to the resource, not
-     * the full request. A field will be overwritten if it is in the mask. If the
-     * user does not provide a mask then all fields with non-default values
-     * present in the request will be overwritten. If a wildcard mask is provided,
-     * all fields will be overwritten.
+     * `DataAgent` resource by the update.
+     * The fields specified in `update_mask` are relative to the resource, not
+     * the full request (for example, `display_name`, `description`, or
+     * `data_analytics_agent.staging_context`). A field is overwritten if it is
+     * in the mask. Currently, `update_mask` must specify at least one valid
+     * field path; omitting `update_mask`, passing an empty mask, or passing a
+     * wildcard mask such as `*` returns `INVALID_ARGUMENT`.
      * </pre>
      *
      * <code>.google.protobuf.FieldMask update_mask = 1 [(.google.api.field_behavior) = OPTIONAL];
@@ -707,12 +711,13 @@ public final class UpdateDataAgentRequest extends com.google.protobuf.GeneratedM
      *
      * <pre>
      * Optional. Field mask is used to specify the fields to be overwritten in the
-     * DataAgent resource by the update.
-     * The fields specified in the update_mask are relative to the resource, not
-     * the full request. A field will be overwritten if it is in the mask. If the
-     * user does not provide a mask then all fields with non-default values
-     * present in the request will be overwritten. If a wildcard mask is provided,
-     * all fields will be overwritten.
+     * `DataAgent` resource by the update.
+     * The fields specified in `update_mask` are relative to the resource, not
+     * the full request (for example, `display_name`, `description`, or
+     * `data_analytics_agent.staging_context`). A field is overwritten if it is
+     * in the mask. Currently, `update_mask` must specify at least one valid
+     * field path; omitting `update_mask`, passing an empty mask, or passing a
+     * wildcard mask such as `*` returns `INVALID_ARGUMENT`.
      * </pre>
      *
      * <code>.google.protobuf.FieldMask update_mask = 1 [(.google.api.field_behavior) = OPTIONAL];
@@ -735,12 +740,13 @@ public final class UpdateDataAgentRequest extends com.google.protobuf.GeneratedM
      *
      * <pre>
      * Optional. Field mask is used to specify the fields to be overwritten in the
-     * DataAgent resource by the update.
-     * The fields specified in the update_mask are relative to the resource, not
-     * the full request. A field will be overwritten if it is in the mask. If the
-     * user does not provide a mask then all fields with non-default values
-     * present in the request will be overwritten. If a wildcard mask is provided,
-     * all fields will be overwritten.
+     * `DataAgent` resource by the update.
+     * The fields specified in `update_mask` are relative to the resource, not
+     * the full request (for example, `display_name`, `description`, or
+     * `data_analytics_agent.staging_context`). A field is overwritten if it is
+     * in the mask. Currently, `update_mask` must specify at least one valid
+     * field path; omitting `update_mask`, passing an empty mask, or passing a
+     * wildcard mask such as `*` returns `INVALID_ARGUMENT`.
      * </pre>
      *
      * <code>.google.protobuf.FieldMask update_mask = 1 [(.google.api.field_behavior) = OPTIONAL];
@@ -765,12 +771,13 @@ public final class UpdateDataAgentRequest extends com.google.protobuf.GeneratedM
      *
      * <pre>
      * Optional. Field mask is used to specify the fields to be overwritten in the
-     * DataAgent resource by the update.
-     * The fields specified in the update_mask are relative to the resource, not
-     * the full request. A field will be overwritten if it is in the mask. If the
-     * user does not provide a mask then all fields with non-default values
-     * present in the request will be overwritten. If a wildcard mask is provided,
-     * all fields will be overwritten.
+     * `DataAgent` resource by the update.
+     * The fields specified in `update_mask` are relative to the resource, not
+     * the full request (for example, `display_name`, `description`, or
+     * `data_analytics_agent.staging_context`). A field is overwritten if it is
+     * in the mask. Currently, `update_mask` must specify at least one valid
+     * field path; omitting `update_mask`, passing an empty mask, or passing a
+     * wildcard mask such as `*` returns `INVALID_ARGUMENT`.
      * </pre>
      *
      * <code>.google.protobuf.FieldMask update_mask = 1 [(.google.api.field_behavior) = OPTIONAL];
@@ -792,12 +799,13 @@ public final class UpdateDataAgentRequest extends com.google.protobuf.GeneratedM
      *
      * <pre>
      * Optional. Field mask is used to specify the fields to be overwritten in the
-     * DataAgent resource by the update.
-     * The fields specified in the update_mask are relative to the resource, not
-     * the full request. A field will be overwritten if it is in the mask. If the
-     * user does not provide a mask then all fields with non-default values
-     * present in the request will be overwritten. If a wildcard mask is provided,
-     * all fields will be overwritten.
+     * `DataAgent` resource by the update.
+     * The fields specified in `update_mask` are relative to the resource, not
+     * the full request (for example, `display_name`, `description`, or
+     * `data_analytics_agent.staging_context`). A field is overwritten if it is
+     * in the mask. Currently, `update_mask` must specify at least one valid
+     * field path; omitting `update_mask`, passing an empty mask, or passing a
+     * wildcard mask such as `*` returns `INVALID_ARGUMENT`.
      * </pre>
      *
      * <code>.google.protobuf.FieldMask update_mask = 1 [(.google.api.field_behavior) = OPTIONAL];
@@ -827,12 +835,13 @@ public final class UpdateDataAgentRequest extends com.google.protobuf.GeneratedM
      *
      * <pre>
      * Optional. Field mask is used to specify the fields to be overwritten in the
-     * DataAgent resource by the update.
-     * The fields specified in the update_mask are relative to the resource, not
-     * the full request. A field will be overwritten if it is in the mask. If the
-     * user does not provide a mask then all fields with non-default values
-     * present in the request will be overwritten. If a wildcard mask is provided,
-     * all fields will be overwritten.
+     * `DataAgent` resource by the update.
+     * The fields specified in `update_mask` are relative to the resource, not
+     * the full request (for example, `display_name`, `description`, or
+     * `data_analytics_agent.staging_context`). A field is overwritten if it is
+     * in the mask. Currently, `update_mask` must specify at least one valid
+     * field path; omitting `update_mask`, passing an empty mask, or passing a
+     * wildcard mask such as `*` returns `INVALID_ARGUMENT`.
      * </pre>
      *
      * <code>.google.protobuf.FieldMask update_mask = 1 [(.google.api.field_behavior) = OPTIONAL];
@@ -854,12 +863,13 @@ public final class UpdateDataAgentRequest extends com.google.protobuf.GeneratedM
      *
      * <pre>
      * Optional. Field mask is used to specify the fields to be overwritten in the
-     * DataAgent resource by the update.
-     * The fields specified in the update_mask are relative to the resource, not
-     * the full request. A field will be overwritten if it is in the mask. If the
-     * user does not provide a mask then all fields with non-default values
-     * present in the request will be overwritten. If a wildcard mask is provided,
-     * all fields will be overwritten.
+     * `DataAgent` resource by the update.
+     * The fields specified in `update_mask` are relative to the resource, not
+     * the full request (for example, `display_name`, `description`, or
+     * `data_analytics_agent.staging_context`). A field is overwritten if it is
+     * in the mask. Currently, `update_mask` must specify at least one valid
+     * field path; omitting `update_mask`, passing an empty mask, or passing a
+     * wildcard mask such as `*` returns `INVALID_ARGUMENT`.
      * </pre>
      *
      * <code>.google.protobuf.FieldMask update_mask = 1 [(.google.api.field_behavior) = OPTIONAL];
@@ -876,12 +886,13 @@ public final class UpdateDataAgentRequest extends com.google.protobuf.GeneratedM
      *
      * <pre>
      * Optional. Field mask is used to specify the fields to be overwritten in the
-     * DataAgent resource by the update.
-     * The fields specified in the update_mask are relative to the resource, not
-     * the full request. A field will be overwritten if it is in the mask. If the
-     * user does not provide a mask then all fields with non-default values
-     * present in the request will be overwritten. If a wildcard mask is provided,
-     * all fields will be overwritten.
+     * `DataAgent` resource by the update.
+     * The fields specified in `update_mask` are relative to the resource, not
+     * the full request (for example, `display_name`, `description`, or
+     * `data_analytics_agent.staging_context`). A field is overwritten if it is
+     * in the mask. Currently, `update_mask` must specify at least one valid
+     * field path; omitting `update_mask`, passing an empty mask, or passing a
+     * wildcard mask such as `*` returns `INVALID_ARGUMENT`.
      * </pre>
      *
      * <code>.google.protobuf.FieldMask update_mask = 1 [(.google.api.field_behavior) = OPTIONAL];
@@ -902,12 +913,13 @@ public final class UpdateDataAgentRequest extends com.google.protobuf.GeneratedM
      *
      * <pre>
      * Optional. Field mask is used to specify the fields to be overwritten in the
-     * DataAgent resource by the update.
-     * The fields specified in the update_mask are relative to the resource, not
-     * the full request. A field will be overwritten if it is in the mask. If the
-     * user does not provide a mask then all fields with non-default values
-     * present in the request will be overwritten. If a wildcard mask is provided,
-     * all fields will be overwritten.
+     * `DataAgent` resource by the update.
+     * The fields specified in `update_mask` are relative to the resource, not
+     * the full request (for example, `display_name`, `description`, or
+     * `data_analytics_agent.staging_context`). A field is overwritten if it is
+     * in the mask. Currently, `update_mask` must specify at least one valid
+     * field path; omitting `update_mask`, passing an empty mask, or passing a
+     * wildcard mask such as `*` returns `INVALID_ARGUMENT`.
      * </pre>
      *
      * <code>.google.protobuf.FieldMask update_mask = 1 [(.google.api.field_behavior) = OPTIONAL];
