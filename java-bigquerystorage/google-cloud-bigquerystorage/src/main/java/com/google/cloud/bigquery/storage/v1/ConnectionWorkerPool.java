@@ -501,24 +501,6 @@ public class ConnectionWorkerPool {
     return connectionWorkerPool.size();
   }
 
-  /** Returns the number of connections exclusively associated with the given write stream. */
-  @VisibleForTesting
-  int getExclusiveConnectionCount(StreamWriter streamWriter) {
-    lock.lock();
-    try {
-      int count = 0;
-      // Count workers whose only registered stream is streamWriter.
-      for (Set<StreamWriter> writers : connectionToWriteStream.values()) {
-        if (writers.size() == 1 && writers.contains(streamWriter)) {
-          count++;
-        }
-      }
-      return count;
-    } finally {
-      lock.unlock();
-    }
-  }
-
   FlowController.LimitExceededBehavior limitExceededBehavior() {
     return limitExceededBehavior;
   }
