@@ -147,12 +147,13 @@ jobs:
         env:
           BUILD_SUBDIR: ${{ matrix.module }}
           JOB_TYPE: install
-      # Run unit tests with JaCoCo enabled so XML coverage reports are generated for each submodule.
+      # Run unit tests with JaCoCo enabled and invoke jacoco:report explicitly so modules that
+      # bind report generation to a later phase (such as prepare-package) still emit jacoco.xml.
       - name: Run unit tests with JaCoCo
         working-directory: ${{ matrix.module }}
         shell: bash
         run: |
-          mvn -B -ntp test -Pquick-build -Djacoco.skip=false
+          mvn -B -ntp test org.jacoco:jacoco-maven-plugin:report -Pquick-build -Djacoco.skip=false
       # Exclude generated proto/gRPC/GAPIC submodules, samples, and individual generated Java files.
       - name: Compute generated-code Sonar exclusions
         id: exclusions
