@@ -24,6 +24,7 @@ import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.ServiceOptions;
 import com.google.cloud.bigquery.BigQuery;
 import com.google.cloud.bigquery.QueryJobConfiguration;
+import com.google.cloud.bigquery.TableId;
 import com.google.cloud.bigquery.jdbc.BigQueryJdbcBaseTest;
 import com.google.cloud.bigquery.jdbc.utils.TestUtilities;
 import com.google.gson.JsonObject;
@@ -428,6 +429,15 @@ public class ITBase extends BigQueryJdbcBaseTest {
 
   public static void cleanUp(String dataset) throws InterruptedException {
     bigQuery.query(QueryJobConfiguration.of(String.format(dropSchema, DEFAULT_CATALOG, dataset)));
+  }
+
+  protected interface TableCleanup extends AutoCloseable {
+    @Override
+    void close();
+  }
+
+  protected static TableCleanup deleteTableOnClose(TableId tableId) {
+    return () -> bigQuery.delete(tableId);
   }
 
   protected static String requireEnvVar(String varName) {
