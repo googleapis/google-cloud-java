@@ -424,7 +424,14 @@ public class SecuritySettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create security settings in the specified location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createSecuritySettings(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecuritySettingsServiceSettings}.
+   *
+   * <p>Create security settings in the specified location.
    *
    * <p>Sample code:
    *
@@ -551,8 +558,15 @@ public class SecuritySettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the specified [SecuritySettings][google.cloud.dialogflow.cx.v3.SecuritySettings]. The
-   * returned settings may be stale by up to 1 minute.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSecuritySettings(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecuritySettingsServiceSettings}.
+   *
+   * <p>Retrieves the specified [SecuritySettings][google.cloud.dialogflow.cx.v3.SecuritySettings].
+   * The returned settings may be stale by up to 1 minute.
    *
    * <p>Sample code:
    *
@@ -651,7 +665,14 @@ public class SecuritySettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified [SecuritySettings][google.cloud.dialogflow.cx.v3.SecuritySettings].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSecuritySettings(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecuritySettingsServiceSettings}.
+   *
+   * <p>Updates the specified [SecuritySettings][google.cloud.dialogflow.cx.v3.SecuritySettings].
    *
    * <p>Sample code:
    *
@@ -818,7 +839,14 @@ public class SecuritySettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the list of all security settings in the specified location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSecuritySettings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecuritySettingsServiceSettings}.
+   *
+   * <p>Returns the list of all security settings in the specified location.
    *
    * <p>Sample code:
    *
@@ -954,7 +982,14 @@ public class SecuritySettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified [SecuritySettings][google.cloud.dialogflow.cx.v3.SecuritySettings].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteSecuritySettings(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecuritySettingsServiceSettings}.
+   *
+   * <p>Deletes the specified [SecuritySettings][google.cloud.dialogflow.cx.v3.SecuritySettings].
    *
    * <p>Sample code:
    *
@@ -1079,7 +1114,14 @@ public class SecuritySettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecuritySettingsServiceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -1158,7 +1200,13 @@ public class SecuritySettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecuritySettingsServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *

@@ -77,8 +77,7 @@ public final class AlloyDbReference extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Required. Singular proto that supports specifying which database and tables
-   * to include.
+   * Required. Reference that specifies which database and tables to include.
    * </pre>
    *
    * <code>
@@ -96,8 +95,7 @@ public final class AlloyDbReference extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Required. Singular proto that supports specifying which database and tables
-   * to include.
+   * Required. Reference that specifies which database and tables to include.
    * </pre>
    *
    * <code>
@@ -118,8 +116,7 @@ public final class AlloyDbReference extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Required. Singular proto that supports specifying which database and tables
-   * to include.
+   * Required. Reference that specifies which database and tables to include.
    * </pre>
    *
    * <code>
@@ -582,8 +579,7 @@ public final class AlloyDbReference extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which database and tables to include.
      * </pre>
      *
      * <code>
@@ -600,8 +596,7 @@ public final class AlloyDbReference extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which database and tables to include.
      * </pre>
      *
      * <code>
@@ -626,8 +621,7 @@ public final class AlloyDbReference extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which database and tables to include.
      * </pre>
      *
      * <code>
@@ -653,8 +647,7 @@ public final class AlloyDbReference extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which database and tables to include.
      * </pre>
      *
      * <code>
@@ -678,8 +671,7 @@ public final class AlloyDbReference extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which database and tables to include.
      * </pre>
      *
      * <code>
@@ -712,8 +704,7 @@ public final class AlloyDbReference extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which database and tables to include.
      * </pre>
      *
      * <code>
@@ -735,8 +726,7 @@ public final class AlloyDbReference extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which database and tables to include.
      * </pre>
      *
      * <code>
@@ -754,8 +744,7 @@ public final class AlloyDbReference extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which database and tables to include.
      * </pre>
      *
      * <code>
@@ -778,8 +767,7 @@ public final class AlloyDbReference extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which database and tables to include.
      * </pre>
      *
      * <code>

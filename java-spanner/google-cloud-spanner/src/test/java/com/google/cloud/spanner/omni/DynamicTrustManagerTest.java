@@ -23,10 +23,18 @@ import static org.junit.Assert.assertTrue;
 
 import io.grpc.netty.shaded.io.netty.handler.ssl.util.SelfSignedCertificate;
 import java.io.File;
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.security.cert.CertificateException;
 import java.security.cert.X509Certificate;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
+import org.junit.BeforeClass;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
@@ -36,7 +44,38 @@ import org.junit.runners.JUnit4;
 @RunWith(JUnit4.class)
 public class DynamicTrustManagerTest {
 
+  private static X509Certificate ca1;
+  private static X509Certificate ca2;
+  private static byte[] ca1Bytes;
+  private static byte[] ca2Bytes;
+
   @Rule public TemporaryFolder tempFolder = new TemporaryFolder();
+
+  @BeforeClass
+  public static void generateCertificates() throws Exception {
+    SelfSignedCertificate generated1 = new SelfSignedCertificate("spanner.ca.1");
+    try {
+      ca1 = generated1.cert();
+      ca1Bytes = Files.readAllBytes(generated1.certificate().toPath());
+    } finally {
+      generated1.delete();
+    }
+
+    SelfSignedCertificate generated2 = new SelfSignedCertificate("spanner.ca.2");
+    try {
+      ca2 = generated2.cert();
+      ca2Bytes = Files.readAllBytes(generated2.certificate().toPath());
+    } finally {
+      generated2.delete();
+    }
+  }
+
+  private static void writeAndAdvanceLastModified(File file, byte[] content) throws IOException {
+    long previousLastModified = file.lastModified();
+    Files.write(file.toPath(), content);
+    long updatedLastModified = Math.max(previousLastModified, file.lastModified()) + 2000L;
+    assertTrue(file.setLastModified(updatedLastModified));
+  }
 
   @Test
   public void testDefaultTrustManagerWithNull() throws Exception {
@@ -48,152 +87,126 @@ public class DynamicTrustManagerTest {
 
   @Test
   public void testCustomTrustManagerAndDynamicRotation() throws Exception {
-    SelfSignedCertificate ca1 = new SelfSignedCertificate("spanner.ca.1");
-    SelfSignedCertificate ca2 = new SelfSignedCertificate("spanner.ca.2");
-    try {
-      File caFile = tempFolder.newFile("ca.crt");
-      Files.write(caFile.toPath(), Files.readAllBytes(ca1.certificate().toPath()));
+    File caFile = tempFolder.newFile("ca.crt");
+    Files.write(caFile.toPath(), ca1Bytes);
 
-      DynamicTrustManager trustManager = new DynamicTrustManager(caFile, 0L);
+    DynamicTrustManager trustManager = new DynamicTrustManager(caFile, 0L);
 
-      X509Certificate[] issuers1 = trustManager.getAcceptedIssuers();
-      assertNotNull(issuers1);
-      assertEquals(1, issuers1.length);
-      assertEquals(ca1.cert().getSubjectDN(), issuers1[0].getSubjectDN());
+    X509Certificate[] issuers1 = trustManager.getAcceptedIssuers();
+    assertNotNull(issuers1);
+    assertEquals(1, issuers1.length);
+    assertEquals(ca1.getSubjectDN(), issuers1[0].getSubjectDN());
 
-      // Validating ca1 cert should succeed
-      trustManager.checkServerTrusted(new X509Certificate[] {ca1.cert()}, "RSA");
+    // Validating ca1 cert should succeed
+    trustManager.checkServerTrusted(new X509Certificate[] {ca1}, "RSA");
 
-      // Validating ca2 cert with ca1 trusted should fail
-      assertThrows(
-          CertificateException.class,
-          () -> trustManager.checkServerTrusted(new X509Certificate[] {ca2.cert()}, "RSA"));
+    // Validating ca2 cert with ca1 trusted should fail
+    assertThrows(
+        CertificateException.class,
+        () -> trustManager.checkServerTrusted(new X509Certificate[] {ca2}, "RSA"));
 
-      // Rotate CA file on disk to ca2
-      Files.write(caFile.toPath(), Files.readAllBytes(ca2.certificate().toPath()));
-      caFile.setLastModified(System.currentTimeMillis() + 2000L);
+    // Rotate CA file on disk to ca2
+    writeAndAdvanceLastModified(caFile, ca2Bytes);
 
-      // Now ca2 should be accepted and ca1 should be rejected
-      X509Certificate[] issuers2 = trustManager.getAcceptedIssuers();
-      assertNotNull(issuers2);
-      assertEquals(1, issuers2.length);
-      assertEquals(ca2.cert().getSubjectDN(), issuers2[0].getSubjectDN());
+    // Now ca2 should be accepted and ca1 should be rejected
+    X509Certificate[] issuers2 = trustManager.getAcceptedIssuers();
+    assertNotNull(issuers2);
+    assertEquals(1, issuers2.length);
+    assertEquals(ca2.getSubjectDN(), issuers2[0].getSubjectDN());
 
-      trustManager.checkServerTrusted(new X509Certificate[] {ca2.cert()}, "RSA");
+    trustManager.checkServerTrusted(new X509Certificate[] {ca2}, "RSA");
 
-      assertThrows(
-          CertificateException.class,
-          () -> trustManager.checkServerTrusted(new X509Certificate[] {ca1.cert()}, "RSA"));
-    } finally {
-      ca1.delete();
-      ca2.delete();
-    }
+    assertThrows(
+        CertificateException.class,
+        () -> trustManager.checkServerTrusted(new X509Certificate[] {ca1}, "RSA"));
   }
 
   @Test
   public void testFileCheckThrottling() throws Exception {
-    SelfSignedCertificate ca1 = new SelfSignedCertificate("spanner.ca.throttle1");
-    SelfSignedCertificate ca2 = new SelfSignedCertificate("spanner.ca.throttle2");
-    try {
-      File caFile = tempFolder.newFile("ca-throttle.crt");
-      Files.write(caFile.toPath(), Files.readAllBytes(ca1.certificate().toPath()));
+    File caFile = tempFolder.newFile("ca-throttle.crt");
+    Files.write(caFile.toPath(), ca1Bytes);
 
-      // 60-second check interval
-      DynamicTrustManager trustManager = new DynamicTrustManager(caFile, 60000L);
-      X509Certificate[] issuers1 = trustManager.getAcceptedIssuers();
-      assertEquals(1, issuers1.length);
-      assertEquals(ca1.cert().getSubjectDN(), issuers1[0].getSubjectDN());
+    AtomicLong currentTimeNs = new AtomicLong();
+    // 60-second check interval
+    DynamicTrustManager trustManager = new DynamicTrustManager(caFile, 60000L, currentTimeNs::get);
+    X509Certificate[] issuers1 = trustManager.getAcceptedIssuers();
+    assertEquals(1, issuers1.length);
+    assertEquals(ca1.getSubjectDN(), issuers1[0].getSubjectDN());
 
-      // Rotate CA on disk immediately
-      Files.write(caFile.toPath(), Files.readAllBytes(ca2.certificate().toPath()));
+    // Rotate CA on disk immediately
+    writeAndAdvanceLastModified(caFile, ca2Bytes);
 
-      // Within throttle interval, trust manager should retain previous CA
-      assertEquals(ca1.cert().getSubjectDN(), trustManager.getAcceptedIssuers()[0].getSubjectDN());
-      trustManager.checkServerTrusted(new X509Certificate[] {ca1.cert()}, "RSA");
-    } finally {
-      ca1.delete();
-      ca2.delete();
-    }
+    // Within throttle interval, trust manager should retain previous CA
+    currentTimeNs.addAndGet(TimeUnit.SECONDS.toNanos(59L));
+    assertEquals(ca1.getSubjectDN(), trustManager.getAcceptedIssuers()[0].getSubjectDN());
+    trustManager.checkServerTrusted(new X509Certificate[] {ca1}, "RSA");
+
+    // Once the throttle interval elapses, trust manager should reload ca2
+    currentTimeNs.addAndGet(TimeUnit.SECONDS.toNanos(1L));
+    assertEquals(ca2.getSubjectDN(), trustManager.getAcceptedIssuers()[0].getSubjectDN());
+    trustManager.checkServerTrusted(new X509Certificate[] {ca2}, "RSA");
   }
 
   @Test
   public void testRotationWithNonZeroCheckInterval() throws Exception {
-    SelfSignedCertificate ca1 = new SelfSignedCertificate("spanner.ca.nonzero1");
-    SelfSignedCertificate ca2 = new SelfSignedCertificate("spanner.ca.nonzero2");
-    try {
-      File caFile = tempFolder.newFile("ca-nonzero.crt");
-      Files.write(caFile.toPath(), Files.readAllBytes(ca1.certificate().toPath()));
+    File caFile = tempFolder.newFile("ca-nonzero.crt");
+    Files.write(caFile.toPath(), ca1Bytes);
 
-      // 50ms check interval
-      DynamicTrustManager trustManager = new DynamicTrustManager(caFile, 50L);
-      X509Certificate[] issuers1 = trustManager.getAcceptedIssuers();
-      assertEquals(1, issuers1.length);
-      assertEquals(ca1.cert().getSubjectDN(), issuers1[0].getSubjectDN());
+    AtomicLong currentTimeNs = new AtomicLong();
+    // 50ms check interval
+    DynamicTrustManager trustManager = new DynamicTrustManager(caFile, 50L, currentTimeNs::get);
+    X509Certificate[] issuers1 = trustManager.getAcceptedIssuers();
+    assertEquals(1, issuers1.length);
+    assertEquals(ca1.getSubjectDN(), issuers1[0].getSubjectDN());
 
-      // Rotate CA on disk
-      Files.write(caFile.toPath(), Files.readAllBytes(ca2.certificate().toPath()));
-      caFile.setLastModified(System.currentTimeMillis() + 2000L);
+    // Rotate CA on disk
+    writeAndAdvanceLastModified(caFile, ca2Bytes);
 
-      // Wait for check interval to elapse
-      Thread.sleep(100);
+    // Just before the check interval elapses, reload should still be throttled.
+    currentTimeNs.addAndGet(TimeUnit.MILLISECONDS.toNanos(49L));
+    assertEquals(ca1.getSubjectDN(), trustManager.getAcceptedIssuers()[0].getSubjectDN());
 
-      X509Certificate[] issuers2 = trustManager.getAcceptedIssuers();
-      assertEquals(1, issuers2.length);
-      assertEquals(ca2.cert().getSubjectDN(), issuers2[0].getSubjectDN());
-      trustManager.checkServerTrusted(new X509Certificate[] {ca2.cert()}, "RSA");
-    } finally {
-      ca1.delete();
-      ca2.delete();
-    }
+    // Once the check interval elapses, reload should pick up ca2.
+    currentTimeNs.addAndGet(TimeUnit.MILLISECONDS.toNanos(1L));
+    X509Certificate[] issuers2 = trustManager.getAcceptedIssuers();
+    assertEquals(1, issuers2.length);
+    assertEquals(ca2.getSubjectDN(), issuers2[0].getSubjectDN());
+    trustManager.checkServerTrusted(new X509Certificate[] {ca2}, "RSA");
   }
 
   @Test
   public void testMultipleCAsInFile() throws Exception {
-    SelfSignedCertificate ca1 = new SelfSignedCertificate("spanner.multi.ca.1");
-    SelfSignedCertificate ca2 = new SelfSignedCertificate("spanner.multi.ca.2");
-    try {
-      File caFile = tempFolder.newFile("multi-ca.crt");
-      byte[] bundle =
-          (new String(Files.readAllBytes(ca1.certificate().toPath()), StandardCharsets.UTF_8)
-                  + "\n"
-                  + new String(
-                      Files.readAllBytes(ca2.certificate().toPath()), StandardCharsets.UTF_8))
-              .getBytes(StandardCharsets.UTF_8);
-      Files.write(caFile.toPath(), bundle);
+    File caFile = tempFolder.newFile("multi-ca.crt");
+    byte[] bundle =
+        (new String(ca1Bytes, StandardCharsets.UTF_8)
+                + "\n"
+                + new String(ca2Bytes, StandardCharsets.UTF_8))
+            .getBytes(StandardCharsets.UTF_8);
+    Files.write(caFile.toPath(), bundle);
 
-      DynamicTrustManager trustManager = new DynamicTrustManager(caFile);
-      X509Certificate[] issuers = trustManager.getAcceptedIssuers();
-      assertNotNull(issuers);
-      assertEquals(2, issuers.length);
+    DynamicTrustManager trustManager = new DynamicTrustManager(caFile);
+    X509Certificate[] issuers = trustManager.getAcceptedIssuers();
+    assertNotNull(issuers);
+    assertEquals(2, issuers.length);
 
-      trustManager.checkServerTrusted(new X509Certificate[] {ca1.cert()}, "RSA");
-      trustManager.checkServerTrusted(new X509Certificate[] {ca2.cert()}, "RSA");
-    } finally {
-      ca1.delete();
-      ca2.delete();
-    }
+    trustManager.checkServerTrusted(new X509Certificate[] {ca1}, "RSA");
+    trustManager.checkServerTrusted(new X509Certificate[] {ca2}, "RSA");
   }
 
   @Test
   public void testCorruptRotationFallsBackToPrevious() throws Exception {
-    SelfSignedCertificate ca = new SelfSignedCertificate("spanner.ca.fallback");
-    try {
-      File caFile = tempFolder.newFile("ca-fallback.crt");
-      Files.write(caFile.toPath(), Files.readAllBytes(ca.certificate().toPath()));
+    File caFile = tempFolder.newFile("ca-fallback.crt");
+    Files.write(caFile.toPath(), ca1Bytes);
 
-      DynamicTrustManager trustManager = new DynamicTrustManager(caFile, 0L);
-      trustManager.checkServerTrusted(new X509Certificate[] {ca.cert()}, "RSA");
+    DynamicTrustManager trustManager = new DynamicTrustManager(caFile, 0L);
+    trustManager.checkServerTrusted(new X509Certificate[] {ca1}, "RSA");
 
-      // Corrupt the file
-      Files.write(caFile.toPath(), "CORRUPT CERT DATA".getBytes(StandardCharsets.UTF_8));
-      caFile.setLastModified(System.currentTimeMillis() + 2000L);
+    // Corrupt the file
+    writeAndAdvanceLastModified(caFile, "CORRUPT CERT DATA".getBytes(StandardCharsets.UTF_8));
 
-      // Trust manager should retain previous CA
-      trustManager.checkServerTrusted(new X509Certificate[] {ca.cert()}, "RSA");
-      assertEquals(1, trustManager.getAcceptedIssuers().length);
-    } finally {
-      ca.delete();
-    }
+    // Trust manager should retain previous CA
+    trustManager.checkServerTrusted(new X509Certificate[] {ca1}, "RSA");
+    assertEquals(1, trustManager.getAcceptedIssuers().length);
   }
 
   @Test
@@ -204,28 +217,22 @@ public class DynamicTrustManagerTest {
 
   @Test
   public void testConcurrentValidationDuringRotation() throws Exception {
-    SelfSignedCertificate ca1 = new SelfSignedCertificate("spanner.ca.concurrent1");
-    SelfSignedCertificate ca2 = new SelfSignedCertificate("spanner.ca.concurrent2");
+    File caFile = tempFolder.newFile("ca-concurrent.crt");
+    Files.write(caFile.toPath(), ca1Bytes);
+
+    DynamicTrustManager trustManager = new DynamicTrustManager(caFile, 0L);
+
+    int threadCount = 16;
+    ExecutorService executor = Executors.newFixedThreadPool(threadCount);
     try {
-      File caFile = tempFolder.newFile("ca-concurrent.crt");
-      Files.write(caFile.toPath(), Files.readAllBytes(ca1.certificate().toPath()));
-
-      DynamicTrustManager trustManager = new DynamicTrustManager(caFile, 0L);
-
-      int threadCount = 16;
-      java.util.concurrent.ExecutorService executor =
-          java.util.concurrent.Executors.newFixedThreadPool(threadCount);
-      java.util.concurrent.CountDownLatch startLatch = new java.util.concurrent.CountDownLatch(1);
-      java.util.concurrent.CountDownLatch doneLatch =
-          new java.util.concurrent.CountDownLatch(threadCount);
-      java.util.concurrent.atomic.AtomicInteger errors =
-          new java.util.concurrent.atomic.AtomicInteger(0);
+      CountDownLatch startLatch = new CountDownLatch(1);
+      CountDownLatch doneLatch = new CountDownLatch(threadCount);
+      AtomicInteger errors = new AtomicInteger(0);
 
       // Rotate file on disk to ca2
-      Files.write(caFile.toPath(), Files.readAllBytes(ca2.certificate().toPath()));
-      caFile.setLastModified(System.currentTimeMillis() + 2000L);
+      writeAndAdvanceLastModified(caFile, ca2Bytes);
 
-      for (int i = 0; i < threadCount; i++) {
+      for (int threadIndex = 0; threadIndex < threadCount; threadIndex++) {
         executor.submit(
             () -> {
               try {
@@ -243,12 +250,15 @@ public class DynamicTrustManagerTest {
       }
 
       startLatch.countDown();
-      assertTrue(doneLatch.await(10, java.util.concurrent.TimeUnit.SECONDS));
+      assertTrue(doneLatch.await(10, TimeUnit.SECONDS));
       assertEquals(0, errors.get());
-      executor.shutdown();
     } finally {
-      ca1.delete();
-      ca2.delete();
+      executor.shutdownNow();
+      try {
+        executor.awaitTermination(5, TimeUnit.SECONDS);
+      } catch (InterruptedException interruptedException) {
+        Thread.currentThread().interrupt();
+      }
     }
   }
 }

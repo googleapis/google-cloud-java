@@ -292,7 +292,13 @@ public class LicenseCodesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Return a specified license code. License codes are mirrored across all projects that have
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link LicenseCodesSettings}.
+   *
+   * <p>Return a specified license code. License codes are mirrored across all projects that have
    * permissions to read the License Code. &#42;Caution&#42; This resource is intended for use only
    * by third-party partners who are creatingCloud Marketplace images.
    *
@@ -388,7 +394,13 @@ public class LicenseCodesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. May be empty if no such policy or resource
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LicenseCodesSettings}.
+   *
+   * <p>Gets the access control policy for a resource. May be empty if no such policy or resource
    * exists. &#42;Caution&#42; This resource is intended for use only by third-party partners who
    * are creatingCloud Marketplace images.
    *
@@ -491,7 +503,13 @@ public class LicenseCodesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replaces any existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LicenseCodesSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replaces any existing policy.
    * &#42;Caution&#42; This resource is intended for use only by third-party partners who are
    * creatingCloud Marketplace images.
    *
@@ -595,7 +613,14 @@ public class LicenseCodesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. &#42;Caution&#42; This
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LicenseCodesSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. &#42;Caution&#42; This
    * resource is intended for use only by third-party partners who are creatingCloud Marketplace
    * images.
    *

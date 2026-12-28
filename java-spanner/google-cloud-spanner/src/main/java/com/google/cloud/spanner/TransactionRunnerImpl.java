@@ -38,6 +38,7 @@ import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.util.concurrent.MoreExecutors;
+import com.google.common.util.concurrent.Uninterruptibles;
 import com.google.protobuf.ByteString;
 import com.google.protobuf.Empty;
 import com.google.rpc.Code;
@@ -55,22 +56,27 @@ import com.google.spanner.v1.RollbackRequest;
 import com.google.spanner.v1.Transaction;
 import com.google.spanner.v1.TransactionOptions;
 import com.google.spanner.v1.TransactionSelector;
+import io.grpc.Context;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Queue;
 import java.util.concurrent.Callable;
+import java.util.concurrent.CancellationException;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
+import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Function;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import javax.annotation.Nullable;
 import javax.annotation.concurrent.GuardedBy;
+import org.jspecify.annotations.Nullable;
 
 /** Default implementation of {@link TransactionRunner}. */
 class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
@@ -88,6 +94,43 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
   private static final String DML_INVALID_EXCLUDE_CHANGE_STREAMS_OPTION_MESSAGE =
       "Options.excludeTxnFromChangeStreams() cannot be specified for individual DML requests. "
           + "This option should be set at the transaction level.";
+
+  private static final String DML_CANCELLED_BEFORE_ID_RETURNED_MESSAGE =
+      "DML statement was cancelled before a transaction id was returned";
+
+  static Throwable toAsyncFailure(Throwable throwable) {
+    Throwable cause =
+        throwable instanceof ExecutionException && throwable.getCause() != null
+            ? throwable.getCause()
+            : throwable;
+    return cause instanceof Error ? cause : SpannerExceptionFactory.asSpannerException(cause);
+  }
+
+  static ByteString unwrapCompletedTransactionId(
+      ApiFuture<ByteString> completedFuture,
+      Function<Throwable, SpannerException> errorTranslator) {
+    try {
+      return Uninterruptibles.getUninterruptibly(completedFuture);
+    } catch (ExecutionException executionException) {
+      Throwable cause =
+          executionException.getCause() != null
+              ? executionException.getCause()
+              : executionException;
+      throw errorTranslator.apply(cause);
+    } catch (CancellationException cancellationException) {
+      throw errorTranslator.apply(cancellationException);
+    }
+  }
+
+  private static void endSpan(ISpan operationSpan, @Nullable Throwable failure) {
+    try {
+      if (failure != null) {
+        operationSpan.setStatus(failure);
+      }
+    } finally {
+      operationSpan.end();
+    }
+  }
 
   @VisibleForTesting
   static class TransactionContextImpl extends AbstractReadContext implements TransactionContext {
@@ -212,9 +255,20 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
      */
     @VisibleForTesting volatile SettableApiFuture<ByteString> transactionIdFuture = null;
 
-    @VisibleForTesting long waitForTransactionTimeoutMillis = 60_000L;
+    /**
+     * Tracks whether {@link #transactionIdFuture} has been claimed for completion so that
+     * concurrent success and failure paths cannot both complete it after releasing {@link #lock}.
+     */
+    @GuardedBy("lock")
+    private boolean transactionIdFutureResolved;
+
+    @Nullable private volatile PendingAsyncDmlQueue pendingDmlQueue;
+
+    @VisibleForTesting
+    volatile long waitForTransactionTimeoutMillis = DEFAULT_WAIT_FOR_TRANSACTION_TIMEOUT_MILLIS;
+
     private final boolean trackTransactionStarter;
-    private Exception transactionStarter;
+    private volatile Exception transactionStarter;
 
     volatile ByteString transactionId;
 
@@ -250,7 +304,7 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
       return true;
     }
 
-    private void increaseAsyncOperations() {
+    void increaseAsyncOperations() {
       synchronized (lock) {
         if (runningAsyncOperations == 0) {
           finishedAsyncOperations = SettableApiFuture.create();
@@ -259,12 +313,16 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
       }
     }
 
-    private void decreaseAsyncOperations() {
+    void decreaseAsyncOperations() {
+      SettableApiFuture<Void> futureToComplete = null;
       synchronized (lock) {
         runningAsyncOperations--;
         if (runningAsyncOperations == 0) {
-          finishedAsyncOperations.set(null);
+          futureToComplete = finishedAsyncOperations;
         }
+      }
+      if (futureToComplete != null) {
+        futureToComplete.set(null);
       }
     }
 
@@ -355,15 +413,15 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
     }
 
     void commit() {
+      ApiFuture<CommitResponse> commitFuture = null;
       try {
         // Normally, Gax will take care of any timeouts, but we add a timeout for getting the value
         // from the future here as well to make sure the call always finishes, even if the future
         // never resolves.
+        commitFuture = commitAsync();
         commitResponse =
-            commitAsync()
-                .get(
-                    rpc.getCommitRetrySettings().getTotalTimeout().getSeconds() + 5,
-                    TimeUnit.SECONDS);
+            commitFuture.get(
+                rpc.getCommitRetrySettings().getTotalTimeout().getSeconds() + 5, TimeUnit.SECONDS);
       } catch (InterruptedException | TimeoutException e) {
         if (commitFuture != null) {
           commitFuture.cancel(true);
@@ -377,8 +435,6 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
         throw SpannerExceptionFactory.asSpannerException(e.getCause() == null ? e : e.getCause());
       }
     }
-
-    volatile ApiFuture<CommitResponse> commitFuture;
 
     ApiFuture<CommitResponse> commitAsync() {
       close();
@@ -426,9 +482,14 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
         }
       }
       builder.addAllMutations(mutationsProto);
+      Context callerContext = Context.current();
       finishOps.addListener(
           new CommitRunnable(
-              res, finishOps, builder, /* retryAttemptDueToCommitProtocolExtension= */ false),
+              res,
+              finishOps,
+              builder,
+              /* retryAttemptDueToCommitProtocolExtension= */ false,
+              callerContext),
           MoreExecutors.directExecutor());
       return res;
     }
@@ -439,34 +500,149 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
       private final ApiFuture<Void> prev;
       private final CommitRequest.Builder requestBuilder;
       private final boolean retryAttemptDueToCommitProtocolExtension;
+      private final Context callerContext;
 
       CommitRunnable(
           SettableApiFuture<CommitResponse> res,
           ApiFuture<Void> prev,
           CommitRequest.Builder requestBuilder,
-          boolean retryAttemptDueToCommitProtocolExtension) {
+          boolean retryAttemptDueToCommitProtocolExtension,
+          Context callerContext) {
         this.res = res;
         this.prev = prev;
         this.requestBuilder = requestBuilder;
         this.retryAttemptDueToCommitProtocolExtension = retryAttemptDueToCommitProtocolExtension;
+        this.callerContext = callerContext;
       }
 
       @Override
       public void run() {
+        callerContext.run(this::runInCallerContext);
+      }
+
+      private void runInCallerContext() {
+        if (res.isCancelled()) {
+          return;
+        }
+        ByteString resolvedTransactionId;
+        ApiFuture<ByteString> pendingTransactionIdFuture = null;
         try {
-          prev.get();
-          if (transactionId == null && transactionIdFuture == null) {
+          Uninterruptibles.getUninterruptibly(prev);
+          synchronized (lock) {
+            resolvedTransactionId = transactionId;
+            if (resolvedTransactionId == null) {
+              pendingTransactionIdFuture = transactionIdFuture;
+            }
+          }
+          if (resolvedTransactionId == null && pendingTransactionIdFuture != null) {
+            if (!pendingTransactionIdFuture.isDone()) {
+              awaitTransactionIdAndCommit(pendingTransactionIdFuture);
+              return;
+            }
+            resolvedTransactionId =
+                unwrapCompletedTransactionId(
+                    pendingTransactionIdFuture, SpannerExceptionFactory::asSpannerException);
+          }
+        } catch (Throwable throwable) {
+          failCommit(throwable);
+          return;
+        }
+        sendCommit(resolvedTransactionId);
+      }
+
+      private void awaitTransactionIdAndCommit(ApiFuture<ByteString> pendingTransactionIdFuture) {
+        if (res.isCancelled()) {
+          return;
+        }
+        ScheduledExecutorLease schedulerLease = ScheduledExecutorLease.acquire(executorProvider);
+        ApiFuture<ByteString> transactionIdWaitFuture;
+        try {
+          transactionIdWaitFuture =
+              awaitTransactionIdAsync(
+                  pendingTransactionIdFuture,
+                  waitForTransactionTimeoutMillis,
+                  schedulerLease.scheduler,
+                  SpannerExceptionFactory::asSpannerException,
+                  SpannerExceptionFactory::propagateTimeout);
+        } catch (Throwable throwable) {
+          schedulerLease.release(throwable);
+          throw throwable;
+        }
+        if (transactionIdWaitFuture.isDone()) {
+          Throwable actionFailure = null;
+          try {
+            completeFromWaitFuture(transactionIdWaitFuture);
+          } catch (Throwable throwable) {
+            actionFailure = throwable;
+            throw throwable;
+          } finally {
+            schedulerLease.release(actionFailure);
+          }
+          return;
+        }
+        ScheduledExecutorLease activeLease = schedulerLease;
+        AtomicBoolean completedOrCancelled = new AtomicBoolean(false);
+        res.addListener(
+            () -> {
+              if (res.isCancelled()) {
+                runOnceAndRelease(
+                    completedOrCancelled, activeLease, () -> transactionIdWaitFuture.cancel(false));
+              }
+            },
+            MoreExecutors.directExecutor());
+        transactionIdWaitFuture.addListener(
+            () ->
+                runOnceAndRelease(
+                    completedOrCancelled,
+                    activeLease,
+                    () -> callerContext.run(() -> completeFromWaitFuture(transactionIdWaitFuture))),
+            MoreExecutors.directExecutor());
+      }
+
+      private void completeFromWaitFuture(ApiFuture<ByteString> transactionIdWaitFuture) {
+        ByteString resolvedTransactionId;
+        try {
+          resolvedTransactionId = Uninterruptibles.getUninterruptibly(transactionIdWaitFuture);
+        } catch (Throwable throwable) {
+          failCommit(throwable);
+          return;
+        }
+        sendCommit(resolvedTransactionId);
+      }
+
+      private void runOnceAndRelease(
+          AtomicBoolean claimed, ScheduledExecutorLease lease, Runnable action) {
+        if (!claimed.compareAndSet(false, true)) {
+          return;
+        }
+        Throwable actionFailure = null;
+        try {
+          action.run();
+        } catch (Throwable throwable) {
+          actionFailure = throwable;
+          throw throwable;
+        } finally {
+          lease.release(actionFailure);
+        }
+      }
+
+      private void failCommit(Throwable throwable) {
+        res.setException(toAsyncFailure(throwable));
+      }
+
+      private void sendCommit(@Nullable ByteString resolvedTransactionId) {
+        if (res.isCancelled()) {
+          return;
+        }
+        try {
+          if (resolvedTransactionId == null) {
             requestBuilder.setSingleUseTransaction(
                 TransactionOptions.newBuilder()
                     .setReadWrite(TransactionOptions.ReadWrite.getDefaultInstance())
                     .setExcludeTxnFromChangeStreams(
                         options.withExcludeTxnFromChangeStreams() == Boolean.TRUE));
           } else {
-            requestBuilder.setTransactionId(
-                transactionId == null
-                    ? transactionIdFuture.get(
-                        waitForTransactionTimeoutMillis, TimeUnit.MILLISECONDS)
-                    : transactionId);
+            requestBuilder.setTransactionId(resolvedTransactionId);
           }
           RequestOptions requestOptions = options.toRequestOptionsProto(true);
           if (!requestOptions.equals(RequestOptions.getDefaultInstance())) {
@@ -522,7 +698,8 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
                             res,
                             prev,
                             requestBuilder,
-                            /* retryAttemptDueToCommitProtocolExtension= */ true)
+                            /* retryAttemptDueToCommitProtocolExtension= */ true,
+                            callerContext)
                         .run();
 
                     // Exit to prevent further processing in this attempt.
@@ -584,13 +761,8 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
                 }
               },
               MoreExecutors.directExecutor());
-        } catch (InterruptedException e) {
-          res.setException(SpannerExceptionFactory.propagateInterrupt(e));
-        } catch (TimeoutException e) {
-          res.setException(SpannerExceptionFactory.propagateTimeout(e));
-        } catch (Throwable e) {
-          res.setException(
-              SpannerExceptionFactory.newSpannerException(e.getCause() == null ? e : e.getCause()));
+        } catch (Throwable throwable) {
+          failCommit(throwable);
         }
       }
     }
@@ -619,6 +791,10 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
 
     ApiFuture<Empty> rollbackAsync() {
       close();
+      PendingAsyncDmlQueue pendingQueue = pendingDmlQueue;
+      if (pendingQueue != null) {
+        pendingQueue.cancelAll();
+      }
 
       // It could be that there is no transaction if the transaction has been marked
       // withInlineBegin, and there has not been any query/update statement that has been executed.
@@ -662,77 +838,120 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
       }
     }
 
+    private TransactionSelector createBeginTransactionSelector() {
+      return TransactionSelector.newBuilder()
+          .setBegin(
+              this.session.defaultTransactionOptions().toBuilder()
+                  .mergeFrom(
+                      SessionImpl.createReadWriteTransactionOptions(
+                          options, getPreviousTransactionId())))
+          .build();
+    }
+
+    SpannerException translateTransactionIdFailure(Throwable cause) {
+      if (cause instanceof AbortedException) {
+        synchronized (lock) {
+          aborted = true;
+        }
+      }
+      return SpannerExceptionFactory.asSpannerException(cause);
+    }
+
+    private SpannerException createWaitForTransactionTimeoutException(
+        TimeoutException timeoutException) {
+      synchronized (lock) {
+        aborted = true;
+      }
+      // Throw an ABORTED exception to force a retry of the transaction if no transaction
+      // has been returned by the first statement.
+      SpannerException spannerException =
+          SpannerExceptionFactory.newSpannerException(
+              ErrorCode.ABORTED,
+              "Timeout while waiting for a transaction to be returned by another statement."
+                  + (trackTransactionStarter
+                      ? " See the suppressed exception for the stacktrace of the caller that"
+                          + " should return a transaction"
+                      : ""),
+              timeoutException);
+      Exception starter = transactionStarter;
+      if (starter != null) {
+        spannerException.addSuppressed(starter);
+      }
+      return spannerException;
+    }
+
+    /**
+     * Checks for an existing transaction ID or claims the inlined {@code BeginTransaction}. Returns
+     * {@code null} if this caller claimed {@code BeginTransaction}; otherwise returns a future
+     * holding the existing or pending transaction ID.
+     */
     @Nullable
+    private ApiFuture<ByteString> claimOrGetPendingTransactionIdFuture() {
+      synchronized (lock) {
+        if (transactionId != null) {
+          return ApiFutures.immediateFuture(transactionId);
+        }
+        // The first statement of a transaction that gets here will be the one that includes
+        // BeginTransaction with the statement. The others will be waiting on the
+        // transactionIdFuture until an actual transactionId is available.
+        if (transactionIdFuture == null) {
+          transactionIdFuture = SettableApiFuture.create();
+          if (trackTransactionStarter) {
+            transactionStarter = new Exception("Requesting new transaction");
+          }
+          return null;
+        }
+        return transactionIdFuture;
+      }
+    }
+
     @Override
-    TransactionSelector getTransactionSelector() {
+    @Nullable TransactionSelector getTransactionSelector() {
       // Check if there is already a transactionId available. That is the case if this transaction
       // has already been prepared by the session pool, or if this transaction has been marked
       // withInlineBegin and an earlier statement has already started a transaction.
-      if (transactionId == null) {
-        try {
-          ApiFuture<ByteString> tx = null;
-          synchronized (lock) {
-            // The first statement of a transaction that gets here will be the one that includes
-            // BeginTransaction with the statement. The others will be waiting on the
-            // transactionIdFuture until an actual transactionId is available.
-            if (transactionIdFuture == null) {
-              transactionIdFuture = SettableApiFuture.create();
-              if (trackTransactionStarter) {
-                transactionStarter = new Exception("Requesting new transaction");
-              }
-            } else {
-              tx = transactionIdFuture;
-            }
-          }
-          if (tx == null) {
-            return TransactionSelector.newBuilder()
-                .setBegin(
-                    this.session.defaultTransactionOptions().toBuilder()
-                        .mergeFrom(
-                            SessionImpl.createReadWriteTransactionOptions(
-                                options, getPreviousTransactionId())))
-                .build();
-          } else {
-            // Wait for the transaction to come available. The tx.get() call will fail with an
-            // Aborted error if the call that included the BeginTransaction option fails. The
-            // Aborted error will cause the entire transaction to be retried, and the retry will use
-            // a separate BeginTransaction RPC.
-            // If tx.get() returns successfully, this.transactionId will also have been set to a
-            // valid value as the latter is always set when a transaction id is returned by a
-            // statement.
-            return TransactionSelector.newBuilder()
-                .setId(tx.get(waitForTransactionTimeoutMillis, TimeUnit.MILLISECONDS))
-                .build();
-          }
-        } catch (ExecutionException e) {
-          if (e.getCause() instanceof AbortedException) {
-            synchronized (lock) {
-              aborted = true;
-            }
-          }
-          throw SpannerExceptionFactory.asSpannerException(e.getCause());
-        } catch (TimeoutException e) {
-          // Throw an ABORTED exception to force a retry of the transaction if no transaction
-          // has been returned by the first statement.
-          SpannerException se =
-              SpannerExceptionFactory.newSpannerException(
-                  ErrorCode.ABORTED,
-                  "Timeout while waiting for a transaction to be returned by another statement."
-                      + (trackTransactionStarter
-                          ? " See the suppressed exception for the stacktrace of the caller that"
-                              + " should return a transaction"
-                          : ""),
-                  e);
-          if (transactionStarter != null) {
-            se.addSuppressed(transactionStarter);
-          }
-          throw se;
-        } catch (InterruptedException e) {
-          throw SpannerExceptionFactory.newSpannerExceptionForCancellation(null, e);
-        }
+      ByteString existingTransactionId = transactionId;
+      if (existingTransactionId != null) {
+        drainPendingDmlBeforeSyncOperation(existingTransactionId);
+        return transactionSelectorForId(existingTransactionId);
       }
-      // There is already a transactionId available. Include that id as the transaction to use.
-      return TransactionSelector.newBuilder().setId(transactionId).build();
+      ApiFuture<ByteString> pendingTransactionIdFuture = claimOrGetPendingTransactionIdFuture();
+      if (pendingTransactionIdFuture == null) {
+        return createBeginTransactionSelector();
+      }
+      // Wait for the transaction to come available. The future will fail with an Aborted error if
+      // the initial statement fails, causing the transaction to retry with a separate
+      // BeginTransaction RPC.
+      TransactionSelector selector =
+          awaitTransactionSelector(
+              pendingTransactionIdFuture,
+              waitForTransactionTimeoutMillis,
+              this::translateTransactionIdFailure,
+              this::createWaitForTransactionTimeoutException);
+      if (selector != null && selector.hasId()) {
+        drainPendingDmlBeforeSyncOperation(selector.getId());
+      }
+      return selector;
+    }
+
+    @Override
+    ApiFuture<@Nullable TransactionSelector> getTransactionSelectorAsync(
+        ScheduledExecutorService scheduler) {
+      checkNotNull(scheduler);
+      ByteString existingTransactionId = transactionId;
+      if (existingTransactionId != null) {
+        return ApiFutures.immediateFuture(transactionSelectorForId(existingTransactionId));
+      }
+      ApiFuture<ByteString> pendingTransactionIdFuture = claimOrGetPendingTransactionIdFuture();
+      if (pendingTransactionIdFuture == null) {
+        return ApiFutures.immediateFuture(createBeginTransactionSelector());
+      }
+      return awaitTransactionSelectorAsync(
+          pendingTransactionIdFuture,
+          waitForTransactionTimeoutMillis,
+          scheduler,
+          this::translateTransactionIdFailure,
+          this::createWaitForTransactionTimeoutException);
     }
 
     @Override
@@ -744,12 +963,28 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
     public void onTransactionMetadata(Transaction transaction, boolean shouldIncludeId) {
       Preconditions.checkNotNull(transaction);
       if (!transaction.getId().isEmpty()) {
-        // A transaction has been returned by a statement that was executed. Set the id of the
-        // transaction on this instance and release the lock to allow other statements to proceed.
-        if ((transactionIdFuture == null || !this.transactionIdFuture.isDone())
-            && this.transactionId == null) {
-          this.transactionId = transaction.getId();
-          this.transactionIdFuture.set(transaction.getId());
+        if (this.transactionId != null) {
+          return;
+        }
+        // A transaction has been returned by a statement that was executed. Record the id under
+        // lock and complete transactionIdFuture outside the lock so directExecutor() listeners
+        // never run while holding lock.
+        ByteString resolvedTransactionId = transaction.getId();
+        SettableApiFuture<ByteString> futureToComplete = null;
+        synchronized (lock) {
+          if (this.transactionId == null) {
+            SettableApiFuture<ByteString> currentFuture = this.transactionIdFuture;
+            if (currentFuture == null) {
+              this.transactionId = resolvedTransactionId;
+            } else if (!this.transactionIdFutureResolved && !currentFuture.isDone()) {
+              this.transactionId = resolvedTransactionId;
+              this.transactionIdFutureResolved = true;
+              futureToComplete = currentFuture;
+            }
+          }
+        }
+        if (futureToComplete != null) {
+          futureToComplete.set(resolvedTransactionId);
         }
       } else if (shouldIncludeId) {
         // The statement should have returned a transaction.
@@ -789,8 +1024,7 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
       }
     }
 
-    @Nullable
-    String getTransactionTag() {
+    @Nullable String getTransactionTag() {
       if (this.options.hasTag()) {
         return this.options.tag();
       }
@@ -806,8 +1040,7 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
       return null;
     }
 
-    @Nullable
-    MultiplexedSessionPrecommitToken getLatestPrecommitToken() {
+    @Nullable MultiplexedSessionPrecommitToken getLatestPrecommitToken() {
       synchronized (precommitTokenLock) {
         return this.latestPrecommitToken;
       }
@@ -828,22 +1061,28 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
       SpannerException exceptionToThrow = e;
       if (withBeginTransaction) {
         exceptionToThrow = translateInitialStatementError(e);
-        failTransactionIdFutureForInitialStatement(exceptionToThrow, lastStatement);
       }
 
-      if (exceptionToThrow.getErrorCode() == ErrorCode.ABORTED) {
+      recordAbortedError(exceptionToThrow);
+      if (withBeginTransaction) {
+        failTransactionIdFutureForInitialStatement(exceptionToThrow, lastStatement);
+      }
+      return exceptionToThrow;
+    }
+
+    private void recordAbortedError(SpannerException exception) {
+      if (exception.getErrorCode() == ErrorCode.ABORTED) {
         long delay = -1L;
-        if (exceptionToThrow instanceof AbortedException) {
-          delay = exceptionToThrow.getRetryDelayInMillis();
-          ((AbortedException) exceptionToThrow)
+        if (exception instanceof AbortedException) {
+          delay = exception.getRetryDelayInMillis();
+          ((AbortedException) exception)
               .setTransactionID(
                   this.transactionId != null
                       ? this.transactionId
                       : this.getPreviousTransactionId());
         }
         if (delay == -1L) {
-          txnLogger.log(
-              Level.FINE, "Retry duration is missing from the exception.", exceptionToThrow);
+          txnLogger.log(Level.FINE, "Retry duration is missing from the exception.", exception);
         }
 
         synchronized (lock) {
@@ -851,7 +1090,6 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
           aborted = true;
         }
       }
-      return exceptionToThrow;
     }
 
     private SpannerException translateInitialStatementError(SpannerException exception) {
@@ -871,6 +1109,21 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
       return exception;
     }
 
+    @Nullable
+    private SettableApiFuture<ByteString> claimTransactionIdFutureForFailure() {
+      synchronized (lock) {
+        SettableApiFuture<ByteString> currentFuture = this.transactionIdFuture;
+        if (this.transactionId != null
+            || currentFuture == null
+            || this.transactionIdFutureResolved
+            || currentFuture.isDone()) {
+          return null;
+        }
+        this.transactionIdFutureResolved = true;
+        return currentFuture;
+      }
+    }
+
     /**
      * Completes {@link #transactionIdFuture} with an exception when the initial statement that
      * carried an inlined {@code BeginTransaction} fails. This method is idempotent because a
@@ -879,15 +1132,15 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
      */
     private void failTransactionIdFutureForInitialStatement(
         SpannerException exception, boolean lastStatement) {
-      final SettableApiFuture<ByteString> future = this.transactionIdFuture;
-      if (future == null || future.isDone()) {
+      SettableApiFuture<ByteString> futureToFail = claimTransactionIdFutureForFailure();
+      if (futureToFail == null) {
         return;
       }
       if (lastStatement || exception instanceof AbortedException) {
-        future.setException(exception);
+        futureToFail.setException(exception);
       } else {
         // Simulate an aborted transaction to force a retry with a new transaction.
-        future.setException(
+        futureToFail.setException(
             SpannerExceptionFactory.newSpannerException(
                 ErrorCode.ABORTED,
                 "Aborted due to failed initial statement",
@@ -896,15 +1149,19 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
       }
     }
 
+    private void failTransactionIdFuture(ErrorCode errorCode, String message) {
+      SettableApiFuture<ByteString> futureToFail = claimTransactionIdFutureForFailure();
+      if (futureToFail != null) {
+        futureToFail.setException(SpannerExceptionFactory.newSpannerException(errorCode, message));
+      }
+    }
+
     @Override
     public void onDone(boolean withBeginTransaction) {
-      if (withBeginTransaction
-          && transactionIdFuture != null
-          && !this.transactionIdFuture.isDone()) {
+      if (withBeginTransaction) {
         // Context was done (closed) before a transaction id was returned.
-        this.transactionIdFuture.setException(
-            SpannerExceptionFactory.newSpannerException(
-                ErrorCode.FAILED_PRECONDITION, RESULT_SET_CLOSED_BEFORE_ID_RETURNED_MESSAGE));
+        failTransactionIdFuture(
+            ErrorCode.FAILED_PRECONDITION, RESULT_SET_CLOSED_BEFORE_ID_RETURNED_MESSAGE);
       }
     }
 
@@ -918,6 +1175,7 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
       if (withBeginTransaction) {
         SpannerException exception =
             translateInitialStatementError(SpannerExceptionFactory.asSpannerException(throwable));
+        recordAbortedError(exception);
         failTransactionIdFutureForInitialStatement(exception, lastStatement);
       }
     }
@@ -1016,12 +1274,21 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
             ErrorCode.INVALID_ARGUMENT, DML_INVALID_EXCLUDE_CHANGE_STREAMS_OPTION_MESSAGE);
       }
       final ExecuteSqlRequest.Builder builder =
-          getExecuteSqlRequestBuilder(
-              statement, queryMode, options, /* withTransactionSelector= */ true);
+          getExecuteSqlRequestBuilder(statement, queryMode, options);
+      TransactionSelector selector = getTransactionSelector();
+      if (selector != null) {
+        builder.setTransaction(selector);
+      }
+      builder.setSeqno(getSeqNo());
       try {
         com.google.spanner.v1.ResultSet resultSet =
             rpc.executeQuery(builder.build(), getTransactionChannelHint(), isRouteToLeader());
         session.markUsed(clock.instant());
+        // Record the precommit token before publishing transaction metadata so any commitAsync()
+        // waiting inline on transactionIdFuture includes it in CommitRequest.
+        if (resultSet.hasPrecommitToken()) {
+          onPrecommitToken(resultSet.getPrecommitToken());
+        }
         boolean sawNonEmptyTransactionId = hasNonEmptyTransactionId(resultSet.getMetadata());
         if (sawNonEmptyTransactionId) {
           onTransactionMetadata(
@@ -1032,15 +1299,207 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
               "DML response missing stats possibly due to non-DML statement as input");
         }
         throwIfBeginDidNotReturnTransaction(builder.getTransaction(), sawNonEmptyTransactionId);
-        if (resultSet.hasPrecommitToken()) {
-          onPrecommitToken(resultSet.getPrecommitToken());
-        }
         return resultSet;
       } catch (Throwable t) {
         throw onError(
             SpannerExceptionFactory.asSpannerException(t),
             builder.getTransaction().hasBegin(),
             builder.getLastStatement());
+      }
+    }
+
+    private <R> ApiFuture<R> executeAsyncDmlWithTransactionSelector(
+        ISpan operationSpan,
+        boolean lastStatement,
+        Function<TransactionSelector, ApiFuture<R>> operationStarter) {
+      // Read transactionId before pendingDmlQueue. Because onTransactionMetadata writes
+      // transactionId under lock and pendingDmlQueue transitions null -> non-null under lock while
+      // transactionId is null, observing a non-null transactionId ensures any earlier pending DML
+      // enqueue is visible here so callers cannot overtake queued or draining DML.
+      ByteString existingTransactionId = transactionId;
+      if (existingTransactionId != null && pendingDmlQueue == null) {
+        return startImmediateAsyncDml(
+            operationSpan,
+            /* withBeginTransaction= */ false,
+            /* lastStatement= */ false,
+            transactionSelectorForId(existingTransactionId),
+            operationStarter);
+      }
+      return enqueueOrStartAsyncDml(operationSpan, lastStatement, operationStarter);
+    }
+
+    private void drainPendingDmlBeforeSyncOperation(ByteString resolvedTransactionId) {
+      PendingAsyncDmlQueue queue = pendingDmlQueue;
+      if (queue != null) {
+        queue.drainBeforeSyncOperation(resolvedTransactionId);
+      }
+    }
+
+    private <R> ApiFuture<R> enqueueOrStartAsyncDml(
+        ISpan operationSpan,
+        boolean lastStatement,
+        Function<TransactionSelector, ApiFuture<R>> operationStarter) {
+      PendingAsyncDmlQueue queueToStart = null;
+      ApiFuture<R> queuedFuture = null;
+      ByteString immediateTransactionId = null;
+      boolean claimedBeginTransaction = false;
+      ApiFuture<ByteString> completedTransactionIdFuture = null;
+      try {
+        synchronized (lock) {
+          beforeReadOrQueryLocked();
+          PendingAsyncDmlQueue queue = pendingDmlQueue;
+          if (queue != null) {
+            queuedFuture = queue.enqueueLocked(operationSpan, operationStarter);
+          } else if (transactionId != null) {
+            immediateTransactionId = transactionId;
+          } else {
+            ApiFuture<ByteString> pendingFuture = claimOrGetPendingTransactionIdFuture();
+            if (pendingFuture == null) {
+              claimedBeginTransaction = true;
+            } else if (pendingFuture.isDone()) {
+              completedTransactionIdFuture = pendingFuture;
+            } else {
+              // Install the queue under lock so concurrent callers reuse it directly, then arm the
+              // shared timeout outside lock in start().
+              queue = new PendingAsyncDmlQueue(this, pendingFuture);
+              queuedFuture = queue.enqueueLocked(operationSpan, operationStarter);
+              pendingDmlQueue = queue;
+              queueToStart = queue;
+            }
+          }
+        }
+      } catch (Throwable throwable) {
+        endSpan(operationSpan, throwable);
+        throw throwable;
+      }
+      if (queuedFuture != null) {
+        if (queueToStart != null) {
+          queueToStart.start();
+        }
+        return queuedFuture;
+      }
+      if (immediateTransactionId != null) {
+        return startImmediateAsyncDml(
+            operationSpan,
+            /* withBeginTransaction= */ false,
+            /* lastStatement= */ false,
+            transactionSelectorForId(immediateTransactionId),
+            operationStarter);
+      }
+      if (claimedBeginTransaction) {
+        return startImmediateAsyncDml(
+            operationSpan,
+            /* withBeginTransaction= */ true,
+            lastStatement,
+            createBeginTransactionSelector(),
+            operationStarter);
+      }
+      return completeWithResolvedTransactionId(
+          operationSpan, completedTransactionIdFuture, operationStarter);
+    }
+
+    ApiFuture<ByteString> awaitPendingDmlTransactionIdAsync(
+        ApiFuture<ByteString> pendingFutureToAwait, ScheduledExecutorService scheduler) {
+      return awaitTransactionIdAsync(
+          pendingFutureToAwait,
+          waitForTransactionTimeoutMillis,
+          scheduler,
+          this::translateTransactionIdFailure,
+          this::createWaitForTransactionTimeoutException);
+    }
+
+    @GuardedBy("lock")
+    void clearPendingDmlQueueLocked(PendingAsyncDmlQueue queue) {
+      if (pendingDmlQueue == queue) {
+        pendingDmlQueue = null;
+      }
+    }
+
+    private <R> ApiFuture<R> completeWithResolvedTransactionId(
+        ISpan operationSpan,
+        ApiFuture<ByteString> completedTransactionIdFuture,
+        Function<TransactionSelector, ApiFuture<R>> operationStarter) {
+      ByteString resolvedTransactionId;
+      try {
+        resolvedTransactionId =
+            unwrapCompletedTransactionId(
+                completedTransactionIdFuture, this::translateTransactionIdFailure);
+      } catch (Throwable throwable) {
+        Throwable failure = toAsyncFailure(throwable);
+        endSpan(operationSpan, failure);
+        return ApiFutures.immediateFailedFuture(failure);
+      }
+      return startImmediateAsyncDml(
+          operationSpan,
+          /* withBeginTransaction= */ false,
+          /* lastStatement= */ false,
+          transactionSelectorForId(resolvedTransactionId),
+          operationStarter);
+    }
+
+    private <R> ApiFuture<R> startImmediateAsyncDml(
+        ISpan operationSpan,
+        boolean withBeginTransaction,
+        boolean lastStatement,
+        TransactionSelector selector,
+        Function<TransactionSelector, ApiFuture<R>> operationStarter) {
+      // Register the update as an async operation that must finish before the transaction may
+      // commit.
+      increaseAsyncOperations();
+      ApiFuture<R> operationFuture;
+      try {
+        operationFuture = operationStarter.apply(selector);
+      } catch (Throwable throwable) {
+        try {
+          if (withBeginTransaction) {
+            onStartFailed(true, lastStatement, throwable);
+          }
+        } finally {
+          finishAsyncDmlOperation(operationSpan, throwable);
+        }
+        throw throwable;
+      }
+      if (withBeginTransaction) {
+        // Register before attachAsyncDmlCompletionListener so transactionIdFuture settles before
+        // decreaseAsyncOperations() triggers a waiting commitAsync().
+        operationFuture.addListener(
+            () -> {
+              if (operationFuture.isCancelled()) {
+                failTransactionIdFuture(
+                    ErrorCode.FAILED_PRECONDITION, DML_CANCELLED_BEFORE_ID_RETURNED_MESSAGE);
+              }
+            },
+            MoreExecutors.directExecutor());
+      }
+      attachAsyncDmlCompletionListener(operationFuture, operationSpan);
+      return operationFuture;
+    }
+
+    void attachAsyncDmlCompletionListener(ApiFuture<?> operationFuture, ISpan operationSpan) {
+      operationFuture.addListener(
+          () -> {
+            try {
+              operationSpan.end();
+            } finally {
+              decreaseAsyncOperations();
+            }
+          },
+          MoreExecutors.directExecutor());
+    }
+
+    void finishAsyncDmlOperation(ISpan operationSpan, @Nullable Throwable failure) {
+      try {
+        endSpan(operationSpan, failure);
+      } finally {
+        decreaseAsyncOperations();
+      }
+    }
+
+    private void validateAsyncDmlPreconditions(Options options) {
+      beforeReadOrQuery();
+      if (options.withExcludeTxnFromChangeStreams() != null) {
+        throw newSpannerException(
+            ErrorCode.INVALID_ARGUMENT, DML_INVALID_EXCLUDE_CHANGE_STREAMS_OPTION_MESSAGE);
       }
     }
 
@@ -1051,75 +1510,61 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
           tracer.spanBuilderWithExplicitParent(
               UPDATE, this.span, this.tracer.createStatementAttributes(statement, options));
       try (IScope ignore = tracer.withSpan(span)) {
-        beforeReadOrQuery();
-        if (options.withExcludeTxnFromChangeStreams() != null) {
-          throw newSpannerException(
-              ErrorCode.INVALID_ARGUMENT, DML_INVALID_EXCLUDE_CHANGE_STREAMS_OPTION_MESSAGE);
-        }
-        final ExecuteSqlRequest.Builder builder =
-            getExecuteSqlRequestBuilder(
-                statement, QueryMode.NORMAL, options, /* withTransactionSelector= */ true);
-        final ApiFuture<com.google.spanner.v1.ResultSet> resultSet;
+        final ExecuteSqlRequest.Builder builder;
         try {
-          // Register the update as an async operation that must finish before the transaction may
-          // commit.
-          increaseAsyncOperations();
-          resultSet =
-              rpc.executeQueryAsync(
-                  builder.build(), getTransactionChannelHint(), isRouteToLeader());
-          session.markUsed(clock.instant());
-        } catch (Throwable t) {
-          decreaseAsyncOperations();
-          throw t;
+          validateAsyncDmlPreconditions(options);
+          builder = getExecuteSqlRequestBuilder(statement, QueryMode.NORMAL, options);
+        } catch (Throwable throwable) {
+          endSpan(span, throwable);
+          throw throwable;
         }
-        ApiFuture<Long> updateCount =
-            ApiFutures.transform(
-                resultSet,
-                input -> {
-                  if (!input.hasStats()) {
-                    throw SpannerExceptionFactory.newSpannerException(
-                        ErrorCode.INVALID_ARGUMENT,
-                        "DML response missing stats possibly due to non-DML statement as input");
-                  }
-                  throwIfBeginDidNotReturnTransaction(
-                      builder.getTransaction(), hasNonEmptyTransactionId(input.getMetadata()));
-                  // For standard DML, using the exact row count.
-                  return input.getStats().getRowCountExact();
-                },
-                MoreExecutors.directExecutor());
-        updateCount =
-            ApiFutures.catching(
-                updateCount,
-                Throwable.class,
-                input -> {
-                  SpannerException e = SpannerExceptionFactory.asSpannerException(input);
-                  SpannerException exceptionToThrow =
-                      onError(e, builder.getTransaction().hasBegin(), builder.getLastStatement());
-                  span.setStatus(exceptionToThrow);
-                  throw exceptionToThrow;
-                },
-                MoreExecutors.directExecutor());
-        updateCount.addListener(
-            () -> {
-              try {
-                if (resultSet.get().getMetadata().hasTransaction()) {
-                  onTransactionMetadata(
-                      resultSet.get().getMetadata().getTransaction(),
-                      builder.getTransaction().hasBegin());
-                }
-                if (resultSet.get().hasPrecommitToken()) {
-                  onPrecommitToken(resultSet.get().getPrecommitToken());
-                }
-              } catch (Throwable e) {
-                // Ignore this error here as it is handled by the future that is returned by the
-                // executeUpdateAsync method.
-              }
-              span.end();
-              decreaseAsyncOperations();
-            },
-            MoreExecutors.directExecutor());
-        return updateCount;
+        return executeAsyncDmlWithTransactionSelector(
+            span,
+            builder.getLastStatement(),
+            selector -> startExecuteUpdateAsync(builder, selector, span));
       }
+    }
+
+    private ApiFuture<Long> startExecuteUpdateAsync(
+        ExecuteSqlRequest.Builder builder, TransactionSelector selector, ISpan span) {
+      final boolean withBeginTransaction = selector.hasBegin();
+      final boolean lastStatement = builder.getLastStatement();
+      builder.setTransaction(selector);
+      builder.setSeqno(getSeqNo());
+      ApiFuture<ResultSet> resultSet =
+          rpc.executeQueryAsync(builder.build(), getTransactionChannelHint(), isRouteToLeader());
+      session.markUsed(clock.instant());
+      ApiFuture<Long> updateCount =
+          ApiFutures.transform(
+              resultSet,
+              input -> {
+                if (input.hasPrecommitToken()) {
+                  onPrecommitToken(input.getPrecommitToken());
+                }
+                boolean sawNonEmptyTransactionId = hasNonEmptyTransactionId(input.getMetadata());
+                if (sawNonEmptyTransactionId) {
+                  onTransactionMetadata(input.getMetadata().getTransaction(), withBeginTransaction);
+                }
+                if (!input.hasStats()) {
+                  throw SpannerExceptionFactory.newSpannerException(
+                      ErrorCode.INVALID_ARGUMENT,
+                      "DML response missing stats possibly due to non-DML statement as input");
+                }
+                throwIfBeginDidNotReturnTransaction(selector, sawNonEmptyTransactionId);
+                // For standard DML, using the exact row count.
+                return input.getStats().getRowCountExact();
+              },
+              MoreExecutors.directExecutor());
+      return ApiFutures.catching(
+          updateCount,
+          Throwable.class,
+          input -> {
+            SpannerException e = SpannerExceptionFactory.asSpannerException(input);
+            SpannerException exceptionToThrow = onError(e, withBeginTransaction, lastStatement);
+            span.setStatus(exceptionToThrow);
+            throw exceptionToThrow;
+          },
+          MoreExecutors.directExecutor());
     }
 
     private SpannerException createAbortedExceptionForBatchDml(ExecuteBatchDmlResponse response) {
@@ -1151,10 +1596,18 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
         }
         final ExecuteBatchDmlRequest.Builder builder =
             getExecuteBatchDmlRequestBuilder(statements, options);
+        TransactionSelector selector = getTransactionSelector();
+        if (selector != null) {
+          builder.setTransaction(selector);
+        }
+        builder.setSeqno(getSeqNo());
         try {
           com.google.spanner.v1.ExecuteBatchDmlResponse response =
               rpc.executeBatchDml(builder.build(), getTransactionChannelHint());
           session.markUsed(clock.instant());
+          if (response.hasPrecommitToken()) {
+            onPrecommitToken(response.getPrecommitToken());
+          }
           long[] results = new long[response.getResultSetsCount()];
           boolean sawNonEmptyTransactionId = false;
           for (int i = 0; i < response.getResultSetsCount(); ++i) {
@@ -1165,10 +1618,6 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
                   response.getResultSets(i).getMetadata().getTransaction(),
                   builder.getTransaction().hasBegin());
             }
-          }
-
-          if (response.hasPrecommitToken()) {
-            onPrecommitToken(response.getPrecommitToken());
           }
 
           // If one of the DML statements was aborted, we should throw an aborted exception.
@@ -1207,77 +1656,72 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
               this.span,
               this.tracer.createStatementBatchAttributes(statements, options));
       try (IScope ignore = tracer.withSpan(span)) {
-        beforeReadOrQuery();
-        if (options.withExcludeTxnFromChangeStreams() != null) {
-          throw newSpannerException(
-              ErrorCode.INVALID_ARGUMENT, DML_INVALID_EXCLUDE_CHANGE_STREAMS_OPTION_MESSAGE);
-        }
-        final ExecuteBatchDmlRequest.Builder builder =
-            getExecuteBatchDmlRequestBuilder(statements, options);
-        ApiFuture<com.google.spanner.v1.ExecuteBatchDmlResponse> response;
+        final ExecuteBatchDmlRequest.Builder builder;
         try {
-          // Register the update as an async operation that must finish before the transaction may
-          // commit.
-          increaseAsyncOperations();
-          response = rpc.executeBatchDmlAsync(builder.build(), getTransactionChannelHint());
-          session.markUsed(clock.instant());
-        } catch (Throwable t) {
-          decreaseAsyncOperations();
-          throw t;
+          validateAsyncDmlPreconditions(options);
+          builder = getExecuteBatchDmlRequestBuilder(statements, options);
+        } catch (Throwable throwable) {
+          endSpan(span, throwable);
+          throw throwable;
         }
-        ApiFuture<long[]> updateCounts =
-            ApiFutures.transform(
-                response,
-                batchDmlResponse -> {
-                  long[] results = new long[batchDmlResponse.getResultSetsCount()];
-                  boolean sawNonEmptyTransactionId = false;
-                  for (int i = 0; i < batchDmlResponse.getResultSetsCount(); ++i) {
-                    results[i] = batchDmlResponse.getResultSets(i).getStats().getRowCountExact();
-                    if (hasNonEmptyTransactionId(batchDmlResponse.getResultSets(i).getMetadata())) {
-                      sawNonEmptyTransactionId = true;
-                      onTransactionMetadata(
-                          batchDmlResponse.getResultSets(i).getMetadata().getTransaction(),
-                          builder.getTransaction().hasBegin());
-                    }
-                  }
-                  if (batchDmlResponse.hasPrecommitToken()) {
-                    onPrecommitToken(batchDmlResponse.getPrecommitToken());
-                  }
-                  // If one of the DML statements was aborted, we should throw an aborted exception.
-                  // In all other cases, we should throw a BatchUpdateException.
-                  if (batchDmlResponse.getStatus().getCode() == Code.ABORTED_VALUE) {
-                    throw createAbortedExceptionForBatchDml(batchDmlResponse);
-                  } else if (batchDmlResponse.getStatus().getCode() != Code.OK_VALUE) {
-                    throw newSpannerBatchUpdateException(
-                        ErrorCode.fromRpcStatus(batchDmlResponse.getStatus()),
-                        batchDmlResponse.getStatus().getMessage(),
-                        results);
-                  }
-                  throwIfBeginDidNotReturnTransaction(
-                      builder.getTransaction(), sawNonEmptyTransactionId);
-                  return results;
-                },
-                MoreExecutors.directExecutor());
-        updateCounts =
-            ApiFutures.catching(
-                updateCounts,
-                Throwable.class,
-                input -> {
-                  SpannerException e = SpannerExceptionFactory.asSpannerException(input);
-                  SpannerException exceptionToThrow =
-                      onError(e, builder.getTransaction().hasBegin(), builder.getLastStatements());
-                  span.setStatus(exceptionToThrow);
-                  throw exceptionToThrow;
-                },
-                MoreExecutors.directExecutor());
-        updateCounts.addListener(
-            () -> {
-              span.end();
-              decreaseAsyncOperations();
-            },
-            MoreExecutors.directExecutor());
-        return updateCounts;
+        return executeAsyncDmlWithTransactionSelector(
+            span,
+            builder.getLastStatements(),
+            selector -> startBatchUpdateAsync(builder, selector, span));
       }
+    }
+
+    private ApiFuture<long[]> startBatchUpdateAsync(
+        ExecuteBatchDmlRequest.Builder builder, TransactionSelector selector, ISpan span) {
+      final boolean withBeginTransaction = selector.hasBegin();
+      final boolean lastStatements = builder.getLastStatements();
+      builder.setTransaction(selector);
+      builder.setSeqno(getSeqNo());
+      ApiFuture<ExecuteBatchDmlResponse> response =
+          rpc.executeBatchDmlAsync(builder.build(), getTransactionChannelHint());
+      session.markUsed(clock.instant());
+      ApiFuture<long[]> updateCounts =
+          ApiFutures.transform(
+              response,
+              batchDmlResponse -> {
+                if (batchDmlResponse.hasPrecommitToken()) {
+                  onPrecommitToken(batchDmlResponse.getPrecommitToken());
+                }
+                long[] results = new long[batchDmlResponse.getResultSetsCount()];
+                boolean sawNonEmptyTransactionId = false;
+                for (int i = 0; i < batchDmlResponse.getResultSetsCount(); ++i) {
+                  results[i] = batchDmlResponse.getResultSets(i).getStats().getRowCountExact();
+                  if (hasNonEmptyTransactionId(batchDmlResponse.getResultSets(i).getMetadata())) {
+                    sawNonEmptyTransactionId = true;
+                    onTransactionMetadata(
+                        batchDmlResponse.getResultSets(i).getMetadata().getTransaction(),
+                        withBeginTransaction);
+                  }
+                }
+                // If one of the DML statements was aborted, we should throw an aborted exception.
+                // In all other cases, we should throw a BatchUpdateException.
+                if (batchDmlResponse.getStatus().getCode() == Code.ABORTED_VALUE) {
+                  throw createAbortedExceptionForBatchDml(batchDmlResponse);
+                } else if (batchDmlResponse.getStatus().getCode() != Code.OK_VALUE) {
+                  throw newSpannerBatchUpdateException(
+                      ErrorCode.fromRpcStatus(batchDmlResponse.getStatus()),
+                      batchDmlResponse.getStatus().getMessage(),
+                      results);
+                }
+                throwIfBeginDidNotReturnTransaction(selector, sawNonEmptyTransactionId);
+                return results;
+              },
+              MoreExecutors.directExecutor());
+      return ApiFutures.catching(
+          updateCounts,
+          Throwable.class,
+          input -> {
+            SpannerException e = SpannerExceptionFactory.asSpannerException(input);
+            SpannerException exceptionToThrow = onError(e, withBeginTransaction, lastStatements);
+            span.setStatus(exceptionToThrow);
+            throw exceptionToThrow;
+          },
+          MoreExecutors.directExecutor());
     }
 
     private ListenableAsyncResultSet wrap(ListenableAsyncResultSet delegate) {
@@ -1439,7 +1883,7 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
             throw e;
           }
         };
-    return SpannerRetryHelper.runTxWithRetriesOnAborted(retryCallable, session.getErrorHandler());
+    return SpannerRetryHelper.runTxWithRetriesOnAborted(retryCallable);
   }
 
   @Override

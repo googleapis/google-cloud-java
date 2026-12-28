@@ -366,7 +366,13 @@ public class AssistantServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an [Assistant][google.cloud.discoveryengine.v1.Assistant].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createAssistant(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AssistantServiceSettings}.
+   *
+   * <p>Creates an [Assistant][google.cloud.discoveryengine.v1.Assistant].
    *
    * <p>Sample code:
    *
@@ -498,7 +504,13 @@ public class AssistantServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an [Assistant][google.cloud.discoveryengine.v1.Assistant].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteAssistant(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AssistantServiceSettings}.
+   *
+   * <p>Deletes an [Assistant][google.cloud.discoveryengine.v1.Assistant].
    *
    * <p>Sample code:
    *
@@ -599,7 +611,13 @@ public class AssistantServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an [Assistant][google.cloud.discoveryengine.v1.Assistant]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateAssistant(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AssistantServiceSettings}.
+   *
+   * <p>Updates an [Assistant][google.cloud.discoveryengine.v1.Assistant]
    *
    * <p>Sample code:
    *
@@ -719,7 +737,13 @@ public class AssistantServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an [Assistant][google.cloud.discoveryengine.v1.Assistant].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAssistant(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AssistantServiceSettings}.
+   *
+   * <p>Gets an [Assistant][google.cloud.discoveryengine.v1.Assistant].
    *
    * <p>Sample code:
    *
@@ -883,7 +907,14 @@ public class AssistantServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all [Assistant][google.cloud.discoveryengine.v1.Assistant]s under an
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAssistants(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AssistantServiceSettings}.
+   *
+   * <p>Lists all [Assistant][google.cloud.discoveryengine.v1.Assistant]s under an
    * [Engine][google.cloud.discoveryengine.v1.Engine].
    *
    * <p>Sample code:

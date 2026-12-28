@@ -376,7 +376,14 @@ public class ViewabilityProviderServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a [ViewabilityProvider][google.ads.admanager.v1.ViewabilityProvider] object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getViewabilityProvider(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ViewabilityProviderServiceSettings}.
+   *
+   * <p>Retrieves a [ViewabilityProvider][google.ads.admanager.v1.ViewabilityProvider] object.
    *
    * <p>Sample code:
    *
@@ -553,7 +560,14 @@ public class ViewabilityProviderServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists [ViewabilityProvider][google.ads.admanager.v1.ViewabilityProvider] objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listViewabilityProviders(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ViewabilityProviderServiceSettings}.
+   *
+   * <p>Lists [ViewabilityProvider][google.ads.admanager.v1.ViewabilityProvider] objects.
    *
    * <p>Sample code:
    *
@@ -705,7 +719,14 @@ public class ViewabilityProviderServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [ViewabilityProvider][google.ads.admanager.v1.ViewabilityProvider] object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createViewabilityProvider(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ViewabilityProviderServiceSettings}.
+   *
+   * <p>Creates a [ViewabilityProvider][google.ads.admanager.v1.ViewabilityProvider] object.
    *
    * <p>Sample code:
    *
@@ -848,7 +869,14 @@ public class ViewabilityProviderServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates [ViewabilityProvider][google.ads.admanager.v1.ViewabilityProvider] objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchCreateViewabilityProviders(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ViewabilityProviderServiceSettings}.
+   *
+   * <p>Creates [ViewabilityProvider][google.ads.admanager.v1.ViewabilityProvider] objects.
    *
    * <p>Sample code:
    *
@@ -954,7 +982,14 @@ public class ViewabilityProviderServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a [ViewabilityProvider][google.ads.admanager.v1.ViewabilityProvider] object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateViewabilityProvider(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ViewabilityProviderServiceSettings}.
+   *
+   * <p>Updates a [ViewabilityProvider][google.ads.admanager.v1.ViewabilityProvider] object.
    *
    * <p>Sample code:
    *
@@ -1097,7 +1132,14 @@ public class ViewabilityProviderServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch updates [ViewabilityProvider][google.ads.admanager.v1.ViewabilityProvider] objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchUpdateViewabilityProviders(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ViewabilityProviderServiceSettings}.
+   *
+   * <p>Batch updates [ViewabilityProvider][google.ads.admanager.v1.ViewabilityProvider] objects.
    *
    * <p>Sample code:
    *

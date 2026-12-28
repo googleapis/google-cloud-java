@@ -32,6 +32,9 @@ import org.jspecify.annotations.Nullable;
  * Service Description: Service to support [business
  * identity](https://support.google.com/merchants/answer/12564247) API.
  *
+ * <p>For information about managing Merchant Center account business identity, see [Manage business
+ * identity](https://developers.google.com/merchant/api/guides/accounts/business-identity).
+ *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
  *
@@ -306,7 +309,14 @@ public class BusinessIdentityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the business identity of an account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBusinessIdentity(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BusinessIdentityServiceSettings}.
+   *
+   * <p>Retrieves the business identity of an account.
    *
    * <p>Sample code:
    *
@@ -404,7 +414,14 @@ public class BusinessIdentityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the business identity of an account. Executing this method requires admin access.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateBusinessIdentity(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BusinessIdentityServiceSettings}.
+   *
+   * <p>Updates the business identity of an account. Executing this method requires admin access.
    *
    * <p>Sample code:
    *

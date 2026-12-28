@@ -293,7 +293,7 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> SetAgentOpsObservability</td>
- *      <td><p> Enables/Disables required GCP services and configures AgentOps observability settings.</td>
+ *      <td><p> Enables or disables required Google Cloud services and configures agent observability settings.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -313,7 +313,7 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> RetrieveAgentOpsObservability</td>
- *      <td><p> Gets AgentOps observability settings and status of required services.</td>
+ *      <td><p> Gets agent observability settings and the status of required services.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -636,7 +636,14 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists DataAgents in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDataAgents(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataAgentServiceSettings}.
+   *
+   * <p>Lists DataAgents in a given project and location.
    *
    * <p>Sample code:
    *
@@ -815,7 +822,14 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists DataAgents that are accessible to the caller in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAccessibleDataAgents(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataAgentServiceSettings}.
+   *
+   * <p>Lists DataAgents that are accessible to the caller in a given project and location.
    *
    * <p>Sample code:
    *
@@ -939,7 +953,13 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single DataAgent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDataAgent(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataAgentServiceSettings}.
+   *
+   * <p>Gets details of a single DataAgent.
    *
    * <p>Sample code:
    *
@@ -969,6 +989,16 @@ public class DataAgentServiceClient implements BackgroundResource {
   /**
    * Creates a new DataAgent in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -991,7 +1021,6 @@ public class DataAgentServiceClient implements BackgroundResource {
    * @param dataAgentId Optional. Id of the requesting object. Must be unique within the parent. The
    *     allowed format is: `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. If not provided, the server will
    *     auto-generate a value for the id.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DataAgent, OperationMetadata> createDataAgentAsync(
       @Nullable LocationName parent, DataAgent dataAgent, String dataAgentId) {
@@ -1007,6 +1036,16 @@ public class DataAgentServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates a new DataAgent in a given project and location.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1030,7 +1069,6 @@ public class DataAgentServiceClient implements BackgroundResource {
    * @param dataAgentId Optional. Id of the requesting object. Must be unique within the parent. The
    *     allowed format is: `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. If not provided, the server will
    *     auto-generate a value for the id.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DataAgent, OperationMetadata> createDataAgentAsync(
       String parent, DataAgent dataAgent, String dataAgentId) {
@@ -1046,6 +1084,16 @@ public class DataAgentServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates a new DataAgent in a given project and location.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1068,7 +1116,6 @@ public class DataAgentServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DataAgent, OperationMetadata> createDataAgentAsync(
       CreateDataAgentRequest request) {
@@ -1077,7 +1124,16 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new DataAgent in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createDataAgentAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataAgentServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new DataAgent in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1109,7 +1165,15 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new DataAgent in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createDataAgentAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataAgentServiceSettings}.
+   *
+   * <p>Creates a new DataAgent in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1249,7 +1313,14 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new DataAgent in a given project and location synchronously.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDataAgentSync(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataAgentServiceSettings}.
+   *
+   * <p>Creates a new DataAgent in a given project and location synchronously.
    *
    * <p>Sample code:
    *
@@ -1282,6 +1353,16 @@ public class DataAgentServiceClient implements BackgroundResource {
   /**
    * Updates the parameters of a single DataAgent.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1299,12 +1380,12 @@ public class DataAgentServiceClient implements BackgroundResource {
    *
    * @param dataAgent Required. The resource being updated.
    * @param updateMask Optional. Field mask is used to specify the fields to be overwritten in the
-   *     DataAgent resource by the update. The fields specified in the update_mask are relative to
-   *     the resource, not the full request. A field will be overwritten if it is in the mask. If
-   *     the user does not provide a mask then all fields with non-default values present in the
-   *     request will be overwritten. If a wildcard mask is provided, all fields will be
-   *     overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   *     `DataAgent` resource by the update. The fields specified in `update_mask` are relative to
+   *     the resource, not the full request (for example, `display_name`, `description`, or
+   *     `data_analytics_agent.staging_context`). A field is overwritten if it is in the mask.
+   *     Currently, `update_mask` must specify at least one valid field path; omitting
+   *     `update_mask`, passing an empty mask, or passing a wildcard mask such as `&#42;` returns
+   *     `INVALID_ARGUMENT`.
    */
   public final OperationFuture<DataAgent, OperationMetadata> updateDataAgentAsync(
       DataAgent dataAgent, FieldMask updateMask) {
@@ -1319,6 +1400,16 @@ public class DataAgentServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Updates the parameters of a single DataAgent.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1340,7 +1431,6 @@ public class DataAgentServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DataAgent, OperationMetadata> updateDataAgentAsync(
       UpdateDataAgentRequest request) {
@@ -1349,7 +1439,16 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single DataAgent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateDataAgentAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataAgentServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a single DataAgent.
    *
    * <p>Sample code:
    *
@@ -1380,7 +1479,15 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single DataAgent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateDataAgentAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataAgentServiceSettings}.
+   *
+   * <p>Updates the parameters of a single DataAgent.
    *
    * <p>Sample code:
    *
@@ -1429,11 +1536,12 @@ public class DataAgentServiceClient implements BackgroundResource {
    *
    * @param dataAgent Required. The resource being updated.
    * @param updateMask Optional. Field mask is used to specify the fields to be overwritten in the
-   *     DataAgent resource by the update. The fields specified in the update_mask are relative to
-   *     the resource, not the full request. A field will be overwritten if it is in the mask. If
-   *     the user does not provide a mask then all fields with non-default values present in the
-   *     request will be overwritten. If a wildcard mask is provided, all fields will be
-   *     overwritten.
+   *     `DataAgent` resource by the update. The fields specified in `update_mask` are relative to
+   *     the resource, not the full request (for example, `display_name`, `description`, or
+   *     `data_analytics_agent.staging_context`). A field is overwritten if it is in the mask.
+   *     Currently, `update_mask` must specify at least one valid field path; omitting
+   *     `update_mask`, passing an empty mask, or passing a wildcard mask such as `&#42;` returns
+   *     `INVALID_ARGUMENT`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final DataAgent updateDataAgentSync(DataAgent dataAgent, FieldMask updateMask) {
@@ -1477,7 +1585,14 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single DataAgent synchronously.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateDataAgentSync(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataAgentServiceSettings}.
+   *
+   * <p>Updates the parameters of a single DataAgent synchronously.
    *
    * <p>Sample code:
    *
@@ -1509,6 +1624,16 @@ public class DataAgentServiceClient implements BackgroundResource {
   /**
    * Deletes a single DataAgent.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1524,7 +1649,6 @@ public class DataAgentServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteDataAgentAsync(
       @Nullable DataAgentName name) {
@@ -1536,6 +1660,16 @@ public class DataAgentServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes a single DataAgent.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1552,7 +1686,6 @@ public class DataAgentServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteDataAgentAsync(String name) {
     DeleteDataAgentRequest request = DeleteDataAgentRequest.newBuilder().setName(name).build();
@@ -1562,6 +1695,16 @@ public class DataAgentServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes a single DataAgent.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1582,7 +1725,6 @@ public class DataAgentServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteDataAgentAsync(
       DeleteDataAgentRequest request) {
@@ -1591,7 +1733,16 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single DataAgent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteDataAgentAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataAgentServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single DataAgent.
    *
    * <p>Sample code:
    *
@@ -1621,7 +1772,15 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single DataAgent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteDataAgentAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataAgentServiceSettings}.
+   *
+   * <p>Deletes a single DataAgent.
    *
    * <p>Sample code:
    *
@@ -1732,7 +1891,14 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single DataAgent synchronously.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteDataAgentSync(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataAgentServiceSettings}.
+   *
+   * <p>Deletes a single DataAgent synchronously.
    *
    * <p>Sample code:
    *
@@ -1847,7 +2013,13 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the IAM policy for DataAgent
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataAgentServiceSettings}.
+   *
+   * <p>Gets the IAM policy for DataAgent
    *
    * <p>Sample code:
    *
@@ -1962,7 +2134,13 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the IAM policy for a DataAgent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataAgentServiceSettings}.
+   *
+   * <p>Sets the IAM policy for a DataAgent.
    *
    * <p>Sample code:
    *
@@ -1991,7 +2169,17 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables/Disables required GCP services and configures AgentOps observability settings.
+   * Enables or disables required Google Cloud services and configures agent observability settings.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -2012,13 +2200,12 @@ public class DataAgentServiceClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param parent Required. Parent value for SetAgentOpsObservabilityRequest. Format:
-   *     projects/{project}/locations/{location}
-   * @param telemetryEnabled Optional. Whether to enable or disable AgentOps observability. When
-   *     update_mask is provided, this field is ignored unless specified in the mask.
+   * @param parent Required. The project and location for which to set agent observability settings.
+   *     Format: `projects/{project}/locations/{location}`
+   * @param telemetryEnabled Optional. Whether to enable or disable agent observability. If you
+   *     provide `update_mask`, this field is ignored unless the mask includes `telemetry_enabled`.
    * @param dataSourceType Required. The data source type for which to set observability settings.
-   *     Examples: "bigquery", "looker"
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   *     The only supported value is `bigquery`.
    */
   public final OperationFuture<SetAgentOpsObservabilityResponse, SetAgentOpsObservabilityMetadata>
       setAgentOpsObservabilityAsync(
@@ -2034,7 +2221,17 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables/Disables required GCP services and configures AgentOps observability settings.
+   * Enables or disables required Google Cloud services and configures agent observability settings.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -2055,13 +2252,12 @@ public class DataAgentServiceClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param parent Required. Parent value for SetAgentOpsObservabilityRequest. Format:
-   *     projects/{project}/locations/{location}
-   * @param telemetryEnabled Optional. Whether to enable or disable AgentOps observability. When
-   *     update_mask is provided, this field is ignored unless specified in the mask.
+   * @param parent Required. The project and location for which to set agent observability settings.
+   *     Format: `projects/{project}/locations/{location}`
+   * @param telemetryEnabled Optional. Whether to enable or disable agent observability. If you
+   *     provide `update_mask`, this field is ignored unless the mask includes `telemetry_enabled`.
    * @param dataSourceType Required. The data source type for which to set observability settings.
-   *     Examples: "bigquery", "looker"
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   *     The only supported value is `bigquery`.
    */
   public final OperationFuture<SetAgentOpsObservabilityResponse, SetAgentOpsObservabilityMetadata>
       setAgentOpsObservabilityAsync(
@@ -2077,7 +2273,17 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables/Disables required GCP services and configures AgentOps observability settings.
+   * Enables or disables required Google Cloud services and configures agent observability settings.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -2102,7 +2308,6 @@ public class DataAgentServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<SetAgentOpsObservabilityResponse, SetAgentOpsObservabilityMetadata>
       setAgentOpsObservabilityAsync(SetAgentOpsObservabilityRequest request) {
@@ -2111,7 +2316,17 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables/Disables required GCP services and configures AgentOps observability settings.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code setAgentOpsObservabilityAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataAgentServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Enables or disables required Google Cloud services and configures agent observability
+   * settings.
    *
    * <p>Sample code:
    *
@@ -2147,7 +2362,17 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables/Disables required GCP services and configures AgentOps observability settings.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code setAgentOpsObservabilityAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataAgentServiceSettings}.
+   *
+   * <p>Enables or disables required Google Cloud services and configures agent observability
+   * settings.
    *
    * <p>Sample code:
    *
@@ -2180,7 +2405,7 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets AgentOps observability settings and status of required services.
+   * Gets agent observability settings and the status of required services.
    *
    * <p>Sample code:
    *
@@ -2198,10 +2423,10 @@ public class DataAgentServiceClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param parent Required. Parent value for RetrieveAgentOpsObservabilityRequest. Format:
-   *     projects/{project}/locations/{location}
+   * @param parent Required. The project and location for which to retrieve agent observability
+   *     settings. Format: `projects/{project}/locations/{location}`
    * @param dataSourceType Required. The data source type for which to retrieve observability
-   *     settings. Examples: "bigquery", "looker"
+   *     settings. The only supported value is `bigquery`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final RetrieveAgentOpsObservabilityResponse retrieveAgentOpsObservability(
@@ -2216,7 +2441,7 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets AgentOps observability settings and status of required services.
+   * Gets agent observability settings and the status of required services.
    *
    * <p>Sample code:
    *
@@ -2234,10 +2459,10 @@ public class DataAgentServiceClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param parent Required. Parent value for RetrieveAgentOpsObservabilityRequest. Format:
-   *     projects/{project}/locations/{location}
+   * @param parent Required. The project and location for which to retrieve agent observability
+   *     settings. Format: `projects/{project}/locations/{location}`
    * @param dataSourceType Required. The data source type for which to retrieve observability
-   *     settings. Examples: "bigquery", "looker"
+   *     settings. The only supported value is `bigquery`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final RetrieveAgentOpsObservabilityResponse retrieveAgentOpsObservability(
@@ -2252,7 +2477,7 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets AgentOps observability settings and status of required services.
+   * Gets agent observability settings and the status of required services.
    *
    * <p>Sample code:
    *
@@ -2283,7 +2508,14 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets AgentOps observability settings and status of required services.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * retrieveAgentOpsObservability(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataAgentServiceSettings}.
+   *
+   * <p>Gets agent observability settings and the status of required services.
    *
    * <p>Sample code:
    *
@@ -2405,7 +2637,14 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataAgentServiceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -2482,7 +2721,13 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataAgentServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *

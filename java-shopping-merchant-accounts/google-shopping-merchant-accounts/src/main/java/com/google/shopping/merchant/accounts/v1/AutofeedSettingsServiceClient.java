@@ -32,6 +32,9 @@ import org.jspecify.annotations.Nullable;
  * Service Description: Service to support
  * [autofeed](https://support.google.com/merchants/answer/7538732) setting.
  *
+ * <p>For more information, see [Configure Autofeed
+ * settings](https://developers.google.com/merchant/api/guides/data-sources/manage-various-data-sources#autofeed-settings).
+ *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
  *
@@ -306,7 +309,14 @@ public class AutofeedSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the autofeed settings of an account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAutofeedSettings(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AutofeedSettingsServiceSettings}.
+   *
+   * <p>Retrieves the autofeed settings of an account.
    *
    * <p>Sample code:
    *
@@ -401,7 +411,14 @@ public class AutofeedSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the autofeed settings of an account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateAutofeedSettings(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AutofeedSettingsServiceSettings}.
+   *
+   * <p>Updates the autofeed settings of an account.
    *
    * <p>Sample code:
    *

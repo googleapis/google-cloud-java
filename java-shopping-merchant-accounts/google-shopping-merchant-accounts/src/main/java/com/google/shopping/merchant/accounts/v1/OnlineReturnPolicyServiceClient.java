@@ -43,6 +43,9 @@ import org.jspecify.annotations.Nullable;
  *
  * <p>[OnlineReturnPolicy][google.shopping.merchant.accounts.v1.OnlineReturnPolicy]
  *
+ * <p>For more information, see [Manage your online return
+ * policies](https://developers.google.com/merchant/api/guides/online-return-policies/overview).
+ *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
  *
@@ -358,7 +361,14 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an existing return policy for a given business.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getOnlineReturnPolicy(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OnlineReturnPolicyServiceSettings}.
+   *
+   * <p>Gets an existing return policy for a given business.
    *
    * <p>Sample code:
    *
@@ -526,7 +536,14 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all existing return policies for a given business.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listOnlineReturnPolicies(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OnlineReturnPolicyServiceSettings}.
+   *
+   * <p>Lists all existing return policies for a given business.
    *
    * <p>Sample code:
    *
@@ -671,7 +688,14 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new return policy for a given business.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createOnlineReturnPolicy(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OnlineReturnPolicyServiceSettings}.
+   *
+   * <p>Creates a new return policy for a given business.
    *
    * <p>Sample code:
    *
@@ -791,7 +815,14 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an existing return policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteOnlineReturnPolicy(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OnlineReturnPolicyServiceSettings}.
+   *
+   * <p>Deletes an existing return policy.
    *
    * <p>Sample code:
    *

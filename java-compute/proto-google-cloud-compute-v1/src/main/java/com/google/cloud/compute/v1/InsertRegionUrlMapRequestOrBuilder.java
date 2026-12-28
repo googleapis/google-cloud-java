@@ -90,7 +90,6 @@ public interface InsertRegionUrlMapRequestOrBuilder
    *
    *
    * <pre>
-   * begin_interface: MixerMutationRequestBuilder
    * Request ID to support idempotency.
    * </pre>
    *
@@ -104,7 +103,6 @@ public interface InsertRegionUrlMapRequestOrBuilder
    *
    *
    * <pre>
-   * begin_interface: MixerMutationRequestBuilder
    * Request ID to support idempotency.
    * </pre>
    *
@@ -118,7 +116,6 @@ public interface InsertRegionUrlMapRequestOrBuilder
    *
    *
    * <pre>
-   * begin_interface: MixerMutationRequestBuilder
    * Request ID to support idempotency.
    * </pre>
    *

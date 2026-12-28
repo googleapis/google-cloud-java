@@ -572,6 +572,42 @@ public interface LiveStreamOrBuilder
    *
    *
    * <pre>
+   * Optional. Whether HEVC transcode readiness checks are enabled for the
+   * slates of this live stream. When enabled, activating the live stream
+   * verifies that its slates are transcoded for HEVC in addition to non-HEVC
+   * formats.
+   * </pre>
+   *
+   * <code>
+   * optional bool slate_hevc_transcode_enabled = 60 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the slateHevcTranscodeEnabled field is set.
+   */
+  boolean hasSlateHevcTranscodeEnabled();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Whether HEVC transcode readiness checks are enabled for the
+   * slates of this live stream. When enabled, activating the live stream
+   * verifies that its slates are transcoded for HEVC in addition to non-HEVC
+   * formats.
+   * </pre>
+   *
+   * <code>
+   * optional bool slate_hevc_transcode_enabled = 60 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The slateHevcTranscodeEnabled.
+   */
+  boolean getSlateHevcTranscodeEnabled();
+
+  /**
+   *
+   *
+   * <pre>
    * Optional. The duration of the DVR window. If unset the default window as
    * provided by the input encoder will be used. Modifying this value for an
    * active live stream can impact traffic.

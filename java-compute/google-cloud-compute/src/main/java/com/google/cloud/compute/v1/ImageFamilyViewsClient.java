@@ -248,8 +248,14 @@ public class ImageFamilyViewsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the latest image that is part of an image family, is not deprecated and is rolled out
-   * in the specified zone.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link ImageFamilyViewsSettings}.
+   *
+   * <p>Returns the latest image that is part of an image family, is not deprecated and is rolled
+   * out in the specified zone.
    *
    * <p>Sample code:
    *

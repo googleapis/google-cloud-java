@@ -30,7 +30,7 @@ public interface FirestoreDatabaseReferenceOrBuilder
    *
    *
    * <pre>
-   * Required. Project the firestore database belongs to.
+   * Required. Project the Firestore database belongs to.
    * </pre>
    *
    * <code>string project_id = 1 [(.google.api.field_behavior) = REQUIRED];</code>
@@ -43,7 +43,7 @@ public interface FirestoreDatabaseReferenceOrBuilder
    *
    *
    * <pre>
-   * Required. Project the firestore database belongs to.
+   * Required. Project the Firestore database belongs to.
    * </pre>
    *
    * <code>string project_id = 1 [(.google.api.field_behavior) = REQUIRED];</code>
@@ -83,6 +83,11 @@ public interface FirestoreDatabaseReferenceOrBuilder
    *
    * <pre>
    * Optional. The collection ids. Denotes all collections if unset.
+   *
+   * This list selects the collections whose schema is used to generate the
+   * query. It is not an access control: a query can read any collection that
+   * the credentials used for the query are allowed to read. To limit access
+   * to data, use IAM.
    * </pre>
    *
    * <code>repeated string collection_ids = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -96,6 +101,11 @@ public interface FirestoreDatabaseReferenceOrBuilder
    *
    * <pre>
    * Optional. The collection ids. Denotes all collections if unset.
+   *
+   * This list selects the collections whose schema is used to generate the
+   * query. It is not an access control: a query can read any collection that
+   * the credentials used for the query are allowed to read. To limit access
+   * to data, use IAM.
    * </pre>
    *
    * <code>repeated string collection_ids = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -109,6 +119,11 @@ public interface FirestoreDatabaseReferenceOrBuilder
    *
    * <pre>
    * Optional. The collection ids. Denotes all collections if unset.
+   *
+   * This list selects the collections whose schema is used to generate the
+   * query. It is not an access control: a query can read any collection that
+   * the credentials used for the query are allowed to read. To limit access
+   * to data, use IAM.
    * </pre>
    *
    * <code>repeated string collection_ids = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -123,6 +138,11 @@ public interface FirestoreDatabaseReferenceOrBuilder
    *
    * <pre>
    * Optional. The collection ids. Denotes all collections if unset.
+   *
+   * This list selects the collections whose schema is used to generate the
+   * query. It is not an access control: a query can read any collection that
+   * the credentials used for the query are allowed to read. To limit access
+   * to data, use IAM.
    * </pre>
    *
    * <code>repeated string collection_ids = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -139,6 +159,9 @@ public interface FirestoreDatabaseReferenceOrBuilder
    * Optional. References to collections within the database. Each reference
    * specifies a collection and can optionally include the collection's schema
    * to provide context for the query.
+   *
+   * Like `collection_ids`, this list selects the collections that are used to
+   * generate the query. It is not an access control.
    * </pre>
    *
    * <code>
@@ -155,6 +178,9 @@ public interface FirestoreDatabaseReferenceOrBuilder
    * Optional. References to collections within the database. Each reference
    * specifies a collection and can optionally include the collection's schema
    * to provide context for the query.
+   *
+   * Like `collection_ids`, this list selects the collections that are used to
+   * generate the query. It is not an access control.
    * </pre>
    *
    * <code>
@@ -171,6 +197,9 @@ public interface FirestoreDatabaseReferenceOrBuilder
    * Optional. References to collections within the database. Each reference
    * specifies a collection and can optionally include the collection's schema
    * to provide context for the query.
+   *
+   * Like `collection_ids`, this list selects the collections that are used to
+   * generate the query. It is not an access control.
    * </pre>
    *
    * <code>
@@ -186,6 +215,9 @@ public interface FirestoreDatabaseReferenceOrBuilder
    * Optional. References to collections within the database. Each reference
    * specifies a collection and can optionally include the collection's schema
    * to provide context for the query.
+   *
+   * Like `collection_ids`, this list selects the collections that are used to
+   * generate the query. It is not an access control.
    * </pre>
    *
    * <code>
@@ -203,6 +235,9 @@ public interface FirestoreDatabaseReferenceOrBuilder
    * Optional. References to collections within the database. Each reference
    * specifies a collection and can optionally include the collection's schema
    * to provide context for the query.
+   *
+   * Like `collection_ids`, this list selects the collections that are used to
+   * generate the query. It is not an access control.
    * </pre>
    *
    * <code>

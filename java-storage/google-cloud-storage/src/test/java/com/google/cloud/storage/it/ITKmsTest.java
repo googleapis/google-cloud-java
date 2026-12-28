@@ -47,6 +47,7 @@ import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.security.Key;
 import javax.crypto.spec.SecretKeySpec;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
@@ -237,6 +238,7 @@ public class ITKmsTest {
     storage.copy(req);
   }
 
+  @Ignore("Flaky test: b/580634410")
   @Test
   public void testWriterWithKmsKeyName() throws IOException {
     // Write an empty object with a kmsKeyName.

@@ -275,7 +275,13 @@ public class InterconnectLocationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the details for the specified interconnect location. Gets a list of available
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link InterconnectLocationsSettings}.
+   *
+   * <p>Returns the details for the specified interconnect location. Gets a list of available
    * interconnect locations by making a list() request.
    *
    * <p>Sample code:
@@ -407,7 +413,14 @@ public class InterconnectLocationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the list of interconnect locations available to the specified project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InterconnectLocationsSettings}.
+   *
+   * <p>Retrieves the list of interconnect locations available to the specified project.
    *
    * <p>Sample code:
    *

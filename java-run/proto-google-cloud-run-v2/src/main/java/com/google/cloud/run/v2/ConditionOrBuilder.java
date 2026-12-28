@@ -30,14 +30,14 @@ public interface ConditionOrBuilder
    *
    *
    * <pre>
-   * type is used to communicate the status of the reconciliation process.
-   * See also:
+   * Output only. type is used to communicate the status of the reconciliation
+   * process. See also:
    * https://github.com/knative/serving/blob/main/docs/spec/errors.md#error-conditions-and-reporting
    * Types common to all resources include:
    * * "Ready": True when the Resource is ready.
    * </pre>
    *
-   * <code>string type = 1;</code>
+   * <code>string type = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
    *
    * @return The type.
    */
@@ -47,14 +47,14 @@ public interface ConditionOrBuilder
    *
    *
    * <pre>
-   * type is used to communicate the status of the reconciliation process.
-   * See also:
+   * Output only. type is used to communicate the status of the reconciliation
+   * process. See also:
    * https://github.com/knative/serving/blob/main/docs/spec/errors.md#error-conditions-and-reporting
    * Types common to all resources include:
    * * "Ready": True when the Resource is ready.
    * </pre>
    *
-   * <code>string type = 1;</code>
+   * <code>string type = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
    *
    * @return The bytes for type.
    */
@@ -64,10 +64,12 @@ public interface ConditionOrBuilder
    *
    *
    * <pre>
-   * State of the condition.
+   * Output only. State of the condition.
    * </pre>
    *
-   * <code>.google.cloud.run.v2.Condition.State state = 2;</code>
+   * <code>
+   * .google.cloud.run.v2.Condition.State state = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
    *
    * @return The enum numeric value on the wire for state.
    */
@@ -77,10 +79,12 @@ public interface ConditionOrBuilder
    *
    *
    * <pre>
-   * State of the condition.
+   * Output only. State of the condition.
    * </pre>
    *
-   * <code>.google.cloud.run.v2.Condition.State state = 2;</code>
+   * <code>
+   * .google.cloud.run.v2.Condition.State state = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
    *
    * @return The state.
    */
@@ -90,10 +94,11 @@ public interface ConditionOrBuilder
    *
    *
    * <pre>
-   * Human readable message indicating details about the current status.
+   * Output only. Human readable message indicating details about the current
+   * status.
    * </pre>
    *
-   * <code>string message = 3;</code>
+   * <code>string message = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
    *
    * @return The message.
    */
@@ -103,10 +108,11 @@ public interface ConditionOrBuilder
    *
    *
    * <pre>
-   * Human readable message indicating details about the current status.
+   * Output only. Human readable message indicating details about the current
+   * status.
    * </pre>
    *
-   * <code>string message = 3;</code>
+   * <code>string message = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
    *
    * @return The bytes for message.
    */
@@ -116,10 +122,13 @@ public interface ConditionOrBuilder
    *
    *
    * <pre>
-   * Last time the condition transitioned from one status to another.
+   * Output only. Last time the condition transitioned from one status to
+   * another.
    * </pre>
    *
-   * <code>.google.protobuf.Timestamp last_transition_time = 4;</code>
+   * <code>
+   * .google.protobuf.Timestamp last_transition_time = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
    *
    * @return Whether the lastTransitionTime field is set.
    */
@@ -129,10 +138,13 @@ public interface ConditionOrBuilder
    *
    *
    * <pre>
-   * Last time the condition transitioned from one status to another.
+   * Output only. Last time the condition transitioned from one status to
+   * another.
    * </pre>
    *
-   * <code>.google.protobuf.Timestamp last_transition_time = 4;</code>
+   * <code>
+   * .google.protobuf.Timestamp last_transition_time = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
    *
    * @return The lastTransitionTime.
    */
@@ -142,10 +154,13 @@ public interface ConditionOrBuilder
    *
    *
    * <pre>
-   * Last time the condition transitioned from one status to another.
+   * Output only. Last time the condition transitioned from one status to
+   * another.
    * </pre>
    *
-   * <code>.google.protobuf.Timestamp last_transition_time = 4;</code>
+   * <code>
+   * .google.protobuf.Timestamp last_transition_time = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
    */
   com.google.protobuf.TimestampOrBuilder getLastTransitionTimeOrBuilder();
 
@@ -153,10 +168,13 @@ public interface ConditionOrBuilder
    *
    *
    * <pre>
-   * How to interpret failures of this condition, one of Error, Warning, Info
+   * Output only. How to interpret failures of this condition, one of Error,
+   * Warning, Info
    * </pre>
    *
-   * <code>.google.cloud.run.v2.Condition.Severity severity = 5;</code>
+   * <code>
+   * .google.cloud.run.v2.Condition.Severity severity = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
    *
    * @return The enum numeric value on the wire for severity.
    */
@@ -166,10 +184,13 @@ public interface ConditionOrBuilder
    *
    *
    * <pre>
-   * How to interpret failures of this condition, one of Error, Warning, Info
+   * Output only. How to interpret failures of this condition, one of Error,
+   * Warning, Info
    * </pre>
    *
-   * <code>.google.cloud.run.v2.Condition.Severity severity = 5;</code>
+   * <code>
+   * .google.cloud.run.v2.Condition.Severity severity = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
    *
    * @return The severity.
    */

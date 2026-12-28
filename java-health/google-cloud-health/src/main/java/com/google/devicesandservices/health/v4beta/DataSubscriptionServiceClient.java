@@ -408,6 +408,16 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * operation will not be completed and an error will be returned. This process ensures the
    * endpoint is reachable and correctly validates the `Authorization` header.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -435,7 +445,6 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    *     component of the subscriber's resource name.
    *     <p>This value should be 4-36 characters, and valid characters are
    *     /[a-z]([a-z0-9-]{2,34}[a-z0-9])/.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Subscriber, CreateSubscriberMetadata> createSubscriberAsync(
       @Nullable ProjectName parent, CreateSubscriberPayload subscriber, String subscriberId) {
@@ -472,6 +481,16 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * operation will not be completed and an error will be returned. This process ensures the
    * endpoint is reachable and correctly validates the `Authorization` header.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -499,7 +518,6 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    *     component of the subscriber's resource name.
    *     <p>This value should be 4-36 characters, and valid characters are
    *     /[a-z]([a-z0-9-]{2,34}[a-z0-9])/.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Subscriber, CreateSubscriberMetadata> createSubscriberAsync(
       String parent, CreateSubscriberPayload subscriber, String subscriberId) {
@@ -536,6 +554,16 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * operation will not be completed and an error will be returned. This process ensures the
    * endpoint is reachable and correctly validates the `Authorization` header.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -557,7 +585,6 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Subscriber, CreateSubscriberMetadata> createSubscriberAsync(
       CreateSubscriberRequest request) {
@@ -566,7 +593,16 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Registers a new subscriber endpoint to receive notifications. A subscriber represents an
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createSubscriberAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataSubscriptionServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Registers a new subscriber endpoint to receive notifications. A subscriber represents an
    * application or service that wishes to receive data change notifications for users who have
    * granted consent.
    *
@@ -618,7 +654,15 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Registers a new subscriber endpoint to receive notifications. A subscriber represents an
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createSubscriberAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataSubscriptionServiceSettings}.
+   *
+   * <p>Registers a new subscriber endpoint to receive notifications. A subscriber represents an
    * application or service that wishes to receive data change notifications for users who have
    * granted consent.
    *
@@ -802,7 +846,14 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all subscribers registered within the owned Google Cloud Project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSubscribers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataSubscriptionServiceSettings}.
+   *
+   * <p>Lists all subscribers registered within the owned Google Cloud Project.
    *
    * <p>Sample code:
    *
@@ -858,6 +909,16 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * <p>Both tests must pass using the potentially updated values for the subscriber update to
    * succeed. If verification fails, the update will not be applied, and an error will be returned.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -883,7 +944,6 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * @param updateMask Optional. A field mask that specifies which fields of the Subscriber message
    *     are to be updated. This allows for partial updates. Supported fields: - endpoint_uri -
    *     subscriber_configs - endpoint_authorization
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Subscriber, UpdateSubscriberMetadata> updateSubscriberAsync(
       Subscriber subscriber, FieldMask updateMask) {
@@ -912,6 +972,16 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * <p>Both tests must pass using the potentially updated values for the subscriber update to
    * succeed. If verification fails, the update will not be applied, and an error will be returned.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -932,7 +1002,6 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Subscriber, UpdateSubscriberMetadata> updateSubscriberAsync(
       UpdateSubscriberRequest request) {
@@ -941,8 +1010,17 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the configuration of an existing subscriber, such as the endpoint URI or the data types
-   * it's interested in.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateSubscriberAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataSubscriptionServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the configuration of an existing subscriber, such as the endpoint URI or the data
+   * types it's interested in.
    *
    * <p>&#42;&#42;Endpoint Verification:&#42;&#42; If the `endpoint_uri` or `endpoint_authorization`
    * field is included in the `update_mask`, the backend will re-verify the endpoint. The
@@ -985,8 +1063,16 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the configuration of an existing subscriber, such as the endpoint URI or the data types
-   * it's interested in.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateSubscriberAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataSubscriptionServiceSettings}.
+   *
+   * <p>Updates the configuration of an existing subscriber, such as the endpoint URI or the data
+   * types it's interested in.
    *
    * <p>&#42;&#42;Endpoint Verification:&#42;&#42; If the `endpoint_uri` or `endpoint_authorization`
    * field is included in the `update_mask`, the backend will re-verify the endpoint. The
@@ -1031,6 +1117,16 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * Deletes a subscriber registration. This will stop all notifications to the subscriber's
    * endpoint.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1051,7 +1147,6 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    *     projects/my-project/subscribers/my-subscriber-123 The {subscriber} ID is user-settable
    *     (4-36 characters, matching /[a-z]([a-z0-9-]{2,34}[a-z0-9])/) or system-generated if not
    *     provided during creation.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteSubscriberMetadata> deleteSubscriberAsync(
       @Nullable SubscriberName name) {
@@ -1064,6 +1159,16 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
   /**
    * Deletes a subscriber registration. This will stop all notifications to the subscriber's
    * endpoint.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1085,7 +1190,6 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    *     projects/my-project/subscribers/my-subscriber-123 The {subscriber} ID is user-settable
    *     (4-36 characters, matching /[a-z]([a-z0-9-]{2,34}[a-z0-9])/) or system-generated if not
    *     provided during creation.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteSubscriberMetadata> deleteSubscriberAsync(String name) {
     DeleteSubscriberRequest request = DeleteSubscriberRequest.newBuilder().setName(name).build();
@@ -1096,6 +1200,16 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
   /**
    * Deletes a subscriber registration. This will stop all notifications to the subscriber's
    * endpoint.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1117,7 +1231,6 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteSubscriberMetadata> deleteSubscriberAsync(
       DeleteSubscriberRequest request) {
@@ -1126,7 +1239,16 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a subscriber registration. This will stop all notifications to the subscriber's
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteSubscriberAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataSubscriptionServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a subscriber registration. This will stop all notifications to the subscriber's
    * endpoint.
    *
    * <p>Sample code:
@@ -1158,7 +1280,15 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a subscriber registration. This will stop all notifications to the subscriber's
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteSubscriberAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataSubscriptionServiceSettings}.
+   *
+   * <p>Deletes a subscriber registration. This will stop all notifications to the subscriber's
    * endpoint.
    *
    * <p>Sample code:
@@ -1311,8 +1441,15 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a subscription for a specific user to a specific subscriber. This method requires the
-   * subscriber to have a `SubscriptionCreatePolicy` set to `MANUAL` for the given data types.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createSubscription(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataSubscriptionServiceSettings}.
+   *
+   * <p>Creates a subscription for a specific user to a specific subscriber. This method requires
+   * the subscriber to have a `SubscriptionCreatePolicy` set to `MANUAL` for the given data types.
    *
    * <p>Sample code:
    *
@@ -1487,7 +1624,14 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all active subscriptions for a given subscriber. This can be filtered, for example, by
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSubscriptions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataSubscriptionServiceSettings}.
+   *
+   * <p>Lists all active subscriptions for a given subscriber. This can be filtered, for example, by
    * user or data type.
    *
    * <p>Sample code:
@@ -1596,7 +1740,14 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the data types for an existing user subscription.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSubscription(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataSubscriptionServiceSettings}.
+   *
+   * <p>Updates the data types for an existing user subscription.
    *
    * <p>Sample code:
    *
@@ -1726,7 +1877,15 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a specific user subscription, stopping notifications for this user to this subscriber.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteSubscription(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataSubscriptionServiceSettings}.
+   *
+   * <p>Deletes a specific user subscription, stopping notifications for this user to this
+   * subscriber.
    *
    * <p>Sample code:
    *

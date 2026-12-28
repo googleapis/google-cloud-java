@@ -394,8 +394,15 @@ public class UniversalLedgerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Submits a transaction to the network. The request is first validated for basic correctness. If
-   * validation fails, the request will fail immediately. If validation succeeds, this method
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code submitTransaction(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UniversalLedgerSettings}.
+   *
+   * <p>Submits a transaction to the network. The request is first validated for basic correctness.
+   * If validation fails, the request will fail immediately. If validation succeeds, this method
    * returns only after the transaction has been replicated across a majority of validators in the
    * network, or until the request fails.
    *
@@ -553,7 +560,14 @@ public class UniversalLedgerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all endpoints for a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listEndpoints(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UniversalLedgerSettings}.
+   *
+   * <p>Lists all endpoints for a given project and location.
    *
    * <p>Sample code:
    *
@@ -675,7 +689,13 @@ public class UniversalLedgerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of a specific endpoint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getEndpoint(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link UniversalLedgerSettings}.
+   *
+   * <p>Gets the details of a specific endpoint.
    *
    * <p>Sample code:
    *
@@ -777,7 +797,14 @@ public class UniversalLedgerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Submits an operational transaction to the network. This method returns only after the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * submitOperationalTransaction(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UniversalLedgerSettings}.
+   *
+   * <p>Submits an operational transaction to the network. This method returns only after the
    * transaction has been replicated across a majority of validators in the network, or if the
    * transaction fails.
    *
@@ -887,7 +914,14 @@ public class UniversalLedgerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deprecated: Use the [QueryData][google.cloud.universalledger.v1.UniversalLedger.QueryData]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code queryTransactionState(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UniversalLedgerSettings}.
+   *
+   * <p>Deprecated: Use the [QueryData][google.cloud.universalledger.v1.UniversalLedger.QueryData]
    * method instead. Queries the state of a transaction. This method can be called for any
    * transaction submitted to the network. The returned transaction details may vary between calls,
    * because an endpoint may route requests to different validators within the network and region,
@@ -997,7 +1031,13 @@ public class UniversalLedgerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deprecated: Use the [QueryData][google.cloud.universalledger.v1.UniversalLedger.QueryData]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code queryAccount(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link UniversalLedgerSettings}.
+   *
+   * <p>Deprecated: Use the [QueryData][google.cloud.universalledger.v1.UniversalLedger.QueryData]
    * method instead. Queries all the information stored about an account in the network. The
    * returned account details may vary between calls, because an endpoint may route requests to
    * different validators within the network and region, and the validators may not be at the same
@@ -1110,7 +1150,13 @@ public class UniversalLedgerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Queries the network for information stored on the ledger, such as accounts and transactions.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code queryData(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link UniversalLedgerSettings}.
+   *
+   * <p>Queries the network for information stored on the ledger, such as accounts and transactions.
    *
    * <p>Access to certain sensitive fields, such as account balances, may be restricted based on the
    * identity of the sender derived from the signature in the request. If the sender lacks

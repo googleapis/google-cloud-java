@@ -218,7 +218,7 @@ public class ITPipelineSearchTest extends ITBaseTest {
         batch.set(collection.document(entry.getKey()), entry.getValue());
       }
 
-      batch.commit().get(10, TimeUnit.SECONDS);
+      batch.commit().get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
     } finally {
       db.close();
     }

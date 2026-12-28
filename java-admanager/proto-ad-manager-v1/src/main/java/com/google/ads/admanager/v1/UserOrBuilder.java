@@ -334,4 +334,70 @@ public interface UserOrBuilder
    * @return The bytes for ordersUiLocalTimeZone.
    */
   com.google.protobuf.ByteString getOrdersUiLocalTimeZoneBytes();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The teams that the User is associated with.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.ads.admanager.v1.User.TeamAssociation team_associations = 30 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  java.util.List<com.google.ads.admanager.v1.User.TeamAssociation> getTeamAssociationsList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The teams that the User is associated with.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.ads.admanager.v1.User.TeamAssociation team_associations = 30 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  com.google.ads.admanager.v1.User.TeamAssociation getTeamAssociations(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The teams that the User is associated with.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.ads.admanager.v1.User.TeamAssociation team_associations = 30 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  int getTeamAssociationsCount();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The teams that the User is associated with.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.ads.admanager.v1.User.TeamAssociation team_associations = 30 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  java.util.List<? extends com.google.ads.admanager.v1.User.TeamAssociationOrBuilder>
+      getTeamAssociationsOrBuilderList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The teams that the User is associated with.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.ads.admanager.v1.User.TeamAssociation team_associations = 30 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  com.google.ads.admanager.v1.User.TeamAssociationOrBuilder getTeamAssociationsOrBuilder(int index);
 }

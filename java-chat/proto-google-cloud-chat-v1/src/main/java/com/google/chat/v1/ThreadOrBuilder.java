@@ -95,4 +95,53 @@ public interface ThreadOrBuilder
    * @return The bytes for threadKey.
    */
   com.google.protobuf.ByteString getThreadKeyBytes();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Thread metadata for rendering and managing this thread as a
+   * session. For details, see [Organize conversations into
+   * sessions](https://developers.google.com/workspace/chat/sessions).
+   * </pre>
+   *
+   * <code>
+   * .google.chat.v1.ThreadMetadata thread_metadata = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the threadMetadata field is set.
+   */
+  boolean hasThreadMetadata();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Thread metadata for rendering and managing this thread as a
+   * session. For details, see [Organize conversations into
+   * sessions](https://developers.google.com/workspace/chat/sessions).
+   * </pre>
+   *
+   * <code>
+   * .google.chat.v1.ThreadMetadata thread_metadata = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The threadMetadata.
+   */
+  com.google.chat.v1.ThreadMetadata getThreadMetadata();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Thread metadata for rendering and managing this thread as a
+   * session. For details, see [Organize conversations into
+   * sessions](https://developers.google.com/workspace/chat/sessions).
+   * </pre>
+   *
+   * <code>
+   * .google.chat.v1.ThreadMetadata thread_metadata = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  com.google.chat.v1.ThreadMetadataOrBuilder getThreadMetadataOrBuilder();
 }

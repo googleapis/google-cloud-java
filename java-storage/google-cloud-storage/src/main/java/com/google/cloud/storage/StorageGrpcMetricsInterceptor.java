@@ -183,7 +183,11 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
   static boolean requestsWriteResponse(Object message) {
     if (message instanceof BidiWriteObjectRequest) {
       BidiWriteObjectRequest req = (BidiWriteObjectRequest) message;
-      return req.getStateLookup() || req.getFinishWrite();
+      // Opening appendable requests always elicit an initial response.
+      return req.getStateLookup()
+          || req.getFinishWrite()
+          || req.hasAppendObjectSpec()
+          || req.getWriteObjectSpec().getAppendable();
     }
     if (message instanceof WriteObjectRequest) {
       return ((WriteObjectRequest) message).getFinishWrite();

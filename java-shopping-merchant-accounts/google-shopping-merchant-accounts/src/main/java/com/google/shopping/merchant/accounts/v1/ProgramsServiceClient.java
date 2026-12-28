@@ -45,6 +45,9 @@ import org.jspecify.annotations.Nullable;
  * <p>This service exposes methods to retrieve a business's participation in all available programs,
  * in addition to methods for explicitly enabling or disabling participation in each program.
  *
+ * <p>For more information, see [Manage
+ * programs](https://developers.google.com/merchant/api/guides/programs/overview).
+ *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
  *
@@ -112,7 +115,9 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> EnableProgram</td>
- *      <td><p> Enable participation in the specified program for the account.</td>
+ *      <td><p> Enable participation in the specified program for the account.
+ * <p>  Executing this method requires administrator access. If the program is already enabled, this method returns the current [Program][google.shopping.merchant.accounts.v1.Program] without making changes.
+ * <p>  Before calling this method, check eligibility with [GetProgram][google.shopping.merchant.accounts.v1.ProgramsService.GetProgram]. If the account isn't eligible to participate in the program (for example, [state][google.shopping.merchant.accounts.v1.Program.state] is `NOT_ELIGIBLE`), this method returns a `FAILED_PRECONDITION` error. For more information about error response formats and error reasons, see [Handle error responses](https://developers.google.com/merchant/api/guides/error-handling) and [Error messages](https://developers.google.com/merchant/api/guides/error-messages).</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -353,7 +358,13 @@ public class ProgramsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the specified program for the account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getProgram(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ProgramsServiceSettings}.
+   *
+   * <p>Retrieves the specified program for the account.
    *
    * <p>Sample code:
    *
@@ -506,7 +517,14 @@ public class ProgramsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves all programs for the account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPrograms(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProgramsServiceSettings}.
+   *
+   * <p>Retrieves all programs for the account.
    *
    * <p>Sample code:
    *
@@ -546,6 +564,19 @@ public class ProgramsServiceClient implements BackgroundResource {
   /**
    * Enable participation in the specified program for the account.
    *
+   * <p>Executing this method requires administrator access. If the program is already enabled, this
+   * method returns the current [Program][google.shopping.merchant.accounts.v1.Program] without
+   * making changes.
+   *
+   * <p>Before calling this method, check eligibility with
+   * [GetProgram][google.shopping.merchant.accounts.v1.ProgramsService.GetProgram]. If the account
+   * isn't eligible to participate in the program (for example,
+   * [state][google.shopping.merchant.accounts.v1.Program.state] is `NOT_ELIGIBLE`), this method
+   * returns a `FAILED_PRECONDITION` error. For more information about error response formats and
+   * error reasons, see [Handle error
+   * responses](https://developers.google.com/merchant/api/guides/error-handling) and [Error
+   * messages](https://developers.google.com/merchant/api/guides/error-messages).
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -575,6 +606,19 @@ public class ProgramsServiceClient implements BackgroundResource {
   /**
    * Enable participation in the specified program for the account.
    *
+   * <p>Executing this method requires administrator access. If the program is already enabled, this
+   * method returns the current [Program][google.shopping.merchant.accounts.v1.Program] without
+   * making changes.
+   *
+   * <p>Before calling this method, check eligibility with
+   * [GetProgram][google.shopping.merchant.accounts.v1.ProgramsService.GetProgram]. If the account
+   * isn't eligible to participate in the program (for example,
+   * [state][google.shopping.merchant.accounts.v1.Program.state] is `NOT_ELIGIBLE`), this method
+   * returns a `FAILED_PRECONDITION` error. For more information about error response formats and
+   * error reasons, see [Handle error
+   * responses](https://developers.google.com/merchant/api/guides/error-handling) and [Error
+   * messages](https://developers.google.com/merchant/api/guides/error-messages).
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -603,6 +647,19 @@ public class ProgramsServiceClient implements BackgroundResource {
   /**
    * Enable participation in the specified program for the account.
    *
+   * <p>Executing this method requires administrator access. If the program is already enabled, this
+   * method returns the current [Program][google.shopping.merchant.accounts.v1.Program] without
+   * making changes.
+   *
+   * <p>Before calling this method, check eligibility with
+   * [GetProgram][google.shopping.merchant.accounts.v1.ProgramsService.GetProgram]. If the account
+   * isn't eligible to participate in the program (for example,
+   * [state][google.shopping.merchant.accounts.v1.Program.state] is `NOT_ELIGIBLE`), this method
+   * returns a `FAILED_PRECONDITION` error. For more information about error response formats and
+   * error reasons, see [Handle error
+   * responses](https://developers.google.com/merchant/api/guides/error-handling) and [Error
+   * messages](https://developers.google.com/merchant/api/guides/error-messages).
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -629,7 +686,26 @@ public class ProgramsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enable participation in the specified program for the account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code enableProgram(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ProgramsServiceSettings}.
+   *
+   * <p>Enable participation in the specified program for the account.
+   *
+   * <p>Executing this method requires administrator access. If the program is already enabled, this
+   * method returns the current [Program][google.shopping.merchant.accounts.v1.Program] without
+   * making changes.
+   *
+   * <p>Before calling this method, check eligibility with
+   * [GetProgram][google.shopping.merchant.accounts.v1.ProgramsService.GetProgram]. If the account
+   * isn't eligible to participate in the program (for example,
+   * [state][google.shopping.merchant.accounts.v1.Program.state] is `NOT_ELIGIBLE`), this method
+   * returns a `FAILED_PRECONDITION` error. For more information about error response formats and
+   * error reasons, see [Handle error
+   * responses](https://developers.google.com/merchant/api/guides/error-handling) and [Error
+   * messages](https://developers.google.com/merchant/api/guides/error-messages).
    *
    * <p>Sample code:
    *
@@ -741,7 +817,13 @@ public class ProgramsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disable participation in the specified program for the account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code disableProgram(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ProgramsServiceSettings}.
+   *
+   * <p>Disable participation in the specified program for the account.
    *
    * <p>Sample code:
    *

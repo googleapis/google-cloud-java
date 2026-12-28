@@ -23,6 +23,10 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
  * <pre>
  * Service for supporting [checkout
  * settings](https://support.google.com/merchants/answer/13945960).
+ * For more information, see [Add a checkout link for your
+ * products](https://support.google.com/merchants/answer/13945960) and [Manage
+ * checkout
+ * settings](https://developers.google.com/merchant/api/guides/products/checkout-settings).
  * </pre>
  */
 @io.grpc.stub.annotations.GrpcGenerated
@@ -304,6 +308,10 @@ public final class CheckoutSettingsServiceGrpc {
    * <pre>
    * Service for supporting [checkout
    * settings](https://support.google.com/merchants/answer/13945960).
+   * For more information, see [Add a checkout link for your
+   * products](https://support.google.com/merchants/answer/13945960) and [Manage
+   * checkout
+   * settings](https://developers.google.com/merchant/api/guides/products/checkout-settings).
    * </pre>
    */
   public interface AsyncService {
@@ -376,6 +384,10 @@ public final class CheckoutSettingsServiceGrpc {
    * <pre>
    * Service for supporting [checkout
    * settings](https://support.google.com/merchants/answer/13945960).
+   * For more information, see [Add a checkout link for your
+   * products](https://support.google.com/merchants/answer/13945960) and [Manage
+   * checkout
+   * settings](https://developers.google.com/merchant/api/guides/products/checkout-settings).
    * </pre>
    */
   public abstract static class CheckoutSettingsServiceImplBase
@@ -393,6 +405,10 @@ public final class CheckoutSettingsServiceGrpc {
    * <pre>
    * Service for supporting [checkout
    * settings](https://support.google.com/merchants/answer/13945960).
+   * For more information, see [Add a checkout link for your
+   * products](https://support.google.com/merchants/answer/13945960) and [Manage
+   * checkout
+   * settings](https://developers.google.com/merchant/api/guides/products/checkout-settings).
    * </pre>
    */
   public static final class CheckoutSettingsServiceStub
@@ -483,6 +499,10 @@ public final class CheckoutSettingsServiceGrpc {
    * <pre>
    * Service for supporting [checkout
    * settings](https://support.google.com/merchants/answer/13945960).
+   * For more information, see [Add a checkout link for your
+   * products](https://support.google.com/merchants/answer/13945960) and [Manage
+   * checkout
+   * settings](https://developers.google.com/merchant/api/guides/products/checkout-settings).
    * </pre>
    */
   public static final class CheckoutSettingsServiceBlockingV2Stub
@@ -563,6 +583,10 @@ public final class CheckoutSettingsServiceGrpc {
    * <pre>
    * Service for supporting [checkout
    * settings](https://support.google.com/merchants/answer/13945960).
+   * For more information, see [Add a checkout link for your
+   * products](https://support.google.com/merchants/answer/13945960) and [Manage
+   * checkout
+   * settings](https://developers.google.com/merchant/api/guides/products/checkout-settings).
    * </pre>
    */
   public static final class CheckoutSettingsServiceBlockingStub
@@ -640,6 +664,10 @@ public final class CheckoutSettingsServiceGrpc {
    * <pre>
    * Service for supporting [checkout
    * settings](https://support.google.com/merchants/answer/13945960).
+   * For more information, see [Add a checkout link for your
+   * products](https://support.google.com/merchants/answer/13945960) and [Manage
+   * checkout
+   * settings](https://developers.google.com/merchant/api/guides/products/checkout-settings).
    * </pre>
    */
   public static final class CheckoutSettingsServiceFutureStub

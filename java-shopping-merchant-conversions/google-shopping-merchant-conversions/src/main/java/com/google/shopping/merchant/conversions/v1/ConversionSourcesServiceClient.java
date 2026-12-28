@@ -404,7 +404,14 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new conversion source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createConversionSource(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConversionSourcesServiceSettings}.
+   *
+   * <p>Creates a new conversion source.
    *
    * <p>Sample code:
    *
@@ -502,7 +509,14 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates information of an existing conversion source. Available only for Merchant Center
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateConversionSource(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConversionSourcesServiceSettings}.
+   *
+   * <p>Updates information of an existing conversion source. Available only for Merchant Center
    * Destination conversion sources.
    *
    * <p>Sample code:
@@ -629,7 +643,14 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Archives an existing conversion source. If the conversion source is a Merchant Center
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteConversionSource(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConversionSourcesServiceSettings}.
+   *
+   * <p>Archives an existing conversion source. If the conversion source is a Merchant Center
    * Destination, it will be recoverable for 30 days. If the conversion source is a Google Analytics
    * Link, it will be deleted immediately and can be restored by creating a new one.
    *
@@ -691,7 +712,14 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Re-enables an archived conversion source. Only Available for Merchant Center Destination
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * undeleteConversionSource(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConversionSourcesServiceSettings}.
+   *
+   * <p>Re-enables an archived conversion source. Only Available for Merchant Center Destination
    * conversion sources.
    *
    * <p>Sample code:
@@ -811,7 +839,14 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetches a conversion source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getConversionSource(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConversionSourcesServiceSettings}.
+   *
+   * <p>Fetches a conversion source.
    *
    * <p>Sample code:
    *
@@ -979,7 +1014,14 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the list of conversion sources the caller has access to.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listConversionSources(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConversionSourcesServiceSettings}.
+   *
+   * <p>Retrieves the list of conversion sources the caller has access to.
    *
    * <p>Sample code:
    *

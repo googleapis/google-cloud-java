@@ -20,6 +20,39 @@
         }
       }
     },
+    "AdProductService": {
+      "clients": {
+        "grpc": {
+          "libraryClient": "AdProductServiceClient",
+          "rpcs": {
+            "BatchArchiveAdProducts": {
+              "methods": ["batchArchiveAdProducts", "batchArchiveAdProducts", "batchArchiveAdProducts", "batchArchiveAdProductsCallable"]
+            },
+            "BatchCreateAdProducts": {
+              "methods": ["batchCreateAdProducts", "batchCreateAdProducts", "batchCreateAdProducts", "batchCreateAdProductsCallable"]
+            },
+            "BatchUnarchiveAdProducts": {
+              "methods": ["batchUnarchiveAdProducts", "batchUnarchiveAdProducts", "batchUnarchiveAdProducts", "batchUnarchiveAdProductsCallable"]
+            },
+            "BatchUpdateAdProducts": {
+              "methods": ["batchUpdateAdProducts", "batchUpdateAdProducts", "batchUpdateAdProducts", "batchUpdateAdProductsCallable"]
+            },
+            "CreateAdProduct": {
+              "methods": ["createAdProduct", "createAdProduct", "createAdProduct", "createAdProductCallable"]
+            },
+            "GetAdProduct": {
+              "methods": ["getAdProduct", "getAdProduct", "getAdProduct", "getAdProductCallable"]
+            },
+            "ListAdProducts": {
+              "methods": ["listAdProducts", "listAdProducts", "listAdProducts", "listAdProductsPagedCallable", "listAdProductsCallable"]
+            },
+            "UpdateAdProduct": {
+              "methods": ["updateAdProduct", "updateAdProduct", "updateAdProductCallable"]
+            }
+          }
+        }
+      }
+    },
     "AdReviewCenterAdService": {
       "clients": {
         "grpc": {

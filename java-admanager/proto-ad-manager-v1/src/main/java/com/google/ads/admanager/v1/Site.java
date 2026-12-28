@@ -75,6 +75,1766 @@ public final class Site extends com.google.protobuf.GeneratedMessage
             com.google.ads.admanager.v1.Site.class, com.google.ads.admanager.v1.Site.Builder.class);
   }
 
+  public interface DeactivationDetailsOrBuilder
+      extends
+      // @@protoc_insertion_point(interface_extends:google.ads.admanager.v1.Site.DeactivationDetails)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The deactivation status of the Site.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus status = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return Whether the status field is set.
+     */
+    boolean hasStatus();
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The deactivation status of the Site.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus status = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return The enum numeric value on the wire for status.
+     */
+    int getStatusValue();
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The deactivation status of the Site.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus status = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return The status.
+     */
+    com.google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus getStatus();
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The reason the Site is scheduled for deactivation or has
+     * been deactivated.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.SiteDeactivationReasonEnum.SiteDeactivationReason reason = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return Whether the reason field is set.
+     */
+    boolean hasReason();
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The reason the Site is scheduled for deactivation or has
+     * been deactivated.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.SiteDeactivationReasonEnum.SiteDeactivationReason reason = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return The enum numeric value on the wire for reason.
+     */
+    int getReasonValue();
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The reason the Site is scheduled for deactivation or has
+     * been deactivated.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.SiteDeactivationReasonEnum.SiteDeactivationReason reason = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return The reason.
+     */
+    com.google.ads.admanager.v1.SiteDeactivationReasonEnum.SiteDeactivationReason getReason();
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The time at which the condition described by
+     * [reason][google.ads.admanager.v1.Site.DeactivationDetails.reason] was
+     * detected.
+     * </pre>
+     *
+     * <code>
+     * .google.protobuf.Timestamp detection_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return Whether the detectionTime field is set.
+     */
+    boolean hasDetectionTime();
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The time at which the condition described by
+     * [reason][google.ads.admanager.v1.Site.DeactivationDetails.reason] was
+     * detected.
+     * </pre>
+     *
+     * <code>
+     * .google.protobuf.Timestamp detection_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return The detectionTime.
+     */
+    com.google.protobuf.Timestamp getDetectionTime();
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The time at which the condition described by
+     * [reason][google.ads.admanager.v1.Site.DeactivationDetails.reason] was
+     * detected.
+     * </pre>
+     *
+     * <code>
+     * .google.protobuf.Timestamp detection_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    com.google.protobuf.TimestampOrBuilder getDetectionTimeOrBuilder();
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The time at which the Site is expected to be deactivated if
+     * the condition described by
+     * [reason][google.ads.admanager.v1.Site.DeactivationDetails.reason] is not
+     * resolved. Only set when
+     * [status][google.ads.admanager.v1.Site.DeactivationDetails.status] is
+     * [WARNED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.WARNED].
+     * </pre>
+     *
+     * <code>
+     * .google.protobuf.Timestamp expected_deactivation_time = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return Whether the expectedDeactivationTime field is set.
+     */
+    boolean hasExpectedDeactivationTime();
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The time at which the Site is expected to be deactivated if
+     * the condition described by
+     * [reason][google.ads.admanager.v1.Site.DeactivationDetails.reason] is not
+     * resolved. Only set when
+     * [status][google.ads.admanager.v1.Site.DeactivationDetails.status] is
+     * [WARNED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.WARNED].
+     * </pre>
+     *
+     * <code>
+     * .google.protobuf.Timestamp expected_deactivation_time = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return The expectedDeactivationTime.
+     */
+    com.google.protobuf.Timestamp getExpectedDeactivationTime();
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The time at which the Site is expected to be deactivated if
+     * the condition described by
+     * [reason][google.ads.admanager.v1.Site.DeactivationDetails.reason] is not
+     * resolved. Only set when
+     * [status][google.ads.admanager.v1.Site.DeactivationDetails.status] is
+     * [WARNED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.WARNED].
+     * </pre>
+     *
+     * <code>
+     * .google.protobuf.Timestamp expected_deactivation_time = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    com.google.protobuf.TimestampOrBuilder getExpectedDeactivationTimeOrBuilder();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Details of a Site's scheduled or completed deactivation.
+   * </pre>
+   *
+   * Protobuf type {@code google.ads.admanager.v1.Site.DeactivationDetails}
+   */
+  public static final class DeactivationDetails extends com.google.protobuf.GeneratedMessage
+      implements
+      // @@protoc_insertion_point(message_implements:google.ads.admanager.v1.Site.DeactivationDetails)
+      DeactivationDetailsOrBuilder {
+    private static final long serialVersionUID = 0L;
+
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+          com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+          /* major= */ 4,
+          /* minor= */ 33,
+          /* patch= */ 6,
+          /* suffix= */ "",
+          "DeactivationDetails");
+    }
+
+    // Use DeactivationDetails.newBuilder() to construct.
+    private DeactivationDetails(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+
+    private DeactivationDetails() {
+      status_ = 0;
+      reason_ = 0;
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+      return com.google.ads.admanager.v1.SiteMessagesProto
+          .internal_static_google_ads_admanager_v1_Site_DeactivationDetails_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.google.ads.admanager.v1.SiteMessagesProto
+          .internal_static_google_ads_admanager_v1_Site_DeactivationDetails_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.google.ads.admanager.v1.Site.DeactivationDetails.class,
+              com.google.ads.admanager.v1.Site.DeactivationDetails.Builder.class);
+    }
+
+    private int bitField0_;
+    public static final int STATUS_FIELD_NUMBER = 4;
+    private int status_ = 0;
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The deactivation status of the Site.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus status = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return Whether the status field is set.
+     */
+    @java.lang.Override
+    public boolean hasStatus() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The deactivation status of the Site.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus status = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return The enum numeric value on the wire for status.
+     */
+    @java.lang.Override
+    public int getStatusValue() {
+      return status_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The deactivation status of the Site.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus status = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return The status.
+     */
+    @java.lang.Override
+    public com.google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus
+        getStatus() {
+      com.google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus result =
+          com.google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.forNumber(
+              status_);
+      return result == null
+          ? com.google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus
+              .UNRECOGNIZED
+          : result;
+    }
+
+    public static final int REASON_FIELD_NUMBER = 1;
+    private int reason_ = 0;
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The reason the Site is scheduled for deactivation or has
+     * been deactivated.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.SiteDeactivationReasonEnum.SiteDeactivationReason reason = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return Whether the reason field is set.
+     */
+    @java.lang.Override
+    public boolean hasReason() {
+      return ((bitField0_ & 0x00000002) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The reason the Site is scheduled for deactivation or has
+     * been deactivated.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.SiteDeactivationReasonEnum.SiteDeactivationReason reason = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return The enum numeric value on the wire for reason.
+     */
+    @java.lang.Override
+    public int getReasonValue() {
+      return reason_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The reason the Site is scheduled for deactivation or has
+     * been deactivated.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.SiteDeactivationReasonEnum.SiteDeactivationReason reason = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return The reason.
+     */
+    @java.lang.Override
+    public com.google.ads.admanager.v1.SiteDeactivationReasonEnum.SiteDeactivationReason
+        getReason() {
+      com.google.ads.admanager.v1.SiteDeactivationReasonEnum.SiteDeactivationReason result =
+          com.google.ads.admanager.v1.SiteDeactivationReasonEnum.SiteDeactivationReason.forNumber(
+              reason_);
+      return result == null
+          ? com.google.ads.admanager.v1.SiteDeactivationReasonEnum.SiteDeactivationReason
+              .UNRECOGNIZED
+          : result;
+    }
+
+    public static final int DETECTION_TIME_FIELD_NUMBER = 2;
+    private com.google.protobuf.Timestamp detectionTime_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The time at which the condition described by
+     * [reason][google.ads.admanager.v1.Site.DeactivationDetails.reason] was
+     * detected.
+     * </pre>
+     *
+     * <code>
+     * .google.protobuf.Timestamp detection_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return Whether the detectionTime field is set.
+     */
+    @java.lang.Override
+    public boolean hasDetectionTime() {
+      return ((bitField0_ & 0x00000004) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The time at which the condition described by
+     * [reason][google.ads.admanager.v1.Site.DeactivationDetails.reason] was
+     * detected.
+     * </pre>
+     *
+     * <code>
+     * .google.protobuf.Timestamp detection_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return The detectionTime.
+     */
+    @java.lang.Override
+    public com.google.protobuf.Timestamp getDetectionTime() {
+      return detectionTime_ == null
+          ? com.google.protobuf.Timestamp.getDefaultInstance()
+          : detectionTime_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The time at which the condition described by
+     * [reason][google.ads.admanager.v1.Site.DeactivationDetails.reason] was
+     * detected.
+     * </pre>
+     *
+     * <code>
+     * .google.protobuf.Timestamp detection_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    @java.lang.Override
+    public com.google.protobuf.TimestampOrBuilder getDetectionTimeOrBuilder() {
+      return detectionTime_ == null
+          ? com.google.protobuf.Timestamp.getDefaultInstance()
+          : detectionTime_;
+    }
+
+    public static final int EXPECTED_DEACTIVATION_TIME_FIELD_NUMBER = 3;
+    private com.google.protobuf.Timestamp expectedDeactivationTime_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The time at which the Site is expected to be deactivated if
+     * the condition described by
+     * [reason][google.ads.admanager.v1.Site.DeactivationDetails.reason] is not
+     * resolved. Only set when
+     * [status][google.ads.admanager.v1.Site.DeactivationDetails.status] is
+     * [WARNED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.WARNED].
+     * </pre>
+     *
+     * <code>
+     * .google.protobuf.Timestamp expected_deactivation_time = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return Whether the expectedDeactivationTime field is set.
+     */
+    @java.lang.Override
+    public boolean hasExpectedDeactivationTime() {
+      return ((bitField0_ & 0x00000008) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The time at which the Site is expected to be deactivated if
+     * the condition described by
+     * [reason][google.ads.admanager.v1.Site.DeactivationDetails.reason] is not
+     * resolved. Only set when
+     * [status][google.ads.admanager.v1.Site.DeactivationDetails.status] is
+     * [WARNED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.WARNED].
+     * </pre>
+     *
+     * <code>
+     * .google.protobuf.Timestamp expected_deactivation_time = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return The expectedDeactivationTime.
+     */
+    @java.lang.Override
+    public com.google.protobuf.Timestamp getExpectedDeactivationTime() {
+      return expectedDeactivationTime_ == null
+          ? com.google.protobuf.Timestamp.getDefaultInstance()
+          : expectedDeactivationTime_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The time at which the Site is expected to be deactivated if
+     * the condition described by
+     * [reason][google.ads.admanager.v1.Site.DeactivationDetails.reason] is not
+     * resolved. Only set when
+     * [status][google.ads.admanager.v1.Site.DeactivationDetails.status] is
+     * [WARNED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.WARNED].
+     * </pre>
+     *
+     * <code>
+     * .google.protobuf.Timestamp expected_deactivation_time = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    @java.lang.Override
+    public com.google.protobuf.TimestampOrBuilder getExpectedDeactivationTimeOrBuilder() {
+      return expectedDeactivationTime_ == null
+          ? com.google.protobuf.Timestamp.getDefaultInstance()
+          : expectedDeactivationTime_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output) throws java.io.IOException {
+      if (((bitField0_ & 0x00000002) != 0)) {
+        output.writeEnum(1, reason_);
+      }
+      if (((bitField0_ & 0x00000004) != 0)) {
+        output.writeMessage(2, getDetectionTime());
+      }
+      if (((bitField0_ & 0x00000008) != 0)) {
+        output.writeMessage(3, getExpectedDeactivationTime());
+      }
+      if (((bitField0_ & 0x00000001) != 0)) {
+        output.writeEnum(4, status_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000002) != 0)) {
+        size += com.google.protobuf.CodedOutputStream.computeEnumSize(1, reason_);
+      }
+      if (((bitField0_ & 0x00000004) != 0)) {
+        size += com.google.protobuf.CodedOutputStream.computeMessageSize(2, getDetectionTime());
+      }
+      if (((bitField0_ & 0x00000008) != 0)) {
+        size +=
+            com.google.protobuf.CodedOutputStream.computeMessageSize(
+                3, getExpectedDeactivationTime());
+      }
+      if (((bitField0_ & 0x00000001) != 0)) {
+        size += com.google.protobuf.CodedOutputStream.computeEnumSize(4, status_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+        return true;
+      }
+      if (!(obj instanceof com.google.ads.admanager.v1.Site.DeactivationDetails)) {
+        return super.equals(obj);
+      }
+      com.google.ads.admanager.v1.Site.DeactivationDetails other =
+          (com.google.ads.admanager.v1.Site.DeactivationDetails) obj;
+
+      if (hasStatus() != other.hasStatus()) return false;
+      if (hasStatus()) {
+        if (status_ != other.status_) return false;
+      }
+      if (hasReason() != other.hasReason()) return false;
+      if (hasReason()) {
+        if (reason_ != other.reason_) return false;
+      }
+      if (hasDetectionTime() != other.hasDetectionTime()) return false;
+      if (hasDetectionTime()) {
+        if (!getDetectionTime().equals(other.getDetectionTime())) return false;
+      }
+      if (hasExpectedDeactivationTime() != other.hasExpectedDeactivationTime()) return false;
+      if (hasExpectedDeactivationTime()) {
+        if (!getExpectedDeactivationTime().equals(other.getExpectedDeactivationTime()))
+          return false;
+      }
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (hasStatus()) {
+        hash = (37 * hash) + STATUS_FIELD_NUMBER;
+        hash = (53 * hash) + status_;
+      }
+      if (hasReason()) {
+        hash = (37 * hash) + REASON_FIELD_NUMBER;
+        hash = (53 * hash) + reason_;
+      }
+      if (hasDetectionTime()) {
+        hash = (37 * hash) + DETECTION_TIME_FIELD_NUMBER;
+        hash = (53 * hash) + getDetectionTime().hashCode();
+      }
+      if (hasExpectedDeactivationTime()) {
+        hash = (37 * hash) + EXPECTED_DEACTIVATION_TIME_FIELD_NUMBER;
+        hash = (53 * hash) + getExpectedDeactivationTime().hashCode();
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static com.google.ads.admanager.v1.Site.DeactivationDetails parseFrom(
+        java.nio.ByteBuffer data) throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.ads.admanager.v1.Site.DeactivationDetails parseFrom(
+        java.nio.ByteBuffer data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.ads.admanager.v1.Site.DeactivationDetails parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.ads.admanager.v1.Site.DeactivationDetails parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.ads.admanager.v1.Site.DeactivationDetails parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.ads.admanager.v1.Site.DeactivationDetails parseFrom(
+        byte[] data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.ads.admanager.v1.Site.DeactivationDetails parseFrom(
+        java.io.InputStream input) throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+    }
+
+    public static com.google.ads.admanager.v1.Site.DeactivationDetails parseFrom(
+        java.io.InputStream input, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    public static com.google.ads.admanager.v1.Site.DeactivationDetails parseDelimitedFrom(
+        java.io.InputStream input) throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static com.google.ads.admanager.v1.Site.DeactivationDetails parseDelimitedFrom(
+        java.io.InputStream input, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    public static com.google.ads.admanager.v1.Site.DeactivationDetails parseFrom(
+        com.google.protobuf.CodedInputStream input) throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+    }
+
+    public static com.google.ads.admanager.v1.Site.DeactivationDetails parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() {
+      return newBuilder();
+    }
+
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+
+    public static Builder newBuilder(
+        com.google.ads.admanager.v1.Site.DeactivationDetails prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Details of a Site's scheduled or completed deactivation.
+     * </pre>
+     *
+     * Protobuf type {@code google.ads.admanager.v1.Site.DeactivationDetails}
+     */
+    public static final class Builder extends com.google.protobuf.GeneratedMessage.Builder<Builder>
+        implements
+        // @@protoc_insertion_point(builder_implements:google.ads.admanager.v1.Site.DeactivationDetails)
+        com.google.ads.admanager.v1.Site.DeactivationDetailsOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+        return com.google.ads.admanager.v1.SiteMessagesProto
+            .internal_static_google_ads_admanager_v1_Site_DeactivationDetails_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.google.ads.admanager.v1.SiteMessagesProto
+            .internal_static_google_ads_admanager_v1_Site_DeactivationDetails_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.google.ads.admanager.v1.Site.DeactivationDetails.class,
+                com.google.ads.admanager.v1.Site.DeactivationDetails.Builder.class);
+      }
+
+      // Construct using com.google.ads.admanager.v1.Site.DeactivationDetails.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          internalGetDetectionTimeFieldBuilder();
+          internalGetExpectedDeactivationTimeFieldBuilder();
+        }
+      }
+
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        status_ = 0;
+        reason_ = 0;
+        detectionTime_ = null;
+        if (detectionTimeBuilder_ != null) {
+          detectionTimeBuilder_.dispose();
+          detectionTimeBuilder_ = null;
+        }
+        expectedDeactivationTime_ = null;
+        if (expectedDeactivationTimeBuilder_ != null) {
+          expectedDeactivationTimeBuilder_.dispose();
+          expectedDeactivationTimeBuilder_ = null;
+        }
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+        return com.google.ads.admanager.v1.SiteMessagesProto
+            .internal_static_google_ads_admanager_v1_Site_DeactivationDetails_descriptor;
+      }
+
+      @java.lang.Override
+      public com.google.ads.admanager.v1.Site.DeactivationDetails getDefaultInstanceForType() {
+        return com.google.ads.admanager.v1.Site.DeactivationDetails.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public com.google.ads.admanager.v1.Site.DeactivationDetails build() {
+        com.google.ads.admanager.v1.Site.DeactivationDetails result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public com.google.ads.admanager.v1.Site.DeactivationDetails buildPartial() {
+        com.google.ads.admanager.v1.Site.DeactivationDetails result =
+            new com.google.ads.admanager.v1.Site.DeactivationDetails(this);
+        if (bitField0_ != 0) {
+          buildPartial0(result);
+        }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(com.google.ads.admanager.v1.Site.DeactivationDetails result) {
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.status_ = status_;
+          to_bitField0_ |= 0x00000001;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.reason_ = reason_;
+          to_bitField0_ |= 0x00000002;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.detectionTime_ =
+              detectionTimeBuilder_ == null ? detectionTime_ : detectionTimeBuilder_.build();
+          to_bitField0_ |= 0x00000004;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.expectedDeactivationTime_ =
+              expectedDeactivationTimeBuilder_ == null
+                  ? expectedDeactivationTime_
+                  : expectedDeactivationTimeBuilder_.build();
+          to_bitField0_ |= 0x00000008;
+        }
+        result.bitField0_ |= to_bitField0_;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.google.ads.admanager.v1.Site.DeactivationDetails) {
+          return mergeFrom((com.google.ads.admanager.v1.Site.DeactivationDetails) other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.google.ads.admanager.v1.Site.DeactivationDetails other) {
+        if (other == com.google.ads.admanager.v1.Site.DeactivationDetails.getDefaultInstance())
+          return this;
+        if (other.hasStatus()) {
+          setStatusValue(other.getStatusValue());
+        }
+        if (other.hasReason()) {
+          setReasonValue(other.getReasonValue());
+        }
+        if (other.hasDetectionTime()) {
+          mergeDetectionTime(other.getDetectionTime());
+        }
+        if (other.hasExpectedDeactivationTime()) {
+          mergeExpectedDeactivationTime(other.getExpectedDeactivationTime());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 8:
+                {
+                  reason_ = input.readEnum();
+                  bitField0_ |= 0x00000002;
+                  break;
+                } // case 8
+              case 18:
+                {
+                  input.readMessage(
+                      internalGetDetectionTimeFieldBuilder().getBuilder(), extensionRegistry);
+                  bitField0_ |= 0x00000004;
+                  break;
+                } // case 18
+              case 26:
+                {
+                  input.readMessage(
+                      internalGetExpectedDeactivationTimeFieldBuilder().getBuilder(),
+                      extensionRegistry);
+                  bitField0_ |= 0x00000008;
+                  break;
+                } // case 26
+              case 32:
+                {
+                  status_ = input.readEnum();
+                  bitField0_ |= 0x00000001;
+                  break;
+                } // case 32
+              default:
+                {
+                  if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                    done = true; // was an endgroup tag
+                  }
+                  break;
+                } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+
+      private int bitField0_;
+
+      private int status_ = 0;
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The deactivation status of the Site.
+       * </pre>
+       *
+       * <code>
+       * optional .google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus status = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       *
+       * @return Whether the status field is set.
+       */
+      @java.lang.Override
+      public boolean hasStatus() {
+        return ((bitField0_ & 0x00000001) != 0);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The deactivation status of the Site.
+       * </pre>
+       *
+       * <code>
+       * optional .google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus status = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       *
+       * @return The enum numeric value on the wire for status.
+       */
+      @java.lang.Override
+      public int getStatusValue() {
+        return status_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The deactivation status of the Site.
+       * </pre>
+       *
+       * <code>
+       * optional .google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus status = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       *
+       * @param value The enum numeric value on the wire for status to set.
+       * @return This builder for chaining.
+       */
+      public Builder setStatusValue(int value) {
+        status_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The deactivation status of the Site.
+       * </pre>
+       *
+       * <code>
+       * optional .google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus status = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       *
+       * @return The status.
+       */
+      @java.lang.Override
+      public com.google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus
+          getStatus() {
+        com.google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus result =
+            com.google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.forNumber(
+                status_);
+        return result == null
+            ? com.google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus
+                .UNRECOGNIZED
+            : result;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The deactivation status of the Site.
+       * </pre>
+       *
+       * <code>
+       * optional .google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus status = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       *
+       * @param value The status to set.
+       * @return This builder for chaining.
+       */
+      public Builder setStatus(
+          com.google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bitField0_ |= 0x00000001;
+        status_ = value.getNumber();
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The deactivation status of the Site.
+       * </pre>
+       *
+       * <code>
+       * optional .google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus status = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       *
+       * @return This builder for chaining.
+       */
+      public Builder clearStatus() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        status_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int reason_ = 0;
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The reason the Site is scheduled for deactivation or has
+       * been deactivated.
+       * </pre>
+       *
+       * <code>
+       * optional .google.ads.admanager.v1.SiteDeactivationReasonEnum.SiteDeactivationReason reason = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       *
+       * @return Whether the reason field is set.
+       */
+      @java.lang.Override
+      public boolean hasReason() {
+        return ((bitField0_ & 0x00000002) != 0);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The reason the Site is scheduled for deactivation or has
+       * been deactivated.
+       * </pre>
+       *
+       * <code>
+       * optional .google.ads.admanager.v1.SiteDeactivationReasonEnum.SiteDeactivationReason reason = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       *
+       * @return The enum numeric value on the wire for reason.
+       */
+      @java.lang.Override
+      public int getReasonValue() {
+        return reason_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The reason the Site is scheduled for deactivation or has
+       * been deactivated.
+       * </pre>
+       *
+       * <code>
+       * optional .google.ads.admanager.v1.SiteDeactivationReasonEnum.SiteDeactivationReason reason = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       *
+       * @param value The enum numeric value on the wire for reason to set.
+       * @return This builder for chaining.
+       */
+      public Builder setReasonValue(int value) {
+        reason_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The reason the Site is scheduled for deactivation or has
+       * been deactivated.
+       * </pre>
+       *
+       * <code>
+       * optional .google.ads.admanager.v1.SiteDeactivationReasonEnum.SiteDeactivationReason reason = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       *
+       * @return The reason.
+       */
+      @java.lang.Override
+      public com.google.ads.admanager.v1.SiteDeactivationReasonEnum.SiteDeactivationReason
+          getReason() {
+        com.google.ads.admanager.v1.SiteDeactivationReasonEnum.SiteDeactivationReason result =
+            com.google.ads.admanager.v1.SiteDeactivationReasonEnum.SiteDeactivationReason.forNumber(
+                reason_);
+        return result == null
+            ? com.google.ads.admanager.v1.SiteDeactivationReasonEnum.SiteDeactivationReason
+                .UNRECOGNIZED
+            : result;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The reason the Site is scheduled for deactivation or has
+       * been deactivated.
+       * </pre>
+       *
+       * <code>
+       * optional .google.ads.admanager.v1.SiteDeactivationReasonEnum.SiteDeactivationReason reason = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       *
+       * @param value The reason to set.
+       * @return This builder for chaining.
+       */
+      public Builder setReason(
+          com.google.ads.admanager.v1.SiteDeactivationReasonEnum.SiteDeactivationReason value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bitField0_ |= 0x00000002;
+        reason_ = value.getNumber();
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The reason the Site is scheduled for deactivation or has
+       * been deactivated.
+       * </pre>
+       *
+       * <code>
+       * optional .google.ads.admanager.v1.SiteDeactivationReasonEnum.SiteDeactivationReason reason = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       *
+       * @return This builder for chaining.
+       */
+      public Builder clearReason() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        reason_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.Timestamp detectionTime_;
+      private com.google.protobuf.SingleFieldBuilder<
+              com.google.protobuf.Timestamp,
+              com.google.protobuf.Timestamp.Builder,
+              com.google.protobuf.TimestampOrBuilder>
+          detectionTimeBuilder_;
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The time at which the condition described by
+       * [reason][google.ads.admanager.v1.Site.DeactivationDetails.reason] was
+       * detected.
+       * </pre>
+       *
+       * <code>
+       * .google.protobuf.Timestamp detection_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       *
+       * @return Whether the detectionTime field is set.
+       */
+      public boolean hasDetectionTime() {
+        return ((bitField0_ & 0x00000004) != 0);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The time at which the condition described by
+       * [reason][google.ads.admanager.v1.Site.DeactivationDetails.reason] was
+       * detected.
+       * </pre>
+       *
+       * <code>
+       * .google.protobuf.Timestamp detection_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       *
+       * @return The detectionTime.
+       */
+      public com.google.protobuf.Timestamp getDetectionTime() {
+        if (detectionTimeBuilder_ == null) {
+          return detectionTime_ == null
+              ? com.google.protobuf.Timestamp.getDefaultInstance()
+              : detectionTime_;
+        } else {
+          return detectionTimeBuilder_.getMessage();
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The time at which the condition described by
+       * [reason][google.ads.admanager.v1.Site.DeactivationDetails.reason] was
+       * detected.
+       * </pre>
+       *
+       * <code>
+       * .google.protobuf.Timestamp detection_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       */
+      public Builder setDetectionTime(com.google.protobuf.Timestamp value) {
+        if (detectionTimeBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          detectionTime_ = value;
+        } else {
+          detectionTimeBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The time at which the condition described by
+       * [reason][google.ads.admanager.v1.Site.DeactivationDetails.reason] was
+       * detected.
+       * </pre>
+       *
+       * <code>
+       * .google.protobuf.Timestamp detection_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       */
+      public Builder setDetectionTime(com.google.protobuf.Timestamp.Builder builderForValue) {
+        if (detectionTimeBuilder_ == null) {
+          detectionTime_ = builderForValue.build();
+        } else {
+          detectionTimeBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The time at which the condition described by
+       * [reason][google.ads.admanager.v1.Site.DeactivationDetails.reason] was
+       * detected.
+       * </pre>
+       *
+       * <code>
+       * .google.protobuf.Timestamp detection_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       */
+      public Builder mergeDetectionTime(com.google.protobuf.Timestamp value) {
+        if (detectionTimeBuilder_ == null) {
+          if (((bitField0_ & 0x00000004) != 0)
+              && detectionTime_ != null
+              && detectionTime_ != com.google.protobuf.Timestamp.getDefaultInstance()) {
+            getDetectionTimeBuilder().mergeFrom(value);
+          } else {
+            detectionTime_ = value;
+          }
+        } else {
+          detectionTimeBuilder_.mergeFrom(value);
+        }
+        if (detectionTime_ != null) {
+          bitField0_ |= 0x00000004;
+          onChanged();
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The time at which the condition described by
+       * [reason][google.ads.admanager.v1.Site.DeactivationDetails.reason] was
+       * detected.
+       * </pre>
+       *
+       * <code>
+       * .google.protobuf.Timestamp detection_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       */
+      public Builder clearDetectionTime() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        detectionTime_ = null;
+        if (detectionTimeBuilder_ != null) {
+          detectionTimeBuilder_.dispose();
+          detectionTimeBuilder_ = null;
+        }
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The time at which the condition described by
+       * [reason][google.ads.admanager.v1.Site.DeactivationDetails.reason] was
+       * detected.
+       * </pre>
+       *
+       * <code>
+       * .google.protobuf.Timestamp detection_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       */
+      public com.google.protobuf.Timestamp.Builder getDetectionTimeBuilder() {
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return internalGetDetectionTimeFieldBuilder().getBuilder();
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The time at which the condition described by
+       * [reason][google.ads.admanager.v1.Site.DeactivationDetails.reason] was
+       * detected.
+       * </pre>
+       *
+       * <code>
+       * .google.protobuf.Timestamp detection_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       */
+      public com.google.protobuf.TimestampOrBuilder getDetectionTimeOrBuilder() {
+        if (detectionTimeBuilder_ != null) {
+          return detectionTimeBuilder_.getMessageOrBuilder();
+        } else {
+          return detectionTime_ == null
+              ? com.google.protobuf.Timestamp.getDefaultInstance()
+              : detectionTime_;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The time at which the condition described by
+       * [reason][google.ads.admanager.v1.Site.DeactivationDetails.reason] was
+       * detected.
+       * </pre>
+       *
+       * <code>
+       * .google.protobuf.Timestamp detection_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+              com.google.protobuf.Timestamp,
+              com.google.protobuf.Timestamp.Builder,
+              com.google.protobuf.TimestampOrBuilder>
+          internalGetDetectionTimeFieldBuilder() {
+        if (detectionTimeBuilder_ == null) {
+          detectionTimeBuilder_ =
+              new com.google.protobuf.SingleFieldBuilder<
+                  com.google.protobuf.Timestamp,
+                  com.google.protobuf.Timestamp.Builder,
+                  com.google.protobuf.TimestampOrBuilder>(
+                  getDetectionTime(), getParentForChildren(), isClean());
+          detectionTime_ = null;
+        }
+        return detectionTimeBuilder_;
+      }
+
+      private com.google.protobuf.Timestamp expectedDeactivationTime_;
+      private com.google.protobuf.SingleFieldBuilder<
+              com.google.protobuf.Timestamp,
+              com.google.protobuf.Timestamp.Builder,
+              com.google.protobuf.TimestampOrBuilder>
+          expectedDeactivationTimeBuilder_;
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The time at which the Site is expected to be deactivated if
+       * the condition described by
+       * [reason][google.ads.admanager.v1.Site.DeactivationDetails.reason] is not
+       * resolved. Only set when
+       * [status][google.ads.admanager.v1.Site.DeactivationDetails.status] is
+       * [WARNED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.WARNED].
+       * </pre>
+       *
+       * <code>
+       * .google.protobuf.Timestamp expected_deactivation_time = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       *
+       * @return Whether the expectedDeactivationTime field is set.
+       */
+      public boolean hasExpectedDeactivationTime() {
+        return ((bitField0_ & 0x00000008) != 0);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The time at which the Site is expected to be deactivated if
+       * the condition described by
+       * [reason][google.ads.admanager.v1.Site.DeactivationDetails.reason] is not
+       * resolved. Only set when
+       * [status][google.ads.admanager.v1.Site.DeactivationDetails.status] is
+       * [WARNED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.WARNED].
+       * </pre>
+       *
+       * <code>
+       * .google.protobuf.Timestamp expected_deactivation_time = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       *
+       * @return The expectedDeactivationTime.
+       */
+      public com.google.protobuf.Timestamp getExpectedDeactivationTime() {
+        if (expectedDeactivationTimeBuilder_ == null) {
+          return expectedDeactivationTime_ == null
+              ? com.google.protobuf.Timestamp.getDefaultInstance()
+              : expectedDeactivationTime_;
+        } else {
+          return expectedDeactivationTimeBuilder_.getMessage();
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The time at which the Site is expected to be deactivated if
+       * the condition described by
+       * [reason][google.ads.admanager.v1.Site.DeactivationDetails.reason] is not
+       * resolved. Only set when
+       * [status][google.ads.admanager.v1.Site.DeactivationDetails.status] is
+       * [WARNED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.WARNED].
+       * </pre>
+       *
+       * <code>
+       * .google.protobuf.Timestamp expected_deactivation_time = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       */
+      public Builder setExpectedDeactivationTime(com.google.protobuf.Timestamp value) {
+        if (expectedDeactivationTimeBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          expectedDeactivationTime_ = value;
+        } else {
+          expectedDeactivationTimeBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The time at which the Site is expected to be deactivated if
+       * the condition described by
+       * [reason][google.ads.admanager.v1.Site.DeactivationDetails.reason] is not
+       * resolved. Only set when
+       * [status][google.ads.admanager.v1.Site.DeactivationDetails.status] is
+       * [WARNED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.WARNED].
+       * </pre>
+       *
+       * <code>
+       * .google.protobuf.Timestamp expected_deactivation_time = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       */
+      public Builder setExpectedDeactivationTime(
+          com.google.protobuf.Timestamp.Builder builderForValue) {
+        if (expectedDeactivationTimeBuilder_ == null) {
+          expectedDeactivationTime_ = builderForValue.build();
+        } else {
+          expectedDeactivationTimeBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The time at which the Site is expected to be deactivated if
+       * the condition described by
+       * [reason][google.ads.admanager.v1.Site.DeactivationDetails.reason] is not
+       * resolved. Only set when
+       * [status][google.ads.admanager.v1.Site.DeactivationDetails.status] is
+       * [WARNED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.WARNED].
+       * </pre>
+       *
+       * <code>
+       * .google.protobuf.Timestamp expected_deactivation_time = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       */
+      public Builder mergeExpectedDeactivationTime(com.google.protobuf.Timestamp value) {
+        if (expectedDeactivationTimeBuilder_ == null) {
+          if (((bitField0_ & 0x00000008) != 0)
+              && expectedDeactivationTime_ != null
+              && expectedDeactivationTime_ != com.google.protobuf.Timestamp.getDefaultInstance()) {
+            getExpectedDeactivationTimeBuilder().mergeFrom(value);
+          } else {
+            expectedDeactivationTime_ = value;
+          }
+        } else {
+          expectedDeactivationTimeBuilder_.mergeFrom(value);
+        }
+        if (expectedDeactivationTime_ != null) {
+          bitField0_ |= 0x00000008;
+          onChanged();
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The time at which the Site is expected to be deactivated if
+       * the condition described by
+       * [reason][google.ads.admanager.v1.Site.DeactivationDetails.reason] is not
+       * resolved. Only set when
+       * [status][google.ads.admanager.v1.Site.DeactivationDetails.status] is
+       * [WARNED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.WARNED].
+       * </pre>
+       *
+       * <code>
+       * .google.protobuf.Timestamp expected_deactivation_time = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       */
+      public Builder clearExpectedDeactivationTime() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        expectedDeactivationTime_ = null;
+        if (expectedDeactivationTimeBuilder_ != null) {
+          expectedDeactivationTimeBuilder_.dispose();
+          expectedDeactivationTimeBuilder_ = null;
+        }
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The time at which the Site is expected to be deactivated if
+       * the condition described by
+       * [reason][google.ads.admanager.v1.Site.DeactivationDetails.reason] is not
+       * resolved. Only set when
+       * [status][google.ads.admanager.v1.Site.DeactivationDetails.status] is
+       * [WARNED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.WARNED].
+       * </pre>
+       *
+       * <code>
+       * .google.protobuf.Timestamp expected_deactivation_time = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       */
+      public com.google.protobuf.Timestamp.Builder getExpectedDeactivationTimeBuilder() {
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return internalGetExpectedDeactivationTimeFieldBuilder().getBuilder();
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The time at which the Site is expected to be deactivated if
+       * the condition described by
+       * [reason][google.ads.admanager.v1.Site.DeactivationDetails.reason] is not
+       * resolved. Only set when
+       * [status][google.ads.admanager.v1.Site.DeactivationDetails.status] is
+       * [WARNED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.WARNED].
+       * </pre>
+       *
+       * <code>
+       * .google.protobuf.Timestamp expected_deactivation_time = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       */
+      public com.google.protobuf.TimestampOrBuilder getExpectedDeactivationTimeOrBuilder() {
+        if (expectedDeactivationTimeBuilder_ != null) {
+          return expectedDeactivationTimeBuilder_.getMessageOrBuilder();
+        } else {
+          return expectedDeactivationTime_ == null
+              ? com.google.protobuf.Timestamp.getDefaultInstance()
+              : expectedDeactivationTime_;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The time at which the Site is expected to be deactivated if
+       * the condition described by
+       * [reason][google.ads.admanager.v1.Site.DeactivationDetails.reason] is not
+       * resolved. Only set when
+       * [status][google.ads.admanager.v1.Site.DeactivationDetails.status] is
+       * [WARNED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.WARNED].
+       * </pre>
+       *
+       * <code>
+       * .google.protobuf.Timestamp expected_deactivation_time = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+              com.google.protobuf.Timestamp,
+              com.google.protobuf.Timestamp.Builder,
+              com.google.protobuf.TimestampOrBuilder>
+          internalGetExpectedDeactivationTimeFieldBuilder() {
+        if (expectedDeactivationTimeBuilder_ == null) {
+          expectedDeactivationTimeBuilder_ =
+              new com.google.protobuf.SingleFieldBuilder<
+                  com.google.protobuf.Timestamp,
+                  com.google.protobuf.Timestamp.Builder,
+                  com.google.protobuf.TimestampOrBuilder>(
+                  getExpectedDeactivationTime(), getParentForChildren(), isClean());
+          expectedDeactivationTime_ = null;
+        }
+        return expectedDeactivationTimeBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:google.ads.admanager.v1.Site.DeactivationDetails)
+    }
+
+    // @@protoc_insertion_point(class_scope:google.ads.admanager.v1.Site.DeactivationDetails)
+    private static final com.google.ads.admanager.v1.Site.DeactivationDetails DEFAULT_INSTANCE;
+
+    static {
+      DEFAULT_INSTANCE = new com.google.ads.admanager.v1.Site.DeactivationDetails();
+    }
+
+    public static com.google.ads.admanager.v1.Site.DeactivationDetails getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<DeactivationDetails> PARSER =
+        new com.google.protobuf.AbstractParser<DeactivationDetails>() {
+          @java.lang.Override
+          public DeactivationDetails parsePartialFrom(
+              com.google.protobuf.CodedInputStream input,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+            Builder builder = newBuilder();
+            try {
+              builder.mergeFrom(input, extensionRegistry);
+            } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+              throw e.setUnfinishedMessage(builder.buildPartial());
+            } catch (com.google.protobuf.UninitializedMessageException e) {
+              throw e.asInvalidProtocolBufferException()
+                  .setUnfinishedMessage(builder.buildPartial());
+            } catch (java.io.IOException e) {
+              throw new com.google.protobuf.InvalidProtocolBufferException(e)
+                  .setUnfinishedMessage(builder.buildPartial());
+            }
+            return builder.buildPartial();
+          }
+        };
+
+    public static com.google.protobuf.Parser<DeactivationDetails> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<DeactivationDetails> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.ads.admanager.v1.Site.DeactivationDetails getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+  }
+
   private int bitField0_;
   public static final int NAME_FIELD_NUMBER = 1;
 
@@ -485,6 +2245,102 @@ public final class Site extends com.google.protobuf.GeneratedMessage
     return disapprovalReasons_.get(index);
   }
 
+  public static final int DEACTIVATION_DETAILS_FIELD_NUMBER = 9;
+  private com.google.ads.admanager.v1.Site.DeactivationDetails deactivationDetails_;
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Information about the pending or completed deactivation of the
+   * Site. Only set when a condition that leads to deactivation has been
+   * detected. While deactivation is pending,
+   * [approvalStatus][google.ads.admanager.v1.Site.approval_status] remains
+   * [APPROVED][google.ads.admanager.v1.SiteApprovalStatusEnum.SiteApprovalStatus.APPROVED]
+   * and [status][google.ads.admanager.v1.Site.DeactivationDetails.status] is
+   * [WARNED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.WARNED];
+   * once deactivated,
+   * [approvalStatus][google.ads.admanager.v1.Site.approval_status] becomes
+   * [REQUIRES_REVIEW][google.ads.admanager.v1.SiteApprovalStatusEnum.SiteApprovalStatus.REQUIRES_REVIEW],
+   * [status][google.ads.admanager.v1.Site.DeactivationDetails.status] becomes
+   * [DEACTIVATED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.DEACTIVATED],
+   * and the Site must be resubmitted for approval.
+   * </pre>
+   *
+   * <code>
+   * .google.ads.admanager.v1.Site.DeactivationDetails deactivation_details = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return Whether the deactivationDetails field is set.
+   */
+  @java.lang.Override
+  public boolean hasDeactivationDetails() {
+    return ((bitField0_ & 0x00000010) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Information about the pending or completed deactivation of the
+   * Site. Only set when a condition that leads to deactivation has been
+   * detected. While deactivation is pending,
+   * [approvalStatus][google.ads.admanager.v1.Site.approval_status] remains
+   * [APPROVED][google.ads.admanager.v1.SiteApprovalStatusEnum.SiteApprovalStatus.APPROVED]
+   * and [status][google.ads.admanager.v1.Site.DeactivationDetails.status] is
+   * [WARNED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.WARNED];
+   * once deactivated,
+   * [approvalStatus][google.ads.admanager.v1.Site.approval_status] becomes
+   * [REQUIRES_REVIEW][google.ads.admanager.v1.SiteApprovalStatusEnum.SiteApprovalStatus.REQUIRES_REVIEW],
+   * [status][google.ads.admanager.v1.Site.DeactivationDetails.status] becomes
+   * [DEACTIVATED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.DEACTIVATED],
+   * and the Site must be resubmitted for approval.
+   * </pre>
+   *
+   * <code>
+   * .google.ads.admanager.v1.Site.DeactivationDetails deactivation_details = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The deactivationDetails.
+   */
+  @java.lang.Override
+  public com.google.ads.admanager.v1.Site.DeactivationDetails getDeactivationDetails() {
+    return deactivationDetails_ == null
+        ? com.google.ads.admanager.v1.Site.DeactivationDetails.getDefaultInstance()
+        : deactivationDetails_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Information about the pending or completed deactivation of the
+   * Site. Only set when a condition that leads to deactivation has been
+   * detected. While deactivation is pending,
+   * [approvalStatus][google.ads.admanager.v1.Site.approval_status] remains
+   * [APPROVED][google.ads.admanager.v1.SiteApprovalStatusEnum.SiteApprovalStatus.APPROVED]
+   * and [status][google.ads.admanager.v1.Site.DeactivationDetails.status] is
+   * [WARNED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.WARNED];
+   * once deactivated,
+   * [approvalStatus][google.ads.admanager.v1.Site.approval_status] becomes
+   * [REQUIRES_REVIEW][google.ads.admanager.v1.SiteApprovalStatusEnum.SiteApprovalStatus.REQUIRES_REVIEW],
+   * [status][google.ads.admanager.v1.Site.DeactivationDetails.status] becomes
+   * [DEACTIVATED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.DEACTIVATED],
+   * and the Site must be resubmitted for approval.
+   * </pre>
+   *
+   * <code>
+   * .google.ads.admanager.v1.Site.DeactivationDetails deactivation_details = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.ads.admanager.v1.Site.DeactivationDetailsOrBuilder
+      getDeactivationDetailsOrBuilder() {
+    return deactivationDetails_ == null
+        ? com.google.ads.admanager.v1.Site.DeactivationDetails.getDefaultInstance()
+        : deactivationDetails_;
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -517,6 +2373,9 @@ public final class Site extends com.google.protobuf.GeneratedMessage
     for (int i = 0; i < disapprovalReasons_.size(); i++) {
       output.writeMessage(7, disapprovalReasons_.get(i));
     }
+    if (((bitField0_ & 0x00000010) != 0)) {
+      output.writeMessage(9, getDeactivationDetails());
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -546,6 +2405,9 @@ public final class Site extends com.google.protobuf.GeneratedMessage
     for (int i = 0; i < disapprovalReasons_.size(); i++) {
       size +=
           com.google.protobuf.CodedOutputStream.computeMessageSize(7, disapprovalReasons_.get(i));
+    }
+    if (((bitField0_ & 0x00000010) != 0)) {
+      size += com.google.protobuf.CodedOutputStream.computeMessageSize(9, getDeactivationDetails());
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -580,6 +2442,10 @@ public final class Site extends com.google.protobuf.GeneratedMessage
       if (!getApprovalStatusUpdateTime().equals(other.getApprovalStatusUpdateTime())) return false;
     }
     if (!getDisapprovalReasonsList().equals(other.getDisapprovalReasonsList())) return false;
+    if (hasDeactivationDetails() != other.hasDeactivationDetails()) return false;
+    if (hasDeactivationDetails()) {
+      if (!getDeactivationDetails().equals(other.getDeactivationDetails())) return false;
+    }
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -612,6 +2478,10 @@ public final class Site extends com.google.protobuf.GeneratedMessage
     if (getDisapprovalReasonsCount() > 0) {
       hash = (37 * hash) + DISAPPROVAL_REASONS_FIELD_NUMBER;
       hash = (53 * hash) + getDisapprovalReasonsList().hashCode();
+    }
+    if (hasDeactivationDetails()) {
+      hash = (37 * hash) + DEACTIVATION_DETAILS_FIELD_NUMBER;
+      hash = (53 * hash) + getDeactivationDetails().hashCode();
     }
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
@@ -757,6 +2627,7 @@ public final class Site extends com.google.protobuf.GeneratedMessage
       if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
         internalGetApprovalStatusUpdateTimeFieldBuilder();
         internalGetDisapprovalReasonsFieldBuilder();
+        internalGetDeactivationDetailsFieldBuilder();
       }
     }
 
@@ -780,6 +2651,11 @@ public final class Site extends com.google.protobuf.GeneratedMessage
         disapprovalReasonsBuilder_.clear();
       }
       bitField0_ = (bitField0_ & ~0x00000020);
+      deactivationDetails_ = null;
+      if (deactivationDetailsBuilder_ != null) {
+        deactivationDetailsBuilder_.dispose();
+        deactivationDetailsBuilder_ = null;
+      }
       return this;
     }
 
@@ -851,6 +2727,13 @@ public final class Site extends com.google.protobuf.GeneratedMessage
                 : approvalStatusUpdateTimeBuilder_.build();
         to_bitField0_ |= 0x00000008;
       }
+      if (((from_bitField0_ & 0x00000040) != 0)) {
+        result.deactivationDetails_ =
+            deactivationDetailsBuilder_ == null
+                ? deactivationDetails_
+                : deactivationDetailsBuilder_.build();
+        to_bitField0_ |= 0x00000010;
+      }
       result.bitField0_ |= to_bitField0_;
     }
 
@@ -913,6 +2796,9 @@ public final class Site extends com.google.protobuf.GeneratedMessage
             disapprovalReasonsBuilder_.addAllMessages(other.disapprovalReasons_);
           }
         }
+      }
+      if (other.hasDeactivationDetails()) {
+        mergeDeactivationDetails(other.getDeactivationDetails());
       }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
@@ -985,6 +2871,13 @@ public final class Site extends com.google.protobuf.GeneratedMessage
                 }
                 break;
               } // case 58
+            case 74:
+              {
+                input.readMessage(
+                    internalGetDeactivationDetailsFieldBuilder().getBuilder(), extensionRegistry);
+                bitField0_ |= 0x00000040;
+                break;
+              } // case 74
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -2155,6 +4048,332 @@ public final class Site extends com.google.protobuf.GeneratedMessage
         disapprovalReasons_ = null;
       }
       return disapprovalReasonsBuilder_;
+    }
+
+    private com.google.ads.admanager.v1.Site.DeactivationDetails deactivationDetails_;
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.ads.admanager.v1.Site.DeactivationDetails,
+            com.google.ads.admanager.v1.Site.DeactivationDetails.Builder,
+            com.google.ads.admanager.v1.Site.DeactivationDetailsOrBuilder>
+        deactivationDetailsBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Information about the pending or completed deactivation of the
+     * Site. Only set when a condition that leads to deactivation has been
+     * detected. While deactivation is pending,
+     * [approvalStatus][google.ads.admanager.v1.Site.approval_status] remains
+     * [APPROVED][google.ads.admanager.v1.SiteApprovalStatusEnum.SiteApprovalStatus.APPROVED]
+     * and [status][google.ads.admanager.v1.Site.DeactivationDetails.status] is
+     * [WARNED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.WARNED];
+     * once deactivated,
+     * [approvalStatus][google.ads.admanager.v1.Site.approval_status] becomes
+     * [REQUIRES_REVIEW][google.ads.admanager.v1.SiteApprovalStatusEnum.SiteApprovalStatus.REQUIRES_REVIEW],
+     * [status][google.ads.admanager.v1.Site.DeactivationDetails.status] becomes
+     * [DEACTIVATED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.DEACTIVATED],
+     * and the Site must be resubmitted for approval.
+     * </pre>
+     *
+     * <code>
+     * .google.ads.admanager.v1.Site.DeactivationDetails deactivation_details = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return Whether the deactivationDetails field is set.
+     */
+    public boolean hasDeactivationDetails() {
+      return ((bitField0_ & 0x00000040) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Information about the pending or completed deactivation of the
+     * Site. Only set when a condition that leads to deactivation has been
+     * detected. While deactivation is pending,
+     * [approvalStatus][google.ads.admanager.v1.Site.approval_status] remains
+     * [APPROVED][google.ads.admanager.v1.SiteApprovalStatusEnum.SiteApprovalStatus.APPROVED]
+     * and [status][google.ads.admanager.v1.Site.DeactivationDetails.status] is
+     * [WARNED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.WARNED];
+     * once deactivated,
+     * [approvalStatus][google.ads.admanager.v1.Site.approval_status] becomes
+     * [REQUIRES_REVIEW][google.ads.admanager.v1.SiteApprovalStatusEnum.SiteApprovalStatus.REQUIRES_REVIEW],
+     * [status][google.ads.admanager.v1.Site.DeactivationDetails.status] becomes
+     * [DEACTIVATED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.DEACTIVATED],
+     * and the Site must be resubmitted for approval.
+     * </pre>
+     *
+     * <code>
+     * .google.ads.admanager.v1.Site.DeactivationDetails deactivation_details = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return The deactivationDetails.
+     */
+    public com.google.ads.admanager.v1.Site.DeactivationDetails getDeactivationDetails() {
+      if (deactivationDetailsBuilder_ == null) {
+        return deactivationDetails_ == null
+            ? com.google.ads.admanager.v1.Site.DeactivationDetails.getDefaultInstance()
+            : deactivationDetails_;
+      } else {
+        return deactivationDetailsBuilder_.getMessage();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Information about the pending or completed deactivation of the
+     * Site. Only set when a condition that leads to deactivation has been
+     * detected. While deactivation is pending,
+     * [approvalStatus][google.ads.admanager.v1.Site.approval_status] remains
+     * [APPROVED][google.ads.admanager.v1.SiteApprovalStatusEnum.SiteApprovalStatus.APPROVED]
+     * and [status][google.ads.admanager.v1.Site.DeactivationDetails.status] is
+     * [WARNED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.WARNED];
+     * once deactivated,
+     * [approvalStatus][google.ads.admanager.v1.Site.approval_status] becomes
+     * [REQUIRES_REVIEW][google.ads.admanager.v1.SiteApprovalStatusEnum.SiteApprovalStatus.REQUIRES_REVIEW],
+     * [status][google.ads.admanager.v1.Site.DeactivationDetails.status] becomes
+     * [DEACTIVATED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.DEACTIVATED],
+     * and the Site must be resubmitted for approval.
+     * </pre>
+     *
+     * <code>
+     * .google.ads.admanager.v1.Site.DeactivationDetails deactivation_details = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder setDeactivationDetails(
+        com.google.ads.admanager.v1.Site.DeactivationDetails value) {
+      if (deactivationDetailsBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        deactivationDetails_ = value;
+      } else {
+        deactivationDetailsBuilder_.setMessage(value);
+      }
+      bitField0_ |= 0x00000040;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Information about the pending or completed deactivation of the
+     * Site. Only set when a condition that leads to deactivation has been
+     * detected. While deactivation is pending,
+     * [approvalStatus][google.ads.admanager.v1.Site.approval_status] remains
+     * [APPROVED][google.ads.admanager.v1.SiteApprovalStatusEnum.SiteApprovalStatus.APPROVED]
+     * and [status][google.ads.admanager.v1.Site.DeactivationDetails.status] is
+     * [WARNED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.WARNED];
+     * once deactivated,
+     * [approvalStatus][google.ads.admanager.v1.Site.approval_status] becomes
+     * [REQUIRES_REVIEW][google.ads.admanager.v1.SiteApprovalStatusEnum.SiteApprovalStatus.REQUIRES_REVIEW],
+     * [status][google.ads.admanager.v1.Site.DeactivationDetails.status] becomes
+     * [DEACTIVATED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.DEACTIVATED],
+     * and the Site must be resubmitted for approval.
+     * </pre>
+     *
+     * <code>
+     * .google.ads.admanager.v1.Site.DeactivationDetails deactivation_details = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder setDeactivationDetails(
+        com.google.ads.admanager.v1.Site.DeactivationDetails.Builder builderForValue) {
+      if (deactivationDetailsBuilder_ == null) {
+        deactivationDetails_ = builderForValue.build();
+      } else {
+        deactivationDetailsBuilder_.setMessage(builderForValue.build());
+      }
+      bitField0_ |= 0x00000040;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Information about the pending or completed deactivation of the
+     * Site. Only set when a condition that leads to deactivation has been
+     * detected. While deactivation is pending,
+     * [approvalStatus][google.ads.admanager.v1.Site.approval_status] remains
+     * [APPROVED][google.ads.admanager.v1.SiteApprovalStatusEnum.SiteApprovalStatus.APPROVED]
+     * and [status][google.ads.admanager.v1.Site.DeactivationDetails.status] is
+     * [WARNED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.WARNED];
+     * once deactivated,
+     * [approvalStatus][google.ads.admanager.v1.Site.approval_status] becomes
+     * [REQUIRES_REVIEW][google.ads.admanager.v1.SiteApprovalStatusEnum.SiteApprovalStatus.REQUIRES_REVIEW],
+     * [status][google.ads.admanager.v1.Site.DeactivationDetails.status] becomes
+     * [DEACTIVATED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.DEACTIVATED],
+     * and the Site must be resubmitted for approval.
+     * </pre>
+     *
+     * <code>
+     * .google.ads.admanager.v1.Site.DeactivationDetails deactivation_details = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder mergeDeactivationDetails(
+        com.google.ads.admanager.v1.Site.DeactivationDetails value) {
+      if (deactivationDetailsBuilder_ == null) {
+        if (((bitField0_ & 0x00000040) != 0)
+            && deactivationDetails_ != null
+            && deactivationDetails_
+                != com.google.ads.admanager.v1.Site.DeactivationDetails.getDefaultInstance()) {
+          getDeactivationDetailsBuilder().mergeFrom(value);
+        } else {
+          deactivationDetails_ = value;
+        }
+      } else {
+        deactivationDetailsBuilder_.mergeFrom(value);
+      }
+      if (deactivationDetails_ != null) {
+        bitField0_ |= 0x00000040;
+        onChanged();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Information about the pending or completed deactivation of the
+     * Site. Only set when a condition that leads to deactivation has been
+     * detected. While deactivation is pending,
+     * [approvalStatus][google.ads.admanager.v1.Site.approval_status] remains
+     * [APPROVED][google.ads.admanager.v1.SiteApprovalStatusEnum.SiteApprovalStatus.APPROVED]
+     * and [status][google.ads.admanager.v1.Site.DeactivationDetails.status] is
+     * [WARNED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.WARNED];
+     * once deactivated,
+     * [approvalStatus][google.ads.admanager.v1.Site.approval_status] becomes
+     * [REQUIRES_REVIEW][google.ads.admanager.v1.SiteApprovalStatusEnum.SiteApprovalStatus.REQUIRES_REVIEW],
+     * [status][google.ads.admanager.v1.Site.DeactivationDetails.status] becomes
+     * [DEACTIVATED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.DEACTIVATED],
+     * and the Site must be resubmitted for approval.
+     * </pre>
+     *
+     * <code>
+     * .google.ads.admanager.v1.Site.DeactivationDetails deactivation_details = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder clearDeactivationDetails() {
+      bitField0_ = (bitField0_ & ~0x00000040);
+      deactivationDetails_ = null;
+      if (deactivationDetailsBuilder_ != null) {
+        deactivationDetailsBuilder_.dispose();
+        deactivationDetailsBuilder_ = null;
+      }
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Information about the pending or completed deactivation of the
+     * Site. Only set when a condition that leads to deactivation has been
+     * detected. While deactivation is pending,
+     * [approvalStatus][google.ads.admanager.v1.Site.approval_status] remains
+     * [APPROVED][google.ads.admanager.v1.SiteApprovalStatusEnum.SiteApprovalStatus.APPROVED]
+     * and [status][google.ads.admanager.v1.Site.DeactivationDetails.status] is
+     * [WARNED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.WARNED];
+     * once deactivated,
+     * [approvalStatus][google.ads.admanager.v1.Site.approval_status] becomes
+     * [REQUIRES_REVIEW][google.ads.admanager.v1.SiteApprovalStatusEnum.SiteApprovalStatus.REQUIRES_REVIEW],
+     * [status][google.ads.admanager.v1.Site.DeactivationDetails.status] becomes
+     * [DEACTIVATED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.DEACTIVATED],
+     * and the Site must be resubmitted for approval.
+     * </pre>
+     *
+     * <code>
+     * .google.ads.admanager.v1.Site.DeactivationDetails deactivation_details = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public com.google.ads.admanager.v1.Site.DeactivationDetails.Builder
+        getDeactivationDetailsBuilder() {
+      bitField0_ |= 0x00000040;
+      onChanged();
+      return internalGetDeactivationDetailsFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Information about the pending or completed deactivation of the
+     * Site. Only set when a condition that leads to deactivation has been
+     * detected. While deactivation is pending,
+     * [approvalStatus][google.ads.admanager.v1.Site.approval_status] remains
+     * [APPROVED][google.ads.admanager.v1.SiteApprovalStatusEnum.SiteApprovalStatus.APPROVED]
+     * and [status][google.ads.admanager.v1.Site.DeactivationDetails.status] is
+     * [WARNED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.WARNED];
+     * once deactivated,
+     * [approvalStatus][google.ads.admanager.v1.Site.approval_status] becomes
+     * [REQUIRES_REVIEW][google.ads.admanager.v1.SiteApprovalStatusEnum.SiteApprovalStatus.REQUIRES_REVIEW],
+     * [status][google.ads.admanager.v1.Site.DeactivationDetails.status] becomes
+     * [DEACTIVATED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.DEACTIVATED],
+     * and the Site must be resubmitted for approval.
+     * </pre>
+     *
+     * <code>
+     * .google.ads.admanager.v1.Site.DeactivationDetails deactivation_details = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public com.google.ads.admanager.v1.Site.DeactivationDetailsOrBuilder
+        getDeactivationDetailsOrBuilder() {
+      if (deactivationDetailsBuilder_ != null) {
+        return deactivationDetailsBuilder_.getMessageOrBuilder();
+      } else {
+        return deactivationDetails_ == null
+            ? com.google.ads.admanager.v1.Site.DeactivationDetails.getDefaultInstance()
+            : deactivationDetails_;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Information about the pending or completed deactivation of the
+     * Site. Only set when a condition that leads to deactivation has been
+     * detected. While deactivation is pending,
+     * [approvalStatus][google.ads.admanager.v1.Site.approval_status] remains
+     * [APPROVED][google.ads.admanager.v1.SiteApprovalStatusEnum.SiteApprovalStatus.APPROVED]
+     * and [status][google.ads.admanager.v1.Site.DeactivationDetails.status] is
+     * [WARNED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.WARNED];
+     * once deactivated,
+     * [approvalStatus][google.ads.admanager.v1.Site.approval_status] becomes
+     * [REQUIRES_REVIEW][google.ads.admanager.v1.SiteApprovalStatusEnum.SiteApprovalStatus.REQUIRES_REVIEW],
+     * [status][google.ads.admanager.v1.Site.DeactivationDetails.status] becomes
+     * [DEACTIVATED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.DEACTIVATED],
+     * and the Site must be resubmitted for approval.
+     * </pre>
+     *
+     * <code>
+     * .google.ads.admanager.v1.Site.DeactivationDetails deactivation_details = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.ads.admanager.v1.Site.DeactivationDetails,
+            com.google.ads.admanager.v1.Site.DeactivationDetails.Builder,
+            com.google.ads.admanager.v1.Site.DeactivationDetailsOrBuilder>
+        internalGetDeactivationDetailsFieldBuilder() {
+      if (deactivationDetailsBuilder_ == null) {
+        deactivationDetailsBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.ads.admanager.v1.Site.DeactivationDetails,
+                com.google.ads.admanager.v1.Site.DeactivationDetails.Builder,
+                com.google.ads.admanager.v1.Site.DeactivationDetailsOrBuilder>(
+                getDeactivationDetails(), getParentForChildren(), isClean());
+        deactivationDetails_ = null;
+      }
+      return deactivationDetailsBuilder_;
     }
 
     // @@protoc_insertion_point(builder_scope:google.ads.admanager.v1.Site)

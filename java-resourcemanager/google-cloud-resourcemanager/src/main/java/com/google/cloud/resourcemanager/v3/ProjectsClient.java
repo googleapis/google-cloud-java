@@ -540,7 +540,13 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the project identified by the specified `name` (for example,
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getProject(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ProjectsSettings}.
+   *
+   * <p>Retrieves the project identified by the specified `name` (for example,
    * `projects/415104041262`).
    *
    * <p>The caller must have `resourcemanager.projects.get` permission for this project.
@@ -715,7 +721,14 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists projects that are direct children of the specified folder or organization resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listProjects(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProjectsSettings}.
+   *
+   * <p>Lists projects that are direct children of the specified folder or organization resource.
    * `list()` provides a strongly consistent view of the projects underneath the specified parent
    * resource. `list()` returns projects sorted based upon the (ascending) lexical ordering of their
    * `display_name`. The caller must have `resourcemanager.projects.list` permission on the
@@ -896,8 +909,15 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Search for projects that the caller has both `resourcemanager.projects.get` permission on, and
-   * also satisfy the specified query.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchProjects(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProjectsSettings}.
+   *
+   * <p>Search for projects that the caller has both `resourcemanager.projects.get` permission on,
+   * and also satisfy the specified query.
    *
    * <p>This method returns projects in an unspecified order.
    *
@@ -948,6 +968,16 @@ public class ProjectsClient implements BackgroundResource {
    * longer. The tracking `Operation` is automatically deleted after a few hours, so there is no
    * need to call `DeleteOperation`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -967,7 +997,6 @@ public class ProjectsClient implements BackgroundResource {
    *     <p>If the `parent` field is set, the `resourcemanager.projects.create` permission is
    *     checked on the parent resource. If no parent is set and the authorization credentials
    *     belong to an Organization, the parent will be set to that Organization.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Project, CreateProjectMetadata> createProjectAsync(Project project) {
     CreateProjectRequest request = CreateProjectRequest.newBuilder().setProject(project).build();
@@ -980,6 +1009,16 @@ public class ProjectsClient implements BackgroundResource {
    * the creation process. This process usually takes a few seconds, but can sometimes take much
    * longer. The tracking `Operation` is automatically deleted after a few hours, so there is no
    * need to call `DeleteOperation`.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -997,7 +1036,6 @@ public class ProjectsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Project, CreateProjectMetadata> createProjectAsync(
       CreateProjectRequest request) {
@@ -1006,10 +1044,19 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Request that a new project be created. The result is an `Operation` which can be used to track
-   * the creation process. This process usually takes a few seconds, but can sometimes take much
-   * longer. The tracking `Operation` is automatically deleted after a few hours, so there is no
-   * need to call `DeleteOperation`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createProjectAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Request that a new project be created. The result is an `Operation` which can be used to
+   * track the creation process. This process usually takes a few seconds, but can sometimes take
+   * much longer. The tracking `Operation` is automatically deleted after a few hours, so there is
+   * no need to call `DeleteOperation`.
    *
    * <p>Sample code:
    *
@@ -1036,10 +1083,18 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Request that a new project be created. The result is an `Operation` which can be used to track
-   * the creation process. This process usually takes a few seconds, but can sometimes take much
-   * longer. The tracking `Operation` is automatically deleted after a few hours, so there is no
-   * need to call `DeleteOperation`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createProjectAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectsSettings}.
+   *
+   * <p>Request that a new project be created. The result is an `Operation` which can be used to
+   * track the creation process. This process usually takes a few seconds, but can sometimes take
+   * much longer. The tracking `Operation` is automatically deleted after a few hours, so there is
+   * no need to call `DeleteOperation`.
    *
    * <p>Sample code:
    *
@@ -1070,6 +1125,16 @@ public class ProjectsClient implements BackgroundResource {
    *
    * <p>The caller must have `resourcemanager.projects.update` permission for this project.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1087,7 +1152,6 @@ public class ProjectsClient implements BackgroundResource {
    *
    * @param project Required. The new definition of the project.
    * @param updateMask Optional. An update mask to selectively update fields.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Project, UpdateProjectMetadata> updateProjectAsync(
       Project project, FieldMask updateMask) {
@@ -1103,6 +1167,16 @@ public class ProjectsClient implements BackgroundResource {
    * field.
    *
    * <p>The caller must have `resourcemanager.projects.update` permission for this project.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1123,7 +1197,6 @@ public class ProjectsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Project, UpdateProjectMetadata> updateProjectAsync(
       UpdateProjectRequest request) {
@@ -1132,7 +1205,16 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the `display_name` and labels of the project identified by the specified `name` (for
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateProjectAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the `display_name` and labels of the project identified by the specified `name` (for
    * example, `projects/415104041262`). Deleting all labels requires an update mask for labels
    * field.
    *
@@ -1166,7 +1248,15 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the `display_name` and labels of the project identified by the specified `name` (for
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateProjectAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectsSettings}.
+   *
+   * <p>Updates the `display_name` and labels of the project identified by the specified `name` (for
    * example, `projects/415104041262`). Deleting all labels requires an update mask for labels
    * field.
    *
@@ -1210,6 +1300,16 @@ public class ProjectsClient implements BackgroundResource {
    * resource, you will also need the `resourcemanager.projects.setIamPolicy` permission in the
    * project.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1227,7 +1327,6 @@ public class ProjectsClient implements BackgroundResource {
    *
    * @param name Required. The name of the project to move.
    * @param destinationParent Required. The new parent to move the Project under.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Project, MoveProjectMetadata> moveProjectAsync(
       @Nullable ProjectName name, @Nullable ResourceName destinationParent) {
@@ -1253,6 +1352,16 @@ public class ProjectsClient implements BackgroundResource {
    * resource, you will also need the `resourcemanager.projects.setIamPolicy` permission in the
    * project.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1270,7 +1379,6 @@ public class ProjectsClient implements BackgroundResource {
    *
    * @param name Required. The name of the project to move.
    * @param destinationParent Required. The new parent to move the Project under.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Project, MoveProjectMetadata> moveProjectAsync(
       @Nullable ProjectName name, String destinationParent) {
@@ -1296,6 +1404,16 @@ public class ProjectsClient implements BackgroundResource {
    * resource, you will also need the `resourcemanager.projects.setIamPolicy` permission in the
    * project.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1313,7 +1431,6 @@ public class ProjectsClient implements BackgroundResource {
    *
    * @param name Required. The name of the project to move.
    * @param destinationParent Required. The new parent to move the Project under.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Project, MoveProjectMetadata> moveProjectAsync(
       String name, @Nullable ResourceName destinationParent) {
@@ -1339,6 +1456,16 @@ public class ProjectsClient implements BackgroundResource {
    * resource, you will also need the `resourcemanager.projects.setIamPolicy` permission in the
    * project.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1356,7 +1483,6 @@ public class ProjectsClient implements BackgroundResource {
    *
    * @param name Required. The name of the project to move.
    * @param destinationParent Required. The new parent to move the Project under.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Project, MoveProjectMetadata> moveProjectAsync(
       String name, String destinationParent) {
@@ -1382,6 +1508,16 @@ public class ProjectsClient implements BackgroundResource {
    * resource, you will also need the `resourcemanager.projects.setIamPolicy` permission in the
    * project.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1401,7 +1537,6 @@ public class ProjectsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Project, MoveProjectMetadata> moveProjectAsync(
       MoveProjectRequest request) {
@@ -1410,7 +1545,16 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Move a project to another place in your resource hierarchy, under a new resource parent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code moveProjectAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Move a project to another place in your resource hierarchy, under a new resource parent.
    *
    * <p>Returns an operation which can be used to track the process of the project move workflow.
    * Upon success, the `Operation.response` field will be populated with the moved project.
@@ -1450,7 +1594,15 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Move a project to another place in your resource hierarchy, under a new resource parent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code moveProjectAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectsSettings}.
+   *
+   * <p>Move a project to another place in your resource hierarchy, under a new resource parent.
    *
    * <p>Returns an operation which can be used to track the process of the project move workflow.
    * Upon success, the `Operation.response` field will be populated with the moved project.
@@ -1515,6 +1667,16 @@ public class ProjectsClient implements BackgroundResource {
    *
    * <p>The caller must have `resourcemanager.projects.delete` permissions for this project.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1530,7 +1692,6 @@ public class ProjectsClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the Project (for example, `projects/415104041262`).
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Project, DeleteProjectMetadata> deleteProjectAsync(
       @Nullable ProjectName name) {
@@ -1568,6 +1729,16 @@ public class ProjectsClient implements BackgroundResource {
    *
    * <p>The caller must have `resourcemanager.projects.delete` permissions for this project.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1583,7 +1754,6 @@ public class ProjectsClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the Project (for example, `projects/415104041262`).
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Project, DeleteProjectMetadata> deleteProjectAsync(String name) {
     DeleteProjectRequest request = DeleteProjectRequest.newBuilder().setName(name).build();
@@ -1619,6 +1789,16 @@ public class ProjectsClient implements BackgroundResource {
    *
    * <p>The caller must have `resourcemanager.projects.delete` permissions for this project.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1635,7 +1815,6 @@ public class ProjectsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Project, DeleteProjectMetadata> deleteProjectAsync(
       DeleteProjectRequest request) {
@@ -1644,8 +1823,17 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Marks the project identified by the specified `name` (for example, `projects/415104041262`) for
-   * deletion.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteProjectAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Marks the project identified by the specified `name` (for example, `projects/415104041262`)
+   * for deletion.
    *
    * <p>This method will only affect the project if it has a lifecycle state of
    * [ACTIVE][google.cloud.resourcemanager.v3.Project.State.ACTIVE].
@@ -1696,8 +1884,16 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Marks the project identified by the specified `name` (for example, `projects/415104041262`) for
-   * deletion.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteProjectAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectsSettings}.
+   *
+   * <p>Marks the project identified by the specified `name` (for example, `projects/415104041262`)
+   * for deletion.
    *
    * <p>This method will only affect the project if it has a lifecycle state of
    * [ACTIVE][google.cloud.resourcemanager.v3.Project.State.ACTIVE].
@@ -1752,6 +1948,16 @@ public class ProjectsClient implements BackgroundResource {
    *
    * <p>The caller must have `resourcemanager.projects.undelete` permission for this project.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1768,7 +1974,6 @@ public class ProjectsClient implements BackgroundResource {
    *
    * @param name Required. The name of the project (for example, `projects/415104041262`).
    *     <p>Required.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Project, UndeleteProjectMetadata> undeleteProjectAsync(
       @Nullable ProjectName name) {
@@ -1784,6 +1989,16 @@ public class ProjectsClient implements BackgroundResource {
    * [Projects.State.DELETE_REQUESTED]. After deletion starts, the project cannot be restored.
    *
    * <p>The caller must have `resourcemanager.projects.undelete` permission for this project.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1801,7 +2016,6 @@ public class ProjectsClient implements BackgroundResource {
    *
    * @param name Required. The name of the project (for example, `projects/415104041262`).
    *     <p>Required.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Project, UndeleteProjectMetadata> undeleteProjectAsync(String name) {
     UndeleteProjectRequest request = UndeleteProjectRequest.newBuilder().setName(name).build();
@@ -1815,6 +2029,16 @@ public class ProjectsClient implements BackgroundResource {
    * [Projects.State.DELETE_REQUESTED]. After deletion starts, the project cannot be restored.
    *
    * <p>The caller must have `resourcemanager.projects.undelete` permission for this project.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1834,7 +2058,6 @@ public class ProjectsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Project, UndeleteProjectMetadata> undeleteProjectAsync(
       UndeleteProjectRequest request) {
@@ -1843,9 +2066,19 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Restores the project identified by the specified `name` (for example, `projects/415104041262`).
-   * You can only use this method for a project that has a lifecycle state of [DELETE_REQUESTED]
-   * [Projects.State.DELETE_REQUESTED]. After deletion starts, the project cannot be restored.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code undeleteProjectAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Restores the project identified by the specified `name` (for example,
+   * `projects/415104041262`). You can only use this method for a project that has a lifecycle state
+   * of [DELETE_REQUESTED] [Projects.State.DELETE_REQUESTED]. After deletion starts, the project
+   * cannot be restored.
    *
    * <p>The caller must have `resourcemanager.projects.undelete` permission for this project.
    *
@@ -1876,9 +2109,18 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Restores the project identified by the specified `name` (for example, `projects/415104041262`).
-   * You can only use this method for a project that has a lifecycle state of [DELETE_REQUESTED]
-   * [Projects.State.DELETE_REQUESTED]. After deletion starts, the project cannot be restored.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code undeleteProjectAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectsSettings}.
+   *
+   * <p>Restores the project identified by the specified `name` (for example,
+   * `projects/415104041262`). You can only use this method for a project that has a lifecycle state
+   * of [DELETE_REQUESTED] [Projects.State.DELETE_REQUESTED]. After deletion starts, the project
+   * cannot be restored.
    *
    * <p>The caller must have `resourcemanager.projects.undelete` permission for this project.
    *
@@ -1999,7 +2241,13 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the IAM access control policy for the specified project, in the format
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ProjectsSettings}.
+   *
+   * <p>Returns the IAM access control policy for the specified project, in the format
    * `projects/{ProjectIdOrNumber}` e.g. projects/123. Permission is denied if the policy or the
    * resource do not exist.
    *
@@ -2231,7 +2479,13 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the IAM access control policy for the specified project, in the format
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ProjectsSettings}.
+   *
+   * <p>Sets the IAM access control policy for the specified project, in the format
    * `projects/{ProjectIdOrNumber}` e.g. projects/123.
    *
    * <p>CAUTION: This method will replace the existing policy, and cannot be used to append
@@ -2401,7 +2655,14 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified project, in the format
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProjectsSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified project, in the format
    * `projects/{ProjectIdOrNumber}` e.g. projects/123..
    *
    * <p>Sample code:

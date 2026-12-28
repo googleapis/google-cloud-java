@@ -425,6 +425,65 @@ public final class InteractiveFeatureConfig extends com.google.protobuf.Generate
     return allowlistedTestingPrincipals_.getByteString(index);
   }
 
+  public static final int AGENTIC_CONFIG_FIELD_NUMBER = 6;
+  private com.google.cloud.gsuiteaddons.v1.AgenticConfig agenticConfig_;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Configuration for agentic features of the Chat app.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.gsuiteaddons.v1.AgenticConfig agentic_config = 6 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the agenticConfig field is set.
+   */
+  @java.lang.Override
+  public boolean hasAgenticConfig() {
+    return ((bitField0_ & 0x00000004) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Configuration for agentic features of the Chat app.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.gsuiteaddons.v1.AgenticConfig agentic_config = 6 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The agenticConfig.
+   */
+  @java.lang.Override
+  public com.google.cloud.gsuiteaddons.v1.AgenticConfig getAgenticConfig() {
+    return agenticConfig_ == null
+        ? com.google.cloud.gsuiteaddons.v1.AgenticConfig.getDefaultInstance()
+        : agenticConfig_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Configuration for agentic features of the Chat app.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.gsuiteaddons.v1.AgenticConfig agentic_config = 6 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.cloud.gsuiteaddons.v1.AgenticConfigOrBuilder getAgenticConfigOrBuilder() {
+    return agenticConfig_ == null
+        ? com.google.cloud.gsuiteaddons.v1.AgenticConfig.getDefaultInstance()
+        : agenticConfig_;
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -455,6 +514,9 @@ public final class InteractiveFeatureConfig extends com.google.protobuf.Generate
       com.google.protobuf.GeneratedMessage.writeString(
           output, 5, allowlistedTestingPrincipals_.getRaw(i));
     }
+    if (((bitField0_ & 0x00000004) != 0)) {
+      output.writeMessage(6, getAgenticConfig());
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -484,6 +546,9 @@ public final class InteractiveFeatureConfig extends com.google.protobuf.Generate
       size += dataSize;
       size += 1 * getAllowlistedTestingPrincipalsList().size();
     }
+    if (((bitField0_ & 0x00000004) != 0)) {
+      size += com.google.protobuf.CodedOutputStream.computeMessageSize(6, getAgenticConfig());
+    }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
     return size;
@@ -512,6 +577,10 @@ public final class InteractiveFeatureConfig extends com.google.protobuf.Generate
     if (!getUrlPatternsList().equals(other.getUrlPatternsList())) return false;
     if (!getAllowlistedTestingPrincipalsList().equals(other.getAllowlistedTestingPrincipalsList()))
       return false;
+    if (hasAgenticConfig() != other.hasAgenticConfig()) return false;
+    if (hasAgenticConfig()) {
+      if (!getAgenticConfig().equals(other.getAgenticConfig())) return false;
+    }
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -542,6 +611,10 @@ public final class InteractiveFeatureConfig extends com.google.protobuf.Generate
     if (getAllowlistedTestingPrincipalsCount() > 0) {
       hash = (37 * hash) + ALLOWLISTED_TESTING_PRINCIPALS_FIELD_NUMBER;
       hash = (53 * hash) + getAllowlistedTestingPrincipalsList().hashCode();
+    }
+    if (hasAgenticConfig()) {
+      hash = (37 * hash) + AGENTIC_CONFIG_FIELD_NUMBER;
+      hash = (53 * hash) + getAgenticConfig().hashCode();
     }
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
@@ -690,6 +763,7 @@ public final class InteractiveFeatureConfig extends com.google.protobuf.Generate
         internalGetConnectionConfigFieldBuilder();
         internalGetAppCommandsFieldBuilder();
         internalGetUrlPatternsFieldBuilder();
+        internalGetAgenticConfigFieldBuilder();
       }
     }
 
@@ -718,6 +792,11 @@ public final class InteractiveFeatureConfig extends com.google.protobuf.Generate
       }
       bitField0_ = (bitField0_ & ~0x00000008);
       allowlistedTestingPrincipals_ = com.google.protobuf.LazyStringArrayList.emptyList();
+      agenticConfig_ = null;
+      if (agenticConfigBuilder_ != null) {
+        agenticConfigBuilder_.dispose();
+        agenticConfigBuilder_ = null;
+      }
       return this;
     }
 
@@ -790,6 +869,11 @@ public final class InteractiveFeatureConfig extends com.google.protobuf.Generate
       if (((from_bitField0_ & 0x00000010) != 0)) {
         allowlistedTestingPrincipals_.makeImmutable();
         result.allowlistedTestingPrincipals_ = allowlistedTestingPrincipals_;
+      }
+      if (((from_bitField0_ & 0x00000020) != 0)) {
+        result.agenticConfig_ =
+            agenticConfigBuilder_ == null ? agenticConfig_ : agenticConfigBuilder_.build();
+        to_bitField0_ |= 0x00000004;
       }
       result.bitField0_ |= to_bitField0_;
     }
@@ -877,6 +961,9 @@ public final class InteractiveFeatureConfig extends com.google.protobuf.Generate
         }
         onChanged();
       }
+      if (other.hasAgenticConfig()) {
+        mergeAgenticConfig(other.getAgenticConfig());
+      }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
       return this;
@@ -949,6 +1036,13 @@ public final class InteractiveFeatureConfig extends com.google.protobuf.Generate
                 allowlistedTestingPrincipals_.add(s);
                 break;
               } // case 42
+            case 50:
+              {
+                input.readMessage(
+                    internalGetAgenticConfigFieldBuilder().getBuilder(), extensionRegistry);
+                bitField0_ |= 0x00000020;
+                break;
+              } // case 50
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -2280,6 +2374,220 @@ public final class InteractiveFeatureConfig extends com.google.protobuf.Generate
       bitField0_ |= 0x00000010;
       onChanged();
       return this;
+    }
+
+    private com.google.cloud.gsuiteaddons.v1.AgenticConfig agenticConfig_;
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.cloud.gsuiteaddons.v1.AgenticConfig,
+            com.google.cloud.gsuiteaddons.v1.AgenticConfig.Builder,
+            com.google.cloud.gsuiteaddons.v1.AgenticConfigOrBuilder>
+        agenticConfigBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Configuration for agentic features of the Chat app.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.gsuiteaddons.v1.AgenticConfig agentic_config = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return Whether the agenticConfig field is set.
+     */
+    public boolean hasAgenticConfig() {
+      return ((bitField0_ & 0x00000020) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Configuration for agentic features of the Chat app.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.gsuiteaddons.v1.AgenticConfig agentic_config = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The agenticConfig.
+     */
+    public com.google.cloud.gsuiteaddons.v1.AgenticConfig getAgenticConfig() {
+      if (agenticConfigBuilder_ == null) {
+        return agenticConfig_ == null
+            ? com.google.cloud.gsuiteaddons.v1.AgenticConfig.getDefaultInstance()
+            : agenticConfig_;
+      } else {
+        return agenticConfigBuilder_.getMessage();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Configuration for agentic features of the Chat app.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.gsuiteaddons.v1.AgenticConfig agentic_config = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setAgenticConfig(com.google.cloud.gsuiteaddons.v1.AgenticConfig value) {
+      if (agenticConfigBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        agenticConfig_ = value;
+      } else {
+        agenticConfigBuilder_.setMessage(value);
+      }
+      bitField0_ |= 0x00000020;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Configuration for agentic features of the Chat app.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.gsuiteaddons.v1.AgenticConfig agentic_config = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setAgenticConfig(
+        com.google.cloud.gsuiteaddons.v1.AgenticConfig.Builder builderForValue) {
+      if (agenticConfigBuilder_ == null) {
+        agenticConfig_ = builderForValue.build();
+      } else {
+        agenticConfigBuilder_.setMessage(builderForValue.build());
+      }
+      bitField0_ |= 0x00000020;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Configuration for agentic features of the Chat app.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.gsuiteaddons.v1.AgenticConfig agentic_config = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder mergeAgenticConfig(com.google.cloud.gsuiteaddons.v1.AgenticConfig value) {
+      if (agenticConfigBuilder_ == null) {
+        if (((bitField0_ & 0x00000020) != 0)
+            && agenticConfig_ != null
+            && agenticConfig_
+                != com.google.cloud.gsuiteaddons.v1.AgenticConfig.getDefaultInstance()) {
+          getAgenticConfigBuilder().mergeFrom(value);
+        } else {
+          agenticConfig_ = value;
+        }
+      } else {
+        agenticConfigBuilder_.mergeFrom(value);
+      }
+      if (agenticConfig_ != null) {
+        bitField0_ |= 0x00000020;
+        onChanged();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Configuration for agentic features of the Chat app.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.gsuiteaddons.v1.AgenticConfig agentic_config = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder clearAgenticConfig() {
+      bitField0_ = (bitField0_ & ~0x00000020);
+      agenticConfig_ = null;
+      if (agenticConfigBuilder_ != null) {
+        agenticConfigBuilder_.dispose();
+        agenticConfigBuilder_ = null;
+      }
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Configuration for agentic features of the Chat app.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.gsuiteaddons.v1.AgenticConfig agentic_config = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloud.gsuiteaddons.v1.AgenticConfig.Builder getAgenticConfigBuilder() {
+      bitField0_ |= 0x00000020;
+      onChanged();
+      return internalGetAgenticConfigFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Configuration for agentic features of the Chat app.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.gsuiteaddons.v1.AgenticConfig agentic_config = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloud.gsuiteaddons.v1.AgenticConfigOrBuilder getAgenticConfigOrBuilder() {
+      if (agenticConfigBuilder_ != null) {
+        return agenticConfigBuilder_.getMessageOrBuilder();
+      } else {
+        return agenticConfig_ == null
+            ? com.google.cloud.gsuiteaddons.v1.AgenticConfig.getDefaultInstance()
+            : agenticConfig_;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Configuration for agentic features of the Chat app.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.gsuiteaddons.v1.AgenticConfig agentic_config = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.cloud.gsuiteaddons.v1.AgenticConfig,
+            com.google.cloud.gsuiteaddons.v1.AgenticConfig.Builder,
+            com.google.cloud.gsuiteaddons.v1.AgenticConfigOrBuilder>
+        internalGetAgenticConfigFieldBuilder() {
+      if (agenticConfigBuilder_ == null) {
+        agenticConfigBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.cloud.gsuiteaddons.v1.AgenticConfig,
+                com.google.cloud.gsuiteaddons.v1.AgenticConfig.Builder,
+                com.google.cloud.gsuiteaddons.v1.AgenticConfigOrBuilder>(
+                getAgenticConfig(), getParentForChildren(), isClean());
+        agenticConfig_ = null;
+      }
+      return agenticConfigBuilder_;
     }
 
     // @@protoc_insertion_point(builder_scope:google.cloud.gsuiteaddons.v1.InteractiveFeatureConfig)

@@ -24,6 +24,10 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
  * The service facilitates the management of a merchant's LFP provider settings.
  * This API defines the following resource model:
  * - [LfpProvider][google.shopping.merchant.accounts.v1.LfpProvider]
+ * For more information, see [Manage Local Feeds Partnership (LFP)
+ * providers](https://developers.google.com/merchant/api/guides/accounts/manage-lfp-providers)
+ * and [Manage local feeds
+ * partnership](https://developers.google.com/merchant/api/guides/local-feeds-partnership/overview).
  * </pre>
  */
 @io.grpc.stub.annotations.GrpcGenerated
@@ -191,6 +195,10 @@ public final class LfpProvidersServiceGrpc {
    * The service facilitates the management of a merchant's LFP provider settings.
    * This API defines the following resource model:
    * - [LfpProvider][google.shopping.merchant.accounts.v1.LfpProvider]
+   * For more information, see [Manage Local Feeds Partnership (LFP)
+   * providers](https://developers.google.com/merchant/api/guides/accounts/manage-lfp-providers)
+   * and [Manage local feeds
+   * partnership](https://developers.google.com/merchant/api/guides/local-feeds-partnership/overview).
    * </pre>
    */
   public interface AsyncService {
@@ -235,6 +243,10 @@ public final class LfpProvidersServiceGrpc {
    * The service facilitates the management of a merchant's LFP provider settings.
    * This API defines the following resource model:
    * - [LfpProvider][google.shopping.merchant.accounts.v1.LfpProvider]
+   * For more information, see [Manage Local Feeds Partnership (LFP)
+   * providers](https://developers.google.com/merchant/api/guides/accounts/manage-lfp-providers)
+   * and [Manage local feeds
+   * partnership](https://developers.google.com/merchant/api/guides/local-feeds-partnership/overview).
    * </pre>
    */
   public abstract static class LfpProvidersServiceImplBase
@@ -253,6 +265,10 @@ public final class LfpProvidersServiceGrpc {
    * The service facilitates the management of a merchant's LFP provider settings.
    * This API defines the following resource model:
    * - [LfpProvider][google.shopping.merchant.accounts.v1.LfpProvider]
+   * For more information, see [Manage Local Feeds Partnership (LFP)
+   * providers](https://developers.google.com/merchant/api/guides/accounts/manage-lfp-providers)
+   * and [Manage local feeds
+   * partnership](https://developers.google.com/merchant/api/guides/local-feeds-partnership/overview).
    * </pre>
    */
   public static final class LfpProvidersServiceStub
@@ -311,6 +327,10 @@ public final class LfpProvidersServiceGrpc {
    * The service facilitates the management of a merchant's LFP provider settings.
    * This API defines the following resource model:
    * - [LfpProvider][google.shopping.merchant.accounts.v1.LfpProvider]
+   * For more information, see [Manage Local Feeds Partnership (LFP)
+   * providers](https://developers.google.com/merchant/api/guides/accounts/manage-lfp-providers)
+   * and [Manage local feeds
+   * partnership](https://developers.google.com/merchant/api/guides/local-feeds-partnership/overview).
    * </pre>
    */
   public static final class LfpProvidersServiceBlockingV2Stub
@@ -362,6 +382,10 @@ public final class LfpProvidersServiceGrpc {
    * The service facilitates the management of a merchant's LFP provider settings.
    * This API defines the following resource model:
    * - [LfpProvider][google.shopping.merchant.accounts.v1.LfpProvider]
+   * For more information, see [Manage Local Feeds Partnership (LFP)
+   * providers](https://developers.google.com/merchant/api/guides/accounts/manage-lfp-providers)
+   * and [Manage local feeds
+   * partnership](https://developers.google.com/merchant/api/guides/local-feeds-partnership/overview).
    * </pre>
    */
   public static final class LfpProvidersServiceBlockingStub
@@ -411,6 +435,10 @@ public final class LfpProvidersServiceGrpc {
    * The service facilitates the management of a merchant's LFP provider settings.
    * This API defines the following resource model:
    * - [LfpProvider][google.shopping.merchant.accounts.v1.LfpProvider]
+   * For more information, see [Manage Local Feeds Partnership (LFP)
+   * providers](https://developers.google.com/merchant/api/guides/accounts/manage-lfp-providers)
+   * and [Manage local feeds
+   * partnership](https://developers.google.com/merchant/api/guides/local-feeds-partnership/overview).
    * </pre>
    */
   public static final class LfpProvidersServiceFutureStub

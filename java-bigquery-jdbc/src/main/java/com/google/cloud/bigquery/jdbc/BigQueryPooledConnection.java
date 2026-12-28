@@ -319,6 +319,17 @@ class BigQueryPooledConnection implements PooledConnection {
     }
   }
 
+  /**
+   * Registers a {@link ConnectionEventListener} on this pooled connection.
+   *
+   * <p><strong>Pool detachment:</strong> Registering any external listener (even a passive metrics
+   * or audit observer) permanently detaches this {@code BigQueryPooledConnection} from {@link
+   * PooledConnectionDataSource}'s built-in pool and removes it from the internal {@link
+   * PooledConnectionListener}. Detachment is irreversible&mdash;calling {@link
+   * #removeConnectionEventListener(ConnectionEventListener)} does not re-attach the connection to
+   * the built-in pool&mdash;so the external pool manager or caller must explicitly manage and
+   * {@link #close()} this {@link PooledConnection}.
+   */
   @Override
   public void addConnectionEventListener(ConnectionEventListener listener) {
     if (listener == null) {
@@ -358,6 +369,12 @@ class BigQueryPooledConnection implements PooledConnection {
     }
   }
 
+  /**
+   * Unregisters a previously added {@link ConnectionEventListener}.
+   *
+   * <p>Removing an external listener does not re-attach a detached connection to {@link
+   * PooledConnectionDataSource}'s built-in pool.
+   */
   @Override
   public void removeConnectionEventListener(ConnectionEventListener listener) {
     if (listener == null) {

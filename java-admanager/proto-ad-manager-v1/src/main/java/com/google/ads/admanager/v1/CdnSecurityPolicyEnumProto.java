@@ -55,15 +55,15 @@ public final class CdnSecurityPolicyEnumProto extends com.google.protobuf.Genera
     java.lang.String[] descriptorData = {
       "\n6google/ads/admanager/v1/cdn_security_p"
           + "olicy_enum.proto\022\027google.ads.admanager.v"
-          + "1\"\205\001\n\031CdnSecurityPolicyTypeEnum\"h\n\025CdnSe"
+          + "1\"\211\001\n\031CdnSecurityPolicyTypeEnum\"l\n\025CdnSe"
           + "curityPolicyType\022(\n$CDN_SECURITY_POLICY_"
-          + "TYPE_UNSPECIFIED\020\000\022\n\n\006AKAMAI\020\001\022\017\n\013CLOUD_"
-          + "MEDIA\020\002\022\010\n\004NONE\020\003B\316\001\n\033com.google.ads.adm"
-          + "anager.v1B\032CdnSecurityPolicyEnumProtoP\001Z"
-          + "@google.golang.org/genproto/googleapis/a"
-          + "ds/admanager/v1;admanager\252\002\027Google.Ads.A"
-          + "dManager.V1\312\002\027Google\\Ads\\AdManager\\V1\352\002\032"
-          + "Google::Ads::AdManager::V1b\006proto3"
+          + "TYPE_UNSPECIFIED\020\000\022\n\n\006AKAMAI\020\001\022\023\n\013CLOUD_"
+          + "MEDIA\020\002\032\002\010\001\022\010\n\004NONE\020\003B\316\001\n\033com.google.ads"
+          + ".admanager.v1B\032CdnSecurityPolicyEnumProt"
+          + "oP\001Z@google.golang.org/genproto/googleap"
+          + "is/ads/admanager/v1;admanager\252\002\027Google.A"
+          + "ds.AdManager.V1\312\002\027Google\\Ads\\AdManager\\V"
+          + "1\352\002\032Google::Ads::AdManager::V1b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(

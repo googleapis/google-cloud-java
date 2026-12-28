@@ -258,7 +258,14 @@ public class MarketingDataInsightsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves marketing data insights for a given user list.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code retrieveInsights(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingDataInsightsServiceSettings}.
+   *
+   * <p>Retrieves marketing data insights for a given user list.
    *
    * <p>This feature is only available to data partners.
    *

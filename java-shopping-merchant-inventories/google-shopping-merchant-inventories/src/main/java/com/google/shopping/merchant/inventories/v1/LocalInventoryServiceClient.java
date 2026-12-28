@@ -442,7 +442,14 @@ public class LocalInventoryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the `LocalInventory` resources for the given product in your merchant account. The
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocalInventories(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LocalInventoryServiceSettings}.
+   *
+   * <p>Lists the `LocalInventory` resources for the given product in your merchant account. The
    * response might contain fewer items than specified by `pageSize`. If `pageToken` was returned in
    * previous request, it can be used to obtain additional results.
    *
@@ -524,7 +531,14 @@ public class LocalInventoryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Inserts a `LocalInventory` resource to a product in your merchant account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code insertLocalInventory(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LocalInventoryServiceSettings}.
+   *
+   * <p>Inserts a `LocalInventory` resource to a product in your merchant account.
    *
    * <p>Replaces the full `LocalInventory` resource if an entry with the same
    * [`storeCode`][google.shopping.merchant.inventories.v1.LocalInventory.store_code] already exists
@@ -706,7 +720,14 @@ public class LocalInventoryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified `LocalInventory` from the given product in your merchant account. It
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteLocalInventory(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LocalInventoryServiceSettings}.
+   *
+   * <p>Deletes the specified `LocalInventory` from the given product in your merchant account. It
    * might take a up to an hour for the `LocalInventory` to be deleted from the specific product.
    * Once you have received a successful delete response, wait for that period before attempting a
    * delete again.

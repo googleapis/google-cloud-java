@@ -745,7 +745,6 @@ function test_build_sh_failure_exit_path {
       "${tmp_repo}/gfile/linux_amd64"
 
     cp "${scriptDir}/build.sh" "${scriptDir}/common.sh" "${scriptDir}/coerce_logs.sh" "${tmp_repo}/.kokoro/"
-    echo "<settings/>" > "${tmp_repo}/settings.xml"
     printf '<project>\n  <modules>\n    <module>mod-a</module>\n  </modules>\n</project>\n' > "${tmp_repo}/pom.xml"
     printf '<project>\n  <artifactId>mod-a</artifactId>\n</project>\n' > "${tmp_repo}/mod-a/pom.xml"
     touch "${tmp_repo}/mod-a/src/test/java/MyIT.java"
@@ -920,6 +919,19 @@ EOF
   ) || exit 1
 }
 
+function test_setup_maven_mirror_noop {
+  (
+    local tmp_home
+    tmp_home=$(mktemp -d)
+    trap 'rm -rf "${tmp_home}"' EXIT
+    HOME="${tmp_home}" setup_maven_mirror >/dev/null
+    if [[ -e "${tmp_home}/.m2/settings.xml" ]]; then
+      echo "setup_maven_mirror should be a no-op and not write settings.xml"
+      exit 1
+    fi
+  ) || exit 1
+}
+
 test_find_all_poms_with_versioned_dependency
 test_update_pom_dependency
 test_parse_pom_version
@@ -936,3 +948,4 @@ test_has_maven_project_filter
 test_build_upstream_deps_list
 test_install_modules_and_upstream_deps
 test_build_sh_failure_exit_path
+test_setup_maven_mirror_noop

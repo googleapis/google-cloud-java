@@ -546,7 +546,14 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a conference record by conference ID.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getConferenceRecord(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConferenceRecordsServiceSettings}.
+   *
+   * <p>Gets a conference record by conference ID.
    *
    * <p>Sample code:
    *
@@ -645,7 +652,14 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the conference records. By default, ordered by start time and in descending order.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listConferenceRecords(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConferenceRecordsServiceSettings}.
+   *
+   * <p>Lists the conference records. By default, ordered by start time and in descending order.
    *
    * <p>Sample code:
    *
@@ -770,7 +784,13 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a participant by participant ID.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getParticipant(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ConferenceRecordsServiceSettings}.
+   *
+   * <p>Gets a participant by participant ID.
    *
    * <p>Sample code:
    *
@@ -946,7 +966,14 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the participants in a conference record. By default, ordered by join time and in
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listParticipants(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConferenceRecordsServiceSettings}.
+   *
+   * <p>Lists the participants in a conference record. By default, ordered by join time and in
    * descending order. This API supports `fields` as standard parameters like every other API.
    * However, when the `fields` request parameter is omitted, this API defaults to
    * `'participants/&#42;, next_page_token'`.
@@ -1085,7 +1112,14 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a participant session by participant session ID.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getParticipantSession(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConferenceRecordsServiceSettings}.
+   *
+   * <p>Gets a participant session by participant session ID.
    *
    * <p>Sample code:
    *
@@ -1268,9 +1302,16 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the participant sessions of a participant in a conference record. By default, ordered by
-   * join time and in descending order. This API supports `fields` as standard parameters like every
-   * other API. However, when the `fields` request parameter is omitted this API defaults to
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listParticipantSessions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConferenceRecordsServiceSettings}.
+   *
+   * <p>Lists the participant sessions of a participant in a conference record. By default, ordered
+   * by join time and in descending order. This API supports `fields` as standard parameters like
+   * every other API. However, when the `fields` request parameter is omitted this API defaults to
    * `'participantsessions/&#42;, next_page_token'`.
    *
    * <p>Sample code:
@@ -1397,7 +1438,13 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a recording by recording ID.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRecording(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ConferenceRecordsServiceSettings}.
+   *
+   * <p>Gets a recording by recording ID.
    *
    * <p>Sample code:
    *
@@ -1559,8 +1606,15 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the recording resources from the conference record. By default, ordered by start time and
-   * in ascending order.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRecordings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConferenceRecordsServiceSettings}.
+   *
+   * <p>Lists the recording resources from the conference record. By default, ordered by start time
+   * and in ascending order.
    *
    * <p>Sample code:
    *
@@ -1685,7 +1739,13 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a transcript by transcript ID.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTranscript(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ConferenceRecordsServiceSettings}.
+   *
+   * <p>Gets a transcript by transcript ID.
    *
    * <p>Sample code:
    *
@@ -1849,8 +1909,15 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the set of transcripts from the conference record. By default, ordered by start time and
-   * in ascending order.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTranscripts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConferenceRecordsServiceSettings}.
+   *
+   * <p>Lists the set of transcripts from the conference record. By default, ordered by start time
+   * and in ascending order.
    *
    * <p>Sample code:
    *
@@ -1997,7 +2064,14 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a `TranscriptEntry` resource by entry ID.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTranscriptEntry(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConferenceRecordsServiceSettings}.
+   *
+   * <p>Gets a `TranscriptEntry` resource by entry ID.
    *
    * <p>Note: The transcript entries returned by the Google Meet API might not match the
    * transcription found in the Google Docs transcript file. This can occur when 1) we have
@@ -2194,8 +2268,15 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the structured transcript entries per transcript. By default, ordered by start time and
-   * in ascending order.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTranscriptEntries(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConferenceRecordsServiceSettings}.
+   *
+   * <p>Lists the structured transcript entries per transcript. By default, ordered by start time
+   * and in ascending order.
    *
    * <p>Note: The transcript entries returned by the Google Meet API might not match the
    * transcription found in the Google Docs transcript file. This can occur when 1) we have
@@ -2327,7 +2408,13 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets smart notes by smart note ID.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSmartNote(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ConferenceRecordsServiceSettings}.
+   *
+   * <p>Gets smart notes by smart note ID.
    *
    * <p>Sample code:
    *
@@ -2489,8 +2576,15 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the set of smart notes from the conference record. By default, ordered by start time and
-   * in ascending order.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSmartNotes(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConferenceRecordsServiceSettings}.
+   *
+   * <p>Lists the set of smart notes from the conference record. By default, ordered by start time
+   * and in ascending order.
    *
    * <p>Sample code:
    *

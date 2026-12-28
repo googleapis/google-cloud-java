@@ -39,25 +39,32 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import com.google.api.core.ApiFuture;
+import com.google.api.core.ApiFutures;
 import com.google.cloud.NoCredentials;
 import com.google.cloud.spanner.MockSpannerServiceImpl.SimulatedExecutionTime;
 import com.google.cloud.spanner.spi.v1.GapicSpannerRpc;
 import com.google.cloud.spanner.spi.v1.SpannerRpc;
+import com.google.protobuf.AbstractMessage;
+import com.google.protobuf.ByteString;
 import com.google.spanner.v1.BeginTransactionRequest;
 import com.google.spanner.v1.ExecuteSqlRequest;
 import com.google.spanner.v1.ReadRequest;
+import com.google.spanner.v1.TransactionSelector;
 import io.grpc.ManagedChannelBuilder;
 import io.grpc.Status;
 import io.opencensus.trace.Tracing;
 import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.api.trace.Span;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
@@ -1336,6 +1343,324 @@ public class AsyncReadOnlyTransactionTest extends AbstractAsyncTransactionTest {
       ApiFuture<Void> closeFuture = transaction.closeAsync();
       closeFuture.get(10, TimeUnit.SECONDS);
       assertTrue(closeFuture.isDone());
+    }
+  }
+
+  private Spanner createWarmedSingleThreadAsyncSpanner(
+      SpannerOptions.CloseableExecutorProvider singleThreadAsyncProvider) {
+    String endpoint = address.getHostString() + ":" + server.getPort();
+    Spanner singleThreadSpanner =
+        SpannerOptions.newBuilder()
+            .setProjectId(TEST_PROJECT)
+            .setChannelConfigurator(ManagedChannelBuilder::usePlaintext)
+            .setHost("http://" + endpoint)
+            .setCredentials(NoCredentials.getInstance())
+            .setAsyncExecutorProvider(singleThreadAsyncProvider)
+            .build()
+            .getService();
+    DatabaseClient customClient =
+        singleThreadSpanner.getDatabaseClient(
+            DatabaseId.of(TEST_PROJECT, TEST_INSTANCE, TEST_DATABASE));
+    try (ResultSet warmupResultSet =
+        customClient.singleUse().executeQuery(READ_ONE_KEY_VALUE_STATEMENT)) {
+      while (warmupResultSet.next()) {}
+    }
+    mockSpanner.clearRequests();
+    return singleThreadSpanner;
+  }
+
+  private static AsyncResultSet.ReadyCallback drainIgnoringSpannerExceptionCallback() {
+    return cursor -> {
+      try {
+        while (true) {
+          switch (cursor.tryNext()) {
+            case OK:
+              break;
+            case NOT_READY:
+              return AsyncResultSet.CallbackResponse.CONTINUE;
+            case DONE:
+              return AsyncResultSet.CallbackResponse.DONE;
+          }
+        }
+      } catch (SpannerException ignoredException) {
+        return AsyncResultSet.CallbackResponse.DONE;
+      }
+    };
+  }
+
+  @Test(timeout = 10_000L)
+  public void inlinedBeginConcurrentAsyncQueriesAndReadsDoNotDeadlockOnSingleThreadAsyncPool()
+      throws Exception {
+    final int queryCount = 8;
+    final int readCount = 8;
+    try (SpannerOptions.CloseableExecutorProvider singleThreadAsyncProvider =
+            SpannerOptions.createAsyncExecutorProvider(1, 60L, TimeUnit.SECONDS);
+        Spanner singleThreadSpanner =
+            createWarmedSingleThreadAsyncSpanner(singleThreadAsyncProvider)) {
+      DatabaseClient customClient =
+          singleThreadSpanner.getDatabaseClient(
+              DatabaseId.of(TEST_PROJECT, TEST_INSTANCE, TEST_DATABASE));
+
+      ReadOnlyTransaction transaction =
+          customClient.readOnlyTransaction(
+              TimestampBound.strong(),
+              Options.beginTransactionOption(Options.BeginTransactionOption.INLINE));
+      mockSpanner.freeze();
+      try {
+        List<ApiFuture<List<String>>> operationFutures = new ArrayList<>(queryCount + readCount);
+        for (int index = 0; index < queryCount; index++) {
+          try (AsyncResultSet resultSet =
+              transaction.executeQueryAsync(READ_ONE_KEY_VALUE_STATEMENT)) {
+            operationFutures.add(resultSet.toListAsync(reader -> reader.getString(0), executor));
+          }
+        }
+        for (int index = 0; index < readCount; index++) {
+          try (AsyncResultSet resultSet =
+              transaction.readAsync(READ_TABLE_NAME, KeySet.all(), READ_COLUMN_NAMES)) {
+            operationFutures.add(resultSet.toListAsync(reader -> reader.getString(0), executor));
+          }
+        }
+
+        ApiFuture<Void> closeFuture = transaction.closeAsync();
+        mockSpanner.waitForRequestsToContain(ExecuteSqlRequest.class, 5000);
+        // All 15 siblings must suspend without blocking the 1-thread async executor, and
+        // closeAsync() must wait while the claimant and suspended siblings have not started.
+        assertTrue(
+            singleThreadAsyncProvider.getExecutor().submit(() -> true).get(5, TimeUnit.SECONDS));
+        assertFalse(closeFuture.isDone());
+        assertEquals(1, mockSpanner.countRequestsOfType(ExecuteSqlRequest.class));
+        assertEquals(0, mockSpanner.countRequestsOfType(ReadRequest.class));
+
+        mockSpanner.unfreeze();
+
+        List<List<String>> allResults =
+            ApiFutures.allAsList(operationFutures).get(10, TimeUnit.SECONDS);
+        assertEquals(queryCount + readCount, allResults.size());
+        for (int index = 0; index < queryCount; index++) {
+          assertEquals(1, allResults.get(index).size());
+        }
+        for (int index = queryCount; index < queryCount + readCount; index++) {
+          assertEquals(3, allResults.get(index).size());
+        }
+        assertNotNull(transaction.getReadTimestamp());
+        closeFuture.get(10, TimeUnit.SECONDS);
+        assertTrue(closeFuture.isDone());
+        assertEquals(0, mockSpanner.countRequestsOfType(BeginTransactionRequest.class));
+        assertEquals(queryCount, mockSpanner.countRequestsOfType(ExecuteSqlRequest.class));
+        assertEquals(readCount, mockSpanner.countRequestsOfType(ReadRequest.class));
+        List<ByteString> startedTransactions = mockSpanner.getTransactionsStarted();
+        assertEquals(1, startedTransactions.size());
+        ByteString startedTransactionId = startedTransactions.get(0);
+        assertFalse(startedTransactionId.isEmpty());
+        int beginRequestCount = 0;
+        int siblingRequestCount = 0;
+        for (AbstractMessage request : mockSpanner.getRequests()) {
+          TransactionSelector selector;
+          if (request instanceof ExecuteSqlRequest) {
+            selector = ((ExecuteSqlRequest) request).getTransaction();
+          } else if (request instanceof ReadRequest) {
+            selector = ((ReadRequest) request).getTransaction();
+          } else {
+            continue;
+          }
+          if (selector.hasBegin()) {
+            beginRequestCount++;
+          } else {
+            assertTrue(selector.hasId());
+            assertEquals(startedTransactionId, selector.getId());
+            siblingRequestCount++;
+          }
+        }
+        assertEquals(1, beginRequestCount);
+        assertEquals(queryCount + readCount - 1, siblingRequestCount);
+      } finally {
+        mockSpanner.unfreeze();
+      }
+    }
+  }
+
+  @Test(timeout = 10_000L)
+  public void inlinedBeginAsyncClaimantFailureFailsSuspendedSiblingAndCompletesCloseAsync()
+      throws Exception {
+    try (SpannerOptions.CloseableExecutorProvider singleThreadAsyncProvider =
+            SpannerOptions.createAsyncExecutorProvider(1, 60L, TimeUnit.SECONDS);
+        Spanner singleThreadSpanner =
+            createWarmedSingleThreadAsyncSpanner(singleThreadAsyncProvider)) {
+      DatabaseClient customClient =
+          singleThreadSpanner.getDatabaseClient(
+              DatabaseId.of(TEST_PROJECT, TEST_INSTANCE, TEST_DATABASE));
+
+      ReadOnlyTransaction transaction =
+          customClient.readOnlyTransaction(
+              TimestampBound.strong(),
+              Options.beginTransactionOption(Options.BeginTransactionOption.INLINE));
+      mockSpanner.freeze();
+      try {
+        ApiFuture<List<String>> claimantFuture;
+        try (AsyncResultSet claimantResultSet =
+            transaction.executeQueryAsync(INVALID_UPDATE_STATEMENT)) {
+          claimantFuture = claimantResultSet.toListAsync(reader -> reader.getString(0), executor);
+        }
+        ApiFuture<List<String>> siblingFuture;
+        try (AsyncResultSet siblingResultSet =
+            transaction.executeQueryAsync(READ_ONE_KEY_VALUE_STATEMENT)) {
+          siblingFuture = siblingResultSet.toListAsync(reader -> reader.getString(0), executor);
+        }
+        ApiFuture<Void> closeFuture = transaction.closeAsync();
+
+        mockSpanner.waitForRequestsToContain(ExecuteSqlRequest.class, 5000);
+        assertTrue(
+            singleThreadAsyncProvider.getExecutor().submit(() -> true).get(5, TimeUnit.SECONDS));
+        assertFalse(closeFuture.isDone());
+        assertFalse(siblingFuture.isDone());
+
+        mockSpanner.unfreeze();
+
+        ExecutionException claimantException =
+            assertThrows(ExecutionException.class, () -> claimantFuture.get(10, TimeUnit.SECONDS));
+        assertEquals(
+            ErrorCode.INVALID_ARGUMENT,
+            ((SpannerException) claimantException.getCause()).getErrorCode());
+
+        ExecutionException siblingException =
+            assertThrows(ExecutionException.class, () -> siblingFuture.get(10, TimeUnit.SECONDS));
+        assertEquals(
+            ErrorCode.INVALID_ARGUMENT,
+            ((SpannerException) siblingException.getCause()).getErrorCode());
+
+        closeFuture.get(10, TimeUnit.SECONDS);
+        assertTrue(closeFuture.isDone());
+        assertEquals(1, mockSpanner.countRequestsOfType(ExecuteSqlRequest.class));
+      } finally {
+        mockSpanner.unfreeze();
+      }
+    }
+  }
+
+  @Test(timeout = 10_000L)
+  public void inlinedBeginAsyncClaimantCancelFailsSuspendedSiblingAndCompletesCloseAsync()
+      throws Exception {
+    try (SpannerOptions.CloseableExecutorProvider singleThreadAsyncProvider =
+            SpannerOptions.createAsyncExecutorProvider(1, 60L, TimeUnit.SECONDS);
+        Spanner singleThreadSpanner =
+            createWarmedSingleThreadAsyncSpanner(singleThreadAsyncProvider)) {
+      DatabaseClient customClient =
+          singleThreadSpanner.getDatabaseClient(
+              DatabaseId.of(TEST_PROJECT, TEST_INSTANCE, TEST_DATABASE));
+
+      ReadOnlyTransaction transaction =
+          customClient.readOnlyTransaction(
+              TimestampBound.strong(),
+              Options.beginTransactionOption(Options.BeginTransactionOption.INLINE));
+      mockSpanner.freeze();
+      try {
+        AsyncResultSet claimantResultSet =
+            transaction.executeQueryAsync(READ_ONE_KEY_VALUE_STATEMENT);
+        ApiFuture<Void> claimantFuture;
+        try (AsyncResultSet ignored = claimantResultSet) {
+          claimantFuture =
+              claimantResultSet.setCallback(executor, drainIgnoringSpannerExceptionCallback());
+        }
+        ApiFuture<List<String>> siblingFuture;
+        try (AsyncResultSet siblingResultSet =
+            transaction.executeQueryAsync(READ_ONE_KEY_VALUE_STATEMENT)) {
+          siblingFuture = siblingResultSet.toListAsync(reader -> reader.getString(0), executor);
+        }
+        ApiFuture<Void> closeFuture = transaction.closeAsync();
+
+        mockSpanner.waitForRequestsToContain(ExecuteSqlRequest.class, 5000);
+        assertTrue(
+            singleThreadAsyncProvider.getExecutor().submit(() -> true).get(5, TimeUnit.SECONDS));
+        assertFalse(closeFuture.isDone());
+        assertFalse(siblingFuture.isDone());
+
+        claimantResultSet.cancel();
+
+        ExecutionException claimantException =
+            assertThrows(ExecutionException.class, () -> claimantFuture.get(5, TimeUnit.SECONDS));
+        assertEquals(
+            ErrorCode.CANCELLED, ((SpannerException) claimantException.getCause()).getErrorCode());
+
+        ExecutionException siblingException =
+            assertThrows(ExecutionException.class, () -> siblingFuture.get(5, TimeUnit.SECONDS));
+        assertEquals(
+            ErrorCode.FAILED_PRECONDITION,
+            ((SpannerException) siblingException.getCause()).getErrorCode());
+
+        closeFuture.get(5, TimeUnit.SECONDS);
+        assertTrue(closeFuture.isDone());
+        assertEquals(1, mockSpanner.countRequestsOfType(ExecuteSqlRequest.class));
+      } finally {
+        mockSpanner.unfreeze();
+      }
+    }
+  }
+
+  @Test(timeout = 10_000L)
+  public void inlinedBeginAsyncSiblingCancelWhileClaimantFrozenAllowsOtherSiblingAndCloseAsync()
+      throws Exception {
+    try (SpannerOptions.CloseableExecutorProvider singleThreadAsyncProvider =
+            SpannerOptions.createAsyncExecutorProvider(1, 60L, TimeUnit.SECONDS);
+        Spanner singleThreadSpanner =
+            createWarmedSingleThreadAsyncSpanner(singleThreadAsyncProvider)) {
+      DatabaseClient customClient =
+          singleThreadSpanner.getDatabaseClient(
+              DatabaseId.of(TEST_PROJECT, TEST_INSTANCE, TEST_DATABASE));
+
+      ReadOnlyTransaction transaction =
+          customClient.readOnlyTransaction(
+              TimestampBound.strong(),
+              Options.beginTransactionOption(Options.BeginTransactionOption.INLINE));
+      mockSpanner.freeze();
+      try {
+        ApiFuture<List<String>> claimantFuture;
+        try (AsyncResultSet claimantResultSet =
+            transaction.executeQueryAsync(READ_ONE_KEY_VALUE_STATEMENT)) {
+          claimantFuture = claimantResultSet.toListAsync(reader -> reader.getString(0), executor);
+        }
+        AsyncResultSet cancelledSibling =
+            transaction.executeQueryAsync(READ_ONE_KEY_VALUE_STATEMENT);
+        ApiFuture<Void> cancelledSiblingFuture;
+        try (AsyncResultSet ignored = cancelledSibling) {
+          cancelledSiblingFuture =
+              cancelledSibling.setCallback(executor, drainIgnoringSpannerExceptionCallback());
+        }
+        ApiFuture<List<String>> remainingSiblingFuture;
+        try (AsyncResultSet remainingSibling =
+            transaction.executeQueryAsync(READ_ONE_KEY_VALUE_STATEMENT)) {
+          remainingSiblingFuture =
+              remainingSibling.toListAsync(reader -> reader.getString(0), executor);
+        }
+        ApiFuture<Void> closeFuture = transaction.closeAsync();
+
+        mockSpanner.waitForRequestsToContain(ExecuteSqlRequest.class, 5000);
+        ScheduledThreadPoolExecutor asyncScheduler =
+            (ScheduledThreadPoolExecutor) singleThreadAsyncProvider.getExecutor();
+        assertTrue(asyncScheduler.submit(() -> true).get(5, TimeUnit.SECONDS));
+        assertEquals(2, asyncScheduler.getQueue().size());
+        assertFalse(closeFuture.isDone());
+
+        cancelledSibling.cancel();
+        ExecutionException cancelException =
+            assertThrows(
+                ExecutionException.class, () -> cancelledSiblingFuture.get(5, TimeUnit.SECONDS));
+        assertEquals(
+            ErrorCode.CANCELLED, ((SpannerException) cancelException.getCause()).getErrorCode());
+        assertEquals(1, asyncScheduler.getQueue().size());
+        assertFalse(closeFuture.isDone());
+
+        mockSpanner.unfreeze();
+
+        assertEquals(1, claimantFuture.get(5, TimeUnit.SECONDS).size());
+        assertEquals(1, remainingSiblingFuture.get(5, TimeUnit.SECONDS).size());
+        assertNotNull(transaction.getReadTimestamp());
+        closeFuture.get(5, TimeUnit.SECONDS);
+        assertTrue(closeFuture.isDone());
+        assertEquals(0, mockSpanner.countRequestsOfType(BeginTransactionRequest.class));
+        assertEquals(2, mockSpanner.countRequestsOfType(ExecuteSqlRequest.class));
+      } finally {
+        mockSpanner.unfreeze();
+      }
     }
   }
 }

@@ -233,4 +233,30 @@ public interface AccountOrBuilder
    * @return The bytes for languageCode.
    */
   com.google.protobuf.ByteString getLanguageCodeBytes();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. URI (typically a URL) of the store's homepage.
+   * </pre>
+   *
+   * <code>string home_page_uri = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+   *
+   * @return The homePageUri.
+   */
+  java.lang.String getHomePageUri();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. URI (typically a URL) of the store's homepage.
+   * </pre>
+   *
+   * <code>string home_page_uri = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+   *
+   * @return The bytes for homePageUri.
+   */
+  com.google.protobuf.ByteString getHomePageUriBytes();
 }

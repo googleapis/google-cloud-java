@@ -334,7 +334,14 @@ public class IssueResolutionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Provide a list of business's account issues with an issue resolution content and available
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code renderAccountIssues(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IssueResolutionServiceSettings}.
+   *
+   * <p>Provide a list of business's account issues with an issue resolution content and available
    * actions. This content and actions are meant to be rendered and shown in third-party
    * applications.
    *
@@ -468,8 +475,15 @@ public class IssueResolutionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Provide a list of issues for business's product with an issue resolution content and available
-   * actions. This content and actions are meant to be rendered and shown in third-party
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code renderProductIssues(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IssueResolutionServiceSettings}.
+   *
+   * <p>Provide a list of issues for business's product with an issue resolution content and
+   * available actions. This content and actions are meant to be rendered and shown in third-party
    * applications.
    *
    * <p>Sample code:
@@ -615,9 +629,15 @@ public class IssueResolutionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Start an action. The action can be requested by a business in third-party application. Before
-   * the business can request the action, the third-party application needs to show them action
-   * specific content and display a user input form.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code triggerAction(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link IssueResolutionServiceSettings}.
+   *
+   * <p>Start an action. The action can be requested by a business in third-party application.
+   * Before the business can request the action, the third-party application needs to show them
+   * action specific content and display a user input form.
    *
    * <p>The action can be successfully started only once all `required` inputs are provided. If any
    * `required` input is missing, or invalid value was provided, the service will return 400 error.

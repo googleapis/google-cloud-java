@@ -390,7 +390,14 @@ public class CloudControlsPartnerMonitoringClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Violations for a workload Callers may also choose to read across multiple Customers or
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listViolations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudControlsPartnerMonitoringSettings}.
+   *
+   * <p>Lists Violations for a workload Callers may also choose to read across multiple Customers or
    * for a single customer as per [AIP-159](https://google.aip.dev/159) by using '-' (the hyphen or
    * dash character) as a wildcard character instead of {customer} &amp; {workload}. Format:
    * `organizations/{organization}/locations/{location}/customers/{customer}/workloads/{workload}`
@@ -533,7 +540,13 @@ public class CloudControlsPartnerMonitoringClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single Violation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getViolation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudControlsPartnerMonitoringSettings}.
+   *
+   * <p>Gets details of a single Violation.
    *
    * <p>Sample code:
    *

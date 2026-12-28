@@ -690,7 +690,13 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Looks up a single organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getOrganization(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Looks up a single organization.
    *
    * <p>Sample code:
    *
@@ -785,7 +791,14 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of organizations that the user has access to.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listOrganizations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Returns a list of organizations that the user has access to.
    *
    * <p>Sample code:
    *
@@ -860,7 +873,14 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of clients managed by the sales partner organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * findSalesPartnerManagedClients(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Returns a list of clients managed by the sales partner organization.
    *
    * <p>User needs to be an OrgAdmin/BillingAdmin on the sales partner organization in order to view
    * the end clients.
@@ -1040,7 +1060,14 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the Google Analytics accounts link to the specified Google Marketing Platform
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAnalyticsAccountLinks(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Lists the Google Analytics accounts link to the specified Google Marketing Platform
    * organization.
    *
    * <p>Sample code:
@@ -1200,7 +1227,15 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates the link between the Analytics account and the Google Marketing Platform organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createAnalyticsAccountLink(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Creates the link between the Analytics account and the Google Marketing Platform
+   * organization.
    *
    * <p>User needs to be an org user, and admin on the Analytics account to create the link. If the
    * account is already linked to an organization, user needs to unlink the account from the current
@@ -1342,7 +1377,14 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the AnalyticsAccountLink, which detaches the Analytics account from the Google
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteAnalyticsAccountLink(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Deletes the AnalyticsAccountLink, which detaches the Analytics account from the Google
    * Marketing Platform organization.
    *
    * <p>User needs to be an org user, and admin on the Analytics account in order to delete the
@@ -1446,7 +1488,14 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the service level for an Analytics property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setPropertyServiceLevel(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Updates the service level for an Analytics property.
    *
    * <p>Sample code:
    *
@@ -1553,7 +1602,15 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the usage and billing data for properties within the organization for the specified month.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code reportPropertyUsage(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Gets the usage and billing data for properties within the organization for the specified
+   * month.
    *
    * <p>Per direct client org, user needs to be OrgAdmin/BillingAdmin on the organization in order
    * to view the billing and usage data.
@@ -1677,7 +1734,13 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Looks up a single user group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getUserGroup(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Looks up a single user group.
    *
    * <p>Sample code:
    *
@@ -1839,7 +1902,14 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of user groups in the specified GMP organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listUserGroups(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Returns a list of user groups in the specified GMP organization.
    *
    * <p>Sample code:
    *
@@ -1975,7 +2045,13 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a user group in the specified GMP organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createUserGroup(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Creates a user group in the specified GMP organization.
    *
    * <p>Sample code:
    *
@@ -2071,7 +2147,13 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a user group in the specified GMP organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateUserGroup(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Updates a user group in the specified GMP organization.
    *
    * <p>Sample code:
    *
@@ -2187,7 +2269,13 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a user group in the specified GMP organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteUserGroup(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Deletes a user group in the specified GMP organization.
    *
    * <p>Sample code:
    *
@@ -2307,7 +2395,14 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Looks up a single user group member.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getUserGroupMember(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Looks up a single user group member.
    *
    * <p>Sample code:
    *
@@ -2476,7 +2571,14 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of members in the specified user group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listUserGroupMembers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Returns a list of members in the specified user group.
    *
    * <p>Sample code:
    *
@@ -2619,7 +2721,14 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Adds a member to the specified GMP user group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createUserGroupMember(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Adds a member to the specified GMP user group.
    *
    * <p>Sample code:
    *
@@ -2717,7 +2826,14 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a member in the specified GMP user group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateUserGroupMember(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Updates a member in the specified GMP user group.
    *
    * <p>Sample code:
    *
@@ -2839,7 +2955,14 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a member in the specified GMP user group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteUserGroupMember(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Deletes a member in the specified GMP user group.
    *
    * <p>Sample code:
    *
@@ -2962,7 +3085,14 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Looks up a single admin access binding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAdminAccessBinding(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Looks up a single admin access binding.
    *
    * <p>Sample code:
    *
@@ -3131,7 +3261,14 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of admin access bindings in the specified GMP organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAdminAccessBindings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Returns a list of admin access bindings in the specified GMP organization.
    *
    * <p>Sample code:
    *
@@ -3278,7 +3415,14 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an admin access binding in the specified GMP organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createAdminAccessBinding(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Creates an admin access binding in the specified GMP organization.
    *
    * <p>Sample code:
    *
@@ -3381,7 +3525,14 @@ public class MarketingplatformAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an admin access binding in the specified GMP organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateAdminAccessBinding(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MarketingplatformAdminServiceSettings}.
+   *
+   * <p>Updates an admin access binding in the specified GMP organization.
    *
    * <p>Sample code:
    *

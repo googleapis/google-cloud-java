@@ -389,7 +389,14 @@ public class SampleQuerySetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a [SampleQuerySet][google.cloud.discoveryengine.v1beta.SampleQuerySet].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSampleQuerySet(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SampleQuerySetServiceSettings}.
+   *
+   * <p>Gets a [SampleQuerySet][google.cloud.discoveryengine.v1beta.SampleQuerySet].
    *
    * <p>Sample code:
    *
@@ -560,7 +567,14 @@ public class SampleQuerySetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a list of [SampleQuerySet][google.cloud.discoveryengine.v1beta.SampleQuerySet]s.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSampleQuerySets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SampleQuerySetServiceSettings}.
+   *
+   * <p>Gets a list of [SampleQuerySet][google.cloud.discoveryengine.v1beta.SampleQuerySet]s.
    *
    * <p>Sample code:
    *
@@ -738,7 +752,14 @@ public class SampleQuerySetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [SampleQuerySet][google.cloud.discoveryengine.v1beta.SampleQuerySet]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createSampleQuerySet(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SampleQuerySetServiceSettings}.
+   *
+   * <p>Creates a [SampleQuerySet][google.cloud.discoveryengine.v1beta.SampleQuerySet]
    *
    * <p>Sample code:
    *
@@ -841,7 +862,14 @@ public class SampleQuerySetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a [SampleQuerySet][google.cloud.discoveryengine.v1beta.SampleQuerySet].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSampleQuerySet(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SampleQuerySetServiceSettings}.
+   *
+   * <p>Updates a [SampleQuerySet][google.cloud.discoveryengine.v1beta.SampleQuerySet].
    *
    * <p>Sample code:
    *
@@ -976,7 +1004,14 @@ public class SampleQuerySetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a [SampleQuerySet][google.cloud.discoveryengine.v1beta.SampleQuerySet].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteSampleQuerySet(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SampleQuerySetServiceSettings}.
+   *
+   * <p>Deletes a [SampleQuerySet][google.cloud.discoveryengine.v1beta.SampleQuerySet].
    *
    * <p>Sample code:
    *

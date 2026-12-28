@@ -267,7 +267,13 @@ public class ServiceControllerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * This method provides admission control for services that are integrated with [Service
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code check(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link ServiceControllerSettings}.
+   *
+   * <p>This method provides admission control for services that are integrated with [Service
    * Infrastructure](https://cloud.google.com/service-infrastructure). It checks whether an
    * operation should be allowed based on the service configuration and relevant policies. It must
    * be called before the operation is executed. For more information, see [Admission
@@ -353,7 +359,13 @@ public class ServiceControllerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * This method provides telemetry reporting for services that are integrated with [Service
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code report(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link ServiceControllerSettings}.
+   *
+   * <p>This method provides telemetry reporting for services that are integrated with [Service
    * Infrastructure](https://cloud.google.com/service-infrastructure). It reports a list of
    * operations that have occurred on a service. It must be called after the operations have been
    * executed. For more information, see [Telemetry

@@ -25,6 +25,9 @@ package com.google.shopping.merchant.accounts.v1;
  *
  * <pre>
  * Collection of information related to the omnichannel settings of a merchant.
+ *
+ * For more information, see [Manage omnichannel
+ * settings](https://developers.google.com/merchant/api/guides/accounts/manage-omnichannel-settings).
  * </pre>
  *
  * Protobuf type {@code google.shopping.merchant.accounts.v1.OmnichannelSetting}
@@ -1072,6 +1075,9 @@ public final class OmnichannelSetting extends com.google.protobuf.GeneratedMessa
    *
    * <pre>
    * Collection of information related to the omnichannel settings of a merchant.
+   *
+   * For more information, see [Manage omnichannel
+   * settings](https://developers.google.com/merchant/api/guides/accounts/manage-omnichannel-settings).
    * </pre>
    *
    * Protobuf type {@code google.shopping.merchant.accounts.v1.OmnichannelSetting}

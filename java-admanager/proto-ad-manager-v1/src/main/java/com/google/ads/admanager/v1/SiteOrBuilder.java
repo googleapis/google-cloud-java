@@ -293,4 +293,83 @@ public interface SiteOrBuilder
    * </code>
    */
   com.google.ads.admanager.v1.DisapprovalReasonOrBuilder getDisapprovalReasonsOrBuilder(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Information about the pending or completed deactivation of the
+   * Site. Only set when a condition that leads to deactivation has been
+   * detected. While deactivation is pending,
+   * [approvalStatus][google.ads.admanager.v1.Site.approval_status] remains
+   * [APPROVED][google.ads.admanager.v1.SiteApprovalStatusEnum.SiteApprovalStatus.APPROVED]
+   * and [status][google.ads.admanager.v1.Site.DeactivationDetails.status] is
+   * [WARNED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.WARNED];
+   * once deactivated,
+   * [approvalStatus][google.ads.admanager.v1.Site.approval_status] becomes
+   * [REQUIRES_REVIEW][google.ads.admanager.v1.SiteApprovalStatusEnum.SiteApprovalStatus.REQUIRES_REVIEW],
+   * [status][google.ads.admanager.v1.Site.DeactivationDetails.status] becomes
+   * [DEACTIVATED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.DEACTIVATED],
+   * and the Site must be resubmitted for approval.
+   * </pre>
+   *
+   * <code>
+   * .google.ads.admanager.v1.Site.DeactivationDetails deactivation_details = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return Whether the deactivationDetails field is set.
+   */
+  boolean hasDeactivationDetails();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Information about the pending or completed deactivation of the
+   * Site. Only set when a condition that leads to deactivation has been
+   * detected. While deactivation is pending,
+   * [approvalStatus][google.ads.admanager.v1.Site.approval_status] remains
+   * [APPROVED][google.ads.admanager.v1.SiteApprovalStatusEnum.SiteApprovalStatus.APPROVED]
+   * and [status][google.ads.admanager.v1.Site.DeactivationDetails.status] is
+   * [WARNED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.WARNED];
+   * once deactivated,
+   * [approvalStatus][google.ads.admanager.v1.Site.approval_status] becomes
+   * [REQUIRES_REVIEW][google.ads.admanager.v1.SiteApprovalStatusEnum.SiteApprovalStatus.REQUIRES_REVIEW],
+   * [status][google.ads.admanager.v1.Site.DeactivationDetails.status] becomes
+   * [DEACTIVATED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.DEACTIVATED],
+   * and the Site must be resubmitted for approval.
+   * </pre>
+   *
+   * <code>
+   * .google.ads.admanager.v1.Site.DeactivationDetails deactivation_details = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The deactivationDetails.
+   */
+  com.google.ads.admanager.v1.Site.DeactivationDetails getDeactivationDetails();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Information about the pending or completed deactivation of the
+   * Site. Only set when a condition that leads to deactivation has been
+   * detected. While deactivation is pending,
+   * [approvalStatus][google.ads.admanager.v1.Site.approval_status] remains
+   * [APPROVED][google.ads.admanager.v1.SiteApprovalStatusEnum.SiteApprovalStatus.APPROVED]
+   * and [status][google.ads.admanager.v1.Site.DeactivationDetails.status] is
+   * [WARNED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.WARNED];
+   * once deactivated,
+   * [approvalStatus][google.ads.admanager.v1.Site.approval_status] becomes
+   * [REQUIRES_REVIEW][google.ads.admanager.v1.SiteApprovalStatusEnum.SiteApprovalStatus.REQUIRES_REVIEW],
+   * [status][google.ads.admanager.v1.Site.DeactivationDetails.status] becomes
+   * [DEACTIVATED][google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus.DEACTIVATED],
+   * and the Site must be resubmitted for approval.
+   * </pre>
+   *
+   * <code>
+   * .google.ads.admanager.v1.Site.DeactivationDetails deactivation_details = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  com.google.ads.admanager.v1.Site.DeactivationDetailsOrBuilder getDeactivationDetailsOrBuilder();
 }

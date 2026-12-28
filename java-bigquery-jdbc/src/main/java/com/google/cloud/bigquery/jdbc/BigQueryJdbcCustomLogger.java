@@ -64,7 +64,7 @@ public class BigQueryJdbcCustomLogger extends Logger {
         || BigQueryJdbcRootLogger.hasExternalHandler()) {
       return true;
     }
-    if (context != null && context.hasExplicitLevel()) {
+    if (context != null && context.filtersByLevel()) {
       return context.isLoggable(level);
     }
     return true;

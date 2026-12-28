@@ -58,6 +58,7 @@ public final class Slate extends com.google.protobuf.GeneratedMessage
     displayName_ = "";
     status_ = 0;
     transcodeStatus_ = 0;
+    hevcTranscodeStatus_ = 0;
     videoSourceUrl_ = "";
   }
 
@@ -334,6 +335,69 @@ public final class Slate extends com.google.protobuf.GeneratedMessage
         : result;
   }
 
+  public static final int HEVC_TRANSCODE_STATUS_FIELD_NUMBER = 13;
+  private int hevcTranscodeStatus_ = 0;
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Server side HEVC transcoding status of the current slate.
+   * </pre>
+   *
+   * <code>
+   * optional .google.ads.admanager.v1.VideoTranscodeStatusEnum.VideoTranscodeStatus hevc_transcode_status = 13 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return Whether the hevcTranscodeStatus field is set.
+   */
+  @java.lang.Override
+  public boolean hasHevcTranscodeStatus() {
+    return ((bitField0_ & 0x00000008) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Server side HEVC transcoding status of the current slate.
+   * </pre>
+   *
+   * <code>
+   * optional .google.ads.admanager.v1.VideoTranscodeStatusEnum.VideoTranscodeStatus hevc_transcode_status = 13 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The enum numeric value on the wire for hevcTranscodeStatus.
+   */
+  @java.lang.Override
+  public int getHevcTranscodeStatusValue() {
+    return hevcTranscodeStatus_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Server side HEVC transcoding status of the current slate.
+   * </pre>
+   *
+   * <code>
+   * optional .google.ads.admanager.v1.VideoTranscodeStatusEnum.VideoTranscodeStatus hevc_transcode_status = 13 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The hevcTranscodeStatus.
+   */
+  @java.lang.Override
+  public com.google.ads.admanager.v1.VideoTranscodeStatusEnum.VideoTranscodeStatus
+      getHevcTranscodeStatus() {
+    com.google.ads.admanager.v1.VideoTranscodeStatusEnum.VideoTranscodeStatus result =
+        com.google.ads.admanager.v1.VideoTranscodeStatusEnum.VideoTranscodeStatus.forNumber(
+            hevcTranscodeStatus_);
+    return result == null
+        ? com.google.ads.admanager.v1.VideoTranscodeStatusEnum.VideoTranscodeStatus.UNRECOGNIZED
+        : result;
+  }
+
   public static final int VIDEO_SOURCE_URL_FIELD_NUMBER = 5;
 
   @SuppressWarnings("serial")
@@ -353,7 +417,7 @@ public final class Slate extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasVideoSourceUrl() {
-    return ((bitField0_ & 0x00000008) != 0);
+    return ((bitField0_ & 0x00000010) != 0);
   }
 
   /**
@@ -423,7 +487,7 @@ public final class Slate extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasUpdateTime() {
-    return ((bitField0_ & 0x00000010) != 0);
+    return ((bitField0_ & 0x00000020) != 0);
   }
 
   /**
@@ -484,11 +548,14 @@ public final class Slate extends com.google.protobuf.GeneratedMessage
     if (((bitField0_ & 0x00000004) != 0)) {
       output.writeEnum(4, transcodeStatus_);
     }
-    if (((bitField0_ & 0x00000008) != 0)) {
+    if (((bitField0_ & 0x00000010) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 5, videoSourceUrl_);
     }
-    if (((bitField0_ & 0x00000010) != 0)) {
+    if (((bitField0_ & 0x00000020) != 0)) {
       output.writeMessage(6, getUpdateTime());
+    }
+    if (((bitField0_ & 0x00000008) != 0)) {
+      output.writeEnum(13, hevcTranscodeStatus_);
     }
     getUnknownFields().writeTo(output);
   }
@@ -511,11 +578,14 @@ public final class Slate extends com.google.protobuf.GeneratedMessage
     if (((bitField0_ & 0x00000004) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeEnumSize(4, transcodeStatus_);
     }
-    if (((bitField0_ & 0x00000008) != 0)) {
+    if (((bitField0_ & 0x00000010) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(5, videoSourceUrl_);
     }
-    if (((bitField0_ & 0x00000010) != 0)) {
+    if (((bitField0_ & 0x00000020) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(6, getUpdateTime());
+    }
+    if (((bitField0_ & 0x00000008) != 0)) {
+      size += com.google.protobuf.CodedOutputStream.computeEnumSize(13, hevcTranscodeStatus_);
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -544,6 +614,10 @@ public final class Slate extends com.google.protobuf.GeneratedMessage
     if (hasTranscodeStatus() != other.hasTranscodeStatus()) return false;
     if (hasTranscodeStatus()) {
       if (transcodeStatus_ != other.transcodeStatus_) return false;
+    }
+    if (hasHevcTranscodeStatus() != other.hasHevcTranscodeStatus()) return false;
+    if (hasHevcTranscodeStatus()) {
+      if (hevcTranscodeStatus_ != other.hevcTranscodeStatus_) return false;
     }
     if (hasVideoSourceUrl() != other.hasVideoSourceUrl()) return false;
     if (hasVideoSourceUrl()) {
@@ -577,6 +651,10 @@ public final class Slate extends com.google.protobuf.GeneratedMessage
     if (hasTranscodeStatus()) {
       hash = (37 * hash) + TRANSCODE_STATUS_FIELD_NUMBER;
       hash = (53 * hash) + transcodeStatus_;
+    }
+    if (hasHevcTranscodeStatus()) {
+      hash = (37 * hash) + HEVC_TRANSCODE_STATUS_FIELD_NUMBER;
+      hash = (53 * hash) + hevcTranscodeStatus_;
     }
     if (hasVideoSourceUrl()) {
       hash = (37 * hash) + VIDEO_SOURCE_URL_FIELD_NUMBER;
@@ -740,6 +818,7 @@ public final class Slate extends com.google.protobuf.GeneratedMessage
       displayName_ = "";
       status_ = 0;
       transcodeStatus_ = 0;
+      hevcTranscodeStatus_ = 0;
       videoSourceUrl_ = "";
       updateTime_ = null;
       if (updateTimeBuilder_ != null) {
@@ -798,12 +877,16 @@ public final class Slate extends com.google.protobuf.GeneratedMessage
         to_bitField0_ |= 0x00000004;
       }
       if (((from_bitField0_ & 0x00000010) != 0)) {
-        result.videoSourceUrl_ = videoSourceUrl_;
+        result.hevcTranscodeStatus_ = hevcTranscodeStatus_;
         to_bitField0_ |= 0x00000008;
       }
       if (((from_bitField0_ & 0x00000020) != 0)) {
-        result.updateTime_ = updateTimeBuilder_ == null ? updateTime_ : updateTimeBuilder_.build();
+        result.videoSourceUrl_ = videoSourceUrl_;
         to_bitField0_ |= 0x00000010;
+      }
+      if (((from_bitField0_ & 0x00000040) != 0)) {
+        result.updateTime_ = updateTimeBuilder_ == null ? updateTime_ : updateTimeBuilder_.build();
+        to_bitField0_ |= 0x00000020;
       }
       result.bitField0_ |= to_bitField0_;
     }
@@ -836,9 +919,12 @@ public final class Slate extends com.google.protobuf.GeneratedMessage
       if (other.hasTranscodeStatus()) {
         setTranscodeStatusValue(other.getTranscodeStatusValue());
       }
+      if (other.hasHevcTranscodeStatus()) {
+        setHevcTranscodeStatusValue(other.getHevcTranscodeStatusValue());
+      }
       if (other.hasVideoSourceUrl()) {
         videoSourceUrl_ = other.videoSourceUrl_;
-        bitField0_ |= 0x00000010;
+        bitField0_ |= 0x00000020;
         onChanged();
       }
       if (other.hasUpdateTime()) {
@@ -897,16 +983,22 @@ public final class Slate extends com.google.protobuf.GeneratedMessage
             case 42:
               {
                 videoSourceUrl_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000010;
+                bitField0_ |= 0x00000020;
                 break;
               } // case 42
             case 50:
               {
                 input.readMessage(
                     internalGetUpdateTimeFieldBuilder().getBuilder(), extensionRegistry);
-                bitField0_ |= 0x00000020;
+                bitField0_ |= 0x00000040;
                 break;
               } // case 50
+            case 104:
+              {
+                hevcTranscodeStatus_ = input.readEnum();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 104
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -1439,6 +1531,134 @@ public final class Slate extends com.google.protobuf.GeneratedMessage
       return this;
     }
 
+    private int hevcTranscodeStatus_ = 0;
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Server side HEVC transcoding status of the current slate.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.VideoTranscodeStatusEnum.VideoTranscodeStatus hevc_transcode_status = 13 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return Whether the hevcTranscodeStatus field is set.
+     */
+    @java.lang.Override
+    public boolean hasHevcTranscodeStatus() {
+      return ((bitField0_ & 0x00000010) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Server side HEVC transcoding status of the current slate.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.VideoTranscodeStatusEnum.VideoTranscodeStatus hevc_transcode_status = 13 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return The enum numeric value on the wire for hevcTranscodeStatus.
+     */
+    @java.lang.Override
+    public int getHevcTranscodeStatusValue() {
+      return hevcTranscodeStatus_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Server side HEVC transcoding status of the current slate.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.VideoTranscodeStatusEnum.VideoTranscodeStatus hevc_transcode_status = 13 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @param value The enum numeric value on the wire for hevcTranscodeStatus to set.
+     * @return This builder for chaining.
+     */
+    public Builder setHevcTranscodeStatusValue(int value) {
+      hevcTranscodeStatus_ = value;
+      bitField0_ |= 0x00000010;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Server side HEVC transcoding status of the current slate.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.VideoTranscodeStatusEnum.VideoTranscodeStatus hevc_transcode_status = 13 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return The hevcTranscodeStatus.
+     */
+    @java.lang.Override
+    public com.google.ads.admanager.v1.VideoTranscodeStatusEnum.VideoTranscodeStatus
+        getHevcTranscodeStatus() {
+      com.google.ads.admanager.v1.VideoTranscodeStatusEnum.VideoTranscodeStatus result =
+          com.google.ads.admanager.v1.VideoTranscodeStatusEnum.VideoTranscodeStatus.forNumber(
+              hevcTranscodeStatus_);
+      return result == null
+          ? com.google.ads.admanager.v1.VideoTranscodeStatusEnum.VideoTranscodeStatus.UNRECOGNIZED
+          : result;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Server side HEVC transcoding status of the current slate.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.VideoTranscodeStatusEnum.VideoTranscodeStatus hevc_transcode_status = 13 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @param value The hevcTranscodeStatus to set.
+     * @return This builder for chaining.
+     */
+    public Builder setHevcTranscodeStatus(
+        com.google.ads.admanager.v1.VideoTranscodeStatusEnum.VideoTranscodeStatus value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      bitField0_ |= 0x00000010;
+      hevcTranscodeStatus_ = value.getNumber();
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Server side HEVC transcoding status of the current slate.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.VideoTranscodeStatusEnum.VideoTranscodeStatus hevc_transcode_status = 13 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearHevcTranscodeStatus() {
+      bitField0_ = (bitField0_ & ~0x00000010);
+      hevcTranscodeStatus_ = 0;
+      onChanged();
+      return this;
+    }
+
     private java.lang.Object videoSourceUrl_ = "";
 
     /**
@@ -1454,7 +1674,7 @@ public final class Slate extends com.google.protobuf.GeneratedMessage
      * @return Whether the videoSourceUrl field is set.
      */
     public boolean hasVideoSourceUrl() {
-      return ((bitField0_ & 0x00000010) != 0);
+      return ((bitField0_ & 0x00000020) != 0);
     }
 
     /**
@@ -1523,7 +1743,7 @@ public final class Slate extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       videoSourceUrl_ = value;
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000020;
       onChanged();
       return this;
     }
@@ -1542,7 +1762,7 @@ public final class Slate extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearVideoSourceUrl() {
       videoSourceUrl_ = getDefaultInstance().getVideoSourceUrl();
-      bitField0_ = (bitField0_ & ~0x00000010);
+      bitField0_ = (bitField0_ & ~0x00000020);
       onChanged();
       return this;
     }
@@ -1566,7 +1786,7 @@ public final class Slate extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       videoSourceUrl_ = value;
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000020;
       onChanged();
       return this;
     }
@@ -1592,7 +1812,7 @@ public final class Slate extends com.google.protobuf.GeneratedMessage
      * @return Whether the updateTime field is set.
      */
     public boolean hasUpdateTime() {
-      return ((bitField0_ & 0x00000020) != 0);
+      return ((bitField0_ & 0x00000040) != 0);
     }
 
     /**
@@ -1638,7 +1858,7 @@ public final class Slate extends com.google.protobuf.GeneratedMessage
       } else {
         updateTimeBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000040;
       onChanged();
       return this;
     }
@@ -1660,7 +1880,7 @@ public final class Slate extends com.google.protobuf.GeneratedMessage
       } else {
         updateTimeBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000040;
       onChanged();
       return this;
     }
@@ -1678,7 +1898,7 @@ public final class Slate extends com.google.protobuf.GeneratedMessage
      */
     public Builder mergeUpdateTime(com.google.protobuf.Timestamp value) {
       if (updateTimeBuilder_ == null) {
-        if (((bitField0_ & 0x00000020) != 0)
+        if (((bitField0_ & 0x00000040) != 0)
             && updateTime_ != null
             && updateTime_ != com.google.protobuf.Timestamp.getDefaultInstance()) {
           getUpdateTimeBuilder().mergeFrom(value);
@@ -1689,7 +1909,7 @@ public final class Slate extends com.google.protobuf.GeneratedMessage
         updateTimeBuilder_.mergeFrom(value);
       }
       if (updateTime_ != null) {
-        bitField0_ |= 0x00000020;
+        bitField0_ |= 0x00000040;
         onChanged();
       }
       return this;
@@ -1707,7 +1927,7 @@ public final class Slate extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public Builder clearUpdateTime() {
-      bitField0_ = (bitField0_ & ~0x00000020);
+      bitField0_ = (bitField0_ & ~0x00000040);
       updateTime_ = null;
       if (updateTimeBuilder_ != null) {
         updateTimeBuilder_.dispose();
@@ -1729,7 +1949,7 @@ public final class Slate extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public com.google.protobuf.Timestamp.Builder getUpdateTimeBuilder() {
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000040;
       onChanged();
       return internalGetUpdateTimeFieldBuilder().getBuilder();
     }

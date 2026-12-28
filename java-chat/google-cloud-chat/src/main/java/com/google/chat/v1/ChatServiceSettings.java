@@ -26,6 +26,7 @@ import static com.google.chat.v1.ChatServiceClient.ListSectionItemsPagedResponse
 import static com.google.chat.v1.ChatServiceClient.ListSectionsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListSpaceEventsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListSpacesPagedResponse;
+import static com.google.chat.v1.ChatServiceClient.ListThreadsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.SearchMessagesPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.SearchSpacesPagedResponse;
 
@@ -144,6 +145,35 @@ public class ChatServiceSettings extends ClientSettings<ChatServiceSettings> {
           SearchMessagesRequest, SearchMessagesResponse, SearchMessagesPagedResponse>
       searchMessagesSettings() {
     return ((ChatServiceStubSettings) getStubSettings()).searchMessagesSettings();
+  }
+
+  /** Returns the object with the settings used for calls to createStreamMessage. */
+  public UnaryCallSettings<CreateStreamMessageRequest, StreamMessage>
+      createStreamMessageSettings() {
+    return ((ChatServiceStubSettings) getStubSettings()).createStreamMessageSettings();
+  }
+
+  /** Returns the object with the settings used for calls to appendStreamMessageContent. */
+  public UnaryCallSettings<AppendStreamMessageContentRequest, StreamMessage>
+      appendStreamMessageContentSettings() {
+    return ((ChatServiceStubSettings) getStubSettings()).appendStreamMessageContentSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateStreamMessage. */
+  public UnaryCallSettings<UpdateStreamMessageRequest, StreamMessage>
+      updateStreamMessageSettings() {
+    return ((ChatServiceStubSettings) getStubSettings()).updateStreamMessageSettings();
+  }
+
+  /** Returns the object with the settings used for calls to commitStreamMessage. */
+  public UnaryCallSettings<CommitStreamMessageRequest, CommitStreamMessageResponse>
+      commitStreamMessageSettings() {
+    return ((ChatServiceStubSettings) getStubSettings()).commitStreamMessageSettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteStreamMessage. */
+  public UnaryCallSettings<DeleteStreamMessageRequest, Empty> deleteStreamMessageSettings() {
+    return ((ChatServiceStubSettings) getStubSettings()).deleteStreamMessageSettings();
   }
 
   /** Returns the object with the settings used for calls to getAttachment. */
@@ -303,6 +333,22 @@ public class ChatServiceSettings extends ClientSettings<ChatServiceSettings> {
   public UnaryCallSettings<GetThreadReadStateRequest, ThreadReadState>
       getThreadReadStateSettings() {
     return ((ChatServiceStubSettings) getStubSettings()).getThreadReadStateSettings();
+  }
+
+  /** Returns the object with the settings used for calls to getThread. */
+  public UnaryCallSettings<GetThreadRequest, Thread> getThreadSettings() {
+    return ((ChatServiceStubSettings) getStubSettings()).getThreadSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateThread. */
+  public UnaryCallSettings<UpdateThreadRequest, Thread> updateThreadSettings() {
+    return ((ChatServiceStubSettings) getStubSettings()).updateThreadSettings();
+  }
+
+  /** Returns the object with the settings used for calls to listThreads. */
+  public PagedCallSettings<ListThreadsRequest, ListThreadsResponse, ListThreadsPagedResponse>
+      listThreadsSettings() {
+    return ((ChatServiceStubSettings) getStubSettings()).listThreadsSettings();
   }
 
   /** Returns the object with the settings used for calls to getAvailability. */
@@ -557,6 +603,36 @@ public class ChatServiceSettings extends ClientSettings<ChatServiceSettings> {
       return getStubSettingsBuilder().searchMessagesSettings();
     }
 
+    /** Returns the builder for the settings used for calls to createStreamMessage. */
+    public UnaryCallSettings.Builder<CreateStreamMessageRequest, StreamMessage>
+        createStreamMessageSettings() {
+      return getStubSettingsBuilder().createStreamMessageSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to appendStreamMessageContent. */
+    public UnaryCallSettings.Builder<AppendStreamMessageContentRequest, StreamMessage>
+        appendStreamMessageContentSettings() {
+      return getStubSettingsBuilder().appendStreamMessageContentSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateStreamMessage. */
+    public UnaryCallSettings.Builder<UpdateStreamMessageRequest, StreamMessage>
+        updateStreamMessageSettings() {
+      return getStubSettingsBuilder().updateStreamMessageSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to commitStreamMessage. */
+    public UnaryCallSettings.Builder<CommitStreamMessageRequest, CommitStreamMessageResponse>
+        commitStreamMessageSettings() {
+      return getStubSettingsBuilder().commitStreamMessageSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteStreamMessage. */
+    public UnaryCallSettings.Builder<DeleteStreamMessageRequest, Empty>
+        deleteStreamMessageSettings() {
+      return getStubSettingsBuilder().deleteStreamMessageSettings();
+    }
+
     /** Returns the builder for the settings used for calls to getAttachment. */
     public UnaryCallSettings.Builder<GetAttachmentRequest, Attachment> getAttachmentSettings() {
       return getStubSettingsBuilder().getAttachmentSettings();
@@ -722,6 +798,23 @@ public class ChatServiceSettings extends ClientSettings<ChatServiceSettings> {
     public UnaryCallSettings.Builder<GetThreadReadStateRequest, ThreadReadState>
         getThreadReadStateSettings() {
       return getStubSettingsBuilder().getThreadReadStateSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to getThread. */
+    public UnaryCallSettings.Builder<GetThreadRequest, Thread> getThreadSettings() {
+      return getStubSettingsBuilder().getThreadSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateThread. */
+    public UnaryCallSettings.Builder<UpdateThreadRequest, Thread> updateThreadSettings() {
+      return getStubSettingsBuilder().updateThreadSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to listThreads. */
+    public PagedCallSettings.Builder<
+            ListThreadsRequest, ListThreadsResponse, ListThreadsPagedResponse>
+        listThreadsSettings() {
+      return getStubSettingsBuilder().listThreadsSettings();
     }
 
     /** Returns the builder for the settings used for calls to getAvailability. */

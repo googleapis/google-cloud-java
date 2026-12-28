@@ -25,8 +25,11 @@ package com.google.shopping.merchant.accounts.v1;
  *
  * <pre>
  * Collection of information related to the [automatic
- * improvements](https://developers.google.com/shopping-content/guides/automatic-improvements)
- * of an account.
+ * improvements](https://support.google.com/merchants/answer/12157888) of an
+ * account.
+ *
+ * For more information, see [Enable automatic
+ * improvements](https://developers.google.com/merchant/api/guides/automatic-improvements/overview).
  * </pre>
  *
  * Protobuf type {@code google.shopping.merchant.accounts.v1.AutomaticImprovements}
@@ -594,8 +597,11 @@ public final class AutomaticImprovements extends com.google.protobuf.GeneratedMe
    *
    * <pre>
    * Collection of information related to the [automatic
-   * improvements](https://developers.google.com/shopping-content/guides/automatic-improvements)
-   * of an account.
+   * improvements](https://support.google.com/merchants/answer/12157888) of an
+   * account.
+   *
+   * For more information, see [Enable automatic
+   * improvements](https://developers.google.com/merchant/api/guides/automatic-improvements/overview).
    * </pre>
    *
    * Protobuf type {@code google.shopping.merchant.accounts.v1.AutomaticImprovements}

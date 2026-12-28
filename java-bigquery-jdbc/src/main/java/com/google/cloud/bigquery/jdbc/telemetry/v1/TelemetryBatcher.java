@@ -130,6 +130,11 @@ final class TelemetryBatcher implements AutoCloseable {
     return config;
   }
 
+  @VisibleForTesting
+  ClearcutTransport getTransport() {
+    return transport;
+  }
+
   private boolean isConfigured() {
     return config != null && config.isEnabled() && transport != null;
   }
@@ -166,6 +171,9 @@ final class TelemetryBatcher implements AutoCloseable {
         } else {
           executorService.shutdownNow();
         }
+      }
+      if (transport != null) {
+        transport.close();
       }
     }
   }
@@ -233,6 +241,18 @@ final class TelemetryBatcher implements AutoCloseable {
         if (discardPending) {
           this.metricsMap = new ConcurrentHashMap<>();
         }
+        return TransportResult.disabled();
+      }
+      if (this.metricsMap.isEmpty()) {
+        return TransportResult.disabled();
+      }
+      Boolean universeAllowed = TelemetryManager.evaluateDeferredUniverseCheck();
+      if (Boolean.FALSE.equals(universeAllowed)) {
+        discardPending = true;
+        this.metricsMap = new ConcurrentHashMap<>();
+        return TransportResult.disabled();
+      }
+      if (universeAllowed == null) {
         return TransportResult.disabled();
       }
 

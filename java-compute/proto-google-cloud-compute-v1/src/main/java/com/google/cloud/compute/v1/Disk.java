@@ -3848,9 +3848,9 @@ public final class Disk extends com.google.protobuf.GeneratedMessage
    * values:
    *
    *
-   * - https://www.googleapis.com/compute/v1/projects/project/global/machineImages/machineImage
-   * - projects/project/global/machineImages/machineImage
-   * - global/machineImages/machineImage
+   * - `https://www.googleapis.com/compute/v1/projects/{project}/global/machineImages/{machineImage}`
+   * - `projects/{project}/global/machineImages/{machineImage}`
+   * - `global/machineImages/{machineImage}`
    * </pre>
    *
    * <code>optional string source_machine_image = 21769791;</code>
@@ -3871,9 +3871,9 @@ public final class Disk extends com.google.protobuf.GeneratedMessage
    * values:
    *
    *
-   * - https://www.googleapis.com/compute/v1/projects/project/global/machineImages/machineImage
-   * - projects/project/global/machineImages/machineImage
-   * - global/machineImages/machineImage
+   * - `https://www.googleapis.com/compute/v1/projects/{project}/global/machineImages/{machineImage}`
+   * - `projects/{project}/global/machineImages/{machineImage}`
+   * - `global/machineImages/{machineImage}`
    * </pre>
    *
    * <code>optional string source_machine_image = 21769791;</code>
@@ -3902,9 +3902,9 @@ public final class Disk extends com.google.protobuf.GeneratedMessage
    * values:
    *
    *
-   * - https://www.googleapis.com/compute/v1/projects/project/global/machineImages/machineImage
-   * - projects/project/global/machineImages/machineImage
-   * - global/machineImages/machineImage
+   * - `https://www.googleapis.com/compute/v1/projects/{project}/global/machineImages/{machineImage}`
+   * - `projects/{project}/global/machineImages/{machineImage}`
+   * - `global/machineImages/{machineImage}`
    * </pre>
    *
    * <code>optional string source_machine_image = 21769791;</code>
@@ -13809,9 +13809,9 @@ public final class Disk extends com.google.protobuf.GeneratedMessage
      * values:
      *
      *
-     * - https://www.googleapis.com/compute/v1/projects/project/global/machineImages/machineImage
-     * - projects/project/global/machineImages/machineImage
-     * - global/machineImages/machineImage
+     * - `https://www.googleapis.com/compute/v1/projects/{project}/global/machineImages/{machineImage}`
+     * - `projects/{project}/global/machineImages/{machineImage}`
+     * - `global/machineImages/{machineImage}`
      * </pre>
      *
      * <code>optional string source_machine_image = 21769791;</code>
@@ -13831,9 +13831,9 @@ public final class Disk extends com.google.protobuf.GeneratedMessage
      * values:
      *
      *
-     * - https://www.googleapis.com/compute/v1/projects/project/global/machineImages/machineImage
-     * - projects/project/global/machineImages/machineImage
-     * - global/machineImages/machineImage
+     * - `https://www.googleapis.com/compute/v1/projects/{project}/global/machineImages/{machineImage}`
+     * - `projects/{project}/global/machineImages/{machineImage}`
+     * - `global/machineImages/{machineImage}`
      * </pre>
      *
      * <code>optional string source_machine_image = 21769791;</code>
@@ -13861,9 +13861,9 @@ public final class Disk extends com.google.protobuf.GeneratedMessage
      * values:
      *
      *
-     * - https://www.googleapis.com/compute/v1/projects/project/global/machineImages/machineImage
-     * - projects/project/global/machineImages/machineImage
-     * - global/machineImages/machineImage
+     * - `https://www.googleapis.com/compute/v1/projects/{project}/global/machineImages/{machineImage}`
+     * - `projects/{project}/global/machineImages/{machineImage}`
+     * - `global/machineImages/{machineImage}`
      * </pre>
      *
      * <code>optional string source_machine_image = 21769791;</code>
@@ -13891,9 +13891,9 @@ public final class Disk extends com.google.protobuf.GeneratedMessage
      * values:
      *
      *
-     * - https://www.googleapis.com/compute/v1/projects/project/global/machineImages/machineImage
-     * - projects/project/global/machineImages/machineImage
-     * - global/machineImages/machineImage
+     * - `https://www.googleapis.com/compute/v1/projects/{project}/global/machineImages/{machineImage}`
+     * - `projects/{project}/global/machineImages/{machineImage}`
+     * - `global/machineImages/{machineImage}`
      * </pre>
      *
      * <code>optional string source_machine_image = 21769791;</code>
@@ -13920,9 +13920,9 @@ public final class Disk extends com.google.protobuf.GeneratedMessage
      * values:
      *
      *
-     * - https://www.googleapis.com/compute/v1/projects/project/global/machineImages/machineImage
-     * - projects/project/global/machineImages/machineImage
-     * - global/machineImages/machineImage
+     * - `https://www.googleapis.com/compute/v1/projects/{project}/global/machineImages/{machineImage}`
+     * - `projects/{project}/global/machineImages/{machineImage}`
+     * - `global/machineImages/{machineImage}`
      * </pre>
      *
      * <code>optional string source_machine_image = 21769791;</code>
@@ -13945,9 +13945,9 @@ public final class Disk extends com.google.protobuf.GeneratedMessage
      * values:
      *
      *
-     * - https://www.googleapis.com/compute/v1/projects/project/global/machineImages/machineImage
-     * - projects/project/global/machineImages/machineImage
-     * - global/machineImages/machineImage
+     * - `https://www.googleapis.com/compute/v1/projects/{project}/global/machineImages/{machineImage}`
+     * - `projects/{project}/global/machineImages/{machineImage}`
+     * - `global/machineImages/{machineImage}`
      * </pre>
      *
      * <code>optional string source_machine_image = 21769791;</code>

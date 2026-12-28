@@ -292,7 +292,14 @@ public class LfpMerchantStateServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the LFP state of a merchant
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLfpMerchantState(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LfpMerchantStateServiceSettings}.
+   *
+   * <p>Gets the LFP state of a merchant
    *
    * <p>Sample code:
    *

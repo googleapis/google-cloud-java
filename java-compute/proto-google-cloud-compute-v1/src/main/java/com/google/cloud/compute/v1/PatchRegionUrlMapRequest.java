@@ -197,7 +197,6 @@ public final class PatchRegionUrlMapRequest extends com.google.protobuf.Generate
    *
    *
    * <pre>
-   * begin_interface: MixerMutationRequestBuilder
    * Request ID to support idempotency.
    * </pre>
    *
@@ -214,7 +213,6 @@ public final class PatchRegionUrlMapRequest extends com.google.protobuf.Generate
    *
    *
    * <pre>
-   * begin_interface: MixerMutationRequestBuilder
    * Request ID to support idempotency.
    * </pre>
    *
@@ -239,7 +237,6 @@ public final class PatchRegionUrlMapRequest extends com.google.protobuf.Generate
    *
    *
    * <pre>
-   * begin_interface: MixerMutationRequestBuilder
    * Request ID to support idempotency.
    * </pre>
    *
@@ -1054,7 +1051,6 @@ public final class PatchRegionUrlMapRequest extends com.google.protobuf.Generate
      *
      *
      * <pre>
-     * begin_interface: MixerMutationRequestBuilder
      * Request ID to support idempotency.
      * </pre>
      *
@@ -1070,7 +1066,6 @@ public final class PatchRegionUrlMapRequest extends com.google.protobuf.Generate
      *
      *
      * <pre>
-     * begin_interface: MixerMutationRequestBuilder
      * Request ID to support idempotency.
      * </pre>
      *
@@ -1094,7 +1089,6 @@ public final class PatchRegionUrlMapRequest extends com.google.protobuf.Generate
      *
      *
      * <pre>
-     * begin_interface: MixerMutationRequestBuilder
      * Request ID to support idempotency.
      * </pre>
      *
@@ -1118,7 +1112,6 @@ public final class PatchRegionUrlMapRequest extends com.google.protobuf.Generate
      *
      *
      * <pre>
-     * begin_interface: MixerMutationRequestBuilder
      * Request ID to support idempotency.
      * </pre>
      *
@@ -1141,7 +1134,6 @@ public final class PatchRegionUrlMapRequest extends com.google.protobuf.Generate
      *
      *
      * <pre>
-     * begin_interface: MixerMutationRequestBuilder
      * Request ID to support idempotency.
      * </pre>
      *
@@ -1160,7 +1152,6 @@ public final class PatchRegionUrlMapRequest extends com.google.protobuf.Generate
      *
      *
      * <pre>
-     * begin_interface: MixerMutationRequestBuilder
      * Request ID to support idempotency.
      * </pre>
      *
