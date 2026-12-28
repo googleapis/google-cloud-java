@@ -406,6 +406,8 @@
               </execution>
             </executions>
             <configuration>
+              <!-- Use quick-build mode (-Ob) to speed up native test image compilation. -->
+              <quickBuild>true</quickBuild>
               <buildArgs>
                 <buildArg>--no-fallback</buildArg>
                 <buildArg>--no-server</buildArg>
