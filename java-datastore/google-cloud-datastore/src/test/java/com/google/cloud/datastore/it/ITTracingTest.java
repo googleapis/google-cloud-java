@@ -50,6 +50,9 @@ import com.google.testing.junit.testparameterinjector.TestParameterInjector;
 import io.opentelemetry.api.GlobalOpenTelemetry;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
+import io.opentelemetry.api.trace.Span;
+import io.opentelemetry.api.trace.Tracer;
+import io.opentelemetry.context.Scope;
 import io.opentelemetry.sdk.OpenTelemetrySdk;
 import io.opentelemetry.sdk.OpenTelemetrySdkBuilder;
 import io.opentelemetry.sdk.common.CompletableResultCode;
@@ -873,7 +876,7 @@ public class ITTracingTest {
         Query.newEntityQueryBuilder().setKind(KEY1.getKind()).setFilter(filter).build();
     Datastore.TransactionCallable<Boolean> callable =
         transaction -> {
-          QueryResults<Entity> queryResults = datastore.run(query);
+          QueryResults<Entity> queryResults = transaction.run(query);
           assertTrue(queryResults.hasNext());
           assertEquals(entity1, queryResults.next());
           assertFalse(queryResults.hasNext());
@@ -889,7 +892,69 @@ public class ITTracingTest {
     // Since the runInTransaction method runs the TransactionCallable opaquely in a transaction
     // there is no way for the API user to know the transaction ID, so we will not validate it here.
     assertSpanHierarchy(SPAN_NAME_TRANSACTION_RUN, SPAN_NAME_BEGIN_TRANSACTION);
-    assertSpanHierarchy(SPAN_NAME_TRANSACTION_RUN, SPAN_NAME_RUN_QUERY);
+    assertSpanHierarchy(SPAN_NAME_TRANSACTION_RUN, SPAN_NAME_TRANSACTION_RUN_QUERY);
+    assertSpanHierarchy(SPAN_NAME_TRANSACTION_RUN, SPAN_NAME_TRANSACTION_COMMIT);
+  }
+
+  /** Returns a tracer from either the global or explicit OpenTelemetry SDK. */
+  private Tracer getTestTracer() {
+    return isUsingGlobalOpenTelemetrySDK()
+        ? GlobalOpenTelemetry.getTracer(ITTracingTest.class.getName())
+        : openTelemetrySdk.getTracer(ITTracingTest.class.getName());
+  }
+
+  /** Verifies that a Datastore lookup span inherits an active caller root span. */
+  @Test
+  public void callerRootSpanPropagationLookupTest() throws Exception {
+    String callerRootSpanName = "caller-root-lookup";
+    Span callerRootSpan = getTestTracer().spanBuilder(callerRootSpanName).startSpan();
+    try (Scope ignored = callerRootSpan.makeCurrent()) {
+      Entity entity = datastore.get(KEY1);
+      assertNull(entity);
+    } finally {
+      callerRootSpan.end();
+    }
+
+    List<SpanData> spans = prepareSpans();
+    assertEquals(2, spans.size());
+
+    SpanData rootSpanData = getSpanByName(callerRootSpanName);
+    SpanData lookupSpanData = getSpanByName(SPAN_NAME_LOOKUP);
+    assertNotNull(rootSpanData);
+    assertNotNull(lookupSpanData);
+    assertEquals(rootSpanData.getTraceId(), lookupSpanData.getTraceId());
+    assertEquals(rootSpanData.getSpanId(), lookupSpanData.getParentSpanId());
+    assertHasExpectedAttributes(lookupSpanData);
+  }
+
+  /** Verifies that nested transaction spans inherit an active caller root span. */
+  @Test
+  public void callerRootSpanPropagationTransactionTest() throws Exception {
+    String callerRootSpanName = "caller-root-transaction";
+    Span callerRootSpan = getTestTracer().spanBuilder(callerRootSpanName).startSpan();
+    try (Scope ignored = callerRootSpan.makeCurrent()) {
+      datastore.runInTransaction(
+          transaction -> {
+            Entity entity = transaction.get(KEY1);
+            assertNull(entity);
+            return null;
+          });
+    } finally {
+      callerRootSpan.end();
+    }
+
+    List<SpanData> spans = prepareSpans();
+    assertEquals(5, spans.size());
+
+    SpanData rootSpanData = getSpanByName(callerRootSpanName);
+    SpanData txRunSpanData = getSpanByName(SPAN_NAME_TRANSACTION_RUN);
+    assertNotNull(rootSpanData);
+    assertNotNull(txRunSpanData);
+    assertEquals(rootSpanData.getTraceId(), txRunSpanData.getTraceId());
+    assertEquals(rootSpanData.getSpanId(), txRunSpanData.getParentSpanId());
+
+    assertSpanHierarchy(SPAN_NAME_TRANSACTION_RUN, SPAN_NAME_BEGIN_TRANSACTION);
+    assertSpanHierarchy(SPAN_NAME_TRANSACTION_RUN, SPAN_NAME_TRANSACTION_LOOKUP);
     assertSpanHierarchy(SPAN_NAME_TRANSACTION_RUN, SPAN_NAME_TRANSACTION_COMMIT);
   }
 }
