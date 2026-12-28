@@ -76,12 +76,6 @@ public final class RoutersGetNamedSetResponse extends com.google.protobuf.Genera
   private volatile java.lang.Object etag_ = "";
 
   /**
-   *
-   *
-   * <pre>
-   * end_interface: MixerGetResponseWithEtagBuilder
-   * </pre>
-   *
    * <code>optional string etag = 3123477;</code>
    *
    * @return Whether the etag field is set.
@@ -92,12 +86,6 @@ public final class RoutersGetNamedSetResponse extends com.google.protobuf.Genera
   }
 
   /**
-   *
-   *
-   * <pre>
-   * end_interface: MixerGetResponseWithEtagBuilder
-   * </pre>
-   *
    * <code>optional string etag = 3123477;</code>
    *
    * @return The etag.
@@ -116,12 +104,6 @@ public final class RoutersGetNamedSetResponse extends com.google.protobuf.Genera
   }
 
   /**
-   *
-   *
-   * <pre>
-   * end_interface: MixerGetResponseWithEtagBuilder
-   * </pre>
-   *
    * <code>optional string etag = 3123477;</code>
    *
    * @return The bytes for etag.
@@ -535,12 +517,6 @@ public final class RoutersGetNamedSetResponse extends com.google.protobuf.Genera
     private java.lang.Object etag_ = "";
 
     /**
-     *
-     *
-     * <pre>
-     * end_interface: MixerGetResponseWithEtagBuilder
-     * </pre>
-     *
      * <code>optional string etag = 3123477;</code>
      *
      * @return Whether the etag field is set.
@@ -550,12 +526,6 @@ public final class RoutersGetNamedSetResponse extends com.google.protobuf.Genera
     }
 
     /**
-     *
-     *
-     * <pre>
-     * end_interface: MixerGetResponseWithEtagBuilder
-     * </pre>
-     *
      * <code>optional string etag = 3123477;</code>
      *
      * @return The etag.
@@ -573,12 +543,6 @@ public final class RoutersGetNamedSetResponse extends com.google.protobuf.Genera
     }
 
     /**
-     *
-     *
-     * <pre>
-     * end_interface: MixerGetResponseWithEtagBuilder
-     * </pre>
-     *
      * <code>optional string etag = 3123477;</code>
      *
      * @return The bytes for etag.
@@ -596,12 +560,6 @@ public final class RoutersGetNamedSetResponse extends com.google.protobuf.Genera
     }
 
     /**
-     *
-     *
-     * <pre>
-     * end_interface: MixerGetResponseWithEtagBuilder
-     * </pre>
-     *
      * <code>optional string etag = 3123477;</code>
      *
      * @param value The etag to set.
@@ -618,12 +576,6 @@ public final class RoutersGetNamedSetResponse extends com.google.protobuf.Genera
     }
 
     /**
-     *
-     *
-     * <pre>
-     * end_interface: MixerGetResponseWithEtagBuilder
-     * </pre>
-     *
      * <code>optional string etag = 3123477;</code>
      *
      * @return This builder for chaining.
@@ -636,12 +588,6 @@ public final class RoutersGetNamedSetResponse extends com.google.protobuf.Genera
     }
 
     /**
-     *
-     *
-     * <pre>
-     * end_interface: MixerGetResponseWithEtagBuilder
-     * </pre>
-     *
      * <code>optional string etag = 3123477;</code>
      *
      * @param value The bytes for etag to set.

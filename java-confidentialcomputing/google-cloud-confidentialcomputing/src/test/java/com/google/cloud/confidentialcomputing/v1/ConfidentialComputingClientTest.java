@@ -324,6 +324,8 @@ public class ConfidentialComputingClientTest {
         VerifyConfidentialGkeRequest.newBuilder()
             .setChallenge(ChallengeName.of("[PROJECT]", "[LOCATION]", "[UUID]").toString())
             .setOptions(VerifyConfidentialGkeRequest.ConfidentialGkeOptions.newBuilder().build())
+            .setBmsaiAttestation(BmsaiAttestation.newBuilder().build())
+            .setVmIdentityToken("vmIdentityToken-417652124")
             .build();
 
     VerifyConfidentialGkeResponse actualResponse = client.verifyConfidentialGke(request);
@@ -338,6 +340,8 @@ public class ConfidentialComputingClientTest {
     Assert.assertEquals(request.getChallenge(), actualRequest.getChallenge());
     Assert.assertEquals(request.getOptions(), actualRequest.getOptions());
     Assert.assertEquals(request.getPlatformType(), actualRequest.getPlatformType());
+    Assert.assertEquals(request.getBmsaiAttestation(), actualRequest.getBmsaiAttestation());
+    Assert.assertEquals(request.getVmIdentityToken(), actualRequest.getVmIdentityToken());
     Assert.assertTrue(
         channelProvider.isHeaderSent(
             ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
@@ -354,6 +358,8 @@ public class ConfidentialComputingClientTest {
           VerifyConfidentialGkeRequest.newBuilder()
               .setChallenge(ChallengeName.of("[PROJECT]", "[LOCATION]", "[UUID]").toString())
               .setOptions(VerifyConfidentialGkeRequest.ConfidentialGkeOptions.newBuilder().build())
+              .setBmsaiAttestation(BmsaiAttestation.newBuilder().build())
+              .setVmIdentityToken("vmIdentityToken-417652124")
               .build();
       client.verifyConfidentialGke(request);
       Assert.fail("No exception raised");

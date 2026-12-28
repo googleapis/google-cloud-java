@@ -17,6 +17,7 @@
 package com.google.cloud.confidentialcomputing.v1.samples;
 
 // [START confidentialcomputing_v1_generated_ConfidentialComputing_VerifyConfidentialGke_sync]
+import com.google.cloud.confidentialcomputing.v1.BmsaiAttestation;
 import com.google.cloud.confidentialcomputing.v1.ChallengeName;
 import com.google.cloud.confidentialcomputing.v1.ConfidentialComputingClient;
 import com.google.cloud.confidentialcomputing.v1.VerifyConfidentialGkeRequest;
@@ -40,6 +41,8 @@ public class SyncVerifyConfidentialGke {
           VerifyConfidentialGkeRequest.newBuilder()
               .setChallenge(ChallengeName.of("[PROJECT]", "[LOCATION]", "[UUID]").toString())
               .setOptions(VerifyConfidentialGkeRequest.ConfidentialGkeOptions.newBuilder().build())
+              .setBmsaiAttestation(BmsaiAttestation.newBuilder().build())
+              .setVmIdentityToken("vmIdentityToken-417652124")
               .build();
       VerifyConfidentialGkeResponse response =
           confidentialComputingClient.verifyConfidentialGke(request);

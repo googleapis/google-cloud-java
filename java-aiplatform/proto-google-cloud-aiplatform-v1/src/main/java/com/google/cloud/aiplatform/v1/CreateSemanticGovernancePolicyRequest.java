@@ -259,6 +259,31 @@ public final class CreateSemanticGovernancePolicyRequest
     }
   }
 
+  public static final int IGNORE_CONFLICTS_FIELD_NUMBER = 5;
+  private boolean ignoreConflicts_ = false;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. If true, the policy is saved without running the conflict check,
+   * even if it conflicts with other policies on its agent.
+   * `policy_analysis.state` is then SKIPPED, because the check didn't run. If
+   * false, the check runs when it's enabled for the project, and a conflict
+   * fails the operation. The check compares only policies that set
+   * `natural_language_constraint`. Set it after an operation failed with
+   * SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
+   * </pre>
+   *
+   * <code>bool ignore_conflicts = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return The ignoreConflicts.
+   */
+  @java.lang.Override
+  public boolean getIgnoreConflicts() {
+    return ignoreConflicts_;
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -282,6 +307,9 @@ public final class CreateSemanticGovernancePolicyRequest
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(semanticGovernancePolicyId_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 3, semanticGovernancePolicyId_);
     }
+    if (ignoreConflicts_ != false) {
+      output.writeBool(5, ignoreConflicts_);
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -302,6 +330,9 @@ public final class CreateSemanticGovernancePolicyRequest
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(semanticGovernancePolicyId_)) {
       size +=
           com.google.protobuf.GeneratedMessage.computeStringSize(3, semanticGovernancePolicyId_);
+    }
+    if (ignoreConflicts_ != false) {
+      size += com.google.protobuf.CodedOutputStream.computeBoolSize(5, ignoreConflicts_);
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -326,6 +357,7 @@ public final class CreateSemanticGovernancePolicyRequest
     }
     if (!getSemanticGovernancePolicyId().equals(other.getSemanticGovernancePolicyId()))
       return false;
+    if (getIgnoreConflicts() != other.getIgnoreConflicts()) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -345,6 +377,8 @@ public final class CreateSemanticGovernancePolicyRequest
     }
     hash = (37 * hash) + SEMANTIC_GOVERNANCE_POLICY_ID_FIELD_NUMBER;
     hash = (53 * hash) + getSemanticGovernancePolicyId().hashCode();
+    hash = (37 * hash) + IGNORE_CONFLICTS_FIELD_NUMBER;
+    hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(getIgnoreConflicts());
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -505,6 +539,7 @@ public final class CreateSemanticGovernancePolicyRequest
         semanticGovernancePolicyBuilder_ = null;
       }
       semanticGovernancePolicyId_ = "";
+      ignoreConflicts_ = false;
       return this;
     }
 
@@ -558,6 +593,9 @@ public final class CreateSemanticGovernancePolicyRequest
       if (((from_bitField0_ & 0x00000004) != 0)) {
         result.semanticGovernancePolicyId_ = semanticGovernancePolicyId_;
       }
+      if (((from_bitField0_ & 0x00000008) != 0)) {
+        result.ignoreConflicts_ = ignoreConflicts_;
+      }
       result.bitField0_ |= to_bitField0_;
     }
 
@@ -589,6 +627,9 @@ public final class CreateSemanticGovernancePolicyRequest
         semanticGovernancePolicyId_ = other.semanticGovernancePolicyId_;
         bitField0_ |= 0x00000004;
         onChanged();
+      }
+      if (other.getIgnoreConflicts() != false) {
+        setIgnoreConflicts(other.getIgnoreConflicts());
       }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
@@ -636,6 +677,12 @@ public final class CreateSemanticGovernancePolicyRequest
                 bitField0_ |= 0x00000004;
                 break;
               } // case 26
+            case 40:
+              {
+                ignoreConflicts_ = input.readBool();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 40
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -1136,6 +1183,80 @@ public final class CreateSemanticGovernancePolicyRequest
       checkByteStringIsUtf8(value);
       semanticGovernancePolicyId_ = value;
       bitField0_ |= 0x00000004;
+      onChanged();
+      return this;
+    }
+
+    private boolean ignoreConflicts_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. If true, the policy is saved without running the conflict check,
+     * even if it conflicts with other policies on its agent.
+     * `policy_analysis.state` is then SKIPPED, because the check didn't run. If
+     * false, the check runs when it's enabled for the project, and a conflict
+     * fails the operation. The check compares only policies that set
+     * `natural_language_constraint`. Set it after an operation failed with
+     * SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
+     * </pre>
+     *
+     * <code>bool ignore_conflicts = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The ignoreConflicts.
+     */
+    @java.lang.Override
+    public boolean getIgnoreConflicts() {
+      return ignoreConflicts_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. If true, the policy is saved without running the conflict check,
+     * even if it conflicts with other policies on its agent.
+     * `policy_analysis.state` is then SKIPPED, because the check didn't run. If
+     * false, the check runs when it's enabled for the project, and a conflict
+     * fails the operation. The check compares only policies that set
+     * `natural_language_constraint`. Set it after an operation failed with
+     * SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
+     * </pre>
+     *
+     * <code>bool ignore_conflicts = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @param value The ignoreConflicts to set.
+     * @return This builder for chaining.
+     */
+    public Builder setIgnoreConflicts(boolean value) {
+
+      ignoreConflicts_ = value;
+      bitField0_ |= 0x00000008;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. If true, the policy is saved without running the conflict check,
+     * even if it conflicts with other policies on its agent.
+     * `policy_analysis.state` is then SKIPPED, because the check didn't run. If
+     * false, the check runs when it's enabled for the project, and a conflict
+     * fails the operation. The check compares only policies that set
+     * `natural_language_constraint`. Set it after an operation failed with
+     * SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
+     * </pre>
+     *
+     * <code>bool ignore_conflicts = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearIgnoreConflicts() {
+      bitField0_ = (bitField0_ & ~0x00000008);
+      ignoreConflicts_ = false;
       onChanged();
       return this;
     }

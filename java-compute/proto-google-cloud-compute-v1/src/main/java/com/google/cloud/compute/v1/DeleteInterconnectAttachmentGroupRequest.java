@@ -211,7 +211,6 @@ public final class DeleteInterconnectAttachmentGroupRequest
    * The request ID must be
    * a valid UUID with the exception that zero UUID is not supported
    * (00000000-0000-0000-0000-000000000000).
-   * end_interface: MixerMutationRequestBuilder
    * </pre>
    *
    * <code>optional string request_id = 37109963;</code>
@@ -240,7 +239,6 @@ public final class DeleteInterconnectAttachmentGroupRequest
    * The request ID must be
    * a valid UUID with the exception that zero UUID is not supported
    * (00000000-0000-0000-0000-000000000000).
-   * end_interface: MixerMutationRequestBuilder
    * </pre>
    *
    * <code>optional string request_id = 37109963;</code>
@@ -277,7 +275,6 @@ public final class DeleteInterconnectAttachmentGroupRequest
    * The request ID must be
    * a valid UUID with the exception that zero UUID is not supported
    * (00000000-0000-0000-0000-000000000000).
-   * end_interface: MixerMutationRequestBuilder
    * </pre>
    *
    * <code>optional string request_id = 37109963;</code>
@@ -937,7 +934,6 @@ public final class DeleteInterconnectAttachmentGroupRequest
      * The request ID must be
      * a valid UUID with the exception that zero UUID is not supported
      * (00000000-0000-0000-0000-000000000000).
-     * end_interface: MixerMutationRequestBuilder
      * </pre>
      *
      * <code>optional string request_id = 37109963;</code>
@@ -965,7 +961,6 @@ public final class DeleteInterconnectAttachmentGroupRequest
      * The request ID must be
      * a valid UUID with the exception that zero UUID is not supported
      * (00000000-0000-0000-0000-000000000000).
-     * end_interface: MixerMutationRequestBuilder
      * </pre>
      *
      * <code>optional string request_id = 37109963;</code>
@@ -1001,7 +996,6 @@ public final class DeleteInterconnectAttachmentGroupRequest
      * The request ID must be
      * a valid UUID with the exception that zero UUID is not supported
      * (00000000-0000-0000-0000-000000000000).
-     * end_interface: MixerMutationRequestBuilder
      * </pre>
      *
      * <code>optional string request_id = 37109963;</code>
@@ -1037,7 +1031,6 @@ public final class DeleteInterconnectAttachmentGroupRequest
      * The request ID must be
      * a valid UUID with the exception that zero UUID is not supported
      * (00000000-0000-0000-0000-000000000000).
-     * end_interface: MixerMutationRequestBuilder
      * </pre>
      *
      * <code>optional string request_id = 37109963;</code>
@@ -1072,7 +1065,6 @@ public final class DeleteInterconnectAttachmentGroupRequest
      * The request ID must be
      * a valid UUID with the exception that zero UUID is not supported
      * (00000000-0000-0000-0000-000000000000).
-     * end_interface: MixerMutationRequestBuilder
      * </pre>
      *
      * <code>optional string request_id = 37109963;</code>
@@ -1103,7 +1095,6 @@ public final class DeleteInterconnectAttachmentGroupRequest
      * The request ID must be
      * a valid UUID with the exception that zero UUID is not supported
      * (00000000-0000-0000-0000-000000000000).
-     * end_interface: MixerMutationRequestBuilder
      * </pre>
      *
      * <code>optional string request_id = 37109963;</code>

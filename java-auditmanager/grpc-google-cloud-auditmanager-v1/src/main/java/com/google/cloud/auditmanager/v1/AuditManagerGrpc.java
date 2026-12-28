@@ -609,6 +609,56 @@ public final class AuditManagerGrpc {
     return getListControlsMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.cloud.auditmanager.v1.DownloadCertificationsRequest,
+          com.google.cloud.auditmanager.v1.DownloadCertificationsResponse>
+      getDownloadCertificationsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "DownloadCertifications",
+      requestType = com.google.cloud.auditmanager.v1.DownloadCertificationsRequest.class,
+      responseType = com.google.cloud.auditmanager.v1.DownloadCertificationsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloud.auditmanager.v1.DownloadCertificationsRequest,
+          com.google.cloud.auditmanager.v1.DownloadCertificationsResponse>
+      getDownloadCertificationsMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloud.auditmanager.v1.DownloadCertificationsRequest,
+            com.google.cloud.auditmanager.v1.DownloadCertificationsResponse>
+        getDownloadCertificationsMethod;
+    if ((getDownloadCertificationsMethod = AuditManagerGrpc.getDownloadCertificationsMethod)
+        == null) {
+      synchronized (AuditManagerGrpc.class) {
+        if ((getDownloadCertificationsMethod = AuditManagerGrpc.getDownloadCertificationsMethod)
+            == null) {
+          AuditManagerGrpc.getDownloadCertificationsMethod =
+              getDownloadCertificationsMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloud.auditmanager.v1.DownloadCertificationsRequest,
+                          com.google.cloud.auditmanager.v1.DownloadCertificationsResponse>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(
+                          generateFullMethodName(SERVICE_NAME, "DownloadCertifications"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.auditmanager.v1.DownloadCertificationsRequest
+                                  .getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.auditmanager.v1.DownloadCertificationsResponse
+                                  .getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new AuditManagerMethodDescriptorSupplier("DownloadCertifications"))
+                      .build();
+        }
+      }
+    }
+    return getDownloadCertificationsMethod;
+  }
+
   /** Creates a new async stub that supports all call types for the service */
   public static AuditManagerStub newStub(io.grpc.Channel channel) {
     io.grpc.stub.AbstractStub.StubFactory<AuditManagerStub> factory =
@@ -866,6 +916,21 @@ public final class AuditManagerGrpc {
       io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
           getListControlsMethod(), responseObserver);
     }
+
+    /**
+     *
+     *
+     * <pre>
+     * Download multiple compliance documents in a single zip file.
+     * </pre>
+     */
+    default void downloadCertifications(
+        com.google.cloud.auditmanager.v1.DownloadCertificationsRequest request,
+        io.grpc.stub.StreamObserver<com.google.cloud.auditmanager.v1.DownloadCertificationsResponse>
+            responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getDownloadCertificationsMethod(), responseObserver);
+    }
   }
 
   /**
@@ -1120,6 +1185,23 @@ public final class AuditManagerGrpc {
           request,
           responseObserver);
     }
+
+    /**
+     *
+     *
+     * <pre>
+     * Download multiple compliance documents in a single zip file.
+     * </pre>
+     */
+    public void downloadCertifications(
+        com.google.cloud.auditmanager.v1.DownloadCertificationsRequest request,
+        io.grpc.stub.StreamObserver<com.google.cloud.auditmanager.v1.DownloadCertificationsResponse>
+            responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getDownloadCertificationsMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
   }
 
   /**
@@ -1325,6 +1407,20 @@ public final class AuditManagerGrpc {
       return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
           getChannel(), getListControlsMethod(), getCallOptions(), request);
     }
+
+    /**
+     *
+     *
+     * <pre>
+     * Download multiple compliance documents in a single zip file.
+     * </pre>
+     */
+    public com.google.cloud.auditmanager.v1.DownloadCertificationsResponse downloadCertifications(
+        com.google.cloud.auditmanager.v1.DownloadCertificationsRequest request)
+        throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getDownloadCertificationsMethod(), getCallOptions(), request);
+    }
   }
 
   /**
@@ -1517,6 +1613,19 @@ public final class AuditManagerGrpc {
         com.google.cloud.auditmanager.v1.ListControlsRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
           getChannel(), getListControlsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Download multiple compliance documents in a single zip file.
+     * </pre>
+     */
+    public com.google.cloud.auditmanager.v1.DownloadCertificationsResponse downloadCertifications(
+        com.google.cloud.auditmanager.v1.DownloadCertificationsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getDownloadCertificationsMethod(), getCallOptions(), request);
     }
   }
 
@@ -1725,6 +1834,21 @@ public final class AuditManagerGrpc {
       return io.grpc.stub.ClientCalls.futureUnaryCall(
           getChannel().newCall(getListControlsMethod(), getCallOptions()), request);
     }
+
+    /**
+     *
+     *
+     * <pre>
+     * Download multiple compliance documents in a single zip file.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<
+            com.google.cloud.auditmanager.v1.DownloadCertificationsResponse>
+        downloadCertifications(
+            com.google.cloud.auditmanager.v1.DownloadCertificationsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getDownloadCertificationsMethod(), getCallOptions()), request);
+    }
   }
 
   private static final int METHODID_CREATE_AUDIT_SCHEDULE = 0;
@@ -1739,6 +1863,7 @@ public final class AuditManagerGrpc {
   private static final int METHODID_GET_RESOURCE_ENROLLMENT_STATUS = 9;
   private static final int METHODID_LIST_RESOURCE_ENROLLMENT_STATUSES = 10;
   private static final int METHODID_LIST_CONTROLS = 11;
+  private static final int METHODID_DOWNLOAD_CERTIFICATIONS = 12;
 
   private static final class MethodHandlers<Req, Resp>
       implements io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -1830,6 +1955,13 @@ public final class AuditManagerGrpc {
           serviceImpl.listControls(
               (com.google.cloud.auditmanager.v1.ListControlsRequest) request,
               (io.grpc.stub.StreamObserver<com.google.cloud.auditmanager.v1.ListControlsResponse>)
+                  responseObserver);
+          break;
+        case METHODID_DOWNLOAD_CERTIFICATIONS:
+          serviceImpl.downloadCertifications(
+              (com.google.cloud.auditmanager.v1.DownloadCertificationsRequest) request,
+              (io.grpc.stub.StreamObserver<
+                      com.google.cloud.auditmanager.v1.DownloadCertificationsResponse>)
                   responseObserver);
           break;
         default:
@@ -1933,6 +2065,13 @@ public final class AuditManagerGrpc {
                     com.google.cloud.auditmanager.v1.ListControlsRequest,
                     com.google.cloud.auditmanager.v1.ListControlsResponse>(
                     service, METHODID_LIST_CONTROLS)))
+        .addMethod(
+            getDownloadCertificationsMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloud.auditmanager.v1.DownloadCertificationsRequest,
+                    com.google.cloud.auditmanager.v1.DownloadCertificationsResponse>(
+                    service, METHODID_DOWNLOAD_CERTIFICATIONS)))
         .build();
   }
 
@@ -1996,6 +2135,7 @@ public final class AuditManagerGrpc {
                       .addMethod(getGetResourceEnrollmentStatusMethod())
                       .addMethod(getListResourceEnrollmentStatusesMethod())
                       .addMethod(getListControlsMethod())
+                      .addMethod(getDownloadCertificationsMethod())
                       .build();
         }
       }

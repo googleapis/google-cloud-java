@@ -2510,7 +2510,7 @@ public final class Address extends com.google.protobuf.GeneratedMessage
    * <pre>
    * Optional. The URL of the network attachment that this address comes from in the
    * following format:
-   * projects/{project}/regions/{region_name}/networkAttachments/{network_attachment_name}.
+   * `projects/{project}/regions/{region_name}/networkAttachments/{network_attachment_name}`.
    * </pre>
    *
    * <code>optional string network_attachment = 224644052;</code>
@@ -2528,7 +2528,7 @@ public final class Address extends com.google.protobuf.GeneratedMessage
    * <pre>
    * Optional. The URL of the network attachment that this address comes from in the
    * following format:
-   * projects/{project}/regions/{region_name}/networkAttachments/{network_attachment_name}.
+   * `projects/{project}/regions/{region_name}/networkAttachments/{network_attachment_name}`.
    * </pre>
    *
    * <code>optional string network_attachment = 224644052;</code>
@@ -2554,7 +2554,7 @@ public final class Address extends com.google.protobuf.GeneratedMessage
    * <pre>
    * Optional. The URL of the network attachment that this address comes from in the
    * following format:
-   * projects/{project}/regions/{region_name}/networkAttachments/{network_attachment_name}.
+   * `projects/{project}/regions/{region_name}/networkAttachments/{network_attachment_name}`.
    * </pre>
    *
    * <code>optional string network_attachment = 224644052;</code>
@@ -3015,8 +3015,8 @@ public final class Address extends com.google.protobuf.GeneratedMessage
    *
    * <pre>
    * Optional. Producer Service's Service class ID for the region of this address. Can
-   * only be used with network_attachment. It is not possible to use on its own;
-   * however, network_attachment can be used without service_class_id.
+   * only be used with `network_attachment`. It is not possible to use on its
+   * own; however, `network_attachment` can be used without `service_class_id`.
    * </pre>
    *
    * <code>optional string service_class_id = 422763404;</code>
@@ -3033,8 +3033,8 @@ public final class Address extends com.google.protobuf.GeneratedMessage
    *
    * <pre>
    * Optional. Producer Service's Service class ID for the region of this address. Can
-   * only be used with network_attachment. It is not possible to use on its own;
-   * however, network_attachment can be used without service_class_id.
+   * only be used with `network_attachment`. It is not possible to use on its
+   * own; however, `network_attachment` can be used without `service_class_id`.
    * </pre>
    *
    * <code>optional string service_class_id = 422763404;</code>
@@ -3059,8 +3059,8 @@ public final class Address extends com.google.protobuf.GeneratedMessage
    *
    * <pre>
    * Optional. Producer Service's Service class ID for the region of this address. Can
-   * only be used with network_attachment. It is not possible to use on its own;
-   * however, network_attachment can be used without service_class_id.
+   * only be used with `network_attachment`. It is not possible to use on its
+   * own; however, `network_attachment` can be used without `service_class_id`.
    * </pre>
    *
    * <code>optional string service_class_id = 422763404;</code>
@@ -6284,7 +6284,7 @@ public final class Address extends com.google.protobuf.GeneratedMessage
      * <pre>
      * Optional. The URL of the network attachment that this address comes from in the
      * following format:
-     * projects/{project}/regions/{region_name}/networkAttachments/{network_attachment_name}.
+     * `projects/{project}/regions/{region_name}/networkAttachments/{network_attachment_name}`.
      * </pre>
      *
      * <code>optional string network_attachment = 224644052;</code>
@@ -6301,7 +6301,7 @@ public final class Address extends com.google.protobuf.GeneratedMessage
      * <pre>
      * Optional. The URL of the network attachment that this address comes from in the
      * following format:
-     * projects/{project}/regions/{region_name}/networkAttachments/{network_attachment_name}.
+     * `projects/{project}/regions/{region_name}/networkAttachments/{network_attachment_name}`.
      * </pre>
      *
      * <code>optional string network_attachment = 224644052;</code>
@@ -6326,7 +6326,7 @@ public final class Address extends com.google.protobuf.GeneratedMessage
      * <pre>
      * Optional. The URL of the network attachment that this address comes from in the
      * following format:
-     * projects/{project}/regions/{region_name}/networkAttachments/{network_attachment_name}.
+     * `projects/{project}/regions/{region_name}/networkAttachments/{network_attachment_name}`.
      * </pre>
      *
      * <code>optional string network_attachment = 224644052;</code>
@@ -6351,7 +6351,7 @@ public final class Address extends com.google.protobuf.GeneratedMessage
      * <pre>
      * Optional. The URL of the network attachment that this address comes from in the
      * following format:
-     * projects/{project}/regions/{region_name}/networkAttachments/{network_attachment_name}.
+     * `projects/{project}/regions/{region_name}/networkAttachments/{network_attachment_name}`.
      * </pre>
      *
      * <code>optional string network_attachment = 224644052;</code>
@@ -6375,7 +6375,7 @@ public final class Address extends com.google.protobuf.GeneratedMessage
      * <pre>
      * Optional. The URL of the network attachment that this address comes from in the
      * following format:
-     * projects/{project}/regions/{region_name}/networkAttachments/{network_attachment_name}.
+     * `projects/{project}/regions/{region_name}/networkAttachments/{network_attachment_name}`.
      * </pre>
      *
      * <code>optional string network_attachment = 224644052;</code>
@@ -6395,7 +6395,7 @@ public final class Address extends com.google.protobuf.GeneratedMessage
      * <pre>
      * Optional. The URL of the network attachment that this address comes from in the
      * following format:
-     * projects/{project}/regions/{region_name}/networkAttachments/{network_attachment_name}.
+     * `projects/{project}/regions/{region_name}/networkAttachments/{network_attachment_name}`.
      * </pre>
      *
      * <code>optional string network_attachment = 224644052;</code>
@@ -7237,8 +7237,8 @@ public final class Address extends com.google.protobuf.GeneratedMessage
      *
      * <pre>
      * Optional. Producer Service's Service class ID for the region of this address. Can
-     * only be used with network_attachment. It is not possible to use on its own;
-     * however, network_attachment can be used without service_class_id.
+     * only be used with `network_attachment`. It is not possible to use on its
+     * own; however, `network_attachment` can be used without `service_class_id`.
      * </pre>
      *
      * <code>optional string service_class_id = 422763404;</code>
@@ -7254,8 +7254,8 @@ public final class Address extends com.google.protobuf.GeneratedMessage
      *
      * <pre>
      * Optional. Producer Service's Service class ID for the region of this address. Can
-     * only be used with network_attachment. It is not possible to use on its own;
-     * however, network_attachment can be used without service_class_id.
+     * only be used with `network_attachment`. It is not possible to use on its
+     * own; however, `network_attachment` can be used without `service_class_id`.
      * </pre>
      *
      * <code>optional string service_class_id = 422763404;</code>
@@ -7279,8 +7279,8 @@ public final class Address extends com.google.protobuf.GeneratedMessage
      *
      * <pre>
      * Optional. Producer Service's Service class ID for the region of this address. Can
-     * only be used with network_attachment. It is not possible to use on its own;
-     * however, network_attachment can be used without service_class_id.
+     * only be used with `network_attachment`. It is not possible to use on its
+     * own; however, `network_attachment` can be used without `service_class_id`.
      * </pre>
      *
      * <code>optional string service_class_id = 422763404;</code>
@@ -7304,8 +7304,8 @@ public final class Address extends com.google.protobuf.GeneratedMessage
      *
      * <pre>
      * Optional. Producer Service's Service class ID for the region of this address. Can
-     * only be used with network_attachment. It is not possible to use on its own;
-     * however, network_attachment can be used without service_class_id.
+     * only be used with `network_attachment`. It is not possible to use on its
+     * own; however, `network_attachment` can be used without `service_class_id`.
      * </pre>
      *
      * <code>optional string service_class_id = 422763404;</code>
@@ -7328,8 +7328,8 @@ public final class Address extends com.google.protobuf.GeneratedMessage
      *
      * <pre>
      * Optional. Producer Service's Service class ID for the region of this address. Can
-     * only be used with network_attachment. It is not possible to use on its own;
-     * however, network_attachment can be used without service_class_id.
+     * only be used with `network_attachment`. It is not possible to use on its
+     * own; however, `network_attachment` can be used without `service_class_id`.
      * </pre>
      *
      * <code>optional string service_class_id = 422763404;</code>
@@ -7348,8 +7348,8 @@ public final class Address extends com.google.protobuf.GeneratedMessage
      *
      * <pre>
      * Optional. Producer Service's Service class ID for the region of this address. Can
-     * only be used with network_attachment. It is not possible to use on its own;
-     * however, network_attachment can be used without service_class_id.
+     * only be used with `network_attachment`. It is not possible to use on its
+     * own; however, `network_attachment` can be used without `service_class_id`.
      * </pre>
      *
      * <code>optional string service_class_id = 422763404;</code>

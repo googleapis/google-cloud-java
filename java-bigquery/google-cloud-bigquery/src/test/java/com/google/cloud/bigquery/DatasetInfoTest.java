@@ -17,6 +17,7 @@
 package com.google.cloud.bigquery;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -66,6 +67,7 @@ public class DatasetInfoTest {
       ImmutableMap.of(
           "example-key1", "example-value1",
           "example-key2", "example-value2");
+  private static final Boolean IS_CASE_INSENSITIVE = true;
 
   private static final ExternalDatasetReference EXTERNAL_DATASET_REFERENCE =
       ExternalDatasetReference.newBuilder()
@@ -90,6 +92,7 @@ public class DatasetInfoTest {
           .setStorageBillingModel(STORAGE_BILLING_MODEL)
           .setMaxTimeTravelHours(MAX_TIME_TRAVEL_HOURS_7_DAYS)
           .setResourceTags(RESOURCE_TAGS)
+          .setIsCaseInsensitive(IS_CASE_INSENSITIVE)
           .build();
   private static final DatasetInfo DATASET_INFO_COMPLETE =
       DATASET_INFO.toBuilder()
@@ -186,6 +189,7 @@ public class DatasetInfoTest {
         MAX_TIME_TRAVEL_HOURS_5_DAYS,
         DATASET_INFO_WITH_MAX_TIME_TRAVEL_5_DAYS.getMaxTimeTravelHours());
     assertEquals(RESOURCE_TAGS, DATASET_INFO.getResourceTags());
+    assertEquals(IS_CASE_INSENSITIVE, DATASET_INFO.getIsCaseInsensitive());
   }
 
   @Test
@@ -208,6 +212,7 @@ public class DatasetInfoTest {
     assertNull(datasetInfo.getExternalDatasetReference());
     assertNull(datasetInfo.getStorageBillingModel());
     assertNull(datasetInfo.getMaxTimeTravelHours());
+    assertNull(datasetInfo.getIsCaseInsensitive());
 
     datasetInfo = DatasetInfo.of(DATASET_ID);
     assertEquals(DATASET_ID, datasetInfo.getDatasetId());
@@ -227,6 +232,7 @@ public class DatasetInfoTest {
     assertNull(datasetInfo.getExternalDatasetReference());
     assertNull(datasetInfo.getStorageBillingModel());
     assertNull(datasetInfo.getMaxTimeTravelHours());
+    assertNull(datasetInfo.getIsCaseInsensitive());
   }
 
   @Test
@@ -254,6 +260,24 @@ public class DatasetInfoTest {
         DATASET_INFO.toBuilder().setMaxTimeTravelHours(MAX_TIME_TRAVEL_HOURS_5_DAYS).build());
   }
 
+  @Test
+  void testIsCaseInsensitiveNull() {
+    DatasetInfo unset = DATASET_INFO.toBuilder().setIsCaseInsensitive(null).build();
+    assertNull(unset.getIsCaseInsensitive());
+    assertNull(unset.toPb().getIsCaseInsensitive());
+    assertNotEquals(DATASET_INFO, unset);
+    assertNotEquals(unset, DATASET_INFO.toBuilder().setIsCaseInsensitive(false).build());
+  }
+
+  @Test
+  void testIsCaseInsensitiveFalse() {
+    DatasetInfo caseSensitive = DATASET_INFO.toBuilder().setIsCaseInsensitive(false).build();
+    assertFalse(caseSensitive.getIsCaseInsensitive());
+    assertNotEquals(DATASET_INFO, caseSensitive);
+    compareDatasets(caseSensitive, DatasetInfo.fromPb(caseSensitive.toPb()));
+    assertTrue(caseSensitive.toString().contains("isCaseInsensitive=false"));
+  }
+
   private void compareDatasets(DatasetInfo expected, DatasetInfo value) {
     assertEquals(expected, value);
     assertEquals(expected.getDatasetId(), value.getDatasetId());
@@ -276,5 +300,6 @@ public class DatasetInfoTest {
     assertEquals(expected.getStorageBillingModel(), value.getStorageBillingModel());
     assertEquals(expected.getMaxTimeTravelHours(), value.getMaxTimeTravelHours());
     assertEquals(expected.getResourceTags(), value.getResourceTags());
+    assertEquals(expected.getIsCaseInsensitive(), value.getIsCaseInsensitive());
   }
 }

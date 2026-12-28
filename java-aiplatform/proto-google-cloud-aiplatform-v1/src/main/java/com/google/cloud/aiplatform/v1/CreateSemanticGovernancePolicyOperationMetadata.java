@@ -127,6 +127,75 @@ public final class CreateSemanticGovernancePolicyOperationMetadata
         : genericMetadata_;
   }
 
+  public static final int POLICY_ANALYSIS_FIELD_NUMBER = 2;
+  private com.google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis policyAnalysis_;
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The result of the conflict check run before saving the policy.
+   * Not set if the check isn't enabled for the project. `state` is SKIPPED
+   * when the request set `ignore_conflicts` or the policy isn't one the check
+   * compares.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis policy_analysis = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return Whether the policyAnalysis field is set.
+   */
+  @java.lang.Override
+  public boolean hasPolicyAnalysis() {
+    return ((bitField0_ & 0x00000002) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The result of the conflict check run before saving the policy.
+   * Not set if the check isn't enabled for the project. `state` is SKIPPED
+   * when the request set `ignore_conflicts` or the policy isn't one the check
+   * compares.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis policy_analysis = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The policyAnalysis.
+   */
+  @java.lang.Override
+  public com.google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis getPolicyAnalysis() {
+    return policyAnalysis_ == null
+        ? com.google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis.getDefaultInstance()
+        : policyAnalysis_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The result of the conflict check run before saving the policy.
+   * Not set if the check isn't enabled for the project. `state` is SKIPPED
+   * when the request set `ignore_conflicts` or the policy isn't one the check
+   * compares.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis policy_analysis = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysisOrBuilder
+      getPolicyAnalysisOrBuilder() {
+    return policyAnalysis_ == null
+        ? com.google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis.getDefaultInstance()
+        : policyAnalysis_;
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -144,6 +213,9 @@ public final class CreateSemanticGovernancePolicyOperationMetadata
     if (((bitField0_ & 0x00000001) != 0)) {
       output.writeMessage(1, getGenericMetadata());
     }
+    if (((bitField0_ & 0x00000002) != 0)) {
+      output.writeMessage(2, getPolicyAnalysis());
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -155,6 +227,9 @@ public final class CreateSemanticGovernancePolicyOperationMetadata
     size = 0;
     if (((bitField0_ & 0x00000001) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(1, getGenericMetadata());
+    }
+    if (((bitField0_ & 0x00000002) != 0)) {
+      size += com.google.protobuf.CodedOutputStream.computeMessageSize(2, getPolicyAnalysis());
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -178,6 +253,10 @@ public final class CreateSemanticGovernancePolicyOperationMetadata
     if (hasGenericMetadata()) {
       if (!getGenericMetadata().equals(other.getGenericMetadata())) return false;
     }
+    if (hasPolicyAnalysis() != other.hasPolicyAnalysis()) return false;
+    if (hasPolicyAnalysis()) {
+      if (!getPolicyAnalysis().equals(other.getPolicyAnalysis())) return false;
+    }
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -192,6 +271,10 @@ public final class CreateSemanticGovernancePolicyOperationMetadata
     if (hasGenericMetadata()) {
       hash = (37 * hash) + GENERIC_METADATA_FIELD_NUMBER;
       hash = (53 * hash) + getGenericMetadata().hashCode();
+    }
+    if (hasPolicyAnalysis()) {
+      hash = (37 * hash) + POLICY_ANALYSIS_FIELD_NUMBER;
+      hash = (53 * hash) + getPolicyAnalysis().hashCode();
     }
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
@@ -346,6 +429,7 @@ public final class CreateSemanticGovernancePolicyOperationMetadata
     private void maybeForceBuilderInitialization() {
       if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
         internalGetGenericMetadataFieldBuilder();
+        internalGetPolicyAnalysisFieldBuilder();
       }
     }
 
@@ -357,6 +441,11 @@ public final class CreateSemanticGovernancePolicyOperationMetadata
       if (genericMetadataBuilder_ != null) {
         genericMetadataBuilder_.dispose();
         genericMetadataBuilder_ = null;
+      }
+      policyAnalysis_ = null;
+      if (policyAnalysisBuilder_ != null) {
+        policyAnalysisBuilder_.dispose();
+        policyAnalysisBuilder_ = null;
       }
       return this;
     }
@@ -405,6 +494,11 @@ public final class CreateSemanticGovernancePolicyOperationMetadata
             genericMetadataBuilder_ == null ? genericMetadata_ : genericMetadataBuilder_.build();
         to_bitField0_ |= 0x00000001;
       }
+      if (((from_bitField0_ & 0x00000002) != 0)) {
+        result.policyAnalysis_ =
+            policyAnalysisBuilder_ == null ? policyAnalysis_ : policyAnalysisBuilder_.build();
+        to_bitField0_ |= 0x00000002;
+      }
       result.bitField0_ |= to_bitField0_;
     }
 
@@ -428,6 +522,9 @@ public final class CreateSemanticGovernancePolicyOperationMetadata
               .getDefaultInstance()) return this;
       if (other.hasGenericMetadata()) {
         mergeGenericMetadata(other.getGenericMetadata());
+      }
+      if (other.hasPolicyAnalysis()) {
+        mergePolicyAnalysis(other.getPolicyAnalysis());
       }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
@@ -462,6 +559,13 @@ public final class CreateSemanticGovernancePolicyOperationMetadata
                 bitField0_ |= 0x00000001;
                 break;
               } // case 10
+            case 18:
+              {
+                input.readMessage(
+                    internalGetPolicyAnalysisFieldBuilder().getBuilder(), extensionRegistry);
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -679,6 +783,252 @@ public final class CreateSemanticGovernancePolicyOperationMetadata
         genericMetadata_ = null;
       }
       return genericMetadataBuilder_;
+    }
+
+    private com.google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis policyAnalysis_;
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis,
+            com.google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis.Builder,
+            com.google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysisOrBuilder>
+        policyAnalysisBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The result of the conflict check run before saving the policy.
+     * Not set if the check isn't enabled for the project. `state` is SKIPPED
+     * when the request set `ignore_conflicts` or the policy isn't one the check
+     * compares.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis policy_analysis = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return Whether the policyAnalysis field is set.
+     */
+    public boolean hasPolicyAnalysis() {
+      return ((bitField0_ & 0x00000002) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The result of the conflict check run before saving the policy.
+     * Not set if the check isn't enabled for the project. `state` is SKIPPED
+     * when the request set `ignore_conflicts` or the policy isn't one the check
+     * compares.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis policy_analysis = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return The policyAnalysis.
+     */
+    public com.google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis getPolicyAnalysis() {
+      if (policyAnalysisBuilder_ == null) {
+        return policyAnalysis_ == null
+            ? com.google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis.getDefaultInstance()
+            : policyAnalysis_;
+      } else {
+        return policyAnalysisBuilder_.getMessage();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The result of the conflict check run before saving the policy.
+     * Not set if the check isn't enabled for the project. `state` is SKIPPED
+     * when the request set `ignore_conflicts` or the policy isn't one the check
+     * compares.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis policy_analysis = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder setPolicyAnalysis(
+        com.google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis value) {
+      if (policyAnalysisBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        policyAnalysis_ = value;
+      } else {
+        policyAnalysisBuilder_.setMessage(value);
+      }
+      bitField0_ |= 0x00000002;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The result of the conflict check run before saving the policy.
+     * Not set if the check isn't enabled for the project. `state` is SKIPPED
+     * when the request set `ignore_conflicts` or the policy isn't one the check
+     * compares.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis policy_analysis = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder setPolicyAnalysis(
+        com.google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis.Builder builderForValue) {
+      if (policyAnalysisBuilder_ == null) {
+        policyAnalysis_ = builderForValue.build();
+      } else {
+        policyAnalysisBuilder_.setMessage(builderForValue.build());
+      }
+      bitField0_ |= 0x00000002;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The result of the conflict check run before saving the policy.
+     * Not set if the check isn't enabled for the project. `state` is SKIPPED
+     * when the request set `ignore_conflicts` or the policy isn't one the check
+     * compares.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis policy_analysis = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder mergePolicyAnalysis(
+        com.google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis value) {
+      if (policyAnalysisBuilder_ == null) {
+        if (((bitField0_ & 0x00000002) != 0)
+            && policyAnalysis_ != null
+            && policyAnalysis_
+                != com.google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis
+                    .getDefaultInstance()) {
+          getPolicyAnalysisBuilder().mergeFrom(value);
+        } else {
+          policyAnalysis_ = value;
+        }
+      } else {
+        policyAnalysisBuilder_.mergeFrom(value);
+      }
+      if (policyAnalysis_ != null) {
+        bitField0_ |= 0x00000002;
+        onChanged();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The result of the conflict check run before saving the policy.
+     * Not set if the check isn't enabled for the project. `state` is SKIPPED
+     * when the request set `ignore_conflicts` or the policy isn't one the check
+     * compares.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis policy_analysis = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder clearPolicyAnalysis() {
+      bitField0_ = (bitField0_ & ~0x00000002);
+      policyAnalysis_ = null;
+      if (policyAnalysisBuilder_ != null) {
+        policyAnalysisBuilder_.dispose();
+        policyAnalysisBuilder_ = null;
+      }
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The result of the conflict check run before saving the policy.
+     * Not set if the check isn't enabled for the project. `state` is SKIPPED
+     * when the request set `ignore_conflicts` or the policy isn't one the check
+     * compares.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis policy_analysis = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public com.google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis.Builder
+        getPolicyAnalysisBuilder() {
+      bitField0_ |= 0x00000002;
+      onChanged();
+      return internalGetPolicyAnalysisFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The result of the conflict check run before saving the policy.
+     * Not set if the check isn't enabled for the project. `state` is SKIPPED
+     * when the request set `ignore_conflicts` or the policy isn't one the check
+     * compares.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis policy_analysis = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public com.google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysisOrBuilder
+        getPolicyAnalysisOrBuilder() {
+      if (policyAnalysisBuilder_ != null) {
+        return policyAnalysisBuilder_.getMessageOrBuilder();
+      } else {
+        return policyAnalysis_ == null
+            ? com.google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis.getDefaultInstance()
+            : policyAnalysis_;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The result of the conflict check run before saving the policy.
+     * Not set if the check isn't enabled for the project. `state` is SKIPPED
+     * when the request set `ignore_conflicts` or the policy isn't one the check
+     * compares.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis policy_analysis = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis,
+            com.google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis.Builder,
+            com.google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysisOrBuilder>
+        internalGetPolicyAnalysisFieldBuilder() {
+      if (policyAnalysisBuilder_ == null) {
+        policyAnalysisBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis,
+                com.google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis.Builder,
+                com.google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysisOrBuilder>(
+                getPolicyAnalysis(), getParentForChildren(), isClean());
+        policyAnalysis_ = null;
+      }
+      return policyAnalysisBuilder_;
     }
 
     // @@protoc_insertion_point(builder_scope:google.cloud.aiplatform.v1.CreateSemanticGovernancePolicyOperationMetadata)

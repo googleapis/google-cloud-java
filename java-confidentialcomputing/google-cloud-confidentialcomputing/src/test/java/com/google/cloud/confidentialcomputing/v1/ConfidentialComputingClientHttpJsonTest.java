@@ -322,6 +322,8 @@ public class ConfidentialComputingClientHttpJsonTest {
         VerifyConfidentialGkeRequest.newBuilder()
             .setChallenge(ChallengeName.of("[PROJECT]", "[LOCATION]", "[UUID]").toString())
             .setOptions(VerifyConfidentialGkeRequest.ConfidentialGkeOptions.newBuilder().build())
+            .setBmsaiAttestation(BmsaiAttestation.newBuilder().build())
+            .setVmIdentityToken("vmIdentityToken-417652124")
             .build();
 
     VerifyConfidentialGkeResponse actualResponse = client.verifyConfidentialGke(request);
@@ -354,6 +356,8 @@ public class ConfidentialComputingClientHttpJsonTest {
           VerifyConfidentialGkeRequest.newBuilder()
               .setChallenge(ChallengeName.of("[PROJECT]", "[LOCATION]", "[UUID]").toString())
               .setOptions(VerifyConfidentialGkeRequest.ConfidentialGkeOptions.newBuilder().build())
+              .setBmsaiAttestation(BmsaiAttestation.newBuilder().build())
+              .setVmIdentityToken("vmIdentityToken-417652124")
               .build();
       client.verifyConfidentialGke(request);
       Assert.fail("No exception raised");
