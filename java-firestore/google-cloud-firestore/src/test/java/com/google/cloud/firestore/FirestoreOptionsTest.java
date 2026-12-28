@@ -28,6 +28,9 @@ import com.google.cloud.firestore.v1.FirestoreSettings;
 import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.sdk.OpenTelemetrySdk;
 import io.opentelemetry.sdk.trace.SdkTracerProvider;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import org.junit.Assume;
 import org.junit.Test;
 
@@ -435,5 +438,46 @@ public class FirestoreOptionsTest {
     assertThat(updated.getEmulatorHost()).isEqualTo(emulatorHost);
     assertThat(updated.getTransportChannelProvider().needsEndpoint()).isFalse();
     assertThat(updated.getTransportChannelProvider().getEndpoint()).isEqualTo(emulatorHost);
+  }
+
+  @Test
+  public void requestTagsDefaultToEmpty() {
+    FirestoreOptions firestoreOptions =
+        FirestoreOptions.newBuilder().setProjectId(PROJECT_ID).build();
+    assertThat(firestoreOptions.getRequestTags()).isEmpty();
+  }
+
+  @Test
+  public void instantiateWithRequestTags() {
+    List<String> tags = Arrays.asList("tag1", "tag2");
+    FirestoreOptions firestoreOptions =
+        FirestoreOptions.newBuilder().setProjectId(PROJECT_ID).setRequestTags(tags).build();
+    assertThat(firestoreOptions.getRequestTags()).containsExactly("tag1", "tag2").inOrder();
+
+    FirestoreOptions copiedOptions = firestoreOptions.toBuilder().build();
+    assertThat(copiedOptions.getRequestTags()).containsExactly("tag1", "tag2").inOrder();
+    assertThat(firestoreOptions).isEqualTo(copiedOptions);
+    assertThat(firestoreOptions.hashCode()).isEqualTo(copiedOptions.hashCode());
+  }
+
+  @Test
+  public void requestTagsAreDefensivelyCopied() {
+    List<String> tags = new ArrayList<>(Arrays.asList("tag1"));
+    FirestoreOptions firestoreOptions =
+        FirestoreOptions.newBuilder().setProjectId(PROJECT_ID).setRequestTags(tags).build();
+    tags.add("tag2");
+    assertThat(firestoreOptions.getRequestTags()).containsExactly("tag1");
+  }
+
+  @Test
+  public void requestTagsAreIncludedInEquality() {
+    FirestoreOptions withTags =
+        FirestoreOptions.newBuilder()
+            .setProjectId(PROJECT_ID)
+            .setRequestTags(Arrays.asList("tag1"))
+            .build();
+    FirestoreOptions withOtherTags =
+        withTags.toBuilder().setRequestTags(Arrays.asList("tag2")).build();
+    assertThat(withTags).isNotEqualTo(withOtherTags);
   }
 }

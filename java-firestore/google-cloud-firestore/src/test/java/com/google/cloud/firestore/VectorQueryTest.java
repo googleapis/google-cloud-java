@@ -18,11 +18,13 @@ package com.google.cloud.firestore;
 
 import static com.google.cloud.firestore.LocalFirestoreHelper.COLLECTION_ID;
 import static com.google.cloud.firestore.LocalFirestoreHelper.DOCUMENT_NAME;
+import static com.google.cloud.firestore.LocalFirestoreHelper.executionOptionsWithTags;
 import static com.google.cloud.firestore.LocalFirestoreHelper.findNearest;
 import static com.google.cloud.firestore.LocalFirestoreHelper.query;
 import static com.google.cloud.firestore.LocalFirestoreHelper.queryResponse;
 import static com.google.cloud.firestore.LocalFirestoreHelper.queryResponseWithDone;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
@@ -36,6 +38,7 @@ import com.google.firestore.v1.RunQueryRequest;
 import com.google.firestore.v1.RunQueryResponse;
 import com.google.firestore.v1.StructuredQuery;
 import io.grpc.Status;
+import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 import org.junit.Before;
@@ -478,5 +481,22 @@ public class VectorQueryTest {
     assertEquals(snapshotA, snapshotB);
     assertNotEquals(snapshotA, snapshotC);
     assertNotEquals(snapshotA, snapshotD);
+  }
+
+  @Test
+  public void getWithExecutionOptionsSendsRequestTags() throws Exception {
+    doAnswer(queryResponse(DOCUMENT_NAME + "1"))
+        .when(firestoreMock)
+        .streamRequest(runQuery.capture(), streamObserverCapture.capture(), any());
+
+    queryA
+        .findNearest("vector", new double[] {1, -9.5}, 10, VectorQuery.DistanceMeasure.DOT_PRODUCT)
+        .get(executionOptionsWithTags("vector-tag"))
+        .get();
+
+    RunQueryRequest request = runQuery.getValue();
+    assertEquals(
+        Collections.singletonList("vector-tag"), request.getRequestOptions().getRequestTagsList());
+    assertFalse(request.hasExplainOptions());
   }
 }
