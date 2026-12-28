@@ -20,6 +20,7 @@ import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
 import static org.junit.Assert.assertThrows;
 
+import com.google.api.client.googleapis.MethodOverride;
 import com.google.api.client.googleapis.batch.BatchCallback;
 import com.google.api.client.googleapis.batch.BatchRequest;
 import com.google.api.client.http.GenericUrl;
@@ -46,16 +47,23 @@ import io.opentelemetry.sdk.testing.exporter.InMemoryMetricReader;
 import java.io.IOException;
 import java.net.URL;
 import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
+import org.jspecify.annotations.Nullable;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
 public final class StorageHttpMetricsInterceptorTest {
+
+  private static final String DOWNLOAD_URL =
+      "https://storage.googleapis.com/download/storage/v1/b/my-b/o/my-obj";
+  private static final String OBJECT_URL =
+      "https://storage.googleapis.com/storage/v1/b/my-b/o/my-obj";
 
   private InMemoryMetricReader reader;
   private SdkMeterProvider meterProvider;
@@ -187,6 +195,22 @@ public final class StorageHttpMetricsInterceptorTest {
   }
 
   @Test
+  public void isMediaDownloadRequest_cases() throws IOException {
+    assertMediaDownloadRequest("GET", DOWNLOAD_URL, null, true);
+    assertMediaDownloadRequest(
+        "GET", "https://storage.googleapis.com//download/storage/v1/b/my-b/o/my-obj", null, true);
+    assertMediaDownloadRequest("GET", OBJECT_URL + "?alt=media", null, true);
+    assertMediaDownloadRequest("POST", DOWNLOAD_URL, "GET", true);
+    assertMediaDownloadRequest(
+        "POST", "https://storage.googleapis.com//download/storage/v1/b/my-b/o/my-obj", "GET", true);
+    assertMediaDownloadRequest("POST", DOWNLOAD_URL, "PATCH", false);
+    assertMediaDownloadRequest("GET", OBJECT_URL + "?alt=json", null, false);
+    assertMediaDownloadRequest("GET", OBJECT_URL, null, false);
+    assertMediaDownloadRequest("GET", "https://storage.googleapis.com", null, false);
+    assertMediaDownloadRequest("POST", DOWNLOAD_URL, null, false);
+  }
+
+  @Test
   public void initialize_chainsDelegateExecuteAndResponseInterceptors() throws IOException {
     AtomicBoolean delegateCalled = new AtomicBoolean(false);
     AtomicBoolean execCalled = new AtomicBoolean(false);
@@ -235,6 +259,7 @@ public final class StorageHttpMetricsInterceptorTest {
         .isEqualTo("storage.googleapis.com");
     assertThat(attrs.get(StorageClientMetrics.KEY_ERROR_TYPE))
         .isEqualTo(StorageErrorTypeMapper.STATUS_OK);
+    assertThat(ttfbPoints()).isEmpty();
   }
 
   @Test
@@ -262,6 +287,74 @@ public final class StorageHttpMetricsInterceptorTest {
           .that(point.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
           .isEqualTo(expectedErrorType);
     }
+    assertThat(ttfbPoints()).isEmpty();
+  }
+
+  @Test
+  public void initialize_mediaDownload200_recordsTtfbAndAttributes() throws IOException {
+    HttpRequestInitializer interceptor = httpOptions.decorateWithMetrics(null);
+    HttpTransport transport = createAdvancingTransport(200, 250_000_000L);
+    transport
+        .createRequestFactory(interceptor)
+        .buildGetRequest(
+            new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b/o/my-obj?alt=media"))
+        .execute();
+
+    HistogramPointData ttfbPoint = assertTtfb("ReadObject", 1L, 0.25);
+    assertThat(ttfbPoint.getAttributes())
+        .isEqualTo(
+            Attributes.builder()
+                .put(
+                    StorageClientMetrics.KEY_GCP_CLIENT_SERVICE,
+                    StorageClientMetrics.SERVICE_STORAGE)
+                .put(StorageClientMetrics.KEY_GCP_CLIENT_VERSION, StorageOptions.version())
+                .put(
+                    StorageClientMetrics.KEY_GCP_CLIENT_ARTIFACT,
+                    StorageClientMetrics.ARTIFACT_STORAGE)
+                .put(StorageClientMetrics.KEY_RPC_SYSTEM_NAME, "http")
+                .put(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION, "ReadObject")
+                .put(
+                    StorageClientMetrics.KEY_NETWORK_PATH,
+                    StorageClientMetrics.NETWORK_PATH_CLOUDPATH)
+                .put(StorageClientMetrics.KEY_SERVER_ADDRESS, "storage.googleapis.com")
+                .build());
+  }
+
+  @Test
+  public void initialize_postToDownloadUrl_doesNotRecordTtfb() throws IOException {
+    HttpRequestInitializer interceptor = httpOptions.decorateWithMetrics(null);
+    HttpTransport transport = createAdvancingTransport(200, 120_000_000L);
+    transport
+        .createRequestFactory(interceptor)
+        .buildPostRequest(
+            new GenericUrl("https://storage.googleapis.com/download/storage/v1/b/my-b/o/my-obj"),
+            null)
+        .execute();
+
+    List<HistogramPointData> points = durationPoints();
+    assertThat(points).hasSize(1);
+    assertThat(points.get(0).getAttributes().get(StorageClientMetrics.KEY_HTTP_REQUEST_METHOD))
+        .isEqualTo("POST");
+    assertThat(ttfbPoints()).isEmpty();
+  }
+
+  @Test
+  public void initialize_methodOverrideGetToDownloadUrl_recordsTtfb() throws IOException {
+    HttpRequestInitializer interceptor = httpOptions.decorateWithMetrics(null);
+    HttpTransport transport = createAdvancingTransport(200, 120_000_000L);
+    HttpRequest request =
+        transport
+            .createRequestFactory(interceptor)
+            .buildPostRequest(
+                new GenericUrl(
+                    "https://storage.googleapis.com/download/storage/v1/b/my-b/o/my-obj"),
+                null);
+    request.getHeaders().set(MethodOverride.HEADER, "GET");
+    request.execute();
+
+    HistogramPointData ttfbPoint = assertTtfb("ReadObject", 1L, 0.12);
+    assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_SERVER_ADDRESS))
+        .isEqualTo("storage.googleapis.com");
   }
 
   @Test
@@ -283,7 +376,8 @@ public final class StorageHttpMetricsInterceptorTest {
         transport
             .createRequestFactory(interceptor)
             .buildGetRequest(
-                new GenericUrl("https://storage.googleapis.com/storage/v1/b/missing-bucket"));
+                new GenericUrl(
+                    "https://storage.googleapis.com/download/storage/v1/b/my-b/o/missing-obj?alt=media"));
     request.setThrowExceptionOnExecuteError(false);
     request.execute();
 
@@ -292,6 +386,10 @@ public final class StorageHttpMetricsInterceptorTest {
     List<HistogramPointData> points = durationPoints();
     assertThat(points).hasSize(1);
     assertPoint(points, 404L, 1L, 0.08, StorageErrorTypeMapper.STATUS_NOT_FOUND);
+
+    HistogramPointData ttfbPoint = assertTtfb("ReadObject", 1L, 0.08);
+    assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_SERVER_ADDRESS))
+        .isEqualTo("storage.googleapis.com");
   }
 
   @Test
@@ -316,13 +414,17 @@ public final class StorageHttpMetricsInterceptorTest {
     HttpRequest req =
         transport
             .createRequestFactory(interceptor)
-            .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"));
+            .buildGetRequest(
+                new GenericUrl(
+                    "https://storage.googleapis.com/download/storage/v1/b/my-b/o/my-obj?alt=media"));
     req.execute();
 
     List<HistogramPointData> points = durationPoints();
     assertThat(points).hasSize(2);
     assertPoint(points, 0L, 1L, 0.10, StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
     assertPoint(points, 200L, 1L, 0.20, StorageErrorTypeMapper.STATUS_OK);
+
+    assertTtfb("ReadObject", 1L, 0.20);
   }
 
   @Test
@@ -334,7 +436,7 @@ public final class StorageHttpMetricsInterceptorTest {
                 (req, response, supportsRetry) -> {
                   if (response.getStatusCode() == 401) {
                     // Simulate token refresh latency inside the UnsuccessfulResponseHandler;
-                    // the 401 request duration must be captured before this handler runs.
+                    // the 401 request duration and TTFB must be captured before this handler runs.
                     clock.advance(200_000_000L);
                     return true;
                   }
@@ -357,13 +459,19 @@ public final class StorageHttpMetricsInterceptorTest {
     HttpRequest req =
         transport
             .createRequestFactory(interceptor)
-            .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"));
+            .buildGetRequest(
+                new GenericUrl(
+                    "https://storage.googleapis.com/download/storage/v1/b/my-b/o/my-obj?alt=media"));
     req.execute();
 
     List<HistogramPointData> points = durationPoints();
     assertThat(points).hasSize(2);
     assertPoint(points, 401L, 1L, 0.09, "UNAUTHENTICATED");
     assertPoint(points, 200L, 1L, 0.18, StorageErrorTypeMapper.STATUS_OK);
+
+    HistogramPointData ttfbPoint = assertTtfb("ReadObject", 2L, 0.27);
+    assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_SERVER_ADDRESS))
+        .isEqualTo("storage.googleapis.com");
   }
 
   @Test
@@ -440,6 +548,7 @@ public final class StorageHttpMetricsInterceptorTest {
     assertThat(points).hasSize(1);
     assertPoint(
         points, 200L, 2L, 0.20, StorageErrorTypeMapper.STATUS_OK, "POST", "/batch/storage/v1");
+    assertThat(ttfbPoints()).isEmpty();
   }
 
   @Test
@@ -727,6 +836,30 @@ public final class StorageHttpMetricsInterceptorTest {
   }
 
   @Test
+  public void httpStorageRpc_readAllBytes_recordsTtfb() throws Exception {
+    HttpTransport transport =
+        createTransport(
+            (method, url) -> {
+              clock.advance(110_000_000L);
+              return new MockLowLevelHttpResponse()
+                  .setStatusCode(200)
+                  .setContentType("application/octet-stream")
+                  .setContent("hello");
+            });
+
+    try (Storage storage = createHttpStorage(transport)) {
+      assertThat(storage.readAllBytes(BlobId.of("my-b", "my-obj")))
+          .isEqualTo("hello".getBytes(StandardCharsets.UTF_8));
+    }
+
+    HistogramPointData ttfbPoint = assertTtfb("ReadObject", 1L, 0.11);
+    assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME))
+        .isEqualTo("http");
+    assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_NETWORK_PATH))
+        .isEqualTo(StorageClientMetrics.NETWORK_PATH_CLOUDPATH);
+  }
+
+  @Test
   public void decorateWithMetrics_whenMetricsDisabled_returnsInputUnchanged() {
     HttpStorageOptions disabledOptions =
         StorageOptions.http()
@@ -739,9 +872,43 @@ public final class StorageHttpMetricsInterceptorTest {
     assertThat(disabledOptions.decorateWithMetrics(null)).isNull();
   }
 
+  private static void assertMediaDownloadRequest(
+      String method, String url, @Nullable String methodOverride, boolean expected)
+      throws IOException {
+    HttpRequest request =
+        new MockHttpTransport()
+            .createRequestFactory()
+            .buildRequest(method, new GenericUrl(url), null);
+    if (methodOverride != null) {
+      request.getHeaders().set(MethodOverride.HEADER, methodOverride);
+    }
+    assertWithMessage("%s %s (override=%s)", method, url, methodOverride)
+        .that(StorageHttpMetricsInterceptor.isMediaDownloadRequest(request))
+        .isEqualTo(expected);
+  }
+
+  private HistogramPointData assertTtfb(String operation, long expectedCount, double expectedSum) {
+    List<HistogramPointData> ttfb = ttfbPoints();
+    assertThat(ttfb).hasSize(1);
+    HistogramPointData ttfbPoint = ttfb.get(0);
+    assertThat(ttfbPoint.getCount()).isEqualTo(expectedCount);
+    assertThat(ttfbPoint.getSum()).isWithin(1e-6).of(expectedSum);
+    assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
+        .isEqualTo(operation);
+    return ttfbPoint;
+  }
+
   private List<HistogramPointData> durationPoints() {
+    return histogramPoints(StorageClientMetrics.METRIC_HTTP_CLIENT_REQUEST_DURATION);
+  }
+
+  private List<HistogramPointData> ttfbPoints() {
+    return histogramPoints(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_TTFB);
+  }
+
+  private List<HistogramPointData> histogramPoints(String metricName) {
     return reader.collectAllMetrics().stream()
-        .filter(m -> m.getName().equals(StorageClientMetrics.METRIC_HTTP_CLIENT_REQUEST_DURATION))
+        .filter(m -> m.getName().equals(metricName))
         .findFirst()
         .map(m -> ImmutableList.copyOf(m.getHistogramData().getPoints()))
         .orElse(ImmutableList.of());
