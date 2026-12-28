@@ -381,7 +381,14 @@ public class TrafficForecastSegmentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `TrafficForecastSegment` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getTrafficForecastSegment(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TrafficForecastSegmentServiceSettings}.
+   *
+   * <p>Retrieves a `TrafficForecastSegment` object.
    *
    * <p>Sample code:
    *
@@ -560,7 +567,14 @@ public class TrafficForecastSegmentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `TrafficForecastSegment` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTrafficForecastSegments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TrafficForecastSegmentServiceSettings}.
+   *
+   * <p>Lists `TrafficForecastSegment` objects.
    *
    * <p>Sample code:
    *
@@ -711,7 +725,14 @@ public class TrafficForecastSegmentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a `TrafficForecastSegment` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createTrafficForecastSegment(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TrafficForecastSegmentServiceSettings}.
+   *
+   * <p>Creates a `TrafficForecastSegment` object.
    *
    * <p>Sample code:
    *
@@ -852,7 +873,14 @@ public class TrafficForecastSegmentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates `TrafficForecastSegment` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchCreateTrafficForecastSegments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TrafficForecastSegmentServiceSettings}.
+   *
+   * <p>Creates `TrafficForecastSegment` objects.
    *
    * <p>Sample code:
    *
@@ -956,7 +984,14 @@ public class TrafficForecastSegmentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `TrafficForecastSegment` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateTrafficForecastSegment(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TrafficForecastSegmentServiceSettings}.
+   *
+   * <p>Updates a `TrafficForecastSegment` object.
    *
    * <p>Sample code:
    *
@@ -1097,7 +1132,14 @@ public class TrafficForecastSegmentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch updates `TrafficForecastSegment` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchUpdateTrafficForecastSegments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TrafficForecastSegmentServiceSettings}.
+   *
+   * <p>Batch updates `TrafficForecastSegment` objects.
    *
    * <p>Sample code:
    *

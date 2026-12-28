@@ -32,13 +32,21 @@ package com.google.shopping.merchant.accounts.v1;
  * program, which enables products from a business's store to be shown across
  * Google for free.
  *
+ * For more information, see
+ * [Manage
+ * programs](https://developers.google.com/merchant/api/guides/programs/overview).
+ *
  * The following list is the available set of program resource IDs accessible
  * through the API:
  *
- * * `checkout`
+ * * [`checkout`](https://developers.google.com/merchant/api/guides/products/checkout-settings)
  * * `free-listings`
+ * * [`loyalty`](https://developers.google.com/merchant/api/guides/loyalty/loyalty-programs)
  * * `product-ratings`
  * * `shopping-ads`
+ * * [`ucp-integration` (limited
+ * access)](https://developers.google.com/merchant/api/reference/rest/accounts_v1alpha/accounts.programs.ucpSettings)
+ * * [`youtube-affiliate`](https://support.google.com/merchants/answer/14815513)
  * * `youtube-shopping-checkout`
  * </pre>
  *
@@ -2128,13 +2136,21 @@ public final class Program extends com.google.protobuf.GeneratedMessage
    * program, which enables products from a business's store to be shown across
    * Google for free.
    *
+   * For more information, see
+   * [Manage
+   * programs](https://developers.google.com/merchant/api/guides/programs/overview).
+   *
    * The following list is the available set of program resource IDs accessible
    * through the API:
    *
-   * * `checkout`
+   * * [`checkout`](https://developers.google.com/merchant/api/guides/products/checkout-settings)
    * * `free-listings`
+   * * [`loyalty`](https://developers.google.com/merchant/api/guides/loyalty/loyalty-programs)
    * * `product-ratings`
    * * `shopping-ads`
+   * * [`ucp-integration` (limited
+   * access)](https://developers.google.com/merchant/api/reference/rest/accounts_v1alpha/accounts.programs.ucpSettings)
+   * * [`youtube-affiliate`](https://support.google.com/merchants/answer/14815513)
    * * `youtube-shopping-checkout`
    * </pre>
    *

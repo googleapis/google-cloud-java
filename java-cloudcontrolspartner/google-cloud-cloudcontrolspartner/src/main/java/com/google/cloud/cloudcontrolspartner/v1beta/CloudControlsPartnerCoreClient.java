@@ -493,7 +493,13 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single workload
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getWorkload(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudControlsPartnerCoreSettings}.
+   *
+   * <p>Gets details of a single workload
    *
    * <p>Sample code:
    *
@@ -658,7 +664,14 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists customer workloads for a given customer org id
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listWorkloads(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudControlsPartnerCoreSettings}.
+   *
+   * <p>Lists customer workloads for a given customer org id
    *
    * <p>Sample code:
    *
@@ -786,7 +799,13 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single customer
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCustomer(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudControlsPartnerCoreSettings}.
+   *
+   * <p>Gets details of a single customer
    *
    * <p>Sample code:
    *
@@ -949,7 +968,14 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists customers of a partner identified by its Google Cloud organization ID
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCustomers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudControlsPartnerCoreSettings}.
+   *
+   * <p>Lists customers of a partner identified by its Google Cloud organization ID
    *
    * <p>Sample code:
    *
@@ -1084,7 +1110,14 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the EKM connections associated with a workload
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getEkmConnections(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudControlsPartnerCoreSettings}.
+   *
+   * <p>Gets the EKM connections associated with a workload
    *
    * <p>Sample code:
    *
@@ -1210,7 +1243,14 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the partner permissions granted for a workload
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPartnerPermissions(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudControlsPartnerCoreSettings}.
+   *
+   * <p>Gets the partner permissions granted for a workload
    *
    * <p>Sample code:
    *
@@ -1405,8 +1445,15 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deprecated: Only returns access approval requests directly associated with an assured workload
-   * folder.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAccessApprovalRequests(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudControlsPartnerCoreSettings}.
+   *
+   * <p>Deprecated: Only returns access approval requests directly associated with an assured
+   * workload folder.
    *
    * <p>Sample code:
    *
@@ -1538,7 +1585,13 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get details of a Partner.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPartner(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudControlsPartnerCoreSettings}.
+   *
+   * <p>Get details of a Partner.
    *
    * <p>Sample code:
    *
@@ -1679,7 +1732,13 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new customer.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createCustomer(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudControlsPartnerCoreSettings}.
+   *
+   * <p>Creates a new customer.
    *
    * <p>Sample code:
    *
@@ -1771,7 +1830,13 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update details of a single customer
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCustomer(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudControlsPartnerCoreSettings}.
+   *
+   * <p>Update details of a single customer
    *
    * <p>Sample code:
    *
@@ -1887,7 +1952,13 @@ public class CloudControlsPartnerCoreClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete details of a single customer
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteCustomer(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudControlsPartnerCoreSettings}.
+   *
+   * <p>Delete details of a single customer
    *
    * <p>Sample code:
    *

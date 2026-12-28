@@ -301,7 +301,14 @@ public class MessagesV1Beta3Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Request the job status.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listJobMessages(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MessagesV1Beta3Settings}.
+   *
+   * <p>Request the job status.
    *
    * <p>To request the status of a job, we recommend using `projects.locations.jobs.messages.list`
    * with a [regional endpoint]

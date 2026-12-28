@@ -33,8 +33,11 @@ package com.google.shopping.merchant.accounts.v1;
  * `geotarget_area`, or `radius_area`.
  *
  * For more information, see [Set up regions
- * ](https://support.google.com/merchants/answer/7410946#zippy=%2Ccreate-a-new-region)
- * for more information.
+ * ](https://support.google.com/merchants/answer/7410946#zippy=%2Ccreate-a-new-region),
+ * [Create and update
+ * regions](https://developers.google.com/merchant/api/guides/accounts/regions),
+ * and [Manage region
+ * batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).
  * </pre>
  *
  * Protobuf type {@code google.shopping.merchant.accounts.v1.Region}
@@ -5234,8 +5237,11 @@ public final class Region extends com.google.protobuf.GeneratedMessage
    * `geotarget_area`, or `radius_area`.
    *
    * For more information, see [Set up regions
-   * ](https://support.google.com/merchants/answer/7410946#zippy=%2Ccreate-a-new-region)
-   * for more information.
+   * ](https://support.google.com/merchants/answer/7410946#zippy=%2Ccreate-a-new-region),
+   * [Create and update
+   * regions](https://developers.google.com/merchant/api/guides/accounts/regions),
+   * and [Manage region
+   * batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).
    * </pre>
    *
    * Protobuf type {@code google.shopping.merchant.accounts.v1.Region}

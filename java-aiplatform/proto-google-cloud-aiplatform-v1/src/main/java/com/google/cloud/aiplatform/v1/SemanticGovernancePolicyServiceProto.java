@@ -73,6 +73,18 @@ public final class SemanticGovernancePolicyServiceProto extends com.google.proto
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_aiplatform_v1_DeleteSemanticGovernancePolicyRequest_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_aiplatform_v1_SemanticGovernancePolicyFinding_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_aiplatform_v1_SemanticGovernancePolicyFinding_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_aiplatform_v1_SemanticGovernancePolicyFinding_InvolvedPolicy_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_aiplatform_v1_SemanticGovernancePolicyFinding_InvolvedPolicy_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_aiplatform_v1_SemanticGovernancePolicyAnalysis_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_aiplatform_v1_SemanticGovernancePolicyAnalysis_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_aiplatform_v1_AgentResponseCustomization_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_aiplatform_v1_AgentResponseCustomization_fieldAccessorTable;
@@ -104,7 +116,8 @@ public final class SemanticGovernancePolicyServiceProto extends com.google.proto
           + "/api/field_behavior.proto\032\031google/api/re"
           + "source.proto\032*google/cloud/aiplatform/v1/operation.proto\032#google/longrunning/ope"
           + "rations.proto\032\033google/protobuf/empty.proto\032"
-          + " google/protobuf/field_mask.proto\032\037google/protobuf/timestamp.proto\"\336\006\n"
+          + " google/protobuf/field_mask.proto\032\037go"
+          + "ogle/protobuf/timestamp.proto\032\027google/rpc/status.proto\"\336\006\n"
           + "\030SemanticGovernancePolicy\022\022\n"
           + "\004name\030\001 \001(\tB\004\342A\001\010\0225\n"
           + "\013create_time\030\002"
@@ -117,96 +130,132 @@ public final class SemanticGovernancePolicyServiceProto extends com.google.proto
           + "\033natural_language_constraint\030\007 \001(\tB\004\342A\001\002\022:\n"
           + "\005agent\030\010 \001(\tB+\342A\001\002\372A$\n"
           + "\"agentregistry.googleapis.com/Agent\022U\n"
-          + "\tmcp_tools\030\t \003(\0132<.google.cloud"
-          + ".aiplatform.v1.SemanticGovernancePolicy.McpToolB\004\342A\001\001\022\034\n"
+          + "\tmcp_tools\030\t \003(\0132<.google.cloud.aiplatform.v1."
+          + "SemanticGovernancePolicy.McpToolB\004\342A\001\001\022\034\n"
           + "\016agent_identity\030\n"
           + " \001(\tB\004\342A\001\003\022b\n"
-          + "\034agent_response_customization\030\014 \001("
-          + "\01326.google.cloud.aiplatform.v1.AgentResponseCustomizationB\004\342A\001\001\032c\n"
+          + "\034agent_response_customization\030\014 \001(\01326.google.clou"
+          + "d.aiplatform.v1.AgentResponseCustomizationB\004\342A\001\001\032c\n"
           + "\007McpTool\022C\n\n"
           + "mcp_server\030\001 \001(\tB/\342A\001\002\372A(\n"
           + "&agentregistry.googleapis.com/McpServer\022\023\n"
           + "\005tools\030\002 \003(\tB\004\342A\001\002:\317\001\352A\313\001\n"
-          + "2aiplatform.googleapis.com/SemanticGovernancePolicy\022_projects/{proje"
-          + "ct}/locations/{location}/semanticGovernancePolicies/{semantic_governance_policy}"
-          + "*\032semanticGovernancePolicies2\030semanticGovernancePolicy\"\201\002\n"
+          + "2aiplatform.googleapis.com/SemanticGovernancePolicy\022_projects/{project}/locations/{"
+          + "location}/semanticGovernancePolicies/{semantic_governance_policy}*\032semanticGover"
+          + "nancePolicies2\030semanticGovernancePolicy\"\241\002\n"
           + "%CreateSemanticGovernancePolicyRequest\022K\n"
-          + "\006parent\030\001 \001(\tB;\342A\001\002\372A"
-          + "4\0222aiplatform.googleapis.com/SemanticGovernancePolicy\022^\n"
-          + "\032semantic_governance_policy\030\002"
-          + " \001(\01324.google.cloud.aiplatform.v1.SemanticGovernancePolicyB\004\342A\001\002\022+\n"
-          + "\035semantic_governance_policy_id\030\003 \001(\tB\004\342A\001\002\"o\n"
+          + "\006parent\030\001 \001(\tB;\342A\001\002\372A4\0222aiplatform.g"
+          + "oogleapis.com/SemanticGovernancePolicy\022^\n"
+          + "\032semantic_governance_policy\030\002 \001(\01324.goo"
+          + "gle.cloud.aiplatform.v1.SemanticGovernancePolicyB\004\342A\001\002\022+\n"
+          + "\035semantic_governance_policy_id\030\003 \001(\tB\004\342A\001\002\022\036\n"
+          + "\020ignore_conflicts\030\005 \001(\010B\004\342A\001\001\"o\n"
           + "\"GetSemanticGovernancePolicyRequest\022I\n"
           + "\004name\030\001 \001(\tB;\342A\001\002\372A4\n"
           + "2aiplatform.googleapis.com/SemanticGovernancePolicy\"\247\001\n"
           + "%ListSemanticGovernancePoliciesRequest\022K\n"
-          + "\006parent\030\001 \001("
-          + "\tB;\342A\001\002\372A4\0222aiplatform.googleapis.com/SemanticGovernancePolicy\022\027\n"
+          + "\006parent\030\001 \001(\tB;\342A\001\002\372A4\0222aiplatf"
+          + "orm.googleapis.com/SemanticGovernancePolicy\022\027\n"
           + "\tpage_size\030\002 \001(\005B\004\342A\001\001\022\030\n\n"
           + "page_token\030\003 \001(\tB\004\342A\001\001\"\235\001\n"
           + "&ListSemanticGovernancePoliciesResponse\022Z\n"
-          + "\034semantic_governance_policies\030\001 \003(\01324"
-          + ".google.cloud.aiplatform.v1.SemanticGovernancePolicy\022\027\n"
-          + "\017next_page_token\030\002 \001(\t\"\276\001\n"
+          + "\034semantic_governance_policies\030\001"
+          + " \003(\01324.google.cloud.aiplatform.v1.SemanticGovernancePolicy\022\027\n"
+          + "\017next_page_token\030\002 \001(\t\"\336\001\n"
           + "%UpdateSemanticGovernancePolicyRequest\022^\n"
-          + "\032semantic_governance_policy\030\001 \001(\01324.go"
-          + "ogle.cloud.aiplatform.v1.SemanticGovernancePolicyB\004\342A\001\002\0225\n"
+          + "\032semantic_governance_policy\030\001"
+          + " \001(\01324.google.cloud.aiplatform.v1.SemanticGovernancePolicyB\004\342A\001\002\0225\n"
           + "\013update_mask\030\002"
-          + " \001(\0132\032.google.protobuf.FieldMaskB\004\342A\001\001\"\206\001\n"
+          + " \001(\0132\032.google.protobuf.FieldMaskB\004\342A\001\001\022\036\n"
+          + "\020ignore_conflicts\030\004 \001(\010B\004\342A\001\001\"\206\001\n"
           + "%DeleteSemanticGovernancePolicyRequest\022I\n"
           + "\004name\030\001 \001(\tB;\342A\001\002\372A4\n"
           + "2aiplatform.googleapis.com/SemanticGovernancePolicy\022\022\n"
-          + "\004etag\030\002 \001(\tB\004\342A\001\001\":\n"
+          + "\004etag\030\002 \001(\tB\004\342A\001\001\"\276\004\n"
+          + "\037SemanticGovernancePolicyFinding\022[\n"
+          + "\004type\030\001 \001(\0162G.google.clou"
+          + "d.aiplatform.v1.SemanticGovernancePolicyFinding.FindingTypeB\004\342A\001\003\022k\n"
+          + "\021involved_policies\030\002 \003(\0132J.google.cloud.aiplatform.v"
+          + "1.SemanticGovernancePolicyFinding.InvolvedPolicyB\004\342A\001\003\022\024\n"
+          + "\006reason\030\003 \001(\tB\004\342A\001\003\022\031\n"
+          + "\013explanation\030\004 \001(\tB\004\342A\001\003\022\035\n"
+          + "\017example_request\030\005 \001(\tB\004\342A\001\003\022\034\n"
+          + "\016affected_tools\030\007 \003(\tB\004\342A\001\003\032\210\001\n"
+          + "\016InvolvedPolicy\022_\n"
+          + "\032semantic_governance_policy\030\001 \001(\tB;\342A\001\003\372A4\n"
+          + "2aiplatform.googleapis.com/SemanticGovernancePolicy\022\025\n"
+          + "\007excerpt\030\002 \001(\tB\004\342A\001\003\"X\n"
+          + "\013FindingType\022\034\n"
+          + "\030FINDING_TYPE_UNSPECIFIED\020\000\022\014\n"
+          + "\010CONFLICT\020\001\022\016\n\n"
+          + "OVERRIDDEN\020\002\022\r\n"
+          + "\tREDUNDANT\020\003\"\277\002\n"
+          + " SemanticGovernancePolicyAnalysis\022W\n"
+          + "\005state\030\001 \001(\0162B.google.cloud.aiplatform.v1.Seman"
+          + "ticGovernancePolicyAnalysis.StateB\004\342A\001\003\022\'\n"
+          + "\005error\030\002 \001(\0132\022.google.rpc.StatusB\004\342A\001\003\022S\n"
+          + "\010findings\030\003 \003(\0132;.google.cloud.aiplat"
+          + "form.v1.SemanticGovernancePolicyFindingB\004\342A\001\003\"D\n"
+          + "\005State\022\025\n"
+          + "\021STATE_UNSPECIFIED\020\000\022\013\n"
+          + "\007CHECKED\020\001\022\n\n"
+          + "\006FAILED\020\002\022\013\n"
+          + "\007SKIPPED\020\003\":\n"
           + "\032AgentResponseCustomization\022\034\n"
-          + "\016denial_message\030\001 \001(\tB\004\342A\001\001\"\201\001\n"
+          + "\016denial_message\030\001 \001(\tB\004\342A\001\001\"\336\001\n"
           + "/CreateSemanticGovernancePolicyOperationMetadata\022N\n"
-          + "\020generic_metadata\030\001 \001(\01324.google.cloud"
-          + ".aiplatform.v1.GenericOperationMetadata\"\201\001\n"
-          + "/UpdateSemanticGovernancePolicyOperationMetadata\022N\n"
-          + "\020generic_metadata\030\001 \001(\01324."
-          + "google.cloud.aiplatform.v1.GenericOperationMetadata\"\201\001\n"
-          + "/DeleteSemanticGovernancePolicyOperationMetadata\022N\n"
           + "\020generic_metadata\030\001"
-          + " \001(\01324.google.cloud.aiplatform.v1.GenericOperationMetadata2\346\014\n"
+          + " \001(\01324.google.cloud.aiplatform.v1.GenericOperationMetadata\022[\n"
+          + "\017policy_analysis\030\002 \001(\0132<.google.cloud.aiplatform.v"
+          + "1.SemanticGovernancePolicyAnalysisB\004\342A\001\003\"\336\001\n"
+          + "/UpdateSemanticGovernancePolicyOperationMetadata\022N\n"
+          + "\020generic_metadata\030\001 \001(\01324"
+          + ".google.cloud.aiplatform.v1.GenericOperationMetadata\022[\n"
+          + "\017policy_analysis\030\002 \001(\0132<."
+          + "google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysisB\004\342A\001\003\"\201\001\n"
+          + "/DeleteSemanticGovernancePolicyOperationMetadata\022N\n"
+          + "\020generic_metadata\030\001 \001(\01324.google.cloud.a"
+          + "iplatform.v1.GenericOperationMetadata2\346\014\n"
           + "\037SemanticGovernancePolicyService\022\367\002\n"
-          + "\036CreateSemanticGovernancePolicy\022A.google.cloud.aiplatform"
-          + ".v1.CreateSemanticGovernancePolicyRequest\032\035.google.longrunning.Operation\"\362\001\312AK\n"
-          + "\030SemanticGovernancePolicy\022/CreateSemantic"
-          + "GovernancePolicyOperationMetadata\332A?parent,semantic_governance_policy,semantic_g"
-          + "overnance_policy_id\202\323\344\223\002\\\">/v1/{parent=p"
-          + "rojects/*/locations/*}/semanticGovernanc"
-          + "ePolicies:\032semantic_governance_policy\022\342\001\n"
-          + "\033GetSemanticGovernancePolicy\022>.google.cloud.aiplatform.v1.GetSemanticGovernance"
-          + "PolicyRequest\0324.google.cloud.aiplatform."
-          + "v1.SemanticGovernancePolicy\"M\332A\004name\202\323\344\223"
-          + "\002@\022>/v1/{name=projects/*/locations/*/semanticGovernancePolicies/*}\022\370\001\n"
-          + "\036ListSemanticGovernancePolicies\022A.google.cloud.aip"
-          + "latform.v1.ListSemanticGovernancePoliciesRequest\032B.google.cloud.aiplatform.v1.Li"
-          + "stSemanticGovernancePoliciesResponse\"O\332A"
-          + "\006parent\202\323\344\223\002@\022>/v1/{parent=projects/*/lo"
-          + "cations/*}/semanticGovernancePolicies\022\371\002\n"
-          + "\036UpdateSemanticGovernancePolicy\022A.google.cloud.aiplatform.v1.UpdateSemanticGove"
-          + "rnancePolicyRequest\032\035.google.longrunning.Operation\"\364\001\312AK\n"
-          + "\030SemanticGovernancePolicy\022/UpdateSemanticGovernancePolicyOperat"
-          + "ionMetadata\332A&semantic_governance_policy"
-          + ",update_mask\202\323\344\223\002w2Y/v1/{semantic_govern"
-          + "ance_policy.name=projects/*/locations/*/"
-          + "semanticGovernancePolicies/*}:\032semantic_governance_policy\022\235\002\n"
-          + "\036DeleteSemanticGovernancePolicy\022A.google.cloud.aiplatform.v"
-          + "1.DeleteSemanticGovernancePolicyRequest\032\035.google.longrunning.Operation\"\230\001\312AH\n"
-          + "\025google.protobuf.Empty\022/DeleteSemanticGover"
-          + "nancePolicyOperationMetadata\332A\004name\202\323\344\223\002"
-          + "@*>/v1/{name=projects/*/locations/*/sema"
-          + "nticGovernancePolicies/*}\032M\312A\031aiplatform"
-          + ".googleapis.com\322A.https://www.googleapis.com/auth/cloud-platformB\255\003\n"
-          + "\036com.google.cloud.aiplatform.v1B$SemanticGovernanceP"
-          + "olicyServiceProtoP\001Z>cloud.google.com/go/aiplatform/apiv1/aiplatformpb;aiplatfor"
-          + "mpb\252\002\032Google.Cloud.AIPlatform.V1\312\002\032Googl"
-          + "e\\Cloud\\AIPlatform\\V1\352\002\035Google::Cloud::AIPlatform::V1\352A\\\n"
-          + "\"agentregistry.googleap"
-          + "is.com/Agent\0226projects/{project}/locations/{location}/agents/{agent}\352Ai\n"
-          + "&agentregistry.googleapis.com/McpServer\022?project"
-          + "s/{project}/locations/{location}/mcpServers/{mcp_server}b\006proto3"
+          + "\036CreateSemanticGovernancePolicy\022A.google.cl"
+          + "oud.aiplatform.v1.CreateSemanticGovernan"
+          + "cePolicyRequest\032\035.google.longrunning.Operation\"\362\001\312AK\n"
+          + "\030SemanticGovernancePolicy\022/CreateSemanticGovernancePolicyOperationM"
+          + "etadata\332A?parent,semantic_governance_pol"
+          + "icy,semantic_governance_policy_id\202\323\344\223\002\\\""
+          + ">/v1/{parent=projects/*/locations/*}/sem"
+          + "anticGovernancePolicies:\032semantic_governance_policy\022\342\001\n"
+          + "\033GetSemanticGovernancePolicy\022>.google.cloud.aiplatform.v1.GetSema"
+          + "nticGovernancePolicyRequest\0324.google.cloud.aiplatform.v1.SemanticGovernancePolic"
+          + "y\"M\332A\004name\202\323\344\223\002@\022>/v1/{name=projects/*/l"
+          + "ocations/*/semanticGovernancePolicies/*}\022\370\001\n"
+          + "\036ListSemanticGovernancePolicies\022A.google.cloud.aiplatform.v1.ListSemanticGov"
+          + "ernancePoliciesRequest\032B.google.cloud.aiplatform.v1.ListSemanticGovernancePolici"
+          + "esResponse\"O\332A\006parent\202\323\344\223\002@\022>/v1/{parent"
+          + "=projects/*/locations/*}/semanticGovernancePolicies\022\371\002\n"
+          + "\036UpdateSemanticGovernancePolicy\022A.google.cloud.aiplatform.v1.Upda"
+          + "teSemanticGovernancePolicyRequest\032\035.google.longrunning.Operation\"\364\001\312AK\n"
+          + "\030SemanticGovernancePolicy\022/UpdateSemanticGovernan"
+          + "cePolicyOperationMetadata\332A&semantic_gov"
+          + "ernance_policy,update_mask\202\323\344\223\002w2Y/v1/{s"
+          + "emantic_governance_policy.name=projects/"
+          + "*/locations/*/semanticGovernancePolicies/*}:\032semantic_governance_policy\022\235\002\n"
+          + "\036DeleteSemanticGovernancePolicy\022A.google.clou"
+          + "d.aiplatform.v1.DeleteSemanticGovernance"
+          + "PolicyRequest\032\035.google.longrunning.Operation\"\230\001\312AH\n"
+          + "\025google.protobuf.Empty\022/DeleteSemanticGovernancePolicyOperationMetada"
+          + "ta\332A\004name\202\323\344\223\002@*>/v1/{name=projects/*/lo"
+          + "cations/*/semanticGovernancePolicies/*}\032"
+          + "M\312A\031aiplatform.googleapis.com\322A.https://"
+          + "www.googleapis.com/auth/cloud-platformB\255\003\n"
+          + "\036com.google.cloud.aiplatform.v1B$SemanticGovernancePolicyServiceProtoP\001Z>cloud"
+          + ".google.com/go/aiplatform/apiv1/aiplatfo"
+          + "rmpb;aiplatformpb\252\002\032Google.Cloud.AIPlatf"
+          + "orm.V1\312\002\032Google\\Cloud\\AIPlatform\\V1\352\002\035Google::Cloud::AIPlatform::V1\352A\\\n"
+          + "\"agentregistry.googleapis.com/Agent\0226projects/{pr"
+          + "oject}/locations/{location}/agents/{agent}\352Ai\n"
+          + "&agentregistry.googleapis.com/McpServer\022?projects/{project}/locations/{loc"
+          + "ation}/mcpServers/{mcp_server}b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -221,6 +270,7 @@ public final class SemanticGovernancePolicyServiceProto extends com.google.proto
               com.google.protobuf.EmptyProto.getDescriptor(),
               com.google.protobuf.FieldMaskProto.getDescriptor(),
               com.google.protobuf.TimestampProto.getDescriptor(),
+              com.google.rpc.StatusProto.getDescriptor(),
             });
     internal_static_google_cloud_aiplatform_v1_SemanticGovernancePolicy_descriptor =
         getDescriptor().getMessageType(0);
@@ -255,7 +305,7 @@ public final class SemanticGovernancePolicyServiceProto extends com.google.proto
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_aiplatform_v1_CreateSemanticGovernancePolicyRequest_descriptor,
             new java.lang.String[] {
-              "Parent", "SemanticGovernancePolicy", "SemanticGovernancePolicyId",
+              "Parent", "SemanticGovernancePolicy", "SemanticGovernancePolicyId", "IgnoreConflicts",
             });
     internal_static_google_cloud_aiplatform_v1_GetSemanticGovernancePolicyRequest_descriptor =
         getDescriptor().getMessageType(2);
@@ -287,7 +337,7 @@ public final class SemanticGovernancePolicyServiceProto extends com.google.proto
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_aiplatform_v1_UpdateSemanticGovernancePolicyRequest_descriptor,
             new java.lang.String[] {
-              "SemanticGovernancePolicy", "UpdateMask",
+              "SemanticGovernancePolicy", "UpdateMask", "IgnoreConflicts",
             });
     internal_static_google_cloud_aiplatform_v1_DeleteSemanticGovernancePolicyRequest_descriptor =
         getDescriptor().getMessageType(6);
@@ -297,8 +347,38 @@ public final class SemanticGovernancePolicyServiceProto extends com.google.proto
             new java.lang.String[] {
               "Name", "Etag",
             });
-    internal_static_google_cloud_aiplatform_v1_AgentResponseCustomization_descriptor =
+    internal_static_google_cloud_aiplatform_v1_SemanticGovernancePolicyFinding_descriptor =
         getDescriptor().getMessageType(7);
+    internal_static_google_cloud_aiplatform_v1_SemanticGovernancePolicyFinding_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_aiplatform_v1_SemanticGovernancePolicyFinding_descriptor,
+            new java.lang.String[] {
+              "Type",
+              "InvolvedPolicies",
+              "Reason",
+              "Explanation",
+              "ExampleRequest",
+              "AffectedTools",
+            });
+    internal_static_google_cloud_aiplatform_v1_SemanticGovernancePolicyFinding_InvolvedPolicy_descriptor =
+        internal_static_google_cloud_aiplatform_v1_SemanticGovernancePolicyFinding_descriptor
+            .getNestedType(0);
+    internal_static_google_cloud_aiplatform_v1_SemanticGovernancePolicyFinding_InvolvedPolicy_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_aiplatform_v1_SemanticGovernancePolicyFinding_InvolvedPolicy_descriptor,
+            new java.lang.String[] {
+              "SemanticGovernancePolicy", "Excerpt",
+            });
+    internal_static_google_cloud_aiplatform_v1_SemanticGovernancePolicyAnalysis_descriptor =
+        getDescriptor().getMessageType(8);
+    internal_static_google_cloud_aiplatform_v1_SemanticGovernancePolicyAnalysis_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_aiplatform_v1_SemanticGovernancePolicyAnalysis_descriptor,
+            new java.lang.String[] {
+              "State", "Error", "Findings",
+            });
+    internal_static_google_cloud_aiplatform_v1_AgentResponseCustomization_descriptor =
+        getDescriptor().getMessageType(9);
     internal_static_google_cloud_aiplatform_v1_AgentResponseCustomization_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_aiplatform_v1_AgentResponseCustomization_descriptor,
@@ -306,23 +386,23 @@ public final class SemanticGovernancePolicyServiceProto extends com.google.proto
               "DenialMessage",
             });
     internal_static_google_cloud_aiplatform_v1_CreateSemanticGovernancePolicyOperationMetadata_descriptor =
-        getDescriptor().getMessageType(8);
+        getDescriptor().getMessageType(10);
     internal_static_google_cloud_aiplatform_v1_CreateSemanticGovernancePolicyOperationMetadata_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_aiplatform_v1_CreateSemanticGovernancePolicyOperationMetadata_descriptor,
             new java.lang.String[] {
-              "GenericMetadata",
+              "GenericMetadata", "PolicyAnalysis",
             });
     internal_static_google_cloud_aiplatform_v1_UpdateSemanticGovernancePolicyOperationMetadata_descriptor =
-        getDescriptor().getMessageType(9);
+        getDescriptor().getMessageType(11);
     internal_static_google_cloud_aiplatform_v1_UpdateSemanticGovernancePolicyOperationMetadata_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_aiplatform_v1_UpdateSemanticGovernancePolicyOperationMetadata_descriptor,
             new java.lang.String[] {
-              "GenericMetadata",
+              "GenericMetadata", "PolicyAnalysis",
             });
     internal_static_google_cloud_aiplatform_v1_DeleteSemanticGovernancePolicyOperationMetadata_descriptor =
-        getDescriptor().getMessageType(10);
+        getDescriptor().getMessageType(12);
     internal_static_google_cloud_aiplatform_v1_DeleteSemanticGovernancePolicyOperationMetadata_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_aiplatform_v1_DeleteSemanticGovernancePolicyOperationMetadata_descriptor,
@@ -339,6 +419,7 @@ public final class SemanticGovernancePolicyServiceProto extends com.google.proto
     com.google.protobuf.EmptyProto.getDescriptor();
     com.google.protobuf.FieldMaskProto.getDescriptor();
     com.google.protobuf.TimestampProto.getDescriptor();
+    com.google.rpc.StatusProto.getDescriptor();
     com.google.protobuf.ExtensionRegistry registry =
         com.google.protobuf.ExtensionRegistry.newInstance();
     registry.add(com.google.api.ClientProto.defaultHost);

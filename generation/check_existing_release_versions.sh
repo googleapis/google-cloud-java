@@ -1,7 +1,6 @@
 #!/bin/bash
 
-# Using Google Mirror to avoid unnecessary load to https://repo1.maven.org/maven2
-MAVEN_SITE=https://maven-central.storage-download.googleapis.com/maven2
+MAVEN_SITE=https://repo1.maven.org/maven2
 
 set -e
 

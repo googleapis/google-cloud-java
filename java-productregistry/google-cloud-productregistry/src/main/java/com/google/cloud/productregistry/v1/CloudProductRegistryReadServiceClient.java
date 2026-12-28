@@ -398,7 +398,13 @@ public class CloudProductRegistryReadServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get details of a ProductSuite.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getProductSuite(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudProductRegistryReadServiceSettings}.
+   *
+   * <p>Get details of a ProductSuite.
    *
    * <p>Sample code:
    *
@@ -495,7 +501,14 @@ public class CloudProductRegistryReadServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists ProductSuites.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listProductSuites(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudProductRegistryReadServiceSettings}.
+   *
+   * <p>Lists ProductSuites.
    *
    * <p>Sample code:
    *
@@ -623,7 +636,14 @@ public class CloudProductRegistryReadServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a LogicalProduct.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLogicalProduct(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudProductRegistryReadServiceSettings}.
+   *
+   * <p>Gets details of a LogicalProduct.
    *
    * <p>Sample code:
    *
@@ -723,7 +743,14 @@ public class CloudProductRegistryReadServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists LogicalProducts matching given criteria.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLogicalProducts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudProductRegistryReadServiceSettings}.
+   *
+   * <p>Lists LogicalProducts matching given criteria.
    *
    * <p>Sample code:
    *
@@ -859,7 +886,14 @@ public class CloudProductRegistryReadServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get details of a LogicalProductVariant.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getLogicalProductVariant(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudProductRegistryReadServiceSettings}.
+   *
+   * <p>Get details of a LogicalProductVariant.
    *
    * <p>Sample code:
    *
@@ -1028,7 +1062,14 @@ public class CloudProductRegistryReadServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists LogicalProductVariants matching given criteria.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLogicalProductVariants(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudProductRegistryReadServiceSettings}.
+   *
+   * <p>Lists LogicalProductVariants matching given criteria.
    *
    * <p>Sample code:
    *
@@ -1098,7 +1139,13 @@ public class CloudProductRegistryReadServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Look up entities.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code lookupEntity(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudProductRegistryReadServiceSettings}.
+   *
+   * <p>Look up entities.
    *
    * <p>Sample code:
    *

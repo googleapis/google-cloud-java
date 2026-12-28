@@ -404,7 +404,14 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `DaiEncodingProfile` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDaiEncodingProfile(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DaiEncodingProfileServiceSettings}.
+   *
+   * <p>Retrieves a `DaiEncodingProfile` object.
    *
    * <p>Sample code:
    *
@@ -579,7 +586,14 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `DaiEncodingProfile` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDaiEncodingProfiles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DaiEncodingProfileServiceSettings}.
+   *
+   * <p>Lists `DaiEncodingProfile` objects.
    *
    * <p>Sample code:
    *
@@ -727,7 +741,14 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a `DaiEncodingProfile` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createDaiEncodingProfile(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DaiEncodingProfileServiceSettings}.
+   *
+   * <p>Creates a `DaiEncodingProfile` object.
    *
    * <p>Sample code:
    *
@@ -866,7 +887,14 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch creates `DaiEncodingProfile` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchCreateDaiEncodingProfiles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DaiEncodingProfileServiceSettings}.
+   *
+   * <p>Batch creates `DaiEncodingProfile` objects.
    *
    * <p>Sample code:
    *
@@ -969,7 +997,14 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `DaiEncodingProfile` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateDaiEncodingProfile(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DaiEncodingProfileServiceSettings}.
+   *
+   * <p>Updates a `DaiEncodingProfile` object.
    *
    * <p>Sample code:
    *
@@ -1108,7 +1143,14 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch updates `DaiEncodingProfile` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchUpdateDaiEncodingProfiles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DaiEncodingProfileServiceSettings}.
+   *
+   * <p>Batch updates `DaiEncodingProfile` objects.
    *
    * <p>Sample code:
    *
@@ -1246,7 +1288,14 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Activates a list of `DaiEncodingProfile` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchActivateDaiEncodingProfiles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DaiEncodingProfileServiceSettings}.
+   *
+   * <p>Activates a list of `DaiEncodingProfile` objects.
    *
    * <p>Sample code:
    *
@@ -1384,7 +1433,14 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Archives a list of `DaiEncodingProfile` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchArchiveDaiEncodingProfiles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DaiEncodingProfileServiceSettings}.
+   *
+   * <p>Archives a list of `DaiEncodingProfile` objects.
    *
    * <p>Sample code:
    *

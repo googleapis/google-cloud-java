@@ -383,7 +383,14 @@ public class DocumentSchemaServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a document schema.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDocumentSchema(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DocumentSchemaServiceSettings}.
+   *
+   * <p>Creates a document schema.
    *
    * <p>Sample code:
    *
@@ -530,7 +537,14 @@ public class DocumentSchemaServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a Document Schema. Returns INVALID_ARGUMENT if the name of the Document Schema is
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateDocumentSchema(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DocumentSchemaServiceSettings}.
+   *
+   * <p>Updates a Document Schema. Returns INVALID_ARGUMENT if the name of the Document Schema is
    * non-empty and does not equal the existing name. Supports only appending new properties, adding
    * new ENUM possible values, and updating the
    * [EnumTypeOptions.validation_check_disabled][google.cloud.contentwarehouse.v1.EnumTypeOptions.validation_check_disabled]
@@ -655,7 +669,14 @@ public class DocumentSchemaServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a document schema. Returns NOT_FOUND if the document schema does not exist.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDocumentSchema(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DocumentSchemaServiceSettings}.
+   *
+   * <p>Gets a document schema. Returns NOT_FOUND if the document schema does not exist.
    *
    * <p>Sample code:
    *
@@ -778,7 +799,14 @@ public class DocumentSchemaServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a document schema. Returns NOT_FOUND if the document schema does not exist. Returns
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteDocumentSchema(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DocumentSchemaServiceSettings}.
+   *
+   * <p>Deletes a document schema. Returns NOT_FOUND if the document schema does not exist. Returns
    * BAD_REQUEST if the document schema has documents depending on it.
    *
    * <p>Sample code:
@@ -944,7 +972,14 @@ public class DocumentSchemaServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists document schemas.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDocumentSchemas(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DocumentSchemaServiceSettings}.
+   *
+   * <p>Lists document schemas.
    *
    * <p>Sample code:
    *

@@ -33,6 +33,10 @@ import org.jspecify.annotations.Nullable;
  * improvements of the account can be used to automatically update products, improve images and
  * shipping.
  *
+ * <p>For more information, see [Automatic
+ * improvements](https://support.google.com/merchants/answer/12157888) and [Enable automatic
+ * improvements](https://developers.google.com/merchant/api/guides/automatic-improvements/overview).
+ *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
  *
@@ -316,7 +320,14 @@ public class AutomaticImprovementsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the automatic improvements of an account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getAutomaticImprovements(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AutomaticImprovementsServiceSettings}.
+   *
+   * <p>Retrieves the automatic improvements of an account.
    *
    * <p>Sample code:
    *
@@ -418,7 +429,14 @@ public class AutomaticImprovementsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the automatic improvements of an account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateAutomaticImprovements(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AutomaticImprovementsServiceSettings}.
+   *
+   * <p>Updates the automatic improvements of an account.
    *
    * <p>Sample code:
    *

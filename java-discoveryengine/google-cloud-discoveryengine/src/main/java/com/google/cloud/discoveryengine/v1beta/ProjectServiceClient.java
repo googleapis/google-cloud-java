@@ -231,6 +231,16 @@ public class ProjectServiceClient implements BackgroundResource {
    * <p>Caller must read the [Terms for data use](https://cloud.google.com/retail/data-use-terms),
    * and optionally specify in request to provide consent to that service terms.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -248,7 +258,6 @@ public class ProjectServiceClient implements BackgroundResource {
    * @param name Required. Full resource name of a
    *     [Project][google.cloud.discoveryengine.v1beta.Project], such as
    *     `projects/{project_id_or_number}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Project, ProvisionProjectMetadata> provisionProjectAsync(
       @Nullable ProjectName name) {
@@ -264,6 +273,16 @@ public class ProjectServiceClient implements BackgroundResource {
    *
    * <p>Caller must read the [Terms for data use](https://cloud.google.com/retail/data-use-terms),
    * and optionally specify in request to provide consent to that service terms.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -282,7 +301,6 @@ public class ProjectServiceClient implements BackgroundResource {
    * @param name Required. Full resource name of a
    *     [Project][google.cloud.discoveryengine.v1beta.Project], such as
    *     `projects/{project_id_or_number}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Project, ProvisionProjectMetadata> provisionProjectAsync(
       String name) {
@@ -297,6 +315,16 @@ public class ProjectServiceClient implements BackgroundResource {
    *
    * <p>Caller must read the [Terms for data use](https://cloud.google.com/retail/data-use-terms),
    * and optionally specify in request to provide consent to that service terms.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -321,7 +349,6 @@ public class ProjectServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Project, ProvisionProjectMetadata> provisionProjectAsync(
       ProvisionProjectRequest request) {
@@ -330,7 +357,16 @@ public class ProjectServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Provisions the project resource. During the process, related systems will get prepared and
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code provisionProjectAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Provisions the project resource. During the process, related systems will get prepared and
    * initialized.
    *
    * <p>Caller must read the [Terms for data use](https://cloud.google.com/retail/data-use-terms),
@@ -368,7 +404,15 @@ public class ProjectServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Provisions the project resource. During the process, related systems will get prepared and
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code provisionProjectAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectServiceSettings}.
+   *
+   * <p>Provisions the project resource. During the process, related systems will get prepared and
    * initialized.
    *
    * <p>Caller must read the [Terms for data use](https://cloud.google.com/retail/data-use-terms),

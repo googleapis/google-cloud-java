@@ -322,6 +322,16 @@ public class ProvisioningClient implements BackgroundResource {
   /**
    * Provisions instance resources for the API Hub.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -348,7 +358,6 @@ public class ProvisioningClient implements BackgroundResource {
    *     within scope of the parent resource. If the field is not provided, system generated id will
    *     be used.
    *     <p>This value should be 4-40 characters, and valid characters are `/[a-z][A-Z][0-9]-_/`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ApiHubInstance, OperationMetadata> createApiHubInstanceAsync(
       @Nullable LocationName parent, ApiHubInstance apiHubInstance, String apiHubInstanceId) {
@@ -364,6 +373,16 @@ public class ProvisioningClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Provisions instance resources for the API Hub.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -391,7 +410,6 @@ public class ProvisioningClient implements BackgroundResource {
    *     within scope of the parent resource. If the field is not provided, system generated id will
    *     be used.
    *     <p>This value should be 4-40 characters, and valid characters are `/[a-z][A-Z][0-9]-_/`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ApiHubInstance, OperationMetadata> createApiHubInstanceAsync(
       String parent, ApiHubInstance apiHubInstance, String apiHubInstanceId) {
@@ -407,6 +425,16 @@ public class ProvisioningClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Provisions instance resources for the API Hub.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -428,7 +456,6 @@ public class ProvisioningClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ApiHubInstance, OperationMetadata> createApiHubInstanceAsync(
       CreateApiHubInstanceRequest request) {
@@ -437,7 +464,16 @@ public class ProvisioningClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Provisions instance resources for the API Hub.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createApiHubInstanceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProvisioningSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Provisions instance resources for the API Hub.
    *
    * <p>Sample code:
    *
@@ -468,7 +504,15 @@ public class ProvisioningClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Provisions instance resources for the API Hub.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createApiHubInstanceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProvisioningSettings}.
+   *
+   * <p>Provisions instance resources for the API Hub.
    *
    * <p>Sample code:
    *
@@ -502,6 +546,16 @@ public class ProvisioningClient implements BackgroundResource {
    * Deletes the API hub instance. Deleting the API hub instance will also result in the removal of
    * all associated runtime project attachments and the host project registration.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -519,7 +573,6 @@ public class ProvisioningClient implements BackgroundResource {
    *
    * @param name Required. The name of the Api Hub instance to delete. Format:
    *     `projects/{project}/locations/{location}/apiHubInstances/{apiHubInstance}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteApiHubInstanceAsync(
       @Nullable ApiHubInstanceName name) {
@@ -534,6 +587,16 @@ public class ProvisioningClient implements BackgroundResource {
   /**
    * Deletes the API hub instance. Deleting the API hub instance will also result in the removal of
    * all associated runtime project attachments and the host project registration.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -552,7 +615,6 @@ public class ProvisioningClient implements BackgroundResource {
    *
    * @param name Required. The name of the Api Hub instance to delete. Format:
    *     `projects/{project}/locations/{location}/apiHubInstances/{apiHubInstance}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteApiHubInstanceAsync(String name) {
     DeleteApiHubInstanceRequest request =
@@ -564,6 +626,16 @@ public class ProvisioningClient implements BackgroundResource {
   /**
    * Deletes the API hub instance. Deleting the API hub instance will also result in the removal of
    * all associated runtime project attachments and the host project registration.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -584,7 +656,6 @@ public class ProvisioningClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteApiHubInstanceAsync(
       DeleteApiHubInstanceRequest request) {
@@ -593,8 +664,17 @@ public class ProvisioningClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the API hub instance. Deleting the API hub instance will also result in the removal of
-   * all associated runtime project attachments and the host project registration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteApiHubInstanceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProvisioningSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the API hub instance. Deleting the API hub instance will also result in the removal
+   * of all associated runtime project attachments and the host project registration.
    *
    * <p>Sample code:
    *
@@ -624,8 +704,16 @@ public class ProvisioningClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the API hub instance. Deleting the API hub instance will also result in the removal of
-   * all associated runtime project attachments and the host project registration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteApiHubInstanceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProvisioningSettings}.
+   *
+   * <p>Deletes the API hub instance. Deleting the API hub instance will also result in the removal
+   * of all associated runtime project attachments and the host project registration.
    *
    * <p>Sample code:
    *
@@ -743,7 +831,14 @@ public class ProvisioningClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single API Hub instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getApiHubInstance(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProvisioningSettings}.
+   *
+   * <p>Gets details of a single API Hub instance.
    *
    * <p>Sample code:
    *
@@ -784,6 +879,16 @@ public class ProvisioningClient implements BackgroundResource {
    * <p>The [update_mask][google.cloud.apihub.v1.UpdateApiHubInstanceRequest.update_mask] should be
    * used to specify the fields being updated.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -804,7 +909,6 @@ public class ProvisioningClient implements BackgroundResource {
    *     <p>The ApiHub instance's `name` field is used to identify the ApiHub instance to update.
    *     Format: `projects/{project}/locations/{location}/apiHubInstances/{apiHubInstance}`.
    * @param updateMask Required. The list of fields to update.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ApiHubInstance, OperationMetadata> updateApiHubInstanceAsync(
       ApiHubInstance apiHubInstance, FieldMask updateMask) {
@@ -830,6 +934,16 @@ public class ProvisioningClient implements BackgroundResource {
    * <p>The [update_mask][google.cloud.apihub.v1.UpdateApiHubInstanceRequest.update_mask] should be
    * used to specify the fields being updated.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -849,7 +963,6 @@ public class ProvisioningClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ApiHubInstance, OperationMetadata> updateApiHubInstanceAsync(
       UpdateApiHubInstanceRequest request) {
@@ -858,7 +971,16 @@ public class ProvisioningClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update an Api Hub instance. The following fields in the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateApiHubInstanceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProvisioningSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Update an Api Hub instance. The following fields in the
    * [ApiHubInstance][google.cloud.apihub.v1.ApiHubInstance] can be updated:
    *
    * <ul>
@@ -898,7 +1020,15 @@ public class ProvisioningClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update an Api Hub instance. The following fields in the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateApiHubInstanceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProvisioningSettings}.
+   *
+   * <p>Update an Api Hub instance. The following fields in the
    * [ApiHubInstance][google.cloud.apihub.v1.ApiHubInstance] can be updated:
    *
    * <ul>
@@ -1030,8 +1160,15 @@ public class ProvisioningClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Looks up an Api Hub instance in a given Google Cloud project. There will always be only one Api
-   * Hub instance for a Google Cloud project across all locations.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code lookupApiHubInstance(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProvisioningSettings}.
+   *
+   * <p>Looks up an Api Hub instance in a given Google Cloud project. There will always be only one
+   * Api Hub instance for a Google Cloud project across all locations.
    *
    * <p>Sample code:
    *
@@ -1151,7 +1288,14 @@ public class ProvisioningClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProvisioningSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -1227,7 +1371,13 @@ public class ProvisioningClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ProvisioningSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *

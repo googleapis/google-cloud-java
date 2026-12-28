@@ -30,6 +30,9 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
  * This service exposes methods to retrieve a business's
  * participation in all available programs, in addition to methods for
  * explicitly enabling or disabling participation in each program.
+ * For more information, see
+ * [Manage
+ * programs](https://developers.google.com/merchant/api/guides/programs/overview).
  * </pre>
  */
 @io.grpc.stub.annotations.GrpcGenerated
@@ -296,6 +299,9 @@ public final class ProgramsServiceGrpc {
    * This service exposes methods to retrieve a business's
    * participation in all available programs, in addition to methods for
    * explicitly enabling or disabling participation in each program.
+   * For more information, see
+   * [Manage
+   * programs](https://developers.google.com/merchant/api/guides/programs/overview).
    * </pre>
    */
   public interface AsyncService {
@@ -334,6 +340,20 @@ public final class ProgramsServiceGrpc {
      *
      * <pre>
      * Enable participation in the specified program for the account.
+     * Executing this method requires administrator access. If the program is
+     * already enabled, this method returns the current
+     * [Program][google.shopping.merchant.accounts.v1.Program]
+     * without making changes.
+     * Before calling this method, check eligibility with
+     * [GetProgram][google.shopping.merchant.accounts.v1.ProgramsService.GetProgram].
+     * If the account isn't eligible to participate in the program (for example,
+     * [state][google.shopping.merchant.accounts.v1.Program.state]
+     * is `NOT_ELIGIBLE`), this method returns a `FAILED_PRECONDITION` error.
+     * For more information about error response formats and error reasons, see
+     * [Handle error
+     * responses](https://developers.google.com/merchant/api/guides/error-handling)
+     * and [Error
+     * messages](https://developers.google.com/merchant/api/guides/error-messages).
      * </pre>
      */
     default void enableProgram(
@@ -373,6 +393,9 @@ public final class ProgramsServiceGrpc {
    * This service exposes methods to retrieve a business's
    * participation in all available programs, in addition to methods for
    * explicitly enabling or disabling participation in each program.
+   * For more information, see
+   * [Manage
+   * programs](https://developers.google.com/merchant/api/guides/programs/overview).
    * </pre>
    */
   public abstract static class ProgramsServiceImplBase
@@ -397,6 +420,9 @@ public final class ProgramsServiceGrpc {
    * This service exposes methods to retrieve a business's
    * participation in all available programs, in addition to methods for
    * explicitly enabling or disabling participation in each program.
+   * For more information, see
+   * [Manage
+   * programs](https://developers.google.com/merchant/api/guides/programs/overview).
    * </pre>
    */
   public static final class ProgramsServiceStub
@@ -447,6 +473,20 @@ public final class ProgramsServiceGrpc {
      *
      * <pre>
      * Enable participation in the specified program for the account.
+     * Executing this method requires administrator access. If the program is
+     * already enabled, this method returns the current
+     * [Program][google.shopping.merchant.accounts.v1.Program]
+     * without making changes.
+     * Before calling this method, check eligibility with
+     * [GetProgram][google.shopping.merchant.accounts.v1.ProgramsService.GetProgram].
+     * If the account isn't eligible to participate in the program (for example,
+     * [state][google.shopping.merchant.accounts.v1.Program.state]
+     * is `NOT_ELIGIBLE`), this method returns a `FAILED_PRECONDITION` error.
+     * For more information about error response formats and error reasons, see
+     * [Handle error
+     * responses](https://developers.google.com/merchant/api/guides/error-handling)
+     * and [Error
+     * messages](https://developers.google.com/merchant/api/guides/error-messages).
      * </pre>
      */
     public void enableProgram(
@@ -490,6 +530,9 @@ public final class ProgramsServiceGrpc {
    * This service exposes methods to retrieve a business's
    * participation in all available programs, in addition to methods for
    * explicitly enabling or disabling participation in each program.
+   * For more information, see
+   * [Manage
+   * programs](https://developers.google.com/merchant/api/guides/programs/overview).
    * </pre>
    */
   public static final class ProgramsServiceBlockingV2Stub
@@ -538,6 +581,20 @@ public final class ProgramsServiceGrpc {
      *
      * <pre>
      * Enable participation in the specified program for the account.
+     * Executing this method requires administrator access. If the program is
+     * already enabled, this method returns the current
+     * [Program][google.shopping.merchant.accounts.v1.Program]
+     * without making changes.
+     * Before calling this method, check eligibility with
+     * [GetProgram][google.shopping.merchant.accounts.v1.ProgramsService.GetProgram].
+     * If the account isn't eligible to participate in the program (for example,
+     * [state][google.shopping.merchant.accounts.v1.Program.state]
+     * is `NOT_ELIGIBLE`), this method returns a `FAILED_PRECONDITION` error.
+     * For more information about error response formats and error reasons, see
+     * [Handle error
+     * responses](https://developers.google.com/merchant/api/guides/error-handling)
+     * and [Error
+     * messages](https://developers.google.com/merchant/api/guides/error-messages).
      * </pre>
      */
     public com.google.shopping.merchant.accounts.v1.Program enableProgram(
@@ -575,6 +632,9 @@ public final class ProgramsServiceGrpc {
    * This service exposes methods to retrieve a business's
    * participation in all available programs, in addition to methods for
    * explicitly enabling or disabling participation in each program.
+   * For more information, see
+   * [Manage
+   * programs](https://developers.google.com/merchant/api/guides/programs/overview).
    * </pre>
    */
   public static final class ProgramsServiceBlockingStub
@@ -620,6 +680,20 @@ public final class ProgramsServiceGrpc {
      *
      * <pre>
      * Enable participation in the specified program for the account.
+     * Executing this method requires administrator access. If the program is
+     * already enabled, this method returns the current
+     * [Program][google.shopping.merchant.accounts.v1.Program]
+     * without making changes.
+     * Before calling this method, check eligibility with
+     * [GetProgram][google.shopping.merchant.accounts.v1.ProgramsService.GetProgram].
+     * If the account isn't eligible to participate in the program (for example,
+     * [state][google.shopping.merchant.accounts.v1.Program.state]
+     * is `NOT_ELIGIBLE`), this method returns a `FAILED_PRECONDITION` error.
+     * For more information about error response formats and error reasons, see
+     * [Handle error
+     * responses](https://developers.google.com/merchant/api/guides/error-handling)
+     * and [Error
+     * messages](https://developers.google.com/merchant/api/guides/error-messages).
      * </pre>
      */
     public com.google.shopping.merchant.accounts.v1.Program enableProgram(
@@ -655,6 +729,9 @@ public final class ProgramsServiceGrpc {
    * This service exposes methods to retrieve a business's
    * participation in all available programs, in addition to methods for
    * explicitly enabling or disabling participation in each program.
+   * For more information, see
+   * [Manage
+   * programs](https://developers.google.com/merchant/api/guides/programs/overview).
    * </pre>
    */
   public static final class ProgramsServiceFutureStub
@@ -702,6 +779,20 @@ public final class ProgramsServiceGrpc {
      *
      * <pre>
      * Enable participation in the specified program for the account.
+     * Executing this method requires administrator access. If the program is
+     * already enabled, this method returns the current
+     * [Program][google.shopping.merchant.accounts.v1.Program]
+     * without making changes.
+     * Before calling this method, check eligibility with
+     * [GetProgram][google.shopping.merchant.accounts.v1.ProgramsService.GetProgram].
+     * If the account isn't eligible to participate in the program (for example,
+     * [state][google.shopping.merchant.accounts.v1.Program.state]
+     * is `NOT_ELIGIBLE`), this method returns a `FAILED_PRECONDITION` error.
+     * For more information about error response formats and error reasons, see
+     * [Handle error
+     * responses](https://developers.google.com/merchant/api/guides/error-handling)
+     * and [Error
+     * messages](https://developers.google.com/merchant/api/guides/error-messages).
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<

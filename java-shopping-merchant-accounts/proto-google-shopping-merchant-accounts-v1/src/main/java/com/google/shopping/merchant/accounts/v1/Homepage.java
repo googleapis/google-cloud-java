@@ -34,6 +34,10 @@ package com.google.shopping.merchant.accounts.v1;
  * the business to unlock features that require a verified website. For more
  * information, see [Understanding online store URL
  * verification](//support.google.com/merchants/answer/176793).
+ *
+ * For step-by-step instructions, see
+ * [Manage homepage
+ * settings](https://developers.google.com/merchant/api/guides/accounts/manage-homepage-settings).
  * </pre>
  *
  * Protobuf type {@code google.shopping.merchant.accounts.v1.Homepage}
@@ -213,7 +217,12 @@ public final class Homepage extends com.google.protobuf.GeneratedMessage
    *
    * <pre>
    * Output only. Whether the homepage is claimed. See
-   * https://support.google.com/merchants/answer/176793.
+   * [About online store URL
+   * verification](https://support.google.com/merchants/answer/176793).
+   *
+   * This field is also `true` if the account inherits the claim from its
+   * advanced account, or if the account is exempted from claiming, even when
+   * the homepage isn't claimed directly on the account.
    * </pre>
    *
    * <code>bool claimed = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -422,6 +431,10 @@ public final class Homepage extends com.google.protobuf.GeneratedMessage
    * the business to unlock features that require a verified website. For more
    * information, see [Understanding online store URL
    * verification](//support.google.com/merchants/answer/176793).
+   *
+   * For step-by-step instructions, see
+   * [Manage homepage
+   * settings](https://developers.google.com/merchant/api/guides/accounts/manage-homepage-settings).
    * </pre>
    *
    * Protobuf type {@code google.shopping.merchant.accounts.v1.Homepage}
@@ -847,7 +860,12 @@ public final class Homepage extends com.google.protobuf.GeneratedMessage
      *
      * <pre>
      * Output only. Whether the homepage is claimed. See
-     * https://support.google.com/merchants/answer/176793.
+     * [About online store URL
+     * verification](https://support.google.com/merchants/answer/176793).
+     *
+     * This field is also `true` if the account inherits the claim from its
+     * advanced account, or if the account is exempted from claiming, even when
+     * the homepage isn't claimed directly on the account.
      * </pre>
      *
      * <code>bool claimed = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -864,7 +882,12 @@ public final class Homepage extends com.google.protobuf.GeneratedMessage
      *
      * <pre>
      * Output only. Whether the homepage is claimed. See
-     * https://support.google.com/merchants/answer/176793.
+     * [About online store URL
+     * verification](https://support.google.com/merchants/answer/176793).
+     *
+     * This field is also `true` if the account inherits the claim from its
+     * advanced account, or if the account is exempted from claiming, even when
+     * the homepage isn't claimed directly on the account.
      * </pre>
      *
      * <code>bool claimed = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -885,7 +908,12 @@ public final class Homepage extends com.google.protobuf.GeneratedMessage
      *
      * <pre>
      * Output only. Whether the homepage is claimed. See
-     * https://support.google.com/merchants/answer/176793.
+     * [About online store URL
+     * verification](https://support.google.com/merchants/answer/176793).
+     *
+     * This field is also `true` if the account inherits the claim from its
+     * advanced account, or if the account is exempted from claiming, even when
+     * the homepage isn't claimed directly on the account.
      * </pre>
      *
      * <code>bool claimed = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>

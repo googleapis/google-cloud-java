@@ -271,7 +271,13 @@ public class MetricsV1Beta3Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Request the job status.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getJobMetrics(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link MetricsV1Beta3Settings}.
+   *
+   * <p>Request the job status.
    *
    * <p>To request the status of a job, we recommend using `projects.locations.jobs.getMetrics` with
    * a [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints).
@@ -382,7 +388,14 @@ public class MetricsV1Beta3Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Request detailed information about the execution status of the job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code getJobExecutionDetails(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MetricsV1Beta3Settings}.
+   *
+   * <p>Request detailed information about the execution status of the job.
    *
    * <p>EXPERIMENTAL. This API is subject to change or removal without notice.
    *
@@ -507,7 +520,14 @@ public class MetricsV1Beta3Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Request detailed information about the execution status of a stage of the job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code getStageExecutionDetails(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MetricsV1Beta3Settings}.
+   *
+   * <p>Request detailed information about the execution status of a stage of the job.
    *
    * <p>EXPERIMENTAL. This API is subject to change or removal without notice.
    *

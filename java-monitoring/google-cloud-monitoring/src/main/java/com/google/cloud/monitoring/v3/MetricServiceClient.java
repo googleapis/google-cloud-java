@@ -579,7 +579,14 @@ public class MetricServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists monitored resource descriptors that match a filter.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMonitoredResourceDescriptors(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MetricServiceSettings}.
+   *
+   * <p>Lists monitored resource descriptors that match a filter.
    *
    * <p>Sample code:
    *
@@ -722,7 +729,14 @@ public class MetricServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a single monitored resource descriptor.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getMonitoredResourceDescriptor(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MetricServiceSettings}.
+   *
+   * <p>Gets a single monitored resource descriptor.
    *
    * <p>Sample code:
    *
@@ -962,7 +976,14 @@ public class MetricServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists metric descriptors that match a filter.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMetricDescriptors(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MetricServiceSettings}.
+   *
+   * <p>Lists metric descriptors that match a filter.
    *
    * <p>Sample code:
    *
@@ -1100,7 +1121,14 @@ public class MetricServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a single metric descriptor.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getMetricDescriptor(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MetricServiceSettings}.
+   *
+   * <p>Gets a single metric descriptor.
    *
    * <p>Sample code:
    *
@@ -1315,9 +1343,17 @@ public class MetricServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new metric descriptor. The creation is executed asynchronously. User-created metric
-   * descriptors define [custom metrics](https://cloud.google.com/monitoring/custom-metrics). The
-   * metric descriptor is updated if it already exists, except that metric labels are never removed.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createMetricDescriptor(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MetricServiceSettings}.
+   *
+   * <p>Creates a new metric descriptor. The creation is executed asynchronously. User-created
+   * metric descriptors define [custom metrics](https://cloud.google.com/monitoring/custom-metrics).
+   * The metric descriptor is updated if it already exists, except that metric labels are never
+   * removed.
    *
    * <p>Sample code:
    *
@@ -1444,7 +1480,14 @@ public class MetricServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a metric descriptor. Only user-created [custom
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteMetricDescriptor(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MetricServiceSettings}.
+   *
+   * <p>Deletes a metric descriptor. Only user-created [custom
    * metrics](https://cloud.google.com/monitoring/custom-metrics) can be deleted.
    *
    * <p>Sample code:
@@ -1764,7 +1807,14 @@ public class MetricServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists time series that match a filter.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTimeSeries(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MetricServiceSettings}.
+   *
+   * <p>Lists time series that match a filter.
    *
    * <p>Sample code:
    *
@@ -1923,7 +1973,14 @@ public class MetricServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates or adds data to one or more time series. The response is empty if all time series in
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createTimeSeries(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MetricServiceSettings}.
+   *
+   * <p>Creates or adds data to one or more time series. The response is empty if all time series in
    * the request were written. If any time series could not be written, a corresponding failure
    * message is included in the error response. This method does not support [resource locations
    * constraint of an organization
@@ -2073,11 +2130,18 @@ public class MetricServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates or adds data to one or more service time series. A service time series is a time series
-   * for a metric from a Google Cloud service. The response is empty if all time series in the
-   * request were written. If any time series could not be written, a corresponding failure message
-   * is included in the error response. This endpoint rejects writes to user-defined metrics. This
-   * method is only for use by Google Cloud services. Use
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createServiceTimeSeries(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MetricServiceSettings}.
+   *
+   * <p>Creates or adds data to one or more service time series. A service time series is a time
+   * series for a metric from a Google Cloud service. The response is empty if all time series in
+   * the request were written. If any time series could not be written, a corresponding failure
+   * message is included in the error response. This endpoint rejects writes to user-defined
+   * metrics. This method is only for use by Google Cloud services. Use
    * [projects.timeSeries.create][google.monitoring.v3.MetricService.CreateTimeSeries] instead.
    *
    * <p>Sample code:

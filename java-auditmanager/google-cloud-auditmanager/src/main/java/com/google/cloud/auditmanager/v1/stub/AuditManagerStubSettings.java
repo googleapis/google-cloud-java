@@ -58,6 +58,8 @@ import com.google.cloud.auditmanager.v1.AuditSchedule;
 import com.google.cloud.auditmanager.v1.AuditScopeReport;
 import com.google.cloud.auditmanager.v1.Control;
 import com.google.cloud.auditmanager.v1.CreateAuditScheduleRequest;
+import com.google.cloud.auditmanager.v1.DownloadCertificationsRequest;
+import com.google.cloud.auditmanager.v1.DownloadCertificationsResponse;
 import com.google.cloud.auditmanager.v1.EnrollResourceRequest;
 import com.google.cloud.auditmanager.v1.Enrollment;
 import com.google.cloud.auditmanager.v1.GenerateAuditReportRequest;
@@ -210,6 +212,8 @@ public class AuditManagerStubSettings extends StubSettings<AuditManagerStubSetti
   private final PagedCallSettings<
           ListControlsRequest, ListControlsResponse, ListControlsPagedResponse>
       listControlsSettings;
+  private final UnaryCallSettings<DownloadCertificationsRequest, DownloadCertificationsResponse>
+      downloadCertificationsSettings;
   private final PagedCallSettings<
           ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
       listLocationsSettings;
@@ -592,6 +596,12 @@ public class AuditManagerStubSettings extends StubSettings<AuditManagerStubSetti
     return listControlsSettings;
   }
 
+  /** Returns the object with the settings used for calls to downloadCertifications. */
+  public UnaryCallSettings<DownloadCertificationsRequest, DownloadCertificationsResponse>
+      downloadCertificationsSettings() {
+    return downloadCertificationsSettings;
+  }
+
   /** Returns the object with the settings used for calls to listLocations. */
   public PagedCallSettings<ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
       listLocationsSettings() {
@@ -730,6 +740,7 @@ public class AuditManagerStubSettings extends StubSettings<AuditManagerStubSetti
     listResourceEnrollmentStatusesSettings =
         settingsBuilder.listResourceEnrollmentStatusesSettings().build();
     listControlsSettings = settingsBuilder.listControlsSettings().build();
+    downloadCertificationsSettings = settingsBuilder.downloadCertificationsSettings().build();
     listLocationsSettings = settingsBuilder.listLocationsSettings().build();
     getLocationSettings = settingsBuilder.getLocationSettings().build();
   }
@@ -780,6 +791,9 @@ public class AuditManagerStubSettings extends StubSettings<AuditManagerStubSetti
     private final PagedCallSettings.Builder<
             ListControlsRequest, ListControlsResponse, ListControlsPagedResponse>
         listControlsSettings;
+    private final UnaryCallSettings.Builder<
+            DownloadCertificationsRequest, DownloadCertificationsResponse>
+        downloadCertificationsSettings;
     private final PagedCallSettings.Builder<
             ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
         listLocationsSettings;
@@ -849,6 +863,7 @@ public class AuditManagerStubSettings extends StubSettings<AuditManagerStubSetti
       listResourceEnrollmentStatusesSettings =
           PagedCallSettings.newBuilder(LIST_RESOURCE_ENROLLMENT_STATUSES_PAGE_STR_FACT);
       listControlsSettings = PagedCallSettings.newBuilder(LIST_CONTROLS_PAGE_STR_FACT);
+      downloadCertificationsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       listLocationsSettings = PagedCallSettings.newBuilder(LIST_LOCATIONS_PAGE_STR_FACT);
       getLocationSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
 
@@ -866,6 +881,7 @@ public class AuditManagerStubSettings extends StubSettings<AuditManagerStubSetti
               getResourceEnrollmentStatusSettings,
               listResourceEnrollmentStatusesSettings,
               listControlsSettings,
+              downloadCertificationsSettings,
               listLocationsSettings,
               getLocationSettings);
       initDefaults(this);
@@ -890,6 +906,7 @@ public class AuditManagerStubSettings extends StubSettings<AuditManagerStubSetti
       listResourceEnrollmentStatusesSettings =
           settings.listResourceEnrollmentStatusesSettings.toBuilder();
       listControlsSettings = settings.listControlsSettings.toBuilder();
+      downloadCertificationsSettings = settings.downloadCertificationsSettings.toBuilder();
       listLocationsSettings = settings.listLocationsSettings.toBuilder();
       getLocationSettings = settings.getLocationSettings.toBuilder();
 
@@ -907,6 +924,7 @@ public class AuditManagerStubSettings extends StubSettings<AuditManagerStubSetti
               getResourceEnrollmentStatusSettings,
               listResourceEnrollmentStatusesSettings,
               listControlsSettings,
+              downloadCertificationsSettings,
               listLocationsSettings,
               getLocationSettings);
     }
@@ -995,6 +1013,11 @@ public class AuditManagerStubSettings extends StubSettings<AuditManagerStubSetti
           .listControlsSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
+
+      builder
+          .downloadCertificationsSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
 
       builder
           .listLocationsSettings()
@@ -1128,6 +1151,12 @@ public class AuditManagerStubSettings extends StubSettings<AuditManagerStubSetti
             ListControlsRequest, ListControlsResponse, ListControlsPagedResponse>
         listControlsSettings() {
       return listControlsSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to downloadCertifications. */
+    public UnaryCallSettings.Builder<DownloadCertificationsRequest, DownloadCertificationsResponse>
+        downloadCertificationsSettings() {
+      return downloadCertificationsSettings;
     }
 
     /** Returns the builder for the settings used for calls to listLocations. */

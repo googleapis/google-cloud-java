@@ -463,6 +463,11 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
    *
    * <pre>
    * Optional. The table ids. Denotes all tables if unset.
+   *
+   * This list selects the tables whose schema is used to generate the
+   * query. It is not an access control: a query can read any table that the
+   * credentials used for the query are allowed to read. To limit access to
+   * data, use database roles and IAM.
    * </pre>
    *
    * <code>repeated string table_ids = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -478,6 +483,11 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
    *
    * <pre>
    * Optional. The table ids. Denotes all tables if unset.
+   *
+   * This list selects the tables whose schema is used to generate the
+   * query. It is not an access control: a query can read any table that the
+   * credentials used for the query are allowed to read. To limit access to
+   * data, use database roles and IAM.
    * </pre>
    *
    * <code>repeated string table_ids = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -493,6 +503,11 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
    *
    * <pre>
    * Optional. The table ids. Denotes all tables if unset.
+   *
+   * This list selects the tables whose schema is used to generate the
+   * query. It is not an access control: a query can read any table that the
+   * credentials used for the query are allowed to read. To limit access to
+   * data, use database roles and IAM.
    * </pre>
    *
    * <code>repeated string table_ids = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -509,6 +524,11 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
    *
    * <pre>
    * Optional. The table ids. Denotes all tables if unset.
+   *
+   * This list selects the tables whose schema is used to generate the
+   * query. It is not an access control: a query can read any table that the
+   * credentials used for the query are allowed to read. To limit access to
+   * data, use database roles and IAM.
    * </pre>
    *
    * <code>repeated string table_ids = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -533,6 +553,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
    * Optional. References to tables within the database. Each reference
    * specifies a table and can optionally include the table's schema to provide
    * context for the query.
+   *
+   * Like `table_ids`, this list selects the tables that are used to generate
+   * the query. It is not an access control.
    * </pre>
    *
    * <code>
@@ -552,6 +575,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
    * Optional. References to tables within the database. Each reference
    * specifies a table and can optionally include the table's schema to provide
    * context for the query.
+   *
+   * Like `table_ids`, this list selects the tables that are used to generate
+   * the query. It is not an access control.
    * </pre>
    *
    * <code>
@@ -572,6 +598,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
    * Optional. References to tables within the database. Each reference
    * specifies a table and can optionally include the table's schema to provide
    * context for the query.
+   *
+   * Like `table_ids`, this list selects the tables that are used to generate
+   * the query. It is not an access control.
    * </pre>
    *
    * <code>
@@ -590,6 +619,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
    * Optional. References to tables within the database. Each reference
    * specifies a table and can optionally include the table's schema to provide
    * context for the query.
+   *
+   * Like `table_ids`, this list selects the tables that are used to generate
+   * the query. It is not an access control.
    * </pre>
    *
    * <code>
@@ -609,6 +641,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
    * Optional. References to tables within the database. Each reference
    * specifies a table and can optionally include the table's schema to provide
    * context for the query.
+   *
+   * Like `table_ids`, this list selects the tables that are used to generate
+   * the query. It is not an access control.
    * </pre>
    *
    * <code>
@@ -748,6 +783,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
    *
    * <pre>
    * Optional. The graph IDs to query.
+   *
+   * This list selects the graphs that are used to generate the query. It is
+   * not an access control.
    * </pre>
    *
    * <code>repeated string graph_ids = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -763,6 +801,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
    *
    * <pre>
    * Optional. The graph IDs to query.
+   *
+   * This list selects the graphs that are used to generate the query. It is
+   * not an access control.
    * </pre>
    *
    * <code>repeated string graph_ids = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -778,6 +819,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
    *
    * <pre>
    * Optional. The graph IDs to query.
+   *
+   * This list selects the graphs that are used to generate the query. It is
+   * not an access control.
    * </pre>
    *
    * <code>repeated string graph_ids = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -794,6 +838,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
    *
    * <pre>
    * Optional. The graph IDs to query.
+   *
+   * This list selects the graphs that are used to generate the query. It is
+   * not an access control.
    * </pre>
    *
    * <code>repeated string graph_ids = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -1858,6 +1905,11 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      *
      * <pre>
      * Optional. The table ids. Denotes all tables if unset.
+     *
+     * This list selects the tables whose schema is used to generate the
+     * query. It is not an access control: a query can read any table that the
+     * credentials used for the query are allowed to read. To limit access to
+     * data, use database roles and IAM.
      * </pre>
      *
      * <code>repeated string table_ids = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -1874,6 +1926,11 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      *
      * <pre>
      * Optional. The table ids. Denotes all tables if unset.
+     *
+     * This list selects the tables whose schema is used to generate the
+     * query. It is not an access control: a query can read any table that the
+     * credentials used for the query are allowed to read. To limit access to
+     * data, use database roles and IAM.
      * </pre>
      *
      * <code>repeated string table_ids = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -1889,6 +1946,11 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      *
      * <pre>
      * Optional. The table ids. Denotes all tables if unset.
+     *
+     * This list selects the tables whose schema is used to generate the
+     * query. It is not an access control: a query can read any table that the
+     * credentials used for the query are allowed to read. To limit access to
+     * data, use database roles and IAM.
      * </pre>
      *
      * <code>repeated string table_ids = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -1905,6 +1967,11 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      *
      * <pre>
      * Optional. The table ids. Denotes all tables if unset.
+     *
+     * This list selects the tables whose schema is used to generate the
+     * query. It is not an access control: a query can read any table that the
+     * credentials used for the query are allowed to read. To limit access to
+     * data, use database roles and IAM.
      * </pre>
      *
      * <code>repeated string table_ids = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -1921,6 +1988,11 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      *
      * <pre>
      * Optional. The table ids. Denotes all tables if unset.
+     *
+     * This list selects the tables whose schema is used to generate the
+     * query. It is not an access control: a query can read any table that the
+     * credentials used for the query are allowed to read. To limit access to
+     * data, use database roles and IAM.
      * </pre>
      *
      * <code>repeated string table_ids = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -1945,6 +2017,11 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      *
      * <pre>
      * Optional. The table ids. Denotes all tables if unset.
+     *
+     * This list selects the tables whose schema is used to generate the
+     * query. It is not an access control: a query can read any table that the
+     * credentials used for the query are allowed to read. To limit access to
+     * data, use database roles and IAM.
      * </pre>
      *
      * <code>repeated string table_ids = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -1968,6 +2045,11 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      *
      * <pre>
      * Optional. The table ids. Denotes all tables if unset.
+     *
+     * This list selects the tables whose schema is used to generate the
+     * query. It is not an access control: a query can read any table that the
+     * credentials used for the query are allowed to read. To limit access to
+     * data, use database roles and IAM.
      * </pre>
      *
      * <code>repeated string table_ids = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -1988,6 +2070,11 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      *
      * <pre>
      * Optional. The table ids. Denotes all tables if unset.
+     *
+     * This list selects the tables whose schema is used to generate the
+     * query. It is not an access control: a query can read any table that the
+     * credentials used for the query are allowed to read. To limit access to
+     * data, use database roles and IAM.
      * </pre>
      *
      * <code>repeated string table_ids = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -2007,6 +2094,11 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      *
      * <pre>
      * Optional. The table ids. Denotes all tables if unset.
+     *
+     * This list selects the tables whose schema is used to generate the
+     * query. It is not an access control: a query can read any table that the
+     * credentials used for the query are allowed to read. To limit access to
+     * data, use database roles and IAM.
      * </pre>
      *
      * <code>repeated string table_ids = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -2052,6 +2144,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      * Optional. References to tables within the database. Each reference
      * specifies a table and can optionally include the table's schema to provide
      * context for the query.
+     *
+     * Like `table_ids`, this list selects the tables that are used to generate
+     * the query. It is not an access control.
      * </pre>
      *
      * <code>
@@ -2074,6 +2169,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      * Optional. References to tables within the database. Each reference
      * specifies a table and can optionally include the table's schema to provide
      * context for the query.
+     *
+     * Like `table_ids`, this list selects the tables that are used to generate
+     * the query. It is not an access control.
      * </pre>
      *
      * <code>
@@ -2095,6 +2193,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      * Optional. References to tables within the database. Each reference
      * specifies a table and can optionally include the table's schema to provide
      * context for the query.
+     *
+     * Like `table_ids`, this list selects the tables that are used to generate
+     * the query. It is not an access control.
      * </pre>
      *
      * <code>
@@ -2117,6 +2218,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      * Optional. References to tables within the database. Each reference
      * specifies a table and can optionally include the table's schema to provide
      * context for the query.
+     *
+     * Like `table_ids`, this list selects the tables that are used to generate
+     * the query. It is not an access control.
      * </pre>
      *
      * <code>
@@ -2145,6 +2249,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      * Optional. References to tables within the database. Each reference
      * specifies a table and can optionally include the table's schema to provide
      * context for the query.
+     *
+     * Like `table_ids`, this list selects the tables that are used to generate
+     * the query. It is not an access control.
      * </pre>
      *
      * <code>
@@ -2172,6 +2279,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      * Optional. References to tables within the database. Each reference
      * specifies a table and can optionally include the table's schema to provide
      * context for the query.
+     *
+     * Like `table_ids`, this list selects the tables that are used to generate
+     * the query. It is not an access control.
      * </pre>
      *
      * <code>
@@ -2200,6 +2310,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      * Optional. References to tables within the database. Each reference
      * specifies a table and can optionally include the table's schema to provide
      * context for the query.
+     *
+     * Like `table_ids`, this list selects the tables that are used to generate
+     * the query. It is not an access control.
      * </pre>
      *
      * <code>
@@ -2228,6 +2341,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      * Optional. References to tables within the database. Each reference
      * specifies a table and can optionally include the table's schema to provide
      * context for the query.
+     *
+     * Like `table_ids`, this list selects the tables that are used to generate
+     * the query. It is not an access control.
      * </pre>
      *
      * <code>
@@ -2254,6 +2370,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      * Optional. References to tables within the database. Each reference
      * specifies a table and can optionally include the table's schema to provide
      * context for the query.
+     *
+     * Like `table_ids`, this list selects the tables that are used to generate
+     * the query. It is not an access control.
      * </pre>
      *
      * <code>
@@ -2281,6 +2400,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      * Optional. References to tables within the database. Each reference
      * specifies a table and can optionally include the table's schema to provide
      * context for the query.
+     *
+     * Like `table_ids`, this list selects the tables that are used to generate
+     * the query. It is not an access control.
      * </pre>
      *
      * <code>
@@ -2308,6 +2430,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      * Optional. References to tables within the database. Each reference
      * specifies a table and can optionally include the table's schema to provide
      * context for the query.
+     *
+     * Like `table_ids`, this list selects the tables that are used to generate
+     * the query. It is not an access control.
      * </pre>
      *
      * <code>
@@ -2332,6 +2457,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      * Optional. References to tables within the database. Each reference
      * specifies a table and can optionally include the table's schema to provide
      * context for the query.
+     *
+     * Like `table_ids`, this list selects the tables that are used to generate
+     * the query. It is not an access control.
      * </pre>
      *
      * <code>
@@ -2356,6 +2484,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      * Optional. References to tables within the database. Each reference
      * specifies a table and can optionally include the table's schema to provide
      * context for the query.
+     *
+     * Like `table_ids`, this list selects the tables that are used to generate
+     * the query. It is not an access control.
      * </pre>
      *
      * <code>
@@ -2374,6 +2505,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      * Optional. References to tables within the database. Each reference
      * specifies a table and can optionally include the table's schema to provide
      * context for the query.
+     *
+     * Like `table_ids`, this list selects the tables that are used to generate
+     * the query. It is not an access control.
      * </pre>
      *
      * <code>
@@ -2396,6 +2530,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      * Optional. References to tables within the database. Each reference
      * specifies a table and can optionally include the table's schema to provide
      * context for the query.
+     *
+     * Like `table_ids`, this list selects the tables that are used to generate
+     * the query. It is not an access control.
      * </pre>
      *
      * <code>
@@ -2419,6 +2556,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      * Optional. References to tables within the database. Each reference
      * specifies a table and can optionally include the table's schema to provide
      * context for the query.
+     *
+     * Like `table_ids`, this list selects the tables that are used to generate
+     * the query. It is not an access control.
      * </pre>
      *
      * <code>
@@ -2440,6 +2580,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      * Optional. References to tables within the database. Each reference
      * specifies a table and can optionally include the table's schema to provide
      * context for the query.
+     *
+     * Like `table_ids`, this list selects the tables that are used to generate
+     * the query. It is not an access control.
      * </pre>
      *
      * <code>
@@ -2462,6 +2605,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      * Optional. References to tables within the database. Each reference
      * specifies a table and can optionally include the table's schema to provide
      * context for the query.
+     *
+     * Like `table_ids`, this list selects the tables that are used to generate
+     * the query. It is not an access control.
      * </pre>
      *
      * <code>
@@ -2756,6 +2902,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      *
      * <pre>
      * Optional. The graph IDs to query.
+     *
+     * This list selects the graphs that are used to generate the query. It is
+     * not an access control.
      * </pre>
      *
      * <code>repeated string graph_ids = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -2772,6 +2921,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      *
      * <pre>
      * Optional. The graph IDs to query.
+     *
+     * This list selects the graphs that are used to generate the query. It is
+     * not an access control.
      * </pre>
      *
      * <code>repeated string graph_ids = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -2787,6 +2939,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      *
      * <pre>
      * Optional. The graph IDs to query.
+     *
+     * This list selects the graphs that are used to generate the query. It is
+     * not an access control.
      * </pre>
      *
      * <code>repeated string graph_ids = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -2803,6 +2958,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      *
      * <pre>
      * Optional. The graph IDs to query.
+     *
+     * This list selects the graphs that are used to generate the query. It is
+     * not an access control.
      * </pre>
      *
      * <code>repeated string graph_ids = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -2819,6 +2977,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      *
      * <pre>
      * Optional. The graph IDs to query.
+     *
+     * This list selects the graphs that are used to generate the query. It is
+     * not an access control.
      * </pre>
      *
      * <code>repeated string graph_ids = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -2843,6 +3004,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      *
      * <pre>
      * Optional. The graph IDs to query.
+     *
+     * This list selects the graphs that are used to generate the query. It is
+     * not an access control.
      * </pre>
      *
      * <code>repeated string graph_ids = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -2866,6 +3030,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      *
      * <pre>
      * Optional. The graph IDs to query.
+     *
+     * This list selects the graphs that are used to generate the query. It is
+     * not an access control.
      * </pre>
      *
      * <code>repeated string graph_ids = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -2886,6 +3053,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      *
      * <pre>
      * Optional. The graph IDs to query.
+     *
+     * This list selects the graphs that are used to generate the query. It is
+     * not an access control.
      * </pre>
      *
      * <code>repeated string graph_ids = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -2905,6 +3075,9 @@ public final class SpannerDatabaseReference extends com.google.protobuf.Generate
      *
      * <pre>
      * Optional. The graph IDs to query.
+     *
+     * This list selects the graphs that are used to generate the query. It is
+     * not an access control.
      * </pre>
      *
      * <code>repeated string graph_ids = 10 [(.google.api.field_behavior) = OPTIONAL];</code>

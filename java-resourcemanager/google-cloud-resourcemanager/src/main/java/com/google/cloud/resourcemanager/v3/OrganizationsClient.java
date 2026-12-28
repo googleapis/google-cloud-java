@@ -370,7 +370,13 @@ public class OrganizationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetches an organization resource identified by the specified resource name.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getOrganization(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OrganizationsSettings}.
+   *
+   * <p>Fetches an organization resource identified by the specified resource name.
    *
    * <p>Sample code:
    *
@@ -522,9 +528,16 @@ public class OrganizationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Searches organization resources that are visible to the user and satisfy the specified filter.
-   * This method returns organizations in an unspecified order. New organizations do not necessarily
-   * appear at the end of the results, and may take a small amount of time to appear.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchOrganizations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrganizationsSettings}.
+   *
+   * <p>Searches organization resources that are visible to the user and satisfy the specified
+   * filter. This method returns organizations in an unspecified order. New organizations do not
+   * necessarily appear at the end of the results, and may take a small amount of time to appear.
    *
    * <p>Search will only return organizations on which the user has the permission
    * `resourcemanager.organizations.get`
@@ -668,9 +681,15 @@ public class OrganizationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for an organization resource. The policy may be empty if no such
-   * policy or resource exists. The `resource` field should be the organization's resource name, for
-   * example: "organizations/123".
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OrganizationsSettings}.
+   *
+   * <p>Gets the access control policy for an organization resource. The policy may be empty if no
+   * such policy or resource exists. The `resource` field should be the organization's resource
+   * name, for example: "organizations/123".
    *
    * <p>Authorization requires the IAM permission `resourcemanager.organizations.getIamPolicy` on
    * the specified organization.
@@ -800,8 +819,15 @@ public class OrganizationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on an organization resource. Replaces any existing policy. The
-   * `resource` field should be the organization's resource name, for example: "organizations/123".
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OrganizationsSettings}.
+   *
+   * <p>Sets the access control policy on an organization resource. Replaces any existing policy.
+   * The `resource` field should be the organization's resource name, for example:
+   * "organizations/123".
    *
    * <p>Authorization requires the IAM permission `resourcemanager.organizations.setIamPolicy` on
    * the specified organization.
@@ -945,8 +971,15 @@ public class OrganizationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the permissions that a caller has on the specified organization. The `resource` field
-   * should be the organization's resource name, for example: "organizations/123".
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrganizationsSettings}.
+   *
+   * <p>Returns the permissions that a caller has on the specified organization. The `resource`
+   * field should be the organization's resource name, for example: "organizations/123".
    *
    * <p>There are no permissions required for making this API call.
    *

@@ -515,8 +515,15 @@ public class UptimeCheckServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the existing valid Uptime check configurations for the project (leaving out any invalid
-   * configurations).
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listUptimeCheckConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UptimeCheckServiceSettings}.
+   *
+   * <p>Lists the existing valid Uptime check configurations for the project (leaving out any
+   * invalid configurations).
    *
    * <p>Sample code:
    *
@@ -650,7 +657,14 @@ public class UptimeCheckServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a single Uptime check configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getUptimeCheckConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UptimeCheckServiceSettings}.
+   *
+   * <p>Gets a single Uptime check configuration.
    *
    * <p>Sample code:
    *
@@ -855,7 +869,14 @@ public class UptimeCheckServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Uptime check configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createUptimeCheckConfig(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UptimeCheckServiceSettings}.
+   *
+   * <p>Creates a new Uptime check configuration.
    *
    * <p>Sample code:
    *
@@ -953,9 +974,16 @@ public class UptimeCheckServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an Uptime check configuration. You can either replace the entire configuration with a
-   * new one or replace only certain fields in the current configuration by specifying the fields to
-   * be updated via `updateMask`. Returns the updated configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateUptimeCheckConfig(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UptimeCheckServiceSettings}.
+   *
+   * <p>Updates an Uptime check configuration. You can either replace the entire configuration with
+   * a new one or replace only certain fields in the current configuration by specifying the fields
+   * to be updated via `updateMask`. Returns the updated configuration.
    *
    * <p>Sample code:
    *
@@ -1084,7 +1112,14 @@ public class UptimeCheckServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an Uptime check configuration. Note that this method will fail if the Uptime check
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteUptimeCheckConfig(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UptimeCheckServiceSettings}.
+   *
+   * <p>Deletes an Uptime check configuration. Note that this method will fail if the Uptime check
    * configuration is referenced by an alert policy or other dependent configs that would be
    * rendered invalid by the deletion.
    *
@@ -1183,7 +1218,14 @@ public class UptimeCheckServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the list of IP addresses that checkers run from.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listUptimeCheckIps(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UptimeCheckServiceSettings}.
+   *
+   * <p>Returns the list of IP addresses that checkers run from.
    *
    * <p>Sample code:
    *

@@ -31,6 +31,13 @@ import org.jspecify.annotations.Nullable;
 /**
  * Service Description: Service to access Developer Registration.
  *
+ * <p>For more information, see [Register as a
+ * developer](https://developers.google.com/merchant/api/guides/quickstart/registration), [Verify
+ * your account's connection to Merchant
+ * API](https://developers.google.com/merchant/api/guides/accounts/verify-api-access), and [Manage
+ * and transition Google Cloud
+ * projects](https://developers.google.com/merchant/api/guides/accounts/manage-transition-gcp-projects).
+ *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
  *
@@ -64,7 +71,18 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> RegisterGcp</td>
- *      <td><p> Registers the GCP used for the API call to the shopping account passed in the request. Will create a user with an "API developer" and add the "developer_email" as a contact with "API notifications" email preference on.</td>
+ *      <td><p> Registers the GCP used for the API call to the Merchant Center account passed in the request. Will create a user with an "API developer" and add the "developer_email" as a contact with "API notifications" email preference on. Executing this method requires admin (`ADMIN`) access to the Merchant Center account. For more information, see [Register as a developer](https://developers.google.com/merchant/api/guides/quickstart/registration#prerequisites).
+ * <p>  Restrictions:
+ * <ul>
+ * <li>   The caller account must be authenticated and must not impersonate another   account at registration time. Registering for subaccounts is not   supported if the caller account is authenticated with the parent or the   managing advanced account.
+ * </ul>
+ * <ul>
+ * <li>   The caller account must have a   [verified website](https://support.google.com/merchants/answer/11586344)   in Merchant Center.
+ * </ul>
+ * <ul>
+ * <li>   [Test accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts)   are not eligible for registration.
+ * </ul>
+ * <p>  For step-by-step instructions, see [Register as a developer](https://developers.google.com/merchant/api/guides/quickstart/registration).</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -97,7 +115,8 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> UnregisterGcp</td>
- *      <td><p> Unregister the calling GCP from the calling shopping account. Note that the GCP will still be able to access the API for at most 1 day from the unregister succussful call.</td>
+ *      <td><p> Unregister the calling GCP from the calling Merchant Center account. Note that the GCP will still be able to access the API for at most 1 day from the successful unregistration call. Executing this method requires admin (`ADMIN`) access to the Merchant Center account.
+ * <p>  For more information, see [Manage and transition Google Cloud projects](https://developers.google.com/merchant/api/guides/accounts/manage-transition-gcp-projects), [Set up authentication for Merchant API](https://developers.google.com/merchant/api/guides/quickstart/authentication), and [Register as a developer](https://developers.google.com/merchant/api/guides/quickstart/registration#prerequisites).</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -111,7 +130,8 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> GetAccountForGcpRegistration</td>
- *      <td><p> Retrieves the merchant account that the calling GCP is registered with.</td>
+ *      <td><p> Retrieves the merchant account that the calling GCP is registered with.
+ * <p>  For more information, see [Verify your account's connection to Merchant API](https://developers.google.com/merchant/api/guides/accounts/verify-api-access).</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -247,9 +267,32 @@ public class DeveloperRegistrationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Registers the GCP used for the API call to the shopping account passed in the request. Will
-   * create a user with an "API developer" and add the "developer_email" as a contact with "API
-   * notifications" email preference on.
+   * Registers the GCP used for the API call to the Merchant Center account passed in the request.
+   * Will create a user with an "API developer" and add the "developer_email" as a contact with "API
+   * notifications" email preference on. Executing this method requires admin (`ADMIN`) access to
+   * the Merchant Center account. For more information, see [Register as a
+   * developer](https://developers.google.com/merchant/api/guides/quickstart/registration#prerequisites).
+   *
+   * <p>Restrictions:
+   *
+   * <ul>
+   *   <li>The caller account must be authenticated and must not impersonate another account at
+   *       registration time. Registering for subaccounts is not supported if the caller account is
+   *       authenticated with the parent or the managing advanced account.
+   * </ul>
+   *
+   * <ul>
+   *   <li>The caller account must have a [verified
+   *       website](https://support.google.com/merchants/answer/11586344) in Merchant Center.
+   * </ul>
+   *
+   * <ul>
+   *   <li>[Test accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts)
+   *       are not eligible for registration.
+   * </ul>
+   *
+   * <p>For step-by-step instructions, see [Register as a
+   * developer](https://developers.google.com/merchant/api/guides/quickstart/registration).
    *
    * <p>Sample code:
    *
@@ -279,9 +322,38 @@ public class DeveloperRegistrationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Registers the GCP used for the API call to the shopping account passed in the request. Will
-   * create a user with an "API developer" and add the "developer_email" as a contact with "API
-   * notifications" email preference on.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code registerGcp(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DeveloperRegistrationServiceSettings}.
+   *
+   * <p>Registers the GCP used for the API call to the Merchant Center account passed in the
+   * request. Will create a user with an "API developer" and add the "developer_email" as a contact
+   * with "API notifications" email preference on. Executing this method requires admin (`ADMIN`)
+   * access to the Merchant Center account. For more information, see [Register as a
+   * developer](https://developers.google.com/merchant/api/guides/quickstart/registration#prerequisites).
+   *
+   * <p>Restrictions:
+   *
+   * <ul>
+   *   <li>The caller account must be authenticated and must not impersonate another account at
+   *       registration time. Registering for subaccounts is not supported if the caller account is
+   *       authenticated with the parent or the managing advanced account.
+   * </ul>
+   *
+   * <ul>
+   *   <li>The caller account must have a [verified
+   *       website](https://support.google.com/merchants/answer/11586344) in Merchant Center.
+   * </ul>
+   *
+   * <ul>
+   *   <li>[Test accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts)
+   *       are not eligible for registration.
+   * </ul>
+   *
+   * <p>For step-by-step instructions, see [Register as a
+   * developer](https://developers.google.com/merchant/api/guides/quickstart/registration).
    *
    * <p>Sample code:
    *
@@ -403,7 +475,14 @@ public class DeveloperRegistrationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a developer registration for a merchant.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getDeveloperRegistration(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeveloperRegistrationServiceSettings}.
+   *
+   * <p>Retrieves a developer registration for a merchant.
    *
    * <p>Sample code:
    *
@@ -433,8 +512,16 @@ public class DeveloperRegistrationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Unregister the calling GCP from the calling shopping account. Note that the GCP will still be
-   * able to access the API for at most 1 day from the unregister succussful call.
+   * Unregister the calling GCP from the calling Merchant Center account. Note that the GCP will
+   * still be able to access the API for at most 1 day from the successful unregistration call.
+   * Executing this method requires admin (`ADMIN`) access to the Merchant Center account.
+   *
+   * <p>For more information, see [Manage and transition Google Cloud
+   * projects](https://developers.google.com/merchant/api/guides/accounts/manage-transition-gcp-projects),
+   * [Set up authentication for Merchant
+   * API](https://developers.google.com/merchant/api/guides/quickstart/authentication), and
+   * [Register as a
+   * developer](https://developers.google.com/merchant/api/guides/quickstart/registration#prerequisites).
    *
    * <p>Sample code:
    *
@@ -463,8 +550,22 @@ public class DeveloperRegistrationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Unregister the calling GCP from the calling shopping account. Note that the GCP will still be
-   * able to access the API for at most 1 day from the unregister succussful call.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code unregisterGcp(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DeveloperRegistrationServiceSettings}.
+   *
+   * <p>Unregister the calling GCP from the calling Merchant Center account. Note that the GCP will
+   * still be able to access the API for at most 1 day from the successful unregistration call.
+   * Executing this method requires admin (`ADMIN`) access to the Merchant Center account.
+   *
+   * <p>For more information, see [Manage and transition Google Cloud
+   * projects](https://developers.google.com/merchant/api/guides/accounts/manage-transition-gcp-projects),
+   * [Set up authentication for Merchant
+   * API](https://developers.google.com/merchant/api/guides/quickstart/authentication), and
+   * [Register as a
+   * developer](https://developers.google.com/merchant/api/guides/quickstart/registration#prerequisites).
    *
    * <p>Sample code:
    *
@@ -495,6 +596,9 @@ public class DeveloperRegistrationServiceClient implements BackgroundResource {
   /**
    * Retrieves the merchant account that the calling GCP is registered with.
    *
+   * <p>For more information, see [Verify your account's connection to Merchant
+   * API](https://developers.google.com/merchant/api/guides/accounts/verify-api-access).
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -520,7 +624,17 @@ public class DeveloperRegistrationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the merchant account that the calling GCP is registered with.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getAccountForGcpRegistration(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeveloperRegistrationServiceSettings}.
+   *
+   * <p>Retrieves the merchant account that the calling GCP is registered with.
+   *
+   * <p>For more information, see [Verify your account's connection to Merchant
+   * API](https://developers.google.com/merchant/api/guides/accounts/verify-api-access).
    *
    * <p>Sample code:
    *

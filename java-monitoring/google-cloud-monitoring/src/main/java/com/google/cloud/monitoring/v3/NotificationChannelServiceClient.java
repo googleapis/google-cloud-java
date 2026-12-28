@@ -640,8 +640,15 @@ public class NotificationChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the descriptors for supported channel types. The use of descriptors makes it possible for
-   * new channel types to be dynamically added.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listNotificationChannelDescriptors(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NotificationChannelServiceSettings}.
+   *
+   * <p>Lists the descriptors for supported channel types. The use of descriptors makes it possible
+   * for new channel types to be dynamically added.
    *
    * <p>Sample code:
    *
@@ -790,7 +797,14 @@ public class NotificationChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a single channel descriptor. The descriptor indicates which fields are expected /
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getNotificationChannelDescriptor(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NotificationChannelServiceSettings}.
+   *
+   * <p>Gets a single channel descriptor. The descriptor indicates which fields are expected /
    * permitted for a notification channel of the given type.
    *
    * <p>Sample code:
@@ -1064,7 +1078,14 @@ public class NotificationChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the notification channels that have been created for the project. To list the types of
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listNotificationChannels(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NotificationChannelServiceSettings}.
+   *
+   * <p>Lists the notification channels that have been created for the project. To list the types of
    * notification channels that are supported, use the `ListNotificationChannelDescriptors` method.
    *
    * <p>Sample code:
@@ -1215,7 +1236,14 @@ public class NotificationChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a single notification channel. The channel includes the relevant configuration details
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getNotificationChannel(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NotificationChannelServiceSettings}.
+   *
+   * <p>Gets a single notification channel. The channel includes the relevant configuration details
    * with which the channel was created. However, the response may truncate or omit passwords, API
    * keys, or other private key matter and thus the response may not be 100% identical to the
    * information that was supplied in the call to the create method.
@@ -1472,7 +1500,14 @@ public class NotificationChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new notification channel, representing a single notification endpoint such as an
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createNotificationChannel(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NotificationChannelServiceSettings}.
+   *
+   * <p>Creates a new notification channel, representing a single notification endpoint such as an
    * email address, SMS number, or PagerDuty service.
    *
    * <p>Design your application to single-thread API calls that modify the state of notification
@@ -1586,7 +1621,14 @@ public class NotificationChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a notification channel. Fields not specified in the field mask remain unchanged.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateNotificationChannel(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NotificationChannelServiceSettings}.
+   *
+   * <p>Updates a notification channel. Fields not specified in the field mask remain unchanged.
    *
    * <p>Design your application to single-thread API calls that modify the state of notification
    * channels in a single project. This includes calls to CreateNotificationChannel,
@@ -1741,7 +1783,14 @@ public class NotificationChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a notification channel.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteNotificationChannel(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NotificationChannelServiceSettings}.
+   *
+   * <p>Deletes a notification channel.
    *
    * <p>Design your application to single-thread API calls that modify the state of notification
    * channels in a single project. This includes calls to CreateNotificationChannel,
@@ -1879,7 +1928,14 @@ public class NotificationChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Causes a verification code to be delivered to the channel. The code can then be supplied in
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * sendNotificationChannelVerificationCode(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NotificationChannelServiceSettings}.
+   *
+   * <p>Causes a verification code to be delivered to the channel. The code can then be supplied in
    * `VerifyNotificationChannel` to verify the channel.
    *
    * <p>Sample code:
@@ -2067,9 +2123,16 @@ public class NotificationChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Requests a verification code for an already verified channel that can then be used in a call to
-   * VerifyNotificationChannel() on a different channel with an equivalent identity in the same or
-   * in a different project. This makes it possible to copy a channel between projects without
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getNotificationChannelVerificationCode(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NotificationChannelServiceSettings}.
+   *
+   * <p>Requests a verification code for an already verified channel that can then be used in a call
+   * to VerifyNotificationChannel() on a different channel with an equivalent identity in the same
+   * or in a different project. This makes it possible to copy a channel between projects without
    * requiring manual reverification of the channel. If the channel is not in the verified state,
    * this method will fail (in other words, this may only be used if the
    * SendNotificationChannelVerificationCode and VerifyNotificationChannel paths have already been
@@ -2239,8 +2302,15 @@ public class NotificationChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Verifies a `NotificationChannel` by proving receipt of the code delivered to the channel as a
-   * result of calling `SendNotificationChannelVerificationCode`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * verifyNotificationChannel(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NotificationChannelServiceSettings}.
+   *
+   * <p>Verifies a `NotificationChannel` by proving receipt of the code delivered to the channel as
+   * a result of calling `SendNotificationChannelVerificationCode`.
    *
    * <p>Sample code:
    *

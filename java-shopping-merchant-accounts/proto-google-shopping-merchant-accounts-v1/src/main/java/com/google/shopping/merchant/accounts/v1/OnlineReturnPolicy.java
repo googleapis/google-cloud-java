@@ -27,6 +27,9 @@ package com.google.shopping.merchant.accounts.v1;
  * [Online return policy](https://support.google.com/merchants/answer/10220642)
  * object. This is currently used to represent return policies for ads and free
  * listings programs.
+ *
+ * For more information, see [Manage your online return
+ * policies](https://developers.google.com/merchant/api/guides/online-return-policies/overview).
  * </pre>
  *
  * Protobuf type {@code google.shopping.merchant.accounts.v1.OnlineReturnPolicy}
@@ -7018,6 +7021,9 @@ public final class OnlineReturnPolicy extends com.google.protobuf.GeneratedMessa
    * [Online return policy](https://support.google.com/merchants/answer/10220642)
    * object. This is currently used to represent return policies for ads and free
    * listings programs.
+   *
+   * For more information, see [Manage your online return
+   * policies](https://developers.google.com/merchant/api/guides/online-return-policies/overview).
    * </pre>
    *
    * Protobuf type {@code google.shopping.merchant.accounts.v1.OnlineReturnPolicy}

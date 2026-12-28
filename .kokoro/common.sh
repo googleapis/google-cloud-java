@@ -823,17 +823,10 @@ function find_last_release_version {
   echo "${parts[1]}"
 }
 
-# copies settings.xml from the root of sdk-platform-java into Maven's home
-# folder
+# Deprecated no-op kept for external callers that source .kokoro/common.sh.
+# Builds resolve directly from Maven Central without configuring a mirror.
 function setup_maven_mirror {
-  echo "Setup maven mirror"
-  mkdir -p "${HOME}/.m2"
-  cp "${commonScriptDir}/../settings.xml" "${HOME}/.m2"
-  if [[ -n "${HOME:-}" && -d "${HOME}/.m2/repository" ]]; then
-    # Remove repository-ID tracking files so Maven reuses cached artifacts
-    # regardless of whether they were originally fetched from central or GCS.
-    find "${HOME}/.m2/repository" -type f -name '_remote.repositories' -delete || true
-  fi
+  echo "setup_maven_mirror is deprecated and a no-op; using Maven Central directly"
 }
 
 function install_repo_modules {

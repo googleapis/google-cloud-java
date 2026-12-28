@@ -512,7 +512,14 @@ public class TagKeysClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all TagKeys for a parent resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTagKeys(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TagKeysSettings}.
+   *
+   * <p>Lists all TagKeys for a parent resource.
    *
    * <p>Sample code:
    *
@@ -632,7 +639,13 @@ public class TagKeysClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a TagKey. This method will return `PERMISSION_DENIED` if the key does not exist or
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTagKey(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TagKeysSettings}.
+   *
+   * <p>Retrieves a TagKey. This method will return `PERMISSION_DENIED` if the key does not exist or
    * the user does not have permission to view it.
    *
    * <p>Sample code:
@@ -749,8 +762,15 @@ public class TagKeysClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a TagKey by its namespaced name. This method will return `PERMISSION_DENIED` if the
-   * key does not exist or the user does not have permission to view it.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getNamespacedTagKey(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TagKeysSettings}.
+   *
+   * <p>Retrieves a TagKey by its namespaced name. This method will return `PERMISSION_DENIED` if
+   * the key does not exist or the user does not have permission to view it.
    *
    * <p>Sample code:
    *
@@ -781,6 +801,16 @@ public class TagKeysClient implements BackgroundResource {
    * request is in process, the second request will receive an error. A maximum of 1000 TagKeys can
    * exist under a parent at any given time.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -797,7 +827,6 @@ public class TagKeysClient implements BackgroundResource {
    *
    * @param tagKey Required. The TagKey to be created. Only fields `short_name`, `description`, and
    *     `parent` are considered during the creation request.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TagKey, CreateTagKeyMetadata> createTagKeyAsync(TagKey tagKey) {
     CreateTagKeyRequest request = CreateTagKeyRequest.newBuilder().setTagKey(tagKey).build();
@@ -809,6 +838,16 @@ public class TagKeysClient implements BackgroundResource {
    * Creates a new TagKey. If another request with the same parameters is sent while the original
    * request is in process, the second request will receive an error. A maximum of 1000 TagKeys can
    * exist under a parent at any given time.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -829,7 +868,6 @@ public class TagKeysClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TagKey, CreateTagKeyMetadata> createTagKeyAsync(
       CreateTagKeyRequest request) {
@@ -838,7 +876,16 @@ public class TagKeysClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new TagKey. If another request with the same parameters is sent while the original
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createTagKeyAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TagKeysSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new TagKey. If another request with the same parameters is sent while the original
    * request is in process, the second request will receive an error. A maximum of 1000 TagKeys can
    * exist under a parent at any given time.
    *
@@ -870,7 +917,15 @@ public class TagKeysClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new TagKey. If another request with the same parameters is sent while the original
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createTagKeyAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TagKeysSettings}.
+   *
+   * <p>Creates a new TagKey. If another request with the same parameters is sent while the original
    * request is in process, the second request will receive an error. A maximum of 1000 TagKeys can
    * exist under a parent at any given time.
    *
@@ -902,6 +957,16 @@ public class TagKeysClient implements BackgroundResource {
   /**
    * Updates the attributes of the TagKey resource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -922,7 +987,6 @@ public class TagKeysClient implements BackgroundResource {
    *     `etag` field of the existing tag key. Otherwise, `ABORTED` will be returned.
    * @param updateMask Fields to be updated. The mask may only contain `description` or `etag`. If
    *     omitted entirely, both `description` and `etag` are assumed to be significant.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TagKey, UpdateTagKeyMetadata> updateTagKeyAsync(
       TagKey tagKey, FieldMask updateMask) {
@@ -934,6 +998,16 @@ public class TagKeysClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Updates the attributes of the TagKey resource.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -955,7 +1029,6 @@ public class TagKeysClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TagKey, UpdateTagKeyMetadata> updateTagKeyAsync(
       UpdateTagKeyRequest request) {
@@ -964,7 +1037,16 @@ public class TagKeysClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the attributes of the TagKey resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateTagKeyAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TagKeysSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the attributes of the TagKey resource.
    *
    * <p>Sample code:
    *
@@ -995,7 +1077,15 @@ public class TagKeysClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the attributes of the TagKey resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateTagKeyAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TagKeysSettings}.
+   *
+   * <p>Updates the attributes of the TagKey resource.
    *
    * <p>Sample code:
    *
@@ -1026,6 +1116,16 @@ public class TagKeysClient implements BackgroundResource {
   /**
    * Deletes a TagKey. The TagKey cannot be deleted if it has any child TagValues.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1043,7 +1143,6 @@ public class TagKeysClient implements BackgroundResource {
    * @param name Required. The resource name of a TagKey to be deleted in the format `tagKeys/123`.
    *     The TagKey cannot be a parent of any existing TagValues or it will not be deleted
    *     successfully.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TagKey, DeleteTagKeyMetadata> deleteTagKeyAsync(
       @Nullable TagKeyName name) {
@@ -1055,6 +1154,16 @@ public class TagKeysClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes a TagKey. The TagKey cannot be deleted if it has any child TagValues.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1073,7 +1182,6 @@ public class TagKeysClient implements BackgroundResource {
    * @param name Required. The resource name of a TagKey to be deleted in the format `tagKeys/123`.
    *     The TagKey cannot be a parent of any existing TagValues or it will not be deleted
    *     successfully.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TagKey, DeleteTagKeyMetadata> deleteTagKeyAsync(String name) {
     DeleteTagKeyRequest request = DeleteTagKeyRequest.newBuilder().setName(name).build();
@@ -1083,6 +1191,16 @@ public class TagKeysClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes a TagKey. The TagKey cannot be deleted if it has any child TagValues.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1104,7 +1222,6 @@ public class TagKeysClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TagKey, DeleteTagKeyMetadata> deleteTagKeyAsync(
       DeleteTagKeyRequest request) {
@@ -1113,7 +1230,16 @@ public class TagKeysClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a TagKey. The TagKey cannot be deleted if it has any child TagValues.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteTagKeyAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TagKeysSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a TagKey. The TagKey cannot be deleted if it has any child TagValues.
    *
    * <p>Sample code:
    *
@@ -1144,7 +1270,15 @@ public class TagKeysClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a TagKey. The TagKey cannot be deleted if it has any child TagValues.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteTagKeyAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TagKeysSettings}.
+   *
+   * <p>Deletes a TagKey. The TagKey cannot be deleted if it has any child TagValues.
    *
    * <p>Sample code:
    *
@@ -1268,10 +1402,16 @@ public class TagKeysClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a TagKey. The returned policy may be empty if no such policy
-   * or resource exists. The `resource` field should be the TagKey's resource name. For example,
-   * "tagKeys/1234". The caller must have `cloudresourcemanager.googleapis.com/tagKeys.getIamPolicy`
-   * permission on the specified TagKey.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TagKeysSettings}.
+   *
+   * <p>Gets the access control policy for a TagKey. The returned policy may be empty if no such
+   * policy or resource exists. The `resource` field should be the TagKey's resource name. For
+   * example, "tagKeys/1234". The caller must have
+   * `cloudresourcemanager.googleapis.com/tagKeys.getIamPolicy` permission on the specified TagKey.
    *
    * <p>Sample code:
    *
@@ -1402,8 +1542,14 @@ public class TagKeysClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on a TagKey, replacing any existing policy. The `resource` field
-   * should be the TagKey's resource name. For example, "tagKeys/1234". The caller must have
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TagKeysSettings}.
+   *
+   * <p>Sets the access control policy on a TagKey, replacing any existing policy. The `resource`
+   * field should be the TagKey's resource name. For example, "tagKeys/1234". The caller must have
    * `resourcemanager.tagKeys.setIamPolicy` permission on the identified tagValue.
    *
    * <p>Sample code:
@@ -1543,8 +1689,15 @@ public class TagKeysClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified TagKey. The `resource` field should be
-   * the TagKey's resource name. For example, "tagKeys/1234".
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TagKeysSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified TagKey. The `resource` field should
+   * be the TagKey's resource name. For example, "tagKeys/1234".
    *
    * <p>There are no permissions required for making this API call.
    *

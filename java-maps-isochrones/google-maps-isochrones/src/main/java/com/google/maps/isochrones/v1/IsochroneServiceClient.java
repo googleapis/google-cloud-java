@@ -224,7 +224,14 @@ public class IsochroneServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Calculates and returns a single isochrone for a given set of parameters.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code generateIsochrone(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IsochroneServiceSettings}.
+   *
+   * <p>Calculates and returns a single isochrone for a given set of parameters.
    *
    * <p>Sample code:
    *

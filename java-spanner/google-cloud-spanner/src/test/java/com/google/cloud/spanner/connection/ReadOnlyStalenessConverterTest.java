@@ -16,11 +16,9 @@
 
 package com.google.cloud.spanner.connection;
 
-import static org.hamcrest.CoreMatchers.equalTo;
-import static org.hamcrest.CoreMatchers.is;
-import static org.hamcrest.CoreMatchers.notNullValue;
-import static org.hamcrest.CoreMatchers.nullValue;
-import static org.hamcrest.MatcherAssert.assertThat;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 
 import com.google.cloud.Timestamp;
 import com.google.cloud.spanner.Dialect;
@@ -61,116 +59,114 @@ public class ReadOnlyStalenessConverterTest {
   @Test
   public void testConvert() throws CompileException {
     String allowedValues = getAllowedValues(ReadOnlyStalenessConverter.class, dialect);
-    assertThat(allowedValues, is(notNullValue()));
-    ReadOnlyStalenessConverter converter = new ReadOnlyStalenessConverter(allowedValues);
+    assertNotNull(allowedValues);
+    assertEquals(allowedValues, ReadOnlyStalenessConverter.ALLOWED_VALUES);
 
-    assertThat(converter.convert("strong"), is(equalTo(TimestampBound.strong())));
-    assertThat(converter.convert("Strong"), is(equalTo(TimestampBound.strong())));
-    assertThat(converter.convert("STRONG"), is(equalTo(TimestampBound.strong())));
+    assertConvert(new ReadOnlyStalenessConverter(allowedValues));
+    assertConvert(ReadOnlyStalenessConverter.INSTANCE);
+  }
 
-    assertThat(
-        converter.convert("read_timestamp 2018-10-01T23:11:15.10001Z"),
-        is(
-            equalTo(
-                TimestampBound.ofReadTimestamp(
-                    Timestamp.parseTimestamp("2018-10-01T23:11:15.10001Z")))));
-    assertThat(
-        converter.convert("Read_Timestamp 2018-10-01T23:11:15.999Z"),
-        is(
-            equalTo(
-                TimestampBound.ofReadTimestamp(
-                    Timestamp.parseTimestamp("2018-10-01T23:11:15.999Z")))));
-    assertThat(
-        converter.convert("READ_TIMESTAMP 2018-10-01T23:11:15.1000Z"),
-        is(
-            equalTo(
-                TimestampBound.ofReadTimestamp(
-                    Timestamp.parseTimestamp("2018-10-01T23:11:15.1000Z")))));
-    assertThat(
-        converter.convert("read_timestamp    2018-10-01T23:11:15.999999999Z"),
-        is(
-            equalTo(
-                TimestampBound.ofReadTimestamp(
-                    Timestamp.parseTimestamp("2018-10-01T23:11:15.999999999Z")))));
-    assertThat(
-        converter.convert("read_timestamp\t2018-10-01T23:11:15.10001Z"),
-        is(
-            equalTo(
-                TimestampBound.ofReadTimestamp(
-                    Timestamp.parseTimestamp("2018-10-01T23:11:15.10001Z")))));
-    assertThat(converter.convert("read_timestamp\n2018-10-01T23:11:15.10001Z"), is(nullValue()));
+  private static void assertConvert(ReadOnlyStalenessConverter converter) {
+    assertEquals(TimestampBound.strong(), converter.convert("strong"));
+    assertEquals(TimestampBound.strong(), converter.convert("Strong"));
+    assertEquals(TimestampBound.strong(), converter.convert("STRONG"));
 
-    assertThat(
-        converter.convert("min_read_timestamp 2018-10-01T23:11:15.10001Z"),
-        is(
-            equalTo(
-                TimestampBound.ofMinReadTimestamp(
-                    Timestamp.parseTimestamp("2018-10-01T23:11:15.10001Z")))));
-    assertThat(
-        converter.convert("Min_Read_Timestamp 2018-10-01T23:11:15.999Z"),
-        is(
-            equalTo(
-                TimestampBound.ofMinReadTimestamp(
-                    Timestamp.parseTimestamp("2018-10-01T23:11:15.999Z")))));
-    assertThat(
-        converter.convert("MIN_READ_TIMESTAMP 2018-10-01T23:11:15.1000Z"),
-        is(
-            equalTo(
-                TimestampBound.ofMinReadTimestamp(
-                    Timestamp.parseTimestamp("2018-10-01T23:11:15.1000Z")))));
-    assertThat(
-        converter.convert("min_read_timestamp    2018-10-01T23:11:15.999999999Z"),
-        is(
-            equalTo(
-                TimestampBound.ofMinReadTimestamp(
-                    Timestamp.parseTimestamp("2018-10-01T23:11:15.999999999Z")))));
-    assertThat(
-        converter.convert("min_read_timestamp\t2018-10-01T23:11:15.10001Z"),
-        is(
-            equalTo(
-                TimestampBound.ofMinReadTimestamp(
-                    Timestamp.parseTimestamp("2018-10-01T23:11:15.10001Z")))));
-    assertThat(
-        converter.convert("min_read_timestamp\n2018-10-01T23:11:15.10001Z"), is(nullValue()));
+    assertEquals(
+        TimestampBound.ofReadTimestamp(Timestamp.parseTimestamp("2018-10-01T23:11:15.10001Z")),
+        converter.convert("read_timestamp 2018-10-01T23:11:15.10001Z"));
+    assertEquals(
+        TimestampBound.ofReadTimestamp(Timestamp.parseTimestamp("2018-10-01T23:11:15.999Z")),
+        converter.convert("Read_Timestamp 2018-10-01T23:11:15.999Z"));
+    assertEquals(
+        TimestampBound.ofReadTimestamp(Timestamp.parseTimestamp("2018-10-01T23:11:15.1000Z")),
+        converter.convert("READ_TIMESTAMP 2018-10-01T23:11:15.1000Z"));
+    assertEquals(
+        TimestampBound.ofReadTimestamp(Timestamp.parseTimestamp("2018-10-01T23:11:15Z")),
+        converter.convert("READ_TIMESTAMP 2018-10-01t23:11:15z"));
+    assertEquals(
+        TimestampBound.ofReadTimestamp(Timestamp.parseTimestamp("2018-10-01T21:11:15Z")),
+        converter.convert("READ_TIMESTAMP 2018-10-01T23:11:15+02:00"));
+    assertEquals(
+        TimestampBound.ofReadTimestamp(Timestamp.parseTimestamp("2018-10-02T04:41:15Z")),
+        converter.convert("READ_TIMESTAMP 2018-10-01T23:11:15-05:30"));
+    assertEquals(
+        TimestampBound.ofReadTimestamp(Timestamp.parseTimestamp("2018-10-01T23:11:15.999999999Z")),
+        converter.convert("read_timestamp    2018-10-01T23:11:15.999999999Z"));
+    assertEquals(
+        TimestampBound.ofReadTimestamp(Timestamp.parseTimestamp("2018-10-01T23:11:15.10001Z")),
+        converter.convert("read_timestamp\t2018-10-01T23:11:15.10001Z"));
+    assertNull(converter.convert("read_timestamp\n2018-10-01T23:11:15.10001Z"));
+    assertNull(converter.convert("read_timestamp 2018-10-01T23:11:    15.10001Z"));
 
-    assertThat(
-        converter.convert("exact_staleness 10s"),
-        is(equalTo(TimestampBound.ofExactStaleness(10L, TimeUnit.SECONDS))));
-    assertThat(
-        converter.convert("Exact_Staleness 100ms"),
-        is(equalTo(TimestampBound.ofExactStaleness(100L, TimeUnit.MILLISECONDS))));
-    assertThat(
-        converter.convert("EXACT_STALENESS 99999us"),
-        is(equalTo(TimestampBound.ofExactStaleness(99999L, TimeUnit.MICROSECONDS))));
-    assertThat(
-        converter.convert("exact_staleness 999999999ns"),
-        is(equalTo(TimestampBound.ofExactStaleness(999999999L, TimeUnit.NANOSECONDS))));
-    assertThat(
-        converter.convert("exact_staleness " + Long.MAX_VALUE + "ns"),
-        is(equalTo(TimestampBound.ofExactStaleness(Long.MAX_VALUE, TimeUnit.NANOSECONDS))));
+    assertEquals(
+        TimestampBound.ofMinReadTimestamp(Timestamp.parseTimestamp("2018-10-01T23:11:15.10001Z")),
+        converter.convert("min_read_timestamp 2018-10-01T23:11:15.10001Z"));
+    assertEquals(
+        TimestampBound.ofMinReadTimestamp(Timestamp.parseTimestamp("2018-10-01T23:11:15.999Z")),
+        converter.convert("Min_Read_Timestamp 2018-10-01T23:11:15.999Z"));
+    assertEquals(
+        TimestampBound.ofMinReadTimestamp(Timestamp.parseTimestamp("2018-10-01T23:11:15.1000Z")),
+        converter.convert("MIN_READ_TIMESTAMP 2018-10-01T23:11:15.1000Z"));
+    assertEquals(
+        TimestampBound.ofMinReadTimestamp(Timestamp.parseTimestamp("2018-10-01T23:11:15Z")),
+        converter.convert("MIN_READ_TIMESTAMP 2018-10-01t23:11:15z"));
+    assertEquals(
+        TimestampBound.ofMinReadTimestamp(Timestamp.parseTimestamp("2018-10-01T21:11:15Z")),
+        converter.convert("MIN_READ_TIMESTAMP 2018-10-01T23:11:15+02:00"));
+    assertEquals(
+        TimestampBound.ofMinReadTimestamp(
+            Timestamp.parseTimestamp("2018-10-01T23:11:15.999999999Z")),
+        converter.convert("min_read_timestamp    2018-10-01T23:11:15.999999999Z"));
+    assertEquals(
+        TimestampBound.ofMinReadTimestamp(Timestamp.parseTimestamp("2018-10-01T23:11:15.10001Z")),
+        converter.convert("min_read_timestamp\t2018-10-01T23:11:15.10001Z"));
+    assertNull(converter.convert("min_read_timestamp\n2018-10-01T23:11:15.10001Z"));
 
-    assertThat(
-        converter.convert("max_staleness 10s"),
-        is(equalTo(TimestampBound.ofMaxStaleness(10L, TimeUnit.SECONDS))));
-    assertThat(
-        converter.convert("Max_Staleness 100ms"),
-        is(equalTo(TimestampBound.ofMaxStaleness(100L, TimeUnit.MILLISECONDS))));
-    assertThat(
-        converter.convert("MAX_STALENESS 99999us"),
-        is(equalTo(TimestampBound.ofMaxStaleness(99999L, TimeUnit.MICROSECONDS))));
-    assertThat(
-        converter.convert("max_staleness 999999999ns"),
-        is(equalTo(TimestampBound.ofMaxStaleness(999999999L, TimeUnit.NANOSECONDS))));
-    assertThat(
-        converter.convert("max_staleness " + Long.MAX_VALUE + "ns"),
-        is(equalTo(TimestampBound.ofMaxStaleness(Long.MAX_VALUE, TimeUnit.NANOSECONDS))));
+    assertEquals(
+        TimestampBound.ofExactStaleness(10L, TimeUnit.SECONDS),
+        converter.convert("exact_staleness 10s"));
+    assertEquals(
+        TimestampBound.ofExactStaleness(10L, TimeUnit.SECONDS),
+        converter.convert("exact_staleness\t10s"));
+    assertEquals(
+        TimestampBound.ofExactStaleness(100L, TimeUnit.MILLISECONDS),
+        converter.convert("Exact_Staleness 100ms"));
+    assertEquals(
+        TimestampBound.ofExactStaleness(99999L, TimeUnit.MICROSECONDS),
+        converter.convert("EXACT_STALENESS 99999us"));
+    assertEquals(
+        TimestampBound.ofExactStaleness(999999999L, TimeUnit.NANOSECONDS),
+        converter.convert("exact_staleness 999999999ns"));
+    assertEquals(
+        TimestampBound.ofExactStaleness(Long.MAX_VALUE, TimeUnit.NANOSECONDS),
+        converter.convert("exact_staleness " + Long.MAX_VALUE + "ns"));
 
-    assertThat(converter.convert(""), is(nullValue()));
-    assertThat(converter.convert(" "), is(nullValue()));
-    assertThat(converter.convert("random string"), is(nullValue()));
-    assertThat(converter.convert("read_timestamp"), is(nullValue()));
-    assertThat(converter.convert("min_read_timestamp"), is(nullValue()));
-    assertThat(converter.convert("exact_staleness"), is(nullValue()));
-    assertThat(converter.convert("max_staleness"), is(nullValue()));
+    assertEquals(
+        TimestampBound.ofMaxStaleness(10L, TimeUnit.SECONDS),
+        converter.convert("max_staleness 10s"));
+    assertEquals(
+        TimestampBound.ofMaxStaleness(10L, TimeUnit.SECONDS),
+        converter.convert("max_staleness\t10s"));
+    assertEquals(
+        TimestampBound.ofMaxStaleness(100L, TimeUnit.MILLISECONDS),
+        converter.convert("Max_Staleness 100ms"));
+    assertEquals(
+        TimestampBound.ofMaxStaleness(99999L, TimeUnit.MICROSECONDS),
+        converter.convert("MAX_STALENESS 99999us"));
+    assertEquals(
+        TimestampBound.ofMaxStaleness(999999999L, TimeUnit.NANOSECONDS),
+        converter.convert("max_staleness 999999999ns"));
+    assertEquals(
+        TimestampBound.ofMaxStaleness(Long.MAX_VALUE, TimeUnit.NANOSECONDS),
+        converter.convert("max_staleness " + Long.MAX_VALUE + "ns"));
+
+    assertNull(converter.convert(""));
+    assertNull(converter.convert(" "));
+    assertNull(converter.convert("'STRONG'"));
+    assertNull(converter.convert("random string"));
+    assertNull(converter.convert("read_timestamp"));
+    assertNull(converter.convert("min_read_timestamp"));
+    assertNull(converter.convert("exact_staleness"));
+    assertNull(converter.convert("max_staleness"));
   }
 }

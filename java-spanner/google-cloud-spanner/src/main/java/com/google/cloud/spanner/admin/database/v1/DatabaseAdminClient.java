@@ -931,7 +931,14 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Cloud Spanner databases.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDatabases(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DatabaseAdminSettings}.
+   *
+   * <p>Lists Cloud Spanner databases.
    *
    * <p>Sample code:
    *
@@ -977,6 +984,16 @@ public class DatabaseAdminClient implements BackgroundResource {
    * [response][google.longrunning.Operation.response] field type is
    * [Database][google.spanner.admin.database.v1.Database], if successful.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -999,7 +1016,6 @@ public class DatabaseAdminClient implements BackgroundResource {
    *     `[a-z][a-z0-9_\\-]&#42;[a-z0-9]` and be between 2 and 30 characters in length. If the
    *     database ID is a reserved word or if it contains a hyphen, the database ID must be enclosed
    *     in backticks (`` ` ``).
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Database, CreateDatabaseMetadata> createDatabaseAsync(
       @Nullable InstanceName parent, String createStatement) {
@@ -1020,6 +1036,16 @@ public class DatabaseAdminClient implements BackgroundResource {
    * [CreateDatabaseMetadata][google.spanner.admin.database.v1.CreateDatabaseMetadata]. The
    * [response][google.longrunning.Operation.response] field type is
    * [Database][google.spanner.admin.database.v1.Database], if successful.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1043,7 +1069,6 @@ public class DatabaseAdminClient implements BackgroundResource {
    *     `[a-z][a-z0-9_\\-]&#42;[a-z0-9]` and be between 2 and 30 characters in length. If the
    *     database ID is a reserved word or if it contains a hyphen, the database ID must be enclosed
    *     in backticks (`` ` ``).
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Database, CreateDatabaseMetadata> createDatabaseAsync(
       String parent, String createStatement) {
@@ -1064,6 +1089,16 @@ public class DatabaseAdminClient implements BackgroundResource {
    * [CreateDatabaseMetadata][google.spanner.admin.database.v1.CreateDatabaseMetadata]. The
    * [response][google.longrunning.Operation.response] field type is
    * [Database][google.spanner.admin.database.v1.Database], if successful.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1088,7 +1123,6 @@ public class DatabaseAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Database, CreateDatabaseMetadata> createDatabaseAsync(
       CreateDatabaseRequest request) {
@@ -1097,7 +1131,16 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Cloud Spanner database and starts to prepare it for serving. The returned
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createDatabaseAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DatabaseAdminSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new Cloud Spanner database and starts to prepare it for serving. The returned
    * [long-running operation][google.longrunning.Operation] will have a name of the format
    * `&lt;database_name&gt;/operations/&lt;operation_id&gt;` and can be used to track preparation of
    * the database. The [metadata][google.longrunning.Operation.metadata] field type is
@@ -1137,7 +1180,15 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Cloud Spanner database and starts to prepare it for serving. The returned
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createDatabaseAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DatabaseAdminSettings}.
+   *
+   * <p>Creates a new Cloud Spanner database and starts to prepare it for serving. The returned
    * [long-running operation][google.longrunning.Operation] will have a name of the format
    * `&lt;database_name&gt;/operations/&lt;operation_id&gt;` and can be used to track preparation of
    * the database. The [metadata][google.longrunning.Operation.metadata] field type is
@@ -1259,7 +1310,13 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the state of a Cloud Spanner database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDatabase(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DatabaseAdminSettings}.
+   *
+   * <p>Gets the state of a Cloud Spanner database.
    *
    * <p>Sample code:
    *
@@ -1315,6 +1372,16 @@ public class DatabaseAdminClient implements BackgroundResource {
    * [response][google.longrunning.Operation.response] field type is
    * [Database][google.spanner.admin.database.v1.Database], if successful.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1334,7 +1401,6 @@ public class DatabaseAdminClient implements BackgroundResource {
    *     form `projects/&lt;project&gt;/instances/&lt;instance&gt;/databases/&lt;database&gt;`.
    * @param updateMask Required. The list of fields to update. Currently, only
    *     `enable_drop_protection` field can be updated.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Database, UpdateDatabaseMetadata> updateDatabaseAsync(
       Database database, FieldMask updateMask) {
@@ -1374,6 +1440,16 @@ public class DatabaseAdminClient implements BackgroundResource {
    * [response][google.longrunning.Operation.response] field type is
    * [Database][google.spanner.admin.database.v1.Database], if successful.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1393,7 +1469,6 @@ public class DatabaseAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Database, UpdateDatabaseMetadata> updateDatabaseAsync(
       UpdateDatabaseRequest request) {
@@ -1402,7 +1477,16 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a Cloud Spanner database. The returned [long-running
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateDatabaseAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DatabaseAdminSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a Cloud Spanner database. The returned [long-running
    * operation][google.longrunning.Operation] can be used to track the progress of updating the
    * database. If the named database does not exist, returns `NOT_FOUND`.
    *
@@ -1459,7 +1543,15 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a Cloud Spanner database. The returned [long-running
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateDatabaseAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DatabaseAdminSettings}.
+   *
+   * <p>Updates a Cloud Spanner database. The returned [long-running
    * operation][google.longrunning.Operation] can be used to track the progress of updating the
    * database. If the named database does not exist, returns `NOT_FOUND`.
    *
@@ -1523,6 +1615,16 @@ public class DatabaseAdminClient implements BackgroundResource {
    * [UpdateDatabaseDdlMetadata][google.spanner.admin.database.v1.UpdateDatabaseDdlMetadata]. The
    * operation has no response.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1540,7 +1642,6 @@ public class DatabaseAdminClient implements BackgroundResource {
    *
    * @param database Required. The database to update.
    * @param statements Required. DDL statements to be applied to the database.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, UpdateDatabaseDdlMetadata> updateDatabaseDdlAsync(
       @Nullable DatabaseName database, List<String> statements) {
@@ -1562,6 +1663,16 @@ public class DatabaseAdminClient implements BackgroundResource {
    * [UpdateDatabaseDdlMetadata][google.spanner.admin.database.v1.UpdateDatabaseDdlMetadata]. The
    * operation has no response.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1579,7 +1690,6 @@ public class DatabaseAdminClient implements BackgroundResource {
    *
    * @param database Required. The database to update.
    * @param statements Required. DDL statements to be applied to the database.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, UpdateDatabaseDdlMetadata> updateDatabaseDdlAsync(
       String database, List<String> statements) {
@@ -1600,6 +1710,16 @@ public class DatabaseAdminClient implements BackgroundResource {
    * field type is
    * [UpdateDatabaseDdlMetadata][google.spanner.admin.database.v1.UpdateDatabaseDdlMetadata]. The
    * operation has no response.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1623,7 +1743,6 @@ public class DatabaseAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, UpdateDatabaseDdlMetadata> updateDatabaseDdlAsync(
       UpdateDatabaseDdlRequest request) {
@@ -1632,11 +1751,20 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the schema of a Cloud Spanner database by creating/altering/dropping tables, columns,
-   * indexes, etc. The returned [long-running operation][google.longrunning.Operation] will have a
-   * name of the format `&lt;database_name&gt;/operations/&lt;operation_id&gt;` and can be used to
-   * track execution of the schema change(s). The [metadata][google.longrunning.Operation.metadata]
-   * field type is
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateDatabaseDdlAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DatabaseAdminSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the schema of a Cloud Spanner database by creating/altering/dropping tables,
+   * columns, indexes, etc. The returned [long-running operation][google.longrunning.Operation] will
+   * have a name of the format `&lt;database_name&gt;/operations/&lt;operation_id&gt;` and can be
+   * used to track execution of the schema change(s). The
+   * [metadata][google.longrunning.Operation.metadata] field type is
    * [UpdateDatabaseDdlMetadata][google.spanner.admin.database.v1.UpdateDatabaseDdlMetadata]. The
    * operation has no response.
    *
@@ -1671,11 +1799,19 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the schema of a Cloud Spanner database by creating/altering/dropping tables, columns,
-   * indexes, etc. The returned [long-running operation][google.longrunning.Operation] will have a
-   * name of the format `&lt;database_name&gt;/operations/&lt;operation_id&gt;` and can be used to
-   * track execution of the schema change(s). The [metadata][google.longrunning.Operation.metadata]
-   * field type is
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateDatabaseDdlAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DatabaseAdminSettings}.
+   *
+   * <p>Updates the schema of a Cloud Spanner database by creating/altering/dropping tables,
+   * columns, indexes, etc. The returned [long-running operation][google.longrunning.Operation] will
+   * have a name of the format `&lt;database_name&gt;/operations/&lt;operation_id&gt;` and can be
+   * used to track execution of the schema change(s). The
+   * [metadata][google.longrunning.Operation.metadata] field type is
    * [UpdateDatabaseDdlMetadata][google.spanner.admin.database.v1.UpdateDatabaseDdlMetadata]. The
    * operation has no response.
    *
@@ -1798,7 +1934,13 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Drops (aka deletes) a Cloud Spanner database. Completed backups for the database will be
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code dropDatabase(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DatabaseAdminSettings}.
+   *
+   * <p>Drops (aka deletes) a Cloud Spanner database. Completed backups for the database will be
    * retained according to their `expire_time`. Note: Cloud Spanner might continue to accept
    * requests for a few seconds after the database has been deleted.
    *
@@ -1919,7 +2061,13 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the schema of a Cloud Spanner database as a list of formatted DDL statements. This
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDatabaseDdl(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DatabaseAdminSettings}.
+   *
+   * <p>Returns the schema of a Cloud Spanner database as a list of formatted DDL statements. This
    * method does not show pending schema updates, those may be queried using the
    * [Operations][google.longrunning.Operations] API.
    *
@@ -2062,7 +2210,14 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on a database or backup resource. Replaces any existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DatabaseAdminSettings}.
+   *
+   * <p>Sets the access control policy on a database or backup resource. Replaces any existing
+   * policy.
    *
    * <p>Authorization requires `spanner.databases.setIamPolicy` permission on
    * [resource][google.iam.v1.SetIamPolicyRequest.resource]. For backups, authorization requires
@@ -2200,8 +2355,14 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a database or backup resource. Returns an empty policy if a
-   * database or backup exists but does not have a policy set.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DatabaseAdminSettings}.
+   *
+   * <p>Gets the access control policy for a database or backup resource. Returns an empty policy if
+   * a database or backup exists but does not have a policy set.
    *
    * <p>Authorization requires `spanner.databases.getIamPolicy` permission on
    * [resource][google.iam.v1.GetIamPolicyRequest.resource]. For backups, authorization requires
@@ -2355,7 +2516,14 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that the caller has on the specified database or backup resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DatabaseAdminSettings}.
+   *
+   * <p>Returns permissions that the caller has on the specified database or backup resource.
    *
    * <p>Attempting this RPC on a non-existent Cloud Spanner database will result in a NOT_FOUND
    * error if the user has `spanner.databases.list` permission on the containing Cloud Spanner
@@ -2402,6 +2570,16 @@ public class DatabaseAdminClient implements BackgroundResource {
    * operation will stop the creation and delete the backup. There can be only one pending backup
    * creation per database. Backup creation of different databases can run concurrently.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2426,7 +2604,6 @@ public class DatabaseAdminClient implements BackgroundResource {
    * @param backupId Required. The id of the backup to be created. The `backup_id` appended to
    *     `parent` forms the full backup name of the form
    *     `projects/&lt;project&gt;/instances/&lt;instance&gt;/backups/&lt;backup_id&gt;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Backup, CreateBackupMetadata> createBackupAsync(
       @Nullable InstanceName parent, Backup backup, String backupId) {
@@ -2452,6 +2629,16 @@ public class DatabaseAdminClient implements BackgroundResource {
    * operation will stop the creation and delete the backup. There can be only one pending backup
    * creation per database. Backup creation of different databases can run concurrently.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2476,7 +2663,6 @@ public class DatabaseAdminClient implements BackgroundResource {
    * @param backupId Required. The id of the backup to be created. The `backup_id` appended to
    *     `parent` forms the full backup name of the form
    *     `projects/&lt;project&gt;/instances/&lt;instance&gt;/backups/&lt;backup_id&gt;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Backup, CreateBackupMetadata> createBackupAsync(
       String parent, Backup backup, String backupId) {
@@ -2502,6 +2688,16 @@ public class DatabaseAdminClient implements BackgroundResource {
    * operation will stop the creation and delete the backup. There can be only one pending backup
    * creation per database. Backup creation of different databases can run concurrently.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2523,7 +2719,6 @@ public class DatabaseAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Backup, CreateBackupMetadata> createBackupAsync(
       CreateBackupRequest request) {
@@ -2532,7 +2727,16 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Starts creating a new Cloud Spanner Backup. The returned backup [long-running
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createBackupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DatabaseAdminSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Starts creating a new Cloud Spanner Backup. The returned backup [long-running
    * operation][google.longrunning.Operation] will have a name of the format
    * `projects/&lt;project&gt;/instances/&lt;instance&gt;/backups/&lt;backup&gt;/operations/&lt;operation_id&gt;`
    * and can be used to track creation of the backup. The
@@ -2573,7 +2777,15 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Starts creating a new Cloud Spanner Backup. The returned backup [long-running
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createBackupAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DatabaseAdminSettings}.
+   *
+   * <p>Starts creating a new Cloud Spanner Backup. The returned backup [long-running
    * operation][google.longrunning.Operation] will have a name of the format
    * `projects/&lt;project&gt;/instances/&lt;instance&gt;/backups/&lt;backup&gt;/operations/&lt;operation_id&gt;`
    * and can be used to track creation of the backup. The
@@ -2623,6 +2835,16 @@ public class DatabaseAdminClient implements BackgroundResource {
    * operation will stop the copying and delete the destination backup. Concurrent CopyBackup
    * requests can run on the same source backup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2654,7 +2876,6 @@ public class DatabaseAdminClient implements BackgroundResource {
    *     expiration time must be at least 6 hours and at most 366 days from the `create_time` of the
    *     source backup. Once the `expire_time` has passed, the backup is eligible to be
    *     automatically deleted by Cloud Spanner to free the resources used by the backup.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Backup, CopyBackupMetadata> copyBackupAsync(
       @Nullable InstanceName parent,
@@ -2684,6 +2905,16 @@ public class DatabaseAdminClient implements BackgroundResource {
    * operation will stop the copying and delete the destination backup. Concurrent CopyBackup
    * requests can run on the same source backup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2715,7 +2946,6 @@ public class DatabaseAdminClient implements BackgroundResource {
    *     expiration time must be at least 6 hours and at most 366 days from the `create_time` of the
    *     source backup. Once the `expire_time` has passed, the backup is eligible to be
    *     automatically deleted by Cloud Spanner to free the resources used by the backup.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Backup, CopyBackupMetadata> copyBackupAsync(
       @Nullable InstanceName parent, String backupId, String sourceBackup, Timestamp expireTime) {
@@ -2741,6 +2971,16 @@ public class DatabaseAdminClient implements BackgroundResource {
    * [Backup][google.spanner.admin.database.v1.Backup], if successful. Cancelling the returned
    * operation will stop the copying and delete the destination backup. Concurrent CopyBackup
    * requests can run on the same source backup.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -2773,7 +3013,6 @@ public class DatabaseAdminClient implements BackgroundResource {
    *     expiration time must be at least 6 hours and at most 366 days from the `create_time` of the
    *     source backup. Once the `expire_time` has passed, the backup is eligible to be
    *     automatically deleted by Cloud Spanner to free the resources used by the backup.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Backup, CopyBackupMetadata> copyBackupAsync(
       String parent, String backupId, @Nullable BackupName sourceBackup, Timestamp expireTime) {
@@ -2799,6 +3038,16 @@ public class DatabaseAdminClient implements BackgroundResource {
    * [Backup][google.spanner.admin.database.v1.Backup], if successful. Cancelling the returned
    * operation will stop the copying and delete the destination backup. Concurrent CopyBackup
    * requests can run on the same source backup.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -2831,7 +3080,6 @@ public class DatabaseAdminClient implements BackgroundResource {
    *     expiration time must be at least 6 hours and at most 366 days from the `create_time` of the
    *     source backup. Once the `expire_time` has passed, the backup is eligible to be
    *     automatically deleted by Cloud Spanner to free the resources used by the backup.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Backup, CopyBackupMetadata> copyBackupAsync(
       String parent, String backupId, String sourceBackup, Timestamp expireTime) {
@@ -2858,6 +3106,16 @@ public class DatabaseAdminClient implements BackgroundResource {
    * operation will stop the copying and delete the destination backup. Concurrent CopyBackup
    * requests can run on the same source backup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2880,7 +3138,6 @@ public class DatabaseAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Backup, CopyBackupMetadata> copyBackupAsync(
       CopyBackupRequest request) {
@@ -2889,7 +3146,16 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Starts copying a Cloud Spanner Backup. The returned backup [long-running
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code copyBackupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DatabaseAdminSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Starts copying a Cloud Spanner Backup. The returned backup [long-running
    * operation][google.longrunning.Operation] will have a name of the format
    * `projects/&lt;project&gt;/instances/&lt;instance&gt;/backups/&lt;backup&gt;/operations/&lt;operation_id&gt;`
    * and can be used to track copying of the backup. The operation is associated with the
@@ -2931,7 +3197,15 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Starts copying a Cloud Spanner Backup. The returned backup [long-running
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code copyBackupAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DatabaseAdminSettings}.
+   *
+   * <p>Starts copying a Cloud Spanner Backup. The returned backup [long-running
    * operation][google.longrunning.Operation] will have a name of the format
    * `projects/&lt;project&gt;/instances/&lt;instance&gt;/backups/&lt;backup&gt;/operations/&lt;operation_id&gt;`
    * and can be used to track copying of the backup. The operation is associated with the
@@ -3054,7 +3328,13 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets metadata on a pending or completed [Backup][google.spanner.admin.database.v1.Backup].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBackup(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DatabaseAdminSettings}.
+   *
+   * <p>Gets metadata on a pending or completed [Backup][google.spanner.admin.database.v1.Backup].
    *
    * <p>Sample code:
    *
@@ -3144,7 +3424,13 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a pending or completed [Backup][google.spanner.admin.database.v1.Backup].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateBackup(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DatabaseAdminSettings}.
+   *
+   * <p>Updates a pending or completed [Backup][google.spanner.admin.database.v1.Backup].
    *
    * <p>Sample code:
    *
@@ -3255,7 +3541,13 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a pending or completed [Backup][google.spanner.admin.database.v1.Backup].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteBackup(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DatabaseAdminSettings}.
+   *
+   * <p>Deletes a pending or completed [Backup][google.spanner.admin.database.v1.Backup].
    *
    * <p>Sample code:
    *
@@ -3413,7 +3705,14 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists completed and pending backups. Backups returned are ordered by `create_time` in
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBackups(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DatabaseAdminSettings}.
+   *
+   * <p>Lists completed and pending backups. Backups returned are ordered by `create_time` in
    * descending order, starting from the most recent `create_time`.
    *
    * <p>Sample code:
@@ -3468,6 +3767,16 @@ public class DatabaseAdminClient implements BackgroundResource {
    * operation can be initiated, without waiting for the optimize operation associated with the
    * first restore to complete.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3495,7 +3804,6 @@ public class DatabaseAdminClient implements BackgroundResource {
    *     `projects/&lt;project&gt;/instances/&lt;instance&gt;/databases/&lt;database_id&gt;`.
    * @param backup Name of the backup from which to restore. Values are of the form
    *     `projects/&lt;project&gt;/instances/&lt;instance&gt;/backups/&lt;backup&gt;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Database, RestoreDatabaseMetadata> restoreDatabaseAsync(
       @Nullable InstanceName parent, String databaseId, @Nullable BackupName backup) {
@@ -3525,6 +3833,16 @@ public class DatabaseAdminClient implements BackgroundResource {
    * operation can be initiated, without waiting for the optimize operation associated with the
    * first restore to complete.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3552,7 +3870,6 @@ public class DatabaseAdminClient implements BackgroundResource {
    *     `projects/&lt;project&gt;/instances/&lt;instance&gt;/databases/&lt;database_id&gt;`.
    * @param backup Name of the backup from which to restore. Values are of the form
    *     `projects/&lt;project&gt;/instances/&lt;instance&gt;/backups/&lt;backup&gt;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Database, RestoreDatabaseMetadata> restoreDatabaseAsync(
       @Nullable InstanceName parent, String databaseId, String backup) {
@@ -3582,6 +3899,16 @@ public class DatabaseAdminClient implements BackgroundResource {
    * operation can be initiated, without waiting for the optimize operation associated with the
    * first restore to complete.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3609,7 +3936,6 @@ public class DatabaseAdminClient implements BackgroundResource {
    *     `projects/&lt;project&gt;/instances/&lt;instance&gt;/databases/&lt;database_id&gt;`.
    * @param backup Name of the backup from which to restore. Values are of the form
    *     `projects/&lt;project&gt;/instances/&lt;instance&gt;/backups/&lt;backup&gt;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Database, RestoreDatabaseMetadata> restoreDatabaseAsync(
       String parent, String databaseId, @Nullable BackupName backup) {
@@ -3639,6 +3965,16 @@ public class DatabaseAdminClient implements BackgroundResource {
    * operation can be initiated, without waiting for the optimize operation associated with the
    * first restore to complete.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3666,7 +4002,6 @@ public class DatabaseAdminClient implements BackgroundResource {
    *     `projects/&lt;project&gt;/instances/&lt;instance&gt;/databases/&lt;database_id&gt;`.
    * @param backup Name of the backup from which to restore. Values are of the form
    *     `projects/&lt;project&gt;/instances/&lt;instance&gt;/backups/&lt;backup&gt;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Database, RestoreDatabaseMetadata> restoreDatabaseAsync(
       String parent, String databaseId, String backup) {
@@ -3696,6 +4031,16 @@ public class DatabaseAdminClient implements BackgroundResource {
    * operation can be initiated, without waiting for the optimize operation associated with the
    * first restore to complete.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3716,7 +4061,6 @@ public class DatabaseAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Database, RestoreDatabaseMetadata> restoreDatabaseAsync(
       RestoreDatabaseRequest request) {
@@ -3725,7 +4069,16 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new database by restoring from a completed backup. The new database must be in the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code restoreDatabaseAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DatabaseAdminSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Create a new database by restoring from a completed backup. The new database must be in the
    * same project and in an instance with the same instance configuration as the instance containing
    * the backup. The returned database [long-running operation][google.longrunning.Operation] has a
    * name of the format
@@ -3769,7 +4122,15 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new database by restoring from a completed backup. The new database must be in the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code restoreDatabaseAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DatabaseAdminSettings}.
+   *
+   * <p>Create a new database by restoring from a completed backup. The new database must be in the
    * same project and in an instance with the same instance configuration as the instance containing
    * the backup. The returned database [long-running operation][google.longrunning.Operation] has a
    * name of the format
@@ -3963,8 +4324,15 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists database [longrunning-operations][google.longrunning.Operation]. A database operation has
-   * a name of the form
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDatabaseOperations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DatabaseAdminSettings}.
+   *
+   * <p>Lists database [longrunning-operations][google.longrunning.Operation]. A database operation
+   * has a name of the form
    * `projects/&lt;project&gt;/instances/&lt;instance&gt;/databases/&lt;database&gt;/operations/&lt;operation&gt;`.
    * The long-running operation [metadata][google.longrunning.Operation.metadata] field type
    * `metadata.type_url` describes the type of the metadata. Operations returned include those that
@@ -4168,8 +4536,15 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the backup [long-running operations][google.longrunning.Operation] in the given instance.
-   * A backup operation has a name of the form
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBackupOperations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DatabaseAdminSettings}.
+   *
+   * <p>Lists the backup [long-running operations][google.longrunning.Operation] in the given
+   * instance. A backup operation has a name of the form
    * `projects/&lt;project&gt;/instances/&lt;instance&gt;/backups/&lt;backup&gt;/operations/&lt;operation&gt;`.
    * The long-running operation [metadata][google.longrunning.Operation.metadata] field type
    * `metadata.type_url` describes the type of the metadata. Operations returned include those that
@@ -4343,7 +4718,14 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Cloud Spanner database roles.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDatabaseRoles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DatabaseAdminSettings}.
+   *
+   * <p>Lists Cloud Spanner database roles.
    *
    * <p>Sample code:
    *
@@ -4483,7 +4865,13 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Adds split points to specified tables, indexes of a database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code addSplitPoints(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DatabaseAdminSettings}.
+   *
+   * <p>Adds split points to specified tables, indexes of a database.
    *
    * <p>Sample code:
    *
@@ -4622,7 +5010,14 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new backup schedule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createBackupSchedule(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DatabaseAdminSettings}.
+   *
+   * <p>Creates a new backup schedule.
    *
    * <p>Sample code:
    *
@@ -4742,7 +5137,14 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets backup schedule for the input schedule name.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBackupSchedule(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DatabaseAdminSettings}.
+   *
+   * <p>Gets backup schedule for the input schedule name.
    *
    * <p>Sample code:
    *
@@ -4839,7 +5241,14 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a backup schedule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateBackupSchedule(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DatabaseAdminSettings}.
+   *
+   * <p>Updates a backup schedule.
    *
    * <p>Sample code:
    *
@@ -4959,7 +5368,14 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a backup schedule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteBackupSchedule(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DatabaseAdminSettings}.
+   *
+   * <p>Deletes a backup schedule.
    *
    * <p>Sample code:
    *
@@ -5119,7 +5535,14 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the backup schedules for the database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBackupSchedules(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DatabaseAdminSettings}.
+   *
+   * <p>Lists all the backup schedules for the database.
    *
    * <p>Sample code:
    *
@@ -5264,7 +5687,14 @@ public class DatabaseAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * This is an internal API called by Spanner Graph jobs. You should never need to call this API
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * internalUpdateGraphOperation(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DatabaseAdminSettings}.
+   *
+   * <p>This is an internal API called by Spanner Graph jobs. You should never need to call this API
    * directly.
    *
    * <p>Sample code:

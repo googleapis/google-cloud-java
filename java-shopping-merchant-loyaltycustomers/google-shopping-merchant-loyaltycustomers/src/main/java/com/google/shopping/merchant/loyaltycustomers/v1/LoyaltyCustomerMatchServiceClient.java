@@ -266,7 +266,14 @@ public class LoyaltyCustomerMatchServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Manages (inserts, updates, or removes) a customer's loyalty tier information.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * manageLoyaltyCustomerMatch(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LoyaltyCustomerMatchServiceSettings}.
+   *
+   * <p>Manages (inserts, updates, or removes) a customer's loyalty tier information.
    *
    * <p>This method serves as a single interface for all changes to a customer's loyalty status. The
    * specific action (insert, update, or remove) is determined by the current state of the

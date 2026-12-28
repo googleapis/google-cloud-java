@@ -89,8 +89,7 @@ public abstract class UpdateBuilder<T> {
    * Wraps the result of the write operation before it is returned.
    *
    * <p>This method is used to generate the return value for all public methods. It allows
-   * operations on Transaction and WriteBatch to return the object for chaining, while also allowing
-   * BulkWriter operations to return the future directly.
+   * operations on {@link Transaction} and {@link WriteBatch} to return the object for chaining.
    */
   abstract T wrapResult(int writeIndex);
 
@@ -147,25 +146,7 @@ public abstract class UpdateBuilder<T> {
   @Nonnull
   public T create(
       @Nonnull DocumentReference documentReference, @Nonnull Map<String, Object> fields) {
-    return performCreate(documentReference, fields);
-  }
-
-  private T performCreate(
-      @Nonnull DocumentReference documentReference, @Nonnull Map<String, Object> fields) {
-    DocumentSnapshot documentSnapshot =
-        DocumentSnapshot.fromObject(
-            firestore, documentReference, fields, UserDataConverter.NO_DELETES);
-    DocumentTransform documentTransform =
-        DocumentTransform.fromFieldPathMap(convertToFieldPaths(fields));
-
-    Write.Builder write = documentSnapshot.toPb();
-    write.setCurrentDocument(Precondition.exists(false).toPb());
-
-    if (!documentTransform.isEmpty()) {
-      write.addAllUpdateTransforms(documentTransform.toPb());
-    }
-
-    return addWrite(documentReference, write);
+    return addWrite(documentReference, buildCreateWrite(firestore, documentReference, fields));
   }
 
   /**
@@ -178,12 +159,7 @@ public abstract class UpdateBuilder<T> {
    */
   @Nonnull
   public T create(@Nonnull DocumentReference documentReference, @Nonnull Object pojo) {
-    Object data = CustomClassMapper.convertToPlainJavaTypes(pojo);
-    if (!(data instanceof Map)) {
-      throw FirestoreException.forInvalidArgument(
-          "Can't set a document's data to an array or primitive");
-    }
-    return performCreate(documentReference, (Map<String, Object>) data);
+    return addWrite(documentReference, buildCreateWrite(firestore, documentReference, pojo));
   }
 
   /**
@@ -214,7 +190,8 @@ public abstract class UpdateBuilder<T> {
       @Nonnull DocumentReference documentReference,
       @Nonnull Map<String, Object> fields,
       @Nonnull SetOptions options) {
-    return performSet(documentReference, fields, options);
+    return addWrite(
+        documentReference, buildSetWrite(firestore, documentReference, fields, options));
   }
 
   /**
@@ -245,55 +222,11 @@ public abstract class UpdateBuilder<T> {
       @Nonnull DocumentReference documentReference,
       @Nonnull Object pojo,
       @Nonnull SetOptions options) {
-    Object data = CustomClassMapper.convertToPlainJavaTypes(pojo);
-    if (!(data instanceof Map)) {
-      throw new IllegalArgumentException("Can't set a document's data to an array or primitive");
-    }
-    return performSet(documentReference, (Map<String, Object>) data, options);
+    return addWrite(documentReference, buildSetWrite(firestore, documentReference, pojo, options));
   }
 
-  private T performSet(
-      @Nonnull DocumentReference documentReference,
-      @Nonnull Map<String, Object> fields,
-      @Nonnull SetOptions options) {
-    Map<FieldPath, Object> documentData;
-
-    if (options.getFieldMask() != null) {
-      documentData = applyFieldMask(fields, options.getFieldMask());
-    } else {
-      documentData = convertToFieldPaths(fields);
-    }
-
-    DocumentSnapshot documentSnapshot =
-        DocumentSnapshot.fromObject(
-            firestore, documentReference, expandObject(documentData), options.getEncodingOptions());
-    FieldMask documentMask = FieldMask.EMPTY_MASK;
-    DocumentTransform documentTransform = DocumentTransform.fromFieldPathMap(documentData);
-
-    if (options.getFieldMask() != null) {
-      TreeSet<FieldPath> fieldPaths =
-          options.getFieldMask().stream()
-              .filter(not(documentTransform.getFields()::contains))
-              .collect(toCollection(TreeSet::new));
-      documentMask = new FieldMask(fieldPaths);
-    } else if (options.isMerge()) {
-      documentMask = FieldMask.fromObject(fields);
-    }
-
-    Write.Builder write = documentSnapshot.toPb();
-    if (!documentTransform.isEmpty()) {
-      write.addAllUpdateTransforms(documentTransform.toPb());
-    }
-
-    if (options.isMerge() || options.getFieldMask() != null) {
-      write.setUpdateMask(documentMask.toPb());
-    }
-
-    return addWrite(documentReference, write);
-  }
-
-  private T addWrite(DocumentReference documentReference, Write.Builder write) {
-    WriteOperation operation = new WriteOperation(documentReference, write.build());
+  private T addWrite(DocumentReference documentReference, Write write) {
+    WriteOperation operation = new WriteOperation(documentReference, write);
     int writeIndex;
     synchronized (writes) {
       Preconditions.checkState(
@@ -375,8 +308,9 @@ public abstract class UpdateBuilder<T> {
   @Nonnull
   public T update(
       @Nonnull DocumentReference documentReference, @Nonnull Map<String, Object> fields) {
-    return performUpdate(
-        documentReference, convertToSplitOnDotsFieldPaths(fields), Precondition.exists(true));
+    return addWrite(
+        documentReference,
+        buildUpdateWrite(firestore, documentReference, fields, Precondition.exists(true)));
   }
 
   /**
@@ -393,10 +327,8 @@ public abstract class UpdateBuilder<T> {
       @Nonnull DocumentReference documentReference,
       @Nonnull Map<String, Object> fields,
       Precondition precondition) {
-    Preconditions.checkArgument(
-        !Boolean.FALSE.equals(precondition.getExists()),
-        "Precondition 'exists' cannot have the value 'false' for update() calls.");
-    return performUpdate(documentReference, convertToSplitOnDotsFieldPaths(fields), precondition);
+    return addWrite(
+        documentReference, buildUpdateWrite(firestore, documentReference, fields, precondition));
   }
 
   /**
@@ -415,163 +347,90 @@ public abstract class UpdateBuilder<T> {
       @Nonnull String field,
       @Nullable Object value,
       Object... moreFieldsAndValues) {
-    return performUpdate(
+    return addWrite(
         documentReference,
-        Precondition.exists(true),
-        FieldPath.fromDotSeparatedString(field),
-        value,
-        moreFieldsAndValues);
-  }
-
-  /**
-   * Updates the fields in the document referred to by this DocumentReference. If the document
-   * doesn't exist yet, the update will fail.
-   *
-   * @param documentReference The DocumentReference to update.
-   * @param fieldPath The first field to set.
-   * @param value The first value to set.
-   * @param moreFieldsAndValues String and Object pairs with more fields to be set.
-   * @return The instance for chaining.
-   */
-  @Nonnull
-  public T update(
-      @Nonnull DocumentReference documentReference,
-      @Nonnull FieldPath fieldPath,
-      @Nullable Object value,
-      Object... moreFieldsAndValues) {
-    return performUpdate(
-        documentReference, Precondition.exists(true), fieldPath, value, moreFieldsAndValues);
-  }
-
-  /**
-   * Updates the fields in the document referred to by this DocumentReference. If the document
-   * doesn't exist yet, the update will fail.
-   *
-   * @param documentReference The DocumentReference to update.
-   * @param precondition Precondition to enforce on this update.
-   * @param field The first field to set.
-   * @param value The first value to set.
-   * @param moreFieldsAndValues String and Object pairs with more fields to be set.
-   * @return The instance for chaining.
-   */
-  @Nonnull
-  public T update(
-      @Nonnull DocumentReference documentReference,
-      @Nonnull Precondition precondition,
-      @Nonnull String field,
-      @Nullable Object value,
-      Object... moreFieldsAndValues) {
-    Preconditions.checkArgument(
-        !Boolean.FALSE.equals(precondition.getExists()),
-        "Precondition 'exists' cannot have the value 'false' for update() calls.");
-    return performUpdate(
-        documentReference,
-        precondition,
-        FieldPath.fromDotSeparatedString(field),
-        value,
-        moreFieldsAndValues);
-  }
-
-  /**
-   * Updates the fields in the document referred to by this DocumentReference. If the document
-   * doesn't exist yet, the update will fail.
-   *
-   * @param documentReference The DocumentReference to update.
-   * @param precondition Precondition to enforce on this update.
-   * @param fieldPath The first field to set.
-   * @param value The first value to set.
-   * @param moreFieldsAndValues String and Object pairs with more fields to be set.
-   * @return The instance for chaining.
-   */
-  @Nonnull
-  public T update(
-      @Nonnull DocumentReference documentReference,
-      @Nonnull Precondition precondition,
-      @Nonnull FieldPath fieldPath,
-      @Nullable Object value,
-      Object... moreFieldsAndValues) {
-    Preconditions.checkArgument(
-        !Boolean.FALSE.equals(precondition.getExists()),
-        "Precondition 'exists' cannot have the value 'false' for update() calls.");
-    return performUpdate(documentReference, precondition, fieldPath, value, moreFieldsAndValues);
-  }
-
-  private T performUpdate(
-      @Nonnull DocumentReference documentReference,
-      @Nonnull Precondition precondition,
-      @Nonnull FieldPath fieldPath,
-      @Nullable Object value,
-      Object[] moreFieldsAndValues) {
-    Object data = CustomClassMapper.convertToPlainJavaTypes(value);
-    SortedMap<FieldPath, Object> fields = new TreeMap<>();
-    fields.put(fieldPath, data);
-
-    Preconditions.checkArgument(
-        moreFieldsAndValues.length % 2 == 0, "moreFieldsAndValues must be key-value pairs.");
-    for (int i = 0; i < moreFieldsAndValues.length; i += 2) {
-      Object objectPath = moreFieldsAndValues[i];
-      Object objectValue = moreFieldsAndValues[i + 1];
-
-      FieldPath currentPath;
-
-      if (objectPath instanceof String) {
-        currentPath = FieldPath.fromDotSeparatedString((String) objectPath);
-      } else if (objectPath instanceof FieldPath) {
-        currentPath = (FieldPath) objectPath;
-      } else {
-        throw new IllegalArgumentException(
-            "Field '" + objectPath + "' is not of type String or Field Path.");
-      }
-
-      if (fields.containsKey(currentPath)) {
-        throw new IllegalArgumentException(
-            "Field value for field '" + objectPath + "' was specified multiple times.");
-      }
-
-      fields.put(currentPath, objectValue);
-    }
-
-    return performUpdate(documentReference, fields, precondition);
-  }
-
-  private T performUpdate(
-      @Nonnull DocumentReference documentReference,
-      @Nonnull final SortedMap<FieldPath, Object> fields,
-      @Nonnull Precondition precondition) {
-    Preconditions.checkArgument(!fields.isEmpty(), "Data for update() cannot be empty.");
-    Map<String, Object> deconstructedMap = expandObject(fields);
-    DocumentSnapshot documentSnapshot =
-        DocumentSnapshot.fromObject(
+        buildUpdateWrite(
             firestore,
             documentReference,
-            deconstructedMap,
-            new EncodingOptions() {
-              @Override
-              public boolean allowDelete(FieldPath fieldPath) {
-                return fields.containsKey(fieldPath);
-              }
+            Precondition.exists(true),
+            field,
+            value,
+            moreFieldsAndValues));
+  }
 
-              @Override
-              public boolean allowTransform() {
-                return true;
-              }
-            });
-    DocumentTransform documentTransform = DocumentTransform.fromFieldPathMap(fields);
-    TreeSet<FieldPath> fieldPaths =
-        fields.keySet().stream()
-            .filter(not(documentTransform.getFields()::contains))
-            .collect(toCollection(TreeSet::new));
-    FieldMask fieldMask = new FieldMask(fieldPaths);
+  /**
+   * Updates the fields in the document referred to by this DocumentReference. If the document
+   * doesn't exist yet, the update will fail.
+   *
+   * @param documentReference The DocumentReference to update.
+   * @param fieldPath The first field to set.
+   * @param value The first value to set.
+   * @param moreFieldsAndValues String and Object pairs with more fields to be set.
+   * @return The instance for chaining.
+   */
+  @Nonnull
+  public T update(
+      @Nonnull DocumentReference documentReference,
+      @Nonnull FieldPath fieldPath,
+      @Nullable Object value,
+      Object... moreFieldsAndValues) {
+    return addWrite(
+        documentReference,
+        buildUpdateWrite(
+            firestore,
+            documentReference,
+            Precondition.exists(true),
+            fieldPath,
+            value,
+            moreFieldsAndValues));
+  }
 
-    Write.Builder write = documentSnapshot.toPb();
-    write.setCurrentDocument(precondition.toPb());
-    write.setUpdateMask(fieldMask.toPb());
+  /**
+   * Updates the fields in the document referred to by this DocumentReference. If the document
+   * doesn't exist yet, the update will fail.
+   *
+   * @param documentReference The DocumentReference to update.
+   * @param precondition Precondition to enforce on this update.
+   * @param field The first field to set.
+   * @param value The first value to set.
+   * @param moreFieldsAndValues String and Object pairs with more fields to be set.
+   * @return The instance for chaining.
+   */
+  @Nonnull
+  public T update(
+      @Nonnull DocumentReference documentReference,
+      @Nonnull Precondition precondition,
+      @Nonnull String field,
+      @Nullable Object value,
+      Object... moreFieldsAndValues) {
+    return addWrite(
+        documentReference,
+        buildUpdateWrite(
+            firestore, documentReference, precondition, field, value, moreFieldsAndValues));
+  }
 
-    if (!documentTransform.isEmpty()) {
-      write.addAllUpdateTransforms(documentTransform.toPb());
-    }
-
-    return addWrite(documentReference, write);
+  /**
+   * Updates the fields in the document referred to by this DocumentReference. If the document
+   * doesn't exist yet, the update will fail.
+   *
+   * @param documentReference The DocumentReference to update.
+   * @param precondition Precondition to enforce on this update.
+   * @param fieldPath The first field to set.
+   * @param value The first value to set.
+   * @param moreFieldsAndValues String and Object pairs with more fields to be set.
+   * @return The instance for chaining.
+   */
+  @Nonnull
+  public T update(
+      @Nonnull DocumentReference documentReference,
+      @Nonnull Precondition precondition,
+      @Nonnull FieldPath fieldPath,
+      @Nullable Object value,
+      Object... moreFieldsAndValues) {
+    return addWrite(
+        documentReference,
+        buildUpdateWrite(
+            firestore, documentReference, precondition, fieldPath, value, moreFieldsAndValues));
   }
 
   /**
@@ -584,7 +443,7 @@ public abstract class UpdateBuilder<T> {
   @Nonnull
   public T delete(
       @Nonnull DocumentReference documentReference, @Nonnull Precondition precondition) {
-    return performDelete(documentReference, precondition);
+    return addWrite(documentReference, buildDeleteWrite(documentReference, precondition));
   }
 
   /**
@@ -595,18 +454,7 @@ public abstract class UpdateBuilder<T> {
    */
   @Nonnull
   public T delete(@Nonnull DocumentReference documentReference) {
-    return performDelete(documentReference, Precondition.NONE);
-  }
-
-  private T performDelete(
-      @Nonnull DocumentReference documentReference, @Nonnull Precondition precondition) {
-    Write.Builder write = Write.newBuilder().setDelete(documentReference.getName());
-
-    if (!precondition.isEmpty()) {
-      write.setCurrentDocument(precondition.toPb());
-    }
-
-    return addWrite(documentReference, write);
+    return addWrite(documentReference, buildDeleteWrite(documentReference, Precondition.NONE));
   }
 
   /** Commit the current batch. */
@@ -678,7 +526,7 @@ public abstract class UpdateBuilder<T> {
     }
   }
 
-  void forEachWrite(Consumer<Write> consumer) {
+  private void forEachWrite(Consumer<Write> consumer) {
     synchronized (writes) {
       for (WriteOperation writeOperation : writes) {
         consumer.accept(writeOperation.write);
@@ -702,5 +550,213 @@ public abstract class UpdateBuilder<T> {
 
     return String.format(
         "%s{writes=%s, committed=%s}", getClass().getSimpleName(), writesAsString, committed);
+  }
+
+  static Write buildCreateWrite(
+      FirestoreImpl firestore,
+      @Nonnull DocumentReference documentReference,
+      @Nonnull Map<String, Object> fields) {
+    DocumentSnapshot documentSnapshot =
+        DocumentSnapshot.fromObject(
+            firestore, documentReference, fields, UserDataConverter.NO_DELETES);
+    DocumentTransform documentTransform =
+        DocumentTransform.fromFieldPathMap(convertToFieldPaths(fields));
+
+    Write.Builder write = documentSnapshot.toPb();
+    write.setCurrentDocument(Precondition.exists(false).toPb());
+
+    if (!documentTransform.isEmpty()) {
+      write.addAllUpdateTransforms(documentTransform.toPb());
+    }
+
+    return write.build();
+  }
+
+  static Write buildCreateWrite(
+      FirestoreImpl firestore, @Nonnull DocumentReference documentReference, @Nonnull Object pojo) {
+    Object data = CustomClassMapper.convertToPlainJavaTypes(pojo);
+    if (!(data instanceof Map)) {
+      throw FirestoreException.forInvalidArgument(
+          "Can't set a document's data to an array or primitive");
+    }
+    return buildCreateWrite(firestore, documentReference, (Map<String, Object>) data);
+  }
+
+  static Write buildSetWrite(
+      FirestoreImpl firestore,
+      @Nonnull DocumentReference documentReference,
+      @Nonnull Object pojo,
+      @Nonnull SetOptions options) {
+    Object data = CustomClassMapper.convertToPlainJavaTypes(pojo);
+    if (!(data instanceof Map)) {
+      throw new IllegalArgumentException("Can't set a document's data to an array or primitive");
+    }
+    return buildSetWrite(firestore, documentReference, (Map<String, Object>) data, options);
+  }
+
+  static Write buildSetWrite(
+      FirestoreImpl firestore,
+      @Nonnull DocumentReference documentReference,
+      @Nonnull Map<String, Object> fields,
+      @Nonnull SetOptions options) {
+    Map<FieldPath, Object> documentData;
+
+    if (options.getFieldMask() != null) {
+      documentData = applyFieldMask(fields, options.getFieldMask());
+    } else {
+      documentData = convertToFieldPaths(fields);
+    }
+
+    DocumentSnapshot documentSnapshot =
+        DocumentSnapshot.fromObject(
+            firestore, documentReference, expandObject(documentData), options.getEncodingOptions());
+    FieldMask documentMask = FieldMask.EMPTY_MASK;
+    DocumentTransform documentTransform = DocumentTransform.fromFieldPathMap(documentData);
+
+    if (options.getFieldMask() != null) {
+      TreeSet<FieldPath> fieldPaths =
+          options.getFieldMask().stream()
+              .filter(not(documentTransform.getFields()::contains))
+              .collect(toCollection(TreeSet::new));
+      documentMask = new FieldMask(fieldPaths);
+    } else if (options.isMerge()) {
+      documentMask = FieldMask.fromObject(fields);
+    }
+
+    Write.Builder write = documentSnapshot.toPb();
+    if (!documentTransform.isEmpty()) {
+      write.addAllUpdateTransforms(documentTransform.toPb());
+    }
+
+    if (options.isMerge() || options.getFieldMask() != null) {
+      write.setUpdateMask(documentMask.toPb());
+    }
+
+    return write.build();
+  }
+
+  static Write buildUpdateWrite(
+      FirestoreImpl firestore,
+      @Nonnull DocumentReference documentReference,
+      @Nonnull Map<String, Object> fields,
+      @Nonnull Precondition precondition) {
+    Preconditions.checkArgument(
+        !Boolean.FALSE.equals(precondition.getExists()),
+        "Precondition 'exists' cannot have the value 'false' for update() calls.");
+    return buildUpdateWriteFromFieldPaths(
+        firestore, documentReference, convertToSplitOnDotsFieldPaths(fields), precondition);
+  }
+
+  static Write buildUpdateWrite(
+      FirestoreImpl firestore,
+      @Nonnull DocumentReference documentReference,
+      @Nonnull Precondition precondition,
+      @Nonnull String field,
+      @Nullable Object value,
+      Object... moreFieldsAndValues) {
+    Preconditions.checkArgument(
+        !Boolean.FALSE.equals(precondition.getExists()),
+        "Precondition 'exists' cannot have the value 'false' for update() calls.");
+    return buildUpdateWrite(
+        firestore,
+        documentReference,
+        precondition,
+        FieldPath.fromDotSeparatedString(field),
+        value,
+        moreFieldsAndValues);
+  }
+
+  static Write buildUpdateWrite(
+      FirestoreImpl firestore,
+      @Nonnull DocumentReference documentReference,
+      @Nonnull Precondition precondition,
+      @Nonnull FieldPath fieldPath,
+      @Nullable Object value,
+      Object... moreFieldsAndValues) {
+    Preconditions.checkArgument(
+        !Boolean.FALSE.equals(precondition.getExists()),
+        "Precondition 'exists' cannot have the value 'false' for update() calls.");
+    Object data = CustomClassMapper.convertToPlainJavaTypes(value);
+    SortedMap<FieldPath, Object> fields = new TreeMap<>();
+    fields.put(fieldPath, data);
+
+    Preconditions.checkArgument(
+        moreFieldsAndValues.length % 2 == 0, "moreFieldsAndValues must be key-value pairs.");
+    for (int i = 0; i < moreFieldsAndValues.length; i += 2) {
+      Object objectPath = moreFieldsAndValues[i];
+      Object objectValue = moreFieldsAndValues[i + 1];
+
+      FieldPath currentPath;
+
+      if (objectPath instanceof String) {
+        currentPath = FieldPath.fromDotSeparatedString((String) objectPath);
+      } else if (objectPath instanceof FieldPath) {
+        currentPath = (FieldPath) objectPath;
+      } else {
+        throw new IllegalArgumentException(
+            "Field '" + objectPath + "' is not of type String or Field Path.");
+      }
+
+      if (fields.containsKey(currentPath)) {
+        throw new IllegalArgumentException(
+            "Field value for field '" + objectPath + "' was specified multiple times.");
+      }
+
+      fields.put(currentPath, objectValue);
+    }
+
+    return buildUpdateWriteFromFieldPaths(firestore, documentReference, fields, precondition);
+  }
+
+  private static Write buildUpdateWriteFromFieldPaths(
+      FirestoreImpl firestore,
+      @Nonnull DocumentReference documentReference,
+      @Nonnull final SortedMap<FieldPath, Object> fields,
+      @Nonnull Precondition precondition) {
+    Preconditions.checkArgument(!fields.isEmpty(), "Data for update() cannot be empty.");
+    Map<String, Object> deconstructedMap = expandObject(fields);
+    DocumentSnapshot documentSnapshot =
+        DocumentSnapshot.fromObject(
+            firestore,
+            documentReference,
+            deconstructedMap,
+            new EncodingOptions() {
+              @Override
+              public boolean allowDelete(FieldPath fieldPath) {
+                return fields.containsKey(fieldPath);
+              }
+
+              @Override
+              public boolean allowTransform() {
+                return true;
+              }
+            });
+    DocumentTransform documentTransform = DocumentTransform.fromFieldPathMap(fields);
+    TreeSet<FieldPath> fieldPaths =
+        fields.keySet().stream()
+            .filter(not(documentTransform.getFields()::contains))
+            .collect(toCollection(TreeSet::new));
+    FieldMask fieldMask = new FieldMask(fieldPaths);
+
+    Write.Builder write = documentSnapshot.toPb();
+    write.setCurrentDocument(precondition.toPb());
+    write.setUpdateMask(fieldMask.toPb());
+
+    if (!documentTransform.isEmpty()) {
+      write.addAllUpdateTransforms(documentTransform.toPb());
+    }
+
+    return write.build();
+  }
+
+  static Write buildDeleteWrite(
+      @Nonnull DocumentReference documentReference, @Nonnull Precondition precondition) {
+    Write.Builder write = Write.newBuilder().setDelete(documentReference.getName());
+
+    if (!precondition.isEmpty()) {
+      write.setCurrentDocument(precondition.toPb());
+    }
+
+    return write.build();
   }
 }

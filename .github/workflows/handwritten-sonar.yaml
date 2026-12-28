@@ -1,0 +1,197 @@
+permissions:
+  contents: read
+
+name: Handwritten Libraries SonarCloud Coverage
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      module:
+        description: 'Module to analyze (or "all" for all handwritten/platform modules)'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - google-auth-library-java
+          - grpc-gcp-java
+          - java-bigquery
+          - java-bigquery-jdbc
+          - java-bigquerystorage
+          - java-bigtable
+          - java-datastore
+          - java-firestore
+          - java-logging
+          - java-logging-logback
+          - java-notification
+          - java-pubsub
+          - java-spanner
+          - java-spanner-jdbc
+          - java-storage
+          - java-storage-nio
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  # Determine which handwritten/platform modules changed on main (or were requested via dispatch).
+  filter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      modules: ${{ steps.resolve.outputs.modules }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: github.event_name == 'push'
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        id: filter
+        if: github.event_name == 'push'
+        with:
+          filters: |
+            google-auth-library-java:
+              - 'google-auth-library-java/**'
+            grpc-gcp-java:
+              - 'grpc-gcp-java/**'
+            java-bigquery:
+              - 'java-bigquery/**'
+            java-bigquery-jdbc:
+              - 'java-bigquery-jdbc/**'
+            java-bigquerystorage:
+              - 'java-bigquerystorage/**'
+            java-bigtable:
+              - 'java-bigtable/**'
+            java-datastore:
+              - 'java-datastore/**'
+            java-firestore:
+              - 'java-firestore/**'
+            java-logging:
+              - 'java-logging/**'
+            java-logging-logback:
+              - 'java-logging-logback/**'
+            java-notification:
+              - 'java-notification/**'
+            java-pubsub:
+              - 'java-pubsub/**'
+            java-spanner:
+              - 'java-spanner/**'
+            java-spanner-jdbc:
+              - 'java-spanner-jdbc/**'
+            java-storage:
+              - 'java-storage/**'
+            java-storage-nio:
+              - 'java-storage-nio/**'
+      # Normalize workflow_dispatch input and push path-filter results into a single JSON matrix array.
+      - name: Resolve target modules
+        id: resolve
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_MODULE: ${{ inputs.module }}
+          CHANGED_MODULES: ${{ steps.filter.outputs.changes }}
+        run: |
+          if [[ "${EVENT_NAME}" == "workflow_dispatch" ]]; then
+            if [[ "${INPUT_MODULE}" == "all" || -z "${INPUT_MODULE}" ]]; then
+              modules='["google-auth-library-java","grpc-gcp-java","java-bigquery","java-bigquery-jdbc","java-bigquerystorage","java-bigtable","java-datastore","java-firestore","java-logging","java-logging-logback","java-notification","java-pubsub","java-spanner","java-spanner-jdbc","java-storage","java-storage-nio"]'
+            else
+              modules="[\"${INPUT_MODULE}\"]"
+            fi
+          else
+            modules="${CHANGED_MODULES:-[]}"
+          fi
+          echo "modules=${modules}" >> "${GITHUB_OUTPUT}"
+
+  analyze:
+    needs: filter
+    if: needs.filter.outputs.modules != '[]' && needs.filter.outputs.modules != ''
+    name: Coverage (${{ matrix.module }})
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      # Required to request a GitHub OIDC token for SonarQube Cloud secretless analysis
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        module: ${{ fromJSON(needs.filter.outputs.modules) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0  # Full history enables accurate blame and new-code tracking in SonarCloud
+          persist-credentials: false
+      - name: Set up JDK 17
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          java-version: 17
+          distribution: temurin
+          cache: maven
+      - name: Cache SonarCloud packages
+        uses: actions/cache@6f8efc29b200d32929f49075959781ed54ec270c # v3
+        with:
+          path: ~/.sonar/cache
+          key: ${{ runner.os }}-sonar
+          restore-keys: ${{ runner.os }}-sonar
+      # Install the target module and its local upstream reactor dependencies before running tests.
+      - name: Install module dependencies
+        shell: bash
+        run: .kokoro/build.sh
+        env:
+          BUILD_SUBDIR: ${{ matrix.module }}
+          JOB_TYPE: install
+      # Run unit tests with JaCoCo enabled so XML coverage reports are generated for each submodule.
+      - name: Run unit tests with JaCoCo
+        working-directory: ${{ matrix.module }}
+        shell: bash
+        run: |
+          mvn -B -ntp test -Pquick-build -Djacoco.skip=false
+      # Exclude generated proto/gRPC/GAPIC submodules, samples, and individual generated Java files.
+      - name: Compute generated-code Sonar exclusions
+        id: exclusions
+        working-directory: ${{ matrix.module }}
+        shell: bash
+        run: |
+          exclusions="**/proto-*/**,**/grpc-*/**,**/gapic-*/**,**/datastore-v1-proto-client/**,**/samples/**"
+          generated_files=$(grep -rlE '@Generated\("by gapic-generator-java"\)|Generated by the protocol buffer compiler' --include='*.java' . 2>/dev/null \
+            | sed 's|^\./||' \
+            | grep -Ev '^(proto-|grpc-|gapic-|datastore-v1-proto-client/|samples/)' \
+            | sort -u \
+            | paste -sd, - || true)
+          if [[ -n "${generated_files}" ]]; then
+            exclusions="${exclusions},${generated_files}"
+          fi
+          echo "patterns=${exclusions}" >> "${GITHUB_OUTPUT}"
+      # Request a short-lived, project-scoped SonarQube Cloud token via GitHub OIDC right before upload.
+      - name: Authenticate with SonarQube Cloud
+        id: sonar-auth
+        continue-on-error: true
+        uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad # v1.2.0
+        with:
+          project-key: googleapis_google-cloud-java_${{ matrix.module }}
+          export-env: false
+      # Upload JaCoCo coverage to SonarCloud; continue-on-error keeps postsubmit green on service blips.
+      - name: Upload coverage to SonarQube Cloud
+        if: steps.sonar-auth.outcome == 'success'
+        continue-on-error: true
+        working-directory: ${{ matrix.module }}
+        shell: bash
+        env:
+          MODULE: ${{ matrix.module }}
+          SONAR_EXCLUSIONS: ${{ steps.exclusions.outputs.patterns }}
+          SONAR_TOKEN: ${{ steps.sonar-auth.outputs.sonar-token }}
+        run: |
+          mvn -B -ntp org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+            -Dsonar.projectKey="googleapis_google-cloud-java_${MODULE}" \
+            -Dsonar.projectName="google-cloud-java: ${MODULE}" \
+            -Dsonar.organization=googleapis \
+            -Dsonar.host.url=https://sonarcloud.io \
+            -Dsonar.exclusions="${SONAR_EXCLUSIONS}" \
+            -Dsonar.coverage.exclusions="${SONAR_EXCLUSIONS}"

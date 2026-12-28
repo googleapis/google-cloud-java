@@ -248,7 +248,14 @@ public class ImageAnnotatorClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Run image detection and annotation for a batch of images.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchAnnotateImages(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ImageAnnotatorSettings}.
+   *
+   * <p>Run image detection and annotation for a batch of images.
    *
    * <p>Sample code:
    *

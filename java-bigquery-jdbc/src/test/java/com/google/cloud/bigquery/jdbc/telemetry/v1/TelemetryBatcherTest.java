@@ -21,9 +21,13 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 
+import com.google.api.client.http.HttpTransport;
 import com.google.api.client.http.LowLevelHttpRequest;
 import com.google.api.client.http.LowLevelHttpResponse;
+import com.google.api.client.http.javanet.NetHttpTransport;
 import com.google.api.client.testing.http.MockHttpTransport;
 import com.google.api.client.testing.http.MockLowLevelHttpRequest;
 import com.google.api.client.testing.http.MockLowLevelHttpResponse;
@@ -520,7 +524,10 @@ public class TelemetryBatcherTest {
               .build();
       TelemetryBatcher batcher =
           new TelemetryBatcher(
-              configuration, new ClearcutTransport(configuration), executorService, true);
+              configuration,
+              new ClearcutTransport(new NetHttpTransport(), configuration),
+              executorService,
+              true);
       batcher.offer(featureNamed("testFeature"));
 
       long start = System.currentTimeMillis();
@@ -534,7 +541,8 @@ public class TelemetryBatcherTest {
   }
 
   @Test
-  public void testCloseWithoutFlush_dropsBufferedMetricsAndSkipsFlush() {
+  public void testCloseWithoutFlush_dropsBufferedMetricsSkipsFlushAndShutsDownTransport()
+      throws Exception {
     AtomicInteger requestCount = new AtomicInteger();
     MockHttpTransport mockTransport =
         new MockHttpTransport() {
@@ -559,6 +567,12 @@ public class TelemetryBatcherTest {
     assertFalse(batcher.flush().isSuccess());
     assertEquals(0, requestCount.get());
     assertTrue(executorService.isShutdown());
+
+    HttpTransport owned = mock(HttpTransport.class);
+    TelemetryBatcher ownedBatcher =
+        new TelemetryBatcher(config, new ClearcutTransport(owned, config), null, false);
+    ownedBatcher.close(false);
+    verify(owned).shutdown();
   }
 
   @Test

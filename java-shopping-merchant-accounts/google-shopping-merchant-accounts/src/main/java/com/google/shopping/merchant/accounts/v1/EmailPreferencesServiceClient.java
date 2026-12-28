@@ -31,6 +31,11 @@ import org.jspecify.annotations.Nullable;
 /**
  * Service Description: Service to support the `EmailPreferences` API.
  *
+ * <p>For more information, see [Change your Merchant Center email
+ * preferences](https://support.google.com/merchants/answer/9370919) and [Manage Merchant Center
+ * email
+ * preferences](https://developers.google.com/merchant/api/guides/accounts/email-notifications).
+ *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
  *
@@ -317,7 +322,14 @@ public class EmailPreferencesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the email preferences for a Merchant Center account user. This service only permits
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getEmailPreferences(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EmailPreferencesServiceSettings}.
+   *
+   * <p>Returns the email preferences for a Merchant Center account user. This service only permits
    * retrieving and updating email preferences for the authenticated user. Use the
    * name=accounts/&#42;/users/me/emailPreferences alias to get preferences for the authenticated
    * user.
@@ -433,8 +445,15 @@ public class EmailPreferencesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the email preferences for a Merchant Center account user. Advanced account users should
-   * specify the advanced account rather than a sub-account of the advanced account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateEmailPreferences(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EmailPreferencesServiceSettings}.
+   *
+   * <p>Updates the email preferences for a Merchant Center account user. Advanced account users
+   * should specify the advanced account rather than a sub-account of the advanced account.
    *
    * <p>Preferences which are not explicitly selected in the update mask will not be updated.
    *

@@ -533,7 +533,14 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new ScanConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createScanConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WebSecurityScannerSettings}.
+   *
+   * <p>Creates a new ScanConfig.
    *
    * <p>Sample code:
    *
@@ -645,7 +652,14 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an existing ScanConfig and its child resources.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteScanConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WebSecurityScannerSettings}.
+   *
+   * <p>Deletes an existing ScanConfig and its child resources.
    *
    * <p>Sample code:
    *
@@ -756,7 +770,13 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a ScanConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getScanConfig(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WebSecurityScannerSettings}.
+   *
+   * <p>Gets a ScanConfig.
    *
    * <p>Sample code:
    *
@@ -910,7 +930,14 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists ScanConfigs under a given project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listScanConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WebSecurityScannerSettings}.
+   *
+   * <p>Lists ScanConfigs under a given project.
    *
    * <p>Sample code:
    *
@@ -1015,7 +1042,14 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a ScanConfig. This method support partial update of a ScanConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateScanConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WebSecurityScannerSettings}.
+   *
+   * <p>Updates a ScanConfig. This method support partial update of a ScanConfig.
    *
    * <p>Sample code:
    *
@@ -1127,7 +1161,13 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Start a ScanRun according to the given ScanConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code startScanRun(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WebSecurityScannerSettings}.
+   *
+   * <p>Start a ScanRun according to the given ScanConfig.
    *
    * <p>Sample code:
    *
@@ -1238,7 +1278,13 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a ScanRun.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getScanRun(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WebSecurityScannerSettings}.
+   *
+   * <p>Gets a ScanRun.
    *
    * <p>Sample code:
    *
@@ -1391,7 +1437,14 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists ScanRuns under a given ScanConfig, in descending order of ScanRun stop time.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listScanRuns(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WebSecurityScannerSettings}.
+   *
+   * <p>Lists ScanRuns under a given ScanConfig, in descending order of ScanRun stop time.
    *
    * <p>Sample code:
    *
@@ -1513,7 +1566,13 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Stops a ScanRun. The stopped ScanRun is returned.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code stopScanRun(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WebSecurityScannerSettings}.
+   *
+   * <p>Stops a ScanRun. The stopped ScanRun is returned.
    *
    * <p>Sample code:
    *
@@ -1667,7 +1726,14 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List CrawledUrls under a given ScanRun.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCrawledUrls(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WebSecurityScannerSettings}.
+   *
+   * <p>List CrawledUrls under a given ScanRun.
    *
    * <p>Sample code:
    *
@@ -1795,7 +1861,13 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a Finding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getFinding(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WebSecurityScannerSettings}.
+   *
+   * <p>Gets a Finding.
    *
    * <p>Sample code:
    *
@@ -1962,7 +2034,14 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List Findings under a given ScanRun.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFindings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WebSecurityScannerSettings}.
+   *
+   * <p>List Findings under a given ScanRun.
    *
    * <p>Sample code:
    *
@@ -2090,7 +2169,14 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all FindingTypeStats under a given ScanRun.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listFindingTypeStats(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WebSecurityScannerSettings}.
+   *
+   * <p>List all FindingTypeStats under a given ScanRun.
    *
    * <p>Sample code:
    *

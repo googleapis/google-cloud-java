@@ -338,6 +338,16 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * Workspace
    * subscription](https://developers.google.com/workspace/events/guides/create-subscription).
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -355,7 +365,6 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param subscription Required. The subscription resource to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Subscription, CreateSubscriptionMetadata> createSubscriptionAsync(
       Subscription subscription) {
@@ -369,6 +378,16 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * Creates a Google Workspace subscription. To learn how to use this method, see [Create a Google
    * Workspace
    * subscription](https://developers.google.com/workspace/events/guides/create-subscription).
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -390,7 +409,6 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Subscription, CreateSubscriptionMetadata> createSubscriptionAsync(
       CreateSubscriptionRequest request) {
@@ -399,8 +417,17 @@ public class SubscriptionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Google Workspace subscription. To learn how to use this method, see [Create a Google
-   * Workspace
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createSubscriptionAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SubscriptionsServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a Google Workspace subscription. To learn how to use this method, see [Create a
+   * Google Workspace
    * subscription](https://developers.google.com/workspace/events/guides/create-subscription).
    *
    * <p>Sample code:
@@ -433,8 +460,16 @@ public class SubscriptionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Google Workspace subscription. To learn how to use this method, see [Create a Google
-   * Workspace
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createSubscriptionAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SubscriptionsServiceSettings}.
+   *
+   * <p>Creates a Google Workspace subscription. To learn how to use this method, see [Create a
+   * Google Workspace
    * subscription](https://developers.google.com/workspace/events/guides/create-subscription).
    *
    * <p>Sample code:
@@ -469,6 +504,16 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * Workspace
    * subscription](https://developers.google.com/workspace/events/guides/delete-subscription).
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -486,7 +531,6 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    *
    * @param name Required. Resource name of the subscription to delete.
    *     <p>Format: `subscriptions/{subscription}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteSubscriptionMetadata> deleteSubscriptionAsync(
       @Nullable SubscriptionName name) {
@@ -502,6 +546,16 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * Deletes a Google Workspace subscription. To learn how to use this method, see [Delete a Google
    * Workspace
    * subscription](https://developers.google.com/workspace/events/guides/delete-subscription).
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -520,7 +574,6 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    *
    * @param name Required. Resource name of the subscription to delete.
    *     <p>Format: `subscriptions/{subscription}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteSubscriptionMetadata> deleteSubscriptionAsync(
       String name) {
@@ -534,6 +587,16 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * Deletes a Google Workspace subscription. To learn how to use this method, see [Delete a Google
    * Workspace
    * subscription](https://developers.google.com/workspace/events/guides/delete-subscription).
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -557,7 +620,6 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteSubscriptionMetadata> deleteSubscriptionAsync(
       DeleteSubscriptionRequest request) {
@@ -566,8 +628,17 @@ public class SubscriptionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a Google Workspace subscription. To learn how to use this method, see [Delete a Google
-   * Workspace
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteSubscriptionAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SubscriptionsServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a Google Workspace subscription. To learn how to use this method, see [Delete a
+   * Google Workspace
    * subscription](https://developers.google.com/workspace/events/guides/delete-subscription).
    *
    * <p>Sample code:
@@ -601,8 +672,16 @@ public class SubscriptionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a Google Workspace subscription. To learn how to use this method, see [Delete a Google
-   * Workspace
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteSubscriptionAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SubscriptionsServiceSettings}.
+   *
+   * <p>Deletes a Google Workspace subscription. To learn how to use this method, see [Delete a
+   * Google Workspace
    * subscription](https://developers.google.com/workspace/events/guides/delete-subscription).
    *
    * <p>Sample code:
@@ -727,8 +806,14 @@ public class SubscriptionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details about a Google Workspace subscription. To learn how to use this method, see [Get
-   * details about a Google Workspace
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSubscription(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SubscriptionsServiceSettings}.
+   *
+   * <p>Gets details about a Google Workspace subscription. To learn how to use this method, see
+   * [Get details about a Google Workspace
    * subscription](https://developers.google.com/workspace/events/guides/get-subscription).
    *
    * <p>Sample code:
@@ -878,7 +963,14 @@ public class SubscriptionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Google Workspace subscriptions. To learn how to use this method, see [List Google
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSubscriptions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SubscriptionsServiceSettings}.
+   *
+   * <p>Lists Google Workspace subscriptions. To learn how to use this method, see [List Google
    * Workspace
    * subscriptions](https://developers.google.com/workspace/events/guides/list-subscriptions).
    *
@@ -925,6 +1017,16 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * or renew a Google Workspace
    * subscription](https://developers.google.com/workspace/events/guides/update-subscription).
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -952,8 +1054,6 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    *       <li>[`ttl`][google.apps.events.subscriptions.v1.Subscription.ttl]: The time-to-live (TTL)
    *           or duration of the subscription.
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Subscription, UpdateSubscriptionMetadata> updateSubscriptionAsync(
       Subscription subscription, FieldMask updateMask) {
@@ -970,6 +1070,16 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * Updates or renews a Google Workspace subscription. To learn how to use this method, see [Update
    * or renew a Google Workspace
    * subscription](https://developers.google.com/workspace/events/guides/update-subscription).
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -992,7 +1102,6 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Subscription, UpdateSubscriptionMetadata> updateSubscriptionAsync(
       UpdateSubscriptionRequest request) {
@@ -1001,8 +1110,17 @@ public class SubscriptionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates or renews a Google Workspace subscription. To learn how to use this method, see [Update
-   * or renew a Google Workspace
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateSubscriptionAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SubscriptionsServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates or renews a Google Workspace subscription. To learn how to use this method, see
+   * [Update or renew a Google Workspace
    * subscription](https://developers.google.com/workspace/events/guides/update-subscription).
    *
    * <p>Sample code:
@@ -1036,8 +1154,16 @@ public class SubscriptionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates or renews a Google Workspace subscription. To learn how to use this method, see [Update
-   * or renew a Google Workspace
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateSubscriptionAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SubscriptionsServiceSettings}.
+   *
+   * <p>Updates or renews a Google Workspace subscription. To learn how to use this method, see
+   * [Update or renew a Google Workspace
    * subscription](https://developers.google.com/workspace/events/guides/update-subscription).
    *
    * <p>Sample code:
@@ -1076,6 +1202,16 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * method, see [Reactivate a Google Workspace
    * subscription](https://developers.google.com/workspace/events/guides/reactivate-subscription).
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1093,7 +1229,6 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    *
    * @param name Required. Resource name of the subscription.
    *     <p>Format: `subscriptions/{subscription}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Subscription, ReactivateSubscriptionMetadata>
       reactivateSubscriptionAsync(@Nullable SubscriptionName name) {
@@ -1113,6 +1248,16 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * method, see [Reactivate a Google Workspace
    * subscription](https://developers.google.com/workspace/events/guides/reactivate-subscription).
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1130,7 +1275,6 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    *
    * @param name Required. Resource name of the subscription.
    *     <p>Format: `subscriptions/{subscription}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Subscription, ReactivateSubscriptionMetadata>
       reactivateSubscriptionAsync(String name) {
@@ -1147,6 +1291,16 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * method, you must fix the error that suspended the subscription. To learn how to use this
    * method, see [Reactivate a Google Workspace
    * subscription](https://developers.google.com/workspace/events/guides/reactivate-subscription).
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1167,7 +1321,6 @@ public class SubscriptionsServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Subscription, ReactivateSubscriptionMetadata>
       reactivateSubscriptionAsync(ReactivateSubscriptionRequest request) {
@@ -1176,7 +1329,16 @@ public class SubscriptionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Reactivates a suspended Google Workspace subscription.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code reactivateSubscriptionAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SubscriptionsServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Reactivates a suspended Google Workspace subscription.
    *
    * <p>This method resets your subscription's `State` field to `ACTIVE`. Before you use this
    * method, you must fix the error that suspended the subscription. To learn how to use this
@@ -1212,7 +1374,15 @@ public class SubscriptionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Reactivates a suspended Google Workspace subscription.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code reactivateSubscriptionAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SubscriptionsServiceSettings}.
+   *
+   * <p>Reactivates a suspended Google Workspace subscription.
    *
    * <p>This method resets your subscription's `State` field to `ACTIVE`. Before you use this
    * method, you must fix the error that suspended the subscription. To learn how to use this

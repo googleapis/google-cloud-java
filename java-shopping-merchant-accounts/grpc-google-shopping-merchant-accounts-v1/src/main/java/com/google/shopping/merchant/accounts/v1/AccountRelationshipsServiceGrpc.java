@@ -22,6 +22,8 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
  *
  * <pre>
  * Service to support AccountRelationship API.
+ * For more information, see [Account
+ * relationships](https://developers.google.com/merchant/api/guides/accounts/relationships).
  * </pre>
  */
 @io.grpc.stub.annotations.GrpcGenerated
@@ -253,6 +255,8 @@ public final class AccountRelationshipsServiceGrpc {
    *
    * <pre>
    * Service to support AccountRelationship API.
+   * For more information, see [Account
+   * relationships](https://developers.google.com/merchant/api/guides/accounts/relationships).
    * </pre>
    */
   public interface AsyncService {
@@ -310,6 +314,8 @@ public final class AccountRelationshipsServiceGrpc {
    *
    * <pre>
    * Service to support AccountRelationship API.
+   * For more information, see [Account
+   * relationships](https://developers.google.com/merchant/api/guides/accounts/relationships).
    * </pre>
    */
   public abstract static class AccountRelationshipsServiceImplBase
@@ -326,6 +332,8 @@ public final class AccountRelationshipsServiceGrpc {
    *
    * <pre>
    * Service to support AccountRelationship API.
+   * For more information, see [Account
+   * relationships](https://developers.google.com/merchant/api/guides/accounts/relationships).
    * </pre>
    */
   public static final class AccountRelationshipsServiceStub
@@ -400,6 +408,8 @@ public final class AccountRelationshipsServiceGrpc {
    *
    * <pre>
    * Service to support AccountRelationship API.
+   * For more information, see [Account
+   * relationships](https://developers.google.com/merchant/api/guides/accounts/relationships).
    * </pre>
    */
   public static final class AccountRelationshipsServiceBlockingV2Stub
@@ -466,6 +476,8 @@ public final class AccountRelationshipsServiceGrpc {
    *
    * <pre>
    * Service to support AccountRelationship API.
+   * For more information, see [Account
+   * relationships](https://developers.google.com/merchant/api/guides/accounts/relationships).
    * </pre>
    */
   public static final class AccountRelationshipsServiceBlockingStub
@@ -529,6 +541,8 @@ public final class AccountRelationshipsServiceGrpc {
    *
    * <pre>
    * Service to support AccountRelationship API.
+   * For more information, see [Account
+   * relationships](https://developers.google.com/merchant/api/guides/accounts/relationships).
    * </pre>
    */
   public static final class AccountRelationshipsServiceFutureStub

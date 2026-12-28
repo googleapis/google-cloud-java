@@ -150,8 +150,9 @@ public interface VerifyConfidentialGkeRequestOrBuilder
    *
    *
    * <pre>
-   * Optional. Optional platform security architecture hint for the verifier
-   * engine. Defaults to `VIRTUALIZED_CVM` behavior if unspecified.
+   * Optional. The platform type of the attester. It determines which
+   * attestation evidence is required. Defaults to `VIRTUALIZED_CVM` behavior if
+   * unspecified.
    * </pre>
    *
    * <code>
@@ -166,8 +167,9 @@ public interface VerifyConfidentialGkeRequestOrBuilder
    *
    *
    * <pre>
-   * Optional. Optional platform security architecture hint for the verifier
-   * engine. Defaults to `VIRTUALIZED_CVM` behavior if unspecified.
+   * Optional. The platform type of the attester. It determines which
+   * attestation evidence is required. Defaults to `VIRTUALIZED_CVM` behavior if
+   * unspecified.
    * </pre>
    *
    * <code>
@@ -178,6 +180,81 @@ public interface VerifyConfidentialGkeRequestOrBuilder
    */
   com.google.cloud.confidentialcomputing.v1.VerifyConfidentialGkeRequest.PlatformType
       getPlatformType();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Evidence from an NVIDIA BareMetal Secure AI (BMSAI) host.
+   * Required when `platform_type` is `BMSAI`, and must not be set otherwise.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.confidentialcomputing.v1.BmsaiAttestation bmsai_attestation = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the bmsaiAttestation field is set.
+   */
+  boolean hasBmsaiAttestation();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Evidence from an NVIDIA BareMetal Secure AI (BMSAI) host.
+   * Required when `platform_type` is `BMSAI`, and must not be set otherwise.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.confidentialcomputing.v1.BmsaiAttestation bmsai_attestation = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The bmsaiAttestation.
+   */
+  com.google.cloud.confidentialcomputing.v1.BmsaiAttestation getBmsaiAttestation();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Evidence from an NVIDIA BareMetal Secure AI (BMSAI) host.
+   * Required when `platform_type` is `BMSAI`, and must not be set otherwise.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.confidentialcomputing.v1.BmsaiAttestation bmsai_attestation = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  com.google.cloud.confidentialcomputing.v1.BmsaiAttestationOrBuilder
+      getBmsaiAttestationOrBuilder();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The VM identity token of the host, from the Compute Engine
+   * metadata server. Required when `platform_type` is `BMSAI`.
+   * </pre>
+   *
+   * <code>string vm_identity_token = 6 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return The vmIdentityToken.
+   */
+  java.lang.String getVmIdentityToken();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The VM identity token of the host, from the Compute Engine
+   * metadata server. Required when `platform_type` is `BMSAI`.
+   * </pre>
+   *
+   * <code>string vm_identity_token = 6 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return The bytes for vmIdentityToken.
+   */
+  com.google.protobuf.ByteString getVmIdentityTokenBytes();
 
   com.google.cloud.confidentialcomputing.v1.VerifyConfidentialGkeRequest.TeeAttestationCase
       getTeeAttestationCase();

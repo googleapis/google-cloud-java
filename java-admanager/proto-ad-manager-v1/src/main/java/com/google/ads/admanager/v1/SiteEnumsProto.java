@@ -48,6 +48,14 @@ public final class SiteEnumsProto extends com.google.protobuf.GeneratedFile {
       internal_static_google_ads_admanager_v1_SiteApprovalStatusEnum_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_ads_admanager_v1_SiteApprovalStatusEnum_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_ads_admanager_v1_SiteDeactivationReasonEnum_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_ads_admanager_v1_SiteDeactivationReasonEnum_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_ads_admanager_v1_SiteDeactivationStatusEnum_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_ads_admanager_v1_SiteDeactivationStatusEnum_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor getDescriptor() {
     return descriptor;
@@ -66,12 +74,18 @@ public final class SiteEnumsProto extends com.google.protobuf.GeneratedFile {
           + "provalStatus\022$\n SITE_APPROVAL_STATUS_UNS"
           + "PECIFIED\020\000\022\014\n\010APPROVED\020\001\022\017\n\013DISAPPROVED\020"
           + "\002\022\t\n\005DRAFT\020\003\022\023\n\017REQUIRES_REVIEW\020\004\022\r\n\tUNC"
-          + "HECKED\020\005B\302\001\n\033com.google.ads.admanager.v1"
-          + "B\016SiteEnumsProtoP\001Z@google.golang.org/ge"
-          + "nproto/googleapis/ads/admanager/v1;adman"
-          + "ager\252\002\027Google.Ads.AdManager.V1\312\002\027Google\\"
-          + "Ads\\AdManager\\V1\352\002\032Google::Ads::AdManage"
-          + "r::V1b\006proto3"
+          + "HECKED\020\005\"n\n\032SiteDeactivationReasonEnum\"P"
+          + "\n\026SiteDeactivationReason\022(\n$SITE_DEACTIV"
+          + "ATION_REASON_UNSPECIFIED\020\000\022\014\n\010DORMANCY\020\001"
+          + "\"}\n\032SiteDeactivationStatusEnum\"_\n\026SiteDe"
+          + "activationStatus\022(\n$SITE_DEACTIVATION_ST"
+          + "ATUS_UNSPECIFIED\020\000\022\n\n\006WARNED\020\001\022\017\n\013DEACTI"
+          + "VATED\020\002B\302\001\n\033com.google.ads.admanager.v1B"
+          + "\016SiteEnumsProtoP\001Z@google.golang.org/gen"
+          + "proto/googleapis/ads/admanager/v1;admana"
+          + "ger\252\002\027Google.Ads.AdManager.V1\312\002\027Google\\A"
+          + "ds\\AdManager\\V1\352\002\032Google::Ads::AdManager"
+          + "::V1b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -87,6 +101,18 @@ public final class SiteEnumsProto extends com.google.protobuf.GeneratedFile {
     internal_static_google_ads_admanager_v1_SiteApprovalStatusEnum_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_SiteApprovalStatusEnum_descriptor,
+            new java.lang.String[] {});
+    internal_static_google_ads_admanager_v1_SiteDeactivationReasonEnum_descriptor =
+        getDescriptor().getMessageType(2);
+    internal_static_google_ads_admanager_v1_SiteDeactivationReasonEnum_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_ads_admanager_v1_SiteDeactivationReasonEnum_descriptor,
+            new java.lang.String[] {});
+    internal_static_google_ads_admanager_v1_SiteDeactivationStatusEnum_descriptor =
+        getDescriptor().getMessageType(3);
+    internal_static_google_ads_admanager_v1_SiteDeactivationStatusEnum_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_ads_admanager_v1_SiteDeactivationStatusEnum_descriptor,
             new java.lang.String[] {});
     descriptor.resolveAllFeaturesImmutable();
   }

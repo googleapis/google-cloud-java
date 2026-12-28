@@ -25,7 +25,7 @@ package com.google.shopping.merchant.accounts.v1;
  *
  * <pre>
  * The current status of establishing of the service.
- * (for example, pending approval or approved).
+ * (for example, pending approval, approved, established).
  * </pre>
  *
  * Protobuf type {@code google.shopping.merchant.accounts.v1.Handshake}
@@ -106,6 +106,17 @@ public final class Handshake extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
+     * Indicates that the service proposal has been accepted and will be
+     * established after a fixed delay set by the service provider.
+     * </pre>
+     *
+     * <code>WAITING = 4;</code>
+     */
+    WAITING(4),
+    /**
+     *
+     *
+     * <pre>
      * Both parties have confirmed the service.
      * </pre>
      *
@@ -161,6 +172,18 @@ public final class Handshake extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
+     * Indicates that the service proposal has been accepted and will be
+     * established after a fixed delay set by the service provider.
+     * </pre>
+     *
+     * <code>WAITING = 4;</code>
+     */
+    public static final int WAITING_VALUE = 4;
+
+    /**
+     *
+     *
+     * <pre>
      * Both parties have confirmed the service.
      * </pre>
      *
@@ -207,6 +230,8 @@ public final class Handshake extends com.google.protobuf.GeneratedMessage
           return APPROVAL_STATE_UNSPECIFIED;
         case 1:
           return PENDING;
+        case 4:
+          return WAITING;
         case 2:
           return ESTABLISHED;
         case 3:
@@ -707,7 +732,7 @@ public final class Handshake extends com.google.protobuf.GeneratedMessage
    *
    * <pre>
    * The current status of establishing of the service.
-   * (for example, pending approval or approved).
+   * (for example, pending approval, approved, established).
    * </pre>
    *
    * Protobuf type {@code google.shopping.merchant.accounts.v1.Handshake}

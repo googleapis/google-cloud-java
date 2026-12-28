@@ -68,6 +68,7 @@ public interface BigQuery extends Service<BigQueryOptions>, AutoCloseable {
     ETAG("etag"),
     FRIENDLY_NAME("friendlyName"),
     ID("id"),
+    IS_CASE_INSENSITIVE("isCaseInsensitive"),
     LABELS("labels"),
     LAST_MODIFIED_TIME("lastModifiedTime"),
     LOCATION("location"),

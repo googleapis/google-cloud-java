@@ -19,10 +19,27 @@ package com.google.cloud.bigquery.jdbc;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doAnswer;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.withSettings;
 
+import com.google.api.MonitoredResource;
+import com.google.api.core.ApiFutures;
+import com.google.api.gax.rpc.UnaryCallable;
 import com.google.cloud.bigquery.jdbc.utils.TestUtilities;
 import com.google.cloud.bigquery.jdbc.utils.URIBuilder;
+import com.google.cloud.logging.v2.LoggingClient;
+import com.google.logging.type.LogSeverity;
+import com.google.logging.v2.WriteLogEntriesRequest;
+import com.google.logging.v2.WriteLogEntriesResponse;
+import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.api.trace.Span;
 import io.opentelemetry.api.trace.SpanContext;
 import io.opentelemetry.api.trace.TraceFlags;
@@ -33,14 +50,22 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.Connection;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Properties;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.logging.Formatter;
 import java.util.logging.Handler;
 import java.util.logging.Level;
 import java.util.logging.LogRecord;
+import java.util.logging.Logger;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.AfterEach;
@@ -53,6 +78,7 @@ public class BigQueryJdbcRootLoggerTest {
   public void tearDown() {
     BigQueryJdbcMdc.clear();
     BigQueryJdbcRootLogger.resetForTest();
+    BigQueryJdbcOpenTelemetry.shutdownAllSdks();
   }
 
   @Test
@@ -135,7 +161,7 @@ public class BigQueryJdbcRootLoggerTest {
     BigQueryJdbcRootLogger.registerConnection(connInfoOther, "3", dirOther.toString());
     BigQueryJdbcRootLogger.registerConnection(connOff, "0", dirOff.toString());
 
-    assertEquals(Level.FINEST, BigQueryJdbcRootLogger.getRootLogger().getLevel());
+    assertEquals(Level.FINEST, BigQueryJdbcRootLogger.getEffectiveRootLevelForTest());
     assertEquals(2, countManagedFileHandlers());
 
     BigQueryJdbcCustomLogger customLogger =
@@ -191,10 +217,10 @@ public class BigQueryJdbcRootLoggerTest {
     assertTrue(readConnectionLog(dirShared, "aaaa").contains("A-after-B-closed"));
 
     BigQueryJdbcRootLogger.closeConnectionHandler(connFinest);
-    assertEquals(Level.INFO, BigQueryJdbcRootLogger.getRootLogger().getLevel());
+    assertEquals(Level.INFO, BigQueryJdbcRootLogger.getEffectiveRootLevelForTest());
     BigQueryJdbcRootLogger.closeConnectionHandler(connInfoOther);
     BigQueryJdbcRootLogger.closeConnectionHandler(connOff);
-    assertEquals(Level.OFF, BigQueryJdbcRootLogger.getRootLogger().getLevel());
+    assertEquals(Level.OFF, BigQueryJdbcRootLogger.getEffectiveRootLevelForTest());
     assertEquals(0, countManagedFileHandlers());
   }
 
@@ -253,6 +279,305 @@ public class BigQueryJdbcRootLoggerTest {
     assertTrue(globalFailingLog.contains("preconnect-url-warning"));
     assertFalse(globalFailingLog.contains("preconnect-fine-should-drop"));
     assertFalse(Files.exists(activeDir.resolve("BQ-JDBC-GLOBAL.log")));
+  }
+
+  @Test
+  @SuppressWarnings("unchecked")
+  public void testCleanerReapsAbandonedConnectionTelemetryOutsideHandlerLock() throws Exception {
+    String connId = "ffff6666-0000-0000-0000-000000000006";
+    TelemetryTransportConfig logOnlyConfig =
+        TelemetryTransportConfig.builder().setProjectId("cleaner-proj").build();
+    OpenTelemetry sdk =
+        BigQueryJdbcOpenTelemetry.getOpenTelemetry(false, false, true, null, logOnlyConfig);
+    assertEquals(1, BigQueryJdbcOpenTelemetry.getSdkCacheSizeForTest());
+
+    CountDownLatch closedLatch = new CountDownLatch(1);
+    AtomicBoolean lockHeldDuringClose = new AtomicBoolean(true);
+    UnaryCallable<WriteLogEntriesRequest, WriteLogEntriesResponse> callable =
+        mock(UnaryCallable.class, withSettings().withoutAnnotations());
+    LoggingClient client = mock(LoggingClient.class, withSettings().withoutAnnotations());
+    when(client.writeLogEntriesCallable()).thenReturn(callable);
+    doAnswer(
+            invocation -> {
+              lockHeldDuringClose.set(
+                  BigQueryJdbcRootLogger.isHandlerLockHeldByCurrentThreadForTest());
+              closedLatch.countDown();
+              return null;
+            })
+        .when(client)
+        .close();
+
+    MonitoredResource resource =
+        MonitoredResource.newBuilder()
+            .setType("global")
+            .putLabels("project_id", "cleaner-proj")
+            .build();
+    GcpLogWriter writer = new GcpLogWriter(client, "cleaner-proj", resource, 5_000L);
+
+    BigQueryConnection mockConn =
+        mock(BigQueryConnection.class, withSettings().withoutAnnotations());
+    BigQueryJdbcRootLogger.registerConnection(connId, "4", null);
+    BigQueryJdbcOpenTelemetry.registerConnection(connId, sdk, writer, true);
+    BigQueryJdbcRootLogger.trackConnectionLifecycle(mockConn, connId);
+
+    assertTrue(BigQueryJdbcRootLogger.enqueueCleanableForTest(connId));
+    assertTrue(
+        closedLatch.await(5, TimeUnit.SECONDS),
+        "GC cleaner must close abandoned connection's GcpLogWriter");
+    assertFalse(
+        lockHeldDuringClose.get(),
+        "GcpLogWriter.close() must not run while holding BigQueryJdbcRootLogger.HANDLER_LOCK");
+
+    long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
+    while (BigQueryJdbcOpenTelemetry.getSdkCacheSizeForTest() > 0 && System.nanoTime() < deadline) {
+      Thread.sleep(10L);
+    }
+    assertFalse(BigQueryJdbcRootLogger.isConnectionActive(connId));
+    assertNull(BigQueryJdbcOpenTelemetry.getConnectionConfig(connId));
+    assertEquals(0, BigQueryJdbcOpenTelemetry.getSdkCacheSizeForTest());
+    verify(client, times(1)).close();
+  }
+
+  @Test
+  @SuppressWarnings("unchecked")
+  public void testReapedConnectionWarningsDoNotBleedIntoActiveConnectionMdc(@TempDir Path tempDir)
+      throws Exception {
+    String abandonedConnId = "1111aaaa-0000-0000-0000-000000000001";
+    String activeConnId = "2222bbbb-0000-0000-0000-000000000002";
+
+    UnaryCallable<WriteLogEntriesRequest, WriteLogEntriesResponse> failingCallable =
+        mock(UnaryCallable.class, withSettings().withoutAnnotations());
+    when(failingCallable.futureCall(any()))
+        .thenReturn(ApiFutures.immediateFailedFuture(new RuntimeException("write failed")));
+    LoggingClient client = mock(LoggingClient.class, withSettings().withoutAnnotations());
+    when(client.writeLogEntriesCallable()).thenReturn(failingCallable);
+    AtomicReference<Thread> closeThread = new AtomicReference<>();
+    doAnswer(
+            invocation -> {
+              closeThread.set(Thread.currentThread());
+              return null;
+            })
+        .when(client)
+        .close();
+
+    MonitoredResource resource =
+        MonitoredResource.newBuilder()
+            .setType("global")
+            .putLabels("project_id", "bleed-proj")
+            .build();
+    GcpLogWriter writer = new GcpLogWriter(client, "bleed-proj", resource, 5_000L);
+    // Record two failed writes so close() emits the dropped-writes summary WARNING.
+    writer.write(
+        "log-a", LogSeverity.INFO, Instant.now(), "fail-1", null, null, false, abandonedConnId);
+    writer.write(
+        "log-a", LogSeverity.INFO, Instant.now(), "fail-2", null, null, false, abandonedConnId);
+
+    BigQueryJdbcOpenTelemetry.registerConnection(
+        abandonedConnId, OpenTelemetry.noop(), writer, true);
+    BigQueryJdbcRootLogger.registerConnection(activeConnId, "2", tempDir.toString());
+
+    List<String> droppedSummaryMdcIds = new CopyOnWriteArrayList<>();
+    Handler captureHandler =
+        new Handler() {
+          @Override
+          public void publish(LogRecord record) {
+            if (record.getMessage() != null
+                && record.getMessage().contains("Cloud Logging export dropped 2 log write(s)")) {
+              droppedSummaryMdcIds.add(String.valueOf(BigQueryJdbcMdc.getConnectionId()));
+            }
+          }
+
+          @Override
+          public void flush() {}
+
+          @Override
+          public void close() {}
+        };
+    BigQueryJdbcRootLogger.getRootLogger().addHandler(captureHandler);
+    try {
+      BigQueryJdbcCustomLogger activeLogger =
+          new BigQueryJdbcCustomLogger("com.google.cloud.bigquery.jdbc.MdcBleedTest");
+      try (BigQueryJdbcMdc.MdcCloseable ignored = BigQueryJdbcMdc.registerInstance(activeConnId)) {
+        activeLogger.warning("active-conn-marker");
+        BigQueryJdbcRootLogger.cleanupReapedTelemetry(
+            Collections.singletonList(abandonedConnId), 0L);
+        assertEquals(activeConnId, BigQueryJdbcMdc.getConnectionId());
+      }
+    } finally {
+      BigQueryJdbcRootLogger.getRootLogger().removeHandler(captureHandler);
+    }
+
+    assertSame(
+        Thread.currentThread(),
+        closeThread.get(),
+        "cleanupReapedTelemetry must have executed synchronously on the calling app thread");
+    assertEquals(
+        Collections.singletonList("null"),
+        droppedSummaryMdcIds,
+        "Dropped-writes summary warning must be emitted with cleared MDC");
+    String activeLog = readConnectionLog(tempDir, "2222");
+    assertTrue(activeLog.contains("active-conn-marker"));
+    assertFalse(
+        activeLog.contains("Cloud Logging export dropped"),
+        "Abandoned connection's close warning must not bleed into another connection's log file");
+  }
+
+  @Test
+  public void testExternalHandlerDoesNotActivateFileLoggingWhenLogLevelOmitted(
+      @TempDir Path tempDir) throws Exception {
+    Path omittedDir = tempDir.resolve("omitted_level_dir");
+    Logger rootLogger = BigQueryJdbcRootLogger.getRootLogger();
+    List<LogRecord> externalRecords = new ArrayList<>();
+    Handler externalHandler =
+        new Handler() {
+          @Override
+          public void publish(LogRecord record) {
+            externalRecords.add(record);
+          }
+
+          @Override
+          public void flush() {}
+
+          @Override
+          public void close() {}
+        };
+    rootLogger.addHandler(externalHandler);
+    rootLogger.setLevel(Level.INFO);
+    try {
+      String url =
+          BigQueryJdbcBaseTest.getUriOAuthToken()
+              .append("ProjectId", "test-project")
+              .append("LogPath", omittedDir.toString())
+              .toString();
+      BigQueryDriver driver = new BigQueryDriver();
+      try (Connection conn = driver.connect(url, new Properties())) {
+        assertFalse(conn.isClosed());
+        assertEquals(0, countManagedFileHandlers());
+        assertFalse(Files.exists(omittedDir));
+        assertTrue(
+            externalRecords.stream()
+                .anyMatch(r -> r.getMessage() != null && r.getMessage().contains("Driver info :")));
+
+        // Lowering the external level must not stay pinned by an omitted-LogLevel connection.
+        rootLogger.setLevel(Level.OFF);
+        int recordsBeforeSecond = externalRecords.size();
+        try (Connection second = driver.connect(url, new Properties())) {
+          assertFalse(second.isClosed());
+          assertEquals(Level.OFF, BigQueryJdbcRootLogger.getEffectiveRootLevelForTest());
+        }
+        assertEquals(recordsBeforeSecond, externalRecords.size());
+      }
+      assertEquals(0, countManagedFileHandlers());
+      assertFalse(Files.exists(omittedDir));
+    } finally {
+      rootLogger.removeHandler(externalHandler);
+    }
+  }
+
+  @Test
+  public void testSaveAndRestoreParentLevelAndExternalBoundaries(@TempDir Path tempDir)
+      throws Exception {
+    BigQueryDriver driver = new BigQueryDriver();
+    Logger parent = driver.getParentLogger();
+    String verboseUrl =
+        BigQueryJdbcBaseTest.getUriOAuthToken()
+            .append("ProjectId", "test-project")
+            .append("LogLevel", "7")
+            .append("LogPath", tempDir.toString())
+            .toString();
+
+    String connId;
+    try (Connection conn = driver.connect(verboseUrl, new Properties())) {
+      connId = conn.unwrap(BigQueryConnection.class).getConnectionId();
+      assertNull(parent.getLevel());
+      assertEquals(Level.FINEST, BigQueryJdbcRootLogger.getEffectiveRootLevelForTest());
+      assertTrue(Logger.getLogger("com.google.cloud.bigquery.ChildCheck").isLoggable(Level.FINEST));
+
+      // Save-and-restore must not latch FINEST; external OFF must not silence active LogLevel=7.
+      Level saved = parent.getLevel();
+      parent.setLevel(saved);
+      parent.setLevel(Level.OFF);
+      assertEquals(Level.FINEST, BigQueryJdbcRootLogger.getEffectiveRootLevelForTest());
+      BigQueryJdbcCustomLogger activeLogger =
+          new BigQueryJdbcCustomLogger("com.google.cloud.bigquery.jdbc.ActiveFileLogTest");
+      try (BigQueryJdbcMdc.MdcCloseable ignored = BigQueryJdbcMdc.registerInstance(connId)) {
+        activeLogger.finest("active-finest-survives-external-off");
+      }
+      parent.setLevel(saved);
+    }
+    assertEquals(Level.OFF, BigQueryJdbcRootLogger.getEffectiveRootLevelForTest());
+    assertTrue(
+        readConnectionLog(tempDir, connId.substring(0, 4))
+            .contains("active-finest-survives-external-off"));
+
+    // Verify omitted-LogLevel inheritance, explicit LogLevel=0 override, disarm, and parent level.
+    String omittedId = "ffff6666-0000-0000-0000-000000000006";
+    String explicitOffId = "ffff7777-0000-0000-0000-000000000007";
+    BigQueryJdbcRootLogger.registerConnection(omittedId, null, null);
+    BigQueryJdbcRootLogger.registerConnection(explicitOffId, "0", null);
+    ConnectionLogContext omittedCtx = BigQueryJdbcRootLogger.getConnectionContext(omittedId);
+    ConnectionLogContext offCtx = BigQueryJdbcRootLogger.getConnectionContext(explicitOffId);
+
+    assertFalse(BigQueryJdbcRootLogger.isExternalLevelLoggable(null));
+    assertFalse(BigQueryJdbcRootLogger.isExternalLevelLoggable(Level.OFF));
+    parent.setLevel(Level.INFO);
+    assertFalse(omittedCtx.isLoggable(Level.FINE));
+    assertTrue(omittedCtx.isLoggable(Level.INFO));
+    parent.setLevel(Level.ALL);
+    assertTrue(omittedCtx.isLoggable(Level.ALL));
+    assertFalse(offCtx.isLoggable(Level.SEVERE));
+    BigQueryJdbcRootLogger.closeConnectionHandler(omittedId);
+    assertFalse(omittedCtx.isLoggable(Level.SEVERE));
+
+    Logger jvmRoot = Logger.getLogger("");
+    Level originalJvmRoot = jvmRoot.getLevel();
+    jvmRoot.setLevel(Level.INFO);
+    try {
+      parent.setLevel(null);
+      assertFalse(BigQueryJdbcRootLogger.isExternalLevelLoggable(Level.SEVERE));
+      parent.setUseParentHandlers(true);
+      assertTrue(BigQueryJdbcRootLogger.isExternalLevelLoggable(Level.SEVERE));
+      assertNull(BigQueryJdbcRootLogger.getEffectiveRootLevelForTest());
+      parent.setUseParentHandlers(false);
+      assertEquals(Level.OFF, BigQueryJdbcRootLogger.getEffectiveRootLevelForTest());
+    } finally {
+      jvmRoot.setLevel(originalJvmRoot);
+    }
+  }
+
+  @Test
+  public void testPlainLoggerFallbackTracksExternalChanges() {
+    Logger syntheticParent = Logger.getAnonymousLogger();
+    syntheticParent.setLevel(Level.INFO);
+    Logger plain = Logger.getAnonymousLogger();
+    plain.setParent(syntheticParent);
+    plain.setUseParentHandlers(false);
+    plain.setLevel(Level.FINE);
+    BigQueryJdbcRootLogger.PlainLoggerLevelState state =
+        new BigQueryJdbcRootLogger.PlainLoggerLevelState(plain);
+
+    state.applyManagedLevelLocked(false, Level.FINEST);
+    assertTrue(state.isExternalLevelLoggable(Level.FINE));
+    assertFalse(state.isExternalLevelLoggable(Level.FINEST));
+
+    // Equal-level fallback limit: setting external level equal to managed FINEST restores FINE.
+    plain.setLevel(Level.FINEST);
+    state.captureExternalLevelLocked();
+    state.applyManagedLevelLocked(false, Level.OFF);
+    assertEquals(Level.FINE, plain.getLevel());
+
+    // Distinct external level is visible immediately via the seqlock read and survives close.
+    plain.setLevel(Level.INFO);
+    assertFalse(state.isExternalLevelLoggable(Level.FINE));
+    assertTrue(state.isExternalLevelLoggable(Level.INFO));
+    state.captureExternalLevelLocked();
+    state.applyManagedLevelLocked(false, Level.OFF);
+    assertEquals(Level.INFO, plain.getLevel());
+
+    state.resetLocked(Level.OFF);
+    plain.setLevel(null);
+    plain.setUseParentHandlers(true);
+    assertTrue(state.isExternalLevelLoggable(Level.SEVERE));
   }
 
   private static int countManagedFileHandlers() {

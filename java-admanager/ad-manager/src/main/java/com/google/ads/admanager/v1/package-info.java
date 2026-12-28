@@ -37,6 +37,24 @@
  * }
  * }</pre>
  *
+ * <p>======================= AdProductServiceClient =======================
+ *
+ * <p>Service Description: Provides methods for handling `AdProduct` objects.
+ *
+ * <p>Sample for AdProductServiceClient:
+ *
+ * <pre>{@code
+ * // This snippet has been automatically generated and should be regarded as a code template only.
+ * // It will require modifications to work:
+ * // - It may require correct/in-range values for request initialization.
+ * // - It may require specifying regional endpoints when creating the service client as shown in
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * try (AdProductServiceClient adProductServiceClient = AdProductServiceClient.create()) {
+ *   AdProductName name = AdProductName.of("[NETWORK_CODE]", "[AD_PRODUCT]");
+ *   AdProduct response = adProductServiceClient.getAdProduct(name);
+ * }
+ * }</pre>
+ *
  * <p>======================= AdReviewCenterAdServiceClient =======================
  *
  * <p>Service Description: Provides methods for handling `AdReviewCenterAd` objects.

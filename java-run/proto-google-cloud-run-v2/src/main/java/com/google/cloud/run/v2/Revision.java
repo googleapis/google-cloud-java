@@ -66,6 +66,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
     encryptionKeyRevocationAction_ = 0;
     conditions_ = java.util.Collections.emptyList();
     logUri_ = "";
+    containerStatuses_ = java.util.Collections.emptyList();
     creator_ = "";
     client_ = "";
     clientVersion_ = "";
@@ -1690,6 +1691,97 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
     }
   }
 
+  public static final int CONTAINER_STATUSES_FIELD_NUMBER = 35;
+
+  @SuppressWarnings("serial")
+  private java.util.List<com.google.cloud.run.v2.ContainerStatus> containerStatuses_;
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Status information for each of the specified containers. The
+   * status includes the resolved digest for specified images.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.run.v2.ContainerStatus container_statuses = 35 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  @java.lang.Override
+  public java.util.List<com.google.cloud.run.v2.ContainerStatus> getContainerStatusesList() {
+    return containerStatuses_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Status information for each of the specified containers. The
+   * status includes the resolved digest for specified images.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.run.v2.ContainerStatus container_statuses = 35 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  @java.lang.Override
+  public java.util.List<? extends com.google.cloud.run.v2.ContainerStatusOrBuilder>
+      getContainerStatusesOrBuilderList() {
+    return containerStatuses_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Status information for each of the specified containers. The
+   * status includes the resolved digest for specified images.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.run.v2.ContainerStatus container_statuses = 35 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  @java.lang.Override
+  public int getContainerStatusesCount() {
+    return containerStatuses_.size();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Status information for each of the specified containers. The
+   * status includes the resolved digest for specified images.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.run.v2.ContainerStatus container_statuses = 35 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.cloud.run.v2.ContainerStatus getContainerStatuses(int index) {
+    return containerStatuses_.get(index);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Status information for each of the specified containers. The
+   * status includes the resolved digest for specified images.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.run.v2.ContainerStatus container_statuses = 35 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.cloud.run.v2.ContainerStatusOrBuilder getContainerStatusesOrBuilder(int index) {
+    return containerStatuses_.get(index);
+  }
+
   public static final int SATISFIES_PZS_FIELD_NUMBER = 37;
   private boolean satisfiesPzs_ = false;
 
@@ -2312,6 +2404,9 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
     if (maxInstanceRequestConcurrency_ != 0) {
       output.writeInt32(34, maxInstanceRequestConcurrency_);
     }
+    for (int i = 0; i < containerStatuses_.size(); i++) {
+      output.writeMessage(35, containerStatuses_.get(i));
+    }
     if (satisfiesPzs_ != false) {
       output.writeBool(37, satisfiesPzs_);
     }
@@ -2462,6 +2557,10 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
           com.google.protobuf.CodedOutputStream.computeInt32Size(
               34, maxInstanceRequestConcurrency_);
     }
+    for (int i = 0; i < containerStatuses_.size(); i++) {
+      size +=
+          com.google.protobuf.CodedOutputStream.computeMessageSize(35, containerStatuses_.get(i));
+    }
     if (satisfiesPzs_ != false) {
       size += com.google.protobuf.CodedOutputStream.computeBoolSize(37, satisfiesPzs_);
     }
@@ -2576,6 +2675,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
     if (!getConditionsList().equals(other.getConditionsList())) return false;
     if (getObservedGeneration() != other.getObservedGeneration()) return false;
     if (!getLogUri().equals(other.getLogUri())) return false;
+    if (!getContainerStatusesList().equals(other.getContainerStatusesList())) return false;
     if (getSatisfiesPzs() != other.getSatisfiesPzs()) return false;
     if (getSessionAffinity() != other.getSessionAffinity()) return false;
     if (hasScalingStatus() != other.hasScalingStatus()) return false;
@@ -2699,6 +2799,10 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
     hash = (53 * hash) + com.google.protobuf.Internal.hashLong(getObservedGeneration());
     hash = (37 * hash) + LOG_URI_FIELD_NUMBER;
     hash = (53 * hash) + getLogUri().hashCode();
+    if (getContainerStatusesCount() > 0) {
+      hash = (37 * hash) + CONTAINER_STATUSES_FIELD_NUMBER;
+      hash = (53 * hash) + getContainerStatusesList().hashCode();
+    }
     hash = (37 * hash) + SATISFIES_PZS_FIELD_NUMBER;
     hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(getSatisfiesPzs());
     hash = (37 * hash) + SESSION_AFFINITY_FIELD_NUMBER;
@@ -2913,6 +3017,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
         internalGetServiceMeshFieldBuilder();
         internalGetEncryptionKeyShutdownDurationFieldBuilder();
         internalGetConditionsFieldBuilder();
+        internalGetContainerStatusesFieldBuilder();
         internalGetScalingStatusFieldBuilder();
         internalGetNodeSelectorFieldBuilder();
         internalGetWorkloadIdentityConfigFieldBuilder();
@@ -3011,6 +3116,13 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
       bitField0_ = (bitField0_ & ~0x02000000);
       observedGeneration_ = 0L;
       logUri_ = "";
+      if (containerStatusesBuilder_ == null) {
+        containerStatuses_ = java.util.Collections.emptyList();
+      } else {
+        containerStatuses_ = null;
+        containerStatusesBuilder_.clear();
+      }
+      bitField0_ = (bitField0_ & ~0x10000000);
       satisfiesPzs_ = false;
       sessionAffinity_ = false;
       scalingStatus_ = null;
@@ -3102,6 +3214,15 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
         result.conditions_ = conditions_;
       } else {
         result.conditions_ = conditionsBuilder_.build();
+      }
+      if (containerStatusesBuilder_ == null) {
+        if (((bitField0_ & 0x10000000) != 0)) {
+          containerStatuses_ = java.util.Collections.unmodifiableList(containerStatuses_);
+          bitField0_ = (bitField0_ & ~0x10000000);
+        }
+        result.containerStatuses_ = containerStatuses_;
+      } else {
+        result.containerStatuses_ = containerStatusesBuilder_.build();
       }
     }
 
@@ -3199,21 +3320,16 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
       if (((from_bitField0_ & 0x08000000) != 0)) {
         result.logUri_ = logUri_;
       }
-      if (((from_bitField0_ & 0x10000000) != 0)) {
+      if (((from_bitField0_ & 0x20000000) != 0)) {
         result.satisfiesPzs_ = satisfiesPzs_;
       }
-      if (((from_bitField0_ & 0x20000000) != 0)) {
+      if (((from_bitField0_ & 0x40000000) != 0)) {
         result.sessionAffinity_ = sessionAffinity_;
       }
-      if (((from_bitField0_ & 0x40000000) != 0)) {
+      if (((from_bitField0_ & 0x80000000) != 0)) {
         result.scalingStatus_ =
             scalingStatusBuilder_ == null ? scalingStatus_ : scalingStatusBuilder_.build();
         to_bitField0_ |= 0x00000400;
-      }
-      if (((from_bitField0_ & 0x80000000) != 0)) {
-        result.nodeSelector_ =
-            nodeSelectorBuilder_ == null ? nodeSelector_ : nodeSelectorBuilder_.build();
-        to_bitField0_ |= 0x00000800;
       }
       result.bitField0_ |= to_bitField0_;
     }
@@ -3222,33 +3338,38 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
       int from_bitField1_ = bitField1_;
       int to_bitField0_ = 0;
       if (((from_bitField1_ & 0x00000001) != 0)) {
+        result.nodeSelector_ =
+            nodeSelectorBuilder_ == null ? nodeSelector_ : nodeSelectorBuilder_.build();
+        to_bitField0_ |= 0x00000800;
+      }
+      if (((from_bitField1_ & 0x00000002) != 0)) {
         result.workloadIdentityConfig_ =
             workloadIdentityConfigBuilder_ == null
                 ? workloadIdentityConfig_
                 : workloadIdentityConfigBuilder_.build();
         to_bitField0_ |= 0x00001000;
       }
-      if (((from_bitField1_ & 0x00000002) != 0)) {
+      if (((from_bitField1_ & 0x00000004) != 0)) {
         result.gpuZonalRedundancyDisabled_ = gpuZonalRedundancyDisabled_;
         to_bitField0_ |= 0x00002000;
       }
-      if (((from_bitField1_ & 0x00000004) != 0)) {
+      if (((from_bitField1_ & 0x00000008) != 0)) {
         result.creator_ = creator_;
       }
-      if (((from_bitField1_ & 0x00000008) != 0)) {
+      if (((from_bitField1_ & 0x00000010) != 0)) {
         result.client_ = client_;
       }
-      if (((from_bitField1_ & 0x00000010) != 0)) {
+      if (((from_bitField1_ & 0x00000020) != 0)) {
         result.clientVersion_ = clientVersion_;
       }
-      if (((from_bitField1_ & 0x00000020) != 0)) {
+      if (((from_bitField1_ & 0x00000040) != 0)) {
         result.ambientNetworking_ =
             ambientNetworkingBuilder_ == null
                 ? ambientNetworking_
                 : ambientNetworkingBuilder_.build();
         to_bitField0_ |= 0x00004000;
       }
-      if (((from_bitField1_ & 0x00000040) != 0)) {
+      if (((from_bitField1_ & 0x00000080) != 0)) {
         result.etag_ = etag_;
       }
       result.bitField0_ |= to_bitField0_;
@@ -3432,6 +3553,33 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
         bitField0_ |= 0x08000000;
         onChanged();
       }
+      if (containerStatusesBuilder_ == null) {
+        if (!other.containerStatuses_.isEmpty()) {
+          if (containerStatuses_.isEmpty()) {
+            containerStatuses_ = other.containerStatuses_;
+            bitField0_ = (bitField0_ & ~0x10000000);
+          } else {
+            ensureContainerStatusesIsMutable();
+            containerStatuses_.addAll(other.containerStatuses_);
+          }
+          onChanged();
+        }
+      } else {
+        if (!other.containerStatuses_.isEmpty()) {
+          if (containerStatusesBuilder_.isEmpty()) {
+            containerStatusesBuilder_.dispose();
+            containerStatusesBuilder_ = null;
+            containerStatuses_ = other.containerStatuses_;
+            bitField0_ = (bitField0_ & ~0x10000000);
+            containerStatusesBuilder_ =
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders
+                    ? internalGetContainerStatusesFieldBuilder()
+                    : null;
+          } else {
+            containerStatusesBuilder_.addAllMessages(other.containerStatuses_);
+          }
+        }
+      }
       if (other.getSatisfiesPzs() != false) {
         setSatisfiesPzs(other.getSatisfiesPzs());
       }
@@ -3452,17 +3600,17 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
       }
       if (!other.getCreator().isEmpty()) {
         creator_ = other.creator_;
-        bitField1_ |= 0x00000004;
+        bitField1_ |= 0x00000008;
         onChanged();
       }
       if (!other.getClient().isEmpty()) {
         client_ = other.client_;
-        bitField1_ |= 0x00000008;
+        bitField1_ |= 0x00000010;
         onChanged();
       }
       if (!other.getClientVersion().isEmpty()) {
         clientVersion_ = other.clientVersion_;
-        bitField1_ |= 0x00000010;
+        bitField1_ |= 0x00000020;
         onChanged();
       }
       if (other.hasAmbientNetworking()) {
@@ -3470,7 +3618,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
       }
       if (!other.getEtag().isEmpty()) {
         etag_ = other.etag_;
-        bitField1_ |= 0x00000040;
+        bitField1_ |= 0x00000080;
         onChanged();
       }
       this.mergeUnknownFields(other.getUnknownFields());
@@ -3701,42 +3849,55 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
                 bitField0_ |= 0x00002000;
                 break;
               } // case 272
+            case 282:
+              {
+                com.google.cloud.run.v2.ContainerStatus m =
+                    input.readMessage(
+                        com.google.cloud.run.v2.ContainerStatus.parser(), extensionRegistry);
+                if (containerStatusesBuilder_ == null) {
+                  ensureContainerStatusesIsMutable();
+                  containerStatuses_.add(m);
+                } else {
+                  containerStatusesBuilder_.addMessage(m);
+                }
+                break;
+              } // case 282
             case 296:
               {
                 satisfiesPzs_ = input.readBool();
-                bitField0_ |= 0x10000000;
+                bitField0_ |= 0x20000000;
                 break;
               } // case 296
             case 304:
               {
                 sessionAffinity_ = input.readBool();
-                bitField0_ |= 0x20000000;
+                bitField0_ |= 0x40000000;
                 break;
               } // case 304
             case 314:
               {
                 input.readMessage(
                     internalGetScalingStatusFieldBuilder().getBuilder(), extensionRegistry);
-                bitField0_ |= 0x40000000;
+                bitField0_ |= 0x80000000;
                 break;
               } // case 314
             case 322:
               {
                 input.readMessage(
                     internalGetNodeSelectorFieldBuilder().getBuilder(), extensionRegistry);
-                bitField0_ |= 0x80000000;
+                bitField1_ |= 0x00000001;
                 break;
               } // case 322
             case 384:
               {
                 gpuZonalRedundancyDisabled_ = input.readBool();
-                bitField1_ |= 0x00000002;
+                bitField1_ |= 0x00000004;
                 break;
               } // case 384
             case 394:
               {
                 creator_ = input.readStringRequireUtf8();
-                bitField1_ |= 0x00000004;
+                bitField1_ |= 0x00000008;
                 break;
               } // case 394
             case 418:
@@ -3744,19 +3905,19 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
                 input.readMessage(
                     internalGetWorkloadIdentityConfigFieldBuilder().getBuilder(),
                     extensionRegistry);
-                bitField1_ |= 0x00000001;
+                bitField1_ |= 0x00000002;
                 break;
               } // case 418
             case 426:
               {
                 client_ = input.readStringRequireUtf8();
-                bitField1_ |= 0x00000008;
+                bitField1_ |= 0x00000010;
                 break;
               } // case 426
             case 434:
               {
                 clientVersion_ = input.readStringRequireUtf8();
-                bitField1_ |= 0x00000010;
+                bitField1_ |= 0x00000020;
                 break;
               } // case 434
             case 450:
@@ -3770,13 +3931,13 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
               {
                 input.readMessage(
                     internalGetAmbientNetworkingFieldBuilder().getBuilder(), extensionRegistry);
-                bitField1_ |= 0x00000020;
+                bitField1_ |= 0x00000040;
                 break;
               } // case 474
             case 794:
               {
                 etag_ = input.readStringRequireUtf8();
-                bitField1_ |= 0x00000040;
+                bitField1_ |= 0x00000080;
                 break;
               } // case 794
             default:
@@ -8757,6 +8918,432 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
       return this;
     }
 
+    private java.util.List<com.google.cloud.run.v2.ContainerStatus> containerStatuses_ =
+        java.util.Collections.emptyList();
+
+    private void ensureContainerStatusesIsMutable() {
+      if (!((bitField0_ & 0x10000000) != 0)) {
+        containerStatuses_ =
+            new java.util.ArrayList<com.google.cloud.run.v2.ContainerStatus>(containerStatuses_);
+        bitField0_ |= 0x10000000;
+      }
+    }
+
+    private com.google.protobuf.RepeatedFieldBuilder<
+            com.google.cloud.run.v2.ContainerStatus,
+            com.google.cloud.run.v2.ContainerStatus.Builder,
+            com.google.cloud.run.v2.ContainerStatusOrBuilder>
+        containerStatusesBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Status information for each of the specified containers. The
+     * status includes the resolved digest for specified images.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.run.v2.ContainerStatus container_statuses = 35 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public java.util.List<com.google.cloud.run.v2.ContainerStatus> getContainerStatusesList() {
+      if (containerStatusesBuilder_ == null) {
+        return java.util.Collections.unmodifiableList(containerStatuses_);
+      } else {
+        return containerStatusesBuilder_.getMessageList();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Status information for each of the specified containers. The
+     * status includes the resolved digest for specified images.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.run.v2.ContainerStatus container_statuses = 35 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public int getContainerStatusesCount() {
+      if (containerStatusesBuilder_ == null) {
+        return containerStatuses_.size();
+      } else {
+        return containerStatusesBuilder_.getCount();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Status information for each of the specified containers. The
+     * status includes the resolved digest for specified images.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.run.v2.ContainerStatus container_statuses = 35 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public com.google.cloud.run.v2.ContainerStatus getContainerStatuses(int index) {
+      if (containerStatusesBuilder_ == null) {
+        return containerStatuses_.get(index);
+      } else {
+        return containerStatusesBuilder_.getMessage(index);
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Status information for each of the specified containers. The
+     * status includes the resolved digest for specified images.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.run.v2.ContainerStatus container_statuses = 35 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder setContainerStatuses(int index, com.google.cloud.run.v2.ContainerStatus value) {
+      if (containerStatusesBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureContainerStatusesIsMutable();
+        containerStatuses_.set(index, value);
+        onChanged();
+      } else {
+        containerStatusesBuilder_.setMessage(index, value);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Status information for each of the specified containers. The
+     * status includes the resolved digest for specified images.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.run.v2.ContainerStatus container_statuses = 35 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder setContainerStatuses(
+        int index, com.google.cloud.run.v2.ContainerStatus.Builder builderForValue) {
+      if (containerStatusesBuilder_ == null) {
+        ensureContainerStatusesIsMutable();
+        containerStatuses_.set(index, builderForValue.build());
+        onChanged();
+      } else {
+        containerStatusesBuilder_.setMessage(index, builderForValue.build());
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Status information for each of the specified containers. The
+     * status includes the resolved digest for specified images.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.run.v2.ContainerStatus container_statuses = 35 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder addContainerStatuses(com.google.cloud.run.v2.ContainerStatus value) {
+      if (containerStatusesBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureContainerStatusesIsMutable();
+        containerStatuses_.add(value);
+        onChanged();
+      } else {
+        containerStatusesBuilder_.addMessage(value);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Status information for each of the specified containers. The
+     * status includes the resolved digest for specified images.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.run.v2.ContainerStatus container_statuses = 35 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder addContainerStatuses(int index, com.google.cloud.run.v2.ContainerStatus value) {
+      if (containerStatusesBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureContainerStatusesIsMutable();
+        containerStatuses_.add(index, value);
+        onChanged();
+      } else {
+        containerStatusesBuilder_.addMessage(index, value);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Status information for each of the specified containers. The
+     * status includes the resolved digest for specified images.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.run.v2.ContainerStatus container_statuses = 35 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder addContainerStatuses(
+        com.google.cloud.run.v2.ContainerStatus.Builder builderForValue) {
+      if (containerStatusesBuilder_ == null) {
+        ensureContainerStatusesIsMutable();
+        containerStatuses_.add(builderForValue.build());
+        onChanged();
+      } else {
+        containerStatusesBuilder_.addMessage(builderForValue.build());
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Status information for each of the specified containers. The
+     * status includes the resolved digest for specified images.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.run.v2.ContainerStatus container_statuses = 35 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder addContainerStatuses(
+        int index, com.google.cloud.run.v2.ContainerStatus.Builder builderForValue) {
+      if (containerStatusesBuilder_ == null) {
+        ensureContainerStatusesIsMutable();
+        containerStatuses_.add(index, builderForValue.build());
+        onChanged();
+      } else {
+        containerStatusesBuilder_.addMessage(index, builderForValue.build());
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Status information for each of the specified containers. The
+     * status includes the resolved digest for specified images.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.run.v2.ContainerStatus container_statuses = 35 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder addAllContainerStatuses(
+        java.lang.Iterable<? extends com.google.cloud.run.v2.ContainerStatus> values) {
+      if (containerStatusesBuilder_ == null) {
+        ensureContainerStatusesIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(values, containerStatuses_);
+        onChanged();
+      } else {
+        containerStatusesBuilder_.addAllMessages(values);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Status information for each of the specified containers. The
+     * status includes the resolved digest for specified images.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.run.v2.ContainerStatus container_statuses = 35 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder clearContainerStatuses() {
+      if (containerStatusesBuilder_ == null) {
+        containerStatuses_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x10000000);
+        onChanged();
+      } else {
+        containerStatusesBuilder_.clear();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Status information for each of the specified containers. The
+     * status includes the resolved digest for specified images.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.run.v2.ContainerStatus container_statuses = 35 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder removeContainerStatuses(int index) {
+      if (containerStatusesBuilder_ == null) {
+        ensureContainerStatusesIsMutable();
+        containerStatuses_.remove(index);
+        onChanged();
+      } else {
+        containerStatusesBuilder_.remove(index);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Status information for each of the specified containers. The
+     * status includes the resolved digest for specified images.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.run.v2.ContainerStatus container_statuses = 35 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public com.google.cloud.run.v2.ContainerStatus.Builder getContainerStatusesBuilder(int index) {
+      return internalGetContainerStatusesFieldBuilder().getBuilder(index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Status information for each of the specified containers. The
+     * status includes the resolved digest for specified images.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.run.v2.ContainerStatus container_statuses = 35 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public com.google.cloud.run.v2.ContainerStatusOrBuilder getContainerStatusesOrBuilder(
+        int index) {
+      if (containerStatusesBuilder_ == null) {
+        return containerStatuses_.get(index);
+      } else {
+        return containerStatusesBuilder_.getMessageOrBuilder(index);
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Status information for each of the specified containers. The
+     * status includes the resolved digest for specified images.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.run.v2.ContainerStatus container_statuses = 35 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public java.util.List<? extends com.google.cloud.run.v2.ContainerStatusOrBuilder>
+        getContainerStatusesOrBuilderList() {
+      if (containerStatusesBuilder_ != null) {
+        return containerStatusesBuilder_.getMessageOrBuilderList();
+      } else {
+        return java.util.Collections.unmodifiableList(containerStatuses_);
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Status information for each of the specified containers. The
+     * status includes the resolved digest for specified images.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.run.v2.ContainerStatus container_statuses = 35 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public com.google.cloud.run.v2.ContainerStatus.Builder addContainerStatusesBuilder() {
+      return internalGetContainerStatusesFieldBuilder()
+          .addBuilder(com.google.cloud.run.v2.ContainerStatus.getDefaultInstance());
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Status information for each of the specified containers. The
+     * status includes the resolved digest for specified images.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.run.v2.ContainerStatus container_statuses = 35 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public com.google.cloud.run.v2.ContainerStatus.Builder addContainerStatusesBuilder(int index) {
+      return internalGetContainerStatusesFieldBuilder()
+          .addBuilder(index, com.google.cloud.run.v2.ContainerStatus.getDefaultInstance());
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Status information for each of the specified containers. The
+     * status includes the resolved digest for specified images.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.run.v2.ContainerStatus container_statuses = 35 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public java.util.List<com.google.cloud.run.v2.ContainerStatus.Builder>
+        getContainerStatusesBuilderList() {
+      return internalGetContainerStatusesFieldBuilder().getBuilderList();
+    }
+
+    private com.google.protobuf.RepeatedFieldBuilder<
+            com.google.cloud.run.v2.ContainerStatus,
+            com.google.cloud.run.v2.ContainerStatus.Builder,
+            com.google.cloud.run.v2.ContainerStatusOrBuilder>
+        internalGetContainerStatusesFieldBuilder() {
+      if (containerStatusesBuilder_ == null) {
+        containerStatusesBuilder_ =
+            new com.google.protobuf.RepeatedFieldBuilder<
+                com.google.cloud.run.v2.ContainerStatus,
+                com.google.cloud.run.v2.ContainerStatus.Builder,
+                com.google.cloud.run.v2.ContainerStatusOrBuilder>(
+                containerStatuses_,
+                ((bitField0_ & 0x10000000) != 0),
+                getParentForChildren(),
+                isClean());
+        containerStatuses_ = null;
+      }
+      return containerStatusesBuilder_;
+    }
+
     private boolean satisfiesPzs_;
 
     /**
@@ -8790,7 +9377,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
     public Builder setSatisfiesPzs(boolean value) {
 
       satisfiesPzs_ = value;
-      bitField0_ |= 0x10000000;
+      bitField0_ |= 0x20000000;
       onChanged();
       return this;
     }
@@ -8807,7 +9394,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearSatisfiesPzs() {
-      bitField0_ = (bitField0_ & ~0x10000000);
+      bitField0_ = (bitField0_ & ~0x20000000);
       satisfiesPzs_ = false;
       onChanged();
       return this;
@@ -8846,7 +9433,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
     public Builder setSessionAffinity(boolean value) {
 
       sessionAffinity_ = value;
-      bitField0_ |= 0x20000000;
+      bitField0_ |= 0x40000000;
       onChanged();
       return this;
     }
@@ -8863,7 +9450,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearSessionAffinity() {
-      bitField0_ = (bitField0_ & ~0x20000000);
+      bitField0_ = (bitField0_ & ~0x40000000);
       sessionAffinity_ = false;
       onChanged();
       return this;
@@ -8890,7 +9477,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
      * @return Whether the scalingStatus field is set.
      */
     public boolean hasScalingStatus() {
-      return ((bitField0_ & 0x40000000) != 0);
+      return ((bitField0_ & 0x80000000) != 0);
     }
 
     /**
@@ -8936,7 +9523,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
       } else {
         scalingStatusBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x40000000;
+      bitField0_ |= 0x80000000;
       onChanged();
       return this;
     }
@@ -8959,7 +9546,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
       } else {
         scalingStatusBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x40000000;
+      bitField0_ |= 0x80000000;
       onChanged();
       return this;
     }
@@ -8977,7 +9564,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
      */
     public Builder mergeScalingStatus(com.google.cloud.run.v2.RevisionScalingStatus value) {
       if (scalingStatusBuilder_ == null) {
-        if (((bitField0_ & 0x40000000) != 0)
+        if (((bitField0_ & 0x80000000) != 0)
             && scalingStatus_ != null
             && scalingStatus_
                 != com.google.cloud.run.v2.RevisionScalingStatus.getDefaultInstance()) {
@@ -8989,7 +9576,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
         scalingStatusBuilder_.mergeFrom(value);
       }
       if (scalingStatus_ != null) {
-        bitField0_ |= 0x40000000;
+        bitField0_ |= 0x80000000;
         onChanged();
       }
       return this;
@@ -9007,7 +9594,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public Builder clearScalingStatus() {
-      bitField0_ = (bitField0_ & ~0x40000000);
+      bitField0_ = (bitField0_ & ~0x80000000);
       scalingStatus_ = null;
       if (scalingStatusBuilder_ != null) {
         scalingStatusBuilder_.dispose();
@@ -9029,7 +9616,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public com.google.cloud.run.v2.RevisionScalingStatus.Builder getScalingStatusBuilder() {
-      bitField0_ |= 0x40000000;
+      bitField0_ |= 0x80000000;
       onChanged();
       return internalGetScalingStatusFieldBuilder().getBuilder();
     }
@@ -9102,7 +9689,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
      * @return Whether the nodeSelector field is set.
      */
     public boolean hasNodeSelector() {
-      return ((bitField0_ & 0x80000000) != 0);
+      return ((bitField1_ & 0x00000001) != 0);
     }
 
     /**
@@ -9144,7 +9731,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
       } else {
         nodeSelectorBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x80000000;
+      bitField1_ |= 0x00000001;
       onChanged();
       return this;
     }
@@ -9164,7 +9751,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
       } else {
         nodeSelectorBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x80000000;
+      bitField1_ |= 0x00000001;
       onChanged();
       return this;
     }
@@ -9180,7 +9767,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
      */
     public Builder mergeNodeSelector(com.google.cloud.run.v2.NodeSelector value) {
       if (nodeSelectorBuilder_ == null) {
-        if (((bitField0_ & 0x80000000) != 0)
+        if (((bitField1_ & 0x00000001) != 0)
             && nodeSelector_ != null
             && nodeSelector_ != com.google.cloud.run.v2.NodeSelector.getDefaultInstance()) {
           getNodeSelectorBuilder().mergeFrom(value);
@@ -9191,7 +9778,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
         nodeSelectorBuilder_.mergeFrom(value);
       }
       if (nodeSelector_ != null) {
-        bitField0_ |= 0x80000000;
+        bitField1_ |= 0x00000001;
         onChanged();
       }
       return this;
@@ -9207,7 +9794,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
      * <code>.google.cloud.run.v2.NodeSelector node_selector = 40;</code>
      */
     public Builder clearNodeSelector() {
-      bitField0_ = (bitField0_ & ~0x80000000);
+      bitField1_ = (bitField1_ & ~0x00000001);
       nodeSelector_ = null;
       if (nodeSelectorBuilder_ != null) {
         nodeSelectorBuilder_.dispose();
@@ -9227,7 +9814,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
      * <code>.google.cloud.run.v2.NodeSelector node_selector = 40;</code>
      */
     public com.google.cloud.run.v2.NodeSelector.Builder getNodeSelectorBuilder() {
-      bitField0_ |= 0x80000000;
+      bitField1_ |= 0x00000001;
       onChanged();
       return internalGetNodeSelectorFieldBuilder().getBuilder();
     }
@@ -9298,7 +9885,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
      * @return Whether the workloadIdentityConfig field is set.
      */
     public boolean hasWorkloadIdentityConfig() {
-      return ((bitField1_ & 0x00000001) != 0);
+      return ((bitField1_ & 0x00000002) != 0);
     }
 
     /**
@@ -9344,7 +9931,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
       } else {
         workloadIdentityConfigBuilder_.setMessage(value);
       }
-      bitField1_ |= 0x00000001;
+      bitField1_ |= 0x00000002;
       onChanged();
       return this;
     }
@@ -9367,7 +9954,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
       } else {
         workloadIdentityConfigBuilder_.setMessage(builderForValue.build());
       }
-      bitField1_ |= 0x00000001;
+      bitField1_ |= 0x00000002;
       onChanged();
       return this;
     }
@@ -9386,7 +9973,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
     public Builder mergeWorkloadIdentityConfig(
         com.google.cloud.run.v2.WorkloadIdentityConfig value) {
       if (workloadIdentityConfigBuilder_ == null) {
-        if (((bitField1_ & 0x00000001) != 0)
+        if (((bitField1_ & 0x00000002) != 0)
             && workloadIdentityConfig_ != null
             && workloadIdentityConfig_
                 != com.google.cloud.run.v2.WorkloadIdentityConfig.getDefaultInstance()) {
@@ -9398,7 +9985,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
         workloadIdentityConfigBuilder_.mergeFrom(value);
       }
       if (workloadIdentityConfig_ != null) {
-        bitField1_ |= 0x00000001;
+        bitField1_ |= 0x00000002;
         onChanged();
       }
       return this;
@@ -9416,7 +10003,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public Builder clearWorkloadIdentityConfig() {
-      bitField1_ = (bitField1_ & ~0x00000001);
+      bitField1_ = (bitField1_ & ~0x00000002);
       workloadIdentityConfig_ = null;
       if (workloadIdentityConfigBuilder_ != null) {
         workloadIdentityConfigBuilder_.dispose();
@@ -9439,7 +10026,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
      */
     public com.google.cloud.run.v2.WorkloadIdentityConfig.Builder
         getWorkloadIdentityConfigBuilder() {
-      bitField1_ |= 0x00000001;
+      bitField1_ |= 0x00000002;
       onChanged();
       return internalGetWorkloadIdentityConfigFieldBuilder().getBuilder();
     }
@@ -9512,7 +10099,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasGpuZonalRedundancyDisabled() {
-      return ((bitField1_ & 0x00000002) != 0);
+      return ((bitField1_ & 0x00000004) != 0);
     }
 
     /**
@@ -9552,7 +10139,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
     public Builder setGpuZonalRedundancyDisabled(boolean value) {
 
       gpuZonalRedundancyDisabled_ = value;
-      bitField1_ |= 0x00000002;
+      bitField1_ |= 0x00000004;
       onChanged();
       return this;
     }
@@ -9572,7 +10159,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearGpuZonalRedundancyDisabled() {
-      bitField1_ = (bitField1_ & ~0x00000002);
+      bitField1_ = (bitField1_ & ~0x00000004);
       gpuZonalRedundancyDisabled_ = false;
       onChanged();
       return this;
@@ -9643,7 +10230,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       creator_ = value;
-      bitField1_ |= 0x00000004;
+      bitField1_ |= 0x00000008;
       onChanged();
       return this;
     }
@@ -9661,7 +10248,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearCreator() {
       creator_ = getDefaultInstance().getCreator();
-      bitField1_ = (bitField1_ & ~0x00000004);
+      bitField1_ = (bitField1_ & ~0x00000008);
       onChanged();
       return this;
     }
@@ -9684,7 +10271,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       creator_ = value;
-      bitField1_ |= 0x00000004;
+      bitField1_ |= 0x00000008;
       onChanged();
       return this;
     }
@@ -9754,7 +10341,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       client_ = value;
-      bitField1_ |= 0x00000008;
+      bitField1_ |= 0x00000010;
       onChanged();
       return this;
     }
@@ -9772,7 +10359,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearClient() {
       client_ = getDefaultInstance().getClient();
-      bitField1_ = (bitField1_ & ~0x00000008);
+      bitField1_ = (bitField1_ & ~0x00000010);
       onChanged();
       return this;
     }
@@ -9795,7 +10382,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       client_ = value;
-      bitField1_ |= 0x00000008;
+      bitField1_ |= 0x00000010;
       onChanged();
       return this;
     }
@@ -9865,7 +10452,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       clientVersion_ = value;
-      bitField1_ |= 0x00000010;
+      bitField1_ |= 0x00000020;
       onChanged();
       return this;
     }
@@ -9883,7 +10470,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearClientVersion() {
       clientVersion_ = getDefaultInstance().getClientVersion();
-      bitField1_ = (bitField1_ & ~0x00000010);
+      bitField1_ = (bitField1_ & ~0x00000020);
       onChanged();
       return this;
     }
@@ -9906,7 +10493,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       clientVersion_ = value;
-      bitField1_ |= 0x00000010;
+      bitField1_ |= 0x00000020;
       onChanged();
       return this;
     }
@@ -9932,7 +10519,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
      * @return Whether the ambientNetworking field is set.
      */
     public boolean hasAmbientNetworking() {
-      return ((bitField1_ & 0x00000020) != 0);
+      return ((bitField1_ & 0x00000040) != 0);
     }
 
     /**
@@ -9978,7 +10565,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
       } else {
         ambientNetworkingBuilder_.setMessage(value);
       }
-      bitField1_ |= 0x00000020;
+      bitField1_ |= 0x00000040;
       onChanged();
       return this;
     }
@@ -10001,7 +10588,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
       } else {
         ambientNetworkingBuilder_.setMessage(builderForValue.build());
       }
-      bitField1_ |= 0x00000020;
+      bitField1_ |= 0x00000040;
       onChanged();
       return this;
     }
@@ -10019,7 +10606,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
      */
     public Builder mergeAmbientNetworking(com.google.cloud.run.v2.AmbientNetworking value) {
       if (ambientNetworkingBuilder_ == null) {
-        if (((bitField1_ & 0x00000020) != 0)
+        if (((bitField1_ & 0x00000040) != 0)
             && ambientNetworking_ != null
             && ambientNetworking_
                 != com.google.cloud.run.v2.AmbientNetworking.getDefaultInstance()) {
@@ -10031,7 +10618,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
         ambientNetworkingBuilder_.mergeFrom(value);
       }
       if (ambientNetworking_ != null) {
-        bitField1_ |= 0x00000020;
+        bitField1_ |= 0x00000040;
         onChanged();
       }
       return this;
@@ -10049,7 +10636,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public Builder clearAmbientNetworking() {
-      bitField1_ = (bitField1_ & ~0x00000020);
+      bitField1_ = (bitField1_ & ~0x00000040);
       ambientNetworking_ = null;
       if (ambientNetworkingBuilder_ != null) {
         ambientNetworkingBuilder_.dispose();
@@ -10071,7 +10658,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public com.google.cloud.run.v2.AmbientNetworking.Builder getAmbientNetworkingBuilder() {
-      bitField1_ |= 0x00000020;
+      bitField1_ |= 0x00000040;
       onChanged();
       return internalGetAmbientNetworkingFieldBuilder().getBuilder();
     }
@@ -10193,7 +10780,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       etag_ = value;
-      bitField1_ |= 0x00000040;
+      bitField1_ |= 0x00000080;
       onChanged();
       return this;
     }
@@ -10212,7 +10799,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearEtag() {
       etag_ = getDefaultInstance().getEtag();
-      bitField1_ = (bitField1_ & ~0x00000040);
+      bitField1_ = (bitField1_ & ~0x00000080);
       onChanged();
       return this;
     }
@@ -10236,7 +10823,7 @@ public final class Revision extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       etag_ = value;
-      bitField1_ |= 0x00000040;
+      bitField1_ |= 0x00000080;
       onChanged();
       return this;
     }

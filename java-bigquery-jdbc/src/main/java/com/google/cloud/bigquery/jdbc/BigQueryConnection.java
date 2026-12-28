@@ -52,7 +52,6 @@ import com.google.cloud.bigquery.storage.v1.BigQueryReadSettings;
 import com.google.cloud.bigquery.storage.v1.BigQueryWriteClient;
 import com.google.cloud.bigquery.storage.v1.BigQueryWriteSettings;
 import com.google.cloud.http.HttpTransportOptions;
-import com.google.cloud.logging.Logging;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSortedSet;
@@ -430,6 +429,7 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
               this.reqGoogleDriveScope,
               httpTransportFactory,
               this.connectionClassName);
+      BigQueryJdbcDiagnosticTelemetry.disableIfSuppressedOrOptedOut(ds, this.credentials);
       this.defaultDataset = BigQueryJdbcUrlUtility.parseDefaultDataset(ds.getDefaultDataset());
       this.location = ds.getLocation();
       this.enableHighThroughputAPI = ds.getEnableHighThroughputAPI();
@@ -496,6 +496,8 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
               String.format("BQ-Metadata-%s", connectionId), this.metadataFetchThreadCount);
       this.metadataExecutor = createdMetadataExecutor;
       BigQueryJdbcRootLogger.trackConnectionLifecycle(this, this.connectionId);
+      BigQueryJdbcDiagnosticTelemetry.initializeOrDisable(
+          ds, this.proxyProperties, this.credentials);
       initialized = true;
     } finally {
       if (!initialized) {
@@ -505,10 +507,17 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
         if (createdMetadataExecutor != null) {
           createdMetadataExecutor.shutdownNow();
         }
-        BigQueryJdbcRootLogger.closeConnectionHandler(this.connectionId);
-        BigQueryJdbcOpenTelemetry.unregisterConnection(this.connectionId);
-        BigQueryJdbcOpenTelemetry.releaseSdk(this.openTelemetry);
-        this.openTelemetry = null;
+        try (BigQueryJdbcMdc.MdcCloseable cleanupMdc =
+            BigQueryJdbcMdc.registerInstance(this.connectionId)) {
+          try {
+            BigQueryJdbcOpenTelemetry.unregisterConnection(this.connectionId);
+          } finally {
+            BigQueryJdbcOpenTelemetry.releaseSdk(this.openTelemetry);
+            this.openTelemetry = null;
+          }
+        } finally {
+          BigQueryJdbcRootLogger.closeConnectionHandler(this.connectionId);
+        }
       }
     }
   }
@@ -1294,6 +1303,16 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
     return current;
   }
 
+  /**
+   * Returns metadata about this BigQuery connection.
+   *
+   * <p>{@link DatabaseMetaData#getURL()} returns only the sanitized {@code jdbc:bigquery:}
+   * connection endpoint with all connection properties stripped (prefixes containing {@code =},
+   * {@code ?}, or {@code @} collapse to {@code jdbc:bigquery:}). Use {@link #getCatalog()} for
+   * {@code ProjectId}, or {@link java.sql.Connection#unwrap(java.lang.Class)
+   * unwrap(BigQueryConnection.class)} to read {@link #getDefaultDataset()} and {@link
+   * #getLocation()}.
+   */
   @Override
   public DatabaseMetaData getMetaData() throws SQLException {
     checkClosed();
@@ -1488,13 +1507,19 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
         if (callerInterrupted) {
           Thread.currentThread().interrupt();
         }
-        if (this.connectionId.equals(BigQueryJdbcMdc.getConnectionId())) {
-          BigQueryJdbcMdc.clear();
+        try {
+          try {
+            BigQueryJdbcOpenTelemetry.unregisterConnection(this.connectionId);
+          } finally {
+            BigQueryJdbcOpenTelemetry.releaseSdk(this.openTelemetry);
+            this.openTelemetry = null;
+          }
+        } finally {
+          if (this.connectionId.equals(BigQueryJdbcMdc.getConnectionId())) {
+            BigQueryJdbcMdc.clear();
+          }
+          BigQueryJdbcRootLogger.closeConnectionHandler(this.connectionId);
         }
-        BigQueryJdbcRootLogger.closeConnectionHandler(this.connectionId);
-        BigQueryJdbcOpenTelemetry.unregisterConnection(this.connectionId);
-        BigQueryJdbcOpenTelemetry.releaseSdk(this.openTelemetry);
-        this.openTelemetry = null;
       }
 
       if (exceptionToThrow != null) {
@@ -1592,10 +1617,17 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
         .setProjectId(effectiveProjectId)
         .setTelemetryCredentials(this.gcpTelemetryCredentials)
         .setFallbackCredentials(this.credentials)
+        .setUniverseDomain(this.universeDomain)
         .setAuthProperties(this.authProperties)
         .setOverrideProperties(this.overrideProperties)
         .setProxyProperties(this.proxyProperties)
+        .setSslTrustStore(
+            this.sslTrustStorePath,
+            this.sslTrustStorePassword,
+            this.sslTrustStoreType,
+            this.sslTrustStoreProvider)
         .setHttpTransportFactory(this.httpTransportOptions.getHttpTransportFactory())
+        .setTransportChannelProvider(this.transportChannelProvider)
         .build();
   }
 
@@ -1622,24 +1654,16 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
             transportConfig);
     this.openTelemetry = openTelemetry;
 
-    Logging localLoggingClient = null;
+    GcpLogWriter localLogWriter = null;
     if (this.enableGcpLogExporter && !hasExternalOtel) {
-      localLoggingClient =
-          BigQueryJdbcOpenTelemetry.createLoggingClient(
-              true,
-              null,
-              this.gcpTelemetryCredentials,
-              transportConfig.projectId,
-              this.credentials,
-              this.headerProvider,
-              this.universeDomain);
+      localLogWriter = GcpLogWriter.create(this.headerProvider, transportConfig);
     }
 
     if (this.enableGcpLogExporter || hasExternalOtel) {
       BigQueryJdbcOpenTelemetry.registerConnection(
           this.connectionId,
           openTelemetry,
-          localLoggingClient,
+          localLogWriter,
           this.enableGcpLogExporter && !hasExternalOtel);
     }
 

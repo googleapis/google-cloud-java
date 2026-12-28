@@ -89,6 +89,7 @@ public class UserServiceClientTest {
             .setExternalId("externalId-1699764666")
             .setServiceAccount(true)
             .setOrdersUiLocalTimeZone("ordersUiLocalTimeZone-1734777653")
+            .addAllTeamAssociations(new ArrayList<User.TeamAssociation>())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -140,6 +141,7 @@ public class UserServiceClientTest {
             .setExternalId("externalId-1699764666")
             .setServiceAccount(true)
             .setOrdersUiLocalTimeZone("ordersUiLocalTimeZone-1734777653")
+            .addAllTeamAssociations(new ArrayList<User.TeamAssociation>())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -291,6 +293,7 @@ public class UserServiceClientTest {
             .setExternalId("externalId-1699764666")
             .setServiceAccount(true)
             .setOrdersUiLocalTimeZone("ordersUiLocalTimeZone-1734777653")
+            .addAllTeamAssociations(new ArrayList<User.TeamAssociation>())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -344,6 +347,7 @@ public class UserServiceClientTest {
             .setExternalId("externalId-1699764666")
             .setServiceAccount(true)
             .setOrdersUiLocalTimeZone("ordersUiLocalTimeZone-1734777653")
+            .addAllTeamAssociations(new ArrayList<User.TeamAssociation>())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -659,6 +663,7 @@ public class UserServiceClientTest {
             .setExternalId("externalId-1699764666")
             .setServiceAccount(true)
             .setOrdersUiLocalTimeZone("ordersUiLocalTimeZone-1734777653")
+            .addAllTeamAssociations(new ArrayList<User.TeamAssociation>())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -672,6 +677,7 @@ public class UserServiceClientTest {
             .setExternalId("externalId-1699764666")
             .setServiceAccount(true)
             .setOrdersUiLocalTimeZone("ordersUiLocalTimeZone-1734777653")
+            .addAllTeamAssociations(new ArrayList<User.TeamAssociation>())
             .build();
     FieldMask updateMask = FieldMask.newBuilder().build();
 
@@ -711,6 +717,7 @@ public class UserServiceClientTest {
               .setExternalId("externalId-1699764666")
               .setServiceAccount(true)
               .setOrdersUiLocalTimeZone("ordersUiLocalTimeZone-1734777653")
+              .addAllTeamAssociations(new ArrayList<User.TeamAssociation>())
               .build();
       FieldMask updateMask = FieldMask.newBuilder().build();
       client.updateUser(user, updateMask);

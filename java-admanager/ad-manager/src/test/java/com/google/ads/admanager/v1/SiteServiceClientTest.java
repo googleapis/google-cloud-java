@@ -87,6 +87,7 @@ public class SiteServiceClientTest {
             .setChildNetworkCode("childNetworkCode-253403521")
             .setApprovalStatusUpdateTime(Timestamp.newBuilder().build())
             .addAllDisapprovalReasons(new ArrayList<DisapprovalReason>())
+            .setDeactivationDetails(Site.DeactivationDetails.newBuilder().build())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -135,6 +136,7 @@ public class SiteServiceClientTest {
             .setChildNetworkCode("childNetworkCode-253403521")
             .setApprovalStatusUpdateTime(Timestamp.newBuilder().build())
             .addAllDisapprovalReasons(new ArrayList<DisapprovalReason>())
+            .setDeactivationDetails(Site.DeactivationDetails.newBuilder().build())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -283,6 +285,7 @@ public class SiteServiceClientTest {
             .setChildNetworkCode("childNetworkCode-253403521")
             .setApprovalStatusUpdateTime(Timestamp.newBuilder().build())
             .addAllDisapprovalReasons(new ArrayList<DisapprovalReason>())
+            .setDeactivationDetails(Site.DeactivationDetails.newBuilder().build())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -333,6 +336,7 @@ public class SiteServiceClientTest {
             .setChildNetworkCode("childNetworkCode-253403521")
             .setApprovalStatusUpdateTime(Timestamp.newBuilder().build())
             .addAllDisapprovalReasons(new ArrayList<DisapprovalReason>())
+            .setDeactivationDetails(Site.DeactivationDetails.newBuilder().build())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -471,6 +475,7 @@ public class SiteServiceClientTest {
             .setChildNetworkCode("childNetworkCode-253403521")
             .setApprovalStatusUpdateTime(Timestamp.newBuilder().build())
             .addAllDisapprovalReasons(new ArrayList<DisapprovalReason>())
+            .setDeactivationDetails(Site.DeactivationDetails.newBuilder().build())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -481,6 +486,7 @@ public class SiteServiceClientTest {
             .setChildNetworkCode("childNetworkCode-253403521")
             .setApprovalStatusUpdateTime(Timestamp.newBuilder().build())
             .addAllDisapprovalReasons(new ArrayList<DisapprovalReason>())
+            .setDeactivationDetails(Site.DeactivationDetails.newBuilder().build())
             .build();
     FieldMask updateMask = FieldMask.newBuilder().build();
 
@@ -517,6 +523,7 @@ public class SiteServiceClientTest {
               .setChildNetworkCode("childNetworkCode-253403521")
               .setApprovalStatusUpdateTime(Timestamp.newBuilder().build())
               .addAllDisapprovalReasons(new ArrayList<DisapprovalReason>())
+              .setDeactivationDetails(Site.DeactivationDetails.newBuilder().build())
               .build();
       FieldMask updateMask = FieldMask.newBuilder().build();
       client.updateSite(site, updateMask);

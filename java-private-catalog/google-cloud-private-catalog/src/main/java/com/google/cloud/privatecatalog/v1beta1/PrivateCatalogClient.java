@@ -319,7 +319,14 @@ public class PrivateCatalogClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Search [Catalog][google.cloud.privatecatalog.v1beta1.Catalog] resources that consumers have
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchCatalogs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PrivateCatalogSettings}.
+   *
+   * <p>Search [Catalog][google.cloud.privatecatalog.v1beta1.Catalog] resources that consumers have
    * access to, within the scope of the consumer cloud resource hierarchy context.
    *
    * <p>Sample code:
@@ -430,7 +437,14 @@ public class PrivateCatalogClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Search [Product][google.cloud.privatecatalog.v1beta1.Product] resources that consumers have
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchProducts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PrivateCatalogSettings}.
+   *
+   * <p>Search [Product][google.cloud.privatecatalog.v1beta1.Product] resources that consumers have
    * access to, within the scope of the consumer cloud resource hierarchy context.
    *
    * <p>Sample code:
@@ -541,7 +555,14 @@ public class PrivateCatalogClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Search [Version][google.cloud.privatecatalog.v1beta1.Version] resources that consumers have
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchVersions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PrivateCatalogSettings}.
+   *
+   * <p>Search [Version][google.cloud.privatecatalog.v1beta1.Version] resources that consumers have
    * access to, within the scope of the consumer cloud resource hierarchy context.
    *
    * <p>Sample code:
