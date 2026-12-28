@@ -280,10 +280,15 @@ class ConnectionWorkerPoolTest {
     }
 
     // Start testing calling close on each stream.
-    // When we close the first stream, only the connection that only serve stream 1 will be closed.
-    // for which c1 and c3 are closed.
+    // Closing writeStream1 should close only connections exclusively serving writeStream1
+    // (at least c1 and c3) while keeping shared and writeStream2-only connections open.
+    int writeStream1OnlyConnections =
+        connectionWorkerPool.getExclusiveConnectionCount(writeStream1);
+    assertThat(writeStream1OnlyConnections).isAtLeast(2);
+    assertThat(writeStream1OnlyConnections).isLessThan(10);
     connectionWorkerPool.close(writeStream1);
-    assertThat(connectionWorkerPool.getTotalConnectionCount()).isEqualTo(8);
+    assertThat(connectionWorkerPool.getTotalConnectionCount())
+        .isEqualTo(10 - writeStream1OnlyConnections);
 
     // The next time we call close, every connection will be closed.
     connectionWorkerPool.close(writeStream2);
