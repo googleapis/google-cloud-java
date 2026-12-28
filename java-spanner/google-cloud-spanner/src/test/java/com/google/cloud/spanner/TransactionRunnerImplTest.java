@@ -152,7 +152,7 @@ public class TransactionRunnerImplTest {
               return builder.build();
             });
     transactionRunner = new TransactionRunnerImpl(session);
-    when(rpc.commitAsync(Mockito.any(CommitRequest.class), Mockito.anyMap()))
+    when(rpc.commitAsync(Mockito.any(CommitRequest.class), Mockito.anyMap(), eq(true)))
         .thenReturn(
             ApiFutures.immediateFuture(
                 CommitResponse.newBuilder()
@@ -160,7 +160,7 @@ public class TransactionRunnerImplTest {
                     .build()));
     when(rpc.getCommitRetrySettings())
         .thenReturn(SpannerStubSettings.newBuilder().commitSettings().getRetrySettings());
-    when(rpc.rollbackAsync(Mockito.any(RollbackRequest.class), Mockito.anyMap()))
+    when(rpc.rollbackAsync(Mockito.any(RollbackRequest.class), Mockito.anyMap(), eq(true)))
         .thenReturn(ApiFutures.immediateFuture(Empty.getDefaultInstance()));
     Span oTspan = mock(Span.class);
     span = new OpenTelemetrySpan(oTspan);
@@ -256,7 +256,7 @@ public class TransactionRunnerImplTest {
                     Transaction.newBuilder()
                         .setId(ByteString.copyFromUtf8(UUID.randomUUID().toString()))
                         .build()));
-    when(rpc.commitAsync(Mockito.any(CommitRequest.class), Mockito.anyMap()))
+    when(rpc.commitAsync(Mockito.any(CommitRequest.class), Mockito.anyMap(), eq(true)))
         .thenAnswer(
             invocation ->
                 ApiFutures.immediateFuture(
@@ -533,11 +533,11 @@ public class TransactionRunnerImplTest {
                     .build())
             .setStatus(com.google.rpc.Status.newBuilder().setCode(Code.OK_VALUE).build())
             .build();
-    when(rpc.executeBatchDml(Mockito.any(ExecuteBatchDmlRequest.class), Mockito.anyMap()))
+    when(rpc.executeBatchDml(Mockito.any(ExecuteBatchDmlRequest.class), Mockito.anyMap(), eq(true)))
         .thenReturn(response1, response2);
     CommitResponse commitResponse =
         CommitResponse.newBuilder().setCommitTimestamp(Timestamp.getDefaultInstance()).build();
-    when(rpc.commitAsync(Mockito.any(CommitRequest.class), Mockito.anyMap()))
+    when(rpc.commitAsync(Mockito.any(CommitRequest.class), Mockito.anyMap(), eq(true)))
         .thenReturn(ApiFutures.immediateFuture(commitResponse));
     final Statement statement = Statement.of("UPDATE FOO SET BAR=1");
     final AtomicInteger numCalls = new AtomicInteger(0);

@@ -55,6 +55,8 @@ import com.google.spanner.v1.ResultSetStats;
 import com.google.spanner.v1.RollbackRequest;
 import com.google.spanner.v1.Transaction;
 import com.google.spanner.v1.TransactionOptions;
+import com.google.spanner.v1.TransactionOptions.IsolationLevel;
+import com.google.spanner.v1.TransactionOptions.ReadWrite.ReadLockMode;
 import com.google.spanner.v1.TransactionSelector;
 import io.grpc.Context;
 import java.util.ArrayList;
@@ -277,6 +279,16 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
     private CommitResponse commitResponse;
     private final Clock clock;
 
+    /**
+     * Whether requests in this transaction must be routed to the leader. This is resolved when the
+     * transaction attempt is created. It can only change to true, and only for the first request: a
+     * transaction that only buffers mutations, or whose first statement is also its last, gains
+     * nothing from the nearest region and is started on the leader. All later requests of the
+     * attempt, including the commit, then use the same routing. A retry creates a new {@link
+     * TransactionContextImpl} and resolves the routing again.
+     */
+    private volatile boolean routeToLeader;
+
     private final Map<SpannerRpc.Option, ?> channelHint;
 
     private TransactionContextImpl(Builder builder) {
@@ -292,6 +304,84 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
               ThreadLocalRandom.current().nextLong(Long.MAX_VALUE),
               session.getSpanner().getOptions().isGrpcGcpExtensionEnabled());
       this.previousTransactionId = builder.previousTransactionId;
+      // Local Read-Your-Writes is opt-in, and is only supported for multiplexed sessions.
+      this.routeToLeader =
+          !(session.getSpanner().getOptions().isLocalReadYourWritesEnabled()
+              && session.getIsMultiplexed()
+              && canUseLocalReadYourWrites(resolveEffectiveReadLockMode()));
+    }
+
+    /**
+     * Resolves the effective read lock mode of this transaction. The effective isolation level and
+     * read lock mode are resolved with the following precedence:
+     *
+     * <ol>
+     *   <li>The options that were passed in for this transaction.
+     *   <li>The default transaction options of {@link SpannerOptions}.
+     *   <li>The database options that were read from {@code information_schema.database_options}.
+     *   <li>The Spanner defaults: {@code SERIALIZABLE} and {@code PESSIMISTIC}, or {@code
+     *       OPTIMISTIC} for {@code REPEATABLE_READ}.
+     * </ol>
+     *
+     * <p>The database options are read in the background after the session has been created. The
+     * transaction falls back to the Spanner defaults as long as they are not yet available.
+     */
+    @VisibleForTesting
+    ReadLockMode resolveEffectiveReadLockMode() {
+      IsolationLevel isolationLevel = this.options.isolationLevel();
+      ReadLockMode readLockMode = this.options.readLockMode();
+
+      TransactionOptions defaultTransactionOptions =
+          session.getSpanner().getOptions().getDefaultTransactionOptions();
+      if (defaultTransactionOptions != null) {
+        if (isUnspecified(isolationLevel)) {
+          isolationLevel = defaultTransactionOptions.getIsolationLevel();
+        }
+        if (isUnspecified(readLockMode) && defaultTransactionOptions.hasReadWrite()) {
+          readLockMode = defaultTransactionOptions.getReadWrite().getReadLockMode();
+        }
+      }
+
+      DatabaseMetadata databaseMetadata =
+          session.getSessionReference() == null
+              ? null
+              : session.getSessionReference().getDatabaseMetadata();
+      if (databaseMetadata != null) {
+        if (isUnspecified(isolationLevel)) {
+          isolationLevel = databaseMetadata.getDefaultIsolationLevel();
+        }
+        if (isUnspecified(readLockMode)) {
+          readLockMode = databaseMetadata.getDefaultReadLockMode();
+        }
+      }
+
+      if (isUnspecified(readLockMode)) {
+        // Spanner uses optimistic locking for REPEATABLE_READ and pessimistic locking for all other
+        // isolation levels (including unknown ones) if no read lock mode has been set.
+        readLockMode =
+            isolationLevel == IsolationLevel.REPEATABLE_READ
+                ? ReadLockMode.OPTIMISTIC
+                : ReadLockMode.PESSIMISTIC;
+      }
+      return readLockMode;
+    }
+
+    private static boolean isUnspecified(@Nullable IsolationLevel isolationLevel) {
+      return isolationLevel == null || isolationLevel == IsolationLevel.ISOLATION_LEVEL_UNSPECIFIED;
+    }
+
+    private static boolean isUnspecified(@Nullable ReadLockMode readLockMode) {
+      return readLockMode == null || readLockMode == ReadLockMode.READ_LOCK_MODE_UNSPECIFIED;
+    }
+
+    /**
+     * Local Read-Your-Writes allows the requests of an optimistic read/write transaction to be sent
+     * to the nearest region instead of the leader region. Only transactions with an effective read
+     * lock mode of {@link ReadLockMode#OPTIMISTIC} can use it; unknown read lock modes are routed
+     * to the leader.
+     */
+    private static boolean canUseLocalReadYourWrites(ReadLockMode effectiveReadLockMode) {
+      return effectiveReadLockMode == ReadLockMode.OPTIMISTIC;
     }
 
     @Override
@@ -301,7 +391,22 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
 
     @Override
     protected boolean isRouteToLeader() {
-      return true;
+      return routeToLeader;
+    }
+
+    /**
+     * A statement that both begins the transaction and is marked as its last statement is the only
+     * statement of the transaction, so it is sent to the leader.
+     */
+    private void routeToLeaderIfOnlyStatement(boolean beginsTransaction, boolean last) {
+      if (beginsTransaction && last) {
+        routeToLeader = true;
+      }
+    }
+
+    @Override
+    void onBeforeStreamStart(boolean withBeginTransaction, boolean lastStatement) {
+      routeToLeaderIfOnlyStatement(withBeginTransaction, lastStatement);
     }
 
     void increaseAsyncOperations() {
@@ -476,6 +581,8 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
       synchronized (lock) {
         if (transactionIdFuture == null && transactionId == null && runningAsyncOperations == 0) {
           finishOps = SettableApiFuture.create();
+          // No statement has been executed, so this transaction only has buffered mutations.
+          routeToLeader = true;
           createTxnAsync(finishOps, randomMutation);
         } else {
           finishOps = finishedAsyncOperations;
@@ -665,7 +772,12 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
           final ApiFuture<com.google.spanner.v1.CommitResponse> commitFuture;
           final ISpan opSpan = tracer.spanBuilderWithExplicitParent(SpannerImpl.COMMIT, span);
           try (IScope ignore = tracer.withSpan(opSpan)) {
-            commitFuture = rpc.commitAsync(commitRequest, getTransactionChannelHint());
+            // The commit uses the same routing as the other requests of this attempt, so it reaches
+            // the server that owns the transaction without a hop through the leader region. A
+            // commit that is not part of a transaction has no such server and goes to the leader.
+            boolean routeToLeader = commitRequest.hasSingleUseTransaction() || isRouteToLeader();
+            commitFuture =
+                rpc.commitAsync(commitRequest, getTransactionChannelHint(), routeToLeader);
           }
           session.markUsed(clock.instant());
           commitFuture.addListener(
@@ -811,7 +923,8 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
                     .setSession(session.getName())
                     .setTransactionId(transactionId)
                     .build(),
-                getTransactionChannelHint());
+                getTransactionChannelHint(),
+                isRouteToLeader());
         session.markUsed(clock.instant());
         return apiFuture;
       } else if (transactionIdFuture != null) {
@@ -831,7 +944,8 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
                             .setSession(session.getName())
                             .setTransactionId(transactionId)
                             .build(),
-                        getTransactionChannelHint()),
+                        getTransactionChannelHint(),
+                        isRouteToLeader()),
             MoreExecutors.directExecutor());
       } else {
         return ApiFutures.immediateFuture(Empty.getDefaultInstance());
@@ -1281,6 +1395,8 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
       }
       builder.setSeqno(getSeqNo());
       try {
+        routeToLeaderIfOnlyStatement(
+            builder.getTransaction().hasBegin(), builder.getLastStatement());
         com.google.spanner.v1.ResultSet resultSet =
             rpc.executeQuery(builder.build(), getTransactionChannelHint(), isRouteToLeader());
         session.markUsed(clock.instant());
@@ -1531,6 +1647,7 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
       final boolean lastStatement = builder.getLastStatement();
       builder.setTransaction(selector);
       builder.setSeqno(getSeqNo());
+      routeToLeaderIfOnlyStatement(withBeginTransaction, lastStatement);
       ApiFuture<ResultSet> resultSet =
           rpc.executeQueryAsync(builder.build(), getTransactionChannelHint(), isRouteToLeader());
       session.markUsed(clock.instant());
@@ -1602,8 +1719,10 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
         }
         builder.setSeqno(getSeqNo());
         try {
+          routeToLeaderIfOnlyStatement(
+              builder.getTransaction().hasBegin(), builder.getLastStatements());
           com.google.spanner.v1.ExecuteBatchDmlResponse response =
-              rpc.executeBatchDml(builder.build(), getTransactionChannelHint());
+              rpc.executeBatchDml(builder.build(), getTransactionChannelHint(), isRouteToLeader());
           session.markUsed(clock.instant());
           if (response.hasPrecommitToken()) {
             onPrecommitToken(response.getPrecommitToken());
@@ -1677,8 +1796,9 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
       final boolean lastStatements = builder.getLastStatements();
       builder.setTransaction(selector);
       builder.setSeqno(getSeqNo());
+      routeToLeaderIfOnlyStatement(withBeginTransaction, lastStatements);
       ApiFuture<ExecuteBatchDmlResponse> response =
-          rpc.executeBatchDmlAsync(builder.build(), getTransactionChannelHint());
+          rpc.executeBatchDmlAsync(builder.build(), getTransactionChannelHint(), isRouteToLeader());
       session.markUsed(clock.instant());
       ApiFuture<long[]> updateCounts =
           ApiFutures.transform(

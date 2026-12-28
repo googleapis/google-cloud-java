@@ -2883,4 +2883,73 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
     }
     assertEquals(expectedQueries, countDatabaseMetadataQueries());
   }
+
+  private Spanner createLocalReadYourWritesSpanner() {
+    return SpannerOptions.newBuilder()
+        .setProjectId("test-project")
+        .setChannelProvider(channelProvider)
+        .setCredentials(NoCredentials.getInstance())
+        .setSessionPoolOption(SessionPoolOptions.newBuilder().setFailOnSessionLeak().build())
+        .enableLocalReadYourWrites()
+        .build()
+        .getService();
+  }
+
+  @Test
+  public void testReadWriteTransaction_databaseDefaultOptimistic_doesNotRouteToLeader() {
+    setDatabaseDefaultReadLockModeOptimistic();
+    try (Spanner testSpanner = createLocalReadYourWritesSpanner()) {
+      DatabaseClientImpl client = getClient(testSpanner);
+      waitForDatabaseMetadata(client);
+      assertRouteToLeader(testSpanner, client, Options.fromTransactionOptions(), false);
+      // Transaction options take precedence over the database defaults.
+      assertRouteToLeader(
+          testSpanner,
+          client,
+          Options.fromTransactionOptions(Options.readLockMode(ReadLockMode.PESSIMISTIC)),
+          true);
+    }
+  }
+
+  @Test
+  public void testReadWriteTransaction_metadataNotYetAvailable_routesToLeader() {
+    setDatabaseDefaultReadLockModeOptimistic();
+    // Hold the metadata query on the mock server, so the transaction starts before the metadata
+    // is available. The first request is CreateSession for the multiplexed session. The mock
+    // server freezes when it receives the next request, which is the metadata query.
+    mockSpanner.setIncludeDetermineDialectStatementInRequests(true);
+    mockSpanner.freezeAfter(1);
+    try (Spanner testSpanner = createLocalReadYourWritesSpanner()) {
+      DatabaseClientImpl client = getClient(testSpanner);
+      SessionReference sessionReference =
+          client.multiplexedSessionDatabaseClient.getCurrentSessionReference();
+      assertNull(sessionReference.getDatabaseMetadata());
+      assertRouteToLeader(testSpanner, client, Options.fromTransactionOptions(), true);
+
+      // New transactions use the database defaults once the metadata query has returned.
+      mockSpanner.unfreeze();
+      waitForDatabaseMetadata(client);
+      assertRouteToLeader(testSpanner, client, Options.fromTransactionOptions(), false);
+    }
+  }
+
+  private static void assertRouteToLeader(
+      Spanner testSpanner,
+      DatabaseClientImpl client,
+      Options options,
+      boolean expectedRouteToLeader) {
+    SessionReference sessionReference =
+        client.multiplexedSessionDatabaseClient.getCurrentSessionReference();
+    SpannerImpl spanner = (SpannerImpl) testSpanner;
+    SessionImpl session = new SessionImpl(spanner, sessionReference);
+    TransactionRunnerImpl.TransactionContextImpl context =
+        TransactionRunnerImpl.TransactionContextImpl.newBuilder()
+            .setSession(session)
+            .setOptions(options)
+            .setRpc(spanner.getRpc())
+            .setTracer(session.getTracer())
+            .setSpan(session.getTracer().getCurrentSpan())
+            .build();
+    assertEquals(expectedRouteToLeader, context.isRouteToLeader());
+  }
 }

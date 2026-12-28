@@ -365,6 +365,7 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
   private final String configuredHost;
   private final String emulatorHost;
   private final boolean leaderAwareRoutingEnabled;
+  private final boolean localReadYourWritesEnabled;
   private final boolean enableDirectAccess;
   private final boolean enableGcpFallback;
   private final boolean enableGcpFallbackRecovery;
@@ -1169,6 +1170,7 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     configuredHost = clearConfiguredHost ? null : builder.host;
     emulatorHost = builder.emulatorHost;
     leaderAwareRoutingEnabled = builder.leaderAwareRoutingEnabled;
+    localReadYourWritesEnabled = builder.localReadYourWritesEnabled;
     enableDirectAccess = builder.enableDirectAccess;
     enableGcpFallback = builder.enableGcpFallback;
     enableGcpFallbackRecovery = builder.enableGcpFallbackRecovery;
@@ -1780,6 +1782,7 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     private String compressorName;
     private String emulatorHost = System.getenv("SPANNER_EMULATOR_HOST");
     private boolean leaderAwareRoutingEnabled = true;
+    private boolean localReadYourWritesEnabled = false;
     private boolean enableDirectAccess = SpannerOptions.environment.isEnableDirectAccess();
     private boolean enableGcpFallback = SpannerOptions.environment.isEnableGcpFallback();
     private boolean enableGcpFallbackRecovery =
@@ -1927,6 +1930,7 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
       this.enableBuiltInMetrics = options.rawEnableBuiltInMetrics;
       this.metricsProvider = options.metricsProvider;
       this.enableLocationApi = options.enableLocationApi;
+      this.localReadYourWritesEnabled = options.localReadYourWritesEnabled;
       this.enableEndToEndTracing = options.enableEndToEndTracing;
       this.enableBuiltInTracing = options.enableBuiltInTracing;
       this.builtInTracingSamplingRate = options.builtInTracingSamplingRate;
@@ -2745,6 +2749,32 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
       return this;
     }
 
+    /**
+     * Enable Local Read-Your-Writes. With this option, the requests of an optimistic read/write
+     * transaction on a multiplexed session are not routed to the leader region, so they can be
+     * served by the nearest region. A transaction is optimistic if its read lock mode is {@code
+     * OPTIMISTIC}, or if its isolation level is {@code REPEATABLE_READ} and no read lock mode has
+     * been set. Both can be set for the transaction, as a default of the client, or as a default of
+     * the database. All other transactions are not affected.
+     *
+     * <p>Two kinds of optimistic transactions are still routed to the leader region, as they gain
+     * nothing from the nearest region: transactions that only buffer mutations, and transactions
+     * whose first statement is marked as the last statement.
+     *
+     * <p>This option only changes where requests are sent. It reduces latency only if Local
+     * Read-Your-Writes is available for the instance. This option is disabled by default.
+     */
+    public Builder enableLocalReadYourWrites() {
+      this.localReadYourWritesEnabled = true;
+      return this;
+    }
+
+    /** Disable Local Read-Your-Writes. See {@link #enableLocalReadYourWrites()}. */
+    public Builder disableLocalReadYourWrites() {
+      this.localReadYourWritesEnabled = false;
+      return this;
+    }
+
     @BetaApi
     public Builder setEnableDirectAccess(boolean enableDirectAccess) {
       this.enableDirectAccess = enableDirectAccess;
@@ -3371,6 +3401,14 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
 
   public boolean isLeaderAwareRoutingEnabled() {
     return leaderAwareRoutingEnabled;
+  }
+
+  /**
+   * Returns whether Local Read-Your-Writes is enabled. See {@link
+   * Builder#enableLocalReadYourWrites()}.
+   */
+  public boolean isLocalReadYourWritesEnabled() {
+    return localReadYourWritesEnabled;
   }
 
   public DirectedReadOptions getDirectedReadOptions() {

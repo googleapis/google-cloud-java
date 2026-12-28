@@ -323,7 +323,7 @@ public class TransactionManagerImplTest {
                     Transaction.newBuilder()
                         .setId(ByteString.copyFromUtf8(UUID.randomUUID().toString()))
                         .build()));
-    when(rpc.commitAsync(Mockito.any(CommitRequest.class), Mockito.anyMap()))
+    when(rpc.commitAsync(Mockito.any(CommitRequest.class), Mockito.anyMap(), eq(true)))
         .thenAnswer(
             invocation ->
                 ApiFutures.immediateFuture(
@@ -427,7 +427,7 @@ public class TransactionManagerImplTest {
               }
               return builder.build();
             });
-    when(rpc.commitAsync(Mockito.any(CommitRequest.class), Mockito.anyMap()))
+    when(rpc.commitAsync(Mockito.any(CommitRequest.class), Mockito.anyMap(), eq(true)))
         .thenAnswer(
             invocation ->
                 ApiFutures.immediateFuture(
