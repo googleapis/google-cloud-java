@@ -2148,6 +2148,82 @@ public class ITDatabaseMetadataTest extends ITBase {
     }
   }
 
+  @Test
+  void testGetColumns_parameterizedTypes() throws SQLException {
+    String tableName = "metadata_param_types_" + randomNumber;
+    try (Connection connection = DriverManager.getConnection(ITBase.connectionUrl);
+        Statement statement = connection.createStatement()) {
+      statement.execute(
+          String.format(
+              "CREATE OR REPLACE TABLE `%s.%s.%s` ("
+                  + "bounded STRING(50), "
+                  + "`unbounded` STRING, "
+                  + "huge_str STRING(5000000000), "
+                  + "bounded_bytes BYTES(50), "
+                  + "unbounded_bytes BYTES, "
+                  + "bounded_num NUMERIC(10, 2), "
+                  + "bounded_num_p NUMERIC(10), "
+                  + "unbounded_num NUMERIC, "
+                  + "bounded_bignum BIGNUMERIC(40, 10), "
+                  + "bounded_bignum_p BIGNUMERIC(30), "
+                  + "arr_bounded ARRAY<STRING(50)>"
+                  + ")",
+              PROJECT_ID, DATASET, tableName));
+      try {
+        DatabaseMetaData metaData = connection.getMetaData();
+        String escape = metaData.getSearchStringEscape();
+        try (ResultSet rs =
+            metaData.getColumns(
+                PROJECT_ID,
+                escapeUnderscore(DATASET, escape),
+                escapeUnderscore(tableName, escape),
+                null)) {
+          assertColumnMetadata(rs, "bounded", 50, null);
+          assertColumnMetadata(rs, "unbounded", null, null);
+          assertColumnMetadata(rs, "huge_str", Integer.MAX_VALUE, null);
+          assertColumnMetadata(rs, "bounded_bytes", 50, null);
+          assertColumnMetadata(rs, "unbounded_bytes", null, null);
+          assertColumnMetadata(rs, "bounded_num", 10, 2);
+          assertColumnMetadata(rs, "bounded_num_p", 10, 0);
+          assertColumnMetadata(rs, "unbounded_num", 38, 9);
+          assertColumnMetadata(rs, "bounded_bignum", 40, 10);
+          assertColumnMetadata(rs, "bounded_bignum_p", 30, 0);
+          assertColumnMetadata(rs, "arr_bounded", null, null);
+          assertFalse(rs.next());
+        }
+      } finally {
+        statement.execute(
+            String.format("DROP TABLE IF EXISTS `%s.%s.%s`", PROJECT_ID, DATASET, tableName));
+      }
+    }
+  }
+
+  private static void assertColumnMetadata(
+      ResultSet rs, String expectedName, Integer expectedSize, Integer expectedDigits)
+      throws SQLException {
+    assertTrue(rs.next(), "Expected column row for " + expectedName);
+    assertEquals(expectedName, rs.getString("COLUMN_NAME"));
+    assertNullableIntColumn(rs, "COLUMN_SIZE", expectedName, expectedSize);
+    assertNullableIntColumn(rs, "DECIMAL_DIGITS", expectedName, expectedDigits);
+  }
+
+  private static void assertNullableIntColumn(
+      ResultSet rs, String columnLabel, String targetColumnName, Integer expected)
+      throws SQLException {
+    int actual = rs.getInt(columnLabel);
+    if (expected == null) {
+      assertEquals(0, actual, "Expected 0 for NULL " + columnLabel + " on " + targetColumnName);
+      assertTrue(
+          rs.wasNull(),
+          "Expected wasNull() == true for " + columnLabel + " on " + targetColumnName);
+    } else {
+      assertEquals(expected, actual, "Unexpected " + columnLabel + " on " + targetColumnName);
+      assertFalse(
+          rs.wasNull(),
+          "Expected wasNull() == false for " + columnLabel + " on " + targetColumnName);
+    }
+  }
+
   private static String escapeUnderscore(String value, String escape) {
     return value.replace("_", escape + "_");
   }

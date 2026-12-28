@@ -350,19 +350,118 @@ public class BigQueryDatabaseMetaDataTest {
     assertEquals("STRUCT", infoStruct.typeName);
   }
 
-  @Test
-  public void testMapBigQueryTypeToJdbc_ArrayType() {
-    Field fieldArray =
-        Field.newBuilder("test_array", StandardSQLTypeName.STRING)
-            .setMode(Field.Mode.REPEATED)
-            .build();
-
+  @ParameterizedTest
+  @MethodSource("repeatedArrayFieldProvider")
+  void testMapBigQueryTypeToJdbc_ArrayType(Field fieldArray) {
     ColumnTypeInfo infoArray = dbMetadata.mapBigQueryTypeToJdbc(fieldArray);
     assertEquals(Types.ARRAY, infoArray.jdbcType);
     assertEquals("ARRAY", infoArray.typeName);
     assertNull(infoArray.columnSize);
     assertNull(infoArray.decimalDigits);
     assertNull(infoArray.numPrecRadix);
+  }
+
+  private static Stream<Field> repeatedArrayFieldProvider() {
+    return Stream.of(
+        Field.newBuilder("test_array", StandardSQLTypeName.STRING)
+            .setMode(Field.Mode.REPEATED)
+            .build(),
+        Field.newBuilder("test_array_bounded_str", StandardSQLTypeName.STRING)
+            .setMode(Field.Mode.REPEATED)
+            .setMaxLength(50L)
+            .build(),
+        Field.newBuilder("test_array_bounded_num", StandardSQLTypeName.NUMERIC)
+            .setMode(Field.Mode.REPEATED)
+            .setPrecision(10L)
+            .setScale(2L)
+            .build());
+  }
+
+  @ParameterizedTest
+  @MethodSource("parameterizedFieldTypeProvider")
+  void testMapBigQueryTypeToJdbc_parameterizedTypes(
+      Field field,
+      int expectedJdbcType,
+      String expectedTypeName,
+      Integer expectedColumnSize,
+      Integer expectedDecimalDigits,
+      Integer expectedRadix) {
+    ColumnTypeInfo info = dbMetadata.mapBigQueryTypeToJdbc(field);
+    assertEquals(expectedJdbcType, info.jdbcType);
+    assertEquals(expectedTypeName, info.typeName);
+    assertEquals(expectedColumnSize, info.columnSize);
+    assertEquals(expectedDecimalDigits, info.decimalDigits);
+    assertEquals(expectedRadix, info.numPrecRadix);
+  }
+
+  private static Stream<Arguments> parameterizedFieldTypeProvider() {
+    return Stream.of(
+        Arguments.of(
+            Field.newBuilder("str_50", StandardSQLTypeName.STRING).setMaxLength(50L).build(),
+            Types.NVARCHAR,
+            "STRING",
+            50,
+            null,
+            null),
+        Arguments.of(
+            Field.newBuilder("str_max", StandardSQLTypeName.STRING)
+                .setMaxLength(Long.MAX_VALUE)
+                .build(),
+            Types.NVARCHAR,
+            "STRING",
+            Integer.MAX_VALUE,
+            null,
+            null),
+        Arguments.of(
+            Field.newBuilder("bytes_50", StandardSQLTypeName.BYTES).setMaxLength(50L).build(),
+            Types.VARBINARY,
+            "BYTES",
+            50,
+            null,
+            null),
+        Arguments.of(
+            Field.newBuilder("bytes_huge", StandardSQLTypeName.BYTES)
+                .setMaxLength(5_000_000_000L)
+                .build(),
+            Types.VARBINARY,
+            "BYTES",
+            Integer.MAX_VALUE,
+            null,
+            null),
+        Arguments.of(
+            Field.newBuilder("num_10_2", StandardSQLTypeName.NUMERIC)
+                .setPrecision(10L)
+                .setScale(2L)
+                .build(),
+            Types.NUMERIC,
+            "NUMERIC",
+            10,
+            2,
+            10),
+        Arguments.of(
+            Field.newBuilder("num_10", StandardSQLTypeName.NUMERIC).setPrecision(10L).build(),
+            Types.NUMERIC,
+            "NUMERIC",
+            10,
+            0,
+            10),
+        Arguments.of(
+            Field.newBuilder("bignum_40_10", StandardSQLTypeName.BIGNUMERIC)
+                .setPrecision(40L)
+                .setScale(10L)
+                .build(),
+            Types.NUMERIC,
+            "BIGNUMERIC",
+            40,
+            10,
+            10),
+        Arguments.of(
+            Field.newBuilder("bignum_30", StandardSQLTypeName.BIGNUMERIC).setPrecision(30L).build(),
+            Types.NUMERIC,
+            "BIGNUMERIC",
+            30,
+            0,
+            10));
   }
 
   @Test
@@ -4532,6 +4631,47 @@ public class BigQueryDatabaseMetaDataTest {
     }
     try (ResultSet rs = dbMetadata.getSchemas("test-project", "DS_%")) {
       assertThat(readColumnValues(rs, "TABLE_SCHEM")).isEmpty();
+    }
+  }
+
+  @Test
+  void testGetColumns_parameterizedColumnSizes() throws SQLException {
+    mockBigQueryTableWithColumns(
+        "test-project",
+        "ds",
+        "metadataexample",
+        Field.newBuilder("bounded", StandardSQLTypeName.STRING).setMaxLength(50L).build(),
+        Field.of("unbounded", StandardSQLTypeName.STRING),
+        Field.newBuilder("huge", StandardSQLTypeName.STRING).setMaxLength(Long.MAX_VALUE).build(),
+        Field.newBuilder("num_p", StandardSQLTypeName.NUMERIC).setPrecision(10L).build());
+
+    try (ResultSet rs = dbMetadata.getColumns("test-project", "ds", "metadataexample", null)) {
+      assertColumnMetadata(rs, "bounded", 50, null);
+      assertColumnMetadata(rs, "unbounded", null, null);
+      assertColumnMetadata(rs, "huge", Integer.MAX_VALUE, null);
+      assertColumnMetadata(rs, "num_p", 10, 0);
+      assertFalse(rs.next());
+    }
+  }
+
+  private static void assertColumnMetadata(
+      ResultSet rs, String expectedName, Integer expectedSize, Integer expectedDigits)
+      throws SQLException {
+    assertTrue(rs.next(), "Expected column row for " + expectedName);
+    assertEquals(expectedName, rs.getString("COLUMN_NAME"));
+    assertNullableIntColumn(rs, "COLUMN_SIZE", expectedSize);
+    assertNullableIntColumn(rs, "DECIMAL_DIGITS", expectedDigits);
+  }
+
+  private static void assertNullableIntColumn(ResultSet rs, String columnLabel, Integer expected)
+      throws SQLException {
+    int actual = rs.getInt(columnLabel);
+    if (expected == null) {
+      assertEquals(0, actual);
+      assertTrue(rs.wasNull());
+    } else {
+      assertEquals(expected, actual);
+      assertFalse(rs.wasNull());
     }
   }
 

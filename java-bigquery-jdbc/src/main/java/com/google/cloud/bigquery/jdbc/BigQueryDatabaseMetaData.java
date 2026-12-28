@@ -50,6 +50,7 @@ import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.jdbc.BigQueryTypeRegistry.ColumnTypeInfo;
 import com.google.cloud.bigquery.jdbc.utils.BigQueryJdbcVersionUtility;
 import com.google.common.base.Splitter;
+import com.google.common.primitives.Ints;
 import io.opentelemetry.context.Context;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -2190,7 +2191,29 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
     if (field.getType() != null && field.getType().getStandardType() != null) {
       bqType = field.getType().getStandardType();
     }
-    return getColumnTypeInfoForSqlType(bqType);
+    ColumnTypeInfo base = getColumnTypeInfoForSqlType(bqType);
+    Long maxLength = field.getMaxLength();
+    if (maxLength != null) {
+      return new ColumnTypeInfo(
+          base.jdbcType,
+          base.typeName,
+          Ints.saturatedCast(maxLength),
+          base.decimalDigits,
+          base.numPrecRadix);
+    }
+    Long precision = field.getPrecision();
+    if (precision != null) {
+      // GoogleSQL treats NUMERIC(P) / BIGNUMERIC(P) without a scale as scale 0, not the
+      // unparameterized default.
+      int decimalDigits = (field.getScale() == null) ? 0 : Ints.saturatedCast(field.getScale());
+      return new ColumnTypeInfo(
+          base.jdbcType,
+          base.typeName,
+          Ints.saturatedCast(precision),
+          decimalDigits,
+          base.numPrecRadix);
+    }
+    return base;
   }
 
   private Comparator<FieldValueList> defineGetColumnsComparator(FieldList resultSchemaFields) {
