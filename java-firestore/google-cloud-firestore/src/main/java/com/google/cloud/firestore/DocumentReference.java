@@ -612,6 +612,8 @@ public class DocumentReference {
     try (Scope ignored = span.makeCurrent()) {
       ListCollectionIdsRequest.Builder request = ListCollectionIdsRequest.newBuilder();
       request.setParent(path.toString());
+      RequestOptionsHelper.setRequestOptions(
+          rpcContext.getFirestore().getOptions(), request::setRequestOptions);
       final ListCollectionIdsPagedResponse response;
       response =
           ApiExceptions.callAndTranslateApiException(

@@ -23,10 +23,14 @@ import static org.junit.Assert.fail;
 import static org.mockito.Mockito.doReturn;
 
 import com.google.api.core.ApiFuture;
+import com.google.api.core.ApiFutures;
 import com.google.api.gax.rpc.UnaryCallable;
 import com.google.cloud.firestore.spi.v1.FirestoreRpc;
+import com.google.cloud.firestore.v1.FirestoreClient.ListDocumentsPagedResponse;
 import com.google.firestore.v1.CommitRequest;
 import com.google.firestore.v1.CommitResponse;
+import com.google.firestore.v1.ListDocumentsRequest;
+import java.util.Collections;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -107,5 +111,29 @@ public class CollectionReferenceTest {
     assertEquals(20, documentReference.getId().length());
 
     assertTrue(matchesIgnoresName(argCaptor.getValue()));
+  }
+
+  @Test
+  public void listDocumentsSendsClientLevelRequestTags() {
+    doReturn(
+            firestoreMock.getOptions().toBuilder()
+                .setRequestTags(Collections.singletonList("client-tag"))
+                .build())
+        .when(firestoreMock)
+        .getOptions();
+    ArgumentCaptor<ListDocumentsRequest> requestCapture =
+        ArgumentCaptor.forClass(ListDocumentsRequest.class);
+    doReturn(ApiFutures.immediateFuture(Mockito.mock(ListDocumentsPagedResponse.class)))
+        .when(firestoreMock)
+        .sendRequest(
+            requestCapture.capture(),
+            ArgumentMatchers
+                .<UnaryCallable<ListDocumentsRequest, ListDocumentsPagedResponse>>any());
+
+    collectionReference.listDocuments();
+
+    assertEquals(
+        Collections.singletonList("client-tag"),
+        requestCapture.getValue().getRequestOptions().getRequestTagsList());
   }
 }

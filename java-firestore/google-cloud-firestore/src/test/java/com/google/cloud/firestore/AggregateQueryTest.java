@@ -19,6 +19,7 @@ package com.google.cloud.firestore;
 import static com.google.cloud.firestore.AggregateField.average;
 import static com.google.cloud.firestore.AggregateField.count;
 import static com.google.cloud.firestore.AggregateField.sum;
+import static com.google.cloud.firestore.LocalFirestoreHelper.countQueryResponse;
 import static com.google.common.truth.Truth.assertThat;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
@@ -193,5 +194,47 @@ public class AggregateQueryTest {
     assertThat(query.getOrderByCount()).isEqualTo(2);
     assertThat(query.getOrderBy(0).getField().getFieldPath()).isEqualTo("a");
     assertThat(query.getOrderBy(1).getField().getFieldPath()).isEqualTo("__name__");
+  }
+
+  @Test
+  public void getSendsClientLevelRequestTags() throws Exception {
+    doReturn(
+            firestoreMock.getOptions().toBuilder()
+                .setRequestTags(singletonList("client-tag"))
+                .build())
+        .when(firestoreMock)
+        .getOptions();
+    doAnswer(countQueryResponse())
+        .when(firestoreMock)
+        .streamRequest(runQuery.capture(), any(), any());
+
+    mockQuery.count().get().get();
+
+    assertThat(runQuery.getValue().getRequestOptions().getRequestTagsList())
+        .containsExactly("client-tag");
+  }
+
+  @Test
+  public void getWithoutTagsDoesNotSetRequestOptions() throws Exception {
+    doAnswer(countQueryResponse())
+        .when(firestoreMock)
+        .streamRequest(runQuery.capture(), any(), any());
+
+    mockQuery.count().get().get();
+
+    assertThat(runQuery.getValue().hasRequestOptions()).isFalse();
+  }
+
+  @Test
+  public void toProtoDoesNotIncludeClientLevelRequestTags() {
+    FirestoreImpl firestore =
+        new FirestoreImpl(
+            FirestoreOptions.newBuilder()
+                .setProjectId("test-project")
+                .setRequestTags(asList("client-tag"))
+                .build(),
+            mock(FirestoreRpc.class));
+
+    assertThat(firestore.collection("coll").count().toProto().hasRequestOptions()).isFalse();
   }
 }

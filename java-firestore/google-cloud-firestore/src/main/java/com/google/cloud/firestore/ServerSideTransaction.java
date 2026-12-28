@@ -89,6 +89,9 @@ final class ServerSideTransaction extends Transaction {
       beginTransaction.getOptionsBuilder().setReadOnly(readOnlyBuilder);
     }
 
+    RequestOptionsHelper.setRequestOptions(
+        firestore.getOptions(), beginTransaction::setRequestOptions);
+
     ApiFuture<BeginTransactionResponse> transactionBeginFuture =
         firestore.sendRequest(
             beginTransaction.build(), firestore.getClient().beginTransactionCallable());
@@ -114,14 +117,14 @@ final class ServerSideTransaction extends Transaction {
             .startSpan(
                 TelemetryConstants.METHOD_NAME_TRANSACTION_ROLLBACK, transactionTraceContext);
     try (TraceUtil.Scope ignored = span.makeCurrent()) {
-      RollbackRequest req =
+      RollbackRequest.Builder req =
           RollbackRequest.newBuilder()
               .setTransaction(transactionId)
-              .setDatabase(firestore.getDatabaseName())
-              .build();
+              .setDatabase(firestore.getDatabaseName());
+      RequestOptionsHelper.setRequestOptions(firestore.getOptions(), req::setRequestOptions);
 
       ApiFuture<Empty> rollbackFuture =
-          firestore.sendRequest(req, firestore.getClient().rollbackCallable());
+          firestore.sendRequest(req.build(), firestore.getClient().rollbackCallable());
 
       ApiFuture<Void> transform =
           ApiFutures.transform(rollbackFuture, resp -> null, MoreExecutors.directExecutor());

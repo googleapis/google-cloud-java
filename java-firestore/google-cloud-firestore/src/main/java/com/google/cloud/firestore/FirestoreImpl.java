@@ -353,6 +353,8 @@ class FirestoreImpl implements Firestore, FirestoreRpcContext<FirestoreImpl> {
       request.addDocuments(docRef.getName());
     }
 
+    RequestOptionsHelper.setRequestOptions(getOptions(), request::setRequestOptions);
+
     streamRequest(request.build(), responseObserver, firestoreClient.batchGetDocumentsCallable());
   }
 

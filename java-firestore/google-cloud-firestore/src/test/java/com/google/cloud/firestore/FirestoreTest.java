@@ -27,6 +27,7 @@ import static com.google.cloud.firestore.LocalFirestoreHelper.getAllResponseWith
 import static com.google.cloud.firestore.LocalFirestoreHelper.transform;
 import static com.google.cloud.firestore.LocalFirestoreHelper.update;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.fail;
 import static org.mockito.Mockito.doAnswer;
@@ -221,5 +222,64 @@ public class FirestoreTest {
             transform("array", arrayRemove(SINGLE_FIELD_VALUE)));
     CommitRequest actualRequest = commitCapture.getValue();
     assertEquals(expectedRequest, actualRequest);
+  }
+
+  @Test
+  public void getAllSendsClientLevelRequestTags() throws Exception {
+    doReturn(
+            firestoreMock.getOptions().toBuilder()
+                .setRequestTags(Collections.singletonList("client-tag"))
+                .build())
+        .when(firestoreMock)
+        .getOptions();
+    doAnswer(getAllResponseWithoutOnComplete(SINGLE_FIELD_PROTO))
+        .when(firestoreMock)
+        .streamRequest(
+            getAllCapture.capture(),
+            streamObserverCapture.capture(),
+            ArgumentMatchers.<ServerStreamingCallable>any());
+
+    firestoreMock.getAll(firestoreMock.document("coll/doc")).get();
+
+    assertEquals(
+        Collections.singletonList("client-tag"),
+        getAllCapture.getValue().getRequestOptions().getRequestTagsList());
+  }
+
+  @Test
+  public void getAllWithoutTagsDoesNotSetRequestOptions() throws Exception {
+    doAnswer(getAllResponseWithoutOnComplete(SINGLE_FIELD_PROTO))
+        .when(firestoreMock)
+        .streamRequest(
+            getAllCapture.capture(),
+            streamObserverCapture.capture(),
+            ArgumentMatchers.<ServerStreamingCallable>any());
+
+    firestoreMock.getAll(firestoreMock.document("coll/doc")).get();
+
+    assertFalse(getAllCapture.getValue().hasRequestOptions());
+  }
+
+  @Test
+  public void batchCommitSendsClientLevelRequestTags() throws Exception {
+    doReturn(
+            firestoreMock.getOptions().toBuilder()
+                .setRequestTags(Collections.singletonList("client-tag"))
+                .build())
+        .when(firestoreMock)
+        .getOptions();
+    doReturn(commitResponse(1, 0))
+        .when(firestoreMock)
+        .sendRequest(
+            commitCapture.capture(),
+            ArgumentMatchers.<UnaryCallable<CommitRequest, CommitResponse>>any());
+
+    WriteBatch batch = firestoreMock.batch();
+    batch.set(firestoreMock.document("coll/doc"), SINGLE_FIELD_OBJECT);
+    batch.commit().get();
+
+    assertEquals(
+        Collections.singletonList("client-tag"),
+        commitCapture.getValue().getRequestOptions().getRequestTagsList());
   }
 }

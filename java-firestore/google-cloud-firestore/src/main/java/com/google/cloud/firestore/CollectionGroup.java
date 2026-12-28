@@ -163,6 +163,8 @@ public class CollectionGroup extends Query {
     // Since we are always returning an extra partition (with en empty endBefore cursor), we
     // reduce the desired partition count by one.
     request.setPartitionCount(desiredPartitionCount - 1);
+    RequestOptionsHelper.setRequestOptions(
+        rpcContext.getFirestore().getOptions(), request::setRequestOptions);
     return request.build();
   }
 

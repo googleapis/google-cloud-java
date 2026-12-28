@@ -516,6 +516,7 @@ public abstract class UpdateBuilder<T> {
     if (transactionId != null) {
       builder.setTransaction(transactionId);
     }
+    RequestOptionsHelper.setRequestOptions(firestore.getOptions(), builder::setRequestOptions);
     return builder.build();
   }
 

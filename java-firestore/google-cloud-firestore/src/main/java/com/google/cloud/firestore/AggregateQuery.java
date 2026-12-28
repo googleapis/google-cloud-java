@@ -171,16 +171,19 @@ public class AggregateQuery {
   }
 
   private <T> void runQuery(ResponseDeliverer<T> responseDeliverer, int attempt) {
-    RunAggregationQueryRequest request =
+    RunAggregationQueryRequest.Builder request =
         toProto(
             responseDeliverer.getTransactionId(),
             responseDeliverer.getReadTime(),
-            responseDeliverer.getExplainOptions());
+            responseDeliverer.getExplainOptions())
+            .toBuilder();
+    RequestOptionsHelper.setRequestOptions(
+        query.rpcContext.getFirestore().getOptions(), request::setRequestOptions);
     AggregateQueryResponseObserver<T> responseObserver =
         new AggregateQueryResponseObserver<T>(responseDeliverer, attempt);
     ServerStreamingCallable<RunAggregationQueryRequest, RunAggregationQueryResponse> callable =
         query.rpcContext.getClient().runAggregationQueryCallable();
-    query.rpcContext.streamRequest(request, responseObserver, callable);
+    query.rpcContext.streamRequest(request.build(), responseObserver, callable);
   }
 
   @Nonnull
