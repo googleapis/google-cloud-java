@@ -41,6 +41,7 @@ import com.google.cloud.bigquery.JobStatistics;
 import com.google.cloud.bigquery.JobStatistics.QueryStatistics;
 import com.google.cloud.bigquery.JobStatistics.QueryStatistics.StatementType;
 import com.google.cloud.bigquery.JobStatistics.ScriptStatistics;
+import com.google.cloud.bigquery.JobStatistics.SessionInfo;
 import com.google.cloud.bigquery.QueryJobConfiguration;
 import com.google.cloud.bigquery.Schema;
 import com.google.cloud.bigquery.TableId;
@@ -632,7 +633,7 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
     Object result = bigQuery.queryWithTimeout(jobConfiguration, jobId, null);
     if (result instanceof TableResult) {
       TableResult tableResult = (TableResult) result;
-      saveSessionIdIfPresent(tableResult);
+      saveSessionIdIfPresent(tableResult, null);
       this.currentExecutionBuilder.setQueryApiType(QueryApiType.QUERY_API_TYPE_JOBLESS_QUERY);
       return new ExecuteResult(tableResult, null);
     }
@@ -657,23 +658,28 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
     synchronized (cancelLock) {
       jobIds.remove(jobId);
     }
-    saveSessionIdIfPresent(tableResult);
+    saveSessionIdIfPresent(tableResult, null);
     if (jobId != null && bigQuery != null) {
       Job refreshedJob = bigQuery.getJob(jobId);
       if (refreshedJob != null) {
         job = refreshedJob;
       }
     }
+    saveSessionIdIfPresent(null, job);
     this.currentExecutionBuilder.setQueryApiType(QueryApiType.QUERY_API_TYPE_STANDARD_REST_API);
     return new ExecuteResult(tableResult, job);
   }
 
-  private void saveSessionIdIfPresent(TableResult tableResult) {
-    if (this.connection == null || tableResult == null) {
+  private void saveSessionIdIfPresent(TableResult tableResult, Job job) {
+    if (this.connection == null) {
       return;
     }
-    if (tableResult.getSessionInfo() != null) {
-      String sessionId = tableResult.getSessionInfo().getSessionId();
+    SessionInfo sessionInfo = tableResult != null ? tableResult.getSessionInfo() : null;
+    if (sessionInfo == null && job != null && job.getStatistics() != null) {
+      sessionInfo = job.getStatistics().getSessionInfo();
+    }
+    if (sessionInfo != null) {
+      String sessionId = sessionInfo.getSessionId();
       if (sessionId != null && !sessionId.isEmpty()) {
         this.connection.initSessionInfo(sessionId);
       }

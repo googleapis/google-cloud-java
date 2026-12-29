@@ -19,15 +19,18 @@ package com.google.cloud.bigquery.jdbc;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.CALLS_REAL_METHODS;
+import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.doThrow;
@@ -46,6 +49,9 @@ import com.google.api.gax.rpc.ApiException;
 import com.google.api.gax.rpc.ApiExceptionFactory;
 import com.google.api.services.bigquery.model.QueryParameter;
 import com.google.cloud.bigquery.BigQuery;
+import com.google.cloud.bigquery.BigQueryError;
+import com.google.cloud.bigquery.BigQueryException;
+import com.google.cloud.bigquery.ConnectionProperty;
 import com.google.cloud.bigquery.Field;
 import com.google.cloud.bigquery.FieldList;
 import com.google.cloud.bigquery.Job;
@@ -66,6 +72,7 @@ import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryManager;
 import com.google.cloud.bigquery.storage.v1.BatchCommitWriteStreamsRequest;
 import com.google.cloud.bigquery.storage.v1.BatchCommitWriteStreamsResponse;
 import com.google.cloud.bigquery.storage.v1.BigQueryWriteClient;
+import com.google.common.base.Strings;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonNull;
@@ -86,6 +93,7 @@ import java.time.LocalTime;
 import java.time.OffsetDateTime;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.List;
@@ -536,13 +544,20 @@ public class BigQueryPreparedStatementSettersTest {
         .when(picosConnection)
         .getQueryDialect();
     BigQueryPreparedStatement ps =
-        new BigQueryPreparedStatement(picosConnection, "INSERT INTO t (col) VALUES (?)", false);
+        spy(
+            new BigQueryPreparedStatement(
+                picosConnection, "INSERT INTO t (col) VALUES (?)", false));
+    doNothing().when(ps).runQuery(anyString(), any());
+    doReturn(-1).when(ps).getUpdateCount();
 
     ps.setTimestamp(1, Timestamp.from(Instant.parse("2024-01-01T12:34:56.123456789Z")));
     ps.addBatch();
+    ps.executeBatch();
 
-    QueryJobConfiguration batchConfig =
-        ps.getStandardBatchJobConfiguration("INSERT INTO t (col) VALUES (?)");
+    ArgumentCaptor<QueryJobConfiguration> captor =
+        ArgumentCaptor.forClass(QueryJobConfiguration.class);
+    verify(ps).runQuery(anyString(), captor.capture());
+    QueryJobConfiguration batchConfig = captor.getValue();
     assertEquals(1, batchConfig.getPositionalParameters().size());
     assertEquals(
         "2024-01-01 12:34:56.123456789Z", batchConfig.getPositionalParameters().get(0).getValue());
@@ -590,7 +605,7 @@ public class BigQueryPreparedStatementSettersTest {
   public void testExecuteBatch_success_recordsBatchOperationsOnce() throws SQLException {
     // Standard (non-Write-API) batch path. Stub the query run so no BigQuery client is needed.
     BigQueryPreparedStatement spy = spy(preparedStatement);
-    doReturn(null).when(spy).getStandardBatchJobConfiguration(anyString());
+    doReturn(null).when(spy).getStandardBatchJobConfiguration(anyString(), anyList());
     doNothing().when(spy).runQuery(anyString(), any());
     doReturn(-1).when(spy).getUpdateCount();
     spy.setInt(1, 1);
@@ -609,14 +624,20 @@ public class BigQueryPreparedStatementSettersTest {
     // Regression guard: BATCH_OPERATIONS is success-only; the failure is already captured by
     // the StatementExecution status, so recording the feature here would double-report it.
     BigQueryPreparedStatement spy = spy(preparedStatement);
-    doReturn(null).when(spy).getStandardBatchJobConfiguration(anyString());
-    BigQueryJdbcException failure = new BigQueryJdbcException("simulated batch failure");
+    doReturn(null).when(spy).getStandardBatchJobConfiguration(anyString(), anyList());
+    BigQueryException root =
+        new BigQueryException(
+            429, "rate limited", new BigQueryError("rateLimitExceeded", null, "rate limited"));
+    BigQueryJdbcException failure = new BigQueryJdbcException("simulated batch failure", root);
     doThrow(failure).when(spy).runQuery(anyString(), any());
     spy.setInt(1, 1);
     spy.addBatch();
 
     try (MockedStatic<TelemetryManager> telemetry = mockStatic(TelemetryManager.class)) {
-      assertSame(failure, assertThrows(BigQueryJdbcException.class, spy::executeBatch));
+      BigQueryJdbcException thrown = assertThrows(BigQueryJdbcException.class, spy::executeBatch);
+      assertSame(failure, thrown.getCause());
+      assertEquals("53000", thrown.getSQLState());
+      assertSame(root, thrown.getBigQueryException());
       telemetry.verify(
           () -> TelemetryManager.recordFeatureUsage(DriverFeature.DRIVER_FEATURE_BATCH_OPERATIONS),
           never());
@@ -803,7 +824,7 @@ public class BigQueryPreparedStatementSettersTest {
   public void testExecuteBatch_internalStatement_recordsNothing() throws SQLException {
     BigQueryPreparedStatement spy =
         spy(new BigQueryPreparedStatement(connection, "SELECT ?", false, false));
-    doReturn(null).when(spy).getStandardBatchJobConfiguration(anyString());
+    doReturn(null).when(spy).getStandardBatchJobConfiguration(anyString(), anyList());
     doNothing().when(spy).runQuery(anyString(), any());
     doReturn(-1).when(spy).getUpdateCount();
     spy.setInt(1, 1);
@@ -929,8 +950,7 @@ public class BigQueryPreparedStatementSettersTest {
   }
 
   @Test
-  public void testExecuteBatch_sqlPath_rejectsUnterminatedLiteralAndSizeOverflow()
-      throws SQLException {
+  public void testExecuteBatch_sqlPath_rejectsUnterminatedOrEmptySql() throws SQLException {
     try (BigQueryPreparedStatement unterminated =
         spy(new BigQueryPreparedStatement(connection, "INSERT INTO ds.t SELECT '", true))) {
       unterminated.addBatch();
@@ -940,8 +960,224 @@ public class BigQueryPreparedStatementSettersTest {
       assertArrayEquals(new int[0], unterminated.executeBatch());
     }
 
+    try (BigQueryPreparedStatement empty =
+        spy(new BigQueryPreparedStatement(connection, "", true))) {
+      empty.addBatch();
+      assertThrows(BigQueryJdbcException.class, empty::executeBatch);
+      verify(empty, never()).runQuery(anyString(), any());
+    }
+  }
+
+  @Test
+  public void testPlanSqlChunks_enforcesSoftAndHardBounds() throws SQLException {
     assertThrows(
         BigQueryJdbcException.class,
-        () -> BigQueryPreparedStatement.formatSqlBatch("SELECT 1", Integer.MAX_VALUE));
+        () ->
+            BigQueryPreparedStatement.planSqlChunks(
+                Strings.repeat("a", 1_048_577),
+                Collections.singletonList(new ArrayList<>()),
+                false));
+
+    // Single row in (1 MB, 1,048,576] stays verbatim without adding a semicolon.
+    String maxSql = "SELECT '" + Strings.repeat("a", 1_048_567) + "'";
+    try (BigQueryPreparedStatement maxStmt =
+        spy(new BigQueryPreparedStatement(connection, maxSql, true))) {
+      doNothing().when(maxStmt).runQuery(anyString(), any());
+      doReturn(-1).when(maxStmt).getUpdateCount();
+      maxStmt.addBatch();
+      maxStmt.executeBatch();
+      ArgumentCaptor<String> sqlCaptor = ArgumentCaptor.forClass(String.class);
+      verify(maxStmt).runQuery(sqlCaptor.capture(), any());
+      assertEquals(maxSql, sqlCaptor.getValue());
+    }
+
+    // 6,000 parameter-free 400 KB rows plan as 3,000 2-row chunks without retaining 3,000 strings.
+    String largeSql = "SELECT '" + Strings.repeat("b", 399_990) + "';";
+    List<ArrayList<BigQueryJdbcParameter>> sixThousand =
+        Collections.nCopies(6_000, new ArrayList<>());
+    List<BigQueryPreparedStatement.SqlChunk> largeChunks =
+        BigQueryPreparedStatement.planSqlChunks(largeSql, sixThousand, false);
+    assertEquals(3_000, largeChunks.size());
+
+    // > 10,000 params or > 10 MB estimated request size rejected before chunk 1.
+    ArrayList<BigQueryJdbcParameter> tooManyParams = new ArrayList<>();
+    for (int i = 0; i < 10_001; i++) {
+      tooManyParams.add(boundParam(i, 1, Integer.class, StandardSQLTypeName.INT64));
+    }
+    assertThrows(
+        BigQueryJdbcException.class,
+        () ->
+            BigQueryPreparedStatement.planSqlChunks(
+                "SELECT ?", Collections.singletonList(tooManyParams), false));
+
+    // Single row in (8 MB, 10 MB] is emitted alone; > 10 MB (base64 BYTES) is rejected.
+    assertEquals(
+        1,
+        BigQueryPreparedStatement.planSqlChunks(
+                "INSERT INTO t VALUES (?)",
+                Collections.singletonList(
+                    singleParamRow(
+                        Strings.repeat("x", 9_000_000), String.class, StandardSQLTypeName.STRING)),
+                false)
+            .size());
+
+    BigQueryJdbcException oversizeEx =
+        assertThrows(
+            BigQueryJdbcException.class,
+            () ->
+                BigQueryPreparedStatement.planSqlChunks(
+                    "INSERT INTO t VALUES (?)",
+                    Arrays.asList(
+                        new ArrayList<>(),
+                        singleParamRow(
+                            new byte[7_600_000], byte[].class, StandardSQLTypeName.BYTES)),
+                    false));
+    assertTrue(oversizeEx.getMessage().contains("row 2"));
+
+    // Repeated 3 MB byte[] stops converting once the 10 MB hard cap is crossed (no ~4 GB
+    // retention).
+    ArrayList<BigQueryJdbcParameter> repeatedBytesRow =
+        new ArrayList<>(
+            Collections.nCopies(
+                1_024,
+                boundParam(1, new byte[3_000_000], byte[].class, StandardSQLTypeName.BYTES)));
+    assertThrows(
+        BigQueryJdbcException.class,
+        () ->
+            BigQueryPreparedStatement.planSqlChunks(
+                "INSERT INTO t VALUES (?)", Collections.singletonList(repeatedBytesRow), false));
+
+    // 10,001 single-param rows split into 10,000 + 1.
+    List<ArrayList<BigQueryJdbcParameter>> manyRows = new ArrayList<>(10_001);
+    for (int i = 0; i < 10_001; i++) {
+      manyRows.add(singleParamRow(i, Integer.class, StandardSQLTypeName.INT64));
+    }
+    List<BigQueryPreparedStatement.SqlChunk> paramChunks =
+        BigQueryPreparedStatement.planSqlChunks("INSERT INTO t VALUES (?)", manyRows, false);
+    assertEquals(2, paramChunks.size());
+    assertEquals(10_000, paramChunks.get(0).rowCount);
+    assertEquals(10_000, paramChunks.get(1).startRow);
+
+    // 450 KB raw SQL (2 rows = 900 KB <= 1 MB) expands to 2.7 MB JSON + 1.5 MB param = 4.2 MB/row.
+    String escapedSql = "INSERT INTO t VALUES (?) -- " + Strings.repeat("\u000B", 450_000);
+    ArrayList<BigQueryJdbcParameter> mediumRow =
+        singleParamRow(Strings.repeat("m", 1_500_000), String.class, StandardSQLTypeName.STRING);
+    assertEquals(
+        2,
+        BigQueryPreparedStatement.planSqlChunks(
+                escapedSql, Arrays.asList(mediumRow, mediumRow), false)
+            .size());
+
+    // Unregistered STRING-mapped types (e.g. StringBuilder) are sized by their wire string.
+    ArrayList<BigQueryJdbcParameter> sbRow =
+        singleParamRow(
+            new StringBuilder(Strings.repeat("s", 5_000_000)),
+            StringBuilder.class,
+            StandardSQLTypeName.STRING);
+    assertEquals(
+        2,
+        BigQueryPreparedStatement.planSqlChunks(
+                "INSERT INTO t VALUES (?)", Arrays.asList(sbRow, sbRow), false)
+            .size());
+
+    // Gson escapes U+2028 and U+2029 as 6 bytes each; oversized row 2 fails before row 1 executes.
+    try (BigQueryPreparedStatement stmt =
+        spy(new BigQueryPreparedStatement(connection, "INSERT INTO ds.t VALUES (?)", true))) {
+      stmt.setString(1, Strings.repeat("a", 3_000_000));
+      stmt.addBatch();
+      stmt.setString(1, Strings.repeat("\u2028\u2029", 1_000_000));
+      stmt.addBatch();
+      assertThrows(BigQueryJdbcException.class, stmt::executeBatch);
+      verify(stmt, never()).runQuery(anyString(), any());
+    }
+  }
+
+  private static BigQueryJdbcParameter boundParam(
+      int index, Object value, Class<?> javaType, StandardSQLTypeName sqlType) {
+    BigQueryJdbcParameter param = new BigQueryJdbcParameter();
+    param.setIndex(index);
+    param.setValue(value);
+    param.bindType(javaType, sqlType);
+    return param;
+  }
+
+  private static ArrayList<BigQueryJdbcParameter> singleParamRow(
+      Object value, Class<?> javaType, StandardSQLTypeName sqlType) {
+    return new ArrayList<>(Collections.singletonList(boundParam(0, value, javaType, sqlType)));
+  }
+
+  @Test
+  public void testExecuteBatch_sqlPath_defersSessionAndClearsQueue() throws SQLException {
+    BigQueryConnection sessionConn = mock(BigQueryConnection.class);
+    doReturn(true).when(sessionConn).isSessionEnabled();
+    doReturn(BigQueryJdbcUrlUtility.DEFAULT_QUERY_DIALECT_VALUE)
+        .when(sessionConn)
+        .getQueryDialect();
+    BigQueryConnection.SessionState[] state = {BigQueryConnection.SessionState.empty()};
+    doAnswer(inv -> state[0]).when(sessionConn).getSessionStateSnapshot();
+    String widePayload = Strings.repeat("p", 5_000_000);
+    try (BigQueryPreparedStatement stmt =
+        spy(new BigQueryPreparedStatement(sessionConn, "INSERT INTO ds.t VALUES (?)", true))) {
+      doAnswer(
+              inv -> {
+                state[0] =
+                    new BigQueryConnection.SessionState(
+                        ConnectionProperty.of("session_id", "sess-1"),
+                        Collections.emptyList(),
+                        true);
+                return null;
+              })
+          .when(stmt)
+          .runQuery(anyString(), any());
+      doReturn(1).when(stmt).getUpdateCount();
+      doReturn(false).when(stmt).getMoreResults();
+
+      stmt.setString(1, widePayload);
+      stmt.addBatch();
+      stmt.setString(1, widePayload);
+      stmt.addBatch();
+      assertArrayEquals(new int[] {1, 1}, stmt.executeBatch());
+
+      ArgumentCaptor<QueryJobConfiguration> captor =
+          ArgumentCaptor.forClass(QueryJobConfiguration.class);
+      verify(stmt, times(2)).runQuery(anyString(), captor.capture());
+      assertEquals(Boolean.TRUE, captor.getAllValues().get(0).createSession());
+      assertFalse(Boolean.TRUE.equals(captor.getAllValues().get(1).createSession()));
+      assertTrue(
+          captor.getAllValues().get(1).getConnectionProperties().stream()
+              .anyMatch(cp -> "session_id".equals(cp.getKey()) && "sess-1".equals(cp.getValue())));
+
+      stmt.setString(1, "next");
+      stmt.addBatch();
+      assertArrayEquals(new int[] {1}, stmt.executeBatch());
+      verify(stmt, times(3)).runQuery(anyString(), any());
+    }
+  }
+
+  @Test
+  public void testExecuteBatch_sqlPath_chunkFailureReportsOffsetsAndPreservesSqlState()
+      throws SQLException {
+    String widePayload = Strings.repeat("p", 5_000_000);
+    BigQueryException bqFailure =
+        new BigQueryException(
+            429, "rate limited", new BigQueryError("rateLimitExceeded", null, "rate limited"));
+    try (BigQueryPreparedStatement stmt =
+        spy(new BigQueryPreparedStatement(connection, "INSERT INTO ds.t VALUES (?)", true))) {
+      doNothing().when(stmt).runQuery(anyString(), any());
+      doReturn(1, 1).when(stmt).getUpdateCount();
+      doReturn(false).doThrow(bqFailure).when(stmt).getMoreResults();
+      stmt.setString(1, widePayload);
+      stmt.addBatch();
+      stmt.setString(1, widePayload);
+      stmt.addBatch();
+
+      BigQueryJdbcException batchEx = assertThrows(BigQueryJdbcException.class, stmt::executeBatch);
+      assertSame(bqFailure, batchEx.getCause());
+      assertSame(bqFailure, batchEx.getBigQueryException());
+      assertEquals("53000", batchEx.getSQLState());
+      assertTrue(batchEx.getMessage().contains("first 1 of 2 rows executed in prior chunks"));
+      assertTrue(batchEx.getMessage().contains("up to 1 more in the failing chunk"));
+      assertTrue(batchEx.getMessage().contains("unless a transaction is active"));
+    }
   }
 }

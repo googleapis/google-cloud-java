@@ -17,6 +17,7 @@
 package com.google.cloud.bigquery.exception;
 
 import com.google.cloud.bigquery.BigQueryException;
+import java.sql.SQLException;
 
 /** Utility class for JDBC exceptions. */
 final class BigQueryJdbcExceptionUtils {
@@ -50,6 +51,9 @@ final class BigQueryJdbcExceptionUtils {
    * @return a 5-character SQLState.
    */
   static String sqlStateForCause(Throwable cause) {
+    if (cause instanceof SQLException && ((SQLException) cause).getSQLState() != null) {
+      return ((SQLException) cause).getSQLState();
+    }
     if (!(cause instanceof BigQueryException)) {
       return BigQueryJdbcSqlStates.GENERAL_ERROR;
     }

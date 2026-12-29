@@ -1253,6 +1253,38 @@ public class BigQueryStatementTest {
   }
 
   @Test
+  public void testSessionIdSavedFromRefreshedJobStatistics() throws Exception {
+    TableResult tableResult = mock(TableResult.class);
+    Job initialJob = mock(Job.class);
+    Job refreshedJob = mock(Job.class);
+    JobId jobId = JobId.of("proj", "job-1");
+    QueryStatistics stats = mock(QueryStatistics.class);
+    SessionInfo sessionInfo = mock(SessionInfo.class);
+    doReturn(jobId).when(initialJob).getJobId();
+    doReturn(tableResult).when(initialJob).getQueryResults(any());
+    doReturn(refreshedJob).when(bigquery).getJob(jobId);
+    doReturn(stats).when(refreshedJob).getStatistics();
+    doReturn(sessionInfo).when(stats).getSessionInfo();
+    doReturn("session_from_job").when(sessionInfo).getSessionId();
+    doReturn(initialJob)
+        .when(bigquery)
+        .queryWithTimeout(any(QueryJobConfiguration.class), any(), any());
+
+    bigQueryStatement.executeJob(QueryJobConfiguration.newBuilder("SELECT 1").build());
+
+    verify(bigQueryConnection).initSessionInfo("session_from_job");
+
+    // TableResult session ID is saved before getJob() refresh even if refresh throws.
+    doReturn(sessionInfo).when(tableResult).getSessionInfo();
+    doReturn("session_before_refresh").when(sessionInfo).getSessionId();
+    doThrow(new BigQueryException(500, "refresh failed")).when(bigquery).getJob(jobId);
+    assertThrows(
+        BigQueryException.class,
+        () -> bigQueryStatement.executeJob(QueryJobConfiguration.newBuilder("SELECT 1").build()));
+    verify(bigQueryConnection).initSessionInfo("session_before_refresh");
+  }
+
+  @Test
   public void testStatelessQueryExecutionDoesNotInvokeDryRun() throws Exception {
     TableResult tableResultMock = setupMockQueryResults(null, StatementType.SELECT, null);
     BigQueryStatement statementSpy = Mockito.spy(bigQueryStatement);
