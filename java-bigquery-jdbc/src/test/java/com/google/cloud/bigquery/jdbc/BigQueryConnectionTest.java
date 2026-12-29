@@ -403,6 +403,23 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
   }
 
   @Test
+  public void testGetBigQueryWriteClient_ioExceptionThrowsCheckedException() throws Exception {
+    String url = getUriOAuthToken().append("ProjectId", "test-project").toString();
+    IOException ioException = new IOException("init failure");
+    try (BigQueryConnection conn = new BigQueryConnection(url);
+        MockedStatic<BigQueryWriteClient> writeClientStatic =
+            mockStatic(BigQueryWriteClient.class)) {
+      writeClientStatic
+          .when(() -> BigQueryWriteClient.create(any(BigQueryWriteSettings.class)))
+          .thenThrow(ioException);
+      BigQueryJdbcException thrown =
+          assertThrows(BigQueryJdbcException.class, conn::getBigQueryWriteClient);
+      assertSame(ioException, thrown.getCause());
+      assertNull(conn.bigQueryWriteClient);
+    }
+  }
+
+  @Test
   public void testAdditionalProjects() throws BigQueryJdbcException {
     String url1 =
         "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;"
