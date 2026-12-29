@@ -20,6 +20,7 @@ import com.google.api.gax.rpc.BidiStreamObserver;
 import com.google.api.gax.rpc.ClientStream;
 import com.google.api.gax.rpc.StreamController;
 import java.util.function.Function;
+import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
@@ -49,7 +50,7 @@ final class SilenceableBidiStream<RequestT, ResponseT>
 
   private final ClientStream<RequestT> stream;
   private final BidiStreamObserver<RequestT, ResponseT> delegate;
-  private boolean silence = false;
+  private volatile boolean silence = false;
 
   SilenceableBidiStream(
       BidiStreamObserver<RequestT, ResponseT> responseObserverT,
@@ -69,13 +70,16 @@ final class SilenceableBidiStream<RequestT, ResponseT>
 
   public void closeSend() {
     LOGGER.fine(stream::toString);
-    stream.closeSend();
+    try {
+      stream.closeSend();
+    } catch (IllegalStateException e) {
+      LOGGER.log(Level.FINE, "Stream already closed during closeSend", e);
+    }
   }
 
   public void closeSendAndSilence() {
-    LOGGER.fine(stream::toString);
     silence = true;
-    stream.closeSend();
+    closeSend();
   }
 
   @Override

@@ -32,7 +32,12 @@ public final class ArrowSerializationOptions implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
-  /** <b>[Beta]</b> Buffer compression codec for Apache Arrow record batches. */
+  /**
+   * <b>[Beta]</b> Buffer compression codec for Apache Arrow record batches.
+   *
+   * <p>Decoding compressed batches ({@link #LZ4_FRAME} or {@link #ZSTD}) requires {@code
+   * org.apache.arrow:arrow-compression} on the runtime classpath.
+   */
   @BetaApi
   public enum CompressionCodec {
     UNCOMPRESSED("UNCOMPRESSED"),

@@ -17,6 +17,7 @@
 package com.google.cloud.firestore.spi.v1;
 
 import com.google.api.gax.core.BackgroundResource;
+import com.google.api.gax.core.ExecutorAsBackgroundResource;
 import com.google.api.gax.core.GaxProperties;
 import com.google.api.gax.grpc.GrpcCallContext;
 import com.google.api.gax.grpc.GrpcTransportChannel;
@@ -71,6 +72,8 @@ import java.io.IOException;
 import java.util.Collections;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
+import javax.annotation.Nullable;
 
 /**
  * GRPC client implementation of the Firestore RPC methods. Exposes FirestoreOptions on top of the
@@ -83,7 +86,9 @@ public class GrpcFirestoreRpc implements FirestoreRpc {
   private final ExecutorFactory<ScheduledExecutorService> executorFactory;
   private final ClientContext clientContext;
 
-  private boolean closed;
+  private final AtomicBoolean closed = new AtomicBoolean(false);
+  private final AtomicBoolean forceClosed = new AtomicBoolean(false);
+  private final AtomicBoolean executorReleased = new AtomicBoolean(false);
 
   public GrpcFirestoreRpc(final FirestoreOptions options) throws IOException {
     GrpcTransportOptions transportOptions = (GrpcTransportOptions) options.getTransportOptions();
@@ -177,45 +182,170 @@ public class GrpcFirestoreRpc implements FirestoreRpc {
     }
   }
 
+  @VisibleForTesting
+  GrpcFirestoreRpc(
+      FirestoreStub firestoreStub,
+      ScheduledExecutorService executor,
+      ExecutorFactory<ScheduledExecutorService> executorFactory,
+      ClientContext clientContext) {
+    this.firestoreStub = firestoreStub;
+    this.executor = executor;
+    this.executorFactory = executorFactory;
+    this.clientContext = clientContext;
+  }
+
   @Override
   public void close() throws Exception {
-    if (!closed) {
-      firestoreStub.close();
-      for (BackgroundResource resource : clientContext.getBackgroundResources()) {
-        resource.close();
+    Throwable failure = null;
+    if (closed.compareAndSet(false, true)) {
+      try {
+        try {
+          firestoreStub.close();
+        } catch (Exception | Error e) {
+          failure = recordFailure(failure, e);
+        }
+        for (BackgroundResource resource : clientContext.getBackgroundResources()) {
+          try {
+            resource.close();
+          } catch (Exception | Error e) {
+            if (e instanceof InterruptedException && failure != null) {
+              Thread.currentThread().interrupt();
+            }
+            failure = recordFailure(failure, e);
+          }
+        }
+      } finally {
+        try {
+          releaseExecutorOnce();
+        } catch (RuntimeException | Error e) {
+          failure = recordFailure(failure, e);
+        }
       }
-      executorFactory.release(executor);
-      closed = true;
     }
     for (BackgroundResource resource : clientContext.getBackgroundResources()) {
-      resource.awaitTermination(1, TimeUnit.SECONDS);
+      try {
+        resource.awaitTermination(1, TimeUnit.SECONDS);
+      } catch (InterruptedException e) {
+        if (failure != null) {
+          Thread.currentThread().interrupt();
+        }
+        failure = recordFailure(failure, e);
+        break;
+      } catch (RuntimeException | Error e) {
+        failure = recordFailure(failure, e);
+      }
     }
+    if (failure instanceof Exception) {
+      throw (Exception) failure;
+    }
+    rethrowIfUnchecked(failure);
   }
 
   @Override
   public void shutdown() {
-    if (closed) {
+    if (!closed.compareAndSet(false, true)) {
       return;
     }
-    firestoreStub.shutdown();
-    for (BackgroundResource resource : clientContext.getBackgroundResources()) {
-      resource.shutdown();
+    Throwable failure = null;
+    try {
+      try {
+        firestoreStub.shutdown();
+      } catch (RuntimeException | Error e) {
+        failure = recordFailure(failure, e);
+      }
+      for (BackgroundResource resource : clientContext.getBackgroundResources()) {
+        try {
+          resource.shutdown();
+        } catch (RuntimeException | Error e) {
+          failure = recordFailure(failure, e);
+        }
+      }
+    } finally {
+      try {
+        releaseExecutorOnce();
+      } catch (RuntimeException | Error e) {
+        failure = recordFailure(failure, e);
+      }
     }
-    executorFactory.release(executor);
-    closed = true;
+    rethrowIfUnchecked(failure);
   }
 
   @Override
   public void shutdownNow() {
-    if (closed) {
+    if (!forceClosed.compareAndSet(false, true)) {
       return;
     }
-    firestoreStub.shutdownNow();
-    for (BackgroundResource resource : clientContext.getBackgroundResources()) {
-      resource.shutdownNow();
+    closed.set(true);
+    Throwable failure = null;
+    try {
+      // Phase 1: Shut down non-transport background resources first.
+      // Gracefully shut down ExecutorAsBackgroundResource so GAX's ScheduledRetryingExecutor
+      // rejects new retries cleanly while allowing already-queued retry tasks to execute and
+      // fail against the shut-down channel instead of dropping RetryingFutures forever.
+      for (BackgroundResource resource : clientContext.getBackgroundResources()) {
+        if (resource instanceof TransportChannel) {
+          continue;
+        }
+        try {
+          if (resource instanceof ExecutorAsBackgroundResource) {
+            resource.shutdown();
+          } else {
+            resource.shutdownNow();
+          }
+        } catch (RuntimeException | Error e) {
+          failure = recordFailure(failure, e);
+        }
+      }
+      // Phase 2: Forcefully shut down the stub and transport channels so in-flight RPCs fail
+      // immediately.
+      try {
+        firestoreStub.shutdownNow();
+      } catch (RuntimeException | Error e) {
+        failure = recordFailure(failure, e);
+      }
+      for (BackgroundResource resource : clientContext.getBackgroundResources()) {
+        if (resource instanceof TransportChannel) {
+          try {
+            resource.shutdownNow();
+          } catch (RuntimeException | Error e) {
+            failure = recordFailure(failure, e);
+          }
+        }
+      }
+    } finally {
+      // Phase 3: Release the shared executor at most once.
+      try {
+        releaseExecutorOnce();
+      } catch (RuntimeException | Error e) {
+        failure = recordFailure(failure, e);
+      }
     }
-    executorFactory.release(executor);
-    closed = true;
+    rethrowIfUnchecked(failure);
+  }
+
+  private void releaseExecutorOnce() {
+    if (executorReleased.compareAndSet(false, true)) {
+      executorFactory.release(executor);
+    }
+  }
+
+  private static Throwable recordFailure(@Nullable Throwable primary, Throwable failure) {
+    if (primary == null) {
+      return failure;
+    }
+    if (primary != failure) {
+      primary.addSuppressed(failure);
+    }
+    return primary;
+  }
+
+  private static void rethrowIfUnchecked(@Nullable Throwable failure) {
+    if (failure instanceof RuntimeException) {
+      throw (RuntimeException) failure;
+    }
+    if (failure instanceof Error) {
+      throw (Error) failure;
+    }
   }
 
   @Override

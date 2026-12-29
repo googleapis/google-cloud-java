@@ -291,9 +291,7 @@ public class BigQueryDriver implements Driver {
       canonicalProperties.put(canonicalPropertyName, propertyValue);
     } else {
       String truncatedPropertyKey =
-          uppercasePropertyKey.length() > 32
-              ? uppercasePropertyKey.substring(0, 32) + "..."
-              : uppercasePropertyKey;
+          BigQueryJdbcUrlUtility.truncatePropertyKey(uppercasePropertyKey);
       unknownPropertyKeys.add(BigQueryConnection.sanitizeForLog(truncatedPropertyKey));
     }
   }
