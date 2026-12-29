@@ -784,6 +784,7 @@ public class BigQueryJdbcCustomLoggerTest extends BigQueryJdbcLoggingBaseTest {
       @TempDir Path tempDir) throws Exception {
     Logger rootLogger = BigQueryJdbcRootLogger.getRootLogger();
     rootLogger.removeHandler(this.handler);
+    rootLogger.setLevel(null);
     logger.removeHandler(testHandler);
     logger.setLevel(null);
 
@@ -798,7 +799,7 @@ public class BigQueryJdbcCustomLoggerTest extends BigQueryJdbcLoggingBaseTest {
       BigQueryJdbcRootLogger.registerConnection(offConn, "0", null);
 
       assertFalse(BigQueryJdbcRootLogger.hasExternalHandler());
-      assertEquals(Level.FINEST, rootLogger.getLevel());
+      assertEquals(Level.FINEST, BigQueryJdbcRootLogger.getEffectiveRootLevelForTest());
       assertFalse(logger.isLoggable(null));
 
       AtomicInteger supplierEvaluations = new AtomicInteger();
@@ -872,7 +873,7 @@ public class BigQueryJdbcCustomLoggerTest extends BigQueryJdbcLoggingBaseTest {
       // 3. Closing FINEST connection flips context to OFF_VALUE so retained ResultSet logger drops
       // WARNING/SEVERE at Gate 1 even while infoConn keeps rootLogger at Level.INFO
       BigQueryJdbcRootLogger.closeConnectionHandler(finestConn);
-      assertEquals(Level.INFO, rootLogger.getLevel());
+      assertEquals(Level.INFO, BigQueryJdbcRootLogger.getEffectiveRootLevelForTest());
       assertEquals(null, finestRsLogger.delegate().getLevel());
       assertFalse(finestRsLogger.isLoggable(Level.SEVERE));
       assertFalse(finestRsLogger.isLoggable(Level.WARNING));
@@ -889,6 +890,7 @@ public class BigQueryJdbcCustomLoggerTest extends BigQueryJdbcLoggingBaseTest {
       throws Exception {
     Logger rootLogger = BigQueryJdbcRootLogger.getRootLogger();
     rootLogger.removeHandler(this.handler);
+    rootLogger.setLevel(null);
     logger.removeHandler(testHandler);
     logger.setLevel(null);
 
@@ -945,6 +947,7 @@ public class BigQueryJdbcCustomLoggerTest extends BigQueryJdbcLoggingBaseTest {
       throws Exception {
     Logger rootLogger = BigQueryJdbcRootLogger.getRootLogger();
     rootLogger.removeHandler(this.handler);
+    rootLogger.setLevel(null);
     logger.removeHandler(testHandler);
     logger.setLevel(null);
 

@@ -34,6 +34,7 @@ import com.google.common.collect.ImmutableMap;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -50,6 +51,8 @@ import org.junit.jupiter.api.Test;
 public class PooledConnectionDataSourceTest {
   private static final Long LISTENER_POOL_SIZE = 20L;
   private static final Long CONNECTION_POOL_SIZE = 20L;
+  private static final String TIME_ZONE_KEY = "time_zone";
+  private static final String NEW_YORK_TIME_ZONE = "America/New_York";
 
   private static String buildTestUrl(long connectionPoolSize, long listenerPoolSize) {
     return BigQueryJdbcBaseTest.getUriOAuthToken()
@@ -447,6 +450,45 @@ public class PooledConnectionDataSourceTest {
       Map<String, String> labels = physicalConnection.getLabels();
       assertEquals("tenant_a", labels.get("tenant"));
       assertEquals("ok,tenant=tenant_b", labels.get("note"));
+    } finally {
+      pooledConnection.close();
+    }
+  }
+
+  @Test
+  public void testGetPooledConnection_overridesPlaceholderUrlPropertiesAndPreservesEmptyMaps()
+      throws SQLException {
+    PooledConnectionDataSource pooledDataSource = new PooledConnectionDataSource();
+    pooledDataSource.setURL(
+        BigQueryJdbcBaseTest.getBaseUri()
+            .append("ProjectId", "pooled-override-proj")
+            .append("OAuthType", "")
+            .append("Timeout", "")
+            .append("MaxResults", -1)
+            .append("ConnectionPoolSize", "")
+            .append("ListenerPoolSize", "")
+            .append("QueryProperties", TIME_ZONE_KEY + "=" + NEW_YORK_TIME_ZONE)
+            .append("Labels", "env=prod")
+            .toString());
+    pooledDataSource.setOAuthType(2);
+    pooledDataSource.setOAuthAccessToken("redactedToken");
+    pooledDataSource.setTimeout(45);
+    pooledDataSource.setMaxResults(250L);
+    pooledDataSource.setConnectionPoolSize(6L);
+    pooledDataSource.setListenerPoolSize(8L);
+    pooledDataSource.setQueryProperties(Collections.emptyMap());
+    pooledDataSource.setLabels(Collections.emptyMap());
+
+    PooledConnection pooledConnection = pooledDataSource.getPooledConnection();
+    try (Connection connection = pooledConnection.getConnection()) {
+      assertEquals(6L, pooledDataSource.getConnectionPoolManager().getConnectionPoolSize());
+      assertEquals(8L, ((BigQueryPooledConnection) pooledConnection).getListenerPoolSize());
+      BigQueryConnection physicalConnection = connection.unwrap(BigQueryConnection.class);
+      assertEquals(45L, physicalConnection.retryTimeoutInSeconds);
+      assertEquals(250L, physicalConnection.getMaxResults());
+      BigQueryJdbcBaseTest.assertSingleQueryProperty(
+          physicalConnection, TIME_ZONE_KEY, NEW_YORK_TIME_ZONE);
+      assertEquals(ImmutableMap.of("env", "prod"), physicalConnection.getLabels());
     } finally {
       pooledConnection.close();
     }

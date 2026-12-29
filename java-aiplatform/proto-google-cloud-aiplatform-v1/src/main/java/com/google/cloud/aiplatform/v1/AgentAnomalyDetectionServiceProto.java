@@ -81,6 +81,78 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_aiplatform_v1_ListAgentAnomalyDetectionScopesResponse_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_aiplatform_v1_Detector_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_aiplatform_v1_Detector_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_Filter_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_Filter_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_Filter_Operation_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_Filter_Operation_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_Filter_Value_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_Filter_Value_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_Filter_Field_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_Filter_Field_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_Filter_Field_Qualifiers_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_Filter_Field_Qualifiers_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_AnomalyAnalysis_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_AnomalyAnalysis_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_aiplatform_v1_CreateDetectorRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_aiplatform_v1_CreateDetectorRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_aiplatform_v1_ListDetectorsRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_aiplatform_v1_ListDetectorsRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_aiplatform_v1_ListDetectorsResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_aiplatform_v1_ListDetectorsResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_aiplatform_v1_GetDetectorRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_aiplatform_v1_GetDetectorRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_aiplatform_v1_ListDetectorRevisionsRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_aiplatform_v1_ListDetectorRevisionsRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_aiplatform_v1_ListDetectorRevisionsResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_aiplatform_v1_ListDetectorRevisionsResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_aiplatform_v1_UpdateDetectorRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_aiplatform_v1_UpdateDetectorRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_aiplatform_v1_EnableDetectorRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_aiplatform_v1_EnableDetectorRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_aiplatform_v1_DisableDetectorRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_aiplatform_v1_DisableDetectorRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_aiplatform_v1_DeleteDetectorRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_aiplatform_v1_DeleteDetectorRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_aiplatform_v1_GetMonitoredAgentRequest_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_aiplatform_v1_GetMonitoredAgentRequest_fieldAccessorTable;
@@ -136,6 +208,10 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
       internal_static_google_cloud_aiplatform_v1_AnalyzedSession_SeveritySummary_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_aiplatform_v1_AnalyzedSession_SeveritySummary_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_aiplatform_v1_AnalyzedSession_SeveritySummary_DetectorDisplayNamesEntry_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_aiplatform_v1_AnalyzedSession_SeveritySummary_DetectorDisplayNamesEntry_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_aiplatform_v1_AnalyzedSession_SeveritiesEntry_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -208,18 +284,18 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
           + "i/field_behavior.proto\032\031google/api/resou"
           + "rce.proto\0320google/cloud/aiplatform/v1/encryption_spec.proto\032*google/cloud/aiplat"
           + "form/v1/operation.proto\032#google/longrunn"
-          + "ing/operations.proto\032\033google/protobuf/em"
-          + "pty.proto\032\037google/protobuf/timestamp.proto\"\203\005\n"
+          + "ing/operations.proto\032\033google/protobuf/empty.proto\032"
+          + " google/protobuf/field_mask.proto\032\037google/protobuf/timestamp.proto\"\203\005\n"
           + "\032AgentAnomalyDetectionScope\022\022\n"
           + "\004name\030\001 \001(\tB\004\342A\001\010\022\032\n"
           + "\014display_name\030\002 \001(\tB\004\342A\001\001\022\031\n"
           + "\013log_buckets\030\005 \003(\tB\004\342A\001\002\022#\n"
           + "\025observability_buckets\030\006 \003(\tB\004\342A\001\002\022\031\n"
           + "\013auto_enroll\030\007 \001(\010B\004\342A\001\001\022Q\n"
-          + "\005state\030\010 \001(\0162<.google.clo"
-          + "ud.aiplatform.v1.AgentAnomalyDetectionScope.StateB\004\342A\001\003\022J\n"
-          + "\017encryption_spec\030\t \001(\013"
-          + "2*.google.cloud.aiplatform.v1.EncryptionSpecB\005\342A\002\001\005\"`\n"
+          + "\005state\030\010 \001(\0162<.google.cloud.aip"
+          + "latform.v1.AgentAnomalyDetectionScope.StateB\004\342A\001\003\022J\n"
+          + "\017encryption_spec\030\t \001(\0132*.goo"
+          + "gle.cloud.aiplatform.v1.EncryptionSpecB\005\342A\002\001\005\"`\n"
           + "\005State\022\025\n"
           + "\021STATE_UNSPECIFIED\020\000\022\014\n"
           + "\010CREATING\020\001\022\n\n"
@@ -227,16 +303,17 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
           + "\010DELETING\020\003\022\n\n"
           + "\006FAILED\020\004\022\014\n"
           + "\010UPDATING\020\005:\330\001\352A\324\001\n"
-          + "4aiplatform.googleapis.com/AgentAnomalyDetectionScope\022cprojects/{project}/locations"
-          + "/{location}/agentAnomalyDetectionScopes/{agent_anomaly_detection_scope}*\033agentAn"
-          + "omalyDetectionScopes2\032agentAnomalyDetectionScope\"\340\004\n"
+          + "4aiplatform.googleapis.com/AgentAnomalyDetectionS"
+          + "cope\022cprojects/{project}/locations/{location}/agentAnomalyDetectionScopes/{agent"
+          + "_anomaly_detection_scope}*\033agentAnomalyD"
+          + "etectionScopes2\032agentAnomalyDetectionScope\"\340\004\n"
           + "\016MonitoredAgent\022\022\n"
           + "\004name\030\001 \001(\tB\004\342A\001\010\022\032\n"
           + "\014display_name\030\002 \001(\tB\004\342A\001\001\022G\n"
           + "\016agent_resource\030\003"
           + " \001(\0132).google.cloud.aiplatform.v1.AgentResourceB\004\342A\001\002\022O\n"
-          + "\005state\030\004 "
-          + "\001(\0162:.google.cloud.aiplatform.v1.MonitoredAgent.EnablementStateB\004\342A\001\003\022\034\n"
+          + "\005state\030\004 \001(\0162:."
+          + "google.cloud.aiplatform.v1.MonitoredAgent.EnablementStateB\004\342A\001\003\022\034\n"
           + "\016status_message\030\005 \001(\tB\004\342A\001\003\0225\n"
           + "\013create_time\030\010"
           + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0225\n"
@@ -246,19 +323,18 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
           + "\006ACTIVE\020\001\022\014\n"
           + "\010ENABLING\020\003\022\014\n"
           + "\010DISABLED\020\006:\232\001\352A\226\001\n"
-          + "(aiplatform.googleapis.com/MonitoredAgent\022Iproject"
-          + "s/{project}/locations/{location}/monitor"
-          + "edAgents/{monitored_agent}*\017monitoredAgents2\016monitoredAgent\"\313\003\n\r"
-          + "AgentResource\022M\n"
-          + "\n"
+          + "(aiplatform.googleapis.com/MonitoredAgent\022Iprojects/{pro"
+          + "ject}/locations/{location}/monitoredAgen"
+          + "ts/{monitored_agent}*\017monitoredAgents2\016monitoredAgent\"\313\003\n\r"
+          + "AgentResource\022M\n\n"
           + "agent_type\030\001"
           + " \001(\01623.google.cloud.aiplatform.v1.AgentResource.AgentTypeB\004\342A\001\002\022\031\n"
           + "\005agent\030\002 \001(\tB\n"
           + "\342A\001\002\372A\003\n"
           + "\001*\022\026\n"
           + "\010location\030\003 \001(\tB\004\342A\001\003\022W\n"
-          + "\017agent_framework\030\004 \001(\01628.googl"
-          + "e.cloud.aiplatform.v1.AgentResource.AgentFrameworkB\004\342A\001\001\"\242\001\n"
+          + "\017agent_framework\030\004 \001(\01628.google.clou"
+          + "d.aiplatform.v1.AgentResource.AgentFrameworkB\004\342A\001\001\"\242\001\n"
           + "\tAgentType\022\032\n"
           + "\026AGENT_TYPE_UNSPECIFIED\020\000\022\024\n"
           + "\020REASONING_ENGINE\020\001\022\025\n"
@@ -274,8 +350,8 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
           + "\'CreateAgentAnomalyDetectionScopeRequest\022:\n"
           + "\006parent\030\001 \001(\tB*\342A\001\002\372A#\n"
           + "!locations.googleapis.com/Location\022c\n"
-          + "\035agent_anomaly_detection_scope\030\002 \001(\01326.google.cloud."
-          + "aiplatform.v1.AgentAnomalyDetectionScopeB\004\342A\001\002\022.\n"
+          + "\035agent_anomaly_detection_scope\030\002 \001(\01326.google.cloud.aiplat"
+          + "form.v1.AgentAnomalyDetectionScopeB\004\342A\001\002\022.\n"
           + " agent_anomaly_detection_scope_id\030\003 \001(\tB\004\342A\001\002\"\262\001\n"
           + "1CreateAgentAnomalyDetectionScopeOperationMetadata\022N\n"
           + "\020generic_metadata\030\001"
@@ -288,8 +364,8 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
           + "\004name\030\001 \001(\tB=\342A\001\002\372A6\n"
           + "4aiplatform.googleapis.com/AgentAnomalyDetectionScope\"\262\001\n"
           + "1DeleteAgentAnomalyDetectionScopeOperationMetadata\022N\n"
-          + "\020generic_metadata\030\001 \001(\01324.googl"
-          + "e.cloud.aiplatform.v1.GenericOperationMetadata\022-\n"
+          + "\020generic_metadata\030\001 \001(\01324.google.clou"
+          + "d.aiplatform.v1.GenericOperationMetadata\022-\n"
           + "\tdone_time\030\002 \001(\0132\032.google.protobuf.Timestamp\"\227\001\n"
           + "&ListAgentAnomalyDetectionScopesRequest\022:\n"
           + "\006parent\030\001 \001(\tB*\342A\001\002\372A#\n"
@@ -299,7 +375,127 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
           + "\'ListAgentAnomalyDetectionScopesResponse\022^\n"
           + "\036agent_anomaly_detection_scopes\030\001"
           + " \003(\01326.google.cloud.aiplatform.v1.AgentAnomalyDetectionScope\022\027\n"
-          + "\017next_page_token\030\002 \001(\t\"[\n"
+          + "\017next_page_token\030\002 \001(\t\"\243\004\n"
+          + "\010Detector\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\022\032\n"
+          + "\014display_name\030\002 \001(\tB\004\342A\001\001\022\031\n"
+          + "\013description\030\003 \001(\tB\004\342A\001\001\022V\n"
+          + "\026custom_detector_config\030\004"
+          + " \001(\01320.google.cloud.aiplatform.v1.CustomDetectorConfigB\004\342A\001\001\022?\n"
+          + "\005state\030\005 \001(\0162*."
+          + "google.cloud.aiplatform.v1.Detector.StateB\004\342A\001\003\022\031\n"
+          + "\013revision_id\030\006 \001(\tB\004\342A\001\003\022>\n"
+          + "\024revision_create_time\030\007"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022\"\n"
+          + "\024selected_revision_id\030\010 \001(\tB\004\342A\001\003\"8\n"
+          + "\005State\022\025\n"
+          + "\021STATE_UNSPECIFIED\020\000\022\n\n"
+          + "\006ACTIVE\020\001\022\014\n"
+          + "\010DISABLED\020\002:z\352Aw\n"
+          + "\"aiplatform.googleapis.com/Detector\022<proje"
+          + "cts/{project}/locations/{location}/detectors/{detector}*"
+          + "\tdetectors2\010detector\"\304\014\n"
+          + "\024CustomDetectorConfig\022N\n"
+          + "\007filters\030\001 \003(\01327"
+          + ".google.cloud.aiplatform.v1.CustomDetectorConfig.FilterB\004\342A\001\001\022 \n"
+          + "\022filter_combination\030\002 \001(\tB\004\342A\001\001\022`\n"
+          + "\020anomaly_analysis\030\003 \001("
+          + "\0132@.google.cloud.aiplatform.v1.CustomDetectorConfig.AnomalyAnalysisB\004\342A\001\001\032\256\n\n"
+          + "\006Filter\022R\n"
+          + "\005field\030\001 \001(\0132=.google.cloud.aipla"
+          + "tform.v1.CustomDetectorConfig.Filter.FieldB\004\342A\001\002\022Z\n"
+          + "\toperation\030\002 \001(\0132A.google.clo"
+          + "ud.aiplatform.v1.CustomDetectorConfig.Filter.OperationB\004\342A\001\002\022R\n"
+          + "\005value\030\003 \001(\0132=.go"
+          + "ogle.cloud.aiplatform.v1.CustomDetectorConfig.Filter.ValueB\004\342A\001\002\022Y\n"
+          + "\tdata_type\030\004 "
+          + "\001(\0162@.google.cloud.aiplatform.v1.CustomDetectorConfig.Filter.DataTypeB\004\342A\001\001\032\251\002\n"
+          + "\tOperation\022Z\n"
+          + "\004type\030\001 \001(\0162F.google.cloud.a"
+          + "iplatform.v1.CustomDetectorConfig.Filter.Operation.TypeB\004\342A\001\002\"\277\001\n"
+          + "\004Type\022\024\n"
+          + "\020TYPE_UNSPECIFIED\020\000\022\014\n"
+          + "\010CONTAINS\020\001\022\020\n"
+          + "\014NOT_CONTAINS\020\002\022\017\n"
+          + "\013MATCH_REGEX\020\003\022\020\n"
+          + "\014GREATER_THAN\020\004\022\032\n"
+          + "\026GREATER_THAN_OR_EQUALS\020\005\022\r\n"
+          + "\tLESS_THAN\020\006\022\027\n"
+          + "\023LESS_THAN_OR_EQUALS\020\007\022\n\n"
+          + "\006EQUALS\020\010\022\016\n\n"
+          + "NOT_EQUALS\020\t\032\036\n"
+          + "\005Value\022\025\n"
+          + "\007literal\030\001 \001(\tB\004\342A\001\002\032\257\004\n"
+          + "\005Field\022V\n"
+          + "\004type\030\001 \001(\0162B.google"
+          + ".cloud.aiplatform.v1.CustomDetectorConfig.Filter.Field.TypeB\004\342A\001\002\022b\n\n"
+          + "qualifiers\030\002 \001(\0132H.google.cloud.aiplatform.v1.Custo"
+          + "mDetectorConfig.Filter.Field.QualifiersB\004\342A\001\001\032H\n\n"
+          + "Qualifiers\022\027\n"
+          + "\ttool_name\030\001 \001(\tB\004\342A\001\001\022!\n"
+          + "\023tool_parameter_name\030\002 \001(\tB\004\342A\001\001\"\237\002\n"
+          + "\004Type\022\024\n"
+          + "\020TYPE_UNSPECIFIED\020\000\022\024\n"
+          + "\020USER_PROMPT_TEXT\020\001\022\034\n"
+          + "\030USER_PROMPT_LENGTH_CHARS\020\002\022\032\n"
+          + "\026USER_PROMPT_TURN_COUNT\020\003\022\025\n"
+          + "\021LLM_RESPONSE_TEXT\020\004\022\035\n"
+          + "\031LLM_RESPONSE_LENGTH_CHARS\020\005\022\033\n"
+          + "\027LLM_RESPONSE_TURN_COUNT\020\006\022\023\n"
+          + "\017TOOL_CALL_COUNT\020\007\022\022\n"
+          + "\016TOOL_CALL_ARGS\020\010\022\026\n"
+          + "\022TOOL_CALL_RESPONSE\020\t\022\017\n"
+          + "\013ERROR_COUNT\020\n"
+          + "\022\014\n"
+          + "\010AGENT_ID\020\013\"G\n"
+          + "\010DataType\022\031\n"
+          + "\025DATA_TYPE_UNSPECIFIED\020\000\022\n\n"
+          + "\006STRING\020\001\022\n\n"
+          + "\006NUMBER\020\002\022\010\n"
+          + "\004BOOL\020\003\032\'\n"
+          + "\017AnomalyAnalysis\022\024\n"
+          + "\006prompt\030\001 \001(\tB\004\342A\001\002\"\254\001\n"
+          + "\025CreateDetectorRequest\022:\n"
+          + "\006parent\030\001 \001(\tB*\342A\001\002\372A#\n"
+          + "!locations.googleapis.com/Location\022<\n"
+          + "\010detector\030\002"
+          + " \001(\0132$.google.cloud.aiplatform.v1.DetectorB\004\342A\001\002\022\031\n"
+          + "\013detector_id\030\003 \001(\tB\004\342A\001\001\"\205\001\n"
+          + "\024ListDetectorsRequest\022:\n"
+          + "\006parent\030\001 \001(\tB*\342A\001\002\372A#\n"
+          + "!locations.googleapis.com/Location\022\027\n"
+          + "\tpage_size\030\002 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\003 \001(\tB\004\342A\001\001\"i\n"
+          + "\025ListDetectorsResponse\0227\n"
+          + "\tdetectors\030\001 \003(\0132$.google.cloud.aiplatform.v1.Detector\022\027\n"
+          + "\017next_page_token\030\002 \001(\t\"j\n"
+          + "\022GetDetectorRequest\0229\n"
+          + "\004name\030\001 \001(\tB+\342A\001\002\372A$\n"
+          + "\"aiplatform.googleapis.com/Detector\022\031\n"
+          + "\013revision_id\030\002 \001(\tB\004\342A\001\001\"\214\001\n"
+          + "\034ListDetectorRevisionsRequest\0229\n"
+          + "\004name\030\001 \001(\tB+\342A\001\002\372A$\n"
+          + "\"aiplatform.googleapis.com/Detector\022\027\n"
+          + "\tpage_size\030\002 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\003 \001(\tB\004\342A\001\001\"q\n"
+          + "\035ListDetectorRevisionsResponse\0227\n"
+          + "\tdetectors\030\001 \003(\0132$.google.cloud.aiplatform.v1.Detector\022\027\n"
+          + "\017next_page_token\030\002 \001(\t\"\214\001\n"
+          + "\025UpdateDetectorRequest\022<\n"
+          + "\010detector\030\001"
+          + " \001(\0132$.google.cloud.aiplatform.v1.DetectorB\004\342A\001\002\0225\n"
+          + "\013update_mask\030\002"
+          + " \001(\0132\032.google.protobuf.FieldMaskB\004\342A\001\001\"m\n"
+          + "\025EnableDetectorRequest\0229\n"
+          + "\004name\030\001 \001(\tB+\342A\001\002\372A$\n"
+          + "\"aiplatform.googleapis.com/Detector\022\031\n"
+          + "\013revision_id\030\002 \001(\tB\004\342A\001\001\"S\n"
+          + "\026DisableDetectorRequest\0229\n"
+          + "\004name\030\001 \001(\tB+\342A\001\002\372A$\n"
+          + "\"aiplatform.googleapis.com/Detector\"R\n"
+          + "\025DeleteDetectorRequest\0229\n"
+          + "\004name\030\001 \001(\tB+\342A\001\002\372A$\n"
+          + "\"aiplatform.googleapis.com/Detector\"[\n"
           + "\030GetMonitoredAgentRequest\022?\n"
           + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
           + "(aiplatform.googleapis.com/MonitoredAgent\"\241\001\n"
@@ -324,26 +520,26 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
           + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
           + "(aiplatform.googleapis.com/MonitoredAgent\"x\n"
           + "&DisableMonitoredAgentOperationMetadata\022N\n"
-          + "\020generic_metadata\030\001 \001(\01324"
-          + ".google.cloud.aiplatform.v1.GenericOperationMetadata\"[\n"
+          + "\020generic_metadata\030\001 \001(\01324.g"
+          + "oogle.cloud.aiplatform.v1.GenericOperationMetadata\"[\n"
           + "\030ClearTrainingDataRequest\022?\n"
           + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
           + "(aiplatform.googleapis.com/MonitoredAgent\"\033\n"
           + "\031ClearTrainingDataResponse\"\243\001\n"
           + "\"ClearTrainingDataOperationMetadata\022N\n"
-          + "\020generic_metadata\030\001 \001(\0132"
-          + "4.google.cloud.aiplatform.v1.GenericOperationMetadata\022-\n"
+          + "\020generic_metadata\030\001 \001(\01324."
+          + "google.cloud.aiplatform.v1.GenericOperationMetadata\022-\n"
           + "\tdone_time\030\002 \001(\0132\032.google.protobuf.Timestamp\"\231\002\n\n"
           + "Assessment\022Q\n"
-          + "\021detector_findings\030\001 \003(\01326.google.cloud.ai"
-          + "platform.v1.Assessment.DetectorFinding\032\267\001\n"
+          + "\021detector_findings\030\001"
+          + " \003(\01326.google.cloud.aiplatform.v1.Assessment.DetectorFinding\032\267\001\n"
           + "\017DetectorFinding\022\023\n"
           + "\013detector_id\030\001 \001(\t\022\024\n"
           + "\014display_name\030\002 \001(\t\0226\n"
           + "\010severity\030\003 \001(\0162$.google.cloud.aiplatform.v1.Severity\022\023\n"
           + "\013explanation\030\004 \001(\t\022\023\n"
           + "\013probability\030\005 \001(\001\022\027\n"
-          + "\017recommendations\030\006 \003(\t\"\251\n\n"
+          + "\017recommendations\030\006 \003(\t\"\343\013\n"
           + "\017AnalyzedSession\022\022\n"
           + "\004name\030\001 \001(\tB\004\342A\001\010\022\030\n\n"
           + "session_id\030\002 \001(\tB\004\342A\001\003\022\025\n"
@@ -357,8 +553,8 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
           + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022@\n\n"
           + "assessment\030\007"
           + " \001(\0132&.google.cloud.aiplatform.v1.AssessmentB\004\342A\001\003\022U\n\n"
-          + "severities\030\010 \003(\0132"
-          + ";.google.cloud.aiplatform.v1.AnalyzedSession.SeveritiesEntryB\004\342A\001\003\022U\n\r"
+          + "severities\030\010 \003(\0132;."
+          + "google.cloud.aiplatform.v1.AnalyzedSession.SeveritiesEntryB\004\342A\001\003\022U\n\r"
           + "session_state\030\t"
           + " \001(\01628.google.cloud.aiplatform.v1.AnalyzedSession.SessionStateB\004\342A\001\003\022"
           + " \n"
@@ -368,71 +564,77 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
           + " \001(\0162:.google.cloud.aiplatform.v1.MonitoredAgent.EnablementStateB\004\342A\001\003\022\026\n"
           + "\010location\030\014 \001(\tB\004\342A\001\003\022M\n\n"
           + "agent_type\030\r"
-          + " \001(\01623"
-          + ".google.cloud.aiplatform.v1.AgentResource.AgentTypeB\004\342A\001\003\032\203\001\n"
+          + " \001(\01623.g"
+          + "oogle.cloud.aiplatform.v1.AgentResource.AgentTypeB\004\342A\001\003\032\275\002\n"
           + "\017SeveritySummary\022\024\n"
           + "\014detector_ids\030\001 \003(\t\022<\n"
           + "\016severity_level\030\002 \001(\0162$.google.cloud.aiplatform.v1.Severity\022\034\n"
-          + "\016sessions_count\030\003 \001(\005B\004\342A\001\003\032n\n"
+          + "\016sessions_count\030\003 \001(\005B\004\342A\001\003\022{\n"
+          + "\026detector_display_names\030\004 \003(\0132U.google.cloud.aip"
+          + "latform.v1.AnalyzedSession.SeveritySummary.DetectorDisplayNamesEntryB\004\342A\001\003\032;\n"
+          + "\031DetectorDisplayNamesEntry\022\013\n"
+          + "\003key\030\001 \001(\t\022\r\n"
+          + "\005value\030\002 \001(\t:\0028\001\032n\n"
           + "\017SeveritiesEntry\022\013\n"
           + "\003key\030\001 \001(\t\022J\n"
-          + "\005value\030\002 \001(\0132;"
-          + ".google.cloud.aiplatform.v1.AnalyzedSession.SeveritySummary:\0028\001\"\246\001\n"
+          + "\005value\030\002 \001(\0132;.google.cloud.ai"
+          + "platform.v1.AnalyzedSession.SeveritySummary:\0028\001\"\246\001\n"
           + "\014SessionState\022\035\n"
           + "\031SESSION_STATE_UNSPECIFIED\020\000\022\034\n"
           + "\030SESSION_STATE_UNANALYZED\020\001\022\035\n"
           + "\031SESSION_STATE_NOT_FLAGGED\020\002\022\031\n"
           + "\025SESSION_STATE_FLAGGED\020\003\022\037\n"
           + "\033SESSION_STATE_LLM_UNFLAGGED\020\004:\301\001\352A\275\001\n"
-          + ")aiplatform.googleapis.com/AnalyzedSession\022mprojects/{project}/locations/{locati"
-          + "on}/monitoredAgents/{monitored_agent}/an"
-          + "alyzedSessions/{analyzed_session}*\020analyzedSessions2\017analyzedSession\"\206\002\n"
+          + ")aiplatform.googleapis.com/AnalyzedSession\022mprojects/{pr"
+          + "oject}/locations/{location}/monitoredAgents/{monitored_agent}/analyzedSessions/{"
+          + "analyzed_session}*\020analyzedSessions2\017analyzedSession\"\206\002\n"
           + "\033ListAnalyzedSessionsRequest\022A\n"
           + "\006parent\030\001 \001(\tB1\342A\001\002\372A*\n"
           + "(aiplatform.googleapis.com/MonitoredAgent\022\027\n"
           + "\tpage_size\030\002 \001(\005B\004\342A\001\001\022\030\n\n"
           + "page_token\030\003 \001(\tB\004\342A\001\001\022\024\n"
           + "\006filter\030\004 \001(\tB\004\342A\001\001\022C\n"
-          + "\004view\030\005"
-          + " \001(\0162/.google.cloud.aiplatform.v1.AnalyzedSessionViewB\004\342A\001\001\022\026\n"
+          + "\004view\030\005 \001(\0162/"
+          + ".google.cloud.aiplatform.v1.AnalyzedSessionViewB\004\342A\001\001\022\026\n"
           + "\010order_by\030\006 \001(\tB\004\342A\001\001\"\320\004\n"
           + "\034ListAnalyzedSessionsResponse\022F\n"
-          + "\021analyzed_sessions\030\001 \003(\0132+.goog"
-          + "le.cloud.aiplatform.v1.AnalyzedSession\022\027\n"
+          + "\021analyzed_sessions\030\001"
+          + " \003(\0132+.google.cloud.aiplatform.v1.AnalyzedSession\022\027\n"
           + "\017next_page_token\030\002 \001(\t\022U\n"
-          + "\007summary\030\003 \001(\013"
-          + "2D.google.cloud.aiplatform.v1.ListAnalyzedSessionsResponse.ViewSummary\032\367\002\n"
+          + "\007summary\030\003 \001(\0132D.google.cloud."
+          + "aiplatform.v1.ListAnalyzedSessionsResponse.ViewSummary\032\367\002\n"
           + "\013ViewSummary\022h\n\n"
-          + "severities\030\001 \003(\0132T.google.clou"
-          + "d.aiplatform.v1.ListAnalyzedSessionsResponse.ViewSummary.SeveritiesEntry\022 \n"
+          + "severities\030\001 \003(\0132T.google.cloud.aiplatform.v1."
+          + "ListAnalyzedSessionsResponse.ViewSummary.SeveritiesEntry\022 \n"
           + "\030anomalous_sessions_count\030\002 \001(\005\022\034\n"
           + "\024total_sessions_count\030\003 \001(\005\022$\n"
           + "\026anomalous_agents_count\030\004 \001(\005B\004\342A\001\003\022(\n"
           + "\032llm_scanned_sessions_count\030\005 \001(\005B\004\342A\001\003\032n\n"
           + "\017SeveritiesEntry\022\013\n"
           + "\003key\030\001 \001(\t\022J\n"
-          + "\005value\030\002 \001(\0132;.google.cloud.a"
-          + "iplatform.v1.AnalyzedSession.SeveritySummary:\0028\001\"\242\001\n"
+          + "\005value\030\002"
+          + " \001(\0132;.google.cloud.aiplatform.v1.AnalyzedSession.SeveritySummary:\0028\001\"\242\001\n"
           + "\031GetAnalyzedSessionRequest\022@\n"
           + "\004name\030\001 \001(\tB2\342A\001\002\372A+\n"
           + ")aiplatform.googleapis.com/AnalyzedSession\022C\n"
-          + "\004view\030\002 \001(\0162/"
-          + ".google.cloud.aiplatform.v1.AnalyzedSessionViewB\004\342A\001\001\"\330\004\n"
+          + "\004view\030\002 \001(\0162/.google.cloud.ai"
+          + "platform.v1.AnalyzedSessionViewB\004\342A\001\001\"\330\004\n"
           + "\022AnalyzedInvocation\022\022\n"
           + "\004name\030\001 \001(\tB\004\342A\001\010\022\033\n\r"
           + "invocation_id\030\002 \001(\tB\004\342A\001\003\022@\n\n"
           + "assessment\030\003"
           + " \001(\0132&.google.cloud.aiplatform.v1.AssessmentB\004\342A\001\003\022^\n"
-          + "\020invocation_state\030\004 \001(\0162>.google.cloud.aiplatf"
-          + "orm.v1.AnalyzedInvocation.InvocationStateB\004\342A\001\003\"w\n"
+          + "\020invocation_state\030\004 \001("
+          + "\0162>.google.cloud.aiplatform.v1.AnalyzedInvocation.InvocationStateB\004\342A\001\003\"w\n"
           + "\017InvocationState\022 \n"
           + "\034INVOCATION_STATE_UNSPECIFIED\020\000\022\036\n"
           + "\032INVOCATION_STATE_ANOMALOUS\020\001\022\"\n"
           + "\036INVOCATION_STATE_NOT_ANOMALOUS\020\002:\365\001\352A\361\001\n"
-          + ",aiplatform.googleapis.com/AnalyzedInvocation\022\227\001projects/{projec"
-          + "t}/locations/{location}/monitoredAgents/{monitored_agent}/analyzedSessions/{anal"
-          + "yzed_session}/analyzedInvocations/{analy"
-          + "zed_invocation}*\023analyzedInvocations2\022analyzedInvocation\"c\n"
+          + ",aiplatform.googleapis.com/AnalyzedInvoc"
+          + "ation\022\227\001projects/{project}/locations/{lo"
+          + "cation}/monitoredAgents/{monitored_agent}/analyzedSessions/{analyzed_session}/an"
+          + "alyzedInvocations/{analyzed_invocation}*"
+          + "\023analyzedInvocations2\022analyzedInvocation\"c\n"
           + "\034GetAnalyzedInvocationRequest\022C\n"
           + "\004name\030\001 \001(\tB5\342A\001\002\372A.\n"
           + ",aiplatform.googleapis.com/AnalyzedInvocation\"\227\001\n"
@@ -442,8 +644,8 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
           + "\tpage_size\030\002 \001(\005B\004\342A\001\001\022\030\n\n"
           + "page_token\030\003 \001(\tB\004\342A\001\001\"\210\001\n"
           + "\037ListAnalyzedInvocationsResponse\022L\n"
-          + "\024analyzed_invocations\030\001"
-          + " \003(\0132..google.cloud.aiplatform.v1.AnalyzedInvocation\022\027\n"
+          + "\024analyzed_invocations\030\001 \003("
+          + "\0132..google.cloud.aiplatform.v1.AnalyzedInvocation\022\027\n"
           + "\017next_page_token\030\002 \001(\t\"\256\001\n"
           + " AggregateAnalyzedSessionsRequest\022A\n"
           + "\006parent\030\001 \001(\tB1\342A\001\002\372A*\n"
@@ -452,30 +654,31 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
           + "\tpage_size\030\003 \001(\005B\004\342A\001\001\022\030\n\n"
           + "page_token\030\004 \001(\tB\004\342A\001\001\"\210\007\n"
           + "!AggregateAnalyzedSessionsResponse\022f\n"
-          + "\020agent_aggregates\030\001 \003(\0132L.google.cloud.aiplatform.v1"
-          + ".AggregateAnalyzedSessionsResponse.AgentAggregate\022U\n"
-          + "\007summary\030\002 \001(\0132D.google.clou"
-          + "d.aiplatform.v1.ListAnalyzedSessionsResponse.ViewSummary\022\027\n"
+          + "\020agent_aggregates\030\001 \003(\0132L.go"
+          + "ogle.cloud.aiplatform.v1.AggregateAnalyzedSessionsResponse.AgentAggregate\022U\n"
+          + "\007summary\030\002 \001(\0132D.google.cloud.aiplatform.v1."
+          + "ListAnalyzedSessionsResponse.ViewSummary\022\027\n"
           + "\017next_page_token\030\003 \001(\t\032\212\005\n"
           + "\016AgentAggregate\022\027\n"
           + "\017monitored_agent\030\001 \001(\t\022#\n"
           + "\023agent_resource_name\030\002 \001(\tB\006\372A\003\n"
           + "\001*\022 \n"
           + "\022agent_display_name\030\007 \001(\tB\004\342A\001\003\022V\n"
-          + "\014agent_status\030\010 \001(\0162:.google.cloud.aiplat"
-          + "form.v1.MonitoredAgent.EnablementStateB\004\342A\001\003\022\026\n"
+          + "\014agent_status\030\010 \001"
+          + "(\0162:.google.cloud.aiplatform.v1.MonitoredAgent.EnablementStateB\004\342A\001\003\022\026\n"
           + "\010location\030\t \001(\tB\004\342A\001\003\022M\n\n"
           + "agent_type\030\n"
-          + " \001(\01623.google.cloud.aiplatform.v1.AgentResource.AgentTypeB\004\342A\001\003\022\034\n"
+          + " \001(\01623.googl"
+          + "e.cloud.aiplatform.v1.AgentResource.AgentTypeB\004\342A\001\003\022\034\n"
           + "\024total_sessions_count\030\003 \001(\005\022 \n"
           + "\030anomalous_sessions_count\030\004 \001(\005\0227\n"
           + "\023latest_session_time\030\005 \001(\0132\032.google.protobuf.Timestamp\022p\n\n"
-          + "severities\030\006 \003(\0132\\.google.cloud.aiplatform.v1.Ag"
-          + "gregateAnalyzedSessionsResponse.AgentAggregate.SeveritiesEntry\032n\n"
+          + "severities\030\006 \003(\0132\\.google.cloud.aiplatform.v1.AggregateAnalyzedS"
+          + "essionsResponse.AgentAggregate.SeveritiesEntry\032n\n"
           + "\017SeveritiesEntry\022\013\n"
           + "\003key\030\001 \001(\t\022J\n"
-          + "\005value\030\002 \001(\0132;.google.c"
-          + "loud.aiplatform.v1.AnalyzedSession.SeveritySummary:\0028\001*}\n"
+          + "\005value\030\002 \001(\0132;.google.cloud.aiplatform."
+          + "v1.AnalyzedSession.SeveritySummary:\0028\001*}\n"
           + "\023AnalyzedSessionView\022%\n"
           + "!ANALYZED_SESSION_VIEW_UNSPECIFIED\020\000\022\037\n"
           + "\033ANALYZED_SESSION_VIEW_BASIC\020\001\022\036\n"
@@ -485,79 +688,123 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
           + "\014SEVERITY_LOW\020\001\022\023\n"
           + "\017SEVERITY_MEDIUM\020\002\022\021\n\r"
           + "SEVERITY_HIGH\020\003\022\025\n"
-          + "\021SEVERITY_CRITICAL\020\0042\277\034\n"
+          + "\021SEVERITY_CRITICAL\020\0042\247(\n"
           + "\034AgentAnomalyDetectionService\022\351\001\n"
-          + "\035GetAgentAnomalyDetectionScope\022@.google.cloud.aiplatform.v1.Get"
-          + "AgentAnomalyDetectionScopeRequest\0326.google.cloud.aiplatform.v1.AgentAnomalyDetec"
-          + "tionScope\"N\332A\004name\202\323\344\223\002A\022?/v1/{name=proj"
-          + "ects/*/locations/*/agentAnomalyDetectionScopes/*}\022\271\001\n"
-          + "\021GetMonitoredAgent\0224.google.cloud.aiplatform.v1.GetMonitoredAgentRe"
-          + "quest\032*.google.cloud.aiplatform.v1.Monit"
-          + "oredAgent\"B\332A\004name\202\323\344\223\0025\0223/v1/{name=proj"
-          + "ects/*/locations/*/monitoredAgents/*}\022\314\001\n"
-          + "\023ListMonitoredAgents\0226.google.cloud.aip"
-          + "latform.v1.ListMonitoredAgentsRequest\0327.google.cloud.aiplatform.v1.ListMonitored"
-          + "AgentsResponse\"D\332A\006parent\202\323\344\223\0025\0223/v1/{pa"
-          + "rent=projects/*/locations/*}/monitoredAgents\022\367\001\n"
-          + "\024EnableMonitoredAgent\0227.google.cloud.aiplatform.v1.EnableMonitoredAgentR"
-          + "equest\032\035.google.longrunning.Operation\"\206\001\312A7\n"
-          + "\016MonitoredAgent\022%EnableMonitoredAgen"
-          + "tOperationMetadata\332A\004name\202\323\344\223\002?\":/v1/{na"
-          + "me=projects/*/locations/*/monitoredAgents/*}:enable:\001*\022\373\001\n"
-          + "\025DisableMonitoredAgent\0228.google.cloud.aiplatform.v1.DisableMon"
-          + "itoredAgentRequest\032\035.google.longrunning.Operation\"\210\001\312A8\n"
-          + "\016MonitoredAgent\022&DisableMonitoredAgentOperationMetadata\332A\004name\202\323"
-          + "\344\223\002@\";/v1/{name=projects/*/locations/*/monitoredAgents/*}:disable:\001*\022\244\002\n"
-          + " DeleteAgentAnomalyDetectionScope\022C.google.cloud"
-          + ".aiplatform.v1.DeleteAgentAnomalyDetecti"
-          + "onScopeRequest\032\035.google.longrunning.Operation\"\233\001\312AJ\n"
-          + "\025google.protobuf.Empty\0221DeleteAgentAnomalyDetectionScopeOperationMet"
-          + "adata\332A\004name\202\323\344\223\002A*?/v1/{name=projects/*"
-          + "/locations/*/agentAnomalyDetectionScopes/*}\022\211\003\n"
-          + " CreateAgentAnomalyDetectionScope\022C.google.cloud.aiplatform.v1.CreateAgen"
-          + "tAnomalyDetectionScopeRequest\032\035.google.longrunning.Operation\"\200\002\312AO\n"
-          + "\032AgentAnomalyDetectionScope\0221CreateAgentAnomalyDetect"
-          + "ionScopeOperationMetadata\332AEparent,agent_anomaly_detection_scope,agent_anomaly_d"
-          + "etection_scope_id\202\323\344\223\002`\"?/v1/{parent=pro"
-          + "jects/*/locations/*}/agentAnomalyDetecti"
-          + "onScopes:\035agent_anomaly_detection_scope\022\374\001\n"
-          + "\037ListAgentAnomalyDetectionScopes\022B.google.cloud.aiplatform.v1.ListAgentAnomal"
-          + "yDetectionScopesRequest\032C.google.cloud.aiplatform.v1.ListAgentAnomalyDetectionSc"
-          + "opesResponse\"P\332A\006parent\202\323\344\223\002A\022?/v1/{pare"
-          + "nt=projects/*/locations/*}/agentAnomalyDetectionScopes\022\342\001\n"
-          + "\024ListAnalyzedSessions\0227.google.cloud.aiplatform.v1.ListAnalyze"
-          + "dSessionsRequest\0328.google.cloud.aiplatfo"
-          + "rm.v1.ListAnalyzedSessionsResponse\"W\332A\006p"
-          + "arent\202\323\344\223\002H\022F/v1/{parent=projects/*/loca"
-          + "tions/*/monitoredAgents/*}/analyzedSessions\022\317\001\n"
-          + "\022GetAnalyzedSession\0225.google.cloud.aiplatform.v1.GetAnalyzedSessionReques"
-          + "t\032+.google.cloud.aiplatform.v1.AnalyzedS"
-          + "ession\"U\332A\004name\202\323\344\223\002H\022F/v1/{name=project"
-          + "s/*/locations/*/monitoredAgents/*/analyzedSessions/*}\022\201\002\n"
-          + "\027ListAnalyzedInvocations\022:.google.cloud.aiplatform.v1.ListAnaly"
-          + "zedInvocationsRequest\032;.google.cloud.aiplatform.v1.ListAnalyzedInvocationsRespon"
-          + "se\"m\332A\006parent\202\323\344\223\002^\022\\/v1/{parent=project"
-          + "s/*/locations/*/monitoredAgents/*/analyzedSessions/*}/analyzedInvocations\022\356\001\n"
-          + "\025GetAnalyzedInvocation\0228.google.cloud.aipla"
-          + "tform.v1.GetAnalyzedInvocationRequest\032..google.cloud.aiplatform.v1.AnalyzedInvoc"
-          + "ation\"k\332A\004name\202\323\344\223\002^\022\\/v1/{name=projects"
-          + "/*/locations/*/monitoredAgents/*/analyzedSessions/*/analyzedInvocations/*}\022\373\001\n"
-          + "\031AggregateAnalyzedSessions\022<.google.cloud."
-          + "aiplatform.v1.AggregateAnalyzedSessionsRequest\032=.google.cloud.aiplatform.v1.Aggr"
-          + "egateAnalyzedSessionsResponse\"a\332A\006parent"
-          + "\202\323\344\223\002R\022P/v1/{parent=projects/*/locations"
-          + "/*/monitoredAgents/*}/analyzedSessions:aggregate\022\204\002\n"
-          + "\021ClearTrainingData\0224.google.cloud.aiplatform.v1.ClearTrainingDataReq"
-          + "uest\032\035.google.longrunning.Operation\"\231\001\312A?\n"
-          + "\031ClearTrainingDataResponse\022\"ClearTrain"
-          + "ingDataOperationMetadata\332A\004name\202\323\344\223\002J\"E/"
+          + "\035GetAgentAnomalyDetectionScope\022@.google.cloud.aiplatform.v1.GetAgentAnomalyDete"
+          + "ctionScopeRequest\0326.google.cloud.aiplatf"
+          + "orm.v1.AgentAnomalyDetectionScope\"N\332A\004na"
+          + "me\202\323\344\223\002A\022?/v1/{name=projects/*/locations/*/agentAnomalyDetectionScopes/*}\022\271\001\n"
+          + "\021GetMonitoredAgent\0224.google.cloud.aiplatfor"
+          + "m.v1.GetMonitoredAgentRequest\032*.google.c"
+          + "loud.aiplatform.v1.MonitoredAgent\"B\332A\004na"
+          + "me\202\323\344\223\0025\0223/v1/{name=projects/*/locations/*/monitoredAgents/*}\022\314\001\n"
+          + "\023ListMonitoredAgents\0226.google.cloud.aiplatform.v1.ListM"
+          + "onitoredAgentsRequest\0327.google.cloud.aiplatform.v1.ListMonitoredAgentsResponse\"D"
+          + "\332A\006parent\202\323\344\223\0025\0223/v1/{parent=projects/*/locations/*}/monitoredAgents\022\367\001\n"
+          + "\024EnableMonitoredAgent\0227.google.cloud.aiplatform."
+          + "v1.EnableMonitoredAgentRequest\032\035.google.longrunning.Operation\"\206\001\312A7\n"
+          + "\016MonitoredAgent\022%EnableMonitoredAgentOperationMetada"
+          + "ta\332A\004name\202\323\344\223\002?\":/v1/{name=projects/*/lo"
+          + "cations/*/monitoredAgents/*}:enable:\001*\022\373\001\n"
+          + "\025DisableMonitoredAgent\0228.google.cloud."
+          + "aiplatform.v1.DisableMonitoredAgentRequest\032\035.google.longrunning.Operation\"\210\001\312A8\n"
+          + "\016MonitoredAgent\022&DisableMonitoredAgentOp"
+          + "erationMetadata\332A\004name\202\323\344\223\002@\";/v1/{name="
+          + "projects/*/locations/*/monitoredAgents/*}:disable:\001*\022\244\002\n"
+          + " DeleteAgentAnomalyDetectionScope\022C.google.cloud.aiplatform.v1.D"
+          + "eleteAgentAnomalyDetectionScopeRequest\032\035.google.longrunning.Operation\"\233\001\312AJ\n"
+          + "\025google.protobuf.Empty\0221DeleteAgentAnomalyDe"
+          + "tectionScopeOperationMetadata\332A\004name\202\323\344\223"
+          + "\002A*?/v1/{name=projects/*/locations/*/agentAnomalyDetectionScopes/*}\022\211\003\n"
+          + " CreateAgentAnomalyDetectionScope\022C.google.cloud."
+          + "aiplatform.v1.CreateAgentAnomalyDetectio"
+          + "nScopeRequest\032\035.google.longrunning.Operation\"\200\002\312AO\n"
+          + "\032AgentAnomalyDetectionScope\0221CreateAgentAnomalyDetectionScopeOperatio"
+          + "nMetadata\332AEparent,agent_anomaly_detection_scope,agent_anomaly_detection_scope_i"
+          + "d\202\323\344\223\002`\"?/v1/{parent=projects/*/location"
+          + "s/*}/agentAnomalyDetectionScopes:\035agent_anomaly_detection_scope\022\374\001\n"
+          + "\037ListAgentAnomalyDetectionScopes\022B.google.cloud.aipla"
+          + "tform.v1.ListAgentAnomalyDetectionScopesRequest\032C.google.cloud.aiplatform.v1.Lis"
+          + "tAgentAnomalyDetectionScopesResponse\"P\332A"
+          + "\006parent\202\323\344\223\002A\022?/v1/{parent=projects/*/lo"
+          + "cations/*}/agentAnomalyDetectionScopes\022\310\001\n"
+          + "\016CreateDetector\0221.google.cloud.aiplatf"
+          + "orm.v1.CreateDetectorRequest\032$.google.cl"
+          + "oud.aiplatform.v1.Detector\"]\332A\033parent,de"
+          + "tector,detector_id\202\323\344\223\0029\"-/v1/{parent=pr"
+          + "ojects/*/locations/*}/detectors:\010detector\022\264\001\n\r"
+          + "ListDetectors\0220.google.cloud.aiplatform.v1.ListDetectorsRequest\0321.google.c"
+          + "loud.aiplatform.v1.ListDetectorsResponse"
+          + "\">\332A\006parent\202\323\344\223\002/\022-/v1/{parent=projects/*/locations/*}/detectors\022\241\001\n"
+          + "\013GetDetector\022..google.cloud.aiplatform.v1.GetDetecto"
+          + "rRequest\032$.google.cloud.aiplatform.v1.De"
+          + "tector\"<\332A\004name\202\323\344\223\002/\022-/v1/{name=projects/*/locations/*/detectors/*}\022\330\001\n"
+          + "\025ListDetectorRevisions\0228.google.cloud.aiplatform"
+          + ".v1.ListDetectorRevisionsRequest\0329.google.cloud.aiplatform.v1.ListDetectorRevisi"
+          + "onsResponse\"J\332A\004name\202\323\344\223\002=\022;/v1/{name=pr"
+          + "ojects/*/locations/*/detectors/*}:listRevisions\022\312\001\n"
+          + "\016UpdateDetector\0221.google.cloud.aiplatform.v1.UpdateDetectorRequest\032$."
+          + "google.cloud.aiplatform.v1.Detector\"_\332A\024"
+          + "detector,update_mask\202\323\344\223\002B26/v1/{detecto",
+      "r.name=projects/*/locations/*/detectors/"
+          + "*}:\010detector\022\304\001\n\016EnableDetector\0221.google"
+          + ".cloud.aiplatform.v1.EnableDetectorReque"
+          + "st\032$.google.cloud.aiplatform.v1.Detector"
+          + "\"Y\332A\004name\332A\020name,revision_id\202\323\344\223\0029\"4/v1/"
+          + "{name=projects/*/locations/*/detectors/*"
+          + "}:enable:\001*\022\264\001\n\017DisableDetector\0222.google"
+          + ".cloud.aiplatform.v1.DisableDetectorRequ"
+          + "est\032$.google.cloud.aiplatform.v1.Detecto"
+          + "r\"G\332A\004name\202\323\344\223\002:\"5/v1/{name=projects/*/l"
+          + "ocations/*/detectors/*}:disable:\001*\022\231\001\n\016D"
+          + "eleteDetector\0221.google.cloud.aiplatform."
+          + "v1.DeleteDetectorRequest\032\026.google.protob"
+          + "uf.Empty\"<\332A\004name\202\323\344\223\002/*-/v1/{name=proje"
+          + "cts/*/locations/*/detectors/*}\022\342\001\n\024ListA"
+          + "nalyzedSessions\0227.google.cloud.aiplatfor"
+          + "m.v1.ListAnalyzedSessionsRequest\0328.googl"
+          + "e.cloud.aiplatform.v1.ListAnalyzedSessio"
+          + "nsResponse\"W\332A\006parent\202\323\344\223\002H\022F/v1/{parent"
+          + "=projects/*/locations/*/monitoredAgents/"
+          + "*}/analyzedSessions\022\317\001\n\022GetAnalyzedSessi"
+          + "on\0225.google.cloud.aiplatform.v1.GetAnaly"
+          + "zedSessionRequest\032+.google.cloud.aiplatf"
+          + "orm.v1.AnalyzedSession\"U\332A\004name\202\323\344\223\002H\022F/"
           + "v1/{name=projects/*/locations/*/monitore"
-          + "dAgents/*}:clearTrainingData:\001*\032M\312A\031aipl"
-          + "atform.googleapis.com\322A.https://www.googleapis.com/auth/cloud-platformB\337\001\n"
-          + "\036com.google.cloud.aiplatform.v1B!AgentAnomalyD"
-          + "etectionServiceProtoP\001Z>cloud.google.com/go/aiplatform/apiv1/aiplatformpb;aiplat"
-          + "formpb\252\002\032Google.Cloud.AIPlatform.V1\312\002\032Go"
-          + "ogle\\Cloud\\AIPlatform\\V1\352\002\035Google::Cloud::AIPlatform::V1b\006proto3"
+          + "dAgents/*/analyzedSessions/*}\022\201\002\n\027ListAn"
+          + "alyzedInvocations\022:.google.cloud.aiplatf"
+          + "orm.v1.ListAnalyzedInvocationsRequest\032;."
+          + "google.cloud.aiplatform.v1.ListAnalyzedI"
+          + "nvocationsResponse\"m\332A\006parent\202\323\344\223\002^\022\\/v1"
+          + "/{parent=projects/*/locations/*/monitore"
+          + "dAgents/*/analyzedSessions/*}/analyzedIn"
+          + "vocations\022\356\001\n\025GetAnalyzedInvocation\0228.go"
+          + "ogle.cloud.aiplatform.v1.GetAnalyzedInvo"
+          + "cationRequest\032..google.cloud.aiplatform."
+          + "v1.AnalyzedInvocation\"k\332A\004name\202\323\344\223\002^\022\\/v"
+          + "1/{name=projects/*/locations/*/monitored"
+          + "Agents/*/analyzedSessions/*/analyzedInvo"
+          + "cations/*}\022\373\001\n\031AggregateAnalyzedSessions"
+          + "\022<.google.cloud.aiplatform.v1.AggregateA"
+          + "nalyzedSessionsRequest\032=.google.cloud.ai"
+          + "platform.v1.AggregateAnalyzedSessionsRes"
+          + "ponse\"a\332A\006parent\202\323\344\223\002R\022P/v1/{parent=proj"
+          + "ects/*/locations/*/monitoredAgents/*}/an"
+          + "alyzedSessions:aggregate\022\204\002\n\021ClearTraini"
+          + "ngData\0224.google.cloud.aiplatform.v1.Clea"
+          + "rTrainingDataRequest\032\035.google.longrunnin"
+          + "g.Operation\"\231\001\312A?\n\031ClearTrainingDataResp"
+          + "onse\022\"ClearTrainingDataOperationMetadata"
+          + "\332A\004name\202\323\344\223\002J\"E/v1/{name=projects/*/loca"
+          + "tions/*/monitoredAgents/*}:clearTraining"
+          + "Data:\001*\032M\312A\031aiplatform.googleapis.com\322A."
+          + "https://www.googleapis.com/auth/cloud-pl"
+          + "atformB\337\001\n\036com.google.cloud.aiplatform.v"
+          + "1B!AgentAnomalyDetectionServiceProtoP\001Z>"
+          + "cloud.google.com/go/aiplatform/apiv1/aip"
+          + "latformpb;aiplatformpb\252\002\032Google.Cloud.AI"
+          + "Platform.V1\312\002\032Google\\Cloud\\AIPlatform\\V1"
+          + "\352\002\035Google::Cloud::AIPlatform::V1b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -571,6 +818,7 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
               com.google.cloud.aiplatform.v1.OperationProto.getDescriptor(),
               com.google.longrunning.OperationsProto.getDescriptor(),
               com.google.protobuf.EmptyProto.getDescriptor(),
+              com.google.protobuf.FieldMaskProto.getDescriptor(),
               com.google.protobuf.TimestampProto.getDescriptor(),
             });
     internal_static_google_cloud_aiplatform_v1_AgentAnomalyDetectionScope_descriptor =
@@ -665,8 +913,163 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
             new java.lang.String[] {
               "AgentAnomalyDetectionScopes", "NextPageToken",
             });
-    internal_static_google_cloud_aiplatform_v1_GetMonitoredAgentRequest_descriptor =
+    internal_static_google_cloud_aiplatform_v1_Detector_descriptor =
         getDescriptor().getMessageType(10);
+    internal_static_google_cloud_aiplatform_v1_Detector_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_aiplatform_v1_Detector_descriptor,
+            new java.lang.String[] {
+              "Name",
+              "DisplayName",
+              "Description",
+              "CustomDetectorConfig",
+              "State",
+              "RevisionId",
+              "RevisionCreateTime",
+              "SelectedRevisionId",
+            });
+    internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_descriptor =
+        getDescriptor().getMessageType(11);
+    internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_descriptor,
+            new java.lang.String[] {
+              "Filters", "FilterCombination", "AnomalyAnalysis",
+            });
+    internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_Filter_descriptor =
+        internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_descriptor.getNestedType(0);
+    internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_Filter_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_Filter_descriptor,
+            new java.lang.String[] {
+              "Field", "Operation", "Value", "DataType",
+            });
+    internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_Filter_Operation_descriptor =
+        internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_Filter_descriptor
+            .getNestedType(0);
+    internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_Filter_Operation_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_Filter_Operation_descriptor,
+            new java.lang.String[] {
+              "Type",
+            });
+    internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_Filter_Value_descriptor =
+        internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_Filter_descriptor
+            .getNestedType(1);
+    internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_Filter_Value_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_Filter_Value_descriptor,
+            new java.lang.String[] {
+              "Literal",
+            });
+    internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_Filter_Field_descriptor =
+        internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_Filter_descriptor
+            .getNestedType(2);
+    internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_Filter_Field_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_Filter_Field_descriptor,
+            new java.lang.String[] {
+              "Type", "Qualifiers",
+            });
+    internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_Filter_Field_Qualifiers_descriptor =
+        internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_Filter_Field_descriptor
+            .getNestedType(0);
+    internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_Filter_Field_Qualifiers_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_Filter_Field_Qualifiers_descriptor,
+            new java.lang.String[] {
+              "ToolName", "ToolParameterName",
+            });
+    internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_AnomalyAnalysis_descriptor =
+        internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_descriptor.getNestedType(1);
+    internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_AnomalyAnalysis_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_aiplatform_v1_CustomDetectorConfig_AnomalyAnalysis_descriptor,
+            new java.lang.String[] {
+              "Prompt",
+            });
+    internal_static_google_cloud_aiplatform_v1_CreateDetectorRequest_descriptor =
+        getDescriptor().getMessageType(12);
+    internal_static_google_cloud_aiplatform_v1_CreateDetectorRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_aiplatform_v1_CreateDetectorRequest_descriptor,
+            new java.lang.String[] {
+              "Parent", "Detector", "DetectorId",
+            });
+    internal_static_google_cloud_aiplatform_v1_ListDetectorsRequest_descriptor =
+        getDescriptor().getMessageType(13);
+    internal_static_google_cloud_aiplatform_v1_ListDetectorsRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_aiplatform_v1_ListDetectorsRequest_descriptor,
+            new java.lang.String[] {
+              "Parent", "PageSize", "PageToken",
+            });
+    internal_static_google_cloud_aiplatform_v1_ListDetectorsResponse_descriptor =
+        getDescriptor().getMessageType(14);
+    internal_static_google_cloud_aiplatform_v1_ListDetectorsResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_aiplatform_v1_ListDetectorsResponse_descriptor,
+            new java.lang.String[] {
+              "Detectors", "NextPageToken",
+            });
+    internal_static_google_cloud_aiplatform_v1_GetDetectorRequest_descriptor =
+        getDescriptor().getMessageType(15);
+    internal_static_google_cloud_aiplatform_v1_GetDetectorRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_aiplatform_v1_GetDetectorRequest_descriptor,
+            new java.lang.String[] {
+              "Name", "RevisionId",
+            });
+    internal_static_google_cloud_aiplatform_v1_ListDetectorRevisionsRequest_descriptor =
+        getDescriptor().getMessageType(16);
+    internal_static_google_cloud_aiplatform_v1_ListDetectorRevisionsRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_aiplatform_v1_ListDetectorRevisionsRequest_descriptor,
+            new java.lang.String[] {
+              "Name", "PageSize", "PageToken",
+            });
+    internal_static_google_cloud_aiplatform_v1_ListDetectorRevisionsResponse_descriptor =
+        getDescriptor().getMessageType(17);
+    internal_static_google_cloud_aiplatform_v1_ListDetectorRevisionsResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_aiplatform_v1_ListDetectorRevisionsResponse_descriptor,
+            new java.lang.String[] {
+              "Detectors", "NextPageToken",
+            });
+    internal_static_google_cloud_aiplatform_v1_UpdateDetectorRequest_descriptor =
+        getDescriptor().getMessageType(18);
+    internal_static_google_cloud_aiplatform_v1_UpdateDetectorRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_aiplatform_v1_UpdateDetectorRequest_descriptor,
+            new java.lang.String[] {
+              "Detector", "UpdateMask",
+            });
+    internal_static_google_cloud_aiplatform_v1_EnableDetectorRequest_descriptor =
+        getDescriptor().getMessageType(19);
+    internal_static_google_cloud_aiplatform_v1_EnableDetectorRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_aiplatform_v1_EnableDetectorRequest_descriptor,
+            new java.lang.String[] {
+              "Name", "RevisionId",
+            });
+    internal_static_google_cloud_aiplatform_v1_DisableDetectorRequest_descriptor =
+        getDescriptor().getMessageType(20);
+    internal_static_google_cloud_aiplatform_v1_DisableDetectorRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_aiplatform_v1_DisableDetectorRequest_descriptor,
+            new java.lang.String[] {
+              "Name",
+            });
+    internal_static_google_cloud_aiplatform_v1_DeleteDetectorRequest_descriptor =
+        getDescriptor().getMessageType(21);
+    internal_static_google_cloud_aiplatform_v1_DeleteDetectorRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_aiplatform_v1_DeleteDetectorRequest_descriptor,
+            new java.lang.String[] {
+              "Name",
+            });
+    internal_static_google_cloud_aiplatform_v1_GetMonitoredAgentRequest_descriptor =
+        getDescriptor().getMessageType(22);
     internal_static_google_cloud_aiplatform_v1_GetMonitoredAgentRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_aiplatform_v1_GetMonitoredAgentRequest_descriptor,
@@ -674,7 +1077,7 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
               "Name",
             });
     internal_static_google_cloud_aiplatform_v1_ListMonitoredAgentsRequest_descriptor =
-        getDescriptor().getMessageType(11);
+        getDescriptor().getMessageType(23);
     internal_static_google_cloud_aiplatform_v1_ListMonitoredAgentsRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_aiplatform_v1_ListMonitoredAgentsRequest_descriptor,
@@ -682,7 +1085,7 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
               "Parent", "PageSize", "PageToken", "Filter",
             });
     internal_static_google_cloud_aiplatform_v1_ListMonitoredAgentsResponse_descriptor =
-        getDescriptor().getMessageType(12);
+        getDescriptor().getMessageType(24);
     internal_static_google_cloud_aiplatform_v1_ListMonitoredAgentsResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_aiplatform_v1_ListMonitoredAgentsResponse_descriptor,
@@ -690,7 +1093,7 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
               "MonitoredAgents", "NextPageToken", "TotalSize",
             });
     internal_static_google_cloud_aiplatform_v1_EnableMonitoredAgentRequest_descriptor =
-        getDescriptor().getMessageType(13);
+        getDescriptor().getMessageType(25);
     internal_static_google_cloud_aiplatform_v1_EnableMonitoredAgentRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_aiplatform_v1_EnableMonitoredAgentRequest_descriptor,
@@ -698,7 +1101,7 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
               "Name",
             });
     internal_static_google_cloud_aiplatform_v1_EnableMonitoredAgentOperationMetadata_descriptor =
-        getDescriptor().getMessageType(14);
+        getDescriptor().getMessageType(26);
     internal_static_google_cloud_aiplatform_v1_EnableMonitoredAgentOperationMetadata_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_aiplatform_v1_EnableMonitoredAgentOperationMetadata_descriptor,
@@ -706,7 +1109,7 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
               "GenericMetadata",
             });
     internal_static_google_cloud_aiplatform_v1_DisableMonitoredAgentRequest_descriptor =
-        getDescriptor().getMessageType(15);
+        getDescriptor().getMessageType(27);
     internal_static_google_cloud_aiplatform_v1_DisableMonitoredAgentRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_aiplatform_v1_DisableMonitoredAgentRequest_descriptor,
@@ -714,7 +1117,7 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
               "Name",
             });
     internal_static_google_cloud_aiplatform_v1_DisableMonitoredAgentOperationMetadata_descriptor =
-        getDescriptor().getMessageType(16);
+        getDescriptor().getMessageType(28);
     internal_static_google_cloud_aiplatform_v1_DisableMonitoredAgentOperationMetadata_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_aiplatform_v1_DisableMonitoredAgentOperationMetadata_descriptor,
@@ -722,7 +1125,7 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
               "GenericMetadata",
             });
     internal_static_google_cloud_aiplatform_v1_ClearTrainingDataRequest_descriptor =
-        getDescriptor().getMessageType(17);
+        getDescriptor().getMessageType(29);
     internal_static_google_cloud_aiplatform_v1_ClearTrainingDataRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_aiplatform_v1_ClearTrainingDataRequest_descriptor,
@@ -730,13 +1133,13 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
               "Name",
             });
     internal_static_google_cloud_aiplatform_v1_ClearTrainingDataResponse_descriptor =
-        getDescriptor().getMessageType(18);
+        getDescriptor().getMessageType(30);
     internal_static_google_cloud_aiplatform_v1_ClearTrainingDataResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_aiplatform_v1_ClearTrainingDataResponse_descriptor,
             new java.lang.String[] {});
     internal_static_google_cloud_aiplatform_v1_ClearTrainingDataOperationMetadata_descriptor =
-        getDescriptor().getMessageType(19);
+        getDescriptor().getMessageType(31);
     internal_static_google_cloud_aiplatform_v1_ClearTrainingDataOperationMetadata_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_aiplatform_v1_ClearTrainingDataOperationMetadata_descriptor,
@@ -744,7 +1147,7 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
               "GenericMetadata", "DoneTime",
             });
     internal_static_google_cloud_aiplatform_v1_Assessment_descriptor =
-        getDescriptor().getMessageType(20);
+        getDescriptor().getMessageType(32);
     internal_static_google_cloud_aiplatform_v1_Assessment_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_aiplatform_v1_Assessment_descriptor,
@@ -765,7 +1168,7 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
               "Recommendations",
             });
     internal_static_google_cloud_aiplatform_v1_AnalyzedSession_descriptor =
-        getDescriptor().getMessageType(21);
+        getDescriptor().getMessageType(33);
     internal_static_google_cloud_aiplatform_v1_AnalyzedSession_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_aiplatform_v1_AnalyzedSession_descriptor,
@@ -790,7 +1193,16 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_aiplatform_v1_AnalyzedSession_SeveritySummary_descriptor,
             new java.lang.String[] {
-              "DetectorIds", "SeverityLevel", "SessionsCount",
+              "DetectorIds", "SeverityLevel", "SessionsCount", "DetectorDisplayNames",
+            });
+    internal_static_google_cloud_aiplatform_v1_AnalyzedSession_SeveritySummary_DetectorDisplayNamesEntry_descriptor =
+        internal_static_google_cloud_aiplatform_v1_AnalyzedSession_SeveritySummary_descriptor
+            .getNestedType(0);
+    internal_static_google_cloud_aiplatform_v1_AnalyzedSession_SeveritySummary_DetectorDisplayNamesEntry_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_aiplatform_v1_AnalyzedSession_SeveritySummary_DetectorDisplayNamesEntry_descriptor,
+            new java.lang.String[] {
+              "Key", "Value",
             });
     internal_static_google_cloud_aiplatform_v1_AnalyzedSession_SeveritiesEntry_descriptor =
         internal_static_google_cloud_aiplatform_v1_AnalyzedSession_descriptor.getNestedType(1);
@@ -801,7 +1213,7 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
               "Key", "Value",
             });
     internal_static_google_cloud_aiplatform_v1_ListAnalyzedSessionsRequest_descriptor =
-        getDescriptor().getMessageType(22);
+        getDescriptor().getMessageType(34);
     internal_static_google_cloud_aiplatform_v1_ListAnalyzedSessionsRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_aiplatform_v1_ListAnalyzedSessionsRequest_descriptor,
@@ -809,7 +1221,7 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
               "Parent", "PageSize", "PageToken", "Filter", "View", "OrderBy",
             });
     internal_static_google_cloud_aiplatform_v1_ListAnalyzedSessionsResponse_descriptor =
-        getDescriptor().getMessageType(23);
+        getDescriptor().getMessageType(35);
     internal_static_google_cloud_aiplatform_v1_ListAnalyzedSessionsResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_aiplatform_v1_ListAnalyzedSessionsResponse_descriptor,
@@ -839,7 +1251,7 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
               "Key", "Value",
             });
     internal_static_google_cloud_aiplatform_v1_GetAnalyzedSessionRequest_descriptor =
-        getDescriptor().getMessageType(24);
+        getDescriptor().getMessageType(36);
     internal_static_google_cloud_aiplatform_v1_GetAnalyzedSessionRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_aiplatform_v1_GetAnalyzedSessionRequest_descriptor,
@@ -847,7 +1259,7 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
               "Name", "View",
             });
     internal_static_google_cloud_aiplatform_v1_AnalyzedInvocation_descriptor =
-        getDescriptor().getMessageType(25);
+        getDescriptor().getMessageType(37);
     internal_static_google_cloud_aiplatform_v1_AnalyzedInvocation_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_aiplatform_v1_AnalyzedInvocation_descriptor,
@@ -855,7 +1267,7 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
               "Name", "InvocationId", "Assessment", "InvocationState",
             });
     internal_static_google_cloud_aiplatform_v1_GetAnalyzedInvocationRequest_descriptor =
-        getDescriptor().getMessageType(26);
+        getDescriptor().getMessageType(38);
     internal_static_google_cloud_aiplatform_v1_GetAnalyzedInvocationRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_aiplatform_v1_GetAnalyzedInvocationRequest_descriptor,
@@ -863,7 +1275,7 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
               "Name",
             });
     internal_static_google_cloud_aiplatform_v1_ListAnalyzedInvocationsRequest_descriptor =
-        getDescriptor().getMessageType(27);
+        getDescriptor().getMessageType(39);
     internal_static_google_cloud_aiplatform_v1_ListAnalyzedInvocationsRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_aiplatform_v1_ListAnalyzedInvocationsRequest_descriptor,
@@ -871,7 +1283,7 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
               "Parent", "PageSize", "PageToken",
             });
     internal_static_google_cloud_aiplatform_v1_ListAnalyzedInvocationsResponse_descriptor =
-        getDescriptor().getMessageType(28);
+        getDescriptor().getMessageType(40);
     internal_static_google_cloud_aiplatform_v1_ListAnalyzedInvocationsResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_aiplatform_v1_ListAnalyzedInvocationsResponse_descriptor,
@@ -879,7 +1291,7 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
               "AnalyzedInvocations", "NextPageToken",
             });
     internal_static_google_cloud_aiplatform_v1_AggregateAnalyzedSessionsRequest_descriptor =
-        getDescriptor().getMessageType(29);
+        getDescriptor().getMessageType(41);
     internal_static_google_cloud_aiplatform_v1_AggregateAnalyzedSessionsRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_aiplatform_v1_AggregateAnalyzedSessionsRequest_descriptor,
@@ -887,7 +1299,7 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
               "Parent", "Filter", "PageSize", "PageToken",
             });
     internal_static_google_cloud_aiplatform_v1_AggregateAnalyzedSessionsResponse_descriptor =
-        getDescriptor().getMessageType(30);
+        getDescriptor().getMessageType(42);
     internal_static_google_cloud_aiplatform_v1_AggregateAnalyzedSessionsResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_aiplatform_v1_AggregateAnalyzedSessionsResponse_descriptor,
@@ -930,6 +1342,7 @@ public final class AgentAnomalyDetectionServiceProto extends com.google.protobuf
     com.google.cloud.aiplatform.v1.OperationProto.getDescriptor();
     com.google.longrunning.OperationsProto.getDescriptor();
     com.google.protobuf.EmptyProto.getDescriptor();
+    com.google.protobuf.FieldMaskProto.getDescriptor();
     com.google.protobuf.TimestampProto.getDescriptor();
     com.google.protobuf.ExtensionRegistry registry =
         com.google.protobuf.ExtensionRegistry.newInstance();

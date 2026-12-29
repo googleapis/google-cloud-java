@@ -43,6 +43,9 @@ import org.jspecify.annotations.Nullable;
  *
  * <p>[OnlineReturnPolicy][google.shopping.merchant.accounts.v1.OnlineReturnPolicy]
  *
+ * <p>For more information, see [Manage your online return
+ * policies](https://developers.google.com/merchant/api/guides/online-return-policies/overview).
+ *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
  *

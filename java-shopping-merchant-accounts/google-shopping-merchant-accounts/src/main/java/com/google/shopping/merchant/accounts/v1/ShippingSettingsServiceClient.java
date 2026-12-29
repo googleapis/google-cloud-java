@@ -31,6 +31,9 @@ import org.jspecify.annotations.Nullable;
  * Service Description: Service to get method call shipping setting information per Merchant API
  * method.
  *
+ * <p>For more information, see [Manage shipping
+ * settings](https://developers.google.com/merchant/api/guides/accounts/manage-shipping-settings).
+ *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
  *
@@ -79,7 +82,7 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> InsertShippingSettings</td>
- *      <td><p> Replace the shipping setting of a business with the request shipping setting. Executing this method requires admin access.</td>
+ *      <td><p> Replace the shipping setting of a business with the request shipping setting.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -338,8 +341,7 @@ public class ShippingSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Replace the shipping setting of a business with the request shipping setting. Executing this
-   * method requires admin access.
+   * Replace the shipping setting of a business with the request shipping setting.
    *
    * <p>Sample code:
    *
@@ -376,8 +378,7 @@ public class ShippingSettingsServiceClient implements BackgroundResource {
    * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
    * {@link ShippingSettingsServiceSettings}.
    *
-   * <p>Replace the shipping setting of a business with the request shipping setting. Executing this
-   * method requires admin access.
+   * <p>Replace the shipping setting of a business with the request shipping setting.
    *
    * <p>Sample code:
    *

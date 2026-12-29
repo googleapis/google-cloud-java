@@ -78,7 +78,7 @@ public final class RetrieveAgentOpsObservabilityResponse
    *
    *
    * <pre>
-   * Output only. Whether AgentOps observability telemetry is enabled.
+   * Output only. Whether agent observability telemetry is enabled.
    * </pre>
    *
    * <code>bool telemetry_enabled = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -97,7 +97,7 @@ public final class RetrieveAgentOpsObservabilityResponse
    *
    *
    * <pre>
-   * Output only. Whether BigQuery API is enabled.
+   * Output only. Whether the BigQuery API is enabled.
    * </pre>
    *
    * <code>bool bigquery_enabled = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -116,7 +116,7 @@ public final class RetrieveAgentOpsObservabilityResponse
    *
    *
    * <pre>
-   * Output only. Whether Cloud Trace API is enabled.
+   * Output only. Whether the Cloud Trace API is enabled.
    * </pre>
    *
    * <code>bool cloud_trace_enabled = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -135,7 +135,7 @@ public final class RetrieveAgentOpsObservabilityResponse
    *
    *
    * <pre>
-   * Output only. Whether Cloud Monitoring API is enabled.
+   * Output only. Whether the Cloud Monitoring API is enabled.
    * </pre>
    *
    * <code>bool cloud_monitoring_enabled = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -154,7 +154,7 @@ public final class RetrieveAgentOpsObservabilityResponse
    *
    *
    * <pre>
-   * Output only. Whether Cloud Logging API is enabled.
+   * Output only. Whether the Cloud Logging API is enabled.
    * </pre>
    *
    * <code>bool cloud_logging_enabled = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -629,7 +629,7 @@ public final class RetrieveAgentOpsObservabilityResponse
      *
      *
      * <pre>
-     * Output only. Whether AgentOps observability telemetry is enabled.
+     * Output only. Whether agent observability telemetry is enabled.
      * </pre>
      *
      * <code>bool telemetry_enabled = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -645,7 +645,7 @@ public final class RetrieveAgentOpsObservabilityResponse
      *
      *
      * <pre>
-     * Output only. Whether AgentOps observability telemetry is enabled.
+     * Output only. Whether agent observability telemetry is enabled.
      * </pre>
      *
      * <code>bool telemetry_enabled = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -665,7 +665,7 @@ public final class RetrieveAgentOpsObservabilityResponse
      *
      *
      * <pre>
-     * Output only. Whether AgentOps observability telemetry is enabled.
+     * Output only. Whether agent observability telemetry is enabled.
      * </pre>
      *
      * <code>bool telemetry_enabled = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -685,7 +685,7 @@ public final class RetrieveAgentOpsObservabilityResponse
      *
      *
      * <pre>
-     * Output only. Whether BigQuery API is enabled.
+     * Output only. Whether the BigQuery API is enabled.
      * </pre>
      *
      * <code>bool bigquery_enabled = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -701,7 +701,7 @@ public final class RetrieveAgentOpsObservabilityResponse
      *
      *
      * <pre>
-     * Output only. Whether BigQuery API is enabled.
+     * Output only. Whether the BigQuery API is enabled.
      * </pre>
      *
      * <code>bool bigquery_enabled = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -721,7 +721,7 @@ public final class RetrieveAgentOpsObservabilityResponse
      *
      *
      * <pre>
-     * Output only. Whether BigQuery API is enabled.
+     * Output only. Whether the BigQuery API is enabled.
      * </pre>
      *
      * <code>bool bigquery_enabled = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -741,7 +741,7 @@ public final class RetrieveAgentOpsObservabilityResponse
      *
      *
      * <pre>
-     * Output only. Whether Cloud Trace API is enabled.
+     * Output only. Whether the Cloud Trace API is enabled.
      * </pre>
      *
      * <code>bool cloud_trace_enabled = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -757,7 +757,7 @@ public final class RetrieveAgentOpsObservabilityResponse
      *
      *
      * <pre>
-     * Output only. Whether Cloud Trace API is enabled.
+     * Output only. Whether the Cloud Trace API is enabled.
      * </pre>
      *
      * <code>bool cloud_trace_enabled = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -777,7 +777,7 @@ public final class RetrieveAgentOpsObservabilityResponse
      *
      *
      * <pre>
-     * Output only. Whether Cloud Trace API is enabled.
+     * Output only. Whether the Cloud Trace API is enabled.
      * </pre>
      *
      * <code>bool cloud_trace_enabled = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -797,7 +797,7 @@ public final class RetrieveAgentOpsObservabilityResponse
      *
      *
      * <pre>
-     * Output only. Whether Cloud Monitoring API is enabled.
+     * Output only. Whether the Cloud Monitoring API is enabled.
      * </pre>
      *
      * <code>bool cloud_monitoring_enabled = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -813,7 +813,7 @@ public final class RetrieveAgentOpsObservabilityResponse
      *
      *
      * <pre>
-     * Output only. Whether Cloud Monitoring API is enabled.
+     * Output only. Whether the Cloud Monitoring API is enabled.
      * </pre>
      *
      * <code>bool cloud_monitoring_enabled = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -833,7 +833,7 @@ public final class RetrieveAgentOpsObservabilityResponse
      *
      *
      * <pre>
-     * Output only. Whether Cloud Monitoring API is enabled.
+     * Output only. Whether the Cloud Monitoring API is enabled.
      * </pre>
      *
      * <code>bool cloud_monitoring_enabled = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -853,7 +853,7 @@ public final class RetrieveAgentOpsObservabilityResponse
      *
      *
      * <pre>
-     * Output only. Whether Cloud Logging API is enabled.
+     * Output only. Whether the Cloud Logging API is enabled.
      * </pre>
      *
      * <code>bool cloud_logging_enabled = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -869,7 +869,7 @@ public final class RetrieveAgentOpsObservabilityResponse
      *
      *
      * <pre>
-     * Output only. Whether Cloud Logging API is enabled.
+     * Output only. Whether the Cloud Logging API is enabled.
      * </pre>
      *
      * <code>bool cloud_logging_enabled = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -889,7 +889,7 @@ public final class RetrieveAgentOpsObservabilityResponse
      *
      *
      * <pre>
-     * Output only. Whether Cloud Logging API is enabled.
+     * Output only. Whether the Cloud Logging API is enabled.
      * </pre>
      *
      * <code>bool cloud_logging_enabled = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>

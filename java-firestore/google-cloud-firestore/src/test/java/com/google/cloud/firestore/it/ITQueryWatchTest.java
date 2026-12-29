@@ -79,7 +79,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
 import javax.annotation.Nullable;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TestName;
@@ -183,7 +182,10 @@ public final class ITQueryWatchTest extends ITBaseTest {
 
     try {
       listener.eventsCountDownLatch.awaitInitialEvents();
-      randomColl.document("doc").set(map("foo", "bar")).get(5, TimeUnit.SECONDS);
+      randomColl
+          .document("doc")
+          .set(map("foo", "bar"))
+          .get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
       listener.eventsCountDownLatch.await(DocumentChange.Type.ADDED);
     } finally {
       registration.remove();
@@ -218,7 +220,7 @@ public final class ITQueryWatchTest extends ITBaseTest {
 
     try {
       listener.eventsCountDownLatch.awaitInitialEvents();
-      testDoc.update("foo", "bar").get(5, TimeUnit.SECONDS);
+      testDoc.update("foo", "bar").get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
       listener.eventsCountDownLatch.await(DocumentChange.Type.ADDED);
     } finally {
       registration.remove();
@@ -262,7 +264,7 @@ public final class ITQueryWatchTest extends ITBaseTest {
 
     try {
       listener.eventsCountDownLatch.awaitInitialEvents();
-      testDoc.update("baz", "baz").get(5, TimeUnit.SECONDS);
+      testDoc.update("baz", "baz").get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
       listener.eventsCountDownLatch.await(DocumentChange.Type.MODIFIED);
     } finally {
       registration.remove();
@@ -306,7 +308,7 @@ public final class ITQueryWatchTest extends ITBaseTest {
 
     try {
       listener.eventsCountDownLatch.awaitInitialEvents();
-      testDoc.delete().get(5, TimeUnit.SECONDS);
+      testDoc.delete().get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
       listener.eventsCountDownLatch.await(DocumentChange.Type.REMOVED);
     } finally {
       registration.remove();
@@ -349,7 +351,7 @@ public final class ITQueryWatchTest extends ITBaseTest {
 
     try {
       listener.eventsCountDownLatch.awaitInitialEvents();
-      testDoc.set(map("bar", "foo")).get(5, TimeUnit.SECONDS);
+      testDoc.set(map("bar", "foo")).get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
       listener.eventsCountDownLatch.await(DocumentChange.Type.REMOVED);
     } finally {
       registration.remove();
@@ -422,7 +424,7 @@ public final class ITQueryWatchTest extends ITBaseTest {
           .removedIdsIsEmpty();
       listener.lastDocumentIdsIsAnyOf("doc1", "doc2", "doc3");
 
-      testDoc1.set(map("bar", "foo")).get(5, TimeUnit.SECONDS);
+      testDoc1.set(map("bar", "foo")).get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
       listener.eventsCountDownLatch.await(DocumentChange.Type.REMOVED);
       listener
           .assertionsForLastEvent()
@@ -634,9 +636,26 @@ public final class ITQueryWatchTest extends ITBaseTest {
     assertThat(actualDocIds).containsExactlyElementsIn(docIds).inOrder();
   }
 
-  @Ignore("b/580634330")
   @Test
   public void shutdownNowTerminatesActiveListener() throws Exception {
+    Query query = randomColl.whereEqualTo("foo", "bar");
+    QuerySnapshotEventListener listener =
+        QuerySnapshotEventListener.builder().setInitialEventCount(1).setExpectError().build();
+
+    query.addSnapshotListener(listener);
+    listener.eventsCountDownLatch.awaitInitialEvents();
+    listener.assertions().noError().eventCountIsAnyOf(Range.singleton(1));
+
+    firestore.shutdownNow();
+
+    listener.eventsCountDownLatch.awaitError();
+
+    ListenerAssertions listenerAssertions = listener.assertions();
+    listenerAssertions.hasError();
+  }
+
+  @Test
+  public void shutdownNowTerminatesPendingListener() throws Exception {
     Query query = randomColl.whereEqualTo("foo", "bar");
     QuerySnapshotEventListener listener =
         QuerySnapshotEventListener.builder().setExpectError().build();
@@ -1127,16 +1146,19 @@ public final class ITQueryWatchTest extends ITBaseTest {
     }
 
     void awaitInitialEvents() throws InterruptedException {
-      initialEventsCountDownLatch.await(5 * initialEventCount, TimeUnit.SECONDS);
+      initialEventsCountDownLatch.await(
+          Math.max(WRITE_TIMEOUT_SECONDS, 15L * initialEventCount), TimeUnit.SECONDS);
     }
 
     void awaitError() throws InterruptedException {
-      errorCountDownLatch.await(5, TimeUnit.SECONDS);
+      errorCountDownLatch.await(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
     }
 
     void await(DocumentChange.Type type) throws InterruptedException {
       int count = eventsCounts.get(type);
-      eventsCountDownLatches.get(type).await(5 * count, TimeUnit.SECONDS);
+      eventsCountDownLatches
+          .get(type)
+          .await(Math.max(WRITE_TIMEOUT_SECONDS, 15L * count), TimeUnit.SECONDS);
     }
   }
 

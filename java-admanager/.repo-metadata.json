@@ -4,7 +4,7 @@
   "product_documentation": "https://developers.google.com/ad-manager/api/beta",
   "api_description": "The Ad Manager API enables an app to integrate with Google Ad Manager. You can read Ad Manager data and run reports using the API.",
   "client_documentation": "https://cloud.google.com/java/docs/reference/ad-manager/latest/overview",
-  "release_level": "preview",
+  "release_level": "stable",
   "transport": "rest",
   "language": "java",
   "repo": "googleapis/google-cloud-java",

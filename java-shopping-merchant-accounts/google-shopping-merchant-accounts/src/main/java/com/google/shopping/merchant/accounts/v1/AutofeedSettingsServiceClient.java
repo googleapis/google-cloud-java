@@ -32,6 +32,9 @@ import org.jspecify.annotations.Nullable;
  * Service Description: Service to support
  * [autofeed](https://support.google.com/merchants/answer/7538732) setting.
  *
+ * <p>For more information, see [Configure Autofeed
+ * settings](https://developers.google.com/merchant/api/guides/data-sources/manage-various-data-sources#autofeed-settings).
+ *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
  *

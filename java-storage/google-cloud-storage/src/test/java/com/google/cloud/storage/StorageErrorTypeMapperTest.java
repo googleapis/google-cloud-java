@@ -33,6 +33,7 @@ import io.grpc.StatusException;
 import io.grpc.StatusRuntimeException;
 import java.io.EOFException;
 import java.io.IOException;
+import java.io.InterruptedIOException;
 import java.lang.reflect.Constructor;
 import java.net.ConnectException;
 import java.net.SocketException;
@@ -266,6 +267,8 @@ public final class StorageErrorTypeMapperTest {
   public void mapThrowable_networkAndTlsExceptions() {
     assertThat(StorageErrorTypeMapper.mapThrowable(new SocketTimeoutException("Read timed out")))
         .isEqualTo("TIMEOUT");
+    assertThat(StorageErrorTypeMapper.mapThrowable(new InterruptedIOException()))
+        .isEqualTo("CANCELLED");
     assertThat(StorageErrorTypeMapper.mapThrowable(new TimeoutException("Operation timed out")))
         .isEqualTo("TIMEOUT");
     assertThat(

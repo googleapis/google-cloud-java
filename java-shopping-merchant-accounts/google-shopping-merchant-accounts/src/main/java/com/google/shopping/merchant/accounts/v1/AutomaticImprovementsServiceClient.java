@@ -33,6 +33,10 @@ import org.jspecify.annotations.Nullable;
  * improvements of the account can be used to automatically update products, improve images and
  * shipping.
  *
+ * <p>For more information, see [Automatic
+ * improvements](https://support.google.com/merchants/answer/12157888) and [Enable automatic
+ * improvements](https://developers.google.com/merchant/api/guides/automatic-improvements/overview).
+ *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
  *

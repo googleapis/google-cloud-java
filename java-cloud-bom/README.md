@@ -17,7 +17,7 @@ To use it in Maven, add the following to your POM:
     <dependency>
       <groupId>com.google.cloud</groupId>
       <artifactId>libraries-bom</artifactId>
-      <version>26.96.0</version>
+      <version>26.97.0</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -42,7 +42,7 @@ The content of the Libraries BOM consists of 2 categories:
 This is the table of modules included in the latest libraries-bom release:
 
 <!--- {x-version-update-start:libraries-bom:released} -->
-### libraries-bom: v<version>26.96.0</version>
+### libraries-bom: v<version>26.97.0</version>
 <!--- {x-version-update-end} -->
 
 <!-- TABLE_START -->
@@ -197,7 +197,6 @@ This is the table of modules included in the latest libraries-bom release:
 | google-cloud-orgpolicy | Product | [2.95.0](https://cloud.google.com/java/docs/reference/google-cloud-orgpolicy/latest/overview) | [Cloud Organization Policy](n/a) |
 | google-cloud-os-config | Product | [2.97.0](https://cloud.google.com/java/docs/reference/google-cloud-os-config/latest/overview) | [OS Config API](https://cloud.google.com/compute/docs/os-patch-management) |
 | google-cloud-os-login | Product | [2.94.0](https://cloud.google.com/java/docs/reference/google-cloud-os-login/latest/overview) | [Cloud OS Login](https://cloud.google.com/compute/docs/oslogin/) |
-| google-cloud-parallelstore | Product | [0.58.0](https://cloud.google.com/java/docs/reference/google-cloud-parallelstore/latest/overview) | N/A |
 | google-cloud-parametermanager | Product | [0.39.0](https://cloud.google.com/java/docs/reference/google-cloud-parametermanager/latest/overview) | N/A |
 | google-cloud-phishingprotection | Product | [0.126.0](https://cloud.google.com/java/docs/reference/google-cloud-phishingprotection/latest/overview) | [Phishing Protection](https://cloud.google.com/phishing-protection/docs/) |
 | google-cloud-policy-troubleshooter | Product | [1.94.0](https://cloud.google.com/java/docs/reference/google-cloud-policy-troubleshooter/latest/overview) | [IAM Policy Troubleshooter API](https://cloud.google.com/iam/docs/troubleshooting-access) |

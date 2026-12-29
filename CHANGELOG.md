@@ -1,5 +1,44 @@
 # Changelog
 
+## [1.100.0](https://github.com/googleapis/google-cloud-java/compare/v1.99.0...v1.100.0) (2026-12-16)
+
+
+### Features
+
+* **storage:** add enterprise storage classes and integration tests ([#14955](https://github.com/googleapis/google-cloud-java/issues/14955)) ([9986c42](https://github.com/googleapis/google-cloud-java/commit/9986c42f1bc98d72ef98da274831ba483098a6aa))
+
+
+### Bug Fixes
+
+* **bigquery-jdbc:** build programmatic OpenTelemetry SDK with credential scoping and cache isolation ([#15371](https://github.com/googleapis/google-cloud-java/issues/15371)) ([f0eca12](https://github.com/googleapis/google-cloud-java/commit/f0eca120d1dc7a6cb9ace3855469380934c915b2))
+* **bigquery-jdbc:** eagerly initialize BigQueryResultSetFinalizers logger on construction ([#15573](https://github.com/googleapis/google-cloud-java/issues/15573)) ([fd879ad](https://github.com/googleapis/google-cloud-java/commit/fd879ad0271de30fdeae3e6383ecd45594994387))
+* **bigquery-jdbc:** harden Clearcut opt-out lifecycle and teardown ([#15394](https://github.com/googleapis/google-cloud-java/issues/15394)) ([ae51143](https://github.com/googleapis/google-cloud-java/commit/ae5114344b406dd3590c8f696f8a6ce37c8c8917))
+* **bigquery-jdbc:** migrate direct Cloud Logging to GAPIC LoggingClient ([#15373](https://github.com/googleapis/google-cloud-java/issues/15373)) ([a241dff](https://github.com/googleapis/google-cloud-java/commit/a241dff3f7ed5e363f45ca491aa7ed2878bf0d4e))
+* **bigquery-jdbc:** propagate proxy and SSL TrustStore settings to Clearcut transport ([#15396](https://github.com/googleapis/google-cloud-java/issues/15396)) ([151e808](https://github.com/googleapis/google-cloud-java/commit/151e808d2ec31287960167f5ce72b3b14a716cef))
+* **bigquery-jdbc:** propagate universeDomain, proxy, and SSLTrustStore to OpenTelemetry trace export ([#15372](https://github.com/googleapis/google-cloud-java/issues/15372)) ([4a4d631](https://github.com/googleapis/google-cloud-java/commit/4a4d63117ef1da2d7ce48300cd01fba01e9cabc6))
+* **bigquery-jdbc:** suppress Clearcut diagnostic telemetry for custom universes and endpoint overrides ([#15395](https://github.com/googleapis/google-cloud-java/issues/15395)) ([1746546](https://github.com/googleapis/google-cloud-java/commit/17465468eda53cade9b9159a07f73a84bcb47c6a))
+* **firestore:** enforce 10 MiB payload byte budget in BulkWriter ([#15486](https://github.com/googleapis/google-cloud-java/issues/15486)) ([39d33e5](https://github.com/googleapis/google-cloud-java/commit/39d33e5f8ee7f8b1bbc960aeba928d332dd12724))
+* **spanner-jdbc:** make JdbcDataSource configuration updates thread-safe ([#15542](https://github.com/googleapis/google-cloud-java/issues/15542)) ([1b2c3d4](https://github.com/googleapis/google-cloud-java/commit/1b2c3d4a6d484300e351beecd3148763720daad2))
+* **spanner-jdbc:** use ASCII case folding for connection properties ([#15560](https://github.com/googleapis/google-cloud-java/issues/15560)) ([d983177](https://github.com/googleapis/google-cloud-java/commit/d983177294172599b6921ba6946ad25f65b7a171))
+* **spanner:** check credentials universe domain for built-in tracing ([#15539](https://github.com/googleapis/google-cloud-java/issues/15539)) ([91544fd](https://github.com/googleapis/google-cloud-java/commit/91544fd708b342652d1633f19ced53ca399c698e))
+* **spanner:** fix READ_TIMESTAMP parsing in connection URIs ([#15591](https://github.com/googleapis/google-cloud-java/issues/15591)) ([2639c80](https://github.com/googleapis/google-cloud-java/commit/2639c8089a6e8a86b74501182f66f70028a943d2))
+* **spanner:** use ALTS for location-aware routed channels on DirectPath ([#15446](https://github.com/googleapis/google-cloud-java/issues/15446)) ([0b4cafe](https://github.com/googleapis/google-cloud-java/commit/0b4cafe536ab3535376fbeb47e0ef318070ab523))
+* **spanner:** validate all URI tokens for mis-delimited properties ([#15541](https://github.com/googleapis/google-cloud-java/issues/15541)) ([da9e3c6](https://github.com/googleapis/google-cloud-java/commit/da9e3c6c66b757f4cfac4687815026cc1a9ede7d))
+
+
+### Performance Improvements
+
+* **auth:** reuse NetHttpTransport per certificate snapshot for mTLS IAM calls ([#15216](https://github.com/googleapis/google-cloud-java/issues/15216)) ([0b1a11b](https://github.com/googleapis/google-cloud-java/commit/0b1a11bc75d37fea133f0123e4d2a6ff6d4598e2))
+
+
+### Documentation
+
+* **gapic-generator-java:** clarify LRO method Javadocs ([#15548](https://github.com/googleapis/google-cloud-java/issues/15548)) ([eae7195](https://github.com/googleapis/google-cloud-java/commit/eae7195c9ed39cd951cf3a6797479c19b832bfea))
+* **gapic-generator-java:** clarify unary callable Javadocs ([#15549](https://github.com/googleapis/google-cloud-java/issues/15549)) ([0b689b2](https://github.com/googleapis/google-cloud-java/commit/0b689b22c0508970f791241d0a3b9e9465eee05d))
+* **showcase:** Add developer guide for local server testing and dynamic cert rotation ([#14042](https://github.com/googleapis/google-cloud-java/issues/14042)) ([c6243a6](https://github.com/googleapis/google-cloud-java/commit/c6243a61a8373070f9c98d9c8b08db52540eb177))
+* **showcase:** drop stale --help output quote ([#15534](https://github.com/googleapis/google-cloud-java/issues/15534)) ([ba79272](https://github.com/googleapis/google-cloud-java/commit/ba7927207179faf2851687d7603b0185caae4ffa))
+* **storage:** warn to migrate from legacy V2 to V4 signed URLs ([#15538](https://github.com/googleapis/google-cloud-java/issues/15538)) ([18db3aa](https://github.com/googleapis/google-cloud-java/commit/18db3aaee84c8b922684bf2ca776dc250d788591))
+
 ## [1.99.0](https://github.com/googleapis/google-cloud-java/compare/v1.98.0...v1.99.0) (2026-12-11)
 
 

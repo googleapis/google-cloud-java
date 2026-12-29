@@ -4,7 +4,7 @@
   <parent>
     <groupId>com.google.cloud</groupId>
     <artifactId>google-cloud-bigquerystorage-parent</artifactId>
-    <version>3.42.0-SNAPSHOT</version><!-- {x-version-update:google-cloud-bigquerystorage:current} -->
+    <version>3.43.0-SNAPSHOT</version><!-- {x-version-update:google-cloud-bigquerystorage:current} -->
   </parent>
 
   <artifactId>google-cloud-bigquerystorage-it</artifactId>
@@ -313,6 +313,8 @@
               </execution>
             </executions>
             <configuration>
+              <!-- Use quick-build mode (-Ob) to speed up native test image compilation. -->
+              <quickBuild>true</quickBuild>
               <buildArgs>
                 <buildArg>--no-fallback</buildArg>
                 <buildArg>--no-server</buildArg>

@@ -92,14 +92,6 @@ function find_last_release_version {
   echo "${parts[1]}"
 }
 
-# copies settings.xml from the root of sdk-platform-java into Maven's home
-# folder
-function setup_maven_mirror {
-  echo "Setup maven mirror"
-  mkdir -p "${HOME}/.m2"
-  cp "${commonScriptDir}/../../settings.xml" "${HOME}/.m2"
-}
-
 function install_repo_modules {
   target_projects="$1"
   projects_arg=""

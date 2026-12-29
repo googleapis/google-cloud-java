@@ -30,6 +30,9 @@ import org.jspecify.annotations.Nullable;
 /**
  * Service Description: Service to support `TermsOfServiceAgreementState` API.
  *
+ * <p>For more information, see [Manage Terms of
+ * Service](https://developers.google.com/merchant/api/guides/accounts/manage-tos-agreements).
+ *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
  *

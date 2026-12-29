@@ -23,6 +23,8 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
  * <pre>
  * Service to get method call shipping setting information per Merchant API
  * method.
+ * For more information, see [Manage shipping
+ * settings](https://developers.google.com/merchant/api/guides/accounts/manage-shipping-settings).
  * </pre>
  */
 @io.grpc.stub.annotations.GrpcGenerated
@@ -199,6 +201,8 @@ public final class ShippingSettingsServiceGrpc {
    * <pre>
    * Service to get method call shipping setting information per Merchant API
    * method.
+   * For more information, see [Manage shipping
+   * settings](https://developers.google.com/merchant/api/guides/accounts/manage-shipping-settings).
    * </pre>
    */
   public interface AsyncService {
@@ -223,7 +227,7 @@ public final class ShippingSettingsServiceGrpc {
      *
      * <pre>
      * Replace the shipping setting of a business with the request shipping
-     * setting. Executing this method requires admin access.
+     * setting.
      * </pre>
      */
     default void insertShippingSettings(
@@ -241,6 +245,8 @@ public final class ShippingSettingsServiceGrpc {
    * <pre>
    * Service to get method call shipping setting information per Merchant API
    * method.
+   * For more information, see [Manage shipping
+   * settings](https://developers.google.com/merchant/api/guides/accounts/manage-shipping-settings).
    * </pre>
    */
   public abstract static class ShippingSettingsServiceImplBase
@@ -258,6 +264,8 @@ public final class ShippingSettingsServiceGrpc {
    * <pre>
    * Service to get method call shipping setting information per Merchant API
    * method.
+   * For more information, see [Manage shipping
+   * settings](https://developers.google.com/merchant/api/guides/accounts/manage-shipping-settings).
    * </pre>
    */
   public static final class ShippingSettingsServiceStub
@@ -294,7 +302,7 @@ public final class ShippingSettingsServiceGrpc {
      *
      * <pre>
      * Replace the shipping setting of a business with the request shipping
-     * setting. Executing this method requires admin access.
+     * setting.
      * </pre>
      */
     public void insertShippingSettings(
@@ -314,6 +322,8 @@ public final class ShippingSettingsServiceGrpc {
    * <pre>
    * Service to get method call shipping setting information per Merchant API
    * method.
+   * For more information, see [Manage shipping
+   * settings](https://developers.google.com/merchant/api/guides/accounts/manage-shipping-settings).
    * </pre>
    */
   public static final class ShippingSettingsServiceBlockingV2Stub
@@ -348,7 +358,7 @@ public final class ShippingSettingsServiceGrpc {
      *
      * <pre>
      * Replace the shipping setting of a business with the request shipping
-     * setting. Executing this method requires admin access.
+     * setting.
      * </pre>
      */
     public com.google.shopping.merchant.accounts.v1.ShippingSettings insertShippingSettings(
@@ -365,6 +375,8 @@ public final class ShippingSettingsServiceGrpc {
    * <pre>
    * Service to get method call shipping setting information per Merchant API
    * method.
+   * For more information, see [Manage shipping
+   * settings](https://developers.google.com/merchant/api/guides/accounts/manage-shipping-settings).
    * </pre>
    */
   public static final class ShippingSettingsServiceBlockingStub
@@ -398,7 +410,7 @@ public final class ShippingSettingsServiceGrpc {
      *
      * <pre>
      * Replace the shipping setting of a business with the request shipping
-     * setting. Executing this method requires admin access.
+     * setting.
      * </pre>
      */
     public com.google.shopping.merchant.accounts.v1.ShippingSettings insertShippingSettings(
@@ -415,6 +427,8 @@ public final class ShippingSettingsServiceGrpc {
    * <pre>
    * Service to get method call shipping setting information per Merchant API
    * method.
+   * For more information, see [Manage shipping
+   * settings](https://developers.google.com/merchant/api/guides/accounts/manage-shipping-settings).
    * </pre>
    */
   public static final class ShippingSettingsServiceFutureStub
@@ -450,7 +464,7 @@ public final class ShippingSettingsServiceGrpc {
      *
      * <pre>
      * Replace the shipping setting of a business with the request shipping
-     * setting. Executing this method requires admin access.
+     * setting.
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<

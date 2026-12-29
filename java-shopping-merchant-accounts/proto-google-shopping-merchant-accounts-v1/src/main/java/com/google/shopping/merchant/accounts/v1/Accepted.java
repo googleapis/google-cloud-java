@@ -25,7 +25,7 @@ package com.google.shopping.merchant.accounts.v1;
  *
  * <pre>
  * Describes the [accepted terms of
- * service](https://developers.google.com/merchant/api/guides/accounts/create-and-configure#accept_the_merchant_center_terms_of_service).
+ * service](https://developers.google.com/merchant/api/guides/accounts/manage-tos-agreements#accept-tos).
  * </pre>
  *
  * Protobuf type {@code google.shopping.merchant.accounts.v1.Accepted}
@@ -440,7 +440,7 @@ public final class Accepted extends com.google.protobuf.GeneratedMessage
    *
    * <pre>
    * Describes the [accepted terms of
-   * service](https://developers.google.com/merchant/api/guides/accounts/create-and-configure#accept_the_merchant_center_terms_of_service).
+   * service](https://developers.google.com/merchant/api/guides/accounts/manage-tos-agreements#accept-tos).
    * </pre>
    *
    * Protobuf type {@code google.shopping.merchant.accounts.v1.Accepted}

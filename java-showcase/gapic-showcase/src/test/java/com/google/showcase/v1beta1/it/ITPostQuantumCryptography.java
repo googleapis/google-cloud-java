@@ -40,6 +40,7 @@ import io.grpc.Metadata;
 import io.grpc.MethodDescriptor;
 import io.grpc.netty.shaded.io.grpc.netty.GrpcSslContexts;
 import io.grpc.netty.shaded.io.grpc.netty.NettyChannelBuilder;
+import io.grpc.netty.shaded.io.netty.handler.ssl.OpenSslContextOption;
 import java.io.File;
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -90,10 +91,13 @@ class ITPostQuantumCryptography {
 
   // Expected TLS parameters
   private static final String EXPECTED_PQC_GROUP = "X25519MLKEM768";
+  private static final String EXPECTED_MLKEM1024_GROUP = "MLKEM1024";
   private static final String CLASSICAL_X25519_GROUP = "X25519";
   private static final String[] EXPLICIT_NON_PQC_GROUPS = new String[] {CLASSICAL_X25519_GROUP};
+  private static final String[] MLKEM1024_GROUPS = new String[] {EXPECTED_MLKEM1024_GROUP};
 
   private static final String DEFAULT_CA_CERT_PATH = getCaCertPath();
+  private static final String MLKEM1024_CA_CERT_PATH = getMlKem1024CaCertPath();
 
   /**
    * Resolves the absolute path to the Showcase server's CA certificate PEM file.
@@ -111,14 +115,36 @@ class ITPostQuantumCryptography {
     return "target/showcase-ca.pem";
   }
 
+  /**
+   * Resolves the absolute path to the ML-KEM-1024 Showcase server's CA certificate PEM file.
+   *
+   * @return absolute path to the ML-KEM-1024 CA certificate file
+   */
+  private static String getMlKem1024CaCertPath() {
+    String prop = System.getProperty("showcase.mlkem1024.ca.cert.path");
+    if (prop != null) {
+      return prop;
+    }
+    if (new File("/tmp/showcase-mlkem1024-ca.pem").isFile()) {
+      return "/tmp/showcase-mlkem1024-ca.pem";
+    }
+    return "target/showcase-mlkem1024-ca.pem";
+  }
+
   private static final String SECURE_ENDPOINT =
       System.getProperty("showcase.secure.endpoint", "localhost:7470");
+  private static final String MLKEM1024_SECURE_ENDPOINT =
+      System.getProperty("showcase.mlkem1024.secure.endpoint", "localhost:7471");
 
   @BeforeAll
   static void setUp() throws Exception {
     File certFile = new File(DEFAULT_CA_CERT_PATH);
     assertWithMessage("CA certificate file not found at " + DEFAULT_CA_CERT_PATH)
         .that(certFile.isFile())
+        .isTrue();
+    File mlKem1024CertFile = new File(MLKEM1024_CA_CERT_PATH);
+    assertWithMessage("ML-KEM-1024 CA certificate file not found at " + MLKEM1024_CA_CERT_PATH)
+        .that(mlKem1024CertFile.isFile())
         .isTrue();
   }
 
@@ -222,6 +248,53 @@ class ITPostQuantumCryptography {
       List<String> supportedGroups =
           getHeaderStringList(capturedHeaders, TLS_SUPPORTED_GROUPS_HEADER);
       assertThat(supportedGroups).containsExactlyElementsIn(Arrays.asList(EXPLICIT_NON_PQC_GROUPS));
+    }
+  }
+
+  @Test
+  void testHttpJsonPqc_withMlKem1024() throws Exception {
+    HttpJsonCapturingClientInterceptor interceptor = new HttpJsonCapturingClientInterceptor();
+
+    // Explicitly configure Conscrypt socket with pure PQC ML-KEM-1024 (0x0202) group against a
+    // Showcase server pinned to --tls-groups 0x0202.
+    NetHttpTransport transport =
+        HttpJsonConscryptUtils.configureConscryptSecurityProvider(new NetHttpTransport.Builder())
+            .setSslSocketConfigurator(
+                socket -> {
+                  if (Conscrypt.isConscrypt(socket)) {
+                    Conscrypt.setNamedGroups(socket, MLKEM1024_GROUPS);
+                  }
+                })
+            .trustCertificates(loadCaCert(MLKEM1024_CA_CERT_PATH))
+            .build();
+
+    InstantiatingHttpJsonChannelProvider transportChannelProvider =
+        EchoSettings.defaultHttpJsonTransportProviderBuilder()
+            .setHttpTransport(transport)
+            .setEndpoint("https://" + MLKEM1024_SECURE_ENDPOINT)
+            .setInterceptorProvider(() -> Collections.singletonList(interceptor))
+            .build();
+
+    EchoSettings settings =
+        EchoSettings.newHttpJsonBuilder()
+            .setCredentialsProvider(NoCredentialsProvider.create())
+            .setTransportChannelProvider(transportChannelProvider)
+            .build();
+
+    try (EchoClient client = EchoClient.create(settings)) {
+      EchoResponse response =
+          client.echo(EchoRequest.newBuilder().setContent("pqc-httpjson-mlkem1024-test").build());
+      assertThat(response.getContent()).isEqualTo("pqc-httpjson-mlkem1024-test");
+
+      HttpJsonMetadata capturedHeaders = interceptor.metadata;
+      assertThat(capturedHeaders).isNotNull();
+
+      String negotiatedGroup = getSingleHeaderString(capturedHeaders, TLS_GROUP_HEADER);
+      assertThat(negotiatedGroup).isEqualTo(EXPECTED_MLKEM1024_GROUP);
+
+      List<String> supportedGroups =
+          getHeaderStringList(capturedHeaders, TLS_SUPPORTED_GROUPS_HEADER);
+      assertThat(supportedGroups).containsExactlyElementsIn(Arrays.asList(MLKEM1024_GROUPS));
     }
   }
 
@@ -334,6 +407,54 @@ class ITPostQuantumCryptography {
       // Verify that TLS 1.3 key exchange negotiated the expected PQC hybrid group (X25519MLKEM768).
       String negotiatedGroup = getGrpcSingleHeaderString(capturedHeaders, TLS_GROUP_HEADER);
       assertThat(negotiatedGroup).isEqualTo(EXPECTED_PQC_GROUP);
+    }
+  }
+
+  @Test
+  void testGrpcPqc_withMlKem1024() throws Exception {
+    GrpcTlsCapturingClientInterceptor interceptor = new GrpcTlsCapturingClientInterceptor();
+
+    // Explicitly configure Netty BoringSSL with pure PQC ML-KEM-1024 (0x0202) group against a
+    // Showcase server pinned to --tls-groups 0x0202.
+    InstantiatingGrpcChannelProvider transportChannelProvider =
+        EchoSettings.defaultGrpcTransportProviderBuilder()
+            .setEndpoint(MLKEM1024_SECURE_ENDPOINT)
+            .setInterceptorProvider(() -> Collections.singletonList(interceptor))
+            .setChannelConfigurator(
+                managedChannelBuilder -> {
+                  if (managedChannelBuilder instanceof NettyChannelBuilder) {
+                    try {
+                      ((NettyChannelBuilder) managedChannelBuilder)
+                          .sslContext(
+                              GrpcSslContexts.forClient()
+                                  .trustManager(new File(MLKEM1024_CA_CERT_PATH))
+                                  .option(OpenSslContextOption.GROUPS, MLKEM1024_GROUPS)
+                                  .build());
+                    } catch (Exception e) {
+                      throw new RuntimeException(
+                          "Failed to configure gRPC ML-KEM-1024 SSL context", e);
+                    }
+                  }
+                  return managedChannelBuilder;
+                })
+            .build();
+
+    EchoSettings settings =
+        EchoSettings.newBuilder()
+            .setCredentialsProvider(NoCredentialsProvider.create())
+            .setTransportChannelProvider(transportChannelProvider)
+            .build();
+
+    try (EchoClient client = EchoClient.create(settings)) {
+      EchoResponse response =
+          client.echo(EchoRequest.newBuilder().setContent("pqc-grpc-mlkem1024-test").build());
+      assertThat(response.getContent()).isEqualTo("pqc-grpc-mlkem1024-test");
+
+      Metadata capturedHeaders = interceptor.capturedMetadata;
+      assertThat(capturedHeaders).isNotNull();
+
+      String negotiatedGroup = getGrpcSingleHeaderString(capturedHeaders, TLS_GROUP_HEADER);
+      assertThat(negotiatedGroup).isEqualTo(EXPECTED_MLKEM1024_GROUP);
     }
   }
 

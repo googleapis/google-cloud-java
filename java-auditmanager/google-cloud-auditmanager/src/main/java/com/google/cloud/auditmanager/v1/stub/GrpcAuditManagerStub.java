@@ -34,6 +34,8 @@ import com.google.cloud.auditmanager.v1.AuditReport;
 import com.google.cloud.auditmanager.v1.AuditSchedule;
 import com.google.cloud.auditmanager.v1.AuditScopeReport;
 import com.google.cloud.auditmanager.v1.CreateAuditScheduleRequest;
+import com.google.cloud.auditmanager.v1.DownloadCertificationsRequest;
+import com.google.cloud.auditmanager.v1.DownloadCertificationsResponse;
 import com.google.cloud.auditmanager.v1.EnrollResourceRequest;
 import com.google.cloud.auditmanager.v1.Enrollment;
 import com.google.cloud.auditmanager.v1.GenerateAuditReportRequest;
@@ -219,6 +221,20 @@ public class GrpcAuditManagerStub extends AuditManagerStub {
               .setSampledToLocalTracing(true)
               .build();
 
+  private static final MethodDescriptor<
+          DownloadCertificationsRequest, DownloadCertificationsResponse>
+      downloadCertificationsMethodDescriptor =
+          MethodDescriptor
+              .<DownloadCertificationsRequest, DownloadCertificationsResponse>newBuilder()
+              .setType(MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName("google.cloud.auditmanager.v1.AuditManager/DownloadCertifications")
+              .setRequestMarshaller(
+                  ProtoUtils.marshaller(DownloadCertificationsRequest.getDefaultInstance()))
+              .setResponseMarshaller(
+                  ProtoUtils.marshaller(DownloadCertificationsResponse.getDefaultInstance()))
+              .setSampledToLocalTracing(true)
+              .build();
+
   private static final MethodDescriptor<ListLocationsRequest, ListLocationsResponse>
       listLocationsMethodDescriptor =
           MethodDescriptor.<ListLocationsRequest, ListLocationsResponse>newBuilder()
@@ -271,6 +287,8 @@ public class GrpcAuditManagerStub extends AuditManagerStub {
   private final UnaryCallable<ListControlsRequest, ListControlsResponse> listControlsCallable;
   private final UnaryCallable<ListControlsRequest, ListControlsPagedResponse>
       listControlsPagedCallable;
+  private final UnaryCallable<DownloadCertificationsRequest, DownloadCertificationsResponse>
+      downloadCertificationsCallable;
   private final UnaryCallable<ListLocationsRequest, ListLocationsResponse> listLocationsCallable;
   private final UnaryCallable<ListLocationsRequest, ListLocationsPagedResponse>
       listLocationsPagedCallable;
@@ -458,6 +476,18 @@ public class GrpcAuditManagerStub extends AuditManagerStub {
                 })
             .setResourceNameExtractor(request -> request.getParent())
             .build();
+    GrpcCallSettings<DownloadCertificationsRequest, DownloadCertificationsResponse>
+        downloadCertificationsTransportSettings =
+            GrpcCallSettings
+                .<DownloadCertificationsRequest, DownloadCertificationsResponse>newBuilder()
+                .setMethodDescriptor(downloadCertificationsMethodDescriptor)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .build();
     GrpcCallSettings<ListLocationsRequest, ListLocationsResponse> listLocationsTransportSettings =
         GrpcCallSettings.<ListLocationsRequest, ListLocationsResponse>newBuilder()
             .setMethodDescriptor(listLocationsMethodDescriptor)
@@ -551,6 +581,11 @@ public class GrpcAuditManagerStub extends AuditManagerStub {
     this.listControlsPagedCallable =
         callableFactory.createPagedCallable(
             listControlsTransportSettings, settings.listControlsSettings(), clientContext);
+    this.downloadCertificationsCallable =
+        callableFactory.createUnaryCallable(
+            downloadCertificationsTransportSettings,
+            settings.downloadCertificationsSettings(),
+            clientContext);
     this.listLocationsCallable =
         callableFactory.createUnaryCallable(
             listLocationsTransportSettings, settings.listLocationsSettings(), clientContext);
@@ -663,6 +698,12 @@ public class GrpcAuditManagerStub extends AuditManagerStub {
   @Override
   public UnaryCallable<ListControlsRequest, ListControlsPagedResponse> listControlsPagedCallable() {
     return listControlsPagedCallable;
+  }
+
+  @Override
+  public UnaryCallable<DownloadCertificationsRequest, DownloadCertificationsResponse>
+      downloadCertificationsCallable() {
+    return downloadCertificationsCallable;
   }
 
   @Override

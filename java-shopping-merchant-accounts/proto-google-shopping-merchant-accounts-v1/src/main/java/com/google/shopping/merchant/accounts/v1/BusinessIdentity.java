@@ -26,6 +26,9 @@ package com.google.shopping.merchant.accounts.v1;
  * <pre>
  * Collection of information related to the [identity of a
  * business](https://support.google.com/merchants/answer/12564247).
+ *
+ * For more information, see [Manage business
+ * identity](https://developers.google.com/merchant/api/guides/accounts/business-identity).
  * </pre>
  *
  * Protobuf type {@code google.shopping.merchant.accounts.v1.BusinessIdentity}
@@ -1780,6 +1783,9 @@ public final class BusinessIdentity extends com.google.protobuf.GeneratedMessage
    * <pre>
    * Collection of information related to the [identity of a
    * business](https://support.google.com/merchants/answer/12564247).
+   *
+   * For more information, see [Manage business
+   * identity](https://developers.google.com/merchant/api/guides/accounts/business-identity).
    * </pre>
    *
    * Protobuf type {@code google.shopping.merchant.accounts.v1.BusinessIdentity}

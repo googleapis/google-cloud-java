@@ -1395,6 +1395,24 @@ class ITBigQueryTest {
     assertNull(dataset.getSelfLink());
     assertNull(dataset.getStorageBillingModel());
     assertNull(dataset.getMaxTimeTravelHours());
+    assertNull(dataset.getIsCaseInsensitive());
+  }
+
+  @Test
+  void testCreateAndGetCaseInsensitiveDataset() {
+    String datasetName = RemoteBigQueryHelper.generateDatasetName();
+    Dataset created =
+        bigquery.create(DatasetInfo.newBuilder(datasetName).setIsCaseInsensitive(true).build());
+    try {
+      assertTrue(created.getIsCaseInsensitive());
+      Dataset projected =
+          bigquery.getDataset(
+              created.getDatasetId(), DatasetOption.fields(DatasetField.IS_CASE_INSENSITIVE));
+      assertTrue(projected.getIsCaseInsensitive());
+      assertNull(projected.getCreationTime());
+    } finally {
+      created.delete();
+    }
   }
 
   @Test
@@ -1510,6 +1528,7 @@ class ITBigQueryTest {
       assertNull(updatedDataset.getSelfLink());
       assertNull(updatedDataset.getStorageBillingModel());
       assertNull(updatedDataset.getMaxTimeTravelHours());
+      assertNull(updatedDataset.getIsCaseInsensitive());
     } finally {
       dataset.delete();
     }

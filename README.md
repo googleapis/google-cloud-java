@@ -8,6 +8,7 @@
 
 See the [official guide](https://cloud.google.com/java/docs/setup) to get setup and started with development. 
 For enabling and configuring OpenTelemetry tracing, metrics, and structured logging, see the [Observability Guide](docs/observability_guide.md).
+For inspecting structured AIP-193 error details on failed API calls, see the [Error Details Guide](docs/error_handling_guide.md).
 
 ## Supported APIs
 
@@ -231,7 +232,6 @@ Libraries are available on GitHub and Maven Central for developing Java applicat
 | [NetApp API](https://github.com/googleapis/google-cloud-java/tree/main/java-netapp) | [![preview][preview-stability]][preview-description] | [![Maven](https://img.shields.io/maven-central/v/com.google.cloud/google-cloud-netapp.svg)](https://search.maven.org/search?q=g:com.google.cloud%20AND%20a:google-cloud-netapp&core=gav) |
 | [Network Services API](https://github.com/googleapis/google-cloud-java/tree/main/java-networkservices) | [![preview][preview-stability]][preview-description] | [![Maven](https://img.shields.io/maven-central/v/com.google.cloud/google-cloud-networkservices.svg)](https://search.maven.org/search?q=g:com.google.cloud%20AND%20a:google-cloud-networkservices&core=gav) |
 | [Oracle Database@API](https://github.com/googleapis/google-cloud-java/tree/main/java-oracledatabase) | [![preview][preview-stability]][preview-description] | [![Maven](https://img.shields.io/maven-central/v/com.google.cloud/google-cloud-oracledatabase.svg)](https://search.maven.org/search?q=g:com.google.cloud%20AND%20a:google-cloud-oracledatabase&core=gav) |
-| [Parallelstore API](https://github.com/googleapis/google-cloud-java/tree/main/java-parallelstore) | [![preview][preview-stability]][preview-description] | [![Maven](https://img.shields.io/maven-central/v/com.google.cloud/google-cloud-parallelstore.svg)](https://search.maven.org/search?q=g:com.google.cloud%20AND%20a:google-cloud-parallelstore&core=gav) |
 | [Parameter Manager API](https://github.com/googleapis/google-cloud-java/tree/main/java-parametermanager) | [![preview][preview-stability]][preview-description] | [![Maven](https://img.shields.io/maven-central/v/com.google.cloud/google-cloud-parametermanager.svg)](https://search.maven.org/search?q=g:com.google.cloud%20AND%20a:google-cloud-parametermanager&core=gav) |
 | [Phishing Protection](https://github.com/googleapis/google-cloud-java/tree/main/java-phishingprotection) | [![preview][preview-stability]][preview-description] | [![Maven](https://img.shields.io/maven-central/v/com.google.cloud/google-cloud-phishingprotection.svg)](https://search.maven.org/search?q=g:com.google.cloud%20AND%20a:google-cloud-phishingprotection&core=gav) |
 | [Places API (New)](https://github.com/googleapis/google-cloud-java/tree/main/java-maps-places) | [![preview][preview-stability]][preview-description] | [![Maven](https://img.shields.io/maven-central/v/com.google.maps/google-maps-places.svg)](https://search.maven.org/search?q=g:com.google.maps%20AND%20a:google-maps-places&core=gav) |
