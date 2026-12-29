@@ -16,6 +16,10 @@
 
 package com.google.cloud.bigquery.jdbc.utils;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import com.google.auth.oauth2.AccessToken;
 import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.Tuple;
@@ -372,6 +376,36 @@ public class TestUtilities {
     public void close() throws IOException {
       serverSocket.close();
       executor.shutdownNow();
+    }
+  }
+
+  /**
+   * Advances {@code rs} via {@link ResultSet#next()} and asserts {@code COLUMN_NAME}, {@code
+   * COLUMN_SIZE}, and {@code DECIMAL_DIGITS}.
+   */
+  public static void assertColumnMetadata(
+      ResultSet rs, String expectedName, Integer expectedSize, Integer expectedDigits)
+      throws SQLException {
+    assertTrue(rs.next(), "Expected column row for " + expectedName);
+    assertEquals(expectedName, rs.getString("COLUMN_NAME"));
+    assertNullableIntColumn(rs, "COLUMN_SIZE", expectedName, expectedSize);
+    assertNullableIntColumn(rs, "DECIMAL_DIGITS", expectedName, expectedDigits);
+  }
+
+  private static void assertNullableIntColumn(
+      ResultSet rs, String columnLabel, String targetColumnName, Integer expected)
+      throws SQLException {
+    int actual = rs.getInt(columnLabel);
+    if (expected == null) {
+      assertEquals(0, actual, "Expected 0 for NULL " + columnLabel + " on " + targetColumnName);
+      assertTrue(
+          rs.wasNull(),
+          "Expected wasNull() == true for " + columnLabel + " on " + targetColumnName);
+    } else {
+      assertEquals(expected, actual, "Unexpected " + columnLabel + " on " + targetColumnName);
+      assertFalse(
+          rs.wasNull(),
+          "Expected wasNull() == false for " + columnLabel + " on " + targetColumnName);
     }
   }
 }
