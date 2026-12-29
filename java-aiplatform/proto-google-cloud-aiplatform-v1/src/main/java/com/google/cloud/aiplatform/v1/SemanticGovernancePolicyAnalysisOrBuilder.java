@@ -101,6 +101,9 @@ public interface SemanticGovernancePolicyAnalysisOrBuilder
    * operation failed with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND and the
    * resource wasn't saved. Other findings don't block saving.
    *
+   * Policies in dry run are checked the same as enforced ones, so a conflict
+   * with a dry-run policy also blocks the save.
+   *
    * Findings include text from the other policies on the agent, so permission
    * to create or update a policy lets a caller see parts of those policies,
    * even without permission to get them. The check uses a model, so checking
@@ -120,6 +123,9 @@ public interface SemanticGovernancePolicyAnalysisOrBuilder
    * Output only. What the check found. If any finding has type CONFLICT, the
    * operation failed with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND and the
    * resource wasn't saved. Other findings don't block saving.
+   *
+   * Policies in dry run are checked the same as enforced ones, so a conflict
+   * with a dry-run policy also blocks the save.
    *
    * Findings include text from the other policies on the agent, so permission
    * to create or update a policy lets a caller see parts of those policies,
@@ -141,6 +147,9 @@ public interface SemanticGovernancePolicyAnalysisOrBuilder
    * operation failed with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND and the
    * resource wasn't saved. Other findings don't block saving.
    *
+   * Policies in dry run are checked the same as enforced ones, so a conflict
+   * with a dry-run policy also blocks the save.
+   *
    * Findings include text from the other policies on the agent, so permission
    * to create or update a policy lets a caller see parts of those policies,
    * even without permission to get them. The check uses a model, so checking
@@ -160,6 +169,9 @@ public interface SemanticGovernancePolicyAnalysisOrBuilder
    * Output only. What the check found. If any finding has type CONFLICT, the
    * operation failed with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND and the
    * resource wasn't saved. Other findings don't block saving.
+   *
+   * Policies in dry run are checked the same as enforced ones, so a conflict
+   * with a dry-run policy also blocks the save.
    *
    * Findings include text from the other policies on the agent, so permission
    * to create or update a policy lets a caller see parts of those policies,
@@ -181,6 +193,9 @@ public interface SemanticGovernancePolicyAnalysisOrBuilder
    * Output only. What the check found. If any finding has type CONFLICT, the
    * operation failed with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND and the
    * resource wasn't saved. Other findings don't block saving.
+   *
+   * Policies in dry run are checked the same as enforced ones, so a conflict
+   * with a dry-run policy also blocks the save.
    *
    * Findings include text from the other policies on the agent, so permission
    * to create or update a policy lets a caller see parts of those policies,

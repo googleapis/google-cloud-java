@@ -1749,6 +1749,32 @@ public final class SemanticGovernancePolicy extends com.google.protobuf.Generate
         : agentResponseCustomization_;
   }
 
+  public static final int DRY_RUN_FIELD_NUMBER = 13;
+  private boolean dryRun_ = false;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. If true, this policy is evaluated and its result is reported,
+   * but the policy is not enforced: a violation does not block the agent's
+   * action. Use this to validate a policy against real traffic before turning
+   * enforcement on. Defaults to `false`, meaning the policy is enforced.
+   *
+   * This setting applies only to this policy. If the
+   * SemanticGovernancePolicyEngine for the project is itself in dry run, every
+   * policy behaves as dry run regardless of this field.
+   * </pre>
+   *
+   * <code>bool dry_run = 13 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return The dryRun.
+   */
+  @java.lang.Override
+  public boolean getDryRun() {
+    return dryRun_;
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -1796,6 +1822,9 @@ public final class SemanticGovernancePolicy extends com.google.protobuf.Generate
     if (((bitField0_ & 0x00000004) != 0)) {
       output.writeMessage(12, getAgentResponseCustomization());
     }
+    if (dryRun_ != false) {
+      output.writeBool(13, dryRun_);
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -1840,6 +1869,9 @@ public final class SemanticGovernancePolicy extends com.google.protobuf.Generate
           com.google.protobuf.CodedOutputStream.computeMessageSize(
               12, getAgentResponseCustomization());
     }
+    if (dryRun_ != false) {
+      size += com.google.protobuf.CodedOutputStream.computeBoolSize(13, dryRun_);
+    }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
     return size;
@@ -1877,6 +1909,7 @@ public final class SemanticGovernancePolicy extends com.google.protobuf.Generate
       if (!getAgentResponseCustomization().equals(other.getAgentResponseCustomization()))
         return false;
     }
+    if (getDryRun() != other.getDryRun()) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -1918,6 +1951,8 @@ public final class SemanticGovernancePolicy extends com.google.protobuf.Generate
       hash = (37 * hash) + AGENT_RESPONSE_CUSTOMIZATION_FIELD_NUMBER;
       hash = (53 * hash) + getAgentResponseCustomization().hashCode();
     }
+    hash = (37 * hash) + DRY_RUN_FIELD_NUMBER;
+    hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(getDryRun());
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -2101,6 +2136,7 @@ public final class SemanticGovernancePolicy extends com.google.protobuf.Generate
         agentResponseCustomizationBuilder_.dispose();
         agentResponseCustomizationBuilder_ = null;
       }
+      dryRun_ = false;
       return this;
     }
 
@@ -2188,6 +2224,9 @@ public final class SemanticGovernancePolicy extends com.google.protobuf.Generate
                 : agentResponseCustomizationBuilder_.build();
         to_bitField0_ |= 0x00000004;
       }
+      if (((from_bitField0_ & 0x00000800) != 0)) {
+        result.dryRun_ = dryRun_;
+      }
       result.bitField0_ |= to_bitField0_;
     }
 
@@ -2274,6 +2313,9 @@ public final class SemanticGovernancePolicy extends com.google.protobuf.Generate
       }
       if (other.hasAgentResponseCustomization()) {
         mergeAgentResponseCustomization(other.getAgentResponseCustomization());
+      }
+      if (other.getDryRun() != false) {
+        setDryRun(other.getDryRun());
       }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
@@ -2379,6 +2421,12 @@ public final class SemanticGovernancePolicy extends com.google.protobuf.Generate
                 bitField0_ |= 0x00000400;
                 break;
               } // case 98
+            case 104:
+              {
+                dryRun_ = input.readBool();
+                bitField0_ |= 0x00000800;
+                break;
+              } // case 104
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -4325,6 +4373,83 @@ public final class SemanticGovernancePolicy extends com.google.protobuf.Generate
         agentResponseCustomization_ = null;
       }
       return agentResponseCustomizationBuilder_;
+    }
+
+    private boolean dryRun_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. If true, this policy is evaluated and its result is reported,
+     * but the policy is not enforced: a violation does not block the agent's
+     * action. Use this to validate a policy against real traffic before turning
+     * enforcement on. Defaults to `false`, meaning the policy is enforced.
+     *
+     * This setting applies only to this policy. If the
+     * SemanticGovernancePolicyEngine for the project is itself in dry run, every
+     * policy behaves as dry run regardless of this field.
+     * </pre>
+     *
+     * <code>bool dry_run = 13 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The dryRun.
+     */
+    @java.lang.Override
+    public boolean getDryRun() {
+      return dryRun_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. If true, this policy is evaluated and its result is reported,
+     * but the policy is not enforced: a violation does not block the agent's
+     * action. Use this to validate a policy against real traffic before turning
+     * enforcement on. Defaults to `false`, meaning the policy is enforced.
+     *
+     * This setting applies only to this policy. If the
+     * SemanticGovernancePolicyEngine for the project is itself in dry run, every
+     * policy behaves as dry run regardless of this field.
+     * </pre>
+     *
+     * <code>bool dry_run = 13 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @param value The dryRun to set.
+     * @return This builder for chaining.
+     */
+    public Builder setDryRun(boolean value) {
+
+      dryRun_ = value;
+      bitField0_ |= 0x00000800;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. If true, this policy is evaluated and its result is reported,
+     * but the policy is not enforced: a violation does not block the agent's
+     * action. Use this to validate a policy against real traffic before turning
+     * enforcement on. Defaults to `false`, meaning the policy is enforced.
+     *
+     * This setting applies only to this policy. If the
+     * SemanticGovernancePolicyEngine for the project is itself in dry run, every
+     * policy behaves as dry run regardless of this field.
+     * </pre>
+     *
+     * <code>bool dry_run = 13 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearDryRun() {
+      bitField0_ = (bitField0_ & ~0x00000800);
+      dryRun_ = false;
+      onChanged();
+      return this;
     }
 
     // @@protoc_insertion_point(builder_scope:google.cloud.aiplatform.v1.SemanticGovernancePolicy)
