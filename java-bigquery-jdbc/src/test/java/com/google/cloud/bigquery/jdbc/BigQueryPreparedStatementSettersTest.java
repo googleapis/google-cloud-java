@@ -401,7 +401,7 @@ public class BigQueryPreparedStatementSettersTest {
     }
     QueryJobConfiguration config =
         preparedStatement.getStandardBatchJobConfiguration(
-            preparedStatement.currentQuery, converted);
+            preparedStatement.currentQuery, converted, connection);
     assertNotNull(config);
     assertEquals(5, config.getPositionalParameters().size());
     assertNull(config.getPositionalParameters().get(0).getValue());
@@ -555,7 +555,7 @@ public class BigQueryPreparedStatementSettersTest {
         spy(
             new BigQueryPreparedStatement(
                 picosConnection, "INSERT INTO t (col) VALUES (?)", false));
-    doNothing().when(ps).runQuery(anyString(), any());
+    doNothing().when(ps).runQueryPreservingCancel(anyString(), any(), any());
     doReturn(-1L).when(ps).getLargeUpdateCount();
 
     ps.setTimestamp(1, Timestamp.from(Instant.parse("2024-01-01T12:34:56.123456789Z")));
@@ -564,7 +564,7 @@ public class BigQueryPreparedStatementSettersTest {
 
     ArgumentCaptor<QueryJobConfiguration> captor =
         ArgumentCaptor.forClass(QueryJobConfiguration.class);
-    verify(ps).runQuery(anyString(), captor.capture());
+    verify(ps).runQueryPreservingCancel(anyString(), captor.capture(), any());
     QueryJobConfiguration batchConfig = captor.getValue();
     assertEquals(1, batchConfig.getPositionalParameters().size());
     assertEquals(
@@ -613,8 +613,8 @@ public class BigQueryPreparedStatementSettersTest {
   public void testExecuteBatch_success_recordsBatchOperationsOnce() throws SQLException {
     // Standard (non-Write-API) batch path. Stub the query run so no BigQuery client is needed.
     BigQueryPreparedStatement spy = spy(preparedStatement);
-    doReturn(null).when(spy).getStandardBatchJobConfiguration(anyString(), anyList());
-    doNothing().when(spy).runQuery(anyString(), any());
+    doReturn(null).when(spy).getStandardBatchJobConfiguration(anyString(), anyList(), any());
+    doNothing().when(spy).runQueryPreservingCancel(anyString(), any(), any());
     doReturn(-1L).when(spy).getLargeUpdateCount();
     for (int i = 1; i <= 5; i++) {
       spy.setInt(i, i);
@@ -634,12 +634,12 @@ public class BigQueryPreparedStatementSettersTest {
     // Regression guard: BATCH_OPERATIONS is success-only; the failure is already captured by
     // the StatementExecution status, so recording the feature here would double-report it.
     BigQueryPreparedStatement spy = spy(preparedStatement);
-    doReturn(null).when(spy).getStandardBatchJobConfiguration(anyString(), anyList());
+    doReturn(null).when(spy).getStandardBatchJobConfiguration(anyString(), anyList(), any());
     BigQueryException root =
         new BigQueryException(
             429, "rate limited", new BigQueryError("rateLimitExceeded", null, "rate limited"));
     BigQueryJdbcException failure = new BigQueryJdbcException("simulated batch failure", root);
-    doThrow(failure).when(spy).runQuery(anyString(), any());
+    doThrow(failure).when(spy).runQueryPreservingCancel(anyString(), any(), any());
     for (int i = 1; i <= 5; i++) {
       spy.setInt(i, i);
     }
@@ -843,8 +843,8 @@ public class BigQueryPreparedStatementSettersTest {
   public void testExecuteBatch_internalStatement_recordsNothing() throws SQLException {
     BigQueryPreparedStatement spy =
         spy(new BigQueryPreparedStatement(connection, "SELECT ?", false, false));
-    doReturn(null).when(spy).getStandardBatchJobConfiguration(anyString(), anyList());
-    doNothing().when(spy).runQuery(anyString(), any());
+    doReturn(null).when(spy).getStandardBatchJobConfiguration(anyString(), anyList(), any());
+    doNothing().when(spy).runQueryPreservingCancel(anyString(), any(), any());
     doReturn(-1L).when(spy).getLargeUpdateCount();
     spy.setInt(1, 1);
     spy.addBatch();
@@ -951,7 +951,7 @@ public class BigQueryPreparedStatementSettersTest {
     String sqlWithComment = "INSERT INTO ds.t VALUES (?) -- tail";
     try (BigQueryPreparedStatement stmt =
         spy(new BigQueryPreparedStatement(connection, sqlWithComment, true))) {
-      doNothing().when(stmt).runQuery(anyString(), any());
+      doNothing().when(stmt).runQueryPreservingCancel(anyString(), any(), any());
       doReturn(-1L).when(stmt).getLargeUpdateCount();
       stmt.setInt(1, 1);
       stmt.addBatch();
@@ -961,7 +961,7 @@ public class BigQueryPreparedStatementSettersTest {
 
       ArgumentCaptor<QueryJobConfiguration> configCaptor =
           ArgumentCaptor.forClass(QueryJobConfiguration.class);
-      verify(stmt).runQuery(anyString(), configCaptor.capture());
+      verify(stmt).runQueryPreservingCancel(anyString(), configCaptor.capture(), any());
       assertEquals(
           sqlWithComment + "\n;" + sqlWithComment + "\n;", configCaptor.getValue().getQuery());
       assertEquals(2, configCaptor.getValue().getPositionalParameters().size());
@@ -975,7 +975,7 @@ public class BigQueryPreparedStatementSettersTest {
       unterminated.addBatch();
       unterminated.addBatch();
       assertThrows(BigQueryJdbcException.class, unterminated::executeBatch);
-      verify(unterminated, never()).runQuery(anyString(), any());
+      verify(unterminated, never()).runQueryPreservingCancel(anyString(), any(), any());
       assertArrayEquals(new int[0], unterminated.executeBatch());
     }
 
@@ -983,7 +983,7 @@ public class BigQueryPreparedStatementSettersTest {
         spy(new BigQueryPreparedStatement(connection, "", true))) {
       empty.addBatch();
       assertThrows(BigQueryJdbcException.class, empty::executeBatch);
-      verify(empty, never()).runQuery(anyString(), any());
+      verify(empty, never()).runQueryPreservingCancel(anyString(), any(), any());
     }
   }
 
@@ -1001,12 +1001,12 @@ public class BigQueryPreparedStatementSettersTest {
     String maxSql = "SELECT '" + Strings.repeat("a", 1_048_567) + "'";
     try (BigQueryPreparedStatement maxStmt =
         spy(new BigQueryPreparedStatement(connection, maxSql, true))) {
-      doNothing().when(maxStmt).runQuery(anyString(), any());
+      doNothing().when(maxStmt).runQueryPreservingCancel(anyString(), any(), any());
       doReturn(-1L).when(maxStmt).getLargeUpdateCount();
       maxStmt.addBatch();
       maxStmt.executeBatch();
       ArgumentCaptor<String> sqlCaptor = ArgumentCaptor.forClass(String.class);
-      verify(maxStmt).runQuery(sqlCaptor.capture(), any());
+      verify(maxStmt).runQueryPreservingCancel(sqlCaptor.capture(), any(), any());
       assertEquals(maxSql, sqlCaptor.getValue());
     }
 
@@ -1107,7 +1107,7 @@ public class BigQueryPreparedStatementSettersTest {
       stmt.setString(1, Strings.repeat("\u2028\u2029", 1_000_000));
       stmt.addBatch();
       assertThrows(BigQueryJdbcException.class, stmt::executeBatch);
-      verify(stmt, never()).runQuery(anyString(), any());
+      verify(stmt, never()).runQueryPreservingCancel(anyString(), any(), any());
     }
   }
 
@@ -1147,7 +1147,7 @@ public class BigQueryPreparedStatementSettersTest {
                 return null;
               })
           .when(stmt)
-          .runQuery(anyString(), any());
+          .runQueryPreservingCancel(anyString(), any(), any());
       doReturn(1L, -1L, 1L, -1L, 1L, -1L).when(stmt).getLargeUpdateCount();
       doReturn(false).when(stmt).getMoreResults();
 
@@ -1159,7 +1159,7 @@ public class BigQueryPreparedStatementSettersTest {
 
       ArgumentCaptor<QueryJobConfiguration> captor =
           ArgumentCaptor.forClass(QueryJobConfiguration.class);
-      verify(stmt, times(2)).runQuery(anyString(), captor.capture());
+      verify(stmt, times(2)).runQueryPreservingCancel(anyString(), captor.capture(), any());
       assertEquals(Boolean.TRUE, captor.getAllValues().get(0).createSession());
       assertFalse(Boolean.TRUE.equals(captor.getAllValues().get(1).createSession()));
       assertTrue(
@@ -1169,7 +1169,7 @@ public class BigQueryPreparedStatementSettersTest {
       stmt.setString(1, "next");
       stmt.addBatch();
       assertArrayEquals(new int[] {1}, stmt.executeBatch());
-      verify(stmt, times(3)).runQuery(anyString(), any());
+      verify(stmt, times(3)).runQueryPreservingCancel(anyString(), any(), any());
     }
   }
 
@@ -1182,7 +1182,7 @@ public class BigQueryPreparedStatementSettersTest {
             429, "rate limited", new BigQueryError("rateLimitExceeded", null, "rate limited"));
     try (BigQueryPreparedStatement stmt =
         spy(new BigQueryPreparedStatement(connection, "INSERT INTO ds.t VALUES (?)", true))) {
-      doNothing().when(stmt).runQuery(anyString(), any());
+      doNothing().when(stmt).runQueryPreservingCancel(anyString(), any(), any());
       doReturn(1L, -1L, 1L).when(stmt).getLargeUpdateCount();
       doReturn(false).doThrow(bqFailure).when(stmt).getMoreResults();
       stmt.setString(1, widePayload);

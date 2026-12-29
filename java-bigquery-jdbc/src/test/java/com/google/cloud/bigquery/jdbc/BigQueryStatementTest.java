@@ -23,12 +23,14 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
@@ -530,7 +532,7 @@ public class BigQueryStatementTest {
   }
 
   @Test
-  public void testGetJobConfigWithExtraLabels() {
+  public void testGetJobConfigWithExtraLabels() throws SQLException {
     Map<String, String> extraLabels = new HashMap<>();
     extraLabels.put("extraKey1", "extraVal1");
     extraLabels.put("key1", "overrideVal1"); // Override connection label
@@ -820,9 +822,13 @@ public class BigQueryStatementTest {
 
     statementSpy.cancel();
 
-    // Cancel should call bigquery.cancel() but not rollback the transaction
+    // Cancel should call bigquery.cancel() without rolling back or removing the statement;
+    // close() detaches it from the connection.
     verify(bigquery).cancel(eq(jobId));
     verify(bigQueryConnection, Mockito.never()).rollback();
+    verify(bigQueryConnection, Mockito.never()).removeStatement(statementSpy);
+
+    statementSpy.close();
     verify(bigQueryConnection).removeStatement(statementSpy);
   }
 
@@ -837,7 +843,7 @@ public class BigQueryStatementTest {
     BigQueryStatement statementSpy = Mockito.spy(bigQueryStatement);
     QueryJobConfiguration queryJobConfiguration = QueryJobConfiguration.newBuilder(query).build();
 
-    StatementType type = statementSpy.getStatementType(queryJobConfiguration);
+    StatementType type = statementSpy.getStatementType(queryJobConfiguration, bigQueryConnection);
 
     assertThat(type).isEqualTo(StatementType.SELECT);
     verify(bigquery, isReadOnlyTokenUsed ? Mockito.never() : Mockito.times(1))
@@ -1247,7 +1253,7 @@ public class BigQueryStatementTest {
 
     QueryJobConfiguration jobConfig =
         QueryJobConfiguration.newBuilder("CREATE TEMP TABLE t1 (id INT64)").build();
-    bigQueryStatement.executeJob(jobConfig);
+    bigQueryStatement.executeJob(jobConfig, bigQueryConnection);
 
     verify(bigQueryConnection).initSessionInfo("session_xyz_123");
   }
@@ -1270,7 +1276,8 @@ public class BigQueryStatementTest {
         .when(bigquery)
         .queryWithTimeout(any(QueryJobConfiguration.class), any(), any());
 
-    bigQueryStatement.executeJob(QueryJobConfiguration.newBuilder("SELECT 1").build());
+    bigQueryStatement.executeJob(
+        QueryJobConfiguration.newBuilder("SELECT 1").build(), bigQueryConnection);
 
     verify(bigQueryConnection).initSessionInfo("session_from_job");
 
@@ -1280,7 +1287,9 @@ public class BigQueryStatementTest {
     doThrow(new BigQueryException(500, "refresh failed")).when(bigquery).getJob(jobId);
     assertThrows(
         BigQueryException.class,
-        () -> bigQueryStatement.executeJob(QueryJobConfiguration.newBuilder("SELECT 1").build()));
+        () ->
+            bigQueryStatement.executeJob(
+                QueryJobConfiguration.newBuilder("SELECT 1").build(), bigQueryConnection));
     verify(bigQueryConnection).initSessionInfo("session_before_refresh");
   }
 
@@ -2280,5 +2289,257 @@ public class BigQueryStatementTest {
         Statement stmt = conn.createStatement()) {
       assertThrows(BigQueryJdbcException.class, () -> stmt.executeQuery("SELECT 1"));
     }
+  }
+
+  @Test
+  public void testCancel_releasesLockBeforeRpcDetachesResultSetAndAccumulatesErrors()
+      throws Exception {
+    ResultSet rs1 = mock(ResultSet.class);
+    ResultSet rs2 = mock(ResultSet.class);
+    JobId jDone = JobId.of(PROJECT, "j-done");
+    JobId j3848 = JobId.of(PROJECT, "j-3848");
+    JobId jFail1 = JobId.of(PROJECT, "j-fail1");
+    JobId jFail2 = JobId.of(PROJECT, "j-fail2");
+    bigQueryStatement.currentResultSet = rs1;
+    bigQueryStatement.currentUpdateCount = 5L;
+    bigQueryStatement.currentJobIdIndex = 2;
+    bigQueryStatement.jobIds.addAll(Arrays.asList(jDone, j3848, jFail1, jFail2));
+
+    doAnswer(
+            inv -> {
+              assertFalse(Thread.holdsLock(bigQueryStatement.cancelLock));
+              verify(rs1).close();
+              // A subsequent execution starting during a slow cancel RPC must stay intact.
+              bigQueryStatement.currentResultSet = rs2;
+              throw new BigQueryException(400, "Job is already in state DONE");
+            })
+        .when(bigquery)
+        .cancel(jDone);
+    doThrow(new BigQueryException(400, "Error: 3848323")).when(bigquery).cancel(j3848);
+    BigQueryException fail1 = new BigQueryException(500, "boom1");
+    BigQueryException fail2 = new BigQueryException(500, "boom2");
+    doThrow(fail1).when(bigquery).cancel(jFail1);
+    doThrow(fail2).when(bigquery).cancel(jFail2);
+
+    BigQueryJdbcException thrown =
+        assertThrows(BigQueryJdbcException.class, () -> bigQueryStatement.cancel());
+    assertSame(fail1, thrown.getCause());
+    assertEquals(1, thrown.getSuppressed().length);
+    assertSame(fail2, thrown.getSuppressed()[0].getCause());
+    assertEquals(Arrays.asList(jFail1, jFail2), bigQueryStatement.jobIds);
+    assertSame(rs2, bigQueryStatement.getResultSet());
+    verify(rs2, Mockito.never()).close();
+    verify(bigQueryConnection, Mockito.never()).removeStatement(bigQueryStatement);
+
+    // Retrying cancel() after transient RPC failure succeeds and clears remaining job IDs.
+    doReturn(true).when(bigquery).cancel(jFail1);
+    doReturn(true).when(bigquery).cancel(jFail2);
+    bigQueryStatement.currentResultSet = null;
+    bigQueryStatement.cancel();
+    assertTrue(bigQueryStatement.jobIds.isEmpty());
+    verify(bigquery, times(2)).cancel(jFail1);
+    verify(bigquery, times(2)).cancel(jFail2);
+    verify(bigquery, times(1)).cancel(jDone);
+
+    // close() still removes the statement and cancels remaining jobs when rs.close() fails.
+    bigQueryStatement.currentResultSet = rs2;
+    doThrow(new SQLException("rs close failed")).when(rs2).close();
+    JobId jClose = JobId.of(PROJECT, "j-close");
+    bigQueryStatement.jobIds.add(jClose);
+    bigQueryStatement.close();
+    verify(bigQueryConnection).removeStatement(bigQueryStatement);
+    verify(bigquery).cancel(jClose);
+    assertThrows(BigQueryJdbcException.class, () -> bigQueryStatement.cancel());
+    assertThrows(BigQueryJdbcException.class, () -> bigQueryStatement.getJobConfig("SELECT 1"));
+    assertThrows(
+        BigQueryJdbcException.class,
+        () -> bigQueryStatement.describePositionalParameterQuery("SELECT ?"));
+    // Captured-connection getJobConfig fails closed after close() so a subsequent borrower's
+    // session cannot be read from a recycled pooled connection.
+    assertThrows(
+        BigQueryJdbcException.class,
+        () -> bigQueryStatement.getJobConfig("SELECT 1", bigQueryConnection));
+    verify(bigQueryConnection, Mockito.never()).markSessionCreatedByDriver();
+
+    // Overlapping close() during a failing cancel() hands off one final retry to the claimant.
+    BigQueryStatement overlapStmt = new BigQueryStatement(bigQueryConnection);
+    JobId jOverlap = JobId.of(PROJECT, "j-overlap");
+    overlapStmt.jobIds.add(jOverlap);
+    doAnswer(
+            inv -> {
+              overlapStmt.close();
+              throw new BigQueryException(503, "transient overlap");
+            })
+        .doReturn(true)
+        .when(bigquery)
+        .cancel(jOverlap);
+    assertThrows(BigQueryJdbcException.class, overlapStmt::cancel);
+    verify(bigquery, times(2)).cancel(jOverlap);
+    assertTrue(overlapStmt.jobIds.isEmpty());
+  }
+
+  @Test
+  public void testExecuteJob_cancelsOutsideLockAndRemovesJobIdInFinally() throws Exception {
+    Job canceledJob = mock(Job.class);
+    JobId canceledId = JobId.of(PROJECT, "j-submit-race");
+    doReturn(canceledId).when(canceledJob).getJobId();
+    doAnswer(
+            inv -> {
+              assertFalse(Thread.holdsLock(bigQueryStatement.cancelLock));
+              throw new BigQueryException(503, "transient submit cancel");
+            })
+        .when(canceledJob)
+        .cancel();
+    doAnswer(
+            inv -> {
+              bigQueryStatement.cancel();
+              return canceledJob;
+            })
+        .when(bigquery)
+        .queryWithTimeout(any(QueryJobConfiguration.class), any(), any());
+
+    QueryJobConfiguration cfg = QueryJobConfiguration.newBuilder("SELECT 1").build();
+    assertThrows(
+        BigQueryJdbcException.class, () -> bigQueryStatement.executeJob(cfg, bigQueryConnection));
+    verify(canceledJob).cancel();
+    // Transient cancel failure on the submission-race path keeps the job ID retryable.
+    assertEquals(Collections.singletonList(canceledId), bigQueryStatement.jobIds);
+    doReturn(true).when(bigquery).cancel(canceledId);
+    bigQueryStatement.cancel();
+    verify(bigquery).cancel(canceledId);
+    assertTrue(bigQueryStatement.jobIds.isEmpty());
+
+    // runQueryPreservingCancel honors isCanceled; runQuery clears it and cancels unclaimed failed
+    // jobs outside cancelLock (suppressing non-DONE cancel errors while ignoring DONE).
+    assertThrows(
+        BigQueryJdbcException.class,
+        () -> bigQueryStatement.runQueryPreservingCancel("SELECT 1", cfg, bigQueryConnection));
+    verify(bigquery, times(1)).queryWithTimeout(any(QueryJobConfiguration.class), any(), any());
+
+    Job failingJob = mock(Job.class);
+    JobId failingId = JobId.of(PROJECT, "j-results-fail");
+    BigQueryException resultsFailure = new BigQueryException(500, "results boom");
+    RuntimeException cancelBoom = new RuntimeException("cancel boom");
+    doReturn(failingId).when(failingJob).getJobId();
+    doThrow(resultsFailure).when(failingJob).getQueryResults(any());
+    doAnswer(
+            inv -> {
+              assertFalse(Thread.holdsLock(bigQueryStatement.cancelLock));
+              throw cancelBoom;
+            })
+        .when(failingJob)
+        .cancel();
+    doReturn(failingJob)
+        .when(bigquery)
+        .queryWithTimeout(any(QueryJobConfiguration.class), any(), any());
+    BigQueryJdbcException runEx =
+        assertThrows(
+            BigQueryJdbcException.class, () -> bigQueryStatement.runQuery("SELECT 1", cfg));
+    assertSame(resultsFailure, runEx.getCause());
+    assertEquals(1, resultsFailure.getSuppressed().length);
+    assertSame(cancelBoom, resultsFailure.getSuppressed()[0]);
+    verify(failingJob).getQueryResults(any());
+    verify(failingJob).cancel();
+    // Failed cleanup cancel keeps the job retryable until a subsequent cancel succeeds.
+    assertEquals(Collections.singletonList(failingId), bigQueryStatement.jobIds);
+    doReturn(true).when(bigquery).cancel(failingId);
+    bigQueryStatement.cancel();
+    assertTrue(bigQueryStatement.jobIds.isEmpty());
+
+    // Failed cancel() while polling stays retryable without restoring after normal completion.
+    Job polledJob = mock(Job.class);
+    JobId polledId = JobId.of(PROJECT, "j-polled");
+    TableResult polledResult = mock(TableResult.class);
+    doReturn(polledId).when(polledJob).getJobId();
+    doThrow(new BigQueryException(503, "transient")).doReturn(true).when(bigquery).cancel(polledId);
+    doAnswer(
+            inv -> {
+              assertThrows(BigQueryJdbcException.class, () -> bigQueryStatement.cancel());
+              assertEquals(Collections.singletonList(polledId), bigQueryStatement.jobIds);
+              bigQueryStatement.cancel();
+              assertTrue(bigQueryStatement.jobIds.isEmpty());
+              return polledResult;
+            })
+        .when(polledJob)
+        .getQueryResults(any());
+    doReturn(polledJob)
+        .when(bigquery)
+        .queryWithTimeout(any(QueryJobConfiguration.class), any(), any());
+    bigQueryStatement.isCanceled = false;
+    bigQueryStatement.executeJob(cfg, bigQueryConnection);
+    verify(bigquery, times(2)).cancel(polledId);
+
+    // Interrupted wait already claimed by concurrent cancel() does not call job.cancel() twice.
+    bigQueryStatement.isCanceled = false;
+    Job claimedJob = mock(Job.class);
+    doReturn(JobId.of(PROJECT, "j-claimed")).when(claimedJob).getJobId();
+    doAnswer(
+            inv -> {
+              bigQueryStatement.cancel();
+              throw new InterruptedException("interrupted wait");
+            })
+        .when(claimedJob)
+        .getQueryResults(any());
+    doReturn(claimedJob)
+        .when(bigquery)
+        .queryWithTimeout(any(QueryJobConfiguration.class), any(), any());
+    assertThrows(
+        InterruptedException.class, () -> bigQueryStatement.executeJob(cfg, bigQueryConnection));
+    verify(claimedJob, Mockito.never()).cancel();
+    assertTrue(bigQueryStatement.jobIds.isEmpty());
+
+    // Late session-bearing TableResult after close() (e.g. pooled resetForReuse) is ignored,
+    // including while connection is still set on a closed statement.
+    TableResult lateResult = mock(TableResult.class);
+    SessionInfo lateSession = mock(SessionInfo.class);
+    doReturn("stale-session").when(lateSession).getSessionId();
+    doReturn(lateSession).when(lateResult).getSessionInfo();
+    BigQueryStatement pooledStmt = new BigQueryStatement(bigQueryConnection);
+    doAnswer(
+            inv -> {
+              pooledStmt.close();
+              return lateResult;
+            })
+        .when(bigquery)
+        .queryWithTimeout(any(QueryJobConfiguration.class), any(), any());
+    pooledStmt.executeJob(cfg, bigQueryConnection);
+    BigQueryStatement closingStmt = new BigQueryStatement(bigQueryConnection);
+    doAnswer(
+            inv -> {
+              closingStmt.isClosed = true;
+              return lateResult;
+            })
+        .when(bigquery)
+        .queryWithTimeout(any(QueryJobConfiguration.class), any(), any());
+    closingStmt.executeJob(cfg, bigQueryConnection);
+    verify(bigQueryConnection, Mockito.never()).initSessionInfo("stale-session");
+
+    // runQuery() rejects a closed statement under cancelLock even while connection is still set.
+    bigQueryStatement.isClosed = true;
+    assertThrows(BigQueryJdbcException.class, () -> bigQueryStatement.runQuery("SELECT 1", cfg));
+    verify(bigquery, times(6)).queryWithTimeout(any(QueryJobConfiguration.class), any(), any());
+  }
+
+  @Test
+  public void testAutoCreatedDataset_closeDuringLookupAbortsCreation() throws Exception {
+    String datasetName = "close_race_dataset";
+    String url =
+        BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
+            .append("ProjectId", PROJECT)
+            .append("Location", "EU")
+            .append("LargeResultDataset", datasetName)
+            .toString();
+    try (BigQueryConnection conn = createConnectionWithMockedBigQuery(url);
+        Statement stmt = conn.createStatement()) {
+      doAnswer(
+              inv -> {
+                stmt.close();
+                return null;
+              })
+          .when(bigquery)
+          .getDataset(eq(DatasetId.of(datasetName)));
+      assertThrows(BigQueryJdbcException.class, () -> stmt.executeQuery("SELECT 1"));
+    }
+    verify(bigquery, Mockito.never()).create(any(DatasetInfo.class));
   }
 }

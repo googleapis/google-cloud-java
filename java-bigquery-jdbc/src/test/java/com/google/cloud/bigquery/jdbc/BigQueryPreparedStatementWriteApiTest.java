@@ -27,6 +27,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.clearInvocations;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.doNothing;
@@ -220,8 +221,8 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
 
     try (BigQueryPreparedStatement stmt =
         spy(new BigQueryPreparedStatement(conn, "INSERT INTO ds.t VALUES (?)", false))) {
-      doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any());
-      doNothing().when(stmt).runQuery(anyString(), any());
+      doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any(), any());
+      doNothing().when(stmt).runQueryPreservingCancel(anyString(), any(), any());
       doReturn(-1L).when(stmt).getLargeUpdateCount();
 
       // Below activation threshold: no warning, no retry dry-run.
@@ -269,8 +270,8 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
     BigQueryConnection conn = mockSwaConnection(mock(BigQuery.class));
     try (BigQueryPreparedStatement stmt =
         spy(prepareInsert(conn, schema, "INSERT INTO ds.t VALUES (?)"))) {
-      doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any());
-      doNothing().when(stmt).runQuery(anyString(), any());
+      doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any(), any());
+      doNothing().when(stmt).runQueryPreservingCancel(anyString(), any(), any());
       doReturn(-1L).when(stmt).getLargeUpdateCount();
 
       stmt.setDate(1, Date.valueOf("2026-01-01"));
@@ -505,7 +506,7 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
       BigQueryJdbcException ex = assertThrows(BigQueryJdbcException.class, stmt::executeBatch);
       assertNull(ex.getCause());
       assertFalse(ex.getMessage().contains("18446744073709551616"));
-      verify(stmt, never()).runQuery(anyString(), any());
+      verify(stmt, never()).runQueryPreservingCancel(anyString(), any(), any());
     }
 
     Schema floatSchema = Schema.of(Field.of("c", StandardSQLTypeName.FLOAT64));
@@ -515,8 +516,8 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
       ArgumentCaptor<List<QueryParameterValue>> paramsCaptor = ArgumentCaptor.forClass(List.class);
       doReturn(null)
           .when(stmt)
-          .getStandardBatchJobConfiguration(anyString(), paramsCaptor.capture());
-      doNothing().when(stmt).runQuery(anyString(), any());
+          .getStandardBatchJobConfiguration(anyString(), paramsCaptor.capture(), any());
+      doNothing().when(stmt).runQueryPreservingCancel(anyString(), any(), any());
       doReturn(-1L).when(stmt).getLargeUpdateCount();
 
       stmt.setObject(1, 7, Types.DOUBLE);
@@ -712,8 +713,8 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
             mockWriterWithStreamSchemas(swappedNamesStream, changedTypeStream);
         MockedStatic<TelemetryManager> telemetry = mockStatic(TelemetryManager.class)) {
       capturedLogs.clear();
-      doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any());
-      doNothing().when(stmt).runQuery(anyString(), any());
+      doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any(), any());
+      doNothing().when(stmt).runQueryPreservingCancel(anyString(), any(), any());
       doReturn(-1L).when(stmt).getLargeUpdateCount();
 
       for (int i = 0; i < 3; i++) {
@@ -724,7 +725,7 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
       }
       verify(driftBq, times(2)).create(any(JobInfo.class));
       assertEquals(2, writers.constructed().size());
-      verify(stmt, times(3)).runQuery(anyString(), any());
+      verify(stmt, times(3)).runQueryPreservingCancel(anyString(), any(), any());
       assertFalse(assertLogContains("Using Write API for bulk INSERT operation."));
       telemetry.verify(() -> TelemetryManager.recordStatementExecution(any(), anyLong()), never());
     }
@@ -746,15 +747,15 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
             spy(prepareInsert(conn, dryRunSchema, "INSERT INTO ds.t VALUES (?)"));
         MockedConstruction<BigQueryJdbcBulkInsertWriter> writers =
             mockWriterWithStreamSchemas(requiredStream, requiredStream)) {
-      doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any());
-      doNothing().when(stmt).runQuery(anyString(), any());
+      doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any(), any());
+      doNothing().when(stmt).runQueryPreservingCancel(anyString(), any(), any());
       doReturn(-1L).when(stmt).getLargeUpdateCount();
 
       stmt.setString(1, null);
       stmt.addBatch();
       stmt.executeBatch();
       assertNotNull(stmt.insertSchema);
-      verify(stmt, times(1)).runQuery(anyString(), any());
+      verify(stmt, times(1)).runQueryPreservingCancel(anyString(), any(), any());
 
       stmt.setString(1, "ok");
       stmt.addBatch();
@@ -786,8 +787,8 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
             spy(prepareInsert(conn2, twoCol, "INSERT INTO ds.t VALUES (?, ?)"));
         MockedConstruction<BigQueryJdbcBulkInsertWriter> unused =
             mockWriterWithStreamSchemas(badTs)) {
-      doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any());
-      doNothing().when(stmt).runQuery(anyString(), any());
+      doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any(), any());
+      doNothing().when(stmt).runQueryPreservingCancel(anyString(), any(), any());
       doReturn(-1L).when(stmt).getLargeUpdateCount();
 
       stmt.setString(1, null);
@@ -806,15 +807,15 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
             spy(prepareInsert(conn, dryRunSchema, "INSERT INTO ds.t VALUES (?)"));
         MockedConstruction<BigQueryJdbcBulkInsertWriter> writers =
             mockWriterWithStreamSchemas(candidate)) {
-      doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any());
-      doNothing().when(stmt).runQuery(anyString(), any());
+      doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any(), any());
+      doNothing().when(stmt).runQueryPreservingCancel(anyString(), any(), any());
       doReturn(-1L).when(stmt).getLargeUpdateCount();
       stmt.setInt(1, 1);
       stmt.addBatch();
       stmt.executeBatch();
       assertNull(stmt.insertSchema);
       verify(writers.constructed().get(0), never()).append(any(), anyLong());
-      verify(stmt, times(1)).runQuery(anyString(), any());
+      verify(stmt, times(1)).runQueryPreservingCancel(anyString(), any(), any());
     }
   }
 
@@ -865,8 +866,8 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
     BigQueryConnection conn = mockSwaConnection(bq);
     try (BigQueryPreparedStatement stmt =
         spy(new BigQueryPreparedStatement(conn, "INSERT INTO ds.t VALUES (?)", false))) {
-      doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any());
-      doNothing().when(stmt).runQuery(anyString(), any());
+      doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any(), any());
+      doNothing().when(stmt).runQueryPreservingCancel(anyString(), any(), any());
       doReturn(-1L).when(stmt).getLargeUpdateCount();
       doReturn(false).when(stmt).useWriteAPI(any(), anyList());
 
@@ -882,7 +883,9 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
       QueryStatistics stats =
           insertStats(Schema.of(Field.of("c", StandardSQLTypeName.FLOAT64)), "p", "ds", "t");
       when(stats.getQueryParameters()).thenReturn(Collections.singletonList(qp));
-      doReturn(stats).when(stmt).describePositionalParameterQuery("INSERT INTO ds.t VALUES (?)");
+      doReturn(stats)
+          .when(stmt)
+          .describePositionalParameterQuery(eq("INSERT INTO ds.t VALUES (?)"), any());
 
       stmt.setInt(1, 2);
       stmt.addBatch();
@@ -890,7 +893,8 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
       stmt.executeBatch();
       assertNotNull(stmt.insertSchema);
       assertEquals("FLOAT64", stmt.getParameterMetaData().getParameterTypeName(1));
-      verify(stmt, times(2)).describePositionalParameterQuery("INSERT INTO ds.t VALUES (?)");
+      verify(stmt, times(2))
+          .describePositionalParameterQuery(eq("INSERT INTO ds.t VALUES (?)"), any());
     }
   }
 
@@ -904,8 +908,8 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
     when(conn.isEnableWriteAPI()).thenReturn(false);
     try (BigQueryPreparedStatement stmt =
         spy(new BigQueryPreparedStatement(conn, "INSERT INTO ds.t VALUES (?, ?)", true))) {
-      doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any());
-      doNothing().when(stmt).runQuery(anyString(), any());
+      doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any(), any());
+      doNothing().when(stmt).runQueryPreservingCancel(anyString(), any(), any());
       doReturn(-1L).when(stmt).getLargeUpdateCount();
 
       // Skip slot 1 so deepCopyParameterList preserves a null slot -> rejected, queue cleared.
@@ -1029,8 +1033,8 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
       ArgumentCaptor<List<QueryParameterValue>> paramsCaptor = ArgumentCaptor.forClass(List.class);
       doReturn(null)
           .when(stmt)
-          .getStandardBatchJobConfiguration(anyString(), paramsCaptor.capture());
-      doNothing().when(stmt).runQuery(anyString(), any());
+          .getStandardBatchJobConfiguration(anyString(), paramsCaptor.capture(), any());
+      doNothing().when(stmt).runQueryPreservingCancel(anyString(), any(), any());
       doReturn(-1L).when(stmt).getLargeUpdateCount();
 
       stmt.setObject(1, null);
@@ -1047,7 +1051,9 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
       QueryParameter dateQp =
           new QueryParameter().setParameterType(new QueryParameterType().setType("DATE"));
       when(stats.getQueryParameters()).thenReturn(Arrays.asList(dateQp, dateQp));
-      doReturn(stats).when(stmt).describePositionalParameterQuery("INSERT INTO ds.t VALUES (?, ?)");
+      doReturn(stats)
+          .when(stmt)
+          .describePositionalParameterQuery(eq("INSERT INTO ds.t VALUES (?, ?)"), any());
       doReturn(false).when(stmt).useWriteAPI(any(), anyList());
 
       stmt.executeBatch();
@@ -1072,15 +1078,15 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
       stmt.addBatch();
       BigQueryJdbcException ex = assertThrows(BigQueryJdbcException.class, stmt::executeBatch);
       assertEquals("Batch command cannot return a result set.", ex.getMessage());
-      verify(stmt, never()).runQuery(anyString(), any());
+      verify(stmt, never()).runQueryPreservingCancel(anyString(), any(), any());
     }
 
     // Surplus counts yield SUCCESS_NO_INFO; trailing ResultSet after surplus count is closed &
     // rejected.
     try (BigQueryPreparedStatement stmt =
         spy(new BigQueryPreparedStatement(conn, "INSERT INTO ds.t VALUES (?)", true))) {
-      doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any());
-      doNothing().when(stmt).runQuery(anyString(), any());
+      doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any(), any());
+      doNothing().when(stmt).runQueryPreservingCancel(anyString(), any(), any());
       doReturn(1L, 1L, -1L).when(stmt).getLargeUpdateCount();
       doReturn(false).when(stmt).getMoreResults();
       stmt.setInt(1, 1);
@@ -1181,8 +1187,8 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
     String wide = Strings.repeat("a", 5_000_000);
     try (BigQueryPreparedStatement stmt =
         spy(new BigQueryPreparedStatement(conn, "INSERT INTO ds.t VALUES (?)", true))) {
-      doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any());
-      doNothing().when(stmt).runQuery(anyString(), any());
+      doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any(), any());
+      doNothing().when(stmt).runQueryPreservingCancel(anyString(), any(), any());
       doAnswer(
               inv -> {
                 stmt.isCanceled = true;
@@ -1197,7 +1203,7 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
       stmt.addBatch();
       BigQueryJdbcException ex = assertThrows(BigQueryJdbcException.class, stmt::executeBatch);
       assertTrue(ex.getMessage().contains("first 0 of 2 rows"));
-      verify(stmt, times(1)).runQuery(anyString(), any());
+      verify(stmt, times(1)).runQueryPreservingCancel(anyString(), any(), any());
     }
   }
 
@@ -1211,8 +1217,8 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
       ArgumentCaptor<List<QueryParameterValue>> paramsCaptor = ArgumentCaptor.forClass(List.class);
       doReturn(null)
           .when(stmt)
-          .getStandardBatchJobConfiguration(anyString(), paramsCaptor.capture());
-      doNothing().when(stmt).runQuery(anyString(), any());
+          .getStandardBatchJobConfiguration(anyString(), paramsCaptor.capture(), any());
+      doNothing().when(stmt).runQueryPreservingCancel(anyString(), any(), any());
       doReturn(-1L).when(stmt).getLargeUpdateCount();
 
       StringBuilder sb = new StringBuilder("A");
@@ -1264,11 +1270,13 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
               "ds",
               "t");
       when(stats.getQueryParameters()).thenReturn(Collections.singletonList(rangeQp));
-      doReturn(stats).when(stmt).describePositionalParameterQuery("INSERT INTO ds.t VALUES (?)");
-      doNothing().when(stmt).runQuery(anyString(), any());
+      doReturn(stats)
+          .when(stmt)
+          .describePositionalParameterQuery(eq("INSERT INTO ds.t VALUES (?)"), any());
+      doNothing().when(stmt).runQueryPreservingCancel(anyString(), any(), any());
       BigQueryJdbcException ex = assertThrows(BigQueryJdbcException.class, stmt::executeBatch);
       assertTrue(ex.getMessage().contains("RANGE"));
-      verify(stmt, never()).runQuery(anyString(), any());
+      verify(stmt, never()).runQueryPreservingCancel(anyString(), any(), any());
     }
   }
 }

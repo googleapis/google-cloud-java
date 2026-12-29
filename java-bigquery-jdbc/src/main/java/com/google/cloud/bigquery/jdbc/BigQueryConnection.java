@@ -1300,7 +1300,7 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
     return exceptionToThrow;
   }
 
-  private static SQLException accumulateException(SQLException current, SQLException next) {
+  static SQLException accumulateException(SQLException current, SQLException next) {
     if (current == null) {
       return next;
     }

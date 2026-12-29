@@ -520,7 +520,7 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
         && sessionOrTransactionBlockReason(conn) == null
         && batch.size() >= this.querySettings.getWriteAPIActivationRowCount()) {
       try {
-        QueryStatistics stats = describePositionalParameterQuery(this.currentQuery);
+        QueryStatistics stats = describePositionalParameterQuery(this.currentQuery, conn);
         if (stats != null) {
           applyInferredParameterTypes(stats);
           refreshUntypedNulls(batch);
@@ -620,8 +620,8 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
           lastSqlRows = chunk.rowCount;
         }
         QueryJobConfiguration config =
-            getStandardBatchJobConfiguration(lastChunkSql, chunk.parameters);
-        runQuery(lastChunkSql, config);
+            getStandardBatchJobConfiguration(lastChunkSql, chunk.parameters, conn);
+        runQueryPreservingCancel(lastChunkSql, config, conn);
         int consumed = 0;
         boolean surplusCounts = false;
         while (true) {
@@ -1047,9 +1047,10 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
   }
 
   QueryJobConfiguration getStandardBatchJobConfiguration(
-      String query, List<QueryParameterValue> parameters) {
+      String query, List<QueryParameterValue> parameters, BigQueryConnection conn)
+      throws BigQueryJdbcException {
     LOG.finer("++enter++");
-    QueryJobConfiguration.Builder jobConfiguration = getJobConfig(query);
+    QueryJobConfiguration.Builder jobConfiguration = getJobConfig(query, conn);
     jobConfiguration.setParameterMode("POSITIONAL");
     jobConfiguration.setPriority(QueryJobConfiguration.Priority.BATCH);
     jobConfiguration.setPositionalParameters(parameters);
