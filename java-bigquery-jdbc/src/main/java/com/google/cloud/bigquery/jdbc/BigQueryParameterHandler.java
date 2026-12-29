@@ -184,6 +184,14 @@ class BigQueryParameterHandler {
       int index, BigQueryJdbcParameter parameter, boolean enableTimestampPicos)
       throws BigQueryJdbcException {
     StandardSQLTypeName sqlType = parameter.getSqlType();
+    if (sqlType == StandardSQLTypeName.RANGE && parameter.getValue() == null) {
+      // QueryParameterValue.toValuePb() dereferences getRangeValues() unconditionally on RANGE.
+      throw new BigQueryJdbcException(
+          String.format(
+              "Failed to convert parameter %d for type RANGE (null RANGE without element type is"
+                  + " not supported).",
+              index));
+    }
     try {
       Object formatted =
           formatValueForQueryParameter(parameter.getValue(), sqlType, enableTimestampPicos);
@@ -298,7 +306,7 @@ class BigQueryParameterHandler {
   }
 
   // A null still needs a type, since BigQuery rejects an untyped one. Preference order is the type
-  // the caller named, then the type a dry run inferred for this slot, then STRING.
+  // the caller named, the dry-run inferred type, the slot's last bound type, then STRING.
   void setNullParameter(int parameterIndex, Class<?> declaredJavaType) {
     LOG.finest("++enter++");
     checkValidIndex(parameterIndex);
@@ -311,7 +319,10 @@ class BigQueryParameterHandler {
       // an Integer back as a Long.
       sqlType = BigQueryTypeRegistry.toBigQueryType(javaType);
     } else {
-      sqlType = parameter.getSqlType();
+      sqlType = parameter.getInferredSqlType();
+      if (sqlType == null) {
+        sqlType = parameter.getSqlType();
+      }
       if (sqlType == null) {
         sqlType = StandardSQLTypeName.STRING;
       }
@@ -321,13 +332,14 @@ class BigQueryParameterHandler {
     parameter.setIndex(parameterIndex);
     parameter.setValue(null);
     parameter.bindType(javaType, sqlType);
+    parameter.setUntypedNull(declaredJavaType == null);
     parameter.setParamName("");
-    parameter.setParamType(BigQueryStatementParameterType.UNSPECIFIED);
+    parameter.setParamType(preserveOutRegistration(parameter.getParamType()));
     parameter.setScale(-1);
 
     recordBinding();
 
-    LOG.finest("Parameter set { %s }", parameter.toString());
+    LOG.finest("Parameter set { %s }", parameter);
   }
 
   void setParameter(int parameterIndex, Object value, Class type) {
@@ -340,12 +352,20 @@ class BigQueryParameterHandler {
     parameter.setValue(value);
     parameter.bindType(type, BigQueryTypeRegistry.toBigQueryType(type));
     parameter.setParamName("");
-    parameter.setParamType(BigQueryStatementParameterType.UNSPECIFIED);
+    parameter.setParamType(preserveOutRegistration(parameter.getParamType()));
     parameter.setScale(-1);
 
     recordBinding();
 
-    LOG.finest("Parameter set { %s }", parameter.toString());
+    LOG.finest("Parameter set { %s }", parameter);
+  }
+
+  private static BigQueryStatementParameterType preserveOutRegistration(
+      BigQueryStatementParameterType current) {
+    return current == BigQueryStatementParameterType.OUT
+            || current == BigQueryStatementParameterType.INOUT
+        ? BigQueryStatementParameterType.INOUT
+        : BigQueryStatementParameterType.UNSPECIFIED;
   }
 
   // Records the type BigQuery inferred for a placeholder. Subordinate to the caller: a bound value
@@ -441,7 +461,7 @@ class BigQueryParameterHandler {
 
     recordBinding();
 
-    LOG.finest("Parameter set { %s }", parameter.toString());
+    LOG.finest("Parameter set { %s }", parameter);
   }
 
   // set parameter by index and type
@@ -467,7 +487,7 @@ class BigQueryParameterHandler {
 
     recordBinding();
 
-    LOG.finest("Parameter set { %s }", parameter.toString());
+    LOG.finest("Parameter set { %s }", parameter);
   }
 
   // Get Parameter by name
