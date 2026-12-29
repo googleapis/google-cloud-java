@@ -16,8 +16,10 @@
 
 package com.google.cloud.bigquery.jdbc;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
@@ -28,6 +30,7 @@ import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.withSettings;
 
 import com.google.api.gax.core.NoCredentialsProvider;
+import com.google.cloud.bigquery.jdbc.BigQueryJdbcBulkInsertWriter.StreamValidationResult;
 import com.google.cloud.bigquery.storage.v1.BigQueryWriteClient;
 import com.google.cloud.bigquery.storage.v1.BigQueryWriteSettings;
 import com.google.cloud.bigquery.storage.v1.CreateWriteStreamRequest;
@@ -35,6 +38,7 @@ import com.google.cloud.bigquery.storage.v1.JsonStreamWriter;
 import com.google.cloud.bigquery.storage.v1.TableName;
 import com.google.cloud.bigquery.storage.v1.TableSchema;
 import com.google.cloud.bigquery.storage.v1.WriteStream;
+import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.Test;
 
 public class BigQueryJdbcBulkInsertWriterTest {
@@ -58,7 +62,10 @@ public class BigQueryJdbcBulkInsertWriterTest {
 
     TableName tableName = TableName.of("test-project", "test_dataset", "test_table");
     try (BigQueryJdbcBulkInsertWriter writer = new BigQueryJdbcBulkInsertWriter()) {
-      writer.initialize(tableName, mockClient, null);
+      assertEquals(
+          StreamValidationResult.COMPATIBLE,
+          writer.initialize(
+              tableName, mockClient, null, schema -> StreamValidationResult.COMPATIBLE));
       assertNotNull(writer.getStreamName());
       verify(mockClient).getSettings();
       assertFalse(writer.jsonStreamWriter.isUserClosed());
@@ -67,6 +74,33 @@ public class BigQueryJdbcBulkInsertWriterTest {
       assertTrue(writer.jsonStreamWriter.isUserClosed());
     }
     verify(mockClient, never()).close();
+  }
+
+  @Test
+  public void testInitialize_skipsWriterConstructionWhenSchemaRejectedOrAbsent() throws Exception {
+    BigQueryWriteClient mockClient = mock(BigQueryWriteClient.class);
+    WriteStream stream =
+        WriteStream.newBuilder().setName("projects/p/datasets/ds/tables/t/streams/s1").build();
+    when(mockClient.createWriteStream(any(CreateWriteStreamRequest.class))).thenReturn(stream);
+
+    AtomicReference<TableSchema> seenSchema =
+        new AtomicReference<>(TableSchema.getDefaultInstance());
+    TableName tableName = TableName.of("p", "ds", "t");
+    try (BigQueryJdbcBulkInsertWriter writer = new BigQueryJdbcBulkInsertWriter()) {
+      StreamValidationResult result =
+          writer.initialize(
+              tableName,
+              mockClient,
+              null,
+              schema -> {
+                seenSchema.set(schema);
+                return StreamValidationResult.STRUCTURAL_MISMATCH;
+              });
+      assertEquals(StreamValidationResult.STRUCTURAL_MISMATCH, result);
+      assertNull(seenSchema.get());
+      assertNull(writer.jsonStreamWriter);
+    }
+    verify(mockClient, never()).getSettings();
   }
 
   @Test

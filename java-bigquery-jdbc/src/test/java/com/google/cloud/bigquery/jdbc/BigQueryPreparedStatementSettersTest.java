@@ -64,6 +64,7 @@ import com.google.cloud.bigquery.Schema;
 import com.google.cloud.bigquery.StandardSQLTypeName;
 import com.google.cloud.bigquery.TableId;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
+import com.google.cloud.bigquery.jdbc.BigQueryJdbcBulkInsertWriter.StreamValidationResult;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.DriverFeature;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.QueryApiType;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.StatementExecution;
@@ -393,7 +394,14 @@ public class BigQueryPreparedStatementSettersTest {
 
     ArrayList<BigQueryJdbcParameter> batchParams =
         preparedStatement.parameterHandler.parametersList;
-    QueryJobConfiguration config = preparedStatement.getWriteBatchJobConfiguration(batchParams);
+    List<QueryParameterValue> converted = new ArrayList<>();
+    for (int i = 0; i < batchParams.size(); i++) {
+      converted.add(
+          BigQueryParameterHandler.toQueryParameterValue(i + 1, batchParams.get(i), false));
+    }
+    QueryJobConfiguration config =
+        preparedStatement.getStandardBatchJobConfiguration(
+            preparedStatement.currentQuery, converted);
     assertNotNull(config);
     assertEquals(5, config.getPositionalParameters().size());
     assertNull(config.getPositionalParameters().get(0).getValue());
@@ -717,6 +725,8 @@ public class BigQueryPreparedStatementSettersTest {
             mockConstruction(
                 BigQueryJdbcBulkInsertWriter.class,
                 (mockWriter, context) -> {
+                  when(mockWriter.initialize(any(), any(), any(), any()))
+                      .thenReturn(StreamValidationResult.COMPATIBLE);
                   when(mockWriter.getStreamName())
                       .thenReturn("projects/p/datasets/ds/tables/t/streams/s" + context.getCount());
                   when(mockWriter.cleanup(any(BigQueryWriteClient.class))).thenReturn(1L);
@@ -756,6 +766,8 @@ public class BigQueryPreparedStatementSettersTest {
             mockConstruction(
                 BigQueryJdbcBulkInsertWriter.class,
                 (mockWriter, context) -> {
+                  when(mockWriter.initialize(any(), any(), any(), any()))
+                      .thenReturn(StreamValidationResult.COMPATIBLE);
                   if (context.getCount() == 1) {
                     doThrow(appendFailure).when(mockWriter).append(any(JsonArray.class), anyLong());
                   } else {
@@ -806,7 +818,7 @@ public class BigQueryPreparedStatementSettersTest {
             mockConstruction(
                 BigQueryJdbcBulkInsertWriter.class,
                 (mockWriter, context) ->
-                    doThrow(initFailure).when(mockWriter).initialize(any(), any(), any()))) {
+                    doThrow(initFailure).when(mockWriter).initialize(any(), any(), any(), any()))) {
       stmt.setInt(1, 10);
       stmt.addBatch();
 

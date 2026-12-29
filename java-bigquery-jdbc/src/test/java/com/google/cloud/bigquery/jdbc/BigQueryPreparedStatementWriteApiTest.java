@@ -16,6 +16,7 @@
 
 package com.google.cloud.bigquery.jdbc;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -23,17 +24,22 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.mockConstruction;
+import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.withSettings;
 
 import com.google.api.services.bigquery.model.QueryParameter;
+import com.google.api.services.bigquery.model.QueryParameterType;
 import com.google.cloud.bigquery.BigQuery;
 import com.google.cloud.bigquery.BigQueryException;
 import com.google.cloud.bigquery.ConnectionProperty;
@@ -49,8 +55,17 @@ import com.google.cloud.bigquery.Schema;
 import com.google.cloud.bigquery.StandardSQLTypeName;
 import com.google.cloud.bigquery.TableId;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
+import com.google.cloud.bigquery.jdbc.BigQueryJdbcBulkInsertWriter.StreamValidationResult;
+import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryManager;
+import com.google.cloud.bigquery.storage.v1.BatchCommitWriteStreamsRequest;
+import com.google.cloud.bigquery.storage.v1.BatchCommitWriteStreamsResponse;
+import com.google.cloud.bigquery.storage.v1.BigQueryWriteClient;
+import com.google.cloud.bigquery.storage.v1.TableFieldSchema;
+import com.google.cloud.bigquery.storage.v1.TableSchema;
 import com.google.gson.Gson;
+import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.google.protobuf.Int64Value;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.sql.Date;
@@ -61,13 +76,19 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
+import java.util.function.Function;
 import java.util.logging.Level;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.parallel.ResourceLock;
+import org.junit.jupiter.api.parallel.Resources;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.mockito.ArgumentCaptor;
+import org.mockito.MockedConstruction;
+import org.mockito.MockedStatic;
 
 public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBaseTest {
 
@@ -573,6 +594,283 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
         new BigQueryPreparedStatement(legacyConn, "INSERT INTO ds.t VALUES (?)", false)) {
       assertNull(legacyStmt.insertSchema);
       verify(legacyBq, never()).create(any(JobInfo.class));
+    }
+  }
+
+  private static TableFieldSchema streamField(
+      String name, TableFieldSchema.Type type, TableFieldSchema.Mode mode) {
+    return TableFieldSchema.newBuilder().setName(name).setType(type).setMode(mode).build();
+  }
+
+  private static void stubCommittingClient(BigQueryConnection conn) throws Exception {
+    BigQueryWriteClient client = committingClient();
+    when(conn.getBigQueryWriteClient()).thenReturn(client);
+  }
+
+  private static BigQueryWriteClient committingClient() {
+    BigQueryWriteClient client =
+        mock(BigQueryWriteClient.class, withSettings().withoutAnnotations());
+    BatchCommitWriteStreamsResponse resp = mock(BatchCommitWriteStreamsResponse.class);
+    when(resp.hasCommitTime()).thenReturn(true);
+    when(client.batchCommitWriteStreams(any(BatchCommitWriteStreamsRequest.class)))
+        .thenReturn(resp);
+    return client;
+  }
+
+  @SuppressWarnings("unchecked")
+  private static MockedConstruction<BigQueryJdbcBulkInsertWriter> mockWriterWithStreamSchemas(
+      TableSchema... schemas) {
+    return mockConstruction(
+        BigQueryJdbcBulkInsertWriter.class,
+        (writer, ctx) -> {
+          int idx = Math.min(ctx.getCount() - 1, schemas.length - 1);
+          TableSchema streamSchema = schemas[idx];
+          when(writer.initialize(any(), any(), any(), any()))
+              .thenAnswer(
+                  inv -> {
+                    Function<TableSchema, StreamValidationResult> validator = inv.getArgument(3);
+                    return validator.apply(streamSchema);
+                  });
+          when(writer.getStreamName()).thenReturn("projects/p/datasets/ds/tables/t/streams/s1");
+          when(writer.cleanup(any())).thenReturn(1L);
+        });
+  }
+
+  @Test
+  public void testStreamValidation_explicitReorderCompatibleAndImplicitDriftLatchesOnce()
+      throws Exception {
+    Schema dryRunSchema =
+        Schema.of(
+            Field.of("a", StandardSQLTypeName.INT64), Field.of("b", StandardSQLTypeName.FLOAT64));
+    TableSchema matchingStream =
+        TableSchema.newBuilder()
+            .addFields(
+                streamField("a", TableFieldSchema.Type.INT64, TableFieldSchema.Mode.NULLABLE))
+            .addFields(
+                streamField("b", TableFieldSchema.Type.DOUBLE, TableFieldSchema.Mode.NULLABLE))
+            .build();
+    BigQueryWriteClient client = committingClient();
+    BigQueryConnection conn = mockSwaConnection(mock(BigQuery.class));
+    when(conn.getBigQueryWriteClient()).thenReturn(client);
+    try (BigQueryPreparedStatement stmt =
+            prepareInsert(conn, dryRunSchema, "INSERT INTO ds.t (B, A) VALUES (?, ?)");
+        MockedConstruction<BigQueryJdbcBulkInsertWriter> writers =
+            mockWriterWithStreamSchemas(matchingStream)) {
+      stmt.setDouble(1, 2.5d);
+      stmt.setInt(2, 7);
+      stmt.addBatch();
+      assertArrayEquals(new int[] {1}, stmt.executeBatch());
+      assertTrue(assertLogContains("Using Write API for bulk INSERT operation."));
+      ArgumentCaptor<JsonArray> payload = ArgumentCaptor.forClass(JsonArray.class);
+      verify(writers.constructed().get(0)).append(payload.capture(), anyLong());
+      assertEquals("2.5", payload.getValue().get(0).getAsJsonObject().get("b").getAsString());
+      assertEquals("7", payload.getValue().get(0).getAsJsonObject().get("a").getAsString());
+    }
+
+    // Attempt 1 swaps names while keeping ordinal types identical; attempt 2 keeps names matching
+    // while changing a scalar type. Permanent mismatch latches so batch 3 skips dry-run and stream.
+    TableSchema swappedNamesStream =
+        TableSchema.newBuilder()
+            .addFields(
+                streamField("b", TableFieldSchema.Type.INT64, TableFieldSchema.Mode.NULLABLE))
+            .addFields(
+                streamField("a", TableFieldSchema.Type.DOUBLE, TableFieldSchema.Mode.NULLABLE))
+            .build();
+    TableSchema changedTypeStream =
+        TableSchema.newBuilder()
+            .addFields(
+                streamField("a", TableFieldSchema.Type.STRING, TableFieldSchema.Mode.NULLABLE))
+            .addFields(
+                streamField("b", TableFieldSchema.Type.DOUBLE, TableFieldSchema.Mode.NULLABLE))
+            .build();
+    BigQuery driftBq = mock(BigQuery.class);
+    BigQueryConnection driftConn = mockSwaConnection(driftBq);
+    stubCommittingClient(driftConn);
+    try (BigQueryPreparedStatement stmt =
+            spy(prepareInsert(driftConn, dryRunSchema, "INSERT INTO ds.t VALUES (?, ?)"));
+        MockedConstruction<BigQueryJdbcBulkInsertWriter> writers =
+            mockWriterWithStreamSchemas(swappedNamesStream, changedTypeStream);
+        MockedStatic<TelemetryManager> telemetry = mockStatic(TelemetryManager.class)) {
+      capturedLogs.clear();
+      doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any());
+      doNothing().when(stmt).runQuery(anyString(), any());
+      doReturn(-1).when(stmt).getUpdateCount();
+
+      for (int i = 0; i < 3; i++) {
+        stmt.setInt(1, i);
+        stmt.setDouble(2, 1.0d);
+        stmt.addBatch();
+        stmt.executeBatch();
+      }
+      verify(driftBq, times(2)).create(any(JobInfo.class));
+      assertEquals(2, writers.constructed().size());
+      verify(stmt, times(3)).runQuery(anyString(), any());
+      assertFalse(assertLogContains("Using Write API for bulk INSERT operation."));
+      telemetry.verify(() -> TelemetryManager.recordStatementExecution(any(), anyLong()), never());
+    }
+  }
+
+  @Test
+  public void testStreamValidation_requiredNullPreservesSchemaAndStructuralTakesPrecedence()
+      throws Exception {
+    Schema dryRunSchema = Schema.of(Field.of("a", StandardSQLTypeName.STRING));
+    TableSchema requiredStream =
+        TableSchema.newBuilder()
+            .addFields(
+                streamField("a", TableFieldSchema.Type.STRING, TableFieldSchema.Mode.REQUIRED))
+            .build();
+    BigQuery bq = mock(BigQuery.class);
+    BigQueryConnection conn = mockSwaConnection(bq);
+    stubCommittingClient(conn);
+    try (BigQueryPreparedStatement stmt =
+            spy(prepareInsert(conn, dryRunSchema, "INSERT INTO ds.t VALUES (?)"));
+        MockedConstruction<BigQueryJdbcBulkInsertWriter> writers =
+            mockWriterWithStreamSchemas(requiredStream, requiredStream)) {
+      doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any());
+      doNothing().when(stmt).runQuery(anyString(), any());
+      doReturn(-1).when(stmt).getUpdateCount();
+
+      stmt.setString(1, null);
+      stmt.addBatch();
+      stmt.executeBatch();
+      assertNotNull(stmt.insertSchema);
+      verify(stmt, times(1)).runQuery(anyString(), any());
+
+      stmt.setString(1, "ok");
+      stmt.addBatch();
+      assertArrayEquals(new int[] {1}, stmt.executeBatch());
+      verify(bq, times(1)).create(any(JobInfo.class));
+      verify(writers.constructed().get(1), times(1)).append(any(), anyLong());
+    }
+
+    // Both REQUIRED null (col 0) and invalid TIMESTAMP precision (col 1) -> STRUCTURAL_MISMATCH.
+    Schema twoCol =
+        Schema.of(
+            Field.of("a", StandardSQLTypeName.STRING),
+            Field.of("ts", StandardSQLTypeName.TIMESTAMP));
+    TableSchema badTs =
+        TableSchema.newBuilder()
+            .addFields(
+                streamField("a", TableFieldSchema.Type.STRING, TableFieldSchema.Mode.REQUIRED))
+            .addFields(
+                TableFieldSchema.newBuilder()
+                    .setName("ts")
+                    .setType(TableFieldSchema.Type.TIMESTAMP)
+                    .setMode(TableFieldSchema.Mode.NULLABLE)
+                    .setTimestampPrecision(Int64Value.of(9L))
+                    .build())
+            .build();
+    BigQueryConnection conn2 = mockSwaConnection(mock(BigQuery.class));
+    stubCommittingClient(conn2);
+    try (BigQueryPreparedStatement stmt =
+            spy(prepareInsert(conn2, twoCol, "INSERT INTO ds.t VALUES (?, ?)"));
+        MockedConstruction<BigQueryJdbcBulkInsertWriter> unused =
+            mockWriterWithStreamSchemas(badTs)) {
+      doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any());
+      doNothing().when(stmt).runQuery(anyString(), any());
+      doReturn(-1).when(stmt).getUpdateCount();
+
+      stmt.setString(1, null);
+      stmt.setNull(2, Types.TIMESTAMP);
+      stmt.addBatch();
+      stmt.executeBatch();
+      assertNull(stmt.insertSchema);
+    }
+  }
+
+  private static void assertStreamRejectedAndFallsBack(Schema dryRunSchema, TableSchema candidate)
+      throws Exception {
+    BigQueryConnection conn = mockSwaConnection(mock(BigQuery.class));
+    stubCommittingClient(conn);
+    try (BigQueryPreparedStatement stmt =
+            spy(prepareInsert(conn, dryRunSchema, "INSERT INTO ds.t VALUES (?)"));
+        MockedConstruction<BigQueryJdbcBulkInsertWriter> writers =
+            mockWriterWithStreamSchemas(candidate)) {
+      doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any());
+      doNothing().when(stmt).runQuery(anyString(), any());
+      doReturn(-1).when(stmt).getUpdateCount();
+      stmt.setInt(1, 1);
+      stmt.addBatch();
+      stmt.executeBatch();
+      assertNull(stmt.insertSchema);
+      verify(writers.constructed().get(0), never()).append(any(), anyLong());
+      verify(stmt, times(1)).runQuery(anyString(), any());
+    }
+  }
+
+  @Test
+  @ResourceLock(Resources.LOCALE)
+  public void testStreamValidation_rejectsTurkishLocaleMismatchAndMalformedStream()
+      throws Exception {
+    Schema schema = Schema.of(Field.of("ID", StandardSQLTypeName.INT64));
+    TableSchema upperIdStream =
+        TableSchema.newBuilder()
+            .addFields(
+                streamField("ID", TableFieldSchema.Type.INT64, TableFieldSchema.Mode.NULLABLE))
+            .build();
+    // Recreated table with lowercase "id" still fails under tr-TR because JSON key "ID" -> "ıd".
+    TableSchema lowerIdStream =
+        TableSchema.newBuilder()
+            .addFields(
+                streamField("id", TableFieldSchema.Type.INT64, TableFieldSchema.Mode.NULLABLE))
+            .build();
+    Locale prev = Locale.getDefault();
+    try {
+      Locale.setDefault(Locale.forLanguageTag("tr-TR"));
+      assertStreamRejectedAndFallsBack(schema, upperIdStream);
+      assertStreamRejectedAndFallsBack(schema, lowerIdStream);
+    } finally {
+      Locale.setDefault(prev);
+    }
+
+    TableSchema repeatedStream =
+        TableSchema.newBuilder()
+            .addFields(
+                streamField("ID", TableFieldSchema.Type.INT64, TableFieldSchema.Mode.REPEATED))
+            .build();
+    TableSchema wrongTypeStream =
+        TableSchema.newBuilder()
+            .addFields(
+                streamField("ID", TableFieldSchema.Type.STRING, TableFieldSchema.Mode.NULLABLE))
+            .build();
+    assertStreamRejectedAndFallsBack(schema, repeatedStream);
+    assertStreamRejectedAndFallsBack(schema, wrongTypeStream);
+    assertStreamRejectedAndFallsBack(schema, null);
+  }
+
+  @Test
+  public void testRetryDryRun_usesUnboundPositionalDescribeAndInfersTypes() throws Exception {
+    BigQuery bq = mock(BigQuery.class);
+    when(bq.create(any(JobInfo.class))).thenThrow(new BigQueryException(503, "transient"));
+    BigQueryConnection conn = mockSwaConnection(bq);
+    try (BigQueryPreparedStatement stmt =
+        spy(new BigQueryPreparedStatement(conn, "INSERT INTO ds.t VALUES (?)", false))) {
+      doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any());
+      doNothing().when(stmt).runQuery(anyString(), any());
+      doReturn(-1).when(stmt).getUpdateCount();
+      doReturn(false).when(stmt).useWriteAPI();
+
+      // Still failing on batch 1 -> remains retryable.
+      stmt.setInt(1, 1);
+      stmt.addBatch();
+      stmt.executeBatch();
+      assertNull(stmt.insertSchema);
+
+      // Batch 2 succeeds via unbound describePositionalParameterQuery and updates cleared slot.
+      QueryParameter qp =
+          new QueryParameter().setParameterType(new QueryParameterType().setType("FLOAT64"));
+      QueryStatistics stats =
+          insertStats(Schema.of(Field.of("c", StandardSQLTypeName.FLOAT64)), "p", "ds", "t");
+      when(stats.getQueryParameters()).thenReturn(Collections.singletonList(qp));
+      doReturn(stats).when(stmt).describePositionalParameterQuery("INSERT INTO ds.t VALUES (?)");
+
+      stmt.setInt(1, 2);
+      stmt.addBatch();
+      stmt.clearParameters();
+      stmt.executeBatch();
+      assertNotNull(stmt.insertSchema);
+      assertEquals("FLOAT64", stmt.getParameterMetaData().getParameterTypeName(1));
+      verify(stmt, times(2)).describePositionalParameterQuery("INSERT INTO ds.t VALUES (?)");
     }
   }
 }

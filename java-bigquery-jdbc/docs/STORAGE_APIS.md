@@ -54,10 +54,15 @@ The Storage Write API streams high-throughput bulk insertions over gRPC channels
 
 ### Activation Criteria & Fallback Mechanics
 
-When `EnableWriteAPI=true` is set, the driver evaluates the batch size during `PreparedStatement.executeBatch()`:
+When `EnableWriteAPI=true` is set, the driver transparently routes `PreparedStatement.executeBatch()` to the Storage Write API only when all of the following conditions hold:
 
-- **At or Above Threshold ($\ge \text{SWA\_ActivationRowCount}$)**: The driver opens a gRPC Storage Write stream and appends batch records in payload chunks governed by `SWA_AppendRowCount`.
-- **Below Threshold ($< \text{SWA\_ActivationRowCount}$)**: The driver uses standard SQL DML (`INSERT INTO ...`) to avoid gRPC stream overhead for tiny batches.
+1. **Batch Size**: The batch size is at least `SWA_ActivationRowCount` (default: `3`).
+2. **Direct Single-Table `INSERT` Shape**: The SQL is a single-row `INSERT [INTO] table [(col1, ...)] VALUES (?, ...)` with bare `?` placeholders (no UDFs, `CAST`, literals, `NULL`/`DEFAULT`, named parameters, `_SESSION` references, table decorators, backslash-escaped identifiers, or multi-row tuples).
+3. **Full Scalar Schema & Column Alignment**: A positional dry run confirms a single fully qualified target table with non-`REPEATED` scalar columns (`ARRAY`, `STRUCT`, and `RANGE` are excluded) matching every placeholder (explicit column lists are aligned case-insensitively to the table schema; partial column lists and pseudocolumns fall back to SQL DML).
+4. **Connection & Dialect State**: `autoCommit` is enabled, no transaction is active, neither `EnableSession=true` nor an attached `session_id` is active (failing closed so session transactions cannot bypass `ROLLBACK`), and GoogleSQL (not Legacy SQL) is selected.
+5. **Compatible Bindings & Stream Schema**: Every row uses bindings supported by the current Write API encoder (non-`REQUIRED` `NULL`s, `BOOL`, `STRING`, `STRING -> JSON/GEOGRAPHY/INTERVAL`, `INT64 -> INT64/FLOAT64/NUMERIC/BIGNUMERIC`, finite `FLOAT64`, and `NUMERIC`-bounded `BigDecimal`), and the opened `PENDING` stream's schema matches the dry-run schema before any row is appended.
+
+Otherwise, the driver falls back to chunked standard SQL DML (`INSERT ...;`) — logging one fallback-reason `WARNING` per statement when a batch meets `SWA_ActivationRowCount`.
 
 ### Workload Scenarios Matrix
 
