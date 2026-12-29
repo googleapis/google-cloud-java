@@ -70,8 +70,11 @@ import java.sql.Types;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
+import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.Queue;
 
 class BigQueryPreparedStatement extends BigQueryStatement implements PreparedStatement {
@@ -95,6 +98,7 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
   Schema resultSchema = null; // Feeds getMetaData().
   Schema insertSchema = null; // Feeds the Storage Write API.
   private TableName insertTableName = null;
+  private final DirectInsertSqlParser.Shape directInsertShape;
   // Per-object adoption signal for getMetaData(); see BigQueryParameterHandler#bindingRecorded.
   private boolean resultSetMetadataRecorded;
   private boolean fallbackReasonLogged;
@@ -113,6 +117,10 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
       throws SQLException {
     super(connection, recordTelemetry);
     this.currentQuery = query;
+    this.directInsertShape =
+        (!skipDryRun && this.querySettings.isUseWriteAPI() && !getUseLegacySql())
+            ? DirectInsertSqlParser.parse(query)
+            : null;
     QueryStatistics queryStatistics = skipDryRun ? null : describeQueryQuietly();
     this.parameterCount = resolveParameterCount(query, queryStatistics);
     this.parameterHandler =
@@ -140,7 +148,7 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
    * of the query text, so a statement stays usable against a service that refuses the dry run.
    */
   private QueryStatistics describeQueryQuietly() {
-    if (this.currentQuery.indexOf(POSITIONAL_PARAMETER_CHAR) == -1) {
+    if (this.currentQuery.indexOf(POSITIONAL_PARAMETER_CHAR) == -1 || getUseLegacySql()) {
       return null;
     }
     try {
@@ -187,17 +195,64 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
   // Remembers the table and schema of single-table INSERT targets, for the Storage Write API.
   // Failure is delegated to executeBatch instead of the constructor.
   private void captureInsertMetadata(QueryStatistics statistics) {
-    if (!StatementType.INSERT.equals(statistics.getStatementType())
+    if (this.directInsertShape == null
+        || !StatementType.INSERT.equals(statistics.getStatementType())
         || statistics.getSchema() == null
         || statistics.getReferencedTables() == null
         || statistics.getReferencedTables().stream().distinct().count() != 1) {
       return;
     }
-    this.insertSchema = statistics.getSchema();
     TableId tableId = statistics.getReferencedTables().get(0);
+    if (Strings.isNullOrEmpty(tableId.getProject())
+        || Strings.isNullOrEmpty(tableId.getDataset())
+        || Strings.isNullOrEmpty(tableId.getTable())
+        || tableId.getDataset().indexOf('.') >= 0
+        || tableId.getDataset().indexOf(':') >= 0) {
+      return;
+    }
+    Schema resolved = resolveInsertSchema(statistics.getSchema(), this.directInsertShape);
+    if (resolved == null) {
+      return;
+    }
+    this.insertSchema = resolved;
     this.insertTableName =
         TableName.of(tableId.getProject(), tableId.getDataset(), tableId.getTable());
     LOG.finer("insertTableName: %s, insertSchema: %s", this.insertTableName, this.insertSchema);
+  }
+
+  private Schema resolveInsertSchema(Schema schema, DirectInsertSqlParser.Shape shape) {
+    FieldList tableFields = schema.getFields();
+    if (shape.placeholderCount != this.parameterCount
+        || tableFields.size() != shape.placeholderCount) {
+      return null;
+    }
+    if (shape.columnNames == null) {
+      return schema;
+    }
+    Map<String, Field> byLower = new HashMap<>(tableFields.size());
+    for (Field field : tableFields) {
+      if (byLower.put(field.getName().toLowerCase(Locale.ROOT), field) != null) {
+        return null;
+      }
+    }
+    List<Field> ordered = new ArrayList<>(shape.columnNames.size());
+    for (String col : shape.columnNames) {
+      String lower = col.toLowerCase(Locale.ROOT);
+      Field matched = isPseudocolumn(lower) ? null : byLower.remove(lower);
+      if (matched == null) {
+        return null;
+      }
+      ordered.add(matched);
+    }
+    return Schema.of(ordered);
+  }
+
+  private static boolean isPseudocolumn(String lowerName) {
+    return lowerName.startsWith("_partition")
+        || lowerName.startsWith("_table_")
+        || lowerName.startsWith("_file_")
+        || lowerName.startsWith("_row_timestamp")
+        || lowerName.startsWith("_change_");
   }
 
   // This populates the schema of the ResultSet that is being returned by the query.
@@ -426,6 +481,7 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
 
     // The constructor's dry run may have happened before the target table existed.
     if (this.insertSchema == null
+        && this.directInsertShape != null
         && this.querySettings.isUseWriteAPI()
         && sessionOrTransactionBlockReason(this.connection) == null
         && this.batchParameters.size() >= this.querySettings.getWriteAPIActivationRowCount()) {
@@ -779,10 +835,11 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
       logWriteApiFallbackOnce(reason);
       return false;
     }
-    // The dry run already confirmed a single-table INSERT when insertSchema is non-null.
+    // insertSchema is populated only for eligible direct single-row INSERT ... VALUES (?, ...).
     if (this.insertSchema == null) {
       logWriteApiFallbackOnce(
-          "statement is not a single-table INSERT or its target schema is unavailable");
+          "statement is not a single-row INSERT ... VALUES (?, ...) covering every column, or its"
+              + " target schema is unavailable");
       return false;
     }
     if (!isPhase1BatchCompatible(this.insertSchema.getFields(), this.batchParameters)) {

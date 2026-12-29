@@ -29,11 +29,13 @@ import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.spy;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.google.api.services.bigquery.model.QueryParameter;
 import com.google.cloud.bigquery.BigQuery;
+import com.google.cloud.bigquery.BigQueryException;
 import com.google.cloud.bigquery.ConnectionProperty;
 import com.google.cloud.bigquery.Field;
 import com.google.cloud.bigquery.FieldElementType;
@@ -173,23 +175,24 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
   public void testRetryDryRunSkippedWhenSessionActiveAndWarningLoggedOnceWithoutValues()
       throws Exception {
     BigQuery bq = mock(BigQuery.class);
+    when(bq.create(any(JobInfo.class))).thenThrow(new BigQueryException(503, "transient"));
     BigQueryConnection conn = mockSwaConnection(bq);
     when(conn.getWriteAPIActivationRowCount()).thenReturn(2);
     when(conn.isSessionEnabled()).thenReturn(true);
 
     try (BigQueryPreparedStatement stmt =
-        spy(prepareInsert(conn, null, "INSERT INTO ds.t VALUES (?)"))) {
+        spy(new BigQueryPreparedStatement(conn, "INSERT INTO ds.t VALUES (?)", false))) {
       doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any());
       doNothing().when(stmt).runQuery(anyString(), any());
       doReturn(-1).when(stmt).getUpdateCount();
 
-      // Below activation threshold: no warning.
+      // Below activation threshold: no warning, no retry dry-run.
       stmt.setString(1, "secret-below");
       stmt.addBatch();
       stmt.executeBatch();
       assertEquals(0L, fallbackWarningCount());
 
-      // Two batches at threshold: no retry dry-run, single warning, no parameter value leaked.
+      // Two batches at threshold while session is active: no retry beyond initial prepare dry-run.
       for (int b = 0; b < 2; b++) {
         stmt.setString(1, "secret-value-" + b);
         stmt.addBatch();
@@ -197,12 +200,29 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
         stmt.addBatch();
         stmt.executeBatch();
       }
-      verify(bq, never()).create(any(JobInfo.class));
+      verify(bq, times(1)).create(any(JobInfo.class));
       assertEquals(1L, fallbackWarningCount());
       assertFalse(
           capturedLogs.stream()
               .filter(r -> r.getLevel().intValue() >= Level.WARNING.intValue())
               .anyMatch(r -> r.getMessage() != null && r.getMessage().contains("secret-value")));
+
+      // Once session clears, the next at-threshold batch retries dry-run and populates
+      // insertSchema.
+      when(conn.isSessionEnabled()).thenReturn(false);
+      Job retryJob = mock(Job.class);
+      QueryStatistics stats =
+          insertStats(Schema.of(Field.of("c", StandardSQLTypeName.STRING)), "p", "ds", "t");
+      when(retryJob.getStatistics()).thenReturn(stats);
+      doReturn(retryJob).when(bq).create(any(JobInfo.class));
+      doReturn(false).when(stmt).useWriteAPI();
+      stmt.setString(1, "ok-1");
+      stmt.addBatch();
+      stmt.setString(1, "ok-2");
+      stmt.addBatch();
+      stmt.executeBatch();
+      verify(bq, times(2)).create(any(JobInfo.class));
+      assertNotNull(stmt.insertSchema);
     }
   }
 
@@ -468,6 +488,91 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
       BigQueryJdbcException ex = assertThrows(BigQueryJdbcException.class, stmt::executeBatch);
       assertNull(ex.getCause());
       assertFalse(ex.getMessage().contains("secret-bad-double"));
+    }
+  }
+
+  @Test
+  public void testCaptureInsertMetadata_alignsExplicitColumnsAndRejectsIneligibleTargets()
+      throws Exception {
+    Schema twoCol =
+        Schema.of(
+            Field.of("b", StandardSQLTypeName.STRING), Field.of("a", StandardSQLTypeName.INT64));
+    BigQueryConnection conn = mockSwaConnection(mock(BigQuery.class));
+    try (BigQueryPreparedStatement stmt =
+        prepareInsert(conn, twoCol, "INSERT INTO ds.t (A, B) VALUES (?, ?)")) {
+      assertNotNull(stmt.insertSchema);
+      assertEquals("a", stmt.insertSchema.getFields().get(0).getName());
+      assertEquals("b", stmt.insertSchema.getFields().get(1).getName());
+    }
+
+    // UDF expression, partial column list, duplicate column, pseudocolumn -> rejected.
+    BigQueryConnection rejectConn = mockSwaConnection(mock(BigQuery.class));
+    try (BigQueryPreparedStatement udfStmt =
+            prepareInsert(
+                rejectConn,
+                Schema.of(Field.of("a", StandardSQLTypeName.STRING)),
+                "INSERT INTO ds.t (a) VALUES (UPPER(?))");
+        BigQueryPreparedStatement dupStmt =
+            prepareInsert(rejectConn, twoCol, "INSERT INTO ds.t (a, A) VALUES (?, ?)");
+        BigQueryPreparedStatement pseudoStmt =
+            prepareInsert(
+                rejectConn,
+                Schema.of(Field.of("_PARTITIONTIME", StandardSQLTypeName.TIMESTAMP)),
+                "INSERT INTO ds.t (_partitiontime) VALUES (?)")) {
+      assertNull(udfStmt.insertSchema);
+      udfStmt.setString(1, "x");
+      udfStmt.addBatch();
+      assertFalse(udfStmt.useWriteAPI());
+      assertNull(dupStmt.insertSchema);
+      assertNull(pseudoStmt.insertSchema);
+    }
+
+    // Partial column list with 1 query parameter against a 2-column schema -> rejected.
+    BigQuery partialBq = mock(BigQuery.class);
+    BigQueryConnection partialConn = mockSwaConnection(partialBq);
+    Job partialJob = mock(Job.class);
+    QueryStatistics partialStats = insertStats(twoCol, "p", "ds", "t");
+    when(partialStats.getQueryParameters())
+        .thenReturn(Collections.singletonList(new QueryParameter()));
+    when(partialJob.getStatistics()).thenReturn(partialStats);
+    when(partialBq.create(any(JobInfo.class))).thenReturn(partialJob);
+    try (BigQueryPreparedStatement partialStmt =
+        new BigQueryPreparedStatement(partialConn, "INSERT INTO ds.t (a) VALUES (?)", false)) {
+      assertEquals(1, partialStmt.parameterCount);
+      assertNull(partialStmt.insertSchema);
+    }
+
+    // Missing project, dotted dataset, or Legacy SQL dry-run -> rejected / skipped.
+    BigQuery badBq = mock(BigQuery.class);
+    BigQueryConnection badConn = mockSwaConnection(badBq);
+    Job badJob = mock(Job.class);
+    QueryStatistics badStats = mock(QueryStatistics.class);
+    when(badStats.getStatementType()).thenReturn(StatementType.INSERT);
+    when(badStats.getSchema()).thenReturn(Schema.of(Field.of("a", StandardSQLTypeName.INT64)));
+    when(badStats.getReferencedTables())
+        .thenReturn(Collections.singletonList(TableId.of("", "ds", "t")));
+    when(badStats.getQueryParameters()).thenReturn(Collections.singletonList(new QueryParameter()));
+    when(badJob.getStatistics()).thenReturn(badStats);
+    when(badBq.create(any(JobInfo.class))).thenReturn(badJob);
+    try (BigQueryPreparedStatement noProj =
+        new BigQueryPreparedStatement(badConn, "INSERT INTO ds.t VALUES (?)", false)) {
+      assertNull(noProj.insertSchema);
+    }
+
+    when(badStats.getReferencedTables())
+        .thenReturn(Collections.singletonList(TableId.of("p", "a.b", "t")));
+    try (BigQueryPreparedStatement dottedDs =
+        new BigQueryPreparedStatement(badConn, "INSERT INTO ds.t VALUES (?)", false)) {
+      assertNull(dottedDs.insertSchema);
+    }
+
+    BigQuery legacyBq = mock(BigQuery.class);
+    BigQueryConnection legacyConn = mockSwaConnection(legacyBq);
+    when(legacyConn.getQueryDialect()).thenReturn("BIG_QUERY");
+    try (BigQueryPreparedStatement legacyStmt =
+        new BigQueryPreparedStatement(legacyConn, "INSERT INTO ds.t VALUES (?)", false)) {
+      assertNull(legacyStmt.insertSchema);
+      verify(legacyBq, never()).create(any(JobInfo.class));
     }
   }
 }

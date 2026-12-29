@@ -52,11 +52,6 @@ import java.util.Arrays;
 import java.util.Properties;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.logging.Handler;
-import java.util.logging.Level;
-import java.util.logging.LogRecord;
-import java.util.logging.Logger;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Tag;
@@ -1202,48 +1197,6 @@ public class ITNightlyBigQueryTest extends ITBase {
 
     } catch (SQLException e) {
       throw new BigQueryJdbcException(e);
-    }
-  }
-
-  private static final class SwaLogCapture implements AutoCloseable {
-    private final Logger logger;
-    private final Level previousLevel;
-    private final Handler handler;
-    private final AtomicInteger count = new AtomicInteger();
-
-    SwaLogCapture() {
-      this.logger = Logger.getLogger("com.google.cloud.bigquery");
-      this.previousLevel = this.logger.getLevel();
-      this.logger.setLevel(Level.INFO);
-      final long testThreadId = Thread.currentThread().getId();
-      this.handler =
-          new Handler() {
-            @Override
-            public void publish(LogRecord record) {
-              if (record.getThreadID() == testThreadId
-                  && record.getMessage() != null
-                  && record.getMessage().contains("Using Write API for bulk INSERT operation.")) {
-                count.incrementAndGet();
-              }
-            }
-
-            @Override
-            public void flush() {}
-
-            @Override
-            public void close() {}
-          };
-      this.logger.addHandler(this.handler);
-    }
-
-    int count() {
-      return this.count.get();
-    }
-
-    @Override
-    public void close() {
-      this.logger.removeHandler(this.handler);
-      this.logger.setLevel(this.previousLevel);
     }
   }
 

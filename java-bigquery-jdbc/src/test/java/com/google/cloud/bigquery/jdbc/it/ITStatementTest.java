@@ -17,6 +17,7 @@
 package com.google.cloud.bigquery.jdbc.it;
 
 import static com.google.common.truth.Truth.assertThat;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -37,6 +38,7 @@ import com.google.cloud.bigquery.jdbc.BigQueryConnection;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.ResultSetMetaData;
 import java.sql.SQLDataException;
@@ -527,6 +529,49 @@ public class ITStatementTest extends ITBase {
 
       Statement statement = connection.createStatement();
       validateStatement(statement, 50, "BigQueryJsonResultSet");
+    }
+  }
+
+  @Test
+  public void testExecuteBatch_udfExpressionsFallBackToSqlDml() throws SQLException {
+    String table = String.format("%s.JDBC_SWA_UDF_FALLBACK_%d", DATASET, randomNumber);
+    String url = ITBase.connectionUrl + ";EnableWriteAPI=1;SWA_ActivationRowCount=3;";
+    try (Connection conn = DriverManager.getConnection(url);
+        Statement stmt = conn.createStatement()) {
+      stmt.execute(
+          String.format(
+              "CREATE OR REPLACE TABLE %s (c_id INT64, c_upper STRING, c_dbl FLOAT64)", table));
+      try {
+        // Every column/binding is independently SWA-compatible so fallback isolates the parser.
+        try (SwaLogCapture swaLogs = new SwaLogCapture();
+            PreparedStatement ps =
+                conn.prepareStatement(
+                    String.format(
+                        "INSERT INTO %s (c_id, c_upper, c_dbl) VALUES (?, UPPER(RTRIM(?)),"
+                            + " 2 * CAST(? AS FLOAT64))",
+                        table))) {
+          for (int i = 0; i < 3; i++) {
+            ps.setInt(1, i);
+            ps.setString(2, "val" + i + "  ");
+            ps.setInt(3, i + 1);
+            ps.addBatch();
+          }
+          assertArrayEquals(new int[] {1, 1, 1}, ps.executeBatch());
+          assertEquals(0, swaLogs.count());
+        }
+        try (ResultSet rs =
+            stmt.executeQuery(
+                String.format("SELECT c_id, c_upper, c_dbl FROM %s ORDER BY c_id", table))) {
+          for (int i = 0; i < 3; i++) {
+            assertTrue(rs.next());
+            assertEquals("VAL" + i, rs.getString("c_upper"));
+            assertEquals((double) ((i + 1) * 2), rs.getDouble("c_dbl"));
+          }
+          assertFalse(rs.next());
+        }
+      } finally {
+        stmt.execute(String.format("DROP TABLE IF EXISTS %s", table));
+      }
     }
   }
 }
