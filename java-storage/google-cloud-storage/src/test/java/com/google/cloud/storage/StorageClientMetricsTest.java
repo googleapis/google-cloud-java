@@ -18,6 +18,9 @@ package com.google.cloud.storage;
 
 import static com.google.common.truth.Truth.assertThat;
 
+import com.google.api.core.ApiClock;
+import com.google.api.core.CurrentMillisClock;
+import com.google.api.core.NanoClock;
 import com.google.common.collect.ImmutableList;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
@@ -50,6 +53,7 @@ public final class StorageClientMetricsTest {
           StorageClientMetrics::getGcpClientRequestDuration,
           StorageClientMetrics::getOperations,
           StorageClientMetrics::getAttempts,
+          StorageClientMetrics::getRetries,
           StorageClientMetrics::getErrors,
           StorageClientMetrics::getTtfb,
           StorageClientMetrics::getRequestBodySize,
@@ -144,6 +148,7 @@ public final class StorageClientMetricsTest {
 
     metrics.getOperations().add(1);
     metrics.getAttempts().add(2);
+    metrics.getRetries().add(1);
     metrics.getErrors().add(1);
     metrics.getRequestActive().add(1);
     metrics.getServerUnreached().add(1);
@@ -206,6 +211,10 @@ public final class StorageClientMetricsTest {
     String attemptsName = StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ATTEMPTS.replace(".", "/");
     assertThat(metricsMap).containsKey(attemptsName);
     assertThat(metricsMap.get(attemptsName).getUnit()).isEqualTo("{attempt}");
+
+    String retriesName = StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RETRIES.replace(".", "/");
+    assertThat(metricsMap).containsKey(retriesName);
+    assertThat(metricsMap.get(retriesName).getUnit()).isEqualTo("{retry}");
 
     String errorsName = StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ERRORS.replace(".", "/");
     assertThat(metricsMap).containsKey(errorsName);
@@ -411,6 +420,18 @@ public final class StorageClientMetricsTest {
   public void createContext_nullMetrics_returnsNull() {
     assertThat(StorageClientMetrics.createContext(null, "GetObject")).isNull();
     assertThat(StorageClientMetrics.createMultiStepContext(null, "WriteObject")).isNull();
+  }
+
+  @Test
+  public void monotonicClock_currentMillisClock_fallsBackToNanoClock() {
+    assertThat(StorageClientMetrics.monotonicClock(CurrentMillisClock.getDefaultClock()))
+        .isSameInstanceAs(NanoClock.getDefaultClock());
+  }
+
+  @Test
+  public void monotonicClock_nonMillisClock_returnsSameInstance() {
+    ApiClock clock = TestApiClock.of();
+    assertThat(StorageClientMetrics.monotonicClock(clock)).isSameInstanceAs(clock);
   }
 
   static final class TestMetricReader implements MetricReader {

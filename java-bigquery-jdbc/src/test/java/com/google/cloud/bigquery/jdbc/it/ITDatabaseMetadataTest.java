@@ -16,6 +16,7 @@
 
 package com.google.cloud.bigquery.jdbc.it;
 
+import static com.google.common.truth.Truth.assertThat;
 import static java.sql.Types.TIME;
 import static java.sql.Types.TIMESTAMP;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -93,15 +94,10 @@ public class ITDatabaseMetadataTest extends ITBase {
   // metadata
   @Test
   public void testGetSchemas() throws SQLException {
-    Connection connection = DriverManager.getConnection(ITBase.connectionUrl);
-    DatabaseMetaData metaData = connection.getMetaData();
-    try {
-
+    try (Connection connection = DriverManager.getConnection(ITBase.connectionUrl)) {
+      DatabaseMetaData metaData = connection.getMetaData();
       verifySchemaHelper(connection, metaData, "Dataset", 1024, true, true);
-    } catch (SQLException e) {
-      e.printStackTrace();
     }
-    connection.close();
   }
 
   @Test
@@ -1851,29 +1847,37 @@ public class ITDatabaseMetadataTest extends ITBase {
     // Simba BQ JDBC driver maps Table Datasets to Schemas
     assertEquals(schemaTerm, metaData.getSchemaTerm());
     assertEquals(maxSchemaNameLength, metaData.getMaxSchemaNameLength());
-    // This should return all the datasets in the project of the connection
-    ResultSet resultSet = metaData.getSchemas();
-    // Compares ResultSetMetadata.
-    // verifyResultSetMetaDataColumns(resultSet, DBMetadataResultSetMetadata.GET_CATALOGS);
-    if (isBeforeFirstSupported) {
-      assertTrue(resultSet.isBeforeFirst());
-    }
+    // Snapshot datasets before and after getSchemas() so concurrent CI runs creating or dropping
+    // ephemeral datasets in the shared project do not cause false failures.
+    Set<String> stableAccessibleDatasets = fetchSchemata(connection);
 
+    // This should return all the datasets in the project of the connection
     int count = 0;
     Set<String> allVisibleDatasets = new HashSet<>();
-    while (resultSet.next()) {
-      allVisibleDatasets.add(resultSet.getString(1));
-      if (count == 0 && isFirstSupported) {
-        assertTrue(resultSet.isFirst());
+    try (ResultSet resultSet = metaData.getSchemas()) {
+      // Compares ResultSetMetadata.
+      // verifyResultSetMetaDataColumns(resultSet, DBMetadataResultSetMetadata.GET_CATALOGS);
+      if (isBeforeFirstSupported) {
+        assertTrue(resultSet.isBeforeFirst());
       }
-      ++count;
+
+      while (resultSet.next()) {
+        allVisibleDatasets.add(resultSet.getString(1));
+        if (count == 0 && isFirstSupported) {
+          assertTrue(resultSet.isFirst());
+        }
+        ++count;
+      }
     }
     assertTrue(count >= 1);
-    List<String> allAccessibleDatasets =
-        getInfoBySQL(connection, "SELECT schema_name FROM INFORMATION_SCHEMA.SCHEMATA;");
-    assertTrue(allVisibleDatasets.containsAll(allAccessibleDatasets));
-    assertTrue(count >= allAccessibleDatasets.size());
-    resultSet.close();
+    stableAccessibleDatasets.retainAll(fetchSchemata(connection));
+    assertThat(allVisibleDatasets).containsAtLeast(DATASET, DATASET2);
+    assertThat(allVisibleDatasets).containsAtLeastElementsIn(stableAccessibleDatasets);
+  }
+
+  private static Set<String> fetchSchemata(Connection connection) throws SQLException {
+    return new HashSet<>(
+        getInfoBySQL(connection, "SELECT schema_name FROM INFORMATION_SCHEMA.SCHEMATA;"));
   }
 
   protected void verifyTableTypes(DatabaseMetaData metaData, Collection<String> expectedTypes)
@@ -2076,6 +2080,8 @@ public class ITDatabaseMetadataTest extends ITBase {
         statement.execute(
             String.format("CREATE TABLE `%s.%s.Sales_1` (k INT64)", PROJECT_ID, dsCi));
         statement.execute(
+            String.format("CREATE TABLE `%s.%s.Straße_1` (k INT64)", PROJECT_ID, dsCi));
+        statement.execute(
             String.format(
                 "CREATE PROCEDURE `%s.%s.MyProc`(IN InArg INT64) BEGIN END", PROJECT_ID, dsCi));
         statement.execute(
@@ -2086,6 +2092,7 @@ public class ITDatabaseMetadataTest extends ITBase {
         String escape = metaData.getSearchStringEscape();
         String escDsCs = escapeUnderscore(dsCs, escape);
         String escDsCi = escapeUnderscore(dsCi, escape);
+        String escDsCiUpper = escapeUnderscore(dsCiUpper, escape);
 
         assertEquals(
             Collections.emptyList(),
@@ -2102,6 +2109,10 @@ public class ITDatabaseMetadataTest extends ITBase {
             Collections.singletonList("Sales_1"),
             readColumnValues(
                 metaData.getTables(PROJECT_ID, escDsCs, "Sales%", null), "TABLE_NAME"));
+        assertEquals(
+            Collections.singletonList("sales_1"),
+            readColumnValues(
+                metaData.getTables(PROJECT_ID, escDsCs, "sales_1", null), "TABLE_NAME"));
         // Proves k and Kelvin sign (U+212A) coexist and folding is US-ASCII only.
         assertEquals(
             Collections.singletonList("k"),
@@ -2119,6 +2130,31 @@ public class ITDatabaseMetadataTest extends ITBase {
             readColumnValues(
                 metaData.getTables(PROJECT_ID, escDsCi, escapeUnderscore("sales_1", escape), null),
                 "TABLE_NAME"));
+        assertEquals(
+            Collections.singletonList("Sales_1"),
+            readColumnValues(
+                metaData.getTables(PROJECT_ID, escDsCiUpper, "sales%", null), "TABLE_NAME"));
+        // Verify BigQuery's server-side is_case_insensitive folding via escaped-literal lookups.
+        assertEquals(
+            Collections.singletonList("Straße_1"),
+            readColumnValues(
+                metaData.getTables(
+                    PROJECT_ID, escDsCiUpper, escapeUnderscore("STRASSE_1", escape), null),
+                "TABLE_NAME"));
+        assertEquals(
+            Collections.emptyList(),
+            readColumnValues(
+                metaData.getTables(
+                    PROJECT_ID, escDsCiUpper, escapeUnderscore("STRA\u1E9EE_1", escape), null),
+                "TABLE_NAME"));
+        assertEquals(
+            Collections.singletonList("Straße_1"),
+            readColumnValues(
+                metaData.getTables(PROJECT_ID, escDsCiUpper, "STRASSE%", null), "TABLE_NAME"));
+        assertEquals(
+            Collections.singletonList("k"),
+            readColumnValues(
+                metaData.getColumns(PROJECT_ID, escDsCiUpper, "sales%", "K"), "COLUMN_NAME"));
         assertEquals(
             Collections.singletonList("MyProc"),
             readColumnValues(
@@ -2138,12 +2174,19 @@ public class ITDatabaseMetadataTest extends ITBase {
               .append("DefaultDataset", dsCiUpper)
               .append("FilterTablesOnDefaultDataset", true)
               .toString();
-      try (Connection ciConnection = DriverManager.getConnection(ciDefaultUrl);
-          ResultSet rs = ciConnection.getMetaData().getTables(null, null, "%", null)) {
-        assertTrue(rs.next());
-        assertEquals(dsCi, rs.getString("TABLE_SCHEM"));
-        assertEquals("Sales_1", rs.getString("TABLE_NAME"));
-        assertFalse(rs.next());
+      try (Connection ciConnection = DriverManager.getConnection(ciDefaultUrl)) {
+        DatabaseMetaData ciMetaData = ciConnection.getMetaData();
+        List<String> allTables = new ArrayList<>();
+        try (ResultSet rs = ciMetaData.getTables(null, null, "%", null)) {
+          while (rs.next()) {
+            assertEquals(dsCi, rs.getString("TABLE_SCHEM"));
+            allTables.add(rs.getString("TABLE_NAME"));
+          }
+        }
+        assertEquals(Arrays.asList("Sales_1", "Straße_1"), allTables);
+        assertEquals(
+            Collections.singletonList("Sales_1"),
+            readColumnValues(ciMetaData.getTables(null, null, "sales%", null), "TABLE_NAME"));
       }
     }
   }

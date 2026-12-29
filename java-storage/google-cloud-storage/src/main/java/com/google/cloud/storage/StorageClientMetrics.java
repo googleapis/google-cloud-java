@@ -16,6 +16,9 @@
 
 package com.google.cloud.storage;
 
+import com.google.api.core.ApiClock;
+import com.google.api.core.CurrentMillisClock;
+import com.google.api.core.NanoClock;
 import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
@@ -26,6 +29,7 @@ import io.opentelemetry.api.metrics.LongHistogram;
 import io.opentelemetry.api.metrics.LongUpDownCounter;
 import io.opentelemetry.api.metrics.Meter;
 import io.opentelemetry.api.metrics.MeterProvider;
+import io.opentelemetry.context.Context;
 import io.opentelemetry.sdk.metrics.SdkMeterProvider;
 import java.util.logging.Logger;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -57,7 +61,6 @@ final class StorageClientMetrics implements AutoCloseable {
       AttributeKey.longKey("http.response.status_code");
   static final AttributeKey<String> KEY_URL_TEMPLATE = AttributeKey.stringKey("url.template");
   static final AttributeKey<String> KEY_SERVER_ADDRESS = AttributeKey.stringKey("server.address");
-  static final AttributeKey<Long> KEY_SERVER_PORT = AttributeKey.longKey("server.port");
   static final AttributeKey<String> KEY_ERROR_TYPE = AttributeKey.stringKey("error.type");
   static final AttributeKey<String> KEY_NETWORK_PATH = AttributeKey.stringKey("network.path");
   static final AttributeKey<String> KEY_NETWORK_IO_DIRECTION =
@@ -79,6 +82,7 @@ final class StorageClientMetrics implements AutoCloseable {
   static final String METRIC_GCP_CLIENT_REQUEST_DURATION = "gcp.client.request.duration";
   static final String METRIC_GCP_STORAGE_CLIENT_OPERATIONS = "gcp.storage.client.operations";
   static final String METRIC_GCP_STORAGE_CLIENT_ATTEMPTS = "gcp.storage.client.attempts";
+  static final String METRIC_GCP_STORAGE_CLIENT_RETRIES = "gcp.storage.client.retries";
   static final String METRIC_GCP_STORAGE_CLIENT_ERRORS = "gcp.storage.client.errors";
   static final String METRIC_GCP_STORAGE_CLIENT_TTFB = "gcp.storage.client.ttfb";
   static final String METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE =
@@ -186,6 +190,7 @@ final class StorageClientMetrics implements AutoCloseable {
   @Nullable private final DoubleHistogram gcpClientRequestDuration;
   @Nullable private final LongCounter operations;
   @Nullable private final LongCounter attempts;
+  @Nullable private final LongCounter retries;
   @Nullable private final LongCounter errors;
   @Nullable private final DoubleHistogram ttfb;
   @Nullable private final LongHistogram requestBodySize;
@@ -252,6 +257,12 @@ final class StorageClientMetrics implements AutoCloseable {
                       + " including retries, resumable upload chunks and list pages.")
               .setUnit("{attempt}")
               .build();
+      this.retries =
+          meter
+              .counterBuilder(METRIC_GCP_STORAGE_CLIENT_RETRIES)
+              .setDescription("Number of GCS client retry attempts")
+              .setUnit("{retry}")
+              .build();
       this.errors =
           meter
               .counterBuilder(METRIC_GCP_STORAGE_CLIENT_ERRORS)
@@ -296,6 +307,7 @@ final class StorageClientMetrics implements AutoCloseable {
       this.gcpClientRequestDuration = null;
       this.operations = null;
       this.attempts = null;
+      this.retries = null;
       this.errors = null;
       this.ttfb = null;
       this.requestBodySize = null;
@@ -401,6 +413,10 @@ final class StorageClientMetrics implements AutoCloseable {
     return attempts;
   }
 
+  @Nullable LongCounter getRetries() {
+    return retries;
+  }
+
   @Nullable LongCounter getErrors() {
     return errors;
   }
@@ -441,6 +457,73 @@ final class StorageClientMetrics implements AutoCloseable {
     return credentialRefreshDuration;
   }
 
+  void recordRpcCallDuration(
+      Context otelContext,
+      double durationSeconds,
+      String rpcMethod,
+      String statusCode,
+      String networkPath,
+      String errorType) {
+    if (rpcClientCallDuration == null) {
+      return;
+    }
+    Attributes attributes =
+        baseAttributes.toBuilder()
+            .put(KEY_RPC_METHOD, rpcMethod)
+            .put(KEY_RPC_RESPONSE_STATUS_CODE, statusCode)
+            .put(KEY_NETWORK_PATH, networkPath)
+            .put(KEY_ERROR_TYPE, errorType)
+            .build();
+    rpcClientCallDuration.record(durationSeconds, attributes, otelContext);
+  }
+
+  void recordHttpRequestDuration(
+      double durationSeconds,
+      String httpMethod,
+      long statusCode,
+      String urlTemplate,
+      String errorType) {
+    if (httpClientRequestDuration == null) {
+      return;
+    }
+    Attributes attributes =
+        baseAttributes.toBuilder()
+            .put(KEY_HTTP_REQUEST_METHOD, httpMethod)
+            .put(KEY_HTTP_RESPONSE_STATUS_CODE, statusCode)
+            .put(KEY_NETWORK_PATH, NETWORK_PATH_CLOUDPATH)
+            .put(KEY_URL_TEMPLATE, urlTemplate)
+            .put(KEY_ERROR_TYPE, errorType)
+            .build();
+    httpClientRequestDuration.record(durationSeconds, attributes, Context.current());
+  }
+
+  void recordTtfb(
+      Context otelContext, String operationName, double ttfbSeconds, String networkPath) {
+    if (ttfb == null) {
+      return;
+    }
+    Attributes attributes =
+        baseAttributes.toBuilder()
+            .put(KEY_GCP_STORAGE_OPERATION, operationName)
+            .put(KEY_NETWORK_PATH, networkPath)
+            .build();
+    ttfb.record(ttfbSeconds, attributes, otelContext);
+  }
+
+  void recordRetry(
+      Context otelContext, String operationName, String networkPath, String errorType) {
+    if (retries == null) {
+      return;
+    }
+    Attributes attributes =
+        baseAttributes.toBuilder()
+            .put(KEY_GCP_STORAGE_OPERATION, operationName)
+            .put(KEY_NETWORK_PATH, networkPath)
+            .put(KEY_ERROR_TYPE, errorType)
+            .build();
+    retries.add(1L, attributes, otelContext);
+  }
+
   StorageMetricsContext createContext(String operationName) {
     return StorageMetricsContext.create(this, operationName, baseAttributes);
   }
@@ -459,6 +542,11 @@ final class StorageClientMetrics implements AutoCloseable {
   static StorageMetricsContext createMultiStepContext(
       @Nullable StorageClientMetrics metrics, String operationName) {
     return metrics != null ? metrics.createMultiStepContext(operationName) : null;
+  }
+
+  /** Returns a monotonic clock, replacing the wall-clock {@link CurrentMillisClock} default. */
+  static ApiClock monotonicClock(ApiClock clock) {
+    return clock instanceof CurrentMillisClock ? NanoClock.getDefaultClock() : clock;
   }
 
   @Override
