@@ -24,11 +24,13 @@ import static com.google.cloud.storage.StorageClientMetrics.METRIC_GCP_STORAGE_C
 import static com.google.cloud.storage.StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS;
 import static com.google.cloud.storage.StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE;
 import static com.google.cloud.storage.StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RESPONSE_BODY_SIZE;
+import static com.google.cloud.storage.StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RETRIES;
 import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_CONNECTION_ERROR;
 import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_NOT_FOUND;
 import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_OK;
 import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_UNAVAILABLE;
 import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_UNKNOWN;
+import static com.google.common.collect.ImmutableMap.toImmutableMap;
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
 import static org.junit.Assert.assertThrows;
@@ -138,6 +140,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.SequenceInputStream;
+import java.net.SocketException;
 import java.net.URL;
 import java.nio.ByteBuffer;
 import java.nio.channels.Channels;
@@ -1033,6 +1036,41 @@ public class StorageImplMetricsTest {
     }
 
     assertHttpResponseBodySize(payload.length, STATUS_OK);
+  }
+
+  @Test
+  public void testReaderMidStreamRetryRecordsFailedAndOkAttempts() throws IOException {
+    // The first body exceeds ByteStreams.copy's 8 KiB buffer, so it fails mid-read.
+    when(storageRpcMock.getStorage())
+        .thenReturn(
+            ApiaryUnbufferedReadableByteChannelTest.mockStorageClient(
+                call ->
+                    ApiaryUnbufferedReadableByteChannelTest.okResponse(
+                        call == 1
+                            ? new SequenceInputStream(
+                                new ByteArrayInputStream(new byte[16 * 1024]),
+                                new InputStream() {
+                                  @Override
+                                  public int read() throws IOException {
+                                    throw new SocketException("Connection reset");
+                                  }
+                                })
+                            : new ByteArrayInputStream(new byte[1024]))));
+    Storage storage =
+        options.toBuilder()
+            .setRetrySettings(RetrySettings.newBuilder().setMaxAttempts(2).build())
+            .setEnableOtelMetrics(true)
+            .setMeterProvider(grpcMeterProvider)
+            .build()
+            .getService();
+
+    try (ReadChannel channel = storage.reader(BLOB_ID)) {
+      assertThat(ByteStreams.copy(channel, Channels.newChannel(ByteStreams.nullOutputStream())))
+          .isEqualTo(17 * 1024);
+    }
+
+    assertMidStreamRetryAttempts(
+        StorageClientMetrics.KEY_HTTP_RESPONSE_STATUS_CODE, STATUS_CONNECTION_ERROR, 0L, 200L);
   }
 
   // --- gRPC veneer metrics tests (FakeServer) ---
@@ -2123,6 +2161,51 @@ public class StorageImplMetricsTest {
   }
 
   @Test
+  public void grpc_readAllBytes_midStreamRetry_recordsFailedAndOkAttempts() throws Exception {
+    // The first chunk exceeds ByteStreams.copy's 8 KiB buffer, so the stream fails mid-read.
+    byte[] payload = new byte[17 * 1024];
+    int firstLen = 16 * 1024;
+    StorageImplBase service =
+        new StorageImplBase() {
+          @Override
+          public void readObject(
+              ReadObjectRequest request, StreamObserver<ReadObjectResponse> responseObserver) {
+            int offset = (int) request.getReadOffset();
+            int length = offset == 0 ? firstLen : payload.length - offset;
+            responseObserver.onNext(
+                ReadObjectResponse.newBuilder()
+                    .setMetadata(
+                        grpcObjectProto(GRPC_BLOB_NAME).toBuilder().setSize(payload.length))
+                    .setChecksummedData(
+                        ChecksummedTestContent.of(payload, offset, length).asChecksummedData())
+                    .build());
+            if (offset == 0) {
+              responseObserver.onError(Status.UNAVAILABLE.asRuntimeException());
+            } else {
+              responseObserver.onCompleted();
+            }
+          }
+        };
+    try (FakeServer server = FakeServer.of(service);
+        GrpcStorageImpl storage =
+            newGrpcStorage(server, true, null, StorageImplMetricsTest::withAlwaysRetry)) {
+      assertThat(storage.readAllBytes(GRPC_BLOB_ID)).isEqualTo(payload);
+    }
+
+    assertMidStreamRetryAttempts(
+        StorageClientMetrics.KEY_RPC_RESPONSE_STATUS_CODE, STATUS_UNAVAILABLE, "UNAVAILABLE", "OK");
+    // rpc.client.call.duration agrees with attempts: one failed and one OK stream.
+    assertThat(
+            grpcMetricReader.collectAllMetrics().stream()
+                .filter(
+                    m -> m.getName().equals(StorageClientMetrics.METRIC_RPC_CLIENT_CALL_DURATION))
+                .flatMap(m -> m.getHistogramData().getPoints().stream())
+                .collect(
+                    toImmutableMap(p -> p.getAttributes().get(KEY_ERROR_TYPE), p -> p.getCount())))
+        .containsExactly(STATUS_UNAVAILABLE, 1L, STATUS_OK, 1L);
+  }
+
+  @Test
   public void grpc_downloadTo_recordsResponseBodySize() throws Exception {
     byte[] payload = "0123456789abcdefghij0123456789".getBytes(StandardCharsets.UTF_8);
     withFakeGrpcReadStorage(
@@ -2803,6 +2886,17 @@ public class StorageImplMetricsTest {
                 KEY_GCP_STORAGE_OPERATION,
                 operation))
         .isEqualTo(expectedCount);
+  }
+
+  private <T> void assertMidStreamRetryAttempts(
+      AttributeKey<T> statusKey, String errorType, T failedStatus, T okStatus) {
+    Collection<MetricData> metrics = grpcMetricReader.collectAllMetrics();
+    assertThat(StorageMetricsContextTest.attemptStatusByErrorType(metrics, statusKey))
+        .containsExactly(errorType, failedStatus, STATUS_OK, okStatus);
+    assertMetricErrorType(metrics, METRIC_GCP_STORAGE_CLIENT_ERRORS, "ReadObject", errorType, 1L);
+    assertMetricErrorType(metrics, METRIC_GCP_STORAGE_CLIENT_RETRIES, "ReadObject", errorType, 1L);
+    assertMetricErrorType(
+        metrics, METRIC_GCP_STORAGE_CLIENT_OPERATIONS, "ReadObject", STATUS_OK, 1L);
   }
 
   private StorageImpl newHttpStorage(boolean enableOtelMetrics) {
