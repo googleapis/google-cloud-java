@@ -120,7 +120,7 @@ final class StorageClientMetrics implements AutoCloseable {
               options.getConfiguredUniverseDomain(),
               options.getCredentials(),
               options.getMetricInterval(),
-              options instanceof GrpcStorageOptions ? "grpc" : "json");
+              options instanceof GrpcStorageOptions ? "GRPC" : "JSON");
       mp = ownedMeterProvider;
     }
     if (mp == null) {

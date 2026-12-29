@@ -157,72 +157,40 @@ public final class StorageClientMetricsTest {
         OpenTelemetryBootstrappingUtils.latencyHistogramBoundaries();
     List<Double> expectedSizeBoundaries = OpenTelemetryBootstrappingUtils.sizeHistogramBoundaries();
 
-    // Verify standard latency histograms have custom latency boundaries and slash names
+    // Verify standard latency histograms have custom latency boundaries and Cloud Monitoring names
+    assertHistogramBoundaries(metricsMap, "rpc/client/call/duration", expectedLatencyBoundaries);
     assertHistogramBoundaries(
-        metricsMap,
-        StorageClientMetrics.METRIC_RPC_CLIENT_CALL_DURATION,
-        expectedLatencyBoundaries);
-    assertHistogramBoundaries(
-        metricsMap,
-        StorageClientMetrics.METRIC_HTTP_CLIENT_REQUEST_DURATION,
-        expectedLatencyBoundaries);
-    assertHistogramBoundaries(
-        metricsMap,
-        StorageClientMetrics.METRIC_GCP_CLIENT_REQUEST_DURATION,
-        expectedLatencyBoundaries);
-    assertHistogramBoundaries(
-        metricsMap, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_TTFB, expectedLatencyBoundaries);
+        metricsMap, "http/client/request/duration", expectedLatencyBoundaries);
+    assertHistogramBoundaries(metricsMap, "request_duration", expectedLatencyBoundaries);
+    assertHistogramBoundaries(metricsMap, "ttfb", expectedLatencyBoundaries);
 
-    // Verify debug latency histograms have custom latency boundaries and slash names
+    // Verify debug latency histograms have custom latency boundaries and Cloud Monitoring names
+    assertHistogramBoundaries(metricsMap, "server_duration", expectedLatencyBoundaries);
+    assertHistogramBoundaries(metricsMap, "stall_duration", expectedLatencyBoundaries);
     assertHistogramBoundaries(
-        metricsMap,
-        StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_DURATION,
-        expectedLatencyBoundaries);
-    assertHistogramBoundaries(
-        metricsMap,
-        StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_STALL_DURATION,
-        expectedLatencyBoundaries);
-    assertHistogramBoundaries(
-        metricsMap,
-        StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_AUTH_CREDENTIAL_REFRESH_DURATION,
-        expectedLatencyBoundaries);
+        metricsMap, "auth_credential_refresh_duration", expectedLatencyBoundaries);
 
-    // Verify size histograms have custom size boundaries and slash names
-    assertHistogramBoundaries(
-        metricsMap,
-        StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE,
-        expectedSizeBoundaries);
-    assertHistogramBoundaries(
-        metricsMap,
-        StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RESPONSE_BODY_SIZE,
-        expectedSizeBoundaries);
+    // Verify size histograms have custom size boundaries and Cloud Monitoring names
+    assertHistogramBoundaries(metricsMap, "request_body_size", expectedSizeBoundaries);
+    assertHistogramBoundaries(metricsMap, "response_body_size", expectedSizeBoundaries);
 
     // Verify counter metrics and units
-    String operationsName =
-        StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS.replace(".", "/");
-    assertThat(metricsMap).containsKey(operationsName);
-    assertThat(metricsMap.get(operationsName).getUnit()).isEqualTo("{operation}");
+    assertThat(metricsMap).containsKey("operations");
+    assertThat(metricsMap.get("operations").getUnit()).isEqualTo("{operation}");
 
-    String attemptsName = StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ATTEMPTS.replace(".", "/");
-    assertThat(metricsMap).containsKey(attemptsName);
-    assertThat(metricsMap.get(attemptsName).getUnit()).isEqualTo("{attempt}");
+    assertThat(metricsMap).containsKey("attempts");
+    assertThat(metricsMap.get("attempts").getUnit()).isEqualTo("{attempt}");
 
-    String errorsName = StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ERRORS.replace(".", "/");
-    assertThat(metricsMap).containsKey(errorsName);
-    assertThat(metricsMap.get(errorsName).getUnit()).isEqualTo("{error}");
+    assertThat(metricsMap).containsKey("errors");
+    assertThat(metricsMap.get("errors").getUnit()).isEqualTo("{error}");
 
-    String requestActiveName =
-        StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_ACTIVE.replace(".", "/");
-    assertThat(metricsMap).containsKey(requestActiveName);
-    assertThat(metricsMap.get(requestActiveName).getUnit()).isEqualTo("{request}");
+    assertThat(metricsMap).containsKey("request_active");
+    assertThat(metricsMap.get("request_active").getUnit()).isEqualTo("{request}");
 
-    String serverUnreachedName =
-        StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED.replace(".", "/");
-    assertThat(metricsMap).containsKey(serverUnreachedName);
-    assertThat(metricsMap.get(serverUnreachedName).getUnit()).isEqualTo("{attempt}");
+    assertThat(metricsMap).containsKey("server_unreached");
+    assertThat(metricsMap.get("server_unreached").getUnit()).isEqualTo("{attempt}");
 
-    assertThat(metricsMap)
-        .containsKey(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_NETWORK_IO.replace(".", "/"));
+    assertThat(metricsMap).containsKey("network_io");
   }
 
   @Test
@@ -242,8 +210,7 @@ public final class StorageClientMetricsTest {
         collectedMetrics.stream()
             .collect(Collectors.toMap(MetricData::getName, Function.identity()));
 
-    String metricViewName =
-        StorageClientMetrics.METRIC_GCP_CLIENT_REQUEST_DURATION.replace(".", "/");
+    String metricViewName = "request_duration";
     assertThat(metricsMap).containsKey(metricViewName);
 
     MetricData metricData = metricsMap.get(metricViewName);
@@ -454,8 +421,7 @@ public final class StorageClientMetricsTest {
   }
 
   private static void assertHistogramBoundaries(
-      Map<String, MetricData> metricsMap, String metricName, List<Double> expectedBoundaries) {
-    String viewName = metricName.replace(".", "/");
+      Map<String, MetricData> metricsMap, String viewName, List<Double> expectedBoundaries) {
     assertThat(metricsMap).containsKey(viewName);
     MetricData metricData = metricsMap.get(viewName);
     HistogramPointData pointData = metricData.getHistogramData().getPoints().iterator().next();

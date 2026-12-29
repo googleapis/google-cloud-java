@@ -35,9 +35,12 @@ import com.google.auth.oauth2.GoogleCredentials;
 import com.google.auth.oauth2.OAuth2Credentials;
 import com.google.cloud.NoCredentials;
 import com.google.cloud.monitoring.v3.MetricServiceSettings;
+import com.google.cloud.opentelemetry.metric.MetricConfiguration;
 import com.google.cloud.storage.OpenTelemetryBootstrappingUtils.ChannelConfigurator;
 import io.grpc.ManagedChannelBuilder;
+import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
+import io.opentelemetry.api.metrics.Meter;
 import io.opentelemetry.sdk.common.CompletableResultCode;
 import io.opentelemetry.sdk.metrics.SdkMeterProvider;
 import io.opentelemetry.sdk.metrics.SdkMeterProviderBuilder;
@@ -49,8 +52,11 @@ import java.security.PrivateKey;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 import org.junit.Test;
 
 public final class OpenTelemetryBootstrappingUtilsTest {
@@ -152,6 +158,206 @@ public final class OpenTelemetryBootstrappingUtilsTest {
   }
 
   @Test
+  public void createStorageMetricConfiguration_targetsStorageServiceTimeSeries() {
+    MetricConfiguration config =
+        OpenTelemetryBootstrappingUtils.createStorageMetricConfiguration(
+            METRIC_SERVICE_SETTINGS, "test-project");
+
+    assertThat(config.getPrefix()).isEqualTo("storage.googleapis.com/client");
+    assertThat(config.getUseServiceTimeSeries()).isTrue();
+    assertThat(config.getInstrumentationLibraryLabelsEnabled()).isFalse();
+    assertThat(config.getResourceAttributesFilter())
+        .isSameInstanceAs(MetricConfiguration.NO_RESOURCE_ATTRIBUTES);
+    assertThat(config.getProjectId()).isEqualTo("test-project");
+    assertThat(config.getMetricServiceSettings()).isSameInstanceAs(METRIC_SERVICE_SETTINGS);
+    assertThat(config.getMonitoredResourceDescription().getMonitoredResourceType())
+        .isEqualTo("storage.googleapis.com/Client");
+    assertThat(config.getMonitoredResourceDescription().getMonitoredResourceLabels())
+        .containsExactly(
+            "project_id", "location", "cloud_platform", "host_id", "instance_id", "api");
+  }
+
+  @Test
+  public void formatClientMetricName_mapsAllClientMetrics() {
+    assertThat(
+            OpenTelemetryBootstrappingUtils.formatClientMetricName(
+                StorageClientMetrics.METRIC_GCP_CLIENT_REQUEST_DURATION))
+        .isEqualTo("request_duration");
+    assertThat(
+            OpenTelemetryBootstrappingUtils.formatClientMetricName(
+                StorageClientMetrics.METRIC_RPC_CLIENT_CALL_DURATION))
+        .isEqualTo("rpc/client/call/duration");
+    assertThat(
+            OpenTelemetryBootstrappingUtils.formatClientMetricName(
+                StorageClientMetrics.METRIC_HTTP_CLIENT_REQUEST_DURATION))
+        .isEqualTo("http/client/request/duration");
+    assertThat(
+            OpenTelemetryBootstrappingUtils.formatClientMetricName(
+                StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS))
+        .isEqualTo("operations");
+    assertThat(
+            OpenTelemetryBootstrappingUtils.formatClientMetricName(
+                StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ATTEMPTS))
+        .isEqualTo("attempts");
+    assertThat(OpenTelemetryBootstrappingUtils.formatClientMetricName("gcp.storage.client.retries"))
+        .isEqualTo("retries");
+    assertThat(
+            OpenTelemetryBootstrappingUtils.formatClientMetricName(
+                StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ERRORS))
+        .isEqualTo("errors");
+    assertThat(
+            OpenTelemetryBootstrappingUtils.formatClientMetricName(
+                StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_TTFB))
+        .isEqualTo("ttfb");
+    assertThat(
+            OpenTelemetryBootstrappingUtils.formatClientMetricName(
+                StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE))
+        .isEqualTo("request_body_size");
+    assertThat(
+            OpenTelemetryBootstrappingUtils.formatClientMetricName(
+                StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RESPONSE_BODY_SIZE))
+        .isEqualTo("response_body_size");
+    assertThat(
+            OpenTelemetryBootstrappingUtils.formatClientMetricName(
+                StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_ACTIVE))
+        .isEqualTo("request_active");
+    assertThat(
+            OpenTelemetryBootstrappingUtils.formatClientMetricName(
+                StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_DURATION))
+        .isEqualTo("server_duration");
+    assertThat(
+            OpenTelemetryBootstrappingUtils.formatClientMetricName(
+                StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED))
+        .isEqualTo("server_unreached");
+    assertThat(
+            OpenTelemetryBootstrappingUtils.formatClientMetricName(
+                StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_STALL_DURATION))
+        .isEqualTo("stall_duration");
+    assertThat(
+            OpenTelemetryBootstrappingUtils.formatClientMetricName(
+                StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_NETWORK_IO))
+        .isEqualTo("network_io");
+    assertThat(
+            OpenTelemetryBootstrappingUtils.formatClientMetricName(
+                StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_AUTH_CREDENTIAL_REFRESH_DURATION))
+        .isEqualTo("auth_credential_refresh_duration");
+  }
+
+  @Test
+  public void registerClientViews_renamesMetricsAndAppliesHistogramBuckets() {
+    InMemoryMetricExporter exporter = InMemoryMetricExporter.create();
+    SdkMeterProviderBuilder builder =
+        OpenTelemetryBootstrappingUtils.registerClientViews(SdkMeterProvider.builder());
+    try (SdkMeterProvider provider =
+        OpenTelemetryBootstrappingUtils.buildMeterProvider(
+            exporter,
+            builder,
+            "test-project",
+            "test-instance",
+            "JSON",
+            "storage.googleapis.com/Client",
+            Attributes.empty(),
+            Duration.ofHours(1),
+            /* shouldSuppressExceptions= */ false)) {
+      Meter meter = provider.get(StorageClientMetrics.METER_NAME);
+      meter
+          .counterBuilder(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS)
+          .build()
+          .add(1L);
+      meter
+          .histogramBuilder(StorageClientMetrics.METRIC_GCP_CLIENT_REQUEST_DURATION)
+          .build()
+          .record(0.003);
+      meter
+          .histogramBuilder(StorageClientMetrics.METRIC_RPC_CLIENT_CALL_DURATION)
+          .build()
+          .record(0.05);
+      meter
+          .histogramBuilder(StorageClientMetrics.METRIC_HTTP_CLIENT_REQUEST_DURATION)
+          .build()
+          .record(0.1);
+      meter
+          .histogramBuilder(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE)
+          .ofLongs()
+          .build()
+          .record(2048L);
+
+      assertThat(provider.forceFlush().join(10, TimeUnit.SECONDS).isSuccess()).isTrue();
+
+      Map<String, MetricData> byName =
+          exporter.getFinishedMetricItems().stream()
+              .collect(Collectors.toMap(MetricData::getName, Function.identity()));
+
+      assertThat(byName.keySet())
+          .containsExactly(
+              "operations",
+              "request_duration",
+              "rpc/client/call/duration",
+              "http/client/request/duration",
+              "request_body_size");
+      List<Double> expectedLatencyBoundaries =
+          OpenTelemetryBootstrappingUtils.latencyHistogramBoundaries();
+      assertThat(
+              byName
+                  .get("request_duration")
+                  .getHistogramData()
+                  .getPoints()
+                  .iterator()
+                  .next()
+                  .getBoundaries())
+          .isEqualTo(expectedLatencyBoundaries);
+      assertThat(
+              byName
+                  .get("rpc/client/call/duration")
+                  .getHistogramData()
+                  .getPoints()
+                  .iterator()
+                  .next()
+                  .getBoundaries())
+          .isEqualTo(expectedLatencyBoundaries);
+      assertThat(
+              byName
+                  .get("http/client/request/duration")
+                  .getHistogramData()
+                  .getPoints()
+                  .iterator()
+                  .next()
+                  .getBoundaries())
+          .isEqualTo(expectedLatencyBoundaries);
+      assertThat(
+              byName
+                  .get("request_body_size")
+                  .getHistogramData()
+                  .getPoints()
+                  .iterator()
+                  .next()
+                  .getBoundaries())
+          .isEqualTo(OpenTelemetryBootstrappingUtils.sizeHistogramBoundaries());
+      assertThat(
+              byName
+                  .get("operations")
+                  .getResource()
+                  .getAttribute(AttributeKey.stringKey("gcp.resource_type")))
+          .isEqualTo("storage.googleapis.com/Client");
+    }
+  }
+
+  @Test
+  public void buildMeterProvider_resolvesHostIdFromHostOrFaasAttributes() {
+    assertHostId(
+        Attributes.builder().put("host.id", "vm-123").put("faas.instance", "cr-456").build(),
+        "vm-123");
+    assertHostId(
+        Attributes.builder().put("host.id", "").put("faas.instance", "cr-456").build(), "cr-456");
+    assertHostId(
+        Attributes.builder().put("faas.instance", "cr-456").put("faas.id", "fn-789").build(),
+        "cr-456");
+    assertHostId(Attributes.builder().put("faas.id", "fn-789").build(), "fn-789");
+    assertHostId(Attributes.empty(), "unknown");
+    assertHostId(null, "unknown");
+  }
+
+  @Test
   public void createClientMeterProvider_attachesApiAttribute() {
     Attributes detectedAttributes = Attributes.empty();
 
@@ -162,10 +368,10 @@ public final class OpenTelemetryBootstrappingUtilsTest {
             detectedAttributes,
             Duration.ofSeconds(60),
             true,
-            "grpc")) {
-      assertThat(grpcProvider.toString()).contains("api=\"grpc\"");
+            "GRPC")) {
+      assertThat(grpcProvider.toString()).contains("api=\"GRPC\"");
       assertThat(grpcProvider.toString())
-          .doesNotContain("gcp.resource_type=\"storage.googleapis.com/Client\"");
+          .contains("gcp.resource_type=\"storage.googleapis.com/Client\"");
     }
 
     try (SdkMeterProvider jsonProvider =
@@ -175,10 +381,10 @@ public final class OpenTelemetryBootstrappingUtilsTest {
             detectedAttributes,
             Duration.ofSeconds(60),
             true,
-            "json")) {
-      assertThat(jsonProvider.toString()).contains("api=\"json\"");
+            "JSON")) {
+      assertThat(jsonProvider.toString()).contains("api=\"JSON\"");
       assertThat(jsonProvider.toString())
-          .doesNotContain("gcp.resource_type=\"storage.googleapis.com/Client\"");
+          .contains("gcp.resource_type=\"storage.googleapis.com/Client\"");
     }
 
     assertThrows(
@@ -503,12 +709,12 @@ public final class OpenTelemetryBootstrappingUtilsTest {
             METRIC_SERVICE_SETTINGS,
             "configured-project",
             Duration.ofSeconds(60),
-            "json",
+            "JSON",
             detectedWithProject)) {
       assertThat(provider).isNotNull();
       assertThat(provider.toString()).contains("project_id=\"detected-project\"");
       assertThat(provider.toString()).contains("cloud.account.id=\"detected-project\"");
-      assertThat(provider.toString()).contains("api=\"json\"");
+      assertThat(provider.toString()).contains("api=\"JSON\"");
     }
   }
 
@@ -519,11 +725,11 @@ public final class OpenTelemetryBootstrappingUtilsTest {
             METRIC_SERVICE_SETTINGS,
             "configured-project",
             Duration.ofSeconds(60),
-            "grpc",
+            "GRPC",
             Attributes.empty())) {
       assertThat(fallbackProvider).isNotNull();
       assertThat(fallbackProvider.toString()).contains("project_id=\"configured-project\"");
-      assertThat(fallbackProvider.toString()).contains("api=\"grpc\"");
+      assertThat(fallbackProvider.toString()).contains("api=\"GRPC\"");
     }
   }
 
@@ -567,10 +773,41 @@ public final class OpenTelemetryBootstrappingUtilsTest {
       List<MetricData> items = exporter.getFinishedMetricItems();
       assertThat(items).hasSize(2);
       for (MetricData item : items) {
-        assertThat(item.getName()).isEqualTo("gcp/storage/client/operations");
+        assertThat(item.getName()).isEqualTo("operations");
         assertThat(item.getInstrumentationScopeInfo().getName())
             .isEqualTo(StorageClientMetrics.METER_NAME);
       }
+    }
+  }
+
+  private static void assertHostId(Attributes detectedAttributes, String expectedHostId) {
+    InMemoryMetricExporter exporter = InMemoryMetricExporter.create();
+    SdkMeterProviderBuilder builder =
+        OpenTelemetryBootstrappingUtils.registerClientViews(SdkMeterProvider.builder());
+    try (SdkMeterProvider provider =
+        OpenTelemetryBootstrappingUtils.buildMeterProvider(
+            exporter,
+            builder,
+            "test-project",
+            "test-instance",
+            "GRPC",
+            "storage.googleapis.com/Client",
+            detectedAttributes,
+            Duration.ofHours(1),
+            /* shouldSuppressExceptions= */ false)) {
+      provider
+          .get(StorageClientMetrics.METER_NAME)
+          .counterBuilder(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS)
+          .build()
+          .add(1L);
+      assertThat(provider.forceFlush().join(10, TimeUnit.SECONDS).isSuccess()).isTrue();
+      assertThat(
+              exporter
+                  .getFinishedMetricItems()
+                  .get(0)
+                  .getResource()
+                  .getAttribute(AttributeKey.stringKey("host_id")))
+          .isEqualTo(expectedHostId);
     }
   }
 

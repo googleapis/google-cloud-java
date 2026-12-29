@@ -79,6 +79,15 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 
 final class OpenTelemetryBootstrappingUtils {
   private static final String OTEL_SDK_METRICS_METER_NAME = "io.opentelemetry.sdk.metrics";
+  private static final String STORAGE_MONITORED_RESOURCE_TYPE = "storage.googleapis.com/Client";
+  private static final String STORAGE_METRIC_PREFIX = "storage.googleapis.com/client";
+  private static final MonitoredResourceDescription STORAGE_MONITORED_RESOURCE_DESCRIPTION =
+      new MonitoredResourceDescription(
+          STORAGE_MONITORED_RESOURCE_TYPE,
+          ImmutableSet.of(
+              "project_id", "location", "cloud_platform", "host_id", "instance_id", "api"));
+  private static final String GCP_STORAGE_CLIENT_PREFIX = "gcp.storage.client.";
+  private static final String GCP_CLIENT_PREFIX = "gcp.client.";
 
   private static final Collection<String> METRICS_TO_ENABLE =
       ImmutableList.of(
@@ -479,22 +488,9 @@ final class OpenTelemetryBootstrappingUtils {
       Attributes detectedAttributes,
       boolean shouldSuppressExceptions) {
 
-    MonitoredResourceDescription monitoredResourceDescription =
-        new MonitoredResourceDescription(
-            "storage.googleapis.com/Client",
-            ImmutableSet.of(
-                "project_id", "location", "cloud_platform", "host_id", "instance_id", "api"));
-
     MetricExporter cloudMonitoringExporter =
         GoogleCloudMetricExporter.createWithConfiguration(
-            MetricConfiguration.builder()
-                .setMonitoredResourceDescription(monitoredResourceDescription)
-                .setInstrumentationLibraryLabelsEnabled(false)
-                .setMetricServiceSettings(metricServiceSettings)
-                .setPrefix("storage.googleapis.com/client")
-                .setUseServiceTimeSeries(true)
-                .setProjectId(projectIdToUse)
-                .build());
+            createStorageMetricConfiguration(metricServiceSettings, projectIdToUse));
 
     SdkMeterProviderBuilder providerBuilder = SdkMeterProvider.builder();
 
@@ -540,7 +536,7 @@ final class OpenTelemetryBootstrappingUtils {
         projectIdToUse,
         null,
         "grpc",
-        "storage.googleapis.com/Client",
+        STORAGE_MONITORED_RESOURCE_TYPE,
         detectedAttributes,
         Duration.ofSeconds(60),
         shouldSuppressExceptions);
@@ -582,9 +578,9 @@ final class OpenTelemetryBootstrappingUtils {
   }
 
   /**
-   * Creates an {@link SdkMeterProvider} configured for custom client metrics with the {@code
-   * custom.googleapis.com} prefix and default monitored resource with client metric views and Cloud
-   * Monitoring exporter.
+   * Creates an {@link SdkMeterProvider} configured for Cloud Storage client metrics with the {@code
+   * storage.googleapis.com/client} prefix and {@code storage.googleapis.com/Client} monitored
+   * resource, registering client metric views and a Cloud Monitoring service time series exporter.
    *
    * @param metricServiceSettings the settings of the Cloud Monitoring client to export metrics with
    * @param projectIdToUse the GCP project ID to associate with the monitored resource
@@ -594,7 +590,7 @@ final class OpenTelemetryBootstrappingUtils {
    * @param metricInterval export interval for the periodic metric reader
    * @param shouldSuppressExceptions whether exporter exceptions should be suppressed
    * @param api the transport/API protocol distinguishing the client in Cloud Monitoring (e.g.,
-   *     {@code "grpc"} for gRPC transport or {@code "json"} for HTTP/JSON transport).
+   *     {@code "GRPC"} for gRPC transport or {@code "JSON"} for HTTP/JSON transport).
    * @return the configured {@link SdkMeterProvider}
    */
   @VisibleForTesting
@@ -610,13 +606,7 @@ final class OpenTelemetryBootstrappingUtils {
 
     MetricExporter cloudMonitoringExporter =
         GoogleCloudMetricExporter.createWithConfiguration(
-            MetricConfiguration.builder()
-                .setInstrumentationLibraryLabelsEnabled(false)
-                .setMetricServiceSettings(metricServiceSettings)
-                .setPrefix("custom.googleapis.com")
-                .setUseServiceTimeSeries(false)
-                .setProjectId(projectIdToUse)
-                .build());
+            createStorageMetricConfiguration(metricServiceSettings, projectIdToUse));
 
     SdkMeterProviderBuilder providerBuilder = SdkMeterProvider.builder();
 
@@ -629,10 +619,24 @@ final class OpenTelemetryBootstrappingUtils {
         projectIdToUse,
         instanceId,
         api,
-        null,
+        STORAGE_MONITORED_RESOURCE_TYPE,
         detectedAttributes,
         metricInterval,
         shouldSuppressExceptions);
+  }
+
+  @VisibleForTesting
+  static MetricConfiguration createStorageMetricConfiguration(
+      MetricServiceSettings metricServiceSettings, String projectIdToUse) {
+    return MetricConfiguration.builder()
+        .setMonitoredResourceDescription(STORAGE_MONITORED_RESOURCE_DESCRIPTION)
+        .setResourceAttributesFilter(MetricConfiguration.NO_RESOURCE_ATTRIBUTES)
+        .setInstrumentationLibraryLabelsEnabled(false)
+        .setMetricServiceSettings(metricServiceSettings)
+        .setPrefix(STORAGE_METRIC_PREFIX)
+        .setUseServiceTimeSeries(true)
+        .setProjectId(projectIdToUse)
+        .build();
   }
 
   @VisibleForTesting
@@ -672,11 +676,7 @@ final class OpenTelemetryBootstrappingUtils {
             : null;
     attributesBuilder.put(
         "cloud_platform", detectedCloudPlatform != null ? detectedCloudPlatform : "unknown");
-    String detectedHostId =
-        detectedAttributes != null
-            ? detectedAttributes.get(AttributeKey.stringKey("host.id"))
-            : null;
-    attributesBuilder.put("host_id", detectedHostId != null ? detectedHostId : "unknown");
+    attributesBuilder.put("host_id", resolveHostId(detectedAttributes));
 
     // Drop OpenTelemetry SDK internal self-telemetry (opentelemetry-sdk-metrics records
     // otel.sdk.metric_reader.collection.duration with empty explicit bucket boundaries, which
@@ -694,6 +694,25 @@ final class OpenTelemetryBootstrappingUtils {
     return providerBuilder.build();
   }
 
+  private static String resolveHostId(@Nullable Attributes detectedAttributes) {
+    if (detectedAttributes == null) {
+      return "unknown";
+    }
+    String hostId = detectedAttributes.get(AttributeKey.stringKey("host.id"));
+    if (!Strings.isNullOrEmpty(hostId)) {
+      return hostId;
+    }
+    String faasInstance = detectedAttributes.get(AttributeKey.stringKey("faas.instance"));
+    if (!Strings.isNullOrEmpty(faasInstance)) {
+      return faasInstance;
+    }
+    String faasId = detectedAttributes.get(AttributeKey.stringKey("faas.id"));
+    if (!Strings.isNullOrEmpty(faasId)) {
+      return faasId;
+    }
+    return "unknown";
+  }
+
   @VisibleForTesting
   static SdkMeterProviderBuilder registerClientViews(SdkMeterProviderBuilder providerBuilder) {
     for (String metric : CLIENT_COUNTERS) {
@@ -702,14 +721,14 @@ final class OpenTelemetryBootstrappingUtils {
               .setMeterName(StorageClientMetrics.METER_NAME)
               .setName(metric)
               .build(),
-          View.builder().setName(metric.replace(".", "/")).build());
+          View.builder().setName(formatClientMetricName(metric)).build());
     }
     for (String metric : CLIENT_LATENCY_HISTOGRAMS) {
       addHistogramView(
           providerBuilder,
           latencyHistogramBoundaries(),
           metric,
-          metric.replace(".", "/"),
+          formatClientMetricName(metric),
           StorageClientMetrics.METER_NAME,
           null,
           null);
@@ -719,12 +738,30 @@ final class OpenTelemetryBootstrappingUtils {
           providerBuilder,
           sizeHistogramBoundaries(),
           metric,
-          metric.replace(".", "/"),
+          formatClientMetricName(metric),
           StorageClientMetrics.METER_NAME,
           null,
           null);
     }
     return providerBuilder;
+  }
+
+  /**
+   * Maps OpenTelemetry instrument names to Cloud Monitoring metric suffixes under {@code
+   * storage.googleapis.com/client/}. Instruments prefixed with {@code gcp.storage.client.} or
+   * {@code gcp.client.} strip the prefix and convert dots to underscores (for example, {@code
+   * gcp.client.request.duration} becomes {@code request_duration}), while transport metrics ({@code
+   * rpc.client.call.duration}, {@code http.client.request.duration}) convert dots to slashes.
+   */
+  @VisibleForTesting
+  static String formatClientMetricName(String metricName) {
+    if (metricName.startsWith(GCP_STORAGE_CLIENT_PREFIX)) {
+      return metricName.substring(GCP_STORAGE_CLIENT_PREFIX.length()).replace('.', '_');
+    }
+    if (metricName.startsWith(GCP_CLIENT_PREFIX)) {
+      return metricName.substring(GCP_CLIENT_PREFIX.length()).replace('.', '_');
+    }
+    return metricName.replace('.', '/');
   }
 
   private static void addHistogramView(
