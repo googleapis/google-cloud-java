@@ -22,7 +22,10 @@ import com.google.api.core.ApiFutureCallback;
 import com.google.api.core.ApiFutures;
 import com.google.common.util.concurrent.MoreExecutors;
 import com.google.pubsub.v1.PublishResponse;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
@@ -41,14 +44,11 @@ class CancellationSharer extends AbstractApiFuture<PublishResponse> {
   // Guarded by lock
   private final Map<Integer, ApiFuture<PublishResponse>> runningAttempts = new HashMap<>();
   private boolean done = false;
-  private Throwable lastError;
 
+  // Never cancel an attempt or complete this future while holding this lock. An attempt's future
+  // holds its own lock while it runs our callbacks and while it is being cancelled, so calling
+  // into one from under this lock can deadlock with a callback that is waiting for this lock.
   private final Lock lock = new ReentrantLock();
-
-  private void cleanupLocked() {
-    runningAttempts.clear();
-    this.batch = null;
-  }
 
   CancellationSharer(
       final Publisher.OutstandingBatch batch,
@@ -60,15 +60,20 @@ class CancellationSharer extends AbstractApiFuture<PublishResponse> {
   }
 
   void addAttempt(final int attemptNumber, final ApiFuture<PublishResponse> future) {
+    boolean shouldCancel = false;
     lock.lock();
     try {
       if (done) {
-        future.cancel(true);
-        return;
+        shouldCancel = true;
+      } else {
+        runningAttempts.put(attemptNumber, future);
       }
-      runningAttempts.put(attemptNumber, future);
     } finally {
       lock.unlock();
+    }
+    if (shouldCancel) {
+      future.cancel(true);
+      return;
     }
 
     ApiFutures.addCallback(
@@ -88,7 +93,7 @@ class CancellationSharer extends AbstractApiFuture<PublishResponse> {
   }
 
   private void handleAttemptSuccess(final int attemptNumber, final PublishResponse response) {
-    boolean shouldSetResponse = false;
+    List<ApiFuture<PublishResponse>> futuresToCancel;
     lock.lock();
     try {
       if (done) {
@@ -97,73 +102,94 @@ class CancellationSharer extends AbstractApiFuture<PublishResponse> {
       done = true;
       batch.successfulAttempt = attemptNumber;
       publisher.refillTokenBucket();
-      cancelAllExceptLocked(attemptNumber);
-      cleanupLocked();
-      shouldSetResponse = true;
+      runningAttempts.remove(attemptNumber);
+      futuresToCancel = drainAndCleanupLocked();
     } finally {
       lock.unlock();
     }
-    if (shouldSetResponse) {
+    try {
+      cancelFutures(futuresToCancel);
+    } finally {
       set(response);
     }
   }
 
   private void handleAttemptFailure(final int attemptNumber, final Throwable t) {
-    boolean shouldSetException = false;
+    List<ApiFuture<PublishResponse>> futuresToCancel;
     lock.lock();
     try {
       if (done) {
         return;
       }
       runningAttempts.remove(attemptNumber);
-      lastError = t;
-      if (attemptNumber == 0 || runningAttempts.isEmpty()) {
-        done = true;
-        cancelAllLocked();
-        cleanupLocked();
-        shouldSetException = true;
+      if (attemptNumber != 0 && !runningAttempts.isEmpty()) {
+        return;
       }
+      done = true;
+      futuresToCancel = drainAndCleanupLocked();
     } finally {
       lock.unlock();
     }
-
-    if (shouldSetException) {
-      setException(lastError);
+    try {
+      cancelFutures(futuresToCancel);
+    } finally {
+      setException(t);
     }
   }
 
   @Override
   public boolean cancel(final boolean mayInterruptIfRunning) {
-    boolean cancelled = false;
+    List<ApiFuture<PublishResponse>> futuresToCancel;
     lock.lock();
     try {
-      if (super.cancel(mayInterruptIfRunning)) {
-        cancelled = true;
-        done = true;
-        cancelAllLocked();
-        cleanupLocked();
+      if (done) {
+        return false;
       }
+      // Set before this future is cancelled, so that an attempt that succeeds in the meantime
+      // does not refill the token bucket for a cancelled batch.
+      done = true;
+      futuresToCancel = drainAndCleanupLocked();
     } finally {
       lock.unlock();
+    }
+    boolean cancelled;
+    try {
+      cancelFutures(futuresToCancel);
+    } finally {
+      cancelled = super.cancel(mayInterruptIfRunning);
     }
     return cancelled;
   }
 
-  private void cancelAllLocked() {
-    for (ApiFuture<PublishResponse> future : runningAttempts.values()) {
-      future.cancel(true);
-    }
+  /** Removes and returns the attempts that are still running, for the caller to cancel. */
+  private List<ApiFuture<PublishResponse>> drainAndCleanupLocked() {
+    List<ApiFuture<PublishResponse>> toCancel =
+        runningAttempts.isEmpty()
+            ? Collections.emptyList()
+            : new ArrayList<>(runningAttempts.values());
     runningAttempts.clear();
+    this.batch = null;
+    return toCancel;
   }
 
-  private void cancelAllExceptLocked(final int successfulAttempt) {
-    runningAttempts.forEach(
-        (attempt, future) -> {
-          if (attempt != successfulAttempt) {
-            future.cancel(true);
-          }
-        });
-    runningAttempts.clear();
+  /** Cancels every given attempt. Must be called without holding {@link #lock}. */
+  private static void cancelFutures(final List<ApiFuture<PublishResponse>> futures) {
+    RuntimeException failure = null;
+    for (ApiFuture<PublishResponse> future : futures) {
+      try {
+        // Must be true, or the underlying gRPC call is not cancelled.
+        future.cancel(true);
+      } catch (RuntimeException e) {
+        if (failure == null) {
+          failure = e;
+        } else {
+          failure.addSuppressed(e);
+        }
+      }
+    }
+    if (failure != null) {
+      throw failure;
+    }
   }
 
   Publisher.OutstandingBatch getBatchIfActive() {
