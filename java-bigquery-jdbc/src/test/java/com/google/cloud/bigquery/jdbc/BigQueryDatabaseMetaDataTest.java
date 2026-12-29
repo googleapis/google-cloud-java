@@ -16,6 +16,7 @@
 
 package com.google.cloud.bigquery.jdbc;
 
+import static com.google.cloud.bigquery.jdbc.utils.TestUtilities.assertColumnMetadata;
 import static com.google.common.truth.Truth.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -4651,27 +4652,6 @@ public class BigQueryDatabaseMetaDataTest {
       assertColumnMetadata(rs, "huge", Integer.MAX_VALUE, null);
       assertColumnMetadata(rs, "num_p", 10, 0);
       assertFalse(rs.next());
-    }
-  }
-
-  private static void assertColumnMetadata(
-      ResultSet rs, String expectedName, Integer expectedSize, Integer expectedDigits)
-      throws SQLException {
-    assertTrue(rs.next(), "Expected column row for " + expectedName);
-    assertEquals(expectedName, rs.getString("COLUMN_NAME"));
-    assertNullableIntColumn(rs, "COLUMN_SIZE", expectedSize);
-    assertNullableIntColumn(rs, "DECIMAL_DIGITS", expectedDigits);
-  }
-
-  private static void assertNullableIntColumn(ResultSet rs, String columnLabel, Integer expected)
-      throws SQLException {
-    int actual = rs.getInt(columnLabel);
-    if (expected == null) {
-      assertEquals(0, actual);
-      assertTrue(rs.wasNull());
-    } else {
-      assertEquals(expected, actual);
-      assertFalse(rs.wasNull());
     }
   }
 

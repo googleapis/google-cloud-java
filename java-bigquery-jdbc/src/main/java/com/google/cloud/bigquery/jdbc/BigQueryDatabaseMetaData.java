@@ -2194,24 +2194,14 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
     ColumnTypeInfo base = getColumnTypeInfoForSqlType(bqType);
     Long maxLength = field.getMaxLength();
     if (maxLength != null) {
-      return new ColumnTypeInfo(
-          base.jdbcType,
-          base.typeName,
-          Ints.saturatedCast(maxLength),
-          base.decimalDigits,
-          base.numPrecRadix);
+      return base.withColumnSize(Ints.saturatedCast(maxLength));
     }
     Long precision = field.getPrecision();
     if (precision != null) {
       // GoogleSQL treats NUMERIC(P) / BIGNUMERIC(P) without a scale as scale 0, not the
       // unparameterized default.
       int decimalDigits = (field.getScale() == null) ? 0 : Ints.saturatedCast(field.getScale());
-      return new ColumnTypeInfo(
-          base.jdbcType,
-          base.typeName,
-          Ints.saturatedCast(precision),
-          decimalDigits,
-          base.numPrecRadix);
+      return base.withColumnSize(Ints.saturatedCast(precision)).withDecimalDigits(decimalDigits);
     }
     return base;
   }

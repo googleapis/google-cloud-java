@@ -16,6 +16,7 @@
 
 package com.google.cloud.bigquery.jdbc.it;
 
+import static com.google.cloud.bigquery.jdbc.utils.TestUtilities.assertColumnMetadata;
 import static java.sql.Types.TIME;
 import static java.sql.Types.TIMESTAMP;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -2195,32 +2196,6 @@ public class ITDatabaseMetadataTest extends ITBase {
         statement.execute(
             String.format("DROP TABLE IF EXISTS `%s.%s.%s`", PROJECT_ID, DATASET, tableName));
       }
-    }
-  }
-
-  private static void assertColumnMetadata(
-      ResultSet rs, String expectedName, Integer expectedSize, Integer expectedDigits)
-      throws SQLException {
-    assertTrue(rs.next(), "Expected column row for " + expectedName);
-    assertEquals(expectedName, rs.getString("COLUMN_NAME"));
-    assertNullableIntColumn(rs, "COLUMN_SIZE", expectedName, expectedSize);
-    assertNullableIntColumn(rs, "DECIMAL_DIGITS", expectedName, expectedDigits);
-  }
-
-  private static void assertNullableIntColumn(
-      ResultSet rs, String columnLabel, String targetColumnName, Integer expected)
-      throws SQLException {
-    int actual = rs.getInt(columnLabel);
-    if (expected == null) {
-      assertEquals(0, actual, "Expected 0 for NULL " + columnLabel + " on " + targetColumnName);
-      assertTrue(
-          rs.wasNull(),
-          "Expected wasNull() == true for " + columnLabel + " on " + targetColumnName);
-    } else {
-      assertEquals(expected, actual, "Unexpected " + columnLabel + " on " + targetColumnName);
-      assertFalse(
-          rs.wasNull(),
-          "Expected wasNull() == false for " + columnLabel + " on " + targetColumnName);
     }
   }
 

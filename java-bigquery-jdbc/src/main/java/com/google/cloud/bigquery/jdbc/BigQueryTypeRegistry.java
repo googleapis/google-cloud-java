@@ -952,6 +952,14 @@ final class BigQueryTypeRegistry {
       this.decimalDigits = decimalDigits;
       this.numPrecRadix = numPrecRadix;
     }
+
+    ColumnTypeInfo withColumnSize(int columnSize) {
+      return new ColumnTypeInfo(jdbcType, typeName, columnSize, decimalDigits, numPrecRadix);
+    }
+
+    ColumnTypeInfo withDecimalDigits(int decimalDigits) {
+      return new ColumnTypeInfo(jdbcType, typeName, columnSize, decimalDigits, numPrecRadix);
+    }
   }
 
   private static final Map<StandardSQLTypeName, ColumnTypeInfo> STANDARD_TYPE_INFO =
