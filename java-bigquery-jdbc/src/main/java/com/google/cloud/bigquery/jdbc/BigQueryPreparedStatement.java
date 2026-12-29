@@ -30,25 +30,26 @@ import com.google.cloud.bigquery.StandardSQLTypeName;
 import com.google.cloud.bigquery.TableId;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.exception.BigQueryJdbcSqlFeatureNotSupportedException;
+import com.google.cloud.bigquery.jdbc.BigQueryJdbcBulkInsertWriter.StreamValidation;
 import com.google.cloud.bigquery.jdbc.BigQueryJdbcBulkInsertWriter.StreamValidationResult;
 import com.google.cloud.bigquery.jdbc.BigQueryParameterHandler.BigQueryStatementParameterType;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.DriverFeature;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.StatementExecution;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.Status;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryManager;
+import com.google.cloud.bigquery.storage.v1.AppendRowsRequest.ProtoData;
 import com.google.cloud.bigquery.storage.v1.BatchCommitWriteStreamsRequest;
 import com.google.cloud.bigquery.storage.v1.BatchCommitWriteStreamsResponse;
 import com.google.cloud.bigquery.storage.v1.BigQueryWriteClient;
+import com.google.cloud.bigquery.storage.v1.ProtoRows;
 import com.google.cloud.bigquery.storage.v1.StorageError;
+import com.google.cloud.bigquery.storage.v1.StreamWriter;
 import com.google.cloud.bigquery.storage.v1.TableFieldSchema;
 import com.google.cloud.bigquery.storage.v1.TableName;
 import com.google.cloud.bigquery.storage.v1.TableSchema;
 import com.google.common.base.Strings;
-import com.google.gson.Gson;
-import com.google.gson.JsonArray;
-import com.google.gson.JsonNull;
-import com.google.gson.JsonObject;
-import com.google.protobuf.Descriptors.DescriptorValidationException;
+import com.google.protobuf.ByteString;
+import com.google.protobuf.CodedOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.Reader;
@@ -93,7 +94,7 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
   private static final long MAX_SQL_BATCH_REQUEST_BYTES_SOFT = 8_000_000L;
   private static final long MAX_SQL_BATCH_REQUEST_BYTES_HARD = 10_000_000L;
   private static final long SQL_BATCH_CONFIG_OVERHEAD_BYTES = 4_096L;
-  static final int MAX_DECIMAL_UNSCALED_BITS = 430;
+  private static final long SWA_APPEND_FRAMING_HEADROOM_BYTES = 16_384L;
   // parameterHandler is inherited from BigQueryStatement
   protected final int parameterCount;
   protected String currentQuery;
@@ -603,7 +604,7 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
       } catch (SQLException e) {
         primary = recordWriteApiFailure(writeApiExecutionBuilder, e, e, batchCancelGen);
         throw e;
-      } catch (DescriptorValidationException | IOException | RuntimeException e) {
+      } catch (IOException | RuntimeException e) {
         primary =
             recordWriteApiFailure(
                 writeApiExecutionBuilder,
@@ -934,7 +935,7 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
       BigQueryWriteClient writeClient,
       BigQueryConnection conn,
       List<ArrayList<BigQueryJdbcParameter>> batch)
-      throws DescriptorValidationException, IOException, InterruptedException {
+      throws IOException {
     StreamValidationResult validation =
         writer.initialize(
             this.insertTableName,
@@ -951,25 +952,29 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
         this.insertMetadataEvaluated = false;
         this.insertMetadataRedescriptionAttempted = true;
       }
-      logWriteApiFallbackOnce("write stream schema does not match INSERT target schema");
+      logWriteApiFallbackOnce(
+          "write stream schema does not match INSERT target schema or uses unsupported column"
+              + " names");
     } else {
-      logWriteApiFallbackOnce("batch contains a NULL value for a REQUIRED column");
+      logWriteApiFallbackOnce(
+          "batch contains a NULL for a REQUIRED column or a decimal outside the stream column"
+              + " precision/scale");
     }
     return false;
   }
 
-  private StreamValidationResult validateStreamSchema(
+  private StreamValidation validateStreamSchema(
       TableSchema streamSchema, List<ArrayList<BigQueryJdbcParameter>> batch) {
     FieldList insertFields = this.insertSchema.getFields();
     if (streamSchema == null || streamSchema.getFieldsCount() != insertFields.size()) {
-      return StreamValidationResult.STRUCTURAL_MISMATCH;
+      return StreamValidation.structuralMismatch();
     }
     Map<String, TableFieldSchema> byLower = null;
     if (this.directInsertShape.columnNames != null) {
       byLower = new HashMap<>(streamSchema.getFieldsCount());
       for (TableFieldSchema sf : streamSchema.getFieldsList()) {
         if (byLower.put(sf.getName().toLowerCase(Locale.ROOT), sf) != null) {
-          return StreamValidationResult.STRUCTURAL_MISMATCH;
+          return StreamValidation.structuralMismatch();
         }
       }
     }
@@ -980,7 +985,7 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
       TableFieldSchema sf =
           byLower != null ? byLower.get(expectedLower) : streamSchema.getFields(i);
       if (sf == null) {
-        return StreamValidationResult.STRUCTURAL_MISMATCH;
+        return StreamValidation.structuralMismatch();
       }
       String streamLower = sf.getName().toLowerCase(Locale.ROOT);
       if (!streamLower.equals(expectedLower)
@@ -988,19 +993,13 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
               && sf.getMode() != TableFieldSchema.Mode.REQUIRED)
           || sf.getFieldsCount() != 0
           || !streamTypeMatches(sf.getType(), insertField.getType().getStandardType())) {
-        return StreamValidationResult.STRUCTURAL_MISMATCH;
+        return StreamValidation.structuralMismatch();
       }
       if (sf.getType() == TableFieldSchema.Type.TIMESTAMP) {
         long precision = sf.getTimestampPrecision().getValue();
         if (precision != 0L && precision != 6L && precision != 12L) {
-          return StreamValidationResult.STRUCTURAL_MISMATCH;
+          return StreamValidation.structuralMismatch();
         }
-      }
-      // JsonToProtoMessage lowercases both stream and JSON key names with the default locale.
-      Locale defaultLocale = Locale.getDefault();
-      if (!sf.getName().toLowerCase(defaultLocale).equals(streamLower)
-          || !insertField.getName().toLowerCase(defaultLocale).equals(expectedLower)) {
-        return StreamValidationResult.STRUCTURAL_MISMATCH;
       }
       if (sf.getMode() == TableFieldSchema.Mode.REQUIRED && !hasRequiredNull) {
         for (ArrayList<BigQueryJdbcParameter> row : batch) {
@@ -1011,14 +1010,20 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
         }
       }
     }
-    return hasRequiredNull
-        ? StreamValidationResult.BATCH_INCOMPATIBLE
-        : StreamValidationResult.COMPATIBLE;
+    WriteApiProtoEncoder.PreparedSchema prepared =
+        WriteApiProtoEncoder.prepareSchema(streamSchema, insertFields);
+    if (prepared == null) {
+      return StreamValidation.structuralMismatch();
+    }
+    if (hasRequiredNull || !WriteApiProtoEncoder.areStreamDecimalsCompatible(prepared, batch)) {
+      return StreamValidation.batchIncompatible();
+    }
+    return StreamValidation.compatible(prepared);
   }
 
   private static boolean streamTypeMatches(
       TableFieldSchema.Type streamType, StandardSQLTypeName bqType) {
-    // Non-scalar and null types are already rejected by isPhase1BatchCompatible.
+    // Non-scalar and null types are already rejected by WriteApiProtoEncoder.isBatchCompatible.
     return streamType == TableFieldSchema.Type.DOUBLE
         ? bqType == StandardSQLTypeName.FLOAT64
         : streamType.name().equals(bqType.name());
@@ -1044,10 +1049,7 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
       List<ArrayList<BigQueryJdbcParameter>> batch,
       int submittedCount,
       long expectedCancelGeneration)
-      throws DescriptorValidationException,
-          IOException,
-          InterruptedException,
-          BigQueryJdbcException {
+      throws InterruptedException, BigQueryJdbcException {
     LOG.finer("++enter++");
     synchronized (this.cancelLock) {
       if (this.isCanceled || this.cancelGeneration != expectedCancelGeneration) {
@@ -1062,21 +1064,37 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
           appendRowCount, BigQueryJdbcUrlUtility.DEFAULT_SWA_APPEND_ROW_COUNT_VALUE);
       appendRowCount = BigQueryJdbcUrlUtility.DEFAULT_SWA_APPEND_ROW_COUNT_VALUE;
     }
+    WriteApiProtoEncoder.PreparedSchema preparedSchema = bulkInsertWriter.getPreparedSchema();
+    long writerSchemaBytes =
+        CodedOutputStream.computeMessageSize(
+            ProtoData.WRITER_SCHEMA_FIELD_NUMBER, preparedSchema.protoSchema);
+    long maxRowsBytes =
+        StreamWriter.getApiMaxRequestBytes()
+            - writerSchemaBytes
+            - SWA_APPEND_FRAMING_HEADROOM_BYTES;
     long offset = 0;
-    JsonArray jsonArray = new JsonArray();
-    Gson gson = new Gson();
-    FieldList fieldLists = this.insertSchema.getFields();
+    long currentRowsBytes = 0;
+    ProtoRows.Builder rowsBuilder = ProtoRows.newBuilder();
     for (int i = 0; i < submittedCount; i++) {
       ArrayList<BigQueryJdbcParameter> parameterList = batch.get(i);
-      if (fieldLists.size() != parameterList.size()) {
+      if (preparedSchema.columns.length != parameterList.size()) {
         throw new BigQueryJdbcException("Mismatch between field count and parameter count.");
       }
-      jsonArray.add(createJsonRow(fieldLists, parameterList, gson));
-      if (jsonArray.size() == appendRowCount || i == submittedCount - 1) {
-        bulkInsertWriter.append(jsonArray, offset);
-        LOG.finer("Append called ");
-        offset += jsonArray.size();
-        jsonArray = new JsonArray();
+      ByteString encodedRow = WriteApiProtoEncoder.encodeRow(preparedSchema, parameterList);
+      long rowWireBytes =
+          CodedOutputStream.computeBytesSize(ProtoRows.SERIALIZED_ROWS_FIELD_NUMBER, encodedRow);
+      if (rowsBuilder.getSerializedRowsCount() > 0
+          && currentRowsBytes + rowWireBytes > maxRowsBytes) {
+        offset = flushProtoRows(bulkInsertWriter, rowsBuilder, offset);
+        rowsBuilder = ProtoRows.newBuilder();
+        currentRowsBytes = 0;
+      }
+      rowsBuilder.addSerializedRows(encodedRow);
+      currentRowsBytes += rowWireBytes;
+      if (rowsBuilder.getSerializedRowsCount() == appendRowCount || i == submittedCount - 1) {
+        offset = flushProtoRows(bulkInsertWriter, rowsBuilder, offset);
+        rowsBuilder = ProtoRows.newBuilder();
+        currentRowsBytes = 0;
       }
     }
 
@@ -1119,28 +1137,13 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
     LOG.finer("Commit called.");
   }
 
-  static JsonObject createJsonRow(
-      FieldList fieldLists, List<BigQueryJdbcParameter> parameterList, Gson gson) {
-    JsonObject rowObject = new JsonObject();
-    for (int j = 0; j < parameterList.size(); j++) {
-      BigQueryJdbcParameter parameter = parameterList.get(j);
-      String columnName = fieldLists.get(j).getName();
-      Object value = parameter.getValue();
-      if (value == null) {
-        rowObject.add(columnName, JsonNull.INSTANCE);
-      } else if (parameter.getSqlType() == StandardSQLTypeName.STRING) {
-        rowObject.addProperty(columnName, value.toString());
-      } else if (value instanceof Float) {
-        rowObject.addProperty(columnName, gson.toJson(((Float) value).doubleValue()));
-      } else if (value instanceof BigDecimal) {
-        BigDecimal normalized = normalizeNumericSource((BigDecimal) value);
-        rowObject.addProperty(
-            columnName, normalized != null ? normalized.toPlainString() : gson.toJson(value));
-      } else {
-        rowObject.addProperty(columnName, gson.toJson(value));
-      }
-    }
-    return rowObject;
+  private static long flushProtoRows(
+      BigQueryJdbcBulkInsertWriter bulkInsertWriter, ProtoRows.Builder rowsBuilder, long offset)
+      throws BigQueryJdbcException {
+    ProtoRows rows = rowsBuilder.build();
+    bulkInsertWriter.append(rows, offset);
+    LOG.finer("Append called ");
+    return offset + rows.getSerializedRowsCount();
   }
 
   QueryJobConfiguration getStandardBatchJobConfiguration(
@@ -1172,7 +1175,7 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
               + " target schema is unavailable");
       return false;
     }
-    if (!isPhase1BatchCompatible(this.insertSchema.getFields(), batch)) {
+    if (!WriteApiProtoEncoder.isBatchCompatible(this.insertSchema.getFields(), batch)) {
       logWriteApiFallbackOnce("batch contains bindings routed to standard SQL DML");
       return false;
     }
@@ -1206,127 +1209,11 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
     return null;
   }
 
-  // Conservative allowlist of bindings JsonStreamWriter encodes compatibly with SQL DML.
-  static boolean isPhase1BatchCompatible(
-      FieldList insertFields, Iterable<ArrayList<BigQueryJdbcParameter>> batch) {
-    if (insertFields == null || insertFields.isEmpty()) {
-      return false;
-    }
-    for (ArrayList<BigQueryJdbcParameter> row : batch) {
-      if (row.size() != insertFields.size()) {
-        return false;
-      }
-      for (int i = 0; i < row.size(); i++) {
-        BigQueryJdbcParameter param = row.get(i);
-        Field field = insertFields.get(i);
-        if (param == null
-            || !param.isBound()
-            || field.getMode() == Field.Mode.REPEATED
-            || field.getType() == null) {
-          return false;
-        }
-        StandardSQLTypeName colType = field.getType().getStandardType();
-        StandardSQLTypeName paramType = param.getSqlType();
-        Object value = param.getValue();
-        if (colType == null || paramType == null) {
-          return false;
-        }
-        if (value == null) {
-          if (field.getMode() == Field.Mode.REQUIRED
-              || !isPhase1NullAssignable(colType, paramType)) {
-            return false;
-          }
-        } else if (!isPhase1ValueCompatible(colType, paramType, value)) {
-          return false;
-        }
-      }
-    }
-    return true;
-  }
-
-  private static boolean isPhase1NullAssignable(
-      StandardSQLTypeName colType, StandardSQLTypeName paramType) {
-    switch (colType) {
-      case BOOL:
-      case STRING:
-      case BYTES:
-      case INT64:
-      case DATE:
-      case TIME:
-      case TIMESTAMP:
-        return paramType == colType;
-      case FLOAT64:
-        return paramType == StandardSQLTypeName.FLOAT64
-            || paramType == StandardSQLTypeName.INT64
-            || paramType == StandardSQLTypeName.NUMERIC;
-      case NUMERIC:
-        return paramType == StandardSQLTypeName.NUMERIC || paramType == StandardSQLTypeName.INT64;
-      case BIGNUMERIC:
-        return paramType == StandardSQLTypeName.BIGNUMERIC
-            || paramType == StandardSQLTypeName.NUMERIC
-            || paramType == StandardSQLTypeName.INT64;
-      case DATETIME:
-      case JSON:
-      case GEOGRAPHY:
-      case INTERVAL:
-        return paramType == colType || paramType == StandardSQLTypeName.STRING;
-      default:
-        return false;
-    }
-  }
-
-  private static boolean isPhase1ValueCompatible(
-      StandardSQLTypeName colType, StandardSQLTypeName paramType, Object value) {
-    switch (colType) {
-      case BOOL:
-        return paramType == StandardSQLTypeName.BOOL && value instanceof Boolean;
-      case STRING:
-      case JSON:
-      case GEOGRAPHY:
-      case INTERVAL:
-        return paramType == StandardSQLTypeName.STRING && value instanceof String;
-      case INT64:
-        return paramType == StandardSQLTypeName.INT64 && isWholeInt64(value);
-      case FLOAT64:
-        if (paramType == StandardSQLTypeName.FLOAT64) {
-          return (value instanceof Double || value instanceof Float)
-              && Double.isFinite(((Number) value).doubleValue());
-        }
-        return (paramType == StandardSQLTypeName.INT64 && isWholeInt64(value))
-            || (paramType == StandardSQLTypeName.NUMERIC
-                && value instanceof BigDecimal
-                && normalizeNumericSource((BigDecimal) value) != null);
-      case NUMERIC:
-      case BIGNUMERIC:
-        return (paramType == StandardSQLTypeName.INT64 && isWholeInt64(value))
-            || (paramType == StandardSQLTypeName.NUMERIC
-                && value instanceof BigDecimal
-                && normalizeNumericSource((BigDecimal) value) != null);
-      default:
-        return false;
-    }
-  }
-
   static boolean isWholeInt64(Object value) {
     return value instanceof Long
         || value instanceof Integer
         || value instanceof Short
         || value instanceof Byte;
-  }
-
-  static BigDecimal normalizeNumericSource(BigDecimal value) {
-    if (value.signum() == 0) {
-      return BigDecimal.ZERO;
-    }
-    if (value.unscaledValue().bitLength() > MAX_DECIMAL_UNSCALED_BITS) {
-      return null;
-    }
-    long intDigits = (long) value.precision() - (long) value.scale();
-    if (intDigits > 29L || intDigits <= -9L) {
-      return null;
-    }
-    BigDecimal normalized = value.stripTrailingZeros();
-    return normalized.scale() <= 9 ? normalized : null;
   }
 
   @Override

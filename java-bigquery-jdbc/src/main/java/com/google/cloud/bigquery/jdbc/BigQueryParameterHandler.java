@@ -72,9 +72,9 @@ class BigQueryParameterHandler {
   private static final DateTimeFormatter TIMESTAMP_NANOS_UTC =
       DateTimeFormatter.ofPattern("uuuu-MM-dd HH:mm:ss.SSSSSSSSSXXX", Locale.ROOT);
   // DATETIME is a zone-less wall clock; the validator requires six fraction digits and no offset.
-  private static final DateTimeFormatter DATETIME_MICROS =
+  static final DateTimeFormatter DATETIME_MICROS =
       DateTimeFormatter.ofPattern("uuuu-MM-dd HH:mm:ss.SSSSSS", Locale.ROOT);
-  private static final DateTimeFormatter DATE_DIGITS =
+  static final DateTimeFormatter DATE_DIGITS =
       DateTimeFormatter.ofPattern("uuuu-MM-dd", Locale.ROOT);
   private static final DateTimeFormatter TIME_MICROS =
       DateTimeFormatter.ofPattern("HH:mm:ss.SSSSSS", Locale.ROOT);
@@ -284,7 +284,7 @@ class BigQueryParameterHandler {
   }
 
   /** Renders an absolute instant as UTC wall-clock digits with a trailing 'Z'. */
-  private static String formatInstantUtc(Instant instant, boolean enableTimestampPicos) {
+  static String formatInstantUtc(Instant instant, boolean enableTimestampPicos) {
     // Fixed-width 'S' truncates (does not round), matching the legacy nanos/1000*1000 behaviour.
     return (enableTimestampPicos ? TIMESTAMP_NANOS_UTC : TIMESTAMP_MICROS_UTC)
         .format(instant.atOffset(ZoneOffset.UTC));

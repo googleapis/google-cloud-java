@@ -26,9 +26,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.RETURNS_SELF;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -39,24 +42,28 @@ import com.google.api.core.ApiFutures;
 import com.google.api.core.SettableApiFuture;
 import com.google.api.gax.core.NoCredentialsProvider;
 import com.google.api.gax.grpc.GrpcStatusCode;
+import com.google.api.gax.retrying.RetrySettings;
 import com.google.api.gax.rpc.ApiException;
 import com.google.api.gax.rpc.ApiExceptionFactory;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
+import com.google.cloud.bigquery.jdbc.BigQueryJdbcBulkInsertWriter.StreamValidation;
 import com.google.cloud.bigquery.jdbc.BigQueryJdbcBulkInsertWriter.StreamValidationResult;
 import com.google.cloud.bigquery.storage.v1.AppendRowsResponse;
 import com.google.cloud.bigquery.storage.v1.BigQueryWriteClient;
 import com.google.cloud.bigquery.storage.v1.BigQueryWriteSettings;
 import com.google.cloud.bigquery.storage.v1.CreateWriteStreamRequest;
 import com.google.cloud.bigquery.storage.v1.FinalizeWriteStreamResponse;
-import com.google.cloud.bigquery.storage.v1.JsonStreamWriter;
+import com.google.cloud.bigquery.storage.v1.ProtoRows;
+import com.google.cloud.bigquery.storage.v1.StreamWriter;
+import com.google.cloud.bigquery.storage.v1.TableFieldSchema;
 import com.google.cloud.bigquery.storage.v1.TableName;
 import com.google.cloud.bigquery.storage.v1.TableSchema;
 import com.google.cloud.bigquery.storage.v1.WriteStream;
-import com.google.gson.JsonArray;
 import com.google.rpc.Status;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -70,11 +77,15 @@ import java.util.logging.Level;
 import java.util.logging.LogRecord;
 import java.util.logging.Logger;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.parallel.ResourceLock;
+import org.junit.jupiter.api.parallel.Resources;
+import org.mockito.MockedStatic;
 
 public class BigQueryJdbcBulkInsertWriterTest {
 
   @Test
-  public void testInitializePassesClientToJsonStreamWriter() throws Exception {
+  @ResourceLock(Resources.LOCALE)
+  public void testInitializePassesClientAndRetrySettingsToStreamWriter() throws Exception {
     BigQueryWriteClient mockClient = mock(BigQueryWriteClient.class);
     BigQueryWriteSettings mockSettings =
         BigQueryWriteSettings.newBuilder()
@@ -86,25 +97,76 @@ public class BigQueryJdbcBulkInsertWriterTest {
         WriteStream.newBuilder()
             .setName(
                 "projects/test-project/datasets/test_dataset/tables/test_table/streams/_default")
-            .setTableSchema(TableSchema.newBuilder().build())
+            .setTableSchema(
+                TableSchema.newBuilder()
+                    .addFields(
+                        TableFieldSchema.newBuilder()
+                            .setName("ID")
+                            .setType(TableFieldSchema.Type.INT64)
+                            .setMode(TableFieldSchema.Mode.NULLABLE)
+                            .build())
+                    .build())
             .build();
     when(mockClient.createWriteStream(any(CreateWriteStreamRequest.class))).thenReturn(stream);
 
     TableName tableName = TableName.of("test-project", "test_dataset", "test_table");
-    BigQueryJdbcBulkInsertWriter writer = new BigQueryJdbcBulkInsertWriter();
+    Locale prev = Locale.getDefault();
     try {
-      assertEquals(
-          StreamValidationResult.COMPATIBLE,
-          writer.initialize(
-              tableName, mockClient, null, schema -> StreamValidationResult.COMPATIBLE));
-      assertNotNull(writer.getStreamName());
-      verify(mockClient).getSettings();
-      assertFalse(writer.jsonStreamWriter.isUserClosed());
+      Locale.setDefault(Locale.forLanguageTag("tr-TR"));
+      WriteApiProtoEncoder.PreparedSchema prepared =
+          WriteApiProtoEncoderTest.singleIntPreparedSchema("ID");
+      RetrySettings retrySettings = RetrySettings.newBuilder().setMaxAttempts(2).build();
+      BigQueryJdbcBulkInsertWriter writer = new BigQueryJdbcBulkInsertWriter();
+      try {
+        assertEquals(
+            StreamValidationResult.COMPATIBLE,
+            writer.initialize(
+                tableName,
+                mockClient,
+                retrySettings,
+                schema -> StreamValidation.compatible(prepared)));
+        assertNotNull(writer.getStreamName());
+        assertSame(prepared, writer.getPreparedSchema());
+        verify(mockClient).getSettings();
+        assertFalse(writer.streamWriter.isUserClosed());
 
-      writer.closeQuietly(null);
-      assertTrue(writer.jsonStreamWriter.isUserClosed());
+        writer.closeQuietly(null);
+        assertTrue(writer.streamWriter.isUserClosed());
+      } finally {
+        writer.closeQuietly(null);
+      }
+
+      BigQueryJdbcBulkInsertWriter defaultWriter = new BigQueryJdbcBulkInsertWriter();
+      try {
+        assertEquals(
+            StreamValidationResult.COMPATIBLE,
+            defaultWriter.initialize(
+                tableName, mockClient, null, schema -> StreamValidation.compatible(prepared)));
+      } finally {
+        defaultWriter.closeQuietly(null);
+      }
+      StreamWriter.Builder mockBuilder = mock(StreamWriter.Builder.class, RETURNS_SELF);
+      when(mockBuilder.build())
+          .thenReturn(mock(StreamWriter.class, withSettings().withoutAnnotations()));
+      try (MockedStatic<StreamWriter> swStatic = mockStatic(StreamWriter.class)) {
+        swStatic
+            .when(() -> StreamWriter.newBuilder(anyString(), eq(mockClient)))
+            .thenReturn(mockBuilder);
+        new BigQueryJdbcBulkInsertWriter()
+            .initialize(
+                tableName,
+                mockClient,
+                retrySettings,
+                schema -> StreamValidation.compatible(prepared));
+        verify(mockBuilder).setRetrySettings(retrySettings);
+
+        new BigQueryJdbcBulkInsertWriter()
+            .initialize(
+                tableName, mockClient, null, schema -> StreamValidation.compatible(prepared));
+        verify(mockBuilder, times(1)).setRetrySettings(any());
+      }
     } finally {
-      writer.closeQuietly(null);
+      Locale.setDefault(prev);
     }
     verify(mockClient, never()).close();
   }
@@ -128,11 +190,11 @@ public class BigQueryJdbcBulkInsertWriterTest {
               null,
               schema -> {
                 seenSchema.set(schema);
-                return StreamValidationResult.STRUCTURAL_MISMATCH;
+                return StreamValidation.structuralMismatch();
               });
       assertEquals(StreamValidationResult.STRUCTURAL_MISMATCH, result);
       assertNull(seenSchema.get());
-      assertNull(writer.jsonStreamWriter);
+      assertNull(writer.streamWriter);
     } finally {
       writer.closeQuietly(null);
     }
@@ -141,8 +203,7 @@ public class BigQueryJdbcBulkInsertWriterTest {
 
   @Test
   public void testCloseQuietly_idempotentSuppressesDistinctSecondaryAndPropagatesError() {
-    JsonStreamWriter mockStreamWriter =
-        mock(JsonStreamWriter.class, withSettings().withoutAnnotations());
+    StreamWriter mockStreamWriter = mock(StreamWriter.class, withSettings().withoutAnnotations());
     when(mockStreamWriter.isUserClosed()).thenReturn(false);
     RuntimeException closeBoom = new RuntimeException("close boom");
     doThrow(closeBoom).when(mockStreamWriter).close();
@@ -151,7 +212,7 @@ public class BigQueryJdbcBulkInsertWriterTest {
     beforeInit.closeQuietly(null);
 
     BigQueryJdbcBulkInsertWriter writer = new BigQueryJdbcBulkInsertWriter();
-    writer.jsonStreamWriter = mockStreamWriter;
+    writer.streamWriter = mockStreamWriter;
     IOException primary = new IOException("primary");
     writer.closeQuietly(primary);
     writer.closeQuietly(primary);
@@ -159,34 +220,38 @@ public class BigQueryJdbcBulkInsertWriterTest {
     assertEquals(1, primary.getSuppressed().length);
     assertSame(closeBoom, primary.getSuppressed()[0]);
 
-    JsonStreamWriter errorWriter =
-        mock(JsonStreamWriter.class, withSettings().withoutAnnotations());
+    StreamWriter errorWriter = mock(StreamWriter.class, withSettings().withoutAnnotations());
     Error fatal = new AssertionError("fatal close");
     doThrow(fatal).when(errorWriter).close();
     BigQueryJdbcBulkInsertWriter errorHolder = new BigQueryJdbcBulkInsertWriter();
-    errorHolder.jsonStreamWriter = errorWriter;
+    errorHolder.streamWriter = errorWriter;
     assertSame(fatal, assertThrows(AssertionError.class, () -> errorHolder.closeQuietly(null)));
   }
 
   private static BigQueryJdbcBulkInsertWriter initializedWriter(
-      String streamName, JsonStreamWriter delegate, BigQueryWriteClient client) throws Exception {
+      String streamName, StreamWriter delegate, BigQueryWriteClient client) throws Exception {
     WriteStream stream =
         WriteStream.newBuilder()
             .setName(streamName)
             .setTableSchema(TableSchema.getDefaultInstance())
             .build();
     when(client.createWriteStream(any(CreateWriteStreamRequest.class))).thenReturn(stream);
+    WriteApiProtoEncoder.PreparedSchema prepared =
+        WriteApiProtoEncoderTest.singleIntPreparedSchema("ID");
     BigQueryJdbcBulkInsertWriter writer =
         new BigQueryJdbcBulkInsertWriter() {
           @Override
-          JsonStreamWriter buildJsonStreamWriter(JsonStreamWriter.Builder builder) {
+          StreamWriter buildStreamWriter(StreamWriter.Builder builder) {
             return delegate;
           }
         };
     assertEquals(
         StreamValidationResult.COMPATIBLE,
         writer.initialize(
-            TableName.of("p", "ds", "t"), client, null, s -> StreamValidationResult.COMPATIBLE));
+            TableName.of("p", "ds", "t"),
+            client,
+            null,
+            s -> StreamValidation.compatible(prepared)));
     return writer;
   }
 
@@ -195,26 +260,27 @@ public class BigQueryJdbcBulkInsertWriterTest {
     String streamName = "projects/p/datasets/ds/tables/t/streams/s1";
     BigQueryWriteClient client =
         mock(BigQueryWriteClient.class, withSettings().withoutAnnotations());
-    JsonStreamWriter delegate = mock(JsonStreamWriter.class, withSettings().withoutAnnotations());
-    when(delegate.append(any(JsonArray.class), anyLong())).thenThrow(new IOException("sync fail"));
+    StreamWriter delegate = mock(StreamWriter.class, withSettings().withoutAnnotations());
+    when(delegate.append(any(ProtoRows.class), anyLong()))
+        .thenThrow(new IllegalStateException("sync fail"));
     when(client.finalizeWriteStream(streamName))
         .thenReturn(FinalizeWriteStreamResponse.newBuilder().setRowCount(0L).build());
 
     BigQueryJdbcBulkInsertWriter writer = initializedWriter(streamName, delegate, client);
-    assertThrows(IOException.class, () -> writer.append(new JsonArray(), 0L));
+    assertThrows(
+        IllegalStateException.class, () -> writer.append(ProtoRows.getDefaultInstance(), 0L));
     // Synchronous throw must have deregistered its Phaser party so cleanup completes immediately.
     assertEquals(0L, writer.cleanup(client));
 
     // Wait-free cancel unblocks cleanup awaiting an in-flight append without calling close().
     BigQueryWriteClient cancelClient =
         mock(BigQueryWriteClient.class, withSettings().withoutAnnotations());
-    JsonStreamWriter cancelDelegate =
-        mock(JsonStreamWriter.class, withSettings().withoutAnnotations());
+    StreamWriter cancelDelegate = mock(StreamWriter.class, withSettings().withoutAnnotations());
     SettableApiFuture<AppendRowsResponse> pending = SettableApiFuture.create();
-    when(cancelDelegate.append(any(JsonArray.class), anyLong())).thenReturn(pending);
+    when(cancelDelegate.append(any(ProtoRows.class), anyLong())).thenReturn(pending);
     BigQueryJdbcBulkInsertWriter cancelWriter =
         initializedWriter(streamName, cancelDelegate, cancelClient);
-    cancelWriter.append(new JsonArray(), 0L);
+    cancelWriter.append(ProtoRows.getDefaultInstance(), 0L);
 
     ExecutorService executor = Executors.newSingleThreadExecutor();
     try {
@@ -236,7 +302,9 @@ public class BigQueryJdbcBulkInsertWriterTest {
       Throwable thrown = outcome.get(5, TimeUnit.SECONDS);
       assertTrue(thrown instanceof BigQueryJdbcException);
       assertTrue(thrown.getMessage().contains("Query was cancelled."));
-      assertThrows(BigQueryJdbcException.class, () -> cancelWriter.append(new JsonArray(), 1L));
+      assertThrows(
+          BigQueryJdbcException.class,
+          () -> cancelWriter.append(ProtoRows.getDefaultInstance(), 1L));
       verify(cancelClient, never()).finalizeWriteStream(anyString());
       cancelWriter.closeQuietly(thrown);
       verify(cancelDelegate, times(1)).close();
@@ -276,7 +344,7 @@ public class BigQueryJdbcBulkInsertWriterTest {
     try {
       BigQueryWriteClient client =
           mock(BigQueryWriteClient.class, withSettings().withoutAnnotations());
-      JsonStreamWriter delegate = mock(JsonStreamWriter.class, withSettings().withoutAnnotations());
+      StreamWriter delegate = mock(StreamWriter.class, withSettings().withoutAnnotations());
       SettableApiFuture<AppendRowsResponse> failedFuture = SettableApiFuture.create();
       ApiException apiEx =
           ApiExceptionFactory.createException(
@@ -287,14 +355,15 @@ public class BigQueryJdbcBulkInsertWriterTest {
               GrpcStatusCode.of(io.grpc.Status.Code.INVALID_ARGUMENT),
               false);
       failedFuture.setException(apiEx);
-      when(delegate.append(any(JsonArray.class), anyLong())).thenReturn(failedFuture);
+      when(delegate.append(any(ProtoRows.class), anyLong())).thenReturn(failedFuture);
 
       BigQueryJdbcBulkInsertWriter writer = initializedWriter(streamName, delegate, client);
-      writer.append(new JsonArray(), 0L);
+      writer.append(ProtoRows.getDefaultInstance(), 0L);
       writer.cancel();
       // First recorded append error wins over subsequent cancel() in both append() and cleanup().
       RuntimeException appendErr =
-          assertThrows(RuntimeException.class, () -> writer.append(new JsonArray(), 1L));
+          assertThrows(
+              RuntimeException.class, () -> writer.append(ProtoRows.getDefaultInstance(), 1L));
       assertSame(apiEx, appendErr.getCause());
       RuntimeException cleanupErr =
           assertThrows(RuntimeException.class, () -> writer.cleanup(client));
@@ -307,8 +376,7 @@ public class BigQueryJdbcBulkInsertWriterTest {
 
       // onSuccess with AppendRowsResponse.hasError() records error without logging raw message.
       messages.clear();
-      JsonStreamWriter respDelegate =
-          mock(JsonStreamWriter.class, withSettings().withoutAnnotations());
+      StreamWriter respDelegate = mock(StreamWriter.class, withSettings().withoutAnnotations());
       SettableApiFuture<AppendRowsResponse> respErrFuture = SettableApiFuture.create();
       respErrFuture.set(
           AppendRowsResponse.newBuilder()
@@ -318,26 +386,26 @@ public class BigQueryJdbcBulkInsertWriterTest {
                       .setMessage("SECRET_RESP_456")
                       .build())
               .build());
-      when(respDelegate.append(any(JsonArray.class), anyLong())).thenReturn(respErrFuture);
+      when(respDelegate.append(any(ProtoRows.class), anyLong())).thenReturn(respErrFuture);
       BigQueryJdbcBulkInsertWriter respWriter = initializedWriter(streamName, respDelegate, client);
-      respWriter.append(new JsonArray(), 0L);
+      respWriter.append(ProtoRows.getDefaultInstance(), 0L);
       assertThrows(RuntimeException.class, () -> respWriter.cleanup(client));
       assertTrue(messages.stream().noneMatch(m -> m.contains("SECRET_RESP_456")));
 
       // A throwing log handler must not prevent recording the append failure before deregistering.
-      JsonStreamWriter handlerFailDelegate =
-          mock(JsonStreamWriter.class, withSettings().withoutAnnotations());
+      StreamWriter handlerFailDelegate =
+          mock(StreamWriter.class, withSettings().withoutAnnotations());
       SettableApiFuture<AppendRowsResponse> handlerFailFuture = SettableApiFuture.create();
       IllegalStateException root = new IllegalStateException("append boom");
       handlerFailFuture.setException(root);
-      when(handlerFailDelegate.append(any(JsonArray.class), anyLong()))
+      when(handlerFailDelegate.append(any(ProtoRows.class), anyLong()))
           .thenReturn(handlerFailFuture);
       BigQueryJdbcBulkInsertWriter handlerFailWriter =
           initializedWriter(streamName, handlerFailDelegate, client);
       throwOnPublish.set(true);
       try {
         try {
-          handlerFailWriter.append(new JsonArray(), 0L);
+          handlerFailWriter.append(ProtoRows.getDefaultInstance(), 0L);
         } catch (RuntimeException expectedFromHandler) {
           // directExecutor may propagate or swallow the handler's exception.
         }
@@ -349,8 +417,8 @@ public class BigQueryJdbcBulkInsertWriterTest {
       assertSame(root, recorded.getCause());
 
       // Healthy cleanup propagates closeWriter() failure and re-checks canceled before finalize.
-      JsonStreamWriter closeFailDelegate =
-          mock(JsonStreamWriter.class, withSettings().withoutAnnotations());
+      StreamWriter closeFailDelegate =
+          mock(StreamWriter.class, withSettings().withoutAnnotations());
       RuntimeException closeFail = new RuntimeException("healthy close fail");
       doThrow(closeFail).when(closeFailDelegate).close();
       BigQueryJdbcBulkInsertWriter closeFailWriter =
@@ -360,8 +428,8 @@ public class BigQueryJdbcBulkInsertWriterTest {
       closeFailWriter.closeQuietly(closeFail);
       verify(closeFailDelegate, times(1)).close();
 
-      JsonStreamWriter lateCancelDelegate =
-          mock(JsonStreamWriter.class, withSettings().withoutAnnotations());
+      StreamWriter lateCancelDelegate =
+          mock(StreamWriter.class, withSettings().withoutAnnotations());
       BigQueryJdbcBulkInsertWriter lateCancelWriter =
           initializedWriter(streamName, lateCancelDelegate, client);
       doAnswer(
@@ -385,17 +453,17 @@ public class BigQueryJdbcBulkInsertWriterTest {
     String streamName = "projects/p/datasets/ds/tables/t/streams/s-imm";
     BigQueryWriteClient client =
         mock(BigQueryWriteClient.class, withSettings().withoutAnnotations());
-    JsonStreamWriter delegate = mock(JsonStreamWriter.class, withSettings().withoutAnnotations());
+    StreamWriter delegate = mock(StreamWriter.class, withSettings().withoutAnnotations());
     SettableApiFuture<AppendRowsResponse> pending = SettableApiFuture.create();
-    when(delegate.append(any(JsonArray.class), anyLong()))
+    when(delegate.append(any(ProtoRows.class), anyLong()))
         .thenReturn(ApiFutures.immediateFuture(AppendRowsResponse.getDefaultInstance()))
         .thenReturn(pending);
     when(client.finalizeWriteStream(streamName))
         .thenReturn(FinalizeWriteStreamResponse.newBuilder().setRowCount(2L).build());
 
     BigQueryJdbcBulkInsertWriter writer = initializedWriter(streamName, delegate, client);
-    writer.append(new JsonArray(), 0L);
-    writer.append(new JsonArray(), 1L);
+    writer.append(ProtoRows.getDefaultInstance(), 0L);
+    writer.append(ProtoRows.getDefaultInstance(), 1L);
 
     ExecutorService executor = Executors.newSingleThreadExecutor();
     try {
