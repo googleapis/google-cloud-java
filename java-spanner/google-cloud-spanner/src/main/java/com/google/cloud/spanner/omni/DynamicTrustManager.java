@@ -17,6 +17,8 @@
 package com.google.cloud.spanner.omni;
 
 import com.google.api.core.InternalApi;
+import com.google.common.annotations.VisibleForTesting;
+import com.google.common.base.Preconditions;
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.net.Socket;
@@ -29,6 +31,7 @@ import java.security.cert.CertificateFactory;
 import java.security.cert.X509Certificate;
 import java.util.Collection;
 import java.util.concurrent.locks.ReentrantLock;
+import java.util.function.LongSupplier;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.annotation.Nullable;
@@ -49,6 +52,7 @@ public class DynamicTrustManager extends X509ExtendedTrustManager {
 
   private final File caCertFile;
   private final long checkIntervalNs;
+  private final LongSupplier nanoTimeSupplier;
   private final ReentrantLock lock = new ReentrantLock();
   private volatile long lastCheckedNs;
 
@@ -90,28 +94,37 @@ public class DynamicTrustManager extends X509ExtendedTrustManager {
     this(caCertFile, DEFAULT_CHECK_INTERVAL_MS);
   }
 
+  @VisibleForTesting
   DynamicTrustManager(@Nullable File caCertFile, long checkIntervalMs) {
+    this(caCertFile, checkIntervalMs, System::nanoTime);
+  }
+
+  @VisibleForTesting
+  DynamicTrustManager(
+      @Nullable File caCertFile, long checkIntervalMs, LongSupplier nanoTimeSupplier) {
     this.caCertFile = caCertFile;
     this.checkIntervalNs = checkIntervalMs * 1_000_000L;
+    this.nanoTimeSupplier =
+        Preconditions.checkNotNull(nanoTimeSupplier, "nanoTimeSupplier cannot be null");
     try {
       reloadMaterial();
     } catch (Exception e) {
       throw new RuntimeException("Failed to initialize CA certificate", e);
     }
-    this.lastCheckedNs = System.nanoTime();
+    this.lastCheckedNs = this.nanoTimeSupplier.getAsLong();
   }
 
-  void checkAndReload() {
+  private void checkAndReload() {
     if (this.caCertFile == null) {
       return;
     }
-    long now = System.nanoTime();
+    long now = nanoTimeSupplier.getAsLong();
     if (checkIntervalNs > 0 && now - lastCheckedNs < checkIntervalNs) {
       return;
     }
     lock.lock();
     try {
-      long nowInLock = System.nanoTime();
+      long nowInLock = nanoTimeSupplier.getAsLong();
       if (checkIntervalNs > 0 && nowInLock - lastCheckedNs < checkIntervalNs) {
         return;
       }
@@ -130,7 +143,7 @@ public class DynamicTrustManager extends X509ExtendedTrustManager {
             "Failed to reload rotated CA certificate from disk, retaining previous material",
             e);
       } finally {
-        lastCheckedNs = System.nanoTime();
+        lastCheckedNs = nanoTimeSupplier.getAsLong();
       }
     } finally {
       lock.unlock();

@@ -201,7 +201,7 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> Patch</td>
- *      <td><p> Patches the specified image with the data included in the request. Only the following fields can be modified: family, description, deprecation status.</td>
+ *      <td><p> Patches the specified image with the data included in the request. Only the following fields can be modified: family, description, and architecture.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -1300,7 +1300,7 @@ public class ImagesClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Patches the specified image with the data included in the request. Only the following fields
-   * can be modified: family, description, deprecation status.
+   * can be modified: family, description, and architecture.
    *
    * <p>Starts this long-running operation asynchronously and returns an <a
    * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
@@ -1346,7 +1346,7 @@ public class ImagesClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Patches the specified image with the data included in the request. Only the following fields
-   * can be modified: family, description, deprecation status.
+   * can be modified: family, description, and architecture.
    *
    * <p>Starts this long-running operation asynchronously and returns an <a
    * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
@@ -1396,7 +1396,7 @@ public class ImagesClient implements BackgroundResource {
    * ImagesSettings}, and keep this client open until the operation completes.
    *
    * <p>Patches the specified image with the data included in the request. Only the following fields
-   * can be modified: family, description, deprecation status.
+   * can be modified: family, description, and architecture.
    *
    * <p>Sample code:
    *
@@ -1436,7 +1436,7 @@ public class ImagesClient implements BackgroundResource {
    * ImagesSettings}.
    *
    * <p>Patches the specified image with the data included in the request. Only the following fields
-   * can be modified: family, description, deprecation status.
+   * can be modified: family, description, and architecture.
    *
    * <p>Sample code:
    *

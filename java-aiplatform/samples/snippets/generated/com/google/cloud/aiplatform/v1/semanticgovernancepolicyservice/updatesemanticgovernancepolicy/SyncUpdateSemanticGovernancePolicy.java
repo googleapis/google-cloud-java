@@ -40,6 +40,7 @@ public class SyncUpdateSemanticGovernancePolicy {
           UpdateSemanticGovernancePolicyRequest.newBuilder()
               .setSemanticGovernancePolicy(SemanticGovernancePolicy.newBuilder().build())
               .setUpdateMask(FieldMask.newBuilder().build())
+              .setIgnoreConflicts(true)
               .build();
       SemanticGovernancePolicy response =
           semanticGovernancePolicyServiceClient.updateSemanticGovernancePolicyAsync(request).get();

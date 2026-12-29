@@ -34,7 +34,6 @@ import com.google.api.gax.rpc.ApiCallContext;
 import com.google.cloud.ByteArray;
 import com.google.cloud.Date;
 import com.google.cloud.Timestamp;
-import com.google.cloud.spanner.ErrorHandler.DefaultErrorHandler;
 import com.google.cloud.spanner.SingerProto.Genre;
 import com.google.cloud.spanner.SingerProto.SingerInfo;
 import com.google.cloud.spanner.XGoogSpannerRequestId.NoopRequestIdCreator;
@@ -45,6 +44,8 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.util.concurrent.Uninterruptibles;
 import com.google.protobuf.ByteString;
+import com.google.protobuf.ListValue;
+import com.google.protobuf.NullValue;
 import com.google.spanner.v1.ExecuteSqlRequest.QueryMode;
 import com.google.spanner.v1.MultiplexedSessionPrecommitToken;
 import com.google.spanner.v1.PartialResultSet;
@@ -110,10 +111,16 @@ public class GrpcResultSetTest {
 
   @Before
   public void setUp() {
-    stream =
+    stream = createStream(10);
+    consumer = stream.consumer();
+    resultSet = new GrpcResultSet(stream, new NoOpListener());
+  }
+
+  private GrpcStreamIterator createStream(int prefetchChunks) {
+    GrpcStreamIterator streamIterator =
         new GrpcStreamIterator(
-            /* lastStatement= */ false, 10, /* cancelQueryWhenClientIsClosed= */ false);
-    stream.setCall(
+            /* lastStatement= */ false, prefetchChunks, /* cancelQueryWhenClientIsClosed= */ false);
+    streamIterator.setCall(
         new SpannerRpc.StreamingCall() {
           @Override
           public ApiCallContext getCallContext() {
@@ -126,8 +133,7 @@ public class GrpcResultSetTest {
           @Override
           public void request(int numMessages) {}
         });
-    consumer = stream.consumer();
-    resultSet = new GrpcResultSet(stream, new NoOpListener());
+    return streamIterator;
   }
 
   public GrpcResultSet resultSetWithMode(QueryMode queryMode) {
@@ -413,6 +419,182 @@ public class GrpcResultSetTest {
         elementType,
         input -> Value.structArray(elementType, input).toProto(),
         input -> input.getStructList(0));
+  }
+
+  private static com.google.protobuf.Value protoList(com.google.protobuf.Value... elements) {
+    ListValue.Builder listBuilder = ListValue.newBuilder();
+    for (com.google.protobuf.Value element : elements) {
+      listBuilder.addValues(element);
+    }
+    return com.google.protobuf.Value.newBuilder().setListValue(listBuilder).build();
+  }
+
+  private static com.google.protobuf.Value protoString(String value) {
+    return Value.string(value).toProto();
+  }
+
+  private static com.google.protobuf.Value protoInt64(long value) {
+    return Value.int64(value).toProto();
+  }
+
+  private static com.google.protobuf.Value protoNull() {
+    return com.google.protobuf.Value.newBuilder().setNullValue(NullValue.NULL_VALUE).build();
+  }
+
+  private static void addChunk(
+      SpannerRpc.ResultStreamConsumer target,
+      @Nullable Type fieldType,
+      boolean chunkedValue,
+      com.google.protobuf.Value... values) {
+    PartialResultSet.Builder builder = PartialResultSet.newBuilder().setChunkedValue(chunkedValue);
+    if (fieldType != null) {
+      builder.setMetadata(makeMetadata(Type.struct(Type.StructField.of("f", fieldType))));
+    }
+    for (com.google.protobuf.Value value : values) {
+      builder.addValues(value);
+    }
+    target.onPartialResultSet(builder.build());
+  }
+
+  private static void addChunk(
+      SpannerRpc.ResultStreamConsumer target,
+      boolean chunkedValue,
+      com.google.protobuf.Value... values) {
+    addChunk(target, /* fieldType= */ null, chunkedValue, values);
+  }
+
+  @Test
+  public void multiResponseChunkingStringsAcrossManyChunksAndTwoChunkFastPaths() {
+    int chunkCount = 1000;
+    GrpcStreamIterator localStream = createStream(chunkCount + 5);
+    SpannerRpc.ResultStreamConsumer localConsumer = localStream.consumer();
+    StringBuilder expectedFirst = new StringBuilder();
+    addChunk(localConsumer, Type.string(), true, protoString("before"), protoString("0:"));
+    expectedFirst.append("0:");
+    for (int index = 1; index < chunkCount - 1; index++) {
+      String piece = index + ":";
+      expectedFirst.append(piece);
+      addChunk(localConsumer, true, protoString(piece));
+    }
+    expectedFirst.append("end");
+    // Final piece of the 1,000-chunk string and start of a 2-chunk string in the same message,
+    // followed by 2-chunk empty-first and empty-second fast paths.
+    addChunk(localConsumer, true, protoString("end"), protoString("second_part1_"));
+    addChunk(localConsumer, true, protoString("second_part2"), protoString(""));
+    addChunk(localConsumer, true, protoString("only_second"), protoString("only_first"));
+    addChunk(localConsumer, false, protoString(""), protoString("after"));
+    localConsumer.onCompleted();
+
+    try (GrpcResultSet localResultSet = new GrpcResultSet(localStream, new NoOpListener())) {
+      List<String> actual = new ArrayList<>();
+      while (localResultSet.next()) {
+        actual.add(localResultSet.getString(0));
+      }
+      assertEquals(
+          Arrays.asList(
+              "before",
+              expectedFirst.toString(),
+              "second_part1_second_part2",
+              "only_second",
+              "only_first",
+              "after"),
+          actual);
+    }
+  }
+
+  @Test
+  public void multiResponseChunkingStringArrayWithEmptyChunksAndBoundaryEdgeCases() {
+    GrpcStreamIterator localStream = createStream(20);
+    SpannerRpc.ResultStreamConsumer localConsumer = localStream.consumer();
+    // Row 1: empty initial/intermediate lists, 3-chunk string flushed by null, empty "" boundary
+    // markers, 2-chunk concat with nextCount > 1, null boundaries, and ending on an open 3-chunk
+    // string so ChunkedListBuilder.build() flushes trailingString.
+    addChunk(localConsumer, Type.array(Type.string()), true, protoList());
+    addChunk(localConsumer, true, protoList(protoString("a"), protoString("b1_")));
+    addChunk(localConsumer, true, protoList());
+    addChunk(localConsumer, true, protoList(protoString("b2_")));
+    addChunk(localConsumer, true, protoList(protoString("b3")));
+    addChunk(localConsumer, true, protoList(protoNull(), protoString("c")));
+    addChunk(localConsumer, true, protoList(protoString(""), protoString("")));
+    addChunk(localConsumer, true, protoList(protoString("d")));
+    addChunk(localConsumer, true, protoList(protoString("_e"), protoNull()));
+    addChunk(localConsumer, true, protoList(protoNull()));
+    addChunk(localConsumer, true, protoList(protoString("f1_")));
+    addChunk(localConsumer, true, protoList(protoString("f2_")));
+    addChunk(localConsumer, false, protoList(protoString("f3")));
+    // Row 2: 2-chunk list ending on a 1-element string (exercises isFinal -> concat fast path).
+    addChunk(localConsumer, true, protoList(protoString("x"), protoString("y1_")));
+    addChunk(localConsumer, false, protoList(protoString("y2")));
+    localConsumer.onCompleted();
+
+    try (GrpcResultSet localResultSet = new GrpcResultSet(localStream, new NoOpListener())) {
+      assertTrue(localResultSet.next());
+      assertEquals(
+          Arrays.asList("a", "b1_b2_b3", null, "c", "d_e", null, null, "f1_f2_f3"),
+          localResultSet.getStringList(0));
+      assertTrue(localResultSet.next());
+      assertEquals(Arrays.asList("x", "y1_y2"), localResultSet.getStringList(0));
+      assertFalse(localResultSet.next());
+    }
+  }
+
+  @Test
+  public void multiResponseChunkingStructArrayWithMultiChunkFieldsAndBoundaryEdgeCases() {
+    Type elementType =
+        Type.struct(
+            Type.StructField.of("a", Type.string()), Type.StructField.of("b", Type.int64()));
+    GrpcStreamIterator localStream = createStream(20);
+    SpannerRpc.ResultStreamConsumer localConsumer = localStream.consumer();
+    // Row 1: 3-chunk struct flushed by null, 3-chunk struct flushed by nextCount > 1, empty
+    // leading/trailing nested lists, and ending on an open 3-chunk struct so
+    // ChunkedListBuilder.build() flushes trailingList.
+    addChunk(
+        localConsumer,
+        Type.array(elementType),
+        true,
+        protoList(
+            protoList(protoString("first"), protoInt64(1L)), protoList(protoString("multi_1_"))));
+    addChunk(localConsumer, true, protoList(protoList(protoString("multi_2_"))));
+    addChunk(localConsumer, true, protoList(protoList(protoString("multi_3"), protoInt64(2L))));
+    addChunk(localConsumer, true, protoList(protoNull(), protoList(protoString("s3_1_"))));
+    addChunk(localConsumer, true, protoList(protoList(protoString("s3_2_"))));
+    addChunk(
+        localConsumer,
+        true,
+        protoList(
+            protoList(protoString("s3_3"), protoInt64(3L)),
+            protoList(protoString("s4"), protoInt64(4L))));
+    addChunk(localConsumer, true, protoList(protoList()));
+    addChunk(localConsumer, true, protoList(protoNull(), protoList()));
+    addChunk(
+        localConsumer,
+        true,
+        protoList(protoList(protoString("s5"), protoInt64(5L)), protoList(protoString("end_1_"))));
+    addChunk(localConsumer, true, protoList(protoList(protoString("end_2_"))));
+    addChunk(localConsumer, false, protoList(protoList(protoString("end_3"), protoInt64(6L))));
+    // Row 2: 2-chunk nested struct where both outer and inner have nextCount == 1 and isFinal ==
+    // true (exercises isFinal propagation into nested trailingList -> concat fast path).
+    addChunk(localConsumer, true, protoList(protoList(protoString("r2"), protoInt64(10L))));
+    addChunk(localConsumer, false, protoList(protoList(protoString("20"))));
+    localConsumer.onCompleted();
+
+    try (GrpcResultSet localResultSet = new GrpcResultSet(localStream, new NoOpListener())) {
+      assertTrue(localResultSet.next());
+      assertEquals(
+          Arrays.asList(
+              s("first", 1L),
+              s("multi_1_multi_2_multi_3", 2L),
+              null,
+              s("s3_1_s3_2_s3_3", 3L),
+              s("s4", 4L),
+              null,
+              s("s5", 5L),
+              s("end_1_end_2_end_3", 6L)),
+          localResultSet.getStructList(0));
+      assertTrue(localResultSet.next());
+      assertEquals(Collections.singletonList(s("r2", 1020L)), localResultSet.getStructList(0));
+      assertFalse(localResultSet.next());
+    }
   }
 
   @Test
@@ -1496,7 +1678,6 @@ public class GrpcResultSetTest {
             "",
             tracer.getBlankSpan(),
             tracer,
-            DefaultErrorHandler.INSTANCE,
             RetrySettings.newBuilder().build(),
             Collections.emptySet(),
             NoopRequestIdCreator.INSTANCE) {

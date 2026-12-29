@@ -65,7 +65,14 @@ public interface WorkloadIdentityConfigOrBuilder
    *
    *
    * <pre>
+   * The type of identity used by the instance. Supported values:
    *
+   * * `IDENTITY_TYPE_UNSPECIFIED`: Default value. Equivalent to
+   * `SERVICE_ACCOUNT`.
+   * * `SERVICE_ACCOUNT`: The instance uses a service account as its default
+   * identity.
+   * * `AGENT_IDENTITY`: The instance uses an agent identity as its default
+   * identity.
    * Check the IdentityType enum for the list of possible values.
    * </pre>
    *
@@ -79,7 +86,14 @@ public interface WorkloadIdentityConfigOrBuilder
    *
    *
    * <pre>
+   * The type of identity used by the instance. Supported values:
    *
+   * * `IDENTITY_TYPE_UNSPECIFIED`: Default value. Equivalent to
+   * `SERVICE_ACCOUNT`.
+   * * `SERVICE_ACCOUNT`: The instance uses a service account as its default
+   * identity.
+   * * `AGENT_IDENTITY`: The instance uses an agent identity as its default
+   * identity.
    * Check the IdentityType enum for the list of possible values.
    * </pre>
    *
@@ -93,7 +107,14 @@ public interface WorkloadIdentityConfigOrBuilder
    *
    *
    * <pre>
+   * The type of identity used by the instance. Supported values:
    *
+   * * `IDENTITY_TYPE_UNSPECIFIED`: Default value. Equivalent to
+   * `SERVICE_ACCOUNT`.
+   * * `SERVICE_ACCOUNT`: The instance uses a service account as its default
+   * identity.
+   * * `AGENT_IDENTITY`: The instance uses an agent identity as its default
+   * identity.
    * Check the IdentityType enum for the list of possible values.
    * </pre>
    *

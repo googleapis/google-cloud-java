@@ -304,7 +304,7 @@ class BigQueryReadClientTest {
       throws ExecutionException, InterruptedException {
     RetryInfo retryInfo =
         RetryInfo.newBuilder()
-            .setRetryDelay(Duration.newBuilder().setSeconds(123).setNanos(456).build())
+            .setRetryDelay(Duration.newBuilder().setNanos(10_000_000).build())
             .build();
 
     Metadata metadata = new Metadata();

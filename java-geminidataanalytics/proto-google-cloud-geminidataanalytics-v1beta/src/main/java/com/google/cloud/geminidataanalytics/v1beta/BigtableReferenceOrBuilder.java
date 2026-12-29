@@ -30,8 +30,7 @@ public interface BigtableReferenceOrBuilder
    *
    *
    * <pre>
-   * Required. Singular proto that supports specifying which database and tables
-   * to include.
+   * Required. Reference that specifies which instance and tables to include.
    * </pre>
    *
    * <code>
@@ -46,8 +45,7 @@ public interface BigtableReferenceOrBuilder
    *
    *
    * <pre>
-   * Required. Singular proto that supports specifying which database and tables
-   * to include.
+   * Required. Reference that specifies which instance and tables to include.
    * </pre>
    *
    * <code>
@@ -62,8 +60,7 @@ public interface BigtableReferenceOrBuilder
    *
    *
    * <pre>
-   * Required. Singular proto that supports specifying which database and tables
-   * to include.
+   * Required. Reference that specifies which instance and tables to include.
    * </pre>
    *
    * <code>

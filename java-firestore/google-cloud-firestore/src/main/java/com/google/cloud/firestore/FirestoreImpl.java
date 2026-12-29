@@ -76,7 +76,7 @@ class FirestoreImpl implements Firestore, FirestoreRpcContext<FirestoreImpl> {
    */
   @Nullable private BulkWriter bulkWriterInstance;
 
-  private boolean closed;
+  private volatile boolean closed;
 
   FirestoreImpl(FirestoreOptions options) {
     this(options, options.getFirestoreRpc());
@@ -561,22 +561,26 @@ class FirestoreImpl implements Firestore, FirestoreRpcContext<FirestoreImpl> {
     return firestoreOptions;
   }
 
+  boolean isClosed() {
+    return closed;
+  }
+
   @Override
   public void close() throws Exception {
-    firestoreClient.close();
     closed = true;
+    firestoreClient.close();
   }
 
   @Override
   public void shutdown() {
-    firestoreClient.shutdown();
     closed = true;
+    firestoreClient.shutdown();
   }
 
   @Override
   public void shutdownNow() {
-    firestoreClient.shutdownNow();
     closed = true;
+    firestoreClient.shutdownNow();
   }
 
   private static class TransactionAsyncAdapter<T> implements Transaction.AsyncFunction<T> {

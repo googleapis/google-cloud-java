@@ -77,8 +77,8 @@ public final class SpannerReference extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Required. Singular proto that supports specifying which database and tables
-   * to include.
+   * Required. Reference that specifies which database, tables, and graphs to
+   * include.
    * </pre>
    *
    * <code>
@@ -96,8 +96,8 @@ public final class SpannerReference extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Required. Singular proto that supports specifying which database and tables
-   * to include.
+   * Required. Reference that specifies which database, tables, and graphs to
+   * include.
    * </pre>
    *
    * <code>
@@ -118,8 +118,8 @@ public final class SpannerReference extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Required. Singular proto that supports specifying which database and tables
-   * to include.
+   * Required. Reference that specifies which database, tables, and graphs to
+   * include.
    * </pre>
    *
    * <code>
@@ -582,8 +582,8 @@ public final class SpannerReference extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which database, tables, and graphs to
+     * include.
      * </pre>
      *
      * <code>
@@ -600,8 +600,8 @@ public final class SpannerReference extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which database, tables, and graphs to
+     * include.
      * </pre>
      *
      * <code>
@@ -626,8 +626,8 @@ public final class SpannerReference extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which database, tables, and graphs to
+     * include.
      * </pre>
      *
      * <code>
@@ -653,8 +653,8 @@ public final class SpannerReference extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which database, tables, and graphs to
+     * include.
      * </pre>
      *
      * <code>
@@ -678,8 +678,8 @@ public final class SpannerReference extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which database, tables, and graphs to
+     * include.
      * </pre>
      *
      * <code>
@@ -712,8 +712,8 @@ public final class SpannerReference extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which database, tables, and graphs to
+     * include.
      * </pre>
      *
      * <code>
@@ -735,8 +735,8 @@ public final class SpannerReference extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which database, tables, and graphs to
+     * include.
      * </pre>
      *
      * <code>
@@ -754,8 +754,8 @@ public final class SpannerReference extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which database, tables, and graphs to
+     * include.
      * </pre>
      *
      * <code>
@@ -778,8 +778,8 @@ public final class SpannerReference extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which database, tables, and graphs to
+     * include.
      * </pre>
      *
      * <code>

@@ -72,6 +72,7 @@ import com.google.common.collect.Iterables;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.google.common.io.BaseEncoding;
+import com.google.common.io.CountingInputStream;
 import com.google.common.io.CountingOutputStream;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -212,12 +213,24 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
     StorageObject blobPb = codecs.blobInfo().encode(updated);
     InputStream inputStreamParam =
         firstNonNull(content, new ByteArrayInputStream(EMPTY_BYTE_ARRAY));
+    StorageMetricsContext metricsContext =
+        StorageClientMetrics.createContext(getOptions().getStorageClientMetrics(), "WriteObject");
     // retries are not safe when the input is an InputStream, so we can't retry.
-    return run(
-        "WriteObject",
+    return retrier.run(
         Retrying.neverRetry(),
-        () -> storageRpc.create(blobPb, inputStreamParam, optionsMap),
-        (x) -> Conversions.json().blobInfo().decode(x).asBlob(this));
+        () -> {
+          if (metricsContext == null) {
+            return storageRpc.create(blobPb, inputStreamParam, optionsMap);
+          }
+          CountingInputStream countingStream = new CountingInputStream(inputStreamParam);
+          try {
+            return storageRpc.create(blobPb, countingStream, optionsMap);
+          } finally {
+            metricsContext.setRequestBytes(countingStream.getCount());
+          }
+        },
+        (x) -> Conversions.json().blobInfo().decode(x).asBlob(this),
+        metricsContext);
   }
 
   @Override
@@ -752,11 +765,19 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
     ImmutableMap<StorageRpc.Option, ?> optionsMap = resolve.getRpcOptions();
     ResultRetryAlgorithm<?> algorithm =
         retryAlgorithmManager.getForObjectsGet(storageObject, optionsMap);
-    return run(
-        "ReadObject",
+    StorageMetricsContext metricsContext =
+        StorageClientMetrics.createContext(getOptions().getStorageClientMetrics(), "ReadObject");
+    return retrier.run(
         algorithm,
-        () -> storageRpc.load(storageObject, optionsMap),
-        Decoder.identity());
+        () -> {
+          byte[] bytes = storageRpc.load(storageObject, optionsMap);
+          if (metricsContext != null) {
+            metricsContext.setResponseBytes(bytes.length);
+          }
+          return bytes;
+        },
+        Decoder.identity(),
+        metricsContext);
   }
 
   @Override
@@ -797,15 +818,23 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
     ImmutableMap<StorageRpc.Option, ?> optionsMap =
         Opts.unwrap(options).resolveFrom(blob).getRpcOptions();
     ResultRetryAlgorithm<?> algorithm = retryAlgorithmManager.getForObjectsGet(pb, optionsMap);
-    run(
-        "ReadObject",
+    StorageMetricsContext metricsContext =
+        StorageClientMetrics.createContext(getOptions().getStorageClientMetrics(), "ReadObject");
+    retrier.run(
         algorithm,
         callable(
             () -> {
-              storageRpc.read(
-                  pb, optionsMap, countingOutputStream.getCount(), countingOutputStream);
+              try {
+                storageRpc.read(
+                    pb, optionsMap, countingOutputStream.getCount(), countingOutputStream);
+              } finally {
+                if (metricsContext != null) {
+                  metricsContext.setResponseBytes(countingOutputStream.getCount());
+                }
+              }
             }),
-        Decoder.identity());
+        Decoder.identity(),
+        metricsContext);
   }
 
   @Override
@@ -1986,6 +2015,9 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
             getOptions().getStorageClientMetrics(), "WriteObject");
     Throwable error = null;
     try {
+      if (multiContext != null) {
+        multiContext.setRequestBytes(size);
+      }
       final Map<StorageRpc.Option, ?> optionsMap = opts.getRpcOptions();
       BlobInfo.Builder builder = info.toBuilder().setMd5(null).setCrc32c(null);
       BlobInfo updated = opts.blobInfoMapper().apply(builder).build();
@@ -2044,6 +2076,9 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
       Opts<ObjectTargetOpt> opts,
       ByteBuffer buf,
       @Nullable StorageMetricsContext metricsContext) {
+    if (metricsContext != null) {
+      metricsContext.setRequestBytes(buf.remaining());
+    }
     BlobInfo.Builder builder =
         opts.blobInfoMapper().apply(info.toBuilder().clearMd5().clearCrc32c());
     @Nullable Crc32cLengthKnown hash = opts.getHasher().hash(buf.duplicate());

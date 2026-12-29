@@ -53,6 +53,7 @@ import com.google.cloud.grpc.GcpManagedChannelOptions.GcpChannelPoolOptions;
 import com.google.cloud.spanner.SpannerOptions.Builder.DefaultReadWriteTransactionOptions;
 import com.google.cloud.spanner.SpannerOptions.CallContextConfigurator;
 import com.google.cloud.spanner.SpannerOptions.CallCredentialsProvider;
+import com.google.cloud.spanner.SpannerOptions.CloseableExecutorProvider;
 import com.google.cloud.spanner.SpannerOptions.FixedCloseableExecutorProvider;
 import com.google.cloud.spanner.SpannerOptions.SpannerCallContextTimeoutConfigurator;
 import com.google.cloud.spanner.admin.database.v1.stub.DatabaseAdminStubSettings;
@@ -104,6 +105,9 @@ import java.util.Map;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 import java.util.logging.Handler;
 import java.util.logging.Level;
 import java.util.logging.LogRecord;
@@ -1104,6 +1108,24 @@ public class SpannerOptionsTest {
             .setAsyncExecutorProvider(FixedCloseableExecutorProvider.create(service))
             .build();
     assertSame(service, options.getAsyncExecutorProvider().getExecutor());
+  }
+
+  @Test
+  public void testCreateAsyncExecutorProviderRemovesCancelledTasksFromQueue() {
+    try (CloseableExecutorProvider executorProvider =
+        SpannerOptions.createAsyncExecutorProvider(1, 60L, TimeUnit.SECONDS)) {
+      ScheduledExecutorService executorService = executorProvider.getExecutor();
+      assertTrue(executorService instanceof ScheduledThreadPoolExecutor);
+      ScheduledThreadPoolExecutor scheduledExecutor = (ScheduledThreadPoolExecutor) executorService;
+      assertTrue(scheduledExecutor.getRemoveOnCancelPolicy());
+
+      ScheduledFuture<?> scheduledTask =
+          scheduledExecutor.schedule(() -> {}, 60L, TimeUnit.SECONDS);
+      assertEquals(1, scheduledExecutor.getQueue().size());
+
+      assertTrue(scheduledTask.cancel(false));
+      assertTrue(scheduledExecutor.getQueue().isEmpty());
+    }
   }
 
   @Test

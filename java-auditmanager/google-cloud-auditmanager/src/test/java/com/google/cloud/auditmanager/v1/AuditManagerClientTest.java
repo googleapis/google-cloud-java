@@ -1263,6 +1263,47 @@ public class AuditManagerClientTest {
   }
 
   @Test
+  public void downloadCertificationsTest() throws Exception {
+    DownloadCertificationsResponse expectedResponse =
+        DownloadCertificationsResponse.newBuilder().setSignedUrl("signedUrl1076770995").build();
+    mockAuditManager.addResponse(expectedResponse);
+
+    String name = "name3373707";
+    String certificationFramework = "certificationFramework1283812964";
+
+    DownloadCertificationsResponse actualResponse =
+        client.downloadCertifications(name, certificationFramework);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<AbstractMessage> actualRequests = mockAuditManager.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    DownloadCertificationsRequest actualRequest =
+        ((DownloadCertificationsRequest) actualRequests.get(0));
+
+    Assert.assertEquals(name, actualRequest.getName());
+    Assert.assertEquals(certificationFramework, actualRequest.getCertificationFramework());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void downloadCertificationsExceptionTest() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockAuditManager.addException(exception);
+
+    try {
+      String name = "name3373707";
+      String certificationFramework = "certificationFramework1283812964";
+      client.downloadCertifications(name, certificationFramework);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
   public void listLocationsTest() throws Exception {
     Location responsesElement = Location.newBuilder().build();
     ListLocationsResponse expectedResponse =

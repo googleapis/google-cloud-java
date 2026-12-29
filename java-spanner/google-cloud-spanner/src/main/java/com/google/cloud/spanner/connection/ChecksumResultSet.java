@@ -37,7 +37,6 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.Arrays;
 import java.util.concurrent.Callable;
-import java.util.concurrent.atomic.AtomicLong;
 
 /**
  * {@link ResultSet} implementation that keeps a running checksum that can be used to determine
@@ -65,7 +64,9 @@ import java.util.concurrent.atomic.AtomicLong;
 @VisibleForTesting
 class ChecksumResultSet extends ReplaceableForwardingResultSet implements RetriableStatement {
   private final ReadWriteTransaction transaction;
-  private final AtomicLong numberOfNextCalls = new AtomicLong();
+  // Guarded by transaction.abortedLock (both NextCallable.call() and retry() run under it).
+  private long rowsConsumed;
+  private boolean nextReturnedFalse;
   private final ParsedStatement statement;
   private final AnalyzeMode analyzeMode;
   private final QueryOption[] options;
@@ -108,10 +109,11 @@ class ChecksumResultSet extends ReplaceableForwardingResultSet implements Retria
       // Only update the checksum if there was another row to be consumed.
       if (res) {
         checksumCalculator.calculateNextChecksum(ChecksumResultSet.this);
-      } else {
+        rowsConsumed++;
+      } else if (!nextReturnedFalse) {
+        nextReturnedFalse = true;
         checksumCalculator.releaseBuffers();
       }
-      numberOfNextCalls.incrementAndGet();
       return res;
     }
   }
@@ -140,6 +142,14 @@ class ChecksumResultSet extends ReplaceableForwardingResultSet implements Retria
     return checksumCalculator.getChecksum();
   }
 
+  private boolean retryNext(ResultSet resultSet) {
+    transaction
+        .getStatementExecutor()
+        .invokeInterceptors(
+            statement, StatementExecutionStep.RETRY_NEXT_ON_RESULT_SET, transaction);
+    return resultSet.next();
+  }
+
   /**
    * Execute the same query as in the original transaction and consume the {@link ResultSet} to the
    * same point as the original {@link ResultSet}. The {@link HashCode} of the new {@link ResultSet}
@@ -151,7 +161,7 @@ class ChecksumResultSet extends ReplaceableForwardingResultSet implements Retria
     // Execute the same query and consume the result set to the same point as the original.
     ChecksumCalculator newChecksumCalculator = new ChecksumCalculator();
     ProtobufResultSet resultSet = null;
-    long counter = 0L;
+    boolean matches = true;
     try {
       transaction
           .getStatementExecutor()
@@ -159,17 +169,15 @@ class ChecksumResultSet extends ReplaceableForwardingResultSet implements Retria
       resultSet =
           DirectExecuteResultSet.ofResultSet(
               transaction.internalExecuteQuery(statement, analyzeMode, options));
-      boolean next = true;
-      while (counter < numberOfNextCalls.get() && next) {
-        transaction
-            .getStatementExecutor()
-            .invokeInterceptors(
-                statement, StatementExecutionStep.RETRY_NEXT_ON_RESULT_SET, transaction);
-        next = resultSet.next();
-        if (next) {
-          newChecksumCalculator.calculateNextChecksum(resultSet);
+      for (long row = 0L; row < rowsConsumed; row++) {
+        if (!retryNext(resultSet)) {
+          matches = false;
+          break;
         }
-        counter++;
+        newChecksumCalculator.calculateNextChecksum(resultSet);
+      }
+      if (matches && nextReturnedFalse && retryNext(resultSet)) {
+        matches = false;
       }
     } catch (Throwable e) {
       if (resultSet != null) {
@@ -185,9 +193,8 @@ class ChecksumResultSet extends ReplaceableForwardingResultSet implements Retria
       throw e;
     }
     // Check that we have the same number of rows and the same checksum.
-    byte[] newChecksum = newChecksumCalculator.getChecksum();
-    byte[] currentChecksum = checksumCalculator.getChecksum();
-    if (counter == numberOfNextCalls.get() && Arrays.equals(newChecksum, currentChecksum)) {
+    if (matches
+        && Arrays.equals(newChecksumCalculator.getChecksum(), checksumCalculator.getChecksum())) {
       // Checksum is ok, we only need to replace the delegate result set if it's still open.
       if (isClosed()) {
         resultSet.close();
