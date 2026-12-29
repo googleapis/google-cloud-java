@@ -50,6 +50,7 @@ final class StorageMetricsContext {
   private static final long HTTP_STATUS_OK = 200L;
   private static final long HTTP_STATUS_UNSET = 0L;
   private static final String WRITE_OBJECT_OPERATION = "WriteObject";
+  private static final String READ_OBJECT_OPERATION = "ReadObject";
 
   @Nullable private final StorageClientMetrics metrics;
   private final String operationName;
@@ -223,7 +224,16 @@ final class StorageMetricsContext {
         metrics.getGcpClientRequestDuration().record(getElapsedSeconds(), durationAttributes);
       }
 
-      recordRequestBodySize(metrics, operationAttributes);
+      recordBodySize(
+          metrics.getRequestBodySize(),
+          WRITE_OBJECT_OPERATION,
+          requestBytes.get(),
+          operationAttributes);
+      recordBodySize(
+          metrics.getResponseBodySize(),
+          READ_OBJECT_OPERATION,
+          responseBytes.get(),
+          operationAttributes);
     }
   }
 
@@ -281,12 +291,15 @@ final class StorageMetricsContext {
     this.networkPath = networkPath;
   }
 
-  private void recordRequestBodySize(StorageClientMetrics metrics, Attributes operationAttributes) {
-    LongHistogram requestBodySize = metrics.getRequestBodySize();
-    if (requestBodySize != null && WRITE_OBJECT_OPERATION.equals(operationName)) {
+  private void recordBodySize(
+      @Nullable LongHistogram histogram,
+      String expectedOperation,
+      long bytes,
+      Attributes operationAttributes) {
+    if (histogram != null && expectedOperation.equals(operationName)) {
       Attributes bodySizeAttributes =
           operationAttributes.toBuilder().remove(StorageClientMetrics.KEY_ERROR_TYPE).build();
-      requestBodySize.record(requestBytes.get(), bodySizeAttributes);
+      histogram.record(bytes, bodySizeAttributes);
     }
   }
 
@@ -413,6 +426,10 @@ final class StorageMetricsContext {
 
   long addResponseBytes(long bytes) {
     return responseBytes.addAndGet(bytes);
+  }
+
+  void setResponseBytes(long bytes) {
+    responseBytes.set(bytes);
   }
 
   long getResponseBytes() {
