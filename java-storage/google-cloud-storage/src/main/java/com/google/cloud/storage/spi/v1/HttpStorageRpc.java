@@ -46,6 +46,7 @@ import com.google.api.core.InternalApi;
 import com.google.api.gax.core.GaxProperties;
 import com.google.api.gax.rpc.ApiClientHeaderProvider;
 import com.google.api.gax.rpc.HeaderProvider;
+import com.google.api.gax.rpc.NoHeaderProvider;
 import com.google.api.services.storage.Storage;
 import com.google.api.services.storage.Storage.BucketAccessControls;
 import com.google.api.services.storage.Storage.Buckets;
@@ -89,6 +90,7 @@ import com.google.cloud.storage.HttpStorageOptions;
 import com.google.cloud.storage.HttpStorageRpcHasherHelper;
 import com.google.cloud.storage.StorageException;
 import com.google.cloud.storage.StorageOptions;
+import com.google.cloud.storage.TraceContextPropagation;
 import com.google.common.base.Function;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
@@ -170,6 +172,11 @@ public class HttpStorageRpc implements StorageRpc {
                 ste -> ste.getClassName().startsWith("com.google.cloud.storage.transfermanager"));
     String tm = isTm ? "gccl-gcs-cmd/tm" : null;
 
+    boolean propagateTraceContext =
+        TraceContextPropagation.isEnabled(options)
+            && !TraceContextPropagation.hasTraceparentHeader(
+                options.getMergedHeaderProvider(new NoHeaderProvider()));
+
     // Open Census initialization
     String applicationName = options.getApplicationName();
     CensusHttpModule censusHttpModule = new CensusHttpModule(tracer, IS_RECORD_EVENTS);
@@ -178,6 +185,10 @@ public class HttpStorageRpc implements StorageRpc {
     HttpStorageOptions httpOptions =
         options instanceof HttpStorageOptions ? (HttpStorageOptions) options : null;
     HttpRequestInitializer batchInitializer = censusHttpModule.getHttpRequestInitializer(null);
+    if (propagateTraceContext) {
+      initializer = TraceContextPropagation.wrapHttpInitializer(initializer);
+      batchInitializer = TraceContextPropagation.wrapHttpInitializer(batchInitializer);
+    }
     if (httpOptions != null) {
       initializer = httpOptions.decorateWithMetrics(initializer);
       batchInitializer = httpOptions.decorateWithMetrics(batchInitializer);
@@ -227,6 +238,10 @@ public class HttpStorageRpc implements StorageRpc {
     HttpRequestInitializer signedUrlFactoryInitializer =
         new InvocationIdInitializer(
             censusHttpModule.getHttpRequestInitializer(signedUrlInitializer), applicationName, tm);
+    if (propagateTraceContext) {
+      signedUrlFactoryInitializer =
+          TraceContextPropagation.wrapHttpInitializer(signedUrlFactoryInitializer);
+    }
     if (httpOptions != null) {
       signedUrlFactoryInitializer = httpOptions.decorateWithMetrics(signedUrlFactoryInitializer);
     }

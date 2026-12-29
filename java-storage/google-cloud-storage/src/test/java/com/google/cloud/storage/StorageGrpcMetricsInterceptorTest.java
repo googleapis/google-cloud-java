@@ -52,6 +52,7 @@ import io.grpc.Metadata;
 import io.grpc.MethodDescriptor;
 import io.grpc.Status;
 import io.grpc.stub.StreamObserver;
+import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.api.metrics.DoubleHistogram;
 import io.opentelemetry.api.metrics.DoubleHistogramBuilder;
 import io.opentelemetry.api.metrics.Meter;
@@ -640,9 +641,11 @@ public final class StorageGrpcMetricsInterceptorTest {
         grpcOptions().setEnableOtelMetrics(true).setMeterProvider(meterProvider).build();
     GrpcInterceptorProvider defaultInterceptorProvider = extractInterceptorProvider(defaultOptions);
     assertThat(defaultInterceptorProvider).isNotNull();
-    assertThat(defaultInterceptorProvider.getInterceptors()).hasSize(1);
-    ClientInterceptor wired = defaultInterceptorProvider.getInterceptors().get(0);
-    assertThat(wired).isInstanceOf(StorageGrpcMetricsInterceptor.class);
+    assertThat(defaultInterceptorProvider.getInterceptors()).hasSize(2);
+    assertThat(defaultInterceptorProvider.getInterceptors().get(0))
+        .isInstanceOf(TraceContextPropagation.TraceContextClientInterceptor.class);
+    assertThat(defaultInterceptorProvider.getInterceptors().get(1))
+        .isInstanceOf(StorageGrpcMetricsInterceptor.class);
   }
 
   @Test
@@ -657,9 +660,11 @@ public final class StorageGrpcMetricsInterceptorTest {
             .build();
     GrpcInterceptorProvider combinedProvider = extractInterceptorProvider(customOptions);
     assertThat(combinedProvider).isNotNull();
-    assertThat(combinedProvider.getInterceptors()).hasSize(2);
-    assertThat(combinedProvider.getInterceptors().get(0)).isSameInstanceAs(customInterceptor);
-    assertThat(combinedProvider.getInterceptors().get(1))
+    assertThat(combinedProvider.getInterceptors()).hasSize(3);
+    assertThat(combinedProvider.getInterceptors().get(0))
+        .isInstanceOf(TraceContextPropagation.TraceContextClientInterceptor.class);
+    assertThat(combinedProvider.getInterceptors().get(1)).isSameInstanceAs(customInterceptor);
+    assertThat(combinedProvider.getInterceptors().get(2))
         .isInstanceOf(StorageGrpcMetricsInterceptor.class);
   }
 
@@ -674,8 +679,10 @@ public final class StorageGrpcMetricsInterceptorTest {
             .build();
     GrpcInterceptorProvider emptyCombinedProvider = extractInterceptorProvider(emptyCustomOptions);
     assertThat(emptyCombinedProvider).isNotNull();
-    assertThat(emptyCombinedProvider.getInterceptors()).hasSize(1);
+    assertThat(emptyCombinedProvider.getInterceptors()).hasSize(2);
     assertThat(emptyCombinedProvider.getInterceptors().get(0))
+        .isInstanceOf(TraceContextPropagation.TraceContextClientInterceptor.class);
+    assertThat(emptyCombinedProvider.getInterceptors().get(1))
         .isInstanceOf(StorageGrpcMetricsInterceptor.class);
   }
 
@@ -685,7 +692,11 @@ public final class StorageGrpcMetricsInterceptorTest {
     ClientInterceptor customInterceptor = StorageGrpcMetricsInterceptorTest::passthroughCall;
     GrpcInterceptorProvider userProvider = () -> ImmutableList.of(customInterceptor);
     GrpcStorageOptions disabledCustomOptions =
-        grpcOptions().setEnableOtelMetrics(false).setGrpcInterceptorProvider(userProvider).build();
+        grpcOptions()
+            .setEnableOtelMetrics(false)
+            .setOpenTelemetry(OpenTelemetry.noop())
+            .setGrpcInterceptorProvider(userProvider)
+            .build();
     GrpcInterceptorProvider disabledCustomExtracted =
         extractInterceptorProvider(disabledCustomOptions);
     assertThat(disabledCustomExtracted).isSameInstanceAs(userProvider);
@@ -695,7 +706,8 @@ public final class StorageGrpcMetricsInterceptorTest {
   @Test
   public void grpcStorageOptions_disabledWithDefaultProvider_leavesInterceptorProviderNull()
       throws Exception {
-    GrpcStorageOptions disabledDefaultOptions = grpcOptions().setEnableOtelMetrics(false).build();
+    GrpcStorageOptions disabledDefaultOptions =
+        grpcOptions().setEnableOtelMetrics(false).setOpenTelemetry(OpenTelemetry.noop()).build();
     assertThat(extractInterceptorProvider(disabledDefaultOptions)).isNull();
   }
 

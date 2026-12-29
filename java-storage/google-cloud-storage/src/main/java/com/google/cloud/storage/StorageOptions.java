@@ -131,6 +131,7 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
     private @Nullable MeterProvider meterProvider = null;
     private Duration metricInterval = Duration.ofSeconds(60);
     private boolean customOpenTelemetryConfigured = false;
+    private boolean traceContextPropagationDisabled = false;
     private boolean customMeterProviderConfigured = false;
     private boolean hostManuallySet = false;
     private @Nullable String explicitUniverseDomain = null;
@@ -149,6 +150,7 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
       this.metricInterval = options.metricInterval;
       this.customMeterProviderConfigured = options.isCustomMeterProviderConfigured();
       this.customOpenTelemetryConfigured = options.isCustomOpenTelemetryConfigured();
+      this.traceContextPropagationDisabled = options.isTraceContextPropagationDisabled();
     }
 
     @Override
@@ -203,6 +205,14 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
       this.customOpenTelemetryConfigured = customOpenTelemetryConfigured;
     }
 
+    boolean isTraceContextPropagationDisabled() {
+      return traceContextPropagationDisabled;
+    }
+
+    void setTraceContextPropagationDisabled(boolean traceContextPropagationDisabled) {
+      this.traceContextPropagationDisabled = traceContextPropagationDisabled;
+    }
+
     boolean isCustomMeterProviderConfigured() {
       return customMeterProviderConfigured;
     }
@@ -223,6 +233,14 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
 
     /**
      * Enable OpenTelemetry Tracing and provide an instance for the client to use.
+     *
+     * <p>By default, active OpenTelemetry span contexts (including unsampled spans) are propagated
+     * on outbound requests using W3C Trace Context headers ({@code traceparent} and, when present,
+     * {@code tracestate}) unless {@code traceparent} is already set on the request. Passing {@link
+     * OpenTelemetry#noop()} explicitly disables outbound trace context propagation; when {@link
+     * #setEnableOtelMetrics(boolean)} is enabled without an explicit {@link
+     * #setMeterProvider(MeterProvider)}, passing {@link OpenTelemetry#noop()} also supplies {@link
+     * MeterProvider#noop()} instead of the default Cloud Monitoring exporter.
      *
      * @param openTelemetry User defined instance of OpenTelemetry to be used by the library
      * @since 2.47.0 This new api is in preview and is subject to breaking changes.
@@ -301,6 +319,7 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
   private final Duration metricInterval;
   private final boolean customMeterProviderConfigured;
   private final boolean customOpenTelemetryConfigured;
+  private final boolean traceContextPropagationDisabled;
   @Nullable private transient StorageClientMetrics storageClientMetrics;
   private transient boolean storageClientMetricsInitialized;
   private transient boolean storageClientMetricsClosed;
@@ -318,6 +337,7 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
     this.customMeterProviderConfigured =
         builder.isCustomMeterProviderConfigured() || builder.getMeterProvider() != null;
     this.customOpenTelemetryConfigured = builder.isCustomOpenTelemetryConfigured();
+    this.traceContextPropagationDisabled = builder.isTraceContextPropagationDisabled();
     this.metricInterval =
         builder.getMetricInterval() != null ? builder.getMetricInterval() : Duration.ofSeconds(60);
     boolean hasCustomOtelOrMeterProvider =
@@ -394,6 +414,10 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
 
   boolean isCustomOpenTelemetryConfigured() {
     return customOpenTelemetryConfigured;
+  }
+
+  boolean isTraceContextPropagationDisabled() {
+    return traceContextPropagationDisabled;
   }
 
   private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException {

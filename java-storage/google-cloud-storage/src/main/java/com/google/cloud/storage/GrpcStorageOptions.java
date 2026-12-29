@@ -321,7 +321,8 @@ public final class GrpcStorageOptions extends StorageOptions
       defaultOpts = Opts.from(UnifiedOpts.userProject(quotaProjectId));
     }
 
-    builder.setHeaderProvider(this.getMergedHeaderProvider(new NoHeaderProvider()));
+    HeaderProvider mergedHeaderProvider = this.getMergedHeaderProvider(new NoHeaderProvider());
+    builder.setHeaderProvider(mergedHeaderProvider);
 
     InstantiatingGrpcChannelProvider.Builder channelProviderBuilder =
         InstantiatingGrpcChannelProvider.newBuilder()
@@ -335,19 +336,32 @@ public final class GrpcStorageOptions extends StorageOptions
           Collections.singletonList(InstantiatingGrpcChannelProvider.HardBoundTokenTypes.ALTS));
     }
 
+    GrpcInterceptorProvider interceptorProvider =
+        NoopGrpcInterceptorProvider.INSTANCE.equals(grpcInterceptorProvider)
+            ? null
+            : grpcInterceptorProvider;
     StorageClientMetrics clientMetrics = getStorageClientMetrics();
     if (clientMetrics != null) {
       StorageGrpcMetricsInterceptor metricsInterceptor =
           new StorageGrpcMetricsInterceptor(clientMetrics, getClock());
-      GrpcInterceptorProvider userProvider = grpcInterceptorProvider;
-      channelProviderBuilder.setInterceptorProvider(
-          () ->
-              ImmutableList.<ClientInterceptor>builder()
-                  .addAll(userProvider.getInterceptors())
-                  .add(metricsInterceptor)
-                  .build());
-    } else if (!NoopGrpcInterceptorProvider.INSTANCE.equals(grpcInterceptorProvider)) {
-      channelProviderBuilder.setInterceptorProvider(grpcInterceptorProvider);
+      GrpcInterceptorProvider userProvider = interceptorProvider;
+      interceptorProvider =
+          () -> {
+            ImmutableList.Builder<ClientInterceptor> interceptors = ImmutableList.builder();
+            if (userProvider != null) {
+              interceptors.addAll(userProvider.getInterceptors());
+            }
+            interceptors.add(metricsInterceptor);
+            return interceptors.build();
+          };
+    }
+    if (TraceContextPropagation.isEnabled(this)) {
+      interceptorProvider =
+          TraceContextPropagation.wrapGrpcInterceptorProvider(
+              interceptorProvider, mergedHeaderProvider);
+    }
+    if (interceptorProvider != null) {
+      channelProviderBuilder.setInterceptorProvider(interceptorProvider);
     }
 
     if (attemptDirectPath) {
@@ -456,6 +470,8 @@ public final class GrpcStorageOptions extends StorageOptions
         grpcInterceptorProvider,
         blobWriteSessionConfig,
         openTelemetry,
+        isCustomOpenTelemetryConfigured(),
+        isTraceContextPropagationDisabled(),
         isEnableOtelMetrics(),
         isEnableOtelDebugMetrics(),
         getMeterProvider(),
@@ -482,6 +498,8 @@ public final class GrpcStorageOptions extends StorageOptions
         && Objects.equals(grpcInterceptorProvider, that.grpcInterceptorProvider)
         && Objects.equals(blobWriteSessionConfig, that.blobWriteSessionConfig)
         && Objects.equals(openTelemetry, that.openTelemetry)
+        && isCustomOpenTelemetryConfigured() == that.isCustomOpenTelemetryConfigured()
+        && isTraceContextPropagationDisabled() == that.isTraceContextPropagationDisabled()
         && Objects.equals(getMeterProvider(), that.getMeterProvider())
         && Objects.equals(getMetricInterval(), that.getMetricInterval())
         && this.baseEquals(that);
@@ -797,6 +815,14 @@ public final class GrpcStorageOptions extends StorageOptions
     /**
      * Enable OpenTelemetry Tracing and provide an instance for the client to use.
      *
+     * <p>By default, active OpenTelemetry span contexts (including unsampled spans) are propagated
+     * on outbound requests using W3C Trace Context headers ({@code traceparent} and, when present,
+     * {@code tracestate}) unless {@code traceparent} is already set on the request. Passing {@link
+     * OpenTelemetry#noop()} explicitly disables outbound trace context propagation; when {@link
+     * #setEnableOtelMetrics(boolean)} is enabled without an explicit {@link
+     * #setMeterProvider(MeterProvider)}, passing {@link OpenTelemetry#noop()} also supplies {@link
+     * MeterProvider#noop()} instead of the default Cloud Monitoring exporter.
+     *
      * @param openTelemetry User defined instance of OpenTelemetry to be used by the library
      * @since 2.47.0 This new api is in preview and is subject to breaking changes.
      */
@@ -805,6 +831,8 @@ public final class GrpcStorageOptions extends StorageOptions
       requireNonNull(openTelemetry, "openTelemetry must be non null");
       this.openTelemetry = openTelemetry;
       setCustomOpenTelemetryConfigured(true);
+      setTraceContextPropagationDisabled(
+          TraceContextPropagation.isNoopOpenTelemetry(openTelemetry));
       return this;
     }
 
