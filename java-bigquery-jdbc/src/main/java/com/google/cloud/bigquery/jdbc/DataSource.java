@@ -16,6 +16,7 @@
 
 package com.google.cloud.bigquery.jdbc;
 
+import com.google.api.core.ObsoleteApi;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.exception.BigQueryJdbcRuntimeException;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryPropertyUtility;
@@ -31,8 +32,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.logging.Logger;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 /**
  * BigQuery JDBC implementation of {@link javax.sql.DataSource}
@@ -113,7 +112,6 @@ public class DataSource implements javax.sql.DataSource {
   private String oAuthSAImpersonationChain;
   private String oAuthSAImpersonationScopes;
   private String oAuthSAImpersonationTokenLifetime;
-  private String oAuth2TokenUri;
   private String byoidAudienceUri;
   private String byoidCredentialSource;
   private String byoidPoolUserProject;
@@ -337,7 +335,6 @@ public class DataSource implements javax.sql.DataSource {
           .put(
               BigQueryJdbcUrlUtility.OAUTH_SA_IMPERSONATION_TOKEN_LIFETIME_PROPERTY_NAME,
               DataSource::setOAuthSAImpersonationTokenLifetime)
-          .put(BigQueryJdbcUrlUtility.OAUTH2_TOKEN_URI_PROPERTY_NAME, DataSource::setOAuth2TokenUri)
           .put(
               BigQueryJdbcUrlUtility.BYOID_AUDIENCE_URI_PROPERTY_NAME,
               DataSource::setByoidAudienceUri)
@@ -435,27 +432,29 @@ public class DataSource implements javax.sql.DataSource {
     return dataSource;
   }
 
+  /**
+   * Returns a mutable map of canonical endpoint override keys ({@code BIGQUERY}, {@code OAUTH2},
+   * {@code READ_API}) to their configured endpoint values, preferring {@code EndpointOverrides}
+   * over {@code PrivateServiceConnectUris}. Returns an empty mutable map when neither property is
+   * configured.
+   *
+   * @throws BigQueryJdbcRuntimeException if the configured override string contains malformed
+   *     entries, unsupported keys, empty values, or duplicate keys
+   */
   public Map<String, String> getOverrideProperties() {
-    String overridePropertiesString = null;
-    if (endpointOverrides != null && !endpointOverrides.isEmpty()) {
-      overridePropertiesString = endpointOverrides;
-    } else if (privateServiceConnect != null && !privateServiceConnect.isEmpty()) {
-      overridePropertiesString = privateServiceConnect;
+    try {
+      return parseOverrideProperties();
+    } catch (BigQueryJdbcException e) {
+      throw new BigQueryJdbcRuntimeException(e);
     }
+  }
 
-    Map<String, String> overrideProps = new java.util.HashMap<>();
-    if (overridePropertiesString == null || overridePropertiesString.isEmpty()) {
-      return overrideProps;
-    }
-
-    for (String property : BigQueryJdbcUrlUtility.OVERRIDE_PROPERTIES) {
-      Pattern propertyPattern = Pattern.compile(String.format("(?i)%s=(.*?)(?:[,;]|$)", property));
-      Matcher propertyMatcher = propertyPattern.matcher(overridePropertiesString);
-      if (propertyMatcher.find() && propertyMatcher.groupCount() >= 1) {
-        overrideProps.put(property, propertyMatcher.group(1));
-      }
-    }
-    return overrideProps;
+  Map<String, String> parseOverrideProperties() throws BigQueryJdbcException {
+    String overrides = this.endpointOverrides;
+    String psc = this.privateServiceConnect;
+    String overridePropertiesString =
+        isConfigured(overrides) ? overrides : (isConfigured(psc) ? psc : null);
+    return BigQueryJdbcUrlUtility.parseOverrideProperties(overridePropertiesString);
   }
 
   /** An implementation of DataSource must include a public no-arg constructor. */
@@ -699,9 +698,6 @@ public class DataSource implements javax.sql.DataSource {
     }
     if (isConfigured(this.oAuthSAImpersonationTokenLifetime)) {
       targetDataSource.oAuthSAImpersonationTokenLifetime = this.oAuthSAImpersonationTokenLifetime;
-    }
-    if (isConfigured(this.oAuth2TokenUri)) {
-      targetDataSource.oAuth2TokenUri = this.oAuth2TokenUri;
     }
     if (isConfigured(this.byoidAudienceUri)) {
       targetDataSource.byoidAudienceUri = this.byoidAudienceUri;
@@ -990,10 +986,6 @@ public class DataSource implements javax.sql.DataSource {
         maskedProperties,
         BigQueryJdbcUrlUtility.OAUTH_SA_IMPERSONATION_TOKEN_LIFETIME_PROPERTY_NAME,
         this.oAuthSAImpersonationTokenLifetime);
-    putMaskedProperty(
-        maskedProperties,
-        BigQueryJdbcUrlUtility.OAUTH2_TOKEN_URI_PROPERTY_NAME,
-        this.oAuth2TokenUri);
     putMaskedProperty(
         maskedProperties,
         BigQueryJdbcUrlUtility.BYOID_AUDIENCE_URI_PROPERTY_NAME,
@@ -1811,12 +1803,32 @@ public class DataSource implements javax.sql.DataSource {
     this.oAuthSAImpersonationTokenLifetime = oAuthSAImpersonationTokenLifetime;
   }
 
+  /**
+   * Returns {@code null}; this property has no effect. Read the {@code OAUTH2} key via {@link
+   * #getEndpointOverrides()} instead.
+   *
+   * @see #getEndpointOverrides()
+   */
+  @ObsoleteApi(
+      "This property has no effect. Configure the OAUTH2 key via EndpointOverrides instead.")
   public String getOAuth2TokenUri() {
-    return oAuth2TokenUri;
+    return null;
   }
 
+  /**
+   * No-op; this property has no effect. Configure the {@code OAUTH2} key via {@link
+   * #setEndpointOverrides(String)} instead.
+   *
+   * @see #setEndpointOverrides(String)
+   */
+  @ObsoleteApi(
+      "This property has no effect. Configure the OAUTH2 key via EndpointOverrides instead.")
   public void setOAuth2TokenUri(String oAuth2TokenUri) {
-    this.oAuth2TokenUri = oAuth2TokenUri;
+    if (isConfigured(oAuth2TokenUri)) {
+      LOG.warning(
+          "DataSource.setOAuth2TokenUri is obsolete and has no effect; configure the OAUTH2 key"
+              + " via EndpointOverrides instead.");
+    }
   }
 
   public String getByoidAudienceUri() {

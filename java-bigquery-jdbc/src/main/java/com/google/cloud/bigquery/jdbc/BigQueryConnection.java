@@ -382,7 +382,7 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
       this.catalog = ds.getProjectId();
       this.universeDomain = ds.resolveUniverseDomain();
 
-      this.overrideProperties = ds.getOverrideProperties();
+      this.overrideProperties = ds.parseOverrideProperties();
       // Only record an explicit URL/DataSource universeDomain in overrideProperties for non-JSON
       // credentials; JSON credentials always keep their own parsed universe_domain.
       String explicitUniverseDomain = ds.getUniverseDomain();
