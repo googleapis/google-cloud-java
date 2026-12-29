@@ -1045,7 +1045,8 @@ public class SessionImplTest {
         SessionResponse.newBuilder()
             .setOpenSession(OpenSessionResponse.getDefaultInstance())
             .build());
-    assertThat(session.getNextHeartbeatNanos()).isEqualTo(ms(1_400));
+    // A duplicate OPEN_SESSION while READY is ignored and does not refresh the deadline.
+    assertThat(session.getNextHeartbeatNanos()).isEqualTo(ms(1_350));
 
     ticker.advance(Duration.ofMillis(50)); // 1250
     stream.deliver(

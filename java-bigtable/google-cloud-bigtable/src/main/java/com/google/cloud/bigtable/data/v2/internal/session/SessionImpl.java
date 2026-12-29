@@ -109,7 +109,9 @@ public class SessionImpl implements Session, VRpcSessionApi {
   private final Ticker ticker;
   private final BigtableTimer timer;
   // Hops openTimeout and closeTimeout off the timer wheel thread before entering
-  // sessionSyncContext.execute(...).
+  // sessionSyncContext. io.grpc.SynchronizationContext.execute() runs inline on the calling thread
+  // when uncontended, so passing sessionSyncContext directly to BigtableTimer would run
+  // forceClose() (and poolLock.lock() in onSessionClose) on the single shared timer wheel thread.
   private final Executor backgroundExecutor;
   // Serializes all session state mutations. Stream callbacks and timeout checks dispatch onto it;
   // every handler below runs inside a syncContext task.
@@ -335,6 +337,10 @@ public class SessionImpl implements Session, VRpcSessionApi {
     return nextHeartbeatNanos;
   }
 
+  // Two-phase heartbeat check: isHeartbeatExpired reads volatile nextHeartbeatNanos directly to
+  // avoid queueing onto sessionSyncContext for healthy or idle sessions on every scan tick, while
+  // checkHeartbeatIfExpired re-checks inside sessionSyncContext to prevent an ABA race where one
+  // vRPC finishes and another starts before forceClose() runs.
   @Override
   public boolean isHeartbeatExpired(long nowNanos) {
     long deadline = this.nextHeartbeatNanos;
@@ -346,7 +352,7 @@ public class SessionImpl implements Session, VRpcSessionApi {
     sessionSyncContext.execute(
         () -> {
           if (state.phase >= SessionState.WAIT_SERVER_CLOSE.phase || currentRpc == null) {
-            this.nextHeartbeatNanos = NO_DEADLINE;
+            disarmHeartbeatDeadline();
             return;
           }
           if (isHeartbeatExpired(ticker.read())) {
@@ -684,7 +690,15 @@ public class SessionImpl implements Session, VRpcSessionApi {
     this.nextHeartbeatNanos = (deadline == NO_DEADLINE) ? 1L : deadline;
   }
 
-  private void resetHeartbeatDeadlineIfActive() {
+  private void disarmHeartbeatDeadline() {
+    sessionSyncContext.throwIfNotInThisSynchronizationContext();
+    this.nextHeartbeatNanos = NO_DEADLINE;
+  }
+
+  // Updates nextHeartbeatNanos to now + heartbeatIntervalNanos (or earlier when SESSION_PARAMETERS
+  // shrinks keep_alive) so vRPCs longer than keep_alive stay alive on inbound control frames. Never
+  // disarms the deadline.
+  private void refreshHeartbeatDeadlineIfActive() {
     sessionSyncContext.throwIfNotInThisSynchronizationContext();
     if (currentRpc == null || state.phase >= SessionState.WAIT_SERVER_CLOSE.phase) {
       return;
@@ -698,26 +712,25 @@ public class SessionImpl implements Session, VRpcSessionApi {
     switch (message.getPayloadCase()) {
       case OPEN_SESSION:
         handleOpenSessionResponse(message.getOpenSession());
-        resetHeartbeatDeadlineIfActive();
         break;
       case SESSION_PARAMETERS:
         handleSessionParamsResponse(message.getSessionParameters());
-        resetHeartbeatDeadlineIfActive();
+        refreshHeartbeatDeadlineIfActive();
         break;
       case GO_AWAY:
         handleGoAwayResponse(message.getGoAway());
-        resetHeartbeatDeadlineIfActive();
+        refreshHeartbeatDeadlineIfActive();
         break;
       case VIRTUAL_RPC:
         handleVRpcResponse(message.getVirtualRpc());
         break;
       case HEARTBEAT:
         handleHeartBeatResponse(message.getHeartbeat());
-        resetHeartbeatDeadlineIfActive();
+        refreshHeartbeatDeadlineIfActive();
         break;
       case SESSION_REFRESH_CONFIG:
         handleSessionRefreshConfigResponse(message.getSessionRefreshConfig());
-        resetHeartbeatDeadlineIfActive();
+        refreshHeartbeatDeadlineIfActive();
         break;
       case ERROR:
         handleVRpcErrorResponse(message.getError());
@@ -816,7 +829,7 @@ public class SessionImpl implements Session, VRpcSessionApi {
     currentRpc = null;
     currentCancel = null;
     // No active vRPC means no useful heartbeat deadline; clear it immediately.
-    this.nextHeartbeatNanos = NO_DEADLINE;
+    disarmHeartbeatDeadline();
 
     if (cancel != null) {
       tracer.onVRpcClose(cancel.getStatus().getCode());
@@ -832,7 +845,8 @@ public class SessionImpl implements Session, VRpcSessionApi {
 
   private void handleHeartBeatResponse(HeartbeatResponse ignored) {
     sessionSyncContext.throwIfNotInThisSynchronizationContext();
-    // dispatchResponseMessage resets the deadline centrally via resetHeartbeatDeadlineIfActive.
+    // dispatchResponseMessage refreshes the deadline centrally via
+    // refreshHeartbeatDeadlineIfActive.
   }
 
   private void handleSessionRefreshConfigResponse(SessionRefreshConfig config) {
@@ -884,7 +898,7 @@ public class SessionImpl implements Session, VRpcSessionApi {
     currentRpc = null;
     currentCancel = null;
     // No active vRPC means no useful heartbeat deadline; clear it immediately.
-    this.nextHeartbeatNanos = NO_DEADLINE;
+    disarmHeartbeatDeadline();
 
     if (cancel != null) {
       tracer.onVRpcClose(cancel.getStatus().getCode());
@@ -1071,7 +1085,7 @@ public class SessionImpl implements Session, VRpcSessionApi {
     // Once we reach WAIT_SERVER_CLOSE or CLOSED, no vRPC is in flight so no further heartbeat
     // checks apply; clear the deadline so the pool scanner skips this session.
     if (newState.phase >= SessionState.WAIT_SERVER_CLOSE.phase) {
-      this.nextHeartbeatNanos = NO_DEADLINE;
+      disarmHeartbeatDeadline();
     }
     if (newState.phase > SessionState.WAIT_SERVER_CLOSE.phase) {
       cancelCloseTimeout();

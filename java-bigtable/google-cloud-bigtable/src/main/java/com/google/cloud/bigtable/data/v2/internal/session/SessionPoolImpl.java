@@ -88,6 +88,10 @@ public class SessionPoolImpl<OpenReqT extends Message> implements SessionPool<Op
 
   private static final int PROTOCOL_VERSION = 0;
 
+  // Pool-wide polling granularity (matching the previous 100 ms cadence), intentionally decoupled
+  // from SessionImpl.DEFAULT_HEARTBEAT_INTERVAL and per-session server-sent keep_alive so tuning
+  // scan frequency does not change the fallback deadline and raising keep_alive does not widen
+  // detection jitter to 1x-2x.
   @VisibleForTesting static final Duration HEARTBEAT_SCAN_INTERVAL = Duration.ofMillis(100);
 
   @VisibleForTesting static final Duration HEARTBEAT_LAG_GRACE_THRESHOLD = Duration.ofMillis(50);
