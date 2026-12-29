@@ -117,6 +117,7 @@ import java.util.Optional;
 import java.util.Properties;
 import java.util.Set;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.CyclicBarrier;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -362,6 +363,43 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
     } catch (SQLException e) {
       throw new BigQueryJdbcException(e);
     }
+  }
+
+  @Test
+  public void testGetBigQueryWriteClient_concurrentInitAndClosedConnection() throws Exception {
+    String url = getUriOAuthToken().append("ProjectId", "test-project").toString();
+    BigQueryWriteClient client;
+    BigQueryConnection closedConn;
+    try (BigQueryConnection conn = new BigQueryConnection(url)) {
+      closedConn = conn;
+      CyclicBarrier startGate = new CyclicBarrier(4);
+      List<Future<BigQueryWriteClient>> futures = new ArrayList<>();
+      for (int i = 0; i < 4; i++) {
+        futures.add(
+            conn.getExecutorService()
+                .submit(
+                    () -> {
+                      startGate.await(5, TimeUnit.SECONDS);
+                      return conn.getBigQueryWriteClient();
+                    }));
+      }
+      client = futures.get(0).get(10, TimeUnit.SECONDS);
+      assertFalse(client.isShutdown());
+      for (Future<BigQueryWriteClient> future : futures) {
+        assertSame(client, future.get(10, TimeUnit.SECONDS));
+      }
+    }
+    assertTrue(client.isShutdown());
+    assertThrows(BigQueryJdbcException.class, closedConn::getBigQueryWriteClient);
+  }
+
+  @Test
+  public void testGetBigQueryWriteClient_afterCloseThrowsWithoutCreatingClient() throws Exception {
+    String url = getUriOAuthToken().append("ProjectId", "test-project").toString();
+    BigQueryConnection conn = new BigQueryConnection(url);
+    conn.close();
+    assertThrows(BigQueryJdbcException.class, conn::getBigQueryWriteClient);
+    assertNull(conn.bigQueryWriteClient);
   }
 
   @Test
@@ -1784,6 +1822,9 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
         () ->
             conn.abort(
                 task -> {
+                  // While closeInitiated == true and isClosed == false, client acquisition rejects.
+                  assertThrows(BigQueryJdbcException.class, conn::getBigQueryWriteClient);
+                  assertNull(conn.bigQueryWriteClient);
                   throw new RejectedExecutionException("executor shut down");
                 }));
     assertFalse(conn.isClosed());

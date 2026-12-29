@@ -21,6 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -31,33 +32,45 @@ import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.mockConstruction;
 import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.withSettings;
 
 import com.google.api.gax.grpc.GrpcStatusCode;
 import com.google.api.gax.rpc.ApiException;
 import com.google.api.gax.rpc.ApiExceptionFactory;
+import com.google.api.services.bigquery.model.QueryParameter;
 import com.google.cloud.bigquery.BigQuery;
 import com.google.cloud.bigquery.Field;
 import com.google.cloud.bigquery.FieldList;
+import com.google.cloud.bigquery.Job;
 import com.google.cloud.bigquery.JobInfo;
+import com.google.cloud.bigquery.JobStatistics.QueryStatistics;
+import com.google.cloud.bigquery.JobStatistics.QueryStatistics.StatementType;
 import com.google.cloud.bigquery.QueryJobConfiguration;
 import com.google.cloud.bigquery.QueryParameterValue;
 import com.google.cloud.bigquery.Schema;
 import com.google.cloud.bigquery.StandardSQLTypeName;
+import com.google.cloud.bigquery.TableId;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.DriverFeature;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.QueryApiType;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.StatementExecution;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.Status;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryManager;
+import com.google.cloud.bigquery.storage.v1.BatchCommitWriteStreamsRequest;
+import com.google.cloud.bigquery.storage.v1.BatchCommitWriteStreamsResponse;
+import com.google.cloud.bigquery.storage.v1.BigQueryWriteClient;
 import com.google.gson.Gson;
+import com.google.gson.JsonArray;
 import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
+import java.io.IOException;
 import java.sql.Array;
 import java.sql.Date;
 import java.sql.ParameterMetaData;
@@ -74,6 +87,7 @@ import java.time.OffsetDateTime;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Collections;
 import java.util.List;
 import java.util.TimeZone;
 import org.junit.jupiter.api.BeforeEach;
@@ -81,6 +95,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
+import org.mockito.MockedConstruction;
 import org.mockito.MockedStatic;
 
 public class BigQueryPreparedStatementSettersTest {
@@ -638,6 +653,150 @@ public class BigQueryPreparedStatementSettersTest {
       telemetry.verify(
           () -> TelemetryManager.recordFeatureUsage(DriverFeature.DRIVER_FEATURE_BATCH_OPERATIONS),
           never());
+    }
+  }
+
+  private BigQueryPreparedStatement createSwaInsertStatement(
+      BigQueryWriteClient writeClient, int appendRowCount) throws SQLException {
+    BigQuery bigQuery = mock(BigQuery.class);
+    Job dryRunJob = mock(Job.class);
+    QueryStatistics stats = mock(QueryStatistics.class);
+    when(stats.getStatementType()).thenReturn(StatementType.INSERT);
+    when(stats.getSchema()).thenReturn(Schema.of(Field.of("c", StandardSQLTypeName.INT64)));
+    when(stats.getReferencedTables())
+        .thenReturn(Collections.singletonList(TableId.of("p", "ds", "t")));
+    when(stats.getQueryParameters()).thenReturn(Collections.singletonList(new QueryParameter()));
+    when(dryRunJob.getStatistics()).thenReturn(stats);
+    when(bigQuery.create(any(JobInfo.class))).thenReturn(dryRunJob);
+
+    when(connection.getBigQuery()).thenReturn(bigQuery);
+    when(connection.isEnableWriteAPI()).thenReturn(true);
+    when(connection.getWriteAPIActivationRowCount()).thenReturn(1);
+    when(connection.getWriteAPIAppendRowCount()).thenReturn(appendRowCount);
+    when(connection.getBigQueryWriteClient()).thenReturn(writeClient);
+    return new BigQueryPreparedStatement(connection, "INSERT INTO ds.t VALUES (?)", false);
+  }
+
+  private static BigQueryWriteClient committingWriteClient() {
+    BigQueryWriteClient writeClient =
+        mock(BigQueryWriteClient.class, withSettings().withoutAnnotations());
+    BatchCommitWriteStreamsResponse commitResponse = mock(BatchCommitWriteStreamsResponse.class);
+    when(commitResponse.hasCommitTime()).thenReturn(true);
+    when(writeClient.batchCommitWriteStreams(any(BatchCommitWriteStreamsRequest.class)))
+        .thenReturn(commitResponse);
+    return writeClient;
+  }
+
+  @Test
+  public void testExecuteBatch_writeApi_doesNotCloseConnectionWriteClientAcrossCalls()
+      throws Exception {
+    BigQueryWriteClient writeClient = committingWriteClient();
+    try (BigQueryPreparedStatement stmt = createSwaInsertStatement(writeClient, 500);
+        MockedConstruction<BigQueryJdbcBulkInsertWriter> mocked =
+            mockConstruction(
+                BigQueryJdbcBulkInsertWriter.class,
+                (mockWriter, context) -> {
+                  when(mockWriter.getStreamName())
+                      .thenReturn("projects/p/datasets/ds/tables/t/streams/s" + context.getCount());
+                  when(mockWriter.cleanup(any(BigQueryWriteClient.class))).thenReturn(1L);
+                })) {
+      stmt.setInt(1, 10);
+      stmt.addBatch();
+      assertArrayEquals(new int[] {1}, stmt.executeBatch());
+
+      stmt.setInt(1, 20);
+      stmt.addBatch();
+      assertArrayEquals(new int[] {1}, stmt.executeBatch());
+
+      assertEquals(2, mocked.constructed().size());
+      verify(mocked.constructed().get(0), times(1)).close();
+      verify(mocked.constructed().get(1), times(1)).close();
+    }
+
+    ArgumentCaptor<BatchCommitWriteStreamsRequest> commitCaptor =
+        ArgumentCaptor.forClass(BatchCommitWriteStreamsRequest.class);
+    verify(writeClient, times(2)).batchCommitWriteStreams(commitCaptor.capture());
+    assertEquals(
+        Collections.singletonList("projects/p/datasets/ds/tables/t/streams/s1"),
+        commitCaptor.getAllValues().get(0).getWriteStreamsList());
+    assertEquals(
+        Collections.singletonList("projects/p/datasets/ds/tables/t/streams/s2"),
+        commitCaptor.getAllValues().get(1).getWriteStreamsList());
+    verify(writeClient, never()).close();
+  }
+
+  @Test
+  public void testExecuteBatch_writeApi_appendFailureClosesWriterAndClearsRemainingBatch()
+      throws Exception {
+    BigQueryWriteClient writeClient = committingWriteClient();
+    IOException appendFailure = new IOException("append failed");
+    try (BigQueryPreparedStatement stmt = createSwaInsertStatement(writeClient, 2);
+        MockedConstruction<BigQueryJdbcBulkInsertWriter> mocked =
+            mockConstruction(
+                BigQueryJdbcBulkInsertWriter.class,
+                (mockWriter, context) -> {
+                  if (context.getCount() == 1) {
+                    doThrow(appendFailure).when(mockWriter).append(any(JsonArray.class), anyLong());
+                  } else {
+                    when(mockWriter.getStreamName())
+                        .thenReturn("projects/p/datasets/ds/tables/t/streams/s2");
+                    when(mockWriter.cleanup(any(BigQueryWriteClient.class))).thenReturn(1L);
+                  }
+                })) {
+      stmt.setInt(1, 10);
+      stmt.addBatch();
+      stmt.setInt(1, 20);
+      stmt.addBatch();
+      stmt.setInt(1, 30);
+      stmt.addBatch();
+
+      BigQueryJdbcException thrown = assertThrows(BigQueryJdbcException.class, stmt::executeBatch);
+      assertSame(appendFailure, thrown.getCause());
+      assertEquals(1, mocked.constructed().size());
+      verify(mocked.constructed().get(0), times(1)).close();
+      verify(writeClient, never()).close();
+      verify(writeClient, never())
+          .batchCommitWriteStreams(any(BatchCommitWriteStreamsRequest.class));
+
+      // Unpolled rows from the failed batch must not remain queued for the next executeBatch().
+      assertArrayEquals(new int[0], stmt.executeBatch());
+
+      stmt.setInt(1, 99);
+      stmt.addBatch();
+      assertArrayEquals(new int[] {1}, stmt.executeBatch());
+
+      assertEquals(2, mocked.constructed().size());
+      ArgumentCaptor<JsonArray> payloadCaptor = ArgumentCaptor.forClass(JsonArray.class);
+      verify(mocked.constructed().get(1)).append(payloadCaptor.capture(), anyLong());
+      assertEquals(1, payloadCaptor.getValue().size());
+      assertEquals("99", payloadCaptor.getValue().get(0).getAsJsonObject().get("c").getAsString());
+      verify(mocked.constructed().get(1), times(1)).close();
+    }
+  }
+
+  @Test
+  public void testExecuteBatch_writeApi_initializeFailureClosesWriterAndClearsBatch()
+      throws Exception {
+    BigQueryWriteClient writeClient =
+        mock(BigQueryWriteClient.class, withSettings().withoutAnnotations());
+    IOException initFailure = new IOException("createWriteStream failed");
+    try (BigQueryPreparedStatement stmt = createSwaInsertStatement(writeClient, 500);
+        MockedConstruction<BigQueryJdbcBulkInsertWriter> mocked =
+            mockConstruction(
+                BigQueryJdbcBulkInsertWriter.class,
+                (mockWriter, context) ->
+                    doThrow(initFailure).when(mockWriter).initialize(any(), any(), any()))) {
+      stmt.setInt(1, 10);
+      stmt.addBatch();
+
+      BigQueryJdbcException thrown = assertThrows(BigQueryJdbcException.class, stmt::executeBatch);
+      assertSame(initFailure, thrown.getCause());
+      assertEquals(1, mocked.constructed().size());
+      verify(mocked.constructed().get(0), times(1)).close();
+      verify(writeClient, never()).close();
+
+      assertArrayEquals(new int[0], stmt.executeBatch());
+      assertEquals(1, mocked.constructed().size());
     }
   }
 

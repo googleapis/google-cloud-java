@@ -16,16 +16,22 @@
 
 package com.google.cloud.bigquery.jdbc;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.withSettings;
 
 import com.google.api.gax.core.NoCredentialsProvider;
 import com.google.cloud.bigquery.storage.v1.BigQueryWriteClient;
 import com.google.cloud.bigquery.storage.v1.BigQueryWriteSettings;
 import com.google.cloud.bigquery.storage.v1.CreateWriteStreamRequest;
+import com.google.cloud.bigquery.storage.v1.JsonStreamWriter;
 import com.google.cloud.bigquery.storage.v1.TableName;
 import com.google.cloud.bigquery.storage.v1.TableSchema;
 import com.google.cloud.bigquery.storage.v1.WriteStream;
@@ -51,10 +57,31 @@ public class BigQueryJdbcBulkInsertWriterTest {
     when(mockClient.createWriteStream(any(CreateWriteStreamRequest.class))).thenReturn(stream);
 
     TableName tableName = TableName.of("test-project", "test_dataset", "test_table");
-    BigQueryJdbcBulkInsertWriter writer = new BigQueryJdbcBulkInsertWriter();
-    writer.initialize(tableName, mockClient, null);
+    try (BigQueryJdbcBulkInsertWriter writer = new BigQueryJdbcBulkInsertWriter()) {
+      writer.initialize(tableName, mockClient, null);
+      assertNotNull(writer.getStreamName());
+      verify(mockClient).getSettings();
+      assertFalse(writer.jsonStreamWriter.isUserClosed());
 
-    assertNotNull(writer.getStreamName());
-    verify(mockClient).getSettings();
+      writer.close();
+      assertTrue(writer.jsonStreamWriter.isUserClosed());
+    }
+    verify(mockClient, never()).close();
+  }
+
+  @Test
+  public void testClose_beforeInitializeIsNoOpAndClosesUnderlyingWriterOnce() {
+    JsonStreamWriter mockStreamWriter =
+        mock(JsonStreamWriter.class, withSettings().withoutAnnotations());
+    when(mockStreamWriter.isUserClosed()).thenReturn(false, true);
+
+    try (BigQueryJdbcBulkInsertWriter writer = new BigQueryJdbcBulkInsertWriter()) {
+      writer.close();
+
+      writer.jsonStreamWriter = mockStreamWriter;
+      writer.close();
+      writer.close();
+    }
+    verify(mockStreamWriter, times(1)).close();
   }
 }

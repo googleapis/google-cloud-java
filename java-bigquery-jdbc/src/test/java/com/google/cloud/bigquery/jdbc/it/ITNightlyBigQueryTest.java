@@ -51,6 +51,11 @@ import java.util.Arrays;
 import java.util.Properties;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.logging.Handler;
+import java.util.logging.Level;
+import java.util.logging.LogRecord;
+import java.util.logging.Logger;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Tag;
@@ -1196,6 +1201,75 @@ public class ITNightlyBigQueryTest extends ITBase {
 
     } catch (SQLException e) {
       throw new BigQueryJdbcException(e);
+    }
+  }
+
+  @Test
+  public void testBulkInsert_consecutiveBatchesReuseWriteClient() throws SQLException {
+    String qualifiedTable =
+        String.format("%s.JDBC_BULK_INSERT_CONSECUTIVE_TABLE_%d", DATASET, randomNumber);
+    String createQuery =
+        String.format("CREATE OR REPLACE TABLE %s (c_id STRING, c_val INT64);", qualifiedTable);
+    String insertQuery =
+        String.format("INSERT INTO %s (c_id, c_val) VALUES (?, ?);", qualifiedTable);
+    String url =
+        ITNightlyBigQueryTest.connection_uri
+            + "EnableWriteAPI=1;SWA_ActivationRowCount=3;SWA_AppendRowCount=500;";
+
+    bigQueryStatement.execute(createQuery);
+    Logger driverLogger = Logger.getLogger("com.google.cloud.bigquery");
+    Level previousLevel = driverLogger.getLevel();
+    driverLogger.setLevel(Level.INFO);
+    AtomicInteger swaBatchesLogged = new AtomicInteger();
+    final long testThreadId = Thread.currentThread().getId();
+    Handler swaLogHandler =
+        new Handler() {
+          @Override
+          public void publish(LogRecord record) {
+            if (record.getThreadID() == testThreadId
+                && record.getMessage() != null
+                && record.getMessage().contains("Using Write API for bulk INSERT operation.")) {
+              swaBatchesLogged.incrementAndGet();
+            }
+          }
+
+          @Override
+          public void flush() {}
+
+          @Override
+          public void close() {}
+        };
+    driverLogger.addHandler(swaLogHandler);
+    try (Connection connection = DriverManager.getConnection(url);
+        PreparedStatement statement = connection.prepareStatement(insertQuery);
+        Statement verifyStmt = connection.createStatement()) {
+      for (int batch = 0; batch < 2; batch++) {
+        for (int i = 0; i < 3; i++) {
+          int rowId = batch * 3 + i;
+          statement.setString(1, "row" + rowId);
+          statement.setInt(2, (rowId + 1) * 10);
+          statement.addBatch();
+        }
+        assertArrayEquals(new int[] {1, 1, 1}, statement.executeBatch());
+        assertEquals(batch + 1, swaBatchesLogged.get());
+      }
+
+      try (ResultSet rs =
+          verifyStmt.executeQuery(
+              String.format("SELECT c_id, c_val FROM %s ORDER BY c_val", qualifiedTable))) {
+        int expectedRow = 0;
+        while (rs.next()) {
+          assertEquals("row" + expectedRow, rs.getString(1));
+          assertEquals((expectedRow + 1) * 10L, rs.getLong(2));
+          assertFalse(rs.wasNull());
+          expectedRow++;
+        }
+        assertEquals(6, expectedRow);
+      }
+    } finally {
+      driverLogger.removeHandler(swaLogHandler);
+      driverLogger.setLevel(previousLevel);
+      bigQueryStatement.execute(String.format("DROP TABLE IF EXISTS %s", qualifiedTable));
     }
   }
 
