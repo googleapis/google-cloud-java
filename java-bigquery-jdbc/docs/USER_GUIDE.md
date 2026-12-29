@@ -404,8 +404,14 @@ For enterprise data ingestion and analytics extraction, the driver integrates wi
 - **Case-insensitive datasets (`is_case_insensitive = TRUE`):** Patterns without unescaped `%` or
   `_` (including `\_`-escaped literals) and substituted `DefaultDataset` values use direct lookups
   that resolve case-insensitively on BigQuery for **datasets and tables/views** (persistent
-  procedures and functions remain case-sensitive). Wildcard and unescaped-`_` patterns currently
-  match canonical stored casing only.
+  procedures and functions remain case-sensitive). In `getTables()` and `getColumns()`, a
+  `tableNamePattern` with unescaped `%` or `_` also ignores case when the schema is such a literal
+  dataset name or the substituted `DefaultDataset`: the pattern and table name are compared in
+  uppercase, matching BigQuery (`STRASSE%` matches `Straße_1`). The driver reads the dataset's
+  setting only when a listed table of a requested type differs from the pattern by case
+  alone—including on case-sensitive datasets and across projects in multi-project calls. That read
+  requires `bigquery.datasets.get`; without it the call fails. With a wildcard or `null`
+  `schemaPattern` (when `DefaultDataset` is not substituted), table patterns stay case-sensitive.
 - **Graph metadata (`EnableGraphMetadata=true`):** Graph rows match case-insensitively alongside
   REST rows; when `schemaPattern` has no `%` and contains `\` (such as `my\_dataset`),
   `getTables()` and `getColumns()` reject it with `BigQueryJdbcException` when graph rows are
