@@ -21,17 +21,13 @@ import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.exception.BigQueryJdbcRuntimeException;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryPropertyUtility;
 import com.google.common.annotations.VisibleForTesting;
-import com.google.common.base.CharMatcher;
-import com.google.common.base.Splitter;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 import io.opentelemetry.api.OpenTelemetry;
 import java.io.PrintWriter;
 import java.sql.Connection;
 import java.sql.SQLException;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.BiConsumer;
@@ -50,13 +46,6 @@ public class DataSource implements javax.sql.DataSource {
       new BigQueryJdbcCustomLogger(DataSource.class.getName());
   private String URL;
   static final ImmutableSet<Integer> VALID_JOB_CREATION_MODES = ImmutableSet.of(1, 2);
-  private static final Splitter OVERRIDE_ENTRY_SPLITTER = Splitter.on(CharMatcher.anyOf(",;"));
-  private static final CharMatcher VALID_OVERRIDE_KEY_CHAR =
-      CharMatcher.inRange('A', 'Z')
-          .or(CharMatcher.inRange('a', 'z'))
-          .or(CharMatcher.inRange('0', '9'))
-          .or(CharMatcher.is('_'))
-          .precomputed();
 
   private String projectId;
   private String defaultDataset;
@@ -443,6 +432,15 @@ public class DataSource implements javax.sql.DataSource {
     return dataSource;
   }
 
+  /**
+   * Returns a mutable map of canonical endpoint override keys ({@code BIGQUERY}, {@code OAUTH2},
+   * {@code READ_API}) to their configured endpoint values, preferring {@code EndpointOverrides}
+   * over {@code PrivateServiceConnectUris}. Returns an empty mutable map when neither property is
+   * configured.
+   *
+   * @throws BigQueryJdbcRuntimeException if the configured override string contains malformed
+   *     entries, unsupported keys, empty values, or duplicate keys
+   */
   public Map<String, String> getOverrideProperties() {
     try {
       return parseOverrideProperties();
@@ -456,46 +454,7 @@ public class DataSource implements javax.sql.DataSource {
     String psc = this.privateServiceConnect;
     String overridePropertiesString =
         isConfigured(overrides) ? overrides : (isConfigured(psc) ? psc : null);
-
-    Map<String, String> overrideProps = new HashMap<>();
-    if (overridePropertiesString == null) {
-      return overrideProps;
-    }
-
-    for (String rawEntry : OVERRIDE_ENTRY_SPLITTER.split(overridePropertiesString)) {
-      String entry = rawEntry.trim();
-      int eqIndex = entry.indexOf('=');
-      String rawKey = eqIndex > 0 ? entry.substring(0, eqIndex).trim() : "";
-      if (rawKey.isEmpty() || !VALID_OVERRIDE_KEY_CHAR.matchesAllOf(rawKey)) {
-        throw new BigQueryJdbcException(
-            "Malformed endpoint override entry. Expected comma- or semicolon-separated KEY=VALUE"
-                + " pairs.");
-      }
-      String canonicalKey = rawKey.toUpperCase(Locale.ROOT);
-      if (!BigQueryJdbcUrlUtility.OVERRIDE_PROPERTIES.contains(canonicalKey)) {
-        String safeKey = rawKey.length() > 32 ? rawKey.substring(0, 32) + "..." : rawKey;
-        String stsAlternative =
-            "STS".equals(canonicalKey)
-                ? " Configure STS via BYOID_TokenUri or token_url in the External Account JSON."
-                : "";
-        throw new BigQueryJdbcException(
-            String.format(
-                "Unsupported endpoint override property: %s. Supported keys: %s.%s",
-                safeKey,
-                String.join(", ", BigQueryJdbcUrlUtility.OVERRIDE_PROPERTIES),
-                stsAlternative));
-      }
-      String value = entry.substring(eqIndex + 1).trim();
-      if (value.isEmpty()) {
-        throw new BigQueryJdbcException(
-            String.format("Empty value for endpoint override property: %s", canonicalKey));
-      }
-      if (overrideProps.put(canonicalKey, value) != null) {
-        throw new BigQueryJdbcException(
-            String.format("Duplicate endpoint override property: %s", canonicalKey));
-      }
-    }
-    return overrideProps;
+    return BigQueryJdbcUrlUtility.parseOverrideProperties(overridePropertiesString);
   }
 
   /** An implementation of DataSource must include a public no-arg constructor. */

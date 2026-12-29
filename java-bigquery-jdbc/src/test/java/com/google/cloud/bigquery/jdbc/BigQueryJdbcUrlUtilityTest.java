@@ -795,4 +795,13 @@ public class BigQueryJdbcUrlUtilityTest extends BigQueryJdbcLoggingBaseTest {
     assertThat(ds.getOverrideProperties()).containsExactly("BIGQUERY", "https://a.example");
     assertThat(assertLogContains("Wrong value or unknown setting: OAUTH2")).isTrue();
   }
+
+  @Test
+  public void testTruncatePropertyKey_atAndAboveMaxLength() {
+    String exact32 = "A2345678901234567890123456789012";
+    assertThat(BigQueryJdbcUrlUtility.truncatePropertyKey("SHORT")).isEqualTo("SHORT");
+    assertThat(BigQueryJdbcUrlUtility.truncatePropertyKey(exact32)).isEqualTo(exact32);
+    assertThat(BigQueryJdbcUrlUtility.truncatePropertyKey(exact32 + "X"))
+        .isEqualTo(exact32 + "...");
+  }
 }

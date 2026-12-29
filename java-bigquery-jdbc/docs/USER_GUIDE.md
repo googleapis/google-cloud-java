@@ -618,7 +618,7 @@ The `EndpointOverrides` property allows redirecting traffic for individual Googl
 
 **Format**:
 ```
-EndpointOverrides=BIGQUERY=https://bigquery.googleapis.com,OAUTH2=https://oauth2.googleapis.com/token;
+EndpointOverrides=BIGQUERY=https://bigquery.googleapis.com,OAUTH2=https://oauth2.googleapis.com/token
 ```
 
 **Supported Service Keys**:
