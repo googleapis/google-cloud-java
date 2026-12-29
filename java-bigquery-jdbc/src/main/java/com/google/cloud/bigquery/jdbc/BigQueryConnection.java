@@ -577,7 +577,7 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
         try {
           this.bigQueryWriteClient = getBigQueryWriteClientConnection();
         } catch (IOException e) {
-          throw new BigQueryJdbcRuntimeException("Failed to initialize BigQueryWriteClient", e);
+          throw new BigQueryJdbcException("Failed to initialize BigQueryWriteClient", e);
         }
       }
       return this.bigQueryWriteClient;
