@@ -953,7 +953,7 @@ public class HttpBigQueryRpcTest {
       verifySpan(
           "com.google.cloud.bigquery.BigQueryRpc.getQueryJob",
           "JobService",
-          "GetQueryResults",
+          "GetJob",
           RESOURCE_PROJECT_PREFIX + PROJECT_ID + "/jobs/" + JOB_ID,
           attributes);
     }
