@@ -541,11 +541,20 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
   }
 
   /**
+   * Invoked under {@link #cancelLock} during cancellation to detach subclass resources and return a
+   * wait-free action executed immediately after releasing the lock.
+   */
+  Runnable onCancelLocked() {
+    return () -> {};
+  }
+
+  /**
    * Cancels running jobs and releases statement resources without recording telemetry. Used by
    * {@link #close()}, where cancellation is housekeeping, not a user-initiated cancel.
    */
   private void cancelInternal(boolean closing) throws SQLException {
     LOG.finer("Statement %s cancelled internally", this);
+    Runnable cancelAction;
     List<JobId> jobsToCancel;
     ResultSet rsToClose;
     BigQueryConnection connToRemove;
@@ -554,6 +563,7 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
         checkClosed();
       }
       this.isCanceled = true;
+      cancelAction = onCancelLocked();
       jobsToCancel = new ArrayList<>(this.jobIds.size());
       for (JobId jobId : this.jobIds) {
         if (this.cancelingJobIds.add(jobId)) {
@@ -571,6 +581,11 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
       connToRemove = closing ? this.connection : null;
     }
     SQLException primary = null;
+    try {
+      cancelAction.run();
+    } catch (RuntimeException e) {
+      primary = BigQueryConnection.accumulateException(primary, new BigQueryJdbcException(e));
+    }
     if (rsToClose != null) {
       try {
         rsToClose.close();

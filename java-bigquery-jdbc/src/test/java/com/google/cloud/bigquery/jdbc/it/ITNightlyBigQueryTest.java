@@ -47,8 +47,11 @@ import java.sql.Statement;
 import java.sql.Struct;
 import java.sql.Time;
 import java.sql.Timestamp;
+import java.sql.Types;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Properties;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -1416,6 +1419,94 @@ public class ITNightlyBigQueryTest extends ITBase {
               String.format("SELECT COUNT(*) FROM %s WHERE c_a >= 20", table))) {
         assertTrue(rs.next());
         assertEquals(0L, rs.getLong(1));
+      }
+    } finally {
+      bigQueryStatement.execute(String.format("DROP TABLE IF EXISTS %s", table));
+    }
+  }
+
+  @Test
+  public void testBulkInsert_consecutiveSwaClearBatchAndPartialSqlFallback() throws SQLException {
+    String table = DATASET + ".JDBC_BULK_INSERT_LIFECYCLE_" + randomNumber;
+    String swaUrl =
+        ITNightlyBigQueryTest.connection_uri
+            + "EnableWriteAPI=1;SWA_ActivationRowCount=2;SWA_AppendRowCount=2;";
+    bigQueryStatement.execute(
+        String.format("CREATE OR REPLACE TABLE %s (id INT64 NOT NULL, val INT64);", table));
+    try (Connection conn = DriverManager.getConnection(swaUrl);
+        Statement verifyStmt = conn.createStatement()) {
+      String insertSql = String.format("INSERT INTO %s (id, val) VALUES (?, ?)", table);
+      // Two consecutive SWA executeBatch() calls on one connection + clearBatch() discard.
+      try (SwaLogCapture swaLogs = new SwaLogCapture();
+          PreparedStatement ps = conn.prepareStatement(insertSql)) {
+        ps.setInt(1, 999);
+        ps.setInt(2, 999);
+        ps.addBatch();
+        ps.clearBatch();
+        assertArrayEquals(new int[0], ps.executeBatch());
+
+        for (int i = 1; i <= 3; i++) {
+          ps.setInt(1, i);
+          ps.setInt(2, i * 10);
+          ps.addBatch();
+        }
+        assertArrayEquals(new int[] {1, 1, 1}, ps.executeBatch());
+
+        for (int i = 4; i <= 5; i++) {
+          ps.setInt(1, i);
+          ps.setInt(2, i * 10);
+          ps.addBatch();
+        }
+        assertArrayEquals(new int[] {1, 1}, ps.executeBatch());
+        assertEquals(2, swaLogs.count());
+      }
+
+      // Incompatible batch (NULL for REQUIRED id) falls back to SQL DML and fails without blocking
+      // a subsequent valid SWA batch on the same statement.
+      try (SwaLogCapture swaLogs = new SwaLogCapture();
+          PreparedStatement ps = conn.prepareStatement(insertSql)) {
+        ps.setInt(1, 6);
+        ps.setInt(2, 60);
+        ps.addBatch();
+        ps.setNull(1, Types.BIGINT);
+        ps.setInt(2, 70);
+        ps.addBatch();
+        assertThrows(SQLException.class, ps::executeBatch);
+        assertEquals(0, swaLogs.count());
+
+        ps.setInt(1, 8);
+        ps.setInt(2, 80);
+        ps.addBatch();
+        ps.setInt(1, 9);
+        ps.setInt(2, 90);
+        ps.addBatch();
+        assertArrayEquals(new int[] {1, 1}, ps.executeBatch());
+        assertEquals(1, swaLogs.count());
+      }
+
+      // 3-row SQL-fallback batch failing on row 2 persists row 1 (autoCommit=true).
+      try (SwaLogCapture swaLogs = new SwaLogCapture();
+          PreparedStatement ps =
+              conn.prepareStatement(
+                  String.format(
+                      "INSERT INTO %s (id, val) VALUES (?, CAST(10 / ? AS INT64))", table))) {
+        int[][] rows = {{100, 1}, {101, 0}, {102, 1}};
+        for (int[] row : rows) {
+          ps.setInt(1, row[0]);
+          ps.setInt(2, row[1]);
+          ps.addBatch();
+        }
+        assertThrows(SQLException.class, ps::executeBatch);
+        assertEquals(0, swaLogs.count());
+      }
+
+      try (ResultSet rs =
+          verifyStmt.executeQuery(String.format("SELECT id FROM %s ORDER BY id", table))) {
+        List<Integer> ids = new ArrayList<>();
+        while (rs.next()) {
+          ids.add(rs.getInt(1));
+        }
+        assertEquals(Arrays.asList(1, 2, 3, 4, 5, 6, 8, 9, 100), ids);
       }
     } finally {
       bigQueryStatement.execute(String.format("DROP TABLE IF EXISTS %s", table));
