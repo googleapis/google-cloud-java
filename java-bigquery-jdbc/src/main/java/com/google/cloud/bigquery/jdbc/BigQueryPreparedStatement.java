@@ -20,6 +20,7 @@ import com.google.api.gax.retrying.RetrySettings;
 import com.google.api.services.bigquery.model.QueryParameter;
 import com.google.cloud.Tuple;
 import com.google.cloud.bigquery.BigQueryException;
+import com.google.cloud.bigquery.Field;
 import com.google.cloud.bigquery.FieldList;
 import com.google.cloud.bigquery.JobStatistics.QueryStatistics;
 import com.google.cloud.bigquery.JobStatistics.QueryStatistics.StatementType;
@@ -84,6 +85,7 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
   private static final long MAX_SQL_BATCH_REQUEST_BYTES_SOFT = 8_000_000L;
   private static final long MAX_SQL_BATCH_REQUEST_BYTES_HARD = 10_000_000L;
   private static final long SQL_BATCH_CONFIG_OVERHEAD_BYTES = 4_096L;
+  static final int MAX_DECIMAL_UNSCALED_BITS = 430;
   // parameterHandler is inherited from BigQueryStatement
   protected final int parameterCount;
   protected String currentQuery;
@@ -95,6 +97,7 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
   private TableName insertTableName = null;
   // Per-object adoption signal for getMetaData(); see BigQueryParameterHandler#bindingRecorded.
   private boolean resultSetMetadataRecorded;
+  private boolean fallbackReasonLogged;
 
   BigQueryPreparedStatement(BigQueryConnection connection, String query) throws SQLException {
     this(connection, query, false, true);
@@ -424,6 +427,7 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
     // The constructor's dry run may have happened before the target table existed.
     if (this.insertSchema == null
         && this.querySettings.isUseWriteAPI()
+        && sessionOrTransactionBlockReason(this.connection) == null
         && this.batchParameters.size() >= this.querySettings.getWriteAPIActivationRowCount()) {
       try {
         captureInsertMetadata(
@@ -583,11 +587,9 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
       }
       List<QueryParameterValue> rowParams = new ArrayList<>(row.size());
       long rowParamBytes = 0L;
-      for (BigQueryJdbcParameter parameter : row) {
-        Object formatted =
-            BigQueryParameterHandler.formatValueForQueryParameter(
-                parameter.getValue(), parameter.getSqlType(), enableTimestampPicos);
-        QueryParameterValue paramValue = QueryParameterValue.of(formatted, parameter.getSqlType());
+      for (int p = 0; p < row.size(); p++) {
+        QueryParameterValue paramValue =
+            BigQueryParameterHandler.toQueryParameterValue(p + 1, row.get(p), enableTimestampPicos);
         String wire = paramValue.getValue();
         rowParamBytes += wire == null ? 64L : jsonEscapedUtf8Bytes(wire) + 128L;
         long singleRequestBytes = SQL_BATCH_CONFIG_OVERHEAD_BYTES + singleJsonBytes + rowParamBytes;
@@ -725,12 +727,20 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
     JsonObject rowObject = new JsonObject();
     for (int j = 0; j < parameterList.size(); j++) {
       BigQueryJdbcParameter parameter = parameterList.get(j);
-      if (parameter.getValue() == null) {
-        rowObject.add(fieldLists.get(j).getName(), JsonNull.INSTANCE);
+      String columnName = fieldLists.get(j).getName();
+      Object value = parameter.getValue();
+      if (value == null) {
+        rowObject.add(columnName, JsonNull.INSTANCE);
       } else if (parameter.getSqlType() == StandardSQLTypeName.STRING) {
-        rowObject.addProperty(fieldLists.get(j).getName(), parameter.getValue().toString());
+        rowObject.addProperty(columnName, value.toString());
+      } else if (value instanceof Float) {
+        rowObject.addProperty(columnName, gson.toJson(((Float) value).doubleValue()));
+      } else if (value instanceof BigDecimal) {
+        BigDecimal normalized = normalizeNumericSource((BigDecimal) value);
+        rowObject.addProperty(
+            columnName, normalized != null ? normalized.toPlainString() : gson.toJson(value));
       } else {
-        rowObject.addProperty(fieldLists.get(j).getName(), gson.toJson(parameter.getValue()));
+        rowObject.addProperty(columnName, gson.toJson(value));
       }
     }
     return rowObject;
@@ -760,10 +770,176 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
 
   Boolean useWriteAPI() {
     LOG.finer("++enter++");
-    return this.querySettings.isUseWriteAPI()
-        // the constructor dry run already confirmed a single-table INSERT
-        && this.insertSchema != null
-        && this.batchParameters.size() >= this.querySettings.getWriteAPIActivationRowCount();
+    if (!this.querySettings.isUseWriteAPI()
+        || this.batchParameters.size() < this.querySettings.getWriteAPIActivationRowCount()) {
+      return false;
+    }
+    String reason = sessionOrTransactionBlockReason(this.connection);
+    if (reason != null) {
+      logWriteApiFallbackOnce(reason);
+      return false;
+    }
+    // The dry run already confirmed a single-table INSERT when insertSchema is non-null.
+    if (this.insertSchema == null) {
+      logWriteApiFallbackOnce(
+          "statement is not a single-table INSERT or its target schema is unavailable");
+      return false;
+    }
+    if (!isPhase1BatchCompatible(this.insertSchema.getFields(), this.batchParameters)) {
+      logWriteApiFallbackOnce("batch contains bindings routed to standard SQL DML");
+      return false;
+    }
+    return true;
+  }
+
+  private void logWriteApiFallbackOnce(String reason) {
+    if (!this.fallbackReasonLogged) {
+      this.fallbackReasonLogged = true;
+      LOG.warning("Skipping Write API for batch (%s); using standard SQL DML.", reason);
+    }
+  }
+
+  private static boolean hasActiveSession(BigQueryConnection conn) {
+    return conn.isSessionEnabled() || conn.getSessionStateSnapshot().sessionInfo != null;
+  }
+
+  private String sessionOrTransactionBlockReason(BigQueryConnection conn) {
+    if (conn == null) {
+      return "connection is unavailable";
+    }
+    if (!conn.isAutoCommitEnabled() || conn.isTransactionStarted()) {
+      return "transaction or autoCommit=false is active";
+    }
+    if (hasActiveSession(conn)) {
+      return "BigQuery session is active";
+    }
+    if (getUseLegacySql()) {
+      return "legacy SQL dialect is enabled";
+    }
+    return null;
+  }
+
+  // Conservative allowlist of bindings JsonStreamWriter encodes compatibly with SQL DML.
+  static boolean isPhase1BatchCompatible(
+      FieldList insertFields, Iterable<ArrayList<BigQueryJdbcParameter>> batch) {
+    if (insertFields == null || insertFields.isEmpty()) {
+      return false;
+    }
+    for (ArrayList<BigQueryJdbcParameter> row : batch) {
+      if (row.size() != insertFields.size()) {
+        return false;
+      }
+      for (int i = 0; i < row.size(); i++) {
+        BigQueryJdbcParameter param = row.get(i);
+        Field field = insertFields.get(i);
+        if (param == null
+            || !param.isBound()
+            || field.getMode() == Field.Mode.REPEATED
+            || field.getType() == null) {
+          return false;
+        }
+        StandardSQLTypeName colType = field.getType().getStandardType();
+        StandardSQLTypeName paramType = param.getSqlType();
+        Object value = param.getValue();
+        if (colType == null || paramType == null) {
+          return false;
+        }
+        if (value == null) {
+          if (field.getMode() == Field.Mode.REQUIRED
+              || !isPhase1NullAssignable(colType, paramType)) {
+            return false;
+          }
+        } else if (!isPhase1ValueCompatible(colType, paramType, value)) {
+          return false;
+        }
+      }
+    }
+    return true;
+  }
+
+  private static boolean isPhase1NullAssignable(
+      StandardSQLTypeName colType, StandardSQLTypeName paramType) {
+    switch (colType) {
+      case BOOL:
+      case STRING:
+      case BYTES:
+      case INT64:
+      case DATE:
+      case TIME:
+      case TIMESTAMP:
+        return paramType == colType;
+      case FLOAT64:
+        return paramType == StandardSQLTypeName.FLOAT64
+            || paramType == StandardSQLTypeName.INT64
+            || paramType == StandardSQLTypeName.NUMERIC;
+      case NUMERIC:
+        return paramType == StandardSQLTypeName.NUMERIC || paramType == StandardSQLTypeName.INT64;
+      case BIGNUMERIC:
+        return paramType == StandardSQLTypeName.BIGNUMERIC
+            || paramType == StandardSQLTypeName.NUMERIC
+            || paramType == StandardSQLTypeName.INT64;
+      case DATETIME:
+      case JSON:
+      case GEOGRAPHY:
+      case INTERVAL:
+        return paramType == colType || paramType == StandardSQLTypeName.STRING;
+      default:
+        return false;
+    }
+  }
+
+  private static boolean isPhase1ValueCompatible(
+      StandardSQLTypeName colType, StandardSQLTypeName paramType, Object value) {
+    switch (colType) {
+      case BOOL:
+        return paramType == StandardSQLTypeName.BOOL && value instanceof Boolean;
+      case STRING:
+      case JSON:
+      case GEOGRAPHY:
+      case INTERVAL:
+        return paramType == StandardSQLTypeName.STRING && value instanceof String;
+      case INT64:
+        return paramType == StandardSQLTypeName.INT64 && isWholeInt64(value);
+      case FLOAT64:
+        if (paramType == StandardSQLTypeName.FLOAT64) {
+          return (value instanceof Double || value instanceof Float)
+              && Double.isFinite(((Number) value).doubleValue());
+        }
+        return (paramType == StandardSQLTypeName.INT64 && isWholeInt64(value))
+            || (paramType == StandardSQLTypeName.NUMERIC
+                && value instanceof BigDecimal
+                && normalizeNumericSource((BigDecimal) value) != null);
+      case NUMERIC:
+      case BIGNUMERIC:
+        return (paramType == StandardSQLTypeName.INT64 && isWholeInt64(value))
+            || (paramType == StandardSQLTypeName.NUMERIC
+                && value instanceof BigDecimal
+                && normalizeNumericSource((BigDecimal) value) != null);
+      default:
+        return false;
+    }
+  }
+
+  static boolean isWholeInt64(Object value) {
+    return value instanceof Long
+        || value instanceof Integer
+        || value instanceof Short
+        || value instanceof Byte;
+  }
+
+  static BigDecimal normalizeNumericSource(BigDecimal value) {
+    if (value.signum() == 0) {
+      return BigDecimal.ZERO;
+    }
+    if (value.unscaledValue().bitLength() > MAX_DECIMAL_UNSCALED_BITS) {
+      return null;
+    }
+    long intDigits = (long) value.precision() - (long) value.scale();
+    if (intDigits > 29L || intDigits <= -9L) {
+      return null;
+    }
+    BigDecimal normalized = value.stripTrailingZeros();
+    return normalized.scale() <= 9 ? normalized : null;
   }
 
   @Override

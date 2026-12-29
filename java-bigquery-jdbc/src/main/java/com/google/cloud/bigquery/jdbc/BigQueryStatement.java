@@ -1694,9 +1694,9 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
     return queryConfigBuilder;
   }
 
-  private boolean getUseLegacySql() {
-    return QueryDialectType.BIG_QUERY.equals(
-        QueryDialectType.valueOf(this.querySettings.getQueryDialect()));
+  boolean getUseLegacySql() {
+    String dialect = this.querySettings.getQueryDialect();
+    return dialect != null && QueryDialectType.BIG_QUERY.equals(QueryDialectType.valueOf(dialect));
   }
 
   boolean isEnableTimestampPicos() {

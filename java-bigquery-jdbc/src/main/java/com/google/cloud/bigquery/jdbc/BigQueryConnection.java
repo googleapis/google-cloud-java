@@ -1132,6 +1132,10 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
     return this.autoCommit;
   }
 
+  boolean isAutoCommitEnabled() {
+    return this.autoCommit;
+  }
+
   @Override
   public void setAutoCommit(boolean autoCommit) throws SQLException {
     checkClosed();

@@ -29,6 +29,7 @@ import java.sql.Date;
 import java.sql.SQLException;
 import java.sql.Time;
 import java.sql.Timestamp;
+import java.time.DateTimeException;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -168,17 +169,36 @@ class BigQueryParameterHandler {
                 i, this.parametersArraySize));
       }
 
-      Object parameterValue = getParameter(i);
-      StandardSQLTypeName sqlType = getSqlType(i);
-      parameterValue =
-          formatValueForQueryParameter(parameterValue, sqlType, this.enableTimestampPicos);
+      BigQueryJdbcParameter parameter = this.parametersList.get(arrayIndex);
+      QueryParameterValue queryParam =
+          toQueryParameterValue(i, parameter, this.enableTimestampPicos);
       LOG.finest(
-          "Parameter %s of type %s at index %s added to QueryJobConfiguration",
-          parameterValue, sqlType, i);
-      jobConfigurationBuilder.addPositionalParameter(
-          QueryParameterValue.of(parameterValue, sqlType));
+          "Parameter of type %s (isNull=%s) at index %d added to QueryJobConfiguration",
+          parameter.getSqlType(), parameter.getValue() == null, i);
+      jobConfigurationBuilder.addPositionalParameter(queryParam);
     }
     return jobConfigurationBuilder;
+  }
+
+  static QueryParameterValue toQueryParameterValue(
+      int index, BigQueryJdbcParameter parameter, boolean enableTimestampPicos)
+      throws BigQueryJdbcException {
+    StandardSQLTypeName sqlType = parameter.getSqlType();
+    try {
+      Object formatted =
+          formatValueForQueryParameter(parameter.getValue(), sqlType, enableTimestampPicos);
+      return QueryParameterValue.of(formatted, sqlType);
+    } catch (IllegalArgumentException
+        | ArithmeticException
+        | DateTimeException
+        | UnsupportedOperationException ex) {
+      // Deliberately omit chaining ex: QueryParameterValue quotes raw input (for example in
+      // DateTimeParseException), which BigQueryJdbcContextProxy logs at SEVERE.
+      throw new BigQueryJdbcException(
+          String.format(
+              "Failed to convert parameter %d for type %s (%s).",
+              index, sqlType, ex.getClass().getSimpleName()));
+    }
   }
 
   static Object formatValueForQueryParameter(
@@ -186,13 +206,17 @@ class BigQueryParameterHandler {
     if (parameterValue == null) {
       return null;
     }
-    if (sqlType == StandardSQLTypeName.INT64
-        && (parameterValue instanceof Short
-            || parameterValue instanceof Byte
-            || parameterValue instanceof BigInteger)) {
-      return ((Number) parameterValue).longValue();
+    if (sqlType == StandardSQLTypeName.INT64) {
+      if (parameterValue instanceof BigInteger) {
+        return ((BigInteger) parameterValue).longValueExact();
+      }
+      if (parameterValue instanceof Short || parameterValue instanceof Byte) {
+        return ((Number) parameterValue).longValue();
+      }
     }
-    if (sqlType == StandardSQLTypeName.FLOAT64 && parameterValue instanceof Float) {
+    if (sqlType == StandardSQLTypeName.FLOAT64
+        && (parameterValue instanceof Float
+            || BigQueryPreparedStatement.isWholeInt64(parameterValue))) {
       return ((Number) parameterValue).doubleValue();
     }
     if (sqlType == StandardSQLTypeName.TIMESTAMP) {

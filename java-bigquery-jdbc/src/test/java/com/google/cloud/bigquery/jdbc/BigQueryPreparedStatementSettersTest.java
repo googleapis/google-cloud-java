@@ -690,6 +690,7 @@ public class BigQueryPreparedStatementSettersTest {
     when(bigQuery.create(any(JobInfo.class))).thenReturn(dryRunJob);
 
     when(connection.getBigQuery()).thenReturn(bigQuery);
+    when(connection.isAutoCommitEnabled()).thenReturn(true);
     when(connection.isEnableWriteAPI()).thenReturn(true);
     when(connection.getWriteAPIActivationRowCount()).thenReturn(1);
     when(connection.getWriteAPIAppendRowCount()).thenReturn(appendRowCount);

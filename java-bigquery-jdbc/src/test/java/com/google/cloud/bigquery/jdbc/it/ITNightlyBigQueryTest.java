@@ -33,6 +33,7 @@ import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.exception.BigQueryJdbcSqlSyntaxErrorException;
 import com.google.cloud.bigquery.jdbc.BigQueryConnection;
 import com.google.cloud.bigquery.jdbc.BigQueryDriver;
+import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.sql.Connection;
 import java.sql.Date;
@@ -1204,6 +1205,48 @@ public class ITNightlyBigQueryTest extends ITBase {
     }
   }
 
+  private static final class SwaLogCapture implements AutoCloseable {
+    private final Logger logger;
+    private final Level previousLevel;
+    private final Handler handler;
+    private final AtomicInteger count = new AtomicInteger();
+
+    SwaLogCapture() {
+      this.logger = Logger.getLogger("com.google.cloud.bigquery");
+      this.previousLevel = this.logger.getLevel();
+      this.logger.setLevel(Level.INFO);
+      final long testThreadId = Thread.currentThread().getId();
+      this.handler =
+          new Handler() {
+            @Override
+            public void publish(LogRecord record) {
+              if (record.getThreadID() == testThreadId
+                  && record.getMessage() != null
+                  && record.getMessage().contains("Using Write API for bulk INSERT operation.")) {
+                count.incrementAndGet();
+              }
+            }
+
+            @Override
+            public void flush() {}
+
+            @Override
+            public void close() {}
+          };
+      this.logger.addHandler(this.handler);
+    }
+
+    int count() {
+      return this.count.get();
+    }
+
+    @Override
+    public void close() {
+      this.logger.removeHandler(this.handler);
+      this.logger.setLevel(this.previousLevel);
+    }
+  }
+
   @Test
   public void testBulkInsert_consecutiveBatchesReuseWriteClient() throws SQLException {
     String qualifiedTable =
@@ -1217,30 +1260,8 @@ public class ITNightlyBigQueryTest extends ITBase {
             + "EnableWriteAPI=1;SWA_ActivationRowCount=3;SWA_AppendRowCount=500;";
 
     bigQueryStatement.execute(createQuery);
-    Logger driverLogger = Logger.getLogger("com.google.cloud.bigquery");
-    Level previousLevel = driverLogger.getLevel();
-    driverLogger.setLevel(Level.INFO);
-    AtomicInteger swaBatchesLogged = new AtomicInteger();
-    final long testThreadId = Thread.currentThread().getId();
-    Handler swaLogHandler =
-        new Handler() {
-          @Override
-          public void publish(LogRecord record) {
-            if (record.getThreadID() == testThreadId
-                && record.getMessage() != null
-                && record.getMessage().contains("Using Write API for bulk INSERT operation.")) {
-              swaBatchesLogged.incrementAndGet();
-            }
-          }
-
-          @Override
-          public void flush() {}
-
-          @Override
-          public void close() {}
-        };
-    driverLogger.addHandler(swaLogHandler);
-    try (Connection connection = DriverManager.getConnection(url);
+    try (SwaLogCapture swaLogs = new SwaLogCapture();
+        Connection connection = DriverManager.getConnection(url);
         PreparedStatement statement = connection.prepareStatement(insertQuery);
         Statement verifyStmt = connection.createStatement()) {
       for (int batch = 0; batch < 2; batch++) {
@@ -1251,7 +1272,7 @@ public class ITNightlyBigQueryTest extends ITBase {
           statement.addBatch();
         }
         assertArrayEquals(new int[] {1, 1, 1}, statement.executeBatch());
-        assertEquals(batch + 1, swaBatchesLogged.get());
+        assertEquals(batch + 1, swaLogs.count());
       }
 
       try (ResultSet rs =
@@ -1267,8 +1288,62 @@ public class ITNightlyBigQueryTest extends ITBase {
         assertEquals(6, expectedRow);
       }
     } finally {
-      driverLogger.removeHandler(swaLogHandler);
-      driverLogger.setLevel(previousLevel);
+      bigQueryStatement.execute(String.format("DROP TABLE IF EXISTS %s", qualifiedTable));
+    }
+  }
+
+  @Test
+  public void testBulkInsert_phase1JsonAndFloatParity() throws SQLException {
+    String qualifiedTable =
+        String.format("%s.JDBC_BULK_INSERT_PHASE1_PARITY_%d", DATASET, randomNumber);
+    String createQuery =
+        String.format(
+            "CREATE OR REPLACE TABLE %s (c_id INT64, c_float FLOAT64, c_num NUMERIC, c_json JSON);",
+            qualifiedTable);
+    String insertQuery =
+        String.format(
+            "INSERT INTO %s (c_id, c_float, c_num, c_json) VALUES (?, ?, ?, ?);", qualifiedTable);
+    String url =
+        ITNightlyBigQueryTest.connection_uri
+            + "EnableWriteAPI=1;SWA_ActivationRowCount=3;SWA_AppendRowCount=500;";
+    float[] floats = {0.1f, 3.14f, Float.MIN_VALUE};
+    BigDecimal[] nums = {
+      new BigDecimal("1.2300000000"), new BigDecimal("0E+50"), new BigDecimal("0.0000000010")
+    };
+    BigDecimal[] expectedNums = {
+      new BigDecimal("1.23"), BigDecimal.ZERO, new BigDecimal("0.000000001")
+    };
+
+    bigQueryStatement.execute(createQuery);
+    try (SwaLogCapture swaLogs = new SwaLogCapture();
+        Connection connection = DriverManager.getConnection(url);
+        PreparedStatement statement = connection.prepareStatement(insertQuery);
+        Statement verifyStmt = connection.createStatement()) {
+      for (int i = 0; i < 3; i++) {
+        statement.setInt(1, i);
+        statement.setFloat(2, floats[i]);
+        statement.setBigDecimal(3, nums[i]);
+        statement.setString(4, "{\"k\":" + i + "}");
+        statement.addBatch();
+      }
+      assertArrayEquals(new int[] {1, 1, 1}, statement.executeBatch());
+      assertEquals(1, swaLogs.count());
+
+      try (ResultSet rs =
+          verifyStmt.executeQuery(
+              String.format(
+                  "SELECT c_id, c_float, c_num, c_json FROM %s ORDER BY c_id", qualifiedTable))) {
+        for (int i = 0; i < 3; i++) {
+          assertTrue(rs.next());
+          assertEquals(
+              Double.doubleToLongBits((double) floats[i]),
+              Double.doubleToLongBits(rs.getDouble("c_float")));
+          assertEquals(0, expectedNums[i].compareTo(rs.getBigDecimal("c_num")));
+          assertEquals("{\"k\":" + i + "}", rs.getString("c_json"));
+        }
+        assertFalse(rs.next());
+      }
+    } finally {
       bigQueryStatement.execute(String.format("DROP TABLE IF EXISTS %s", qualifiedTable));
     }
   }
