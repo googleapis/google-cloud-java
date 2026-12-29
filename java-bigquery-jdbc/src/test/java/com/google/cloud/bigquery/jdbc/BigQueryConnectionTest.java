@@ -1520,22 +1520,27 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
     }
   }
 
+  private static BigQueryError sessionNotFoundError(String sessionId) {
+    return new BigQueryError("notFound", null, "Not found: Session " + sessionId);
+  }
+
+  private static BigQueryException sessionNotFoundException(String sessionId) {
+    BigQueryError error = sessionNotFoundError(sessionId);
+    return new BigQueryException(404, error.getMessage(), error);
+  }
+
   private static Stream<Arguments> cleanAbortSessionOutcomes() {
     String sessionId = "driver_query_session_1";
-    String expiredMsg = "Session " + sessionId + " has expired and is no longer available.";
-    String notFoundMsg = "Not found: Session " + sessionId;
-    BigQueryError expired = new BigQueryError("resourcesExceeded", null, expiredMsg);
-    BigQueryError notFound = new BigQueryError("notFound", null, notFoundMsg);
     return Stream.of(
         Arguments.of("abort succeeds", null),
+        Arguments.of("400 resourcesExceeded expired", sessionExpiredException(sessionId)),
+        Arguments.of("404 notFound missing", sessionNotFoundException(sessionId)),
         Arguments.of(
-            "400 resourcesExceeded expired", new BigQueryException(400, expiredMsg, expired)),
-        Arguments.of("404 notFound missing", new BigQueryException(404, notFoundMsg, notFound)),
-        Arguments.of(
-            "code 0 singleton expired", new BigQueryException(Collections.singletonList(expired))),
+            "code 0 singleton expired",
+            new BigQueryException(Collections.singletonList(sessionExpiredError(sessionId)))),
         Arguments.of(
             "code 0 singleton missing",
-            new BigQueryException(Collections.singletonList(notFound))));
+            new BigQueryException(Collections.singletonList(sessionNotFoundError(sessionId)))));
   }
 
   @ParameterizedTest(name = "{0}")
@@ -1958,14 +1963,10 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
 
   private static Stream<Arguments> nonTerminalAbortSessionErrors() {
     String sessionId = "driver_session_503";
-    String expiredMsg = "Session " + sessionId + " has expired and is no longer available.";
-    String notFoundMsg = "Not found: Session " + sessionId;
     String genericMsg = "Resources exceeded during query execution: cpu";
-    String otherExpiredMsg = "Session other_session has expired and is no longer available.";
-    String otherNotFoundMsg = "Not found: Session other_session";
     String projectNotFoundMsg = "Not found: Project test-project";
-    BigQueryError expired = new BigQueryError("resourcesExceeded", null, expiredMsg);
-    BigQueryError notFound = new BigQueryError("notFound", null, notFoundMsg);
+    BigQueryError expired = sessionExpiredError(sessionId);
+    BigQueryError notFound = sessionNotFoundError(sessionId);
     return Stream.of(
         Arguments.of("503 unavailable", new BigQueryException(503, "session abort unavailable")),
         Arguments.of(
@@ -1973,25 +1974,24 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
             new BigQueryException(
                 400, genericMsg, new BigQueryError("resourcesExceeded", null, genericMsg))),
         Arguments.of(
-            "400 resourcesExceeded wrong session",
-            new BigQueryException(
-                400,
-                otherExpiredMsg,
-                new BigQueryError("resourcesExceeded", null, otherExpiredMsg))),
+            "400 resourcesExceeded wrong session", sessionExpiredException("other_session")),
         Arguments.of(
             "404 notFound non-session project",
             new BigQueryException(
                 404, projectNotFoundMsg, new BigQueryError("notFound", null, projectNotFoundMsg))),
+        Arguments.of("404 notFound wrong session", sessionNotFoundException("other_session")),
         Arguments.of(
-            "404 notFound wrong session",
-            new BigQueryException(
-                404, otherNotFoundMsg, new BigQueryError("notFound", null, otherNotFoundMsg))),
-        Arguments.of("404 with resourcesExceeded", new BigQueryException(404, expiredMsg, expired)),
-        Arguments.of("400 with notFound", new BigQueryException(400, notFoundMsg, notFound)),
+            "404 with resourcesExceeded",
+            new BigQueryException(404, expired.getMessage(), expired)),
+        Arguments.of(
+            "400 with notFound", new BigQueryException(400, notFound.getMessage(), notFound)),
         Arguments.of(
             "400 invalid reason",
-            new BigQueryException(400, expiredMsg, new BigQueryError("invalid", null, expiredMsg))),
-        Arguments.of("400 null errors", new BigQueryException(400, expiredMsg)),
+            new BigQueryException(
+                400,
+                expired.getMessage(),
+                new BigQueryError("invalid", null, expired.getMessage()))),
+        Arguments.of("400 null errors", new BigQueryException(400, expired.getMessage())),
         Arguments.of(
             "code 0 mixed error list",
             new BigQueryException(
@@ -2031,7 +2031,6 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
   public void testResetForReuse_preservesRollbackRetryWhenAbortReportsExpiredAfterRollbackFailure()
       throws Exception {
     String sessionId = "driver_tx_expired_session";
-    String expiredMsg = "Session " + sessionId + " has expired and is no longer available.";
     BigQuery mockBigQuery = mock(BigQuery.class);
     SessionInfo sessionInfo = mock(SessionInfo.class);
     when(sessionInfo.getSessionId()).thenReturn(sessionId);
@@ -2039,9 +2038,7 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
     when(beginResult.getSessionInfo()).thenReturn(sessionInfo);
     when(mockBigQuery.query(any(QueryJobConfiguration.class)))
         .thenReturn(beginResult)
-        .thenThrow(
-            new BigQueryException(
-                400, expiredMsg, new BigQueryError("resourcesExceeded", null, expiredMsg)));
+        .thenThrow(sessionExpiredException(sessionId));
 
     Job rollbackJob = mock(Job.class);
     when(rollbackJob.waitFor()).thenReturn(rollbackJob);

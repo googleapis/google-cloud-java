@@ -37,7 +37,6 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.google.cloud.bigquery.BigQuery;
-import com.google.cloud.bigquery.BigQueryError;
 import com.google.cloud.bigquery.BigQueryException;
 import com.google.cloud.bigquery.Job;
 import com.google.cloud.bigquery.JobInfo;
@@ -332,11 +331,8 @@ public class BigQueryPooledConnectionTest {
       BigQuery mockBigQuery = mock(BigQuery.class);
       realConn.bigQuery = mockBigQuery;
       if (sessionAlreadyEnded) {
-        String expiredMsg = "Session " + sessionId + " has expired and is no longer available.";
         when(mockBigQuery.query(any(QueryJobConfiguration.class)))
-            .thenThrow(
-                new BigQueryException(
-                    400, expiredMsg, new BigQueryError("resourcesExceeded", null, expiredMsg)));
+            .thenThrow(BigQueryJdbcBaseTest.sessionExpiredException(sessionId));
       } else {
         when(mockBigQuery.query(any(QueryJobConfiguration.class)))
             .thenReturn(mock(TableResult.class));
@@ -361,15 +357,7 @@ public class BigQueryPooledConnectionTest {
       assertEquals(0, listener.getConnectionErrorCount());
       assertNull(realConn.getSessionInfoConnectionProperty());
       assertFalse(realConn.isSessionCreatedByDriver());
-      assertTrue(
-          realConn.getQueryProperties().stream()
-              .anyMatch(
-                  cp ->
-                      "time_zone".equals(cp.getKey())
-                          && "America/Los_Angeles".equals(cp.getValue())));
-      assertFalse(
-          realConn.getQueryProperties().stream()
-              .anyMatch(cp -> "session_id".equalsIgnoreCase(cp.getKey())));
+      BigQueryJdbcBaseTest.assertSingleQueryProperty(realConn, "time_zone", "America/Los_Angeles");
 
       ArgumentCaptor<QueryJobConfiguration> queryCaptor =
           ArgumentCaptor.forClass(QueryJobConfiguration.class);
