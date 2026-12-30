@@ -34,7 +34,7 @@ public class QueryExternalTableAws {
     // Query to find states starting with 'W'
     String query =
         String.format(
-            "SELECT * FROM s%.%s.%s WHERE name LIKE 'W%%'",
+            "SELECT * FROM %s.%s.%s WHERE name LIKE 'W%%'",
             projectId, datasetName, externalTableName);
     queryExternalTableAws(query);
   }
