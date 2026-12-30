@@ -309,7 +309,8 @@ final class WriteApiProtoEncoder {
       case INTERVAL:
         return paramType == StandardSQLTypeName.STRING && value instanceof String ? value : null;
       case JSON:
-        if (paramType == StandardSQLTypeName.JSON && value instanceof JsonObject) {
+        if (paramType == StandardSQLTypeName.JSON
+            && (value instanceof JsonObject || value instanceof String)) {
           return encode ? value.toString() : Boolean.TRUE;
         }
         return paramType == StandardSQLTypeName.STRING && value instanceof String ? value : null;

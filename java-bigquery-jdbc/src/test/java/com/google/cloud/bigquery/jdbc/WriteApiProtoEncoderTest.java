@@ -196,6 +196,20 @@ public class WriteApiProtoEncoderTest {
     assertEquals("POINT(1 2)", msg.getField(prepared.columns[13].fieldDescriptor));
     assertEquals("1-2 3 4:5:6", msg.getField(prepared.columns[14].fieldDescriptor));
     assertFalse(msg.hasField(prepared.columns[15].fieldDescriptor));
+
+    // Snapshotted rows (including JSON serialized to String) stay compatible and encode
+    // identically;
+    // a JsonObject bound as STRING stays non-String and falls back to SQL DML.
+    ArrayList<BigQueryJdbcParameter> copiedRow = BigQueryJdbcParameter.copyAll(row);
+    assertTrue(
+        WriteApiProtoEncoder.isBatchCompatible(insertFields, Collections.singletonList(copiedRow)));
+    assertEquals(bytes, WriteApiProtoEncoder.encodeRow(prepared, copiedRow));
+    assertFalse(
+        WriteApiProtoEncoder.isBatchCompatible(
+            FieldList.of(Field.of("s", StandardSQLTypeName.STRING)),
+            Collections.singletonList(
+                BigQueryJdbcParameter.copyAll(
+                    Collections.singletonList(param(json, StandardSQLTypeName.STRING))))));
   }
 
   @Test

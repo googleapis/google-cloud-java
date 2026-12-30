@@ -1961,5 +1961,38 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
       }
       verify(client, times(1)).batchCommitWriteStreams(any(BatchCommitWriteStreamsRequest.class));
     }
+
+    // Repeated 3 MB byte[] shares one snapshot and is rejected before encodeRow() copies ~3 GB.
+    List<Field> wideFields = new ArrayList<>(1_024);
+    TableSchema.Builder wideStreamBuilder = TableSchema.newBuilder();
+    for (int i = 0; i < 1_024; i++) {
+      wideFields.add(Field.of("b" + i, StandardSQLTypeName.BYTES));
+      wideStreamBuilder.addFields(
+          WriteApiProtoEncoderTest.field("b" + i, TableFieldSchema.Type.BYTES));
+    }
+    Schema wideDryRun = Schema.of(wideFields);
+    PreparedSchema widePrepared =
+        WriteApiProtoEncoder.prepareSchema(wideStreamBuilder.build(), wideDryRun.getFields());
+    byte[] sharedChunk = new byte[3_000_000];
+    String wideSql =
+        "INSERT INTO ds.t VALUES (" + String.join(",", Collections.nCopies(1_024, "?")) + ")";
+    try (BigQueryPreparedStatement wideStmt = prepareInsert(conn, wideDryRun, wideSql);
+        MockedConstruction<BigQueryJdbcBulkInsertWriter> wideWriters =
+            mockConstruction(
+                BigQueryJdbcBulkInsertWriter.class,
+                (writer, ctx) -> {
+                  when(writer.initialize(any(), any(), any(), any()))
+                      .thenReturn(StreamValidationResult.COMPATIBLE);
+                  when(writer.getPreparedSchema()).thenReturn(widePrepared);
+                })) {
+      for (int i = 1; i <= 1_024; i++) {
+        wideStmt.setBytes(i, sharedChunk);
+      }
+      wideStmt.addBatch();
+      BigQueryJdbcException ex = assertThrows(BigQueryJdbcException.class, wideStmt::executeBatch);
+      assertTrue(ex.getMessage().contains("exceeds maximum Write API request size"));
+      verify(wideWriters.constructed().get(0), never()).append(any(), anyLong());
+      verify(client, times(1)).batchCommitWriteStreams(any(BatchCommitWriteStreamsRequest.class));
+    }
   }
 }

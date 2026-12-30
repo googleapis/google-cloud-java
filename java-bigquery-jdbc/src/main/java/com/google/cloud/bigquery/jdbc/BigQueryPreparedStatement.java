@@ -1056,10 +1056,8 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
     long writerSchemaBytes =
         CodedOutputStream.computeMessageSize(
             ProtoData.WRITER_SCHEMA_FIELD_NUMBER, preparedSchema.protoSchema);
-    long maxRowsBytes =
-        StreamWriter.getApiMaxRequestBytes()
-            - writerSchemaBytes
-            - SWA_APPEND_FRAMING_HEADROOM_BYTES;
+    long maxRequestBytes = StreamWriter.getApiMaxRequestBytes();
+    long maxRowsBytes = maxRequestBytes - writerSchemaBytes - SWA_APPEND_FRAMING_HEADROOM_BYTES;
     long offset = 0;
     long currentRowsBytes = 0;
     ProtoRows.Builder rowsBuilder = ProtoRows.newBuilder();
@@ -1067,6 +1065,21 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
       ArrayList<BigQueryJdbcParameter> parameterList = batch.get(i);
       if (preparedSchema.columns.length != parameterList.size()) {
         throw new BigQueryJdbcException("Mismatch between field count and parameter count.");
+      }
+      long minRowBytes = 0;
+      for (BigQueryJdbcParameter parameter : parameterList) {
+        Object value = parameter.getValue();
+        if (value instanceof byte[]) {
+          minRowBytes += ((byte[]) value).length;
+        } else if (value instanceof String) {
+          minRowBytes += ((String) value).length();
+        }
+        if (minRowBytes > maxRequestBytes) {
+          throw new BigQueryJdbcException(
+              String.format(
+                  "Batch row %d payload exceeds maximum Write API request size (%d bytes).",
+                  i + 1, maxRequestBytes));
+        }
       }
       ByteString encodedRow = WriteApiProtoEncoder.encodeRow(preparedSchema, parameterList);
       long rowWireBytes =
