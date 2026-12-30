@@ -366,7 +366,6 @@ final class StorageErrorTypeMapper {
       if (current instanceof WatchdogTimeoutException
           || current instanceof TimeoutException
           || current instanceof CancellationException
-          || isConnectTimeout(current)
           || isChecksumMismatch(current)
           || (includeAuth && isAuthException(current))
           || (current instanceof IOException
@@ -463,13 +462,19 @@ final class StorageErrorTypeMapper {
     return false;
   }
 
+  /**
+   * Returns {@code true} if {@code t} represents a TCP connect timeout rather than a read/idle
+   * timeout: either a {@code ConnectTimeoutException} subtype (e.g., Apache HttpClient 4.x
+   * extending {@link InterruptedIOException} or 5.x extending {@link SocketTimeoutException}) or a
+   * {@link SocketTimeoutException} carrying a known connect-phase message (JDK {@code
+   * PlainSocketImpl}/{@code NioSocketImpl} {@code "connect timed out"}, Jetty {@code "connect
+   * timeout"}, or OkHttp/Android {@code "failed to connect"}).
+   */
   private static boolean isConnectTimeout(Throwable t) {
     for (Class<?> cls = t.getClass();
         cls != null && cls != Throwable.class;
         cls = cls.getSuperclass()) {
-      String simpleName = cls.getSimpleName();
-      if ("ConnectTimeoutException".equals(simpleName)
-          || "HttpConnectTimeoutException".equals(simpleName)) {
+      if ("ConnectTimeoutException".equals(cls.getSimpleName())) {
         return true;
       }
     }
@@ -478,7 +483,6 @@ final class StorageErrorTypeMapper {
       if (message != null) {
         String lower = Ascii.toLowerCase(message);
         return lower.contains("connect timed out")
-            || lower.contains("connection timed out")
             || lower.contains("connect timeout")
             || lower.contains("failed to connect");
       }

@@ -1366,8 +1366,32 @@ public final class StorageHttpMetricsInterceptorTest {
   }
 
   @Test
-  public void endToEnd_debugMetrics_200WithMarkerAndGetContentThrows_doesNotRecordServerUnreached()
+  public void endToEnd_debugMetrics_200AndGetContentThrows_serverUnreachedDependsOnMarkers()
       throws Exception {
+    assertDebugGetContentFailure(
+        "upload id marker",
+        StorageHttpMetricsInterceptor.HEADER_UPLOADER_UPLOAD_ID,
+        "u-123",
+        false);
+    assertDebugGetContentFailure(
+        "lowercase gfe service time marker", "x-goog-gfe-service-time", "5.0", false);
+    assertDebugGetContentFailure("no marker", null, null, true);
+    assertDebugGetContentFailure(
+        "empty upload id marker",
+        StorageHttpMetricsInterceptor.HEADER_UPLOADER_UPLOAD_ID,
+        "",
+        true);
+  }
+
+  private void assertDebugGetContentFailure(
+      String label,
+      @Nullable String headerName,
+      @Nullable String headerValue,
+      boolean expectUnreached)
+      throws Exception {
+    InMemoryMetricReader caseReader = InMemoryMetricReader.create();
+    SdkMeterProvider caseProvider =
+        SdkMeterProvider.builder().registerMetricReader(caseReader).build();
     HttpTransport transport =
         createTransport(
             (method, url) -> {
@@ -1378,12 +1402,19 @@ public final class StorageHttpMetricsInterceptorTest {
                       throw new IOException("broken body");
                     }
                   }.setStatusCode(200);
-              resp.addHeader(StorageHttpMetricsInterceptor.HEADER_UPLOADER_UPLOAD_ID, "u-123");
+              if (headerName != null) {
+                resp.addHeader(headerName, headerValue);
+              }
               return resp;
             });
 
     try (Storage storage =
-        debugOptions().toBuilder()
+        StorageOptions.http()
+            .setProjectId("test-project")
+            .setCredentials(NoCredentials.getInstance())
+            .setEnableOtelMetrics(true)
+            .setEnableOtelDebugMetrics(true)
+            .setMeterProvider(caseProvider)
             .setTransportOptions(
                 HttpTransportOptions.newBuilder().setHttpTransportFactory(() -> transport).build())
             .setRetrySettings(ServiceOptions.getNoRetrySettings())
@@ -1392,48 +1423,26 @@ public final class StorageHttpMetricsInterceptorTest {
       assertThrows(StorageException.class, () -> storage.readAllBytes(BlobId.of("my-b", "my-obj")));
     }
 
-    assertErrorRecorded(
-        "debug getContent IOException with marker",
-        reader,
-        StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
-    assertSingleRequestActive(0L, "ReadObject");
-    assertThat(findMetric(reader, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED))
-        .isNull();
-  }
-
-  @Test
-  public void endToEnd_debugMetrics_200WithoutMarkerAndGetContentThrows_recordsServerUnreached()
-      throws Exception {
-    HttpTransport transport =
-        createTransport(
-            (method, url) ->
-                new MockLowLevelHttpResponse() {
-                  @Override
-                  public InputStream getContent() throws IOException {
-                    throw new IOException("broken body");
-                  }
-                }.setStatusCode(200));
-
-    try (Storage storage =
-        debugOptions().toBuilder()
-            .setTransportOptions(
-                HttpTransportOptions.newBuilder().setHttpTransportFactory(() -> transport).build())
-            .setRetrySettings(ServiceOptions.getNoRetrySettings())
-            .build()
-            .getService()) {
-      assertThrows(StorageException.class, () -> storage.readAllBytes(BlobId.of("my-b", "my-obj")));
+    assertErrorRecorded(label, caseReader, StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
+    MetricData activeMetric =
+        findMetric(caseReader, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_ACTIVE);
+    assertWithMessage(label).that(activeMetric).isNotNull();
+    assertWithMessage(label)
+        .that(
+            activeMetric.getLongSumData().getPoints().stream()
+                .mapToLong(LongPointData::getValue)
+                .sum())
+        .isEqualTo(0L);
+    if (expectUnreached) {
+      assertServerUnreachedRecorded(
+          label, caseReader, "ReadObject", StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
+    } else {
+      assertWithMessage(label)
+          .that(
+              findMetric(
+                  caseReader, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED))
+          .isNull();
     }
-
-    assertErrorRecorded(
-        "debug getContent IOException without marker",
-        reader,
-        StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
-    assertSingleRequestActive(0L, "ReadObject");
-    assertServerUnreachedRecorded(
-        "debug getContent IOException without marker",
-        reader,
-        "ReadObject",
-        StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
   }
 
   @Test

@@ -17,6 +17,7 @@
 package com.google.cloud.storage;
 
 import static com.google.common.truth.Truth.assertThat;
+import static com.google.common.truth.Truth.assertWithMessage;
 
 import com.google.api.client.googleapis.json.GoogleJsonError;
 import com.google.api.client.googleapis.json.GoogleJsonResponseException;
@@ -28,6 +29,7 @@ import com.google.api.gax.rpc.DeadlineExceededException;
 import com.google.api.gax.rpc.StatusCode;
 import com.google.api.gax.rpc.WatchdogTimeoutException;
 import com.google.auth.ServiceAccountSigner.SigningException;
+import com.google.common.collect.ImmutableMap;
 import io.grpc.Status;
 import io.grpc.StatusException;
 import io.grpc.StatusRuntimeException;
@@ -296,44 +298,43 @@ public final class StorageErrorTypeMapperTest {
 
   @Test
   public void mapThrowable_connectTimeoutsMapToConnectionError() {
-    assertThat(StorageErrorTypeMapper.mapThrowable(new SocketTimeoutException("connect timed out")))
-        .isEqualTo("CONNECTION_ERROR");
-    assertThat(StorageErrorTypeMapper.mapThrowable(new SocketTimeoutException("Connect timed out")))
-        .isEqualTo("CONNECTION_ERROR");
-    assertThat(
-            StorageErrorTypeMapper.mapThrowable(new SocketTimeoutException("Connection timed out")))
-        .isEqualTo("CONNECTION_ERROR");
-    assertThat(StorageErrorTypeMapper.mapThrowable(new SocketTimeoutException("Connect timeout")))
-        .isEqualTo("CONNECTION_ERROR");
-    assertThat(
-            StorageErrorTypeMapper.mapThrowable(
-                new SocketTimeoutException("failed to connect to storage.googleapis.com/1.2.3.4")))
-        .isEqualTo("CONNECTION_ERROR");
-    assertThat(
-            StorageErrorTypeMapper.mapThrowable(
+    ImmutableMap<String, Throwable> connectTimeouts =
+        ImmutableMap.<String, Throwable>builder()
+            .put("jdk lowercase connect timed out", new SocketTimeoutException("connect timed out"))
+            .put(
+                "jdk capitalized connect timed out",
+                new SocketTimeoutException("Connect timed out"))
+            .put("jetty connect timeout", new SocketTimeoutException("Connect timeout"))
+            .put(
+                "okhttp failed to connect",
+                new SocketTimeoutException("failed to connect to storage.googleapis.com/1.2.3.4"))
+            .put(
+                "wrapped jdk connect timed out",
                 new StorageException(
-                    0, "Connect timeout", new SocketTimeoutException("connect timed out"))))
-        .isEqualTo("CONNECTION_ERROR");
-    assertThat(
-            StorageErrorTypeMapper.mapThrowable(
-                new ConnectTimeoutException("Connect to storage.googleapis.com:443 timed out")))
-        .isEqualTo("CONNECTION_ERROR");
-    assertThat(
-            StorageErrorTypeMapper.mapThrowable(
-                new CustomConnectTimeoutException("Connect timed out")))
-        .isEqualTo("CONNECTION_ERROR");
-    assertThat(
-            StorageErrorTypeMapper.mapThrowable(
-                new HttpConnectTimeoutException("HTTP connect timed out")))
-        .isEqualTo("CONNECTION_ERROR");
-    assertThat(
-            StorageErrorTypeMapper.mapThrowable(
+                    0, "Connect timeout", new SocketTimeoutException("connect timed out")))
+            .put(
+                "apache hc4 ConnectTimeoutException (InterruptedIOException)",
+                new ConnectTimeoutException("Connect to storage.googleapis.com:443 timed out"))
+            .put(
+                "subclass of apache hc4 ConnectTimeoutException",
+                new CustomConnectTimeoutException("Connect to storage.googleapis.com:443 failed"))
+            .put(
+                "wrapped apache hc4 ConnectTimeoutException",
                 new StorageException(
                     0,
                     "Apache connect timeout",
-                    new ConnectTimeoutException(
-                        "Connect to storage.googleapis.com:443 timed out"))))
-        .isEqualTo("CONNECTION_ERROR");
+                    new ConnectTimeoutException("Connect to storage.googleapis.com:443 timed out")))
+            .put(
+                "apache hc5 ConnectTimeoutException (SocketTimeoutException)",
+                new ApacheHc5.ConnectTimeoutException(
+                    "Connect to storage.googleapis.com:443 [1.2.3.4] failed"))
+            .build();
+    connectTimeouts.forEach(
+        (label, throwable) ->
+            assertWithMessage(label)
+                .that(StorageErrorTypeMapper.mapThrowable(throwable))
+                .isEqualTo("CONNECTION_ERROR"));
+
     assertThat(StorageErrorTypeMapper.mapThrowable(new SocketTimeoutException("Read timed out")))
         .isEqualTo("TIMEOUT");
     assertThat(StorageErrorTypeMapper.mapThrowable(new InterruptedIOException("interrupted")))
@@ -860,9 +861,11 @@ public final class StorageErrorTypeMapperTest {
     }
   }
 
-  private static final class HttpConnectTimeoutException extends IOException {
-    HttpConnectTimeoutException(String msg) {
-      super(msg);
+  private static final class ApacheHc5 {
+    private static final class ConnectTimeoutException extends SocketTimeoutException {
+      ConnectTimeoutException(String msg) {
+        super(msg);
+      }
     }
   }
 }
