@@ -1053,18 +1053,19 @@ public class BigQueryPreparedStatementSettersTest {
                     false));
     assertTrue(oversizeEx.getMessage().contains("row 2"));
 
-    // Repeated 3 MB byte[] stops converting once the 10 MB hard cap is crossed (no ~4 GB
-    // retention).
-    ArrayList<BigQueryJdbcParameter> repeatedBytesRow =
-        new ArrayList<>(
-            Collections.nCopies(
-                1_024,
-                boundParam(1, new byte[3_000_000], byte[].class, StandardSQLTypeName.BYTES)));
-    assertThrows(
-        BigQueryJdbcException.class,
-        () ->
-            BigQueryPreparedStatement.planSqlChunks(
-                "INSERT INTO t VALUES (?)", Collections.singletonList(repeatedBytesRow), false));
+    // Repeated 3 MB byte[] shares one snapshot across addBatch() and stops before allocating ~3 GB.
+    byte[] sharedChunk = new byte[3_000_000];
+    String wideSql =
+        "INSERT INTO ds.t VALUES (" + String.join(",", Collections.nCopies(1_024, "?")) + ")";
+    try (BigQueryPreparedStatement wideStmt =
+        spy(new BigQueryPreparedStatement(connection, wideSql, true))) {
+      for (int i = 1; i <= 1_024; i++) {
+        wideStmt.setBytes(i, sharedChunk);
+      }
+      wideStmt.addBatch();
+      assertThrows(BigQueryJdbcException.class, wideStmt::executeBatch);
+      verify(wideStmt, never()).runQuery(anyString(), any());
+    }
 
     // 10,001 single-param rows split into 10,000 + 1.
     List<ArrayList<BigQueryJdbcParameter>> manyRows = new ArrayList<>(10_001);
