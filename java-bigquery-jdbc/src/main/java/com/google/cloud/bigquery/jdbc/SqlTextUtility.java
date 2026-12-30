@@ -93,11 +93,11 @@ final class SqlTextUtility {
     return endsWithSemicolon ? sql : sql + ";";
   }
 
-  private static boolean isLineCommentStart(String sql, int i, char ch) {
+  static boolean isLineCommentStart(String sql, int i, char ch) {
     return (ch == '-' && i + 1 < sql.length() && sql.charAt(i + 1) == '-') || ch == '#';
   }
 
-  private static boolean isBlockCommentStart(String sql, int i, char ch) {
+  static boolean isBlockCommentStart(String sql, int i, char ch) {
     return ch == '/' && i + 1 < sql.length() && sql.charAt(i + 1) == '*';
   }
 
@@ -112,7 +112,7 @@ final class SqlTextUtility {
         && sql.charAt(i + 2) == ch;
   }
 
-  private static int skipLineComment(String sql, int i, char ch) {
+  static int skipLineComment(String sql, int i, char ch) {
     int len = sql.length();
     int j = i + (ch == '#' ? 1 : 2);
     while (j < len) {
@@ -125,7 +125,7 @@ final class SqlTextUtility {
     return len;
   }
 
-  private static OptionalInt skipBlockComment(String sql, int contentStart) {
+  static OptionalInt skipBlockComment(String sql, int contentStart) {
     int close = sql.indexOf("*/", contentStart);
     return close == -1 ? OptionalInt.empty() : OptionalInt.of(close + 2);
   }

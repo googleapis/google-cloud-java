@@ -41,8 +41,55 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.logging.Handler;
+import java.util.logging.Level;
+import java.util.logging.LogRecord;
+import java.util.logging.Logger;
 
 public class ITBase extends BigQueryJdbcBaseTest {
+
+  protected static final class SwaLogCapture implements AutoCloseable {
+    private final Logger logger;
+    private final Level previousLevel;
+    private final Handler handler;
+    private final AtomicInteger count = new AtomicInteger();
+
+    protected SwaLogCapture() {
+      this.logger = Logger.getLogger("com.google.cloud.bigquery");
+      this.previousLevel = this.logger.getLevel();
+      this.logger.setLevel(Level.INFO);
+      final long testThreadId = Thread.currentThread().getId();
+      this.handler =
+          new Handler() {
+            @Override
+            public void publish(LogRecord record) {
+              if (record.getThreadID() == testThreadId
+                  && record.getMessage() != null
+                  && record.getMessage().contains("Using Write API for bulk INSERT operation.")) {
+                count.incrementAndGet();
+              }
+            }
+
+            @Override
+            public void flush() {}
+
+            @Override
+            public void close() {}
+          };
+      this.logger.addHandler(this.handler);
+    }
+
+    protected int count() {
+      return this.count.get();
+    }
+
+    @Override
+    public void close() {
+      this.logger.removeHandler(this.handler);
+      this.logger.setLevel(this.previousLevel);
+    }
+  }
 
   // This query takes 300 seconds to complete
   public static final String query300seconds =
