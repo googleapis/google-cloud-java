@@ -357,6 +357,9 @@ public class StreamWriter implements AutoCloseable {
   private String fetchLocationWithCache(Builder builder, BigQueryWriteSettings clientSettings)
       throws IOException {
     String datasetAndProjectName = extractDatasetAndProjectName(streamName);
+    // Create the temporary client lazily inside Cache.get so concurrent cold misses share one
+    // client, and close it outside Cache.get so waiting callers unblock as soon as the location is
+    // fetched rather than waiting for teardown.
     try (TemporaryLookupClient temporaryLookupClient = new TemporaryLookupClient()) {
       return projectAndDatasetToLocation.get(
           datasetAndProjectName,
@@ -368,6 +371,9 @@ public class StreamWriter implements AutoCloseable {
             return fetchLocation(lookupClient, datasetAndProjectName);
           });
     } catch (ExecutionException e) {
+      // Preserve existing exception contracts: unwrap checked IOException from client creation and
+      // translate EmptyLocationException to IllegalStateException without caching empty strings.
+      // Runtime failures from GetWriteStream remain wrapped in UncheckedExecutionException.
       Throwable cause = e.getCause() != null ? e.getCause() : e;
       if (cause instanceof EmptyLocationException) {
         throw new IllegalStateException(cause.getMessage());
@@ -375,6 +381,7 @@ public class StreamWriter implements AutoCloseable {
       Throwables.throwIfInstanceOf(cause, IOException.class);
       throw new IllegalStateException(cause);
     } catch (ExecutionError e) {
+      // Unwrap Error from client creation so it propagates directly as before.
       Throwable cause = e.getCause();
       if (cause instanceof Error) {
         throw (Error) cause;
@@ -407,12 +414,16 @@ public class StreamWriter implements AutoCloseable {
     return fetchedLocation;
   }
 
+  // Checked sentinel so Guava skips caching empty locations and routes them through
+  // ExecutionException rather than UncheckedExecutionException.
   private static final class EmptyLocationException extends Exception {
     EmptyLocationException(String message) {
       super(message);
     }
   }
 
+  // Owns the temporary lookup client and its auto-closeable background executor so teardown runs
+  // on every exit path, including partial failures inside BigQueryWriteClient.create().
   private static final class TemporaryLookupClient implements AutoCloseable {
     @Nullable private BigQueryWriteClient client;
     @Nullable private ScheduledExecutorService ownedExecutor;
@@ -421,6 +432,9 @@ public class StreamWriter implements AutoCloseable {
         throws IOException {
       BigQueryWriteSettings lookupSettings = getLocationLookupSettings(clientSettings, builder);
       ExecutorProvider executorProvider = lookupSettings.getBackgroundExecutorProvider();
+      // Acquire any auto-closeable executor before BigQueryWriteClient.create() and pass it via a
+      // non-auto-close FixedExecutorProvider so close() still shuts it down if credential or
+      // channel initialization fails inside ClientContext.create().
       if (executorProvider != null && executorProvider.shouldAutoClose()) {
         ownedExecutor = executorProvider.getExecutor();
         if (ownedExecutor != null) {
@@ -439,6 +453,8 @@ public class StreamWriter implements AutoCloseable {
       if (client == null && ownedExecutor == null) {
         return;
       }
+      // Share one timeout budget across client and executor teardown. Shut down the client first
+      // so its channels stop scheduling work before the executor terminates.
       long deadlineNanos =
           System.nanoTime() + TimeUnit.SECONDS.toNanos(LOOKUP_CLIENT_SHUTDOWN_TIMEOUT_SECONDS);
       try {
@@ -457,6 +473,8 @@ public class StreamWriter implements AutoCloseable {
     }
   }
 
+  // Best-effort teardown: force shutdown on timeout, interruption, or error, and log cleanup
+  // failures instead of throwing so they cannot mask the primary lookup error.
   @VisibleForTesting
   static void shutdownBackgroundResource(
       BackgroundResource resource, long timeoutNanos, String resourceDescription) {
@@ -573,6 +591,9 @@ public class StreamWriter implements AutoCloseable {
     return settingsBuilder.build();
   }
 
+  // Size down default resources for a single unary GetWriteStream RPC: disable the streaming
+  // watchdog, use 1 gRPC channel, and use 1 executor thread. Caller-supplied channelProvider and
+  // executorProvider instances are preserved verbatim to avoid altering explicit configuration.
   @VisibleForTesting
   static BigQueryWriteSettings getLocationLookupSettings(
       BigQueryWriteSettings clientSettings, Builder builder) throws IOException {
@@ -969,6 +990,7 @@ public class StreamWriter implements AutoCloseable {
   static void cleanUp() {
     testOnlyClientCreatedTimes = 0;
     clearConnectionPool();
+    // Restore the default cache TTL so tests that shorten expiration do not affect later tests.
     recreateProjectLocationCache(DEFAULT_LOCATION_CACHE_EXPIRE_MILLIS);
   }
 
@@ -986,7 +1008,8 @@ public class StreamWriter implements AutoCloseable {
     return connectionPoolMap;
   }
 
-  // A method to clear the static connection pool to avoid making pool visible to other tests.
+  // Close pooled ConnectionWorkers and clear the static pool map between tests so background
+  // workers do not leak across test cases.
   @VisibleForTesting
   static void clearConnectionPool() {
     for (ConnectionWorkerPool pool : connectionPoolMap.values()) {

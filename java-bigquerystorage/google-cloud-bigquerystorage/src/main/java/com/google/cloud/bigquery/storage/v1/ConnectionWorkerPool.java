@@ -468,6 +468,7 @@ public class ConnectionWorkerPool {
     }
   }
 
+  // Snapshots and closes all pooled workers outside the lock for test teardown.
   @VisibleForTesting
   void closeAll() {
     List<ConnectionWorker> workersToClose;

@@ -211,6 +211,8 @@ class StreamWriterTest {
   @AfterEach
   void tearDown() throws Exception {
     log.info("tearDown called");
+    // Close pooled writers before stopping the mock server so teardown does not wait on a stopped
+    // transport.
     StreamWriter.cleanUp();
     serviceHelper.stop();
 
@@ -2973,6 +2975,8 @@ class StreamWriterTest {
 
   @Test
   void testLocationLookupTeardown_doesNotHoldCacheLockForConcurrentWriters() throws Exception {
+    // Pause teardown on the loading thread and verify a second writer for the same dataset hits
+    // the cache immediately instead of blocking until teardown completes.
     ExecutorService callerPool = Executors.newSingleThreadExecutor();
     CountDownLatch teardownEntered = new CountDownLatch(1);
     CountDownLatch releaseTeardown = new CountDownLatch(1);
@@ -3085,6 +3089,8 @@ class StreamWriterTest {
 
   @Test
   void testLocationLookupSettings_preservesCustomChannelAndExecutorProviders() throws Exception {
+    // Exercise a custom InstantiatingGrpcChannelProvider separately from LocalChannelProvider so
+    // the builder.channelProvider == null guard is tested independently of the instanceof check.
     InstantiatingGrpcChannelProvider customGrpcChannelProvider =
         BigQueryWriteSettings.defaultGrpcTransportProviderBuilder()
             .setChannelPoolSettings(ChannelPoolSettings.staticallySized(4))
