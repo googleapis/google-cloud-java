@@ -84,5 +84,9 @@ public class TableConnectivityErrorCount extends MetricWrapper<TableSchema> {
 
       instrument.add(count, attributes);
     }
+
+    public void record(Attributes attributes, long count) {
+      instrument.add(count, attributes);
+    }
   }
 }

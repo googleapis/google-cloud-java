@@ -71,5 +71,9 @@ public class ClientTransportLatency extends MetricWrapper<ClientSchema> {
 
       instrument.record(toMillis(duration), attributes);
     }
+
+    public void record(Attributes attributes, long durationNanos) {
+      instrument.record(nanosToMillis(durationNanos), attributes);
+    }
   }
 }

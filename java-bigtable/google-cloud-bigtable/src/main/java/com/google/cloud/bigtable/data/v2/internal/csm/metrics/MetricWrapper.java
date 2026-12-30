@@ -97,7 +97,11 @@ public abstract class MetricWrapper<SchemaT extends Schema> {
 
   /** Converts a duration in fractional milliseconds. */
   protected static double toMillis(Duration duration) {
-    return Math.round(((double) duration.toNanos()) / TimeUnit.MILLISECONDS.toNanos(1) * 100.0)
-        / 100.0;
+    return nanosToMillis(duration.toNanos());
+  }
+
+  /** Converts nanoseconds to milliseconds rounded to two decimal places. */
+  protected static double nanosToMillis(long nanos) {
+    return Math.round(((double) nanos) / TimeUnit.MILLISECONDS.toNanos(1) * 100.0) / 100.0;
   }
 }
