@@ -774,6 +774,8 @@ public class BlobInfo implements Serializable {
 
     abstract Builder clearRetentionExpirationTime();
 
+    abstract Builder clearRetention();
+
     abstract Builder clearContexts();
   }
 
@@ -1479,6 +1481,12 @@ public class BlobInfo implements Serializable {
     @Override
     Builder clearRetentionExpirationTime() {
       this.retentionExpirationTime = null;
+      return this;
+    }
+
+    @Override
+    Builder clearRetention() {
+      this.retention = null;
       return this;
     }
 

@@ -747,6 +747,12 @@ public class Blob extends BlobInfo {
     }
 
     @Override
+    Builder clearRetention() {
+      infoBuilder.clearRetention();
+      return this;
+    }
+
+    @Override
     Builder clearContexts() {
       infoBuilder.clearContexts();
       return this;

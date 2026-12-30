@@ -441,6 +441,14 @@ final class ParallelCompositeUploadWritableByteChannel implements BufferedWritab
     // however, gcs will not accept that version resource identifier when creating a new object
     // strip it out, so it can be included as a query string parameter instead
     b.setKmsKeyName(null);
+    // parts are transient and must remain deletable. Retention and holds only belong on the
+    // ultimate object, which the final compose applies from ultimateObject.
+    // Use clear* rather than set*(null) so these fields are not marked as modified, which would
+    // otherwise cause an explicit null retention to be encoded in the request.
+    b.clearRetention().clearTemporaryHold();
+    // An unset event-based hold is taken from the bucket's defaultEventBasedHold, which would
+    // place a hold on every part and prevent cleanup. Explicitly set false to override it.
+    b.setEventBasedHold(false);
     b = partMetadataFieldDecorator.apply(b);
     return b.build();
   }
