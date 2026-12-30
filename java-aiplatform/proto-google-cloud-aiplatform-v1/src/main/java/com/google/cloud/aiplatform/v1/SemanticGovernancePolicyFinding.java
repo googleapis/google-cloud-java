@@ -343,6 +343,22 @@ public final class SemanticGovernancePolicyFinding extends com.google.protobuf.G
      * @return The bytes for excerpt.
      */
     com.google.protobuf.ByteString getExcerptBytes();
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Whether the policy is in dry run, so it isn't enforced yet.
+     * Dry-run policies are checked the same as enforced ones. A finding that
+     * involves a dry-run policy describes what happens once that policy is
+     * enforced.
+     * </pre>
+     *
+     * <code>bool dry_run = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     *
+     * @return The dryRun.
+     */
+    boolean getDryRun();
   }
 
   /**
@@ -512,6 +528,28 @@ public final class SemanticGovernancePolicyFinding extends com.google.protobuf.G
       }
     }
 
+    public static final int DRY_RUN_FIELD_NUMBER = 3;
+    private boolean dryRun_ = false;
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Whether the policy is in dry run, so it isn't enforced yet.
+     * Dry-run policies are checked the same as enforced ones. A finding that
+     * involves a dry-run policy describes what happens once that policy is
+     * enforced.
+     * </pre>
+     *
+     * <code>bool dry_run = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     *
+     * @return The dryRun.
+     */
+    @java.lang.Override
+    public boolean getDryRun() {
+      return dryRun_;
+    }
+
     private byte memoizedIsInitialized = -1;
 
     @java.lang.Override
@@ -532,6 +570,9 @@ public final class SemanticGovernancePolicyFinding extends com.google.protobuf.G
       if (!com.google.protobuf.GeneratedMessage.isStringEmpty(excerpt_)) {
         com.google.protobuf.GeneratedMessage.writeString(output, 2, excerpt_);
       }
+      if (dryRun_ != false) {
+        output.writeBool(3, dryRun_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -547,6 +588,9 @@ public final class SemanticGovernancePolicyFinding extends com.google.protobuf.G
       }
       if (!com.google.protobuf.GeneratedMessage.isStringEmpty(excerpt_)) {
         size += com.google.protobuf.GeneratedMessage.computeStringSize(2, excerpt_);
+      }
+      if (dryRun_ != false) {
+        size += com.google.protobuf.CodedOutputStream.computeBoolSize(3, dryRun_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
@@ -568,6 +612,7 @@ public final class SemanticGovernancePolicyFinding extends com.google.protobuf.G
 
       if (!getSemanticGovernancePolicy().equals(other.getSemanticGovernancePolicy())) return false;
       if (!getExcerpt().equals(other.getExcerpt())) return false;
+      if (getDryRun() != other.getDryRun()) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -583,6 +628,8 @@ public final class SemanticGovernancePolicyFinding extends com.google.protobuf.G
       hash = (53 * hash) + getSemanticGovernancePolicy().hashCode();
       hash = (37 * hash) + EXCERPT_FIELD_NUMBER;
       hash = (53 * hash) + getExcerpt().hashCode();
+      hash = (37 * hash) + DRY_RUN_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(getDryRun());
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -735,6 +782,7 @@ public final class SemanticGovernancePolicyFinding extends com.google.protobuf.G
         bitField0_ = 0;
         semanticGovernancePolicy_ = "";
         excerpt_ = "";
+        dryRun_ = false;
         return this;
       }
 
@@ -782,6 +830,9 @@ public final class SemanticGovernancePolicyFinding extends com.google.protobuf.G
         if (((from_bitField0_ & 0x00000002) != 0)) {
           result.excerpt_ = excerpt_;
         }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.dryRun_ = dryRun_;
+        }
       }
 
       @java.lang.Override
@@ -812,6 +863,9 @@ public final class SemanticGovernancePolicyFinding extends com.google.protobuf.G
           excerpt_ = other.excerpt_;
           bitField0_ |= 0x00000002;
           onChanged();
+        }
+        if (other.getDryRun() != false) {
+          setDryRun(other.getDryRun());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -851,6 +905,12 @@ public final class SemanticGovernancePolicyFinding extends com.google.protobuf.G
                   bitField0_ |= 0x00000002;
                   break;
                 } // case 18
+              case 24:
+                {
+                  dryRun_ = input.readBool();
+                  bitField0_ |= 0x00000004;
+                  break;
+                } // case 24
               default:
                 {
                   if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -1117,6 +1177,71 @@ public final class SemanticGovernancePolicyFinding extends com.google.protobuf.G
         return this;
       }
 
+      private boolean dryRun_;
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. Whether the policy is in dry run, so it isn't enforced yet.
+       * Dry-run policies are checked the same as enforced ones. A finding that
+       * involves a dry-run policy describes what happens once that policy is
+       * enforced.
+       * </pre>
+       *
+       * <code>bool dry_run = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       *
+       * @return The dryRun.
+       */
+      @java.lang.Override
+      public boolean getDryRun() {
+        return dryRun_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. Whether the policy is in dry run, so it isn't enforced yet.
+       * Dry-run policies are checked the same as enforced ones. A finding that
+       * involves a dry-run policy describes what happens once that policy is
+       * enforced.
+       * </pre>
+       *
+       * <code>bool dry_run = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       *
+       * @param value The dryRun to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDryRun(boolean value) {
+
+        dryRun_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. Whether the policy is in dry run, so it isn't enforced yet.
+       * Dry-run policies are checked the same as enforced ones. A finding that
+       * involves a dry-run policy describes what happens once that policy is
+       * enforced.
+       * </pre>
+       *
+       * <code>bool dry_run = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+       *
+       * @return This builder for chaining.
+       */
+      public Builder clearDryRun() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        dryRun_ = false;
+        onChanged();
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:google.cloud.aiplatform.v1.SemanticGovernancePolicyFinding.InvolvedPolicy)
     }
 
@@ -1322,8 +1447,8 @@ public final class SemanticGovernancePolicyFinding extends com.google.protobuf.G
    *
    * <pre>
    * Output only. A short summary of what is blocked or can never succeed, and
-   * by which policy. Generated by a model from policy text, so it can be wrong
-   * or influenced by instructions written in a policy.
+   * by which policy. Generated by a model from policy text. It may be
+   * inaccurate or influenced by instructions written in a policy.
    * </pre>
    *
    * <code>string reason = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -1348,8 +1473,8 @@ public final class SemanticGovernancePolicyFinding extends com.google.protobuf.G
    *
    * <pre>
    * Output only. A short summary of what is blocked or can never succeed, and
-   * by which policy. Generated by a model from policy text, so it can be wrong
-   * or influenced by instructions written in a policy.
+   * by which policy. Generated by a model from policy text. It may be
+   * inaccurate or influenced by instructions written in a policy.
    * </pre>
    *
    * <code>string reason = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -1379,7 +1504,7 @@ public final class SemanticGovernancePolicyFinding extends com.google.protobuf.G
    *
    * <pre>
    * Output only. What each policy says and what happens as a result. Generated
-   * by a model from policy text, so it can be wrong or influenced by
+   * by a model from policy text. It may be inaccurate or influenced by
    * instructions written in a policy.
    * </pre>
    *
@@ -1405,7 +1530,7 @@ public final class SemanticGovernancePolicyFinding extends com.google.protobuf.G
    *
    * <pre>
    * Output only. What each policy says and what happens as a result. Generated
-   * by a model from policy text, so it can be wrong or influenced by
+   * by a model from policy text. It may be inaccurate or influenced by
    * instructions written in a policy.
    * </pre>
    *
@@ -1435,9 +1560,9 @@ public final class SemanticGovernancePolicyFinding extends com.google.protobuf.G
    *
    *
    * <pre>
-   * Output only. A tool call that shows the problem. Generated by a model from
-   * policy text, so it can be wrong or influenced by instructions written in a
-   * policy.
+   * Output only. A tool call that shows the problem. May be empty. Generated by
+   * a model from policy text. It may be inaccurate or influenced by
+   * instructions written in a policy.
    * </pre>
    *
    * <code>string example_request = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -1461,9 +1586,9 @@ public final class SemanticGovernancePolicyFinding extends com.google.protobuf.G
    *
    *
    * <pre>
-   * Output only. A tool call that shows the problem. Generated by a model from
-   * policy text, so it can be wrong or influenced by instructions written in a
-   * policy.
+   * Output only. A tool call that shows the problem. May be empty. Generated by
+   * a model from policy text. It may be inaccurate or influenced by
+   * instructions written in a policy.
    * </pre>
    *
    * <code>string example_request = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -2619,8 +2744,8 @@ public final class SemanticGovernancePolicyFinding extends com.google.protobuf.G
      *
      * <pre>
      * Output only. A short summary of what is blocked or can never succeed, and
-     * by which policy. Generated by a model from policy text, so it can be wrong
-     * or influenced by instructions written in a policy.
+     * by which policy. Generated by a model from policy text. It may be
+     * inaccurate or influenced by instructions written in a policy.
      * </pre>
      *
      * <code>string reason = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -2644,8 +2769,8 @@ public final class SemanticGovernancePolicyFinding extends com.google.protobuf.G
      *
      * <pre>
      * Output only. A short summary of what is blocked or can never succeed, and
-     * by which policy. Generated by a model from policy text, so it can be wrong
-     * or influenced by instructions written in a policy.
+     * by which policy. Generated by a model from policy text. It may be
+     * inaccurate or influenced by instructions written in a policy.
      * </pre>
      *
      * <code>string reason = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -2669,8 +2794,8 @@ public final class SemanticGovernancePolicyFinding extends com.google.protobuf.G
      *
      * <pre>
      * Output only. A short summary of what is blocked or can never succeed, and
-     * by which policy. Generated by a model from policy text, so it can be wrong
-     * or influenced by instructions written in a policy.
+     * by which policy. Generated by a model from policy text. It may be
+     * inaccurate or influenced by instructions written in a policy.
      * </pre>
      *
      * <code>string reason = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -2693,8 +2818,8 @@ public final class SemanticGovernancePolicyFinding extends com.google.protobuf.G
      *
      * <pre>
      * Output only. A short summary of what is blocked or can never succeed, and
-     * by which policy. Generated by a model from policy text, so it can be wrong
-     * or influenced by instructions written in a policy.
+     * by which policy. Generated by a model from policy text. It may be
+     * inaccurate or influenced by instructions written in a policy.
      * </pre>
      *
      * <code>string reason = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -2713,8 +2838,8 @@ public final class SemanticGovernancePolicyFinding extends com.google.protobuf.G
      *
      * <pre>
      * Output only. A short summary of what is blocked or can never succeed, and
-     * by which policy. Generated by a model from policy text, so it can be wrong
-     * or influenced by instructions written in a policy.
+     * by which policy. Generated by a model from policy text. It may be
+     * inaccurate or influenced by instructions written in a policy.
      * </pre>
      *
      * <code>string reason = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -2740,7 +2865,7 @@ public final class SemanticGovernancePolicyFinding extends com.google.protobuf.G
      *
      * <pre>
      * Output only. What each policy says and what happens as a result. Generated
-     * by a model from policy text, so it can be wrong or influenced by
+     * by a model from policy text. It may be inaccurate or influenced by
      * instructions written in a policy.
      * </pre>
      *
@@ -2765,7 +2890,7 @@ public final class SemanticGovernancePolicyFinding extends com.google.protobuf.G
      *
      * <pre>
      * Output only. What each policy says and what happens as a result. Generated
-     * by a model from policy text, so it can be wrong or influenced by
+     * by a model from policy text. It may be inaccurate or influenced by
      * instructions written in a policy.
      * </pre>
      *
@@ -2790,7 +2915,7 @@ public final class SemanticGovernancePolicyFinding extends com.google.protobuf.G
      *
      * <pre>
      * Output only. What each policy says and what happens as a result. Generated
-     * by a model from policy text, so it can be wrong or influenced by
+     * by a model from policy text. It may be inaccurate or influenced by
      * instructions written in a policy.
      * </pre>
      *
@@ -2814,7 +2939,7 @@ public final class SemanticGovernancePolicyFinding extends com.google.protobuf.G
      *
      * <pre>
      * Output only. What each policy says and what happens as a result. Generated
-     * by a model from policy text, so it can be wrong or influenced by
+     * by a model from policy text. It may be inaccurate or influenced by
      * instructions written in a policy.
      * </pre>
      *
@@ -2834,7 +2959,7 @@ public final class SemanticGovernancePolicyFinding extends com.google.protobuf.G
      *
      * <pre>
      * Output only. What each policy says and what happens as a result. Generated
-     * by a model from policy text, so it can be wrong or influenced by
+     * by a model from policy text. It may be inaccurate or influenced by
      * instructions written in a policy.
      * </pre>
      *
@@ -2860,9 +2985,9 @@ public final class SemanticGovernancePolicyFinding extends com.google.protobuf.G
      *
      *
      * <pre>
-     * Output only. A tool call that shows the problem. Generated by a model from
-     * policy text, so it can be wrong or influenced by instructions written in a
-     * policy.
+     * Output only. A tool call that shows the problem. May be empty. Generated by
+     * a model from policy text. It may be inaccurate or influenced by
+     * instructions written in a policy.
      * </pre>
      *
      * <code>string example_request = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -2885,9 +3010,9 @@ public final class SemanticGovernancePolicyFinding extends com.google.protobuf.G
      *
      *
      * <pre>
-     * Output only. A tool call that shows the problem. Generated by a model from
-     * policy text, so it can be wrong or influenced by instructions written in a
-     * policy.
+     * Output only. A tool call that shows the problem. May be empty. Generated by
+     * a model from policy text. It may be inaccurate or influenced by
+     * instructions written in a policy.
      * </pre>
      *
      * <code>string example_request = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -2910,9 +3035,9 @@ public final class SemanticGovernancePolicyFinding extends com.google.protobuf.G
      *
      *
      * <pre>
-     * Output only. A tool call that shows the problem. Generated by a model from
-     * policy text, so it can be wrong or influenced by instructions written in a
-     * policy.
+     * Output only. A tool call that shows the problem. May be empty. Generated by
+     * a model from policy text. It may be inaccurate or influenced by
+     * instructions written in a policy.
      * </pre>
      *
      * <code>string example_request = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -2934,9 +3059,9 @@ public final class SemanticGovernancePolicyFinding extends com.google.protobuf.G
      *
      *
      * <pre>
-     * Output only. A tool call that shows the problem. Generated by a model from
-     * policy text, so it can be wrong or influenced by instructions written in a
-     * policy.
+     * Output only. A tool call that shows the problem. May be empty. Generated by
+     * a model from policy text. It may be inaccurate or influenced by
+     * instructions written in a policy.
      * </pre>
      *
      * <code>string example_request = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -2954,9 +3079,9 @@ public final class SemanticGovernancePolicyFinding extends com.google.protobuf.G
      *
      *
      * <pre>
-     * Output only. A tool call that shows the problem. Generated by a model from
-     * policy text, so it can be wrong or influenced by instructions written in a
-     * policy.
+     * Output only. A tool call that shows the problem. May be empty. Generated by
+     * a model from policy text. It may be inaccurate or influenced by
+     * instructions written in a policy.
      * </pre>
      *
      * <code>string example_request = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
