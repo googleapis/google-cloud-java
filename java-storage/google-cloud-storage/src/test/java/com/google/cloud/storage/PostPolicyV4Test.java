@@ -17,9 +17,14 @@
 package com.google.cloud.storage;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
+import com.google.auth.oauth2.ServiceAccountCredentials;
+import com.google.common.io.BaseEncoding;
+import java.nio.charset.StandardCharsets;
+import java.security.KeyPairGenerator;
 import java.text.SimpleDateFormat;
 import java.util.Collections;
 import java.util.HashMap;
@@ -27,6 +32,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.Callable;
+import java.util.concurrent.TimeUnit;
 import org.junit.Test;
 
 public class PostPolicyV4Test {
@@ -561,5 +567,79 @@ public class PostPolicyV4Test {
         "{\"conditions\":[{\"bucket\":\"my-bucket\"},[\"starts-with\",\"$key\",\"\"],[\"content-length-range\",1,1000]],\"expiration\":\""
             + expiration
             + "\"}");
+  }
+
+  @Test
+  public void testPostConditionsV4_toBuilderDoesNotChangeOriginal() {
+    PostPolicyV4.PostConditionsV4 original =
+        PostPolicyV4.PostConditionsV4.newBuilder()
+            .addKeyCondition(PostPolicyV4.ConditionV4Type.MATCHES, "user1.png")
+            .build();
+    Set<PostPolicyV4.ConditionV4> before = new HashSet<>(original.getConditions());
+
+    original.toBuilder().addKeyCondition(PostPolicyV4.ConditionV4Type.MATCHES, "user2.png").build();
+
+    assertEquals(before, original.getConditions());
+  }
+
+  @Test
+  public void testPostConditionsV4_builderChangesAfterBuildDoNotChangeConditions() {
+    PostPolicyV4.PostConditionsV4.Builder builder =
+        PostPolicyV4.PostConditionsV4.newBuilder()
+            .addKeyCondition(PostPolicyV4.ConditionV4Type.MATCHES, "user1.png");
+    PostPolicyV4.PostConditionsV4 conditions = builder.build();
+    Set<PostPolicyV4.ConditionV4> before = new HashSet<>(conditions.getConditions());
+
+    builder.addBucketCondition(PostPolicyV4.ConditionV4Type.MATCHES, "my-bucket");
+
+    assertEquals(before, conditions.getConditions());
+  }
+
+  @Test
+  public void testGenerateSignedPostPolicyV4_reusingConditions() throws Exception {
+    KeyPairGenerator generator = KeyPairGenerator.getInstance("RSA");
+    generator.initialize(2048);
+    ServiceAccountCredentials credentials =
+        ServiceAccountCredentials.newBuilder()
+            .setClientId("test-client-id")
+            .setClientEmail("signer@test-proj.iam.gserviceaccount.com")
+            .setPrivateKey(generator.generateKeyPair().getPrivate())
+            .setPrivateKeyId("test-key-id")
+            .setProjectId("test-proj")
+            .build();
+    Storage storage =
+        StorageOptions.http()
+            .setProjectId("test-proj")
+            .setCredentials(credentials)
+            .build()
+            .getService();
+    PostPolicyV4.PostConditionsV4 conditions =
+        PostPolicyV4.PostConditionsV4.newBuilder()
+            .addContentTypeCondition(PostPolicyV4.ConditionV4Type.MATCHES, "image/png")
+            .build();
+    Set<PostPolicyV4.ConditionV4> before = new HashSet<>(conditions.getConditions());
+
+    storage.generateSignedPostPolicyV4(
+        BlobInfo.newBuilder("my-bucket", "user1.png").build(),
+        10,
+        TimeUnit.MINUTES,
+        PostPolicyV4.PostFieldsV4.newBuilder().build(),
+        conditions);
+    PostPolicyV4 second =
+        storage.generateSignedPostPolicyV4(
+            BlobInfo.newBuilder("my-bucket", "user2.png").build(),
+            10,
+            TimeUnit.MINUTES,
+            PostPolicyV4.PostFieldsV4.newBuilder().build(),
+            conditions);
+
+    // Signing must not add the first object's conditions to the caller's set, or the second
+    // policy would require the key to be both "user1.png" and "user2.png".
+    assertEquals(before, conditions.getConditions());
+    String policy =
+        new String(
+            BaseEncoding.base64().decode(second.getFields().get("policy")), StandardCharsets.UTF_8);
+    assertTrue(policy, policy.contains("user2.png"));
+    assertFalse(policy, policy.contains("user1.png"));
   }
 }
