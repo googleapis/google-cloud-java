@@ -51,20 +51,15 @@ public class QueryJobRetryConfig {
 
       QueryJobConfiguration queryConfig = QueryJobConfiguration.newBuilder(query).build();
 
-      // By default, bigquery.create() retries rate-limit errors using BigQueryErrorMessages
-      // defaults under BigQueryOptions.getRetrySettings(). Passing JobOption.bigQueryRetryConfig()
-      // replaces those default message rules. Include "(?s)" in custom regex patterns so "."
-      // matches across multiline HTTP error responses, or pass
-      // BigQueryRetryConfig.newBuilder().build() to disable message-based retries on job creation.
-      // Omitting an explicit JobId lets the client generate a new JobId on each retry attempt.
+      // JobOption.bigQueryRetryConfig() replaces the default rate-limit rules on create().
+      // Prefix custom regexes with "(?s)" to match multiline HTTP errors, or pass an empty config
+      // to disable message-based retries. Omitting JobId regenerates a new JobId on each retry.
       BigQueryRetryConfig createRetryConfig =
           BigQueryRetryConfig.newBuilder()
               .retryOnMessage(BigQueryErrorMessages.RATE_LIMIT_EXCEEDED_MSG)
               .retryOnRegEx("(?s).*exceed.*rate.*limit.*")
               .build();
-      // Submit via create() + waitFor() rather than bigquery.query() when you need per-call
-      // control over creation and polling retry bounds (bigquery.query() ignores JobOption retry
-      // settings on the fast path and uses a 12-hour polling default).
+      // Use create() + waitFor() instead of bigquery.query() for per-call retry and polling bounds.
       Job queryJob =
           bigquery.create(
               JobInfo.of(queryConfig),
@@ -74,10 +69,9 @@ public class QueryJobRetryConfig {
                   RetryOption.initialRetryDelayDuration(Duration.ofSeconds(1)),
                   RetryOption.totalTimeoutDuration(Duration.ofSeconds(30))));
 
-      // Disable message-based retries in waitFor()'s outer 12-hour polling loop and bound total
-      // wait time so a terminally failed query job stops polling instead of waiting up to 12 hours.
-      // Individual jobs.getQueryResults RPCs inside waitFor() still retry transient rate limits
-      // under BigQueryOptions.getRetrySettings() (up to 6 attempts or 50 seconds by default).
+      // Disable message-based retries in waitFor()'s outer polling loop and bound wait time so
+      // terminally failed jobs stop polling promptly. Inner jobs.getQueryResults RPCs still retry
+      // transient rate limits under BigQueryOptions.getRetrySettings().
       BigQueryRetryConfig waitRetryConfig = BigQueryRetryConfig.newBuilder().build();
       Job completedJob =
           queryJob.waitFor(

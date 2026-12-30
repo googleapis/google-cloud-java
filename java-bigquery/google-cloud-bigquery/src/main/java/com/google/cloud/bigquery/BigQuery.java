@@ -684,20 +684,12 @@ public interface BigQuery extends Service<BigQueryOptions>, AutoCloseable {
     }
 
     /**
-     * Returns an option that sets the {@link BigQueryRetryConfig} for job creation via {@link
-     * BigQuery#create(JobInfo, JobOption...)} (including {@link Table} copy, extract, and load
-     * helpers, as well as {@code query}, {@code queryWithTimeout}, and {@code queryArrow} calls
-     * only when they take the {@code jobs.insert} path).
+     * Returns an option that sets the {@link BigQueryRetryConfig} for {@code jobs.insert} calls
+     * ({@link BigQuery#create(JobInfo, JobOption...)}, {@link Table} job helpers, and fallback
+     * {@code query*} calls). Ignored by fast-path {@code jobs.query} requests, query result
+     * polling, {@link BigQuery#getJob(JobId, JobOption...)}, and {@link Job#reload(JobOption...)}.
      *
-     * <p>This option applies only to the {@code jobs.insert} RPC. It is ignored by fast-path {@code
-     * jobs.query} requests (the default for most {@code query} and {@code queryWithTimeout} calls),
-     * by subsequent query result polling, and by {@link BigQuery#getJob(JobId, JobOption...)} and
-     * {@link Job#reload(JobOption...)}.
-     *
-     * <p>When omitted, job creation defaults to retrying on rate-limit messages from {@link
-     * BigQueryErrorMessages} ({@link BigQueryErrorMessages#RATE_LIMIT_EXCEEDED_MSG}, {@link
-     * BigQueryErrorMessages#JOB_RATE_LIMIT_EXCEEDED_MSG}, and {@link
-     * BigQueryErrorMessages.RetryRegExPatterns#RATE_LIMIT_EXCEEDED_REGEX}). Pass {@code
+     * <p>Replaces the default rate-limit rules from {@link BigQueryErrorMessages}. Pass {@code
      * BigQueryRetryConfig.newBuilder().build()} to disable message-based retries on job creation.
      */
     public static JobOption bigQueryRetryConfig(BigQueryRetryConfig bigQueryRetryConfig) {
@@ -706,21 +698,14 @@ public interface BigQuery extends Service<BigQueryOptions>, AutoCloseable {
 
     /**
      * Returns an option that merges per-call {@link RetryOption} overrides onto {@link
-     * BigQueryOptions#getRetrySettings()} for job creation via {@link BigQuery#create(JobInfo,
-     * JobOption...)} (including {@link Table} copy, extract, and load helpers, as well as {@code
-     * query}, {@code queryWithTimeout}, and {@code queryArrow} calls only when they take the {@code
-     * jobs.insert} path).
+     * BigQueryOptions#getRetrySettings()} for {@code jobs.insert} calls ({@link
+     * BigQuery#create(JobInfo, JobOption...)}, {@link Table} job helpers, and fallback {@code
+     * query*} calls). Ignored by fast-path {@code jobs.query} requests, query result polling,
+     * {@link BigQuery#getJob(JobId, JobOption...)}, and {@link Job#reload(JobOption...)}.
      *
-     * <p>This option applies only to the {@code jobs.insert} RPC. It is ignored by fast-path {@code
-     * jobs.query} requests (the default for most {@code query} and {@code queryWithTimeout} calls),
-     * by subsequent query result polling, and by {@link BigQuery#getJob(JobId, JobOption...)} and
-     * {@link Job#reload(JobOption...)}.
-     *
-     * <p>Supports overriding total timeout, initial retry delay, retry delay multiplier, maximum
-     * retry delay, maximum attempts, and jitter. Note that {@link
-     * RetryOption#totalTimeoutDuration(java.time.Duration)} is checked between retry attempts and
-     * does not truncate the per-attempt HTTP read timeout configured on {@link
-     * BigQueryOptions#getTransportOptions()} (60 seconds by default).
+     * <p>{@link RetryOption#totalTimeoutDuration(java.time.Duration)} is checked between retry
+     * attempts and does not cap the per-attempt HTTP read timeout in {@link
+     * BigQueryOptions#getTransportOptions()}.
      */
     public static JobOption retryOptions(RetryOption... options) {
       return new JobOption(BigQueryRpc.Option.RETRY_OPTIONS, options);
@@ -885,25 +870,18 @@ public interface BigQuery extends Service<BigQueryOptions>, AutoCloseable {
   /**
    * Creates a new job.
    *
-   * <p>By default, job creation retries according to {@link BigQueryOptions#getRetrySettings()} (by
-   * default, up to 6 attempts or 50 seconds) on transient socket exceptions ({@link
-   * java.net.ConnectException}, {@link java.net.UnknownHostException}, and {@link
-   * java.net.SocketException}) and rate-limit error messages from {@link BigQueryErrorMessages}
-   * (see {@link JobOption#bigQueryRetryConfig(BigQueryRetryConfig)} for the default rules). HTTP
-   * 5xx responses on {@code jobs.insert} are not retried automatically under the default exception
-   * handler. Pass {@link JobOption#bigQueryRetryConfig(BigQueryRetryConfig)} to customize or
-   * disable message-based retries, and pass {@link JobOption#retryOptions(RetryOption...)} to
-   * override retry timing bounds.
+   * <p>Retries follow {@link BigQueryOptions#getRetrySettings()} for transient transport errors and
+   * default rate-limit messages from {@link BigQueryErrorMessages} (HTTP 5xx responses on {@code
+   * jobs.insert} are not retried under the default exception handler). Use {@link
+   * JobOption#bigQueryRetryConfig(BigQueryRetryConfig)} and {@link
+   * JobOption#retryOptions(RetryOption...)} to customize creation retries.
    *
    * <p>When {@code jobInfo.getJobId()} is {@code null}, each retry generates a new random {@link
-   * JobId}. When {@code jobInfo} supplies a {@link JobId} (including one created with {@link
-   * JobId#of()}), retries reuse that {@link JobId} rather than regenerating a new one. Once a
-   * created job completes with an execution error, its {@link JobId} is terminal and cannot be
-   * reused to re-execute the job. To retry a transient job failure, submit a new job with a new
-   * {@link JobId} (see <a
+   * JobId}. Supplying a {@link JobId} (including {@link JobId#of()}) reuses it across retries. Once
+   * a job finishes with an error, its {@link JobId} is terminal, so retry transient job failures by
+   * submitting a new {@link JobId} (see <a
    * href="https://docs.cloud.google.com/bigquery/docs/managing-jobs#repeat_jobs">Repeat jobs</a>
-   * and <a href="https://docs.cloud.google.com/bigquery/docs/errors">BigQuery API HTTP status and
-   * error codes</a>).
+   * and <a href="https://docs.cloud.google.com/bigquery/docs/errors">BigQuery error codes</a>).
    *
    * <p>Example of loading a newline-delimited-json file with textual fields from GCS to a table.
    *
@@ -1649,12 +1627,10 @@ public interface BigQuery extends Service<BigQueryOptions>, AutoCloseable {
    * <p>This method cannot be used in conjuction with {@link QueryJobConfiguration#dryRun()}
    * queries. Since dry-run queries are not actually executed, there's no way to retrieve results.
    *
-   * <p>Per-call {@link JobOption#bigQueryRetryConfig(BigQueryRetryConfig)} and {@link
-   * JobOption#retryOptions(RetryOption...)} options are ignored on fast-path {@code jobs.query}
-   * requests and do not apply to subsequent query result polling (which uses the default 12-hour
-   * wait settings in {@link Job#getQueryResults(QueryResultsOption...)}). To configure polling
-   * timeouts and retry rules explicitly, submit the job with {@link #create(JobInfo, JobOption...)}
-   * and poll with {@link Job#waitFor(BigQueryRetryConfig, RetryOption...)}.
+   * <p>{@link JobOption#bigQueryRetryConfig(BigQueryRetryConfig)} and {@link
+   * JobOption#retryOptions(RetryOption...)} are ignored on fast-path {@code jobs.query} requests
+   * and during result polling. For per-call creation and polling retry control, use {@link
+   * #create(JobInfo, JobOption...)} with {@link Job#waitFor(BigQueryRetryConfig, RetryOption...)}.
    *
    * <p>Example of running a query.
    *
