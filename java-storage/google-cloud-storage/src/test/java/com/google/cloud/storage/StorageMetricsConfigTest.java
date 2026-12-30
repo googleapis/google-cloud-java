@@ -32,22 +32,36 @@ public final class StorageMetricsConfigTest {
   }
 
   @Test
+  public void envVarNames_matchCrossSdkConvention() {
+    assertThat(StorageMetricsConfig.ENV_ENABLE_METRICS)
+        .isEqualTo("GOOGLE_CLOUD_JAVA_STORAGE_ENABLE_METRICS");
+    assertThat(StorageMetricsConfig.ENV_ENABLE_DEBUG_METRICS)
+        .isEqualTo("GOOGLE_CLOUD_JAVA_STORAGE_ENABLE_DEBUG_METRICS");
+
+    Map<String, String> legacyEnv = new HashMap<>();
+    legacyEnv.put("GCP_STORAGE_JAVA_ENABLE_OTEL_METRICS", "true");
+    legacyEnv.put("GCP_STORAGE_JAVA_ENABLE_OTEL_DEBUG_METRICS", "true");
+    assertThat(StorageMetricsConfig.isEnableOtelMetrics(legacyEnv::get, null)).isFalse();
+    assertThat(StorageMetricsConfig.isEnableOtelDebugMetrics(legacyEnv::get, null)).isFalse();
+  }
+
+  @Test
   public void isEnableOtelMetrics_explicitBuilderSettingTakesPrecedenceOverEnvVar() {
     Map<String, String> env = new HashMap<>();
-    env.put(StorageMetricsConfig.ENV_ENABLE_OTEL_METRICS_JAVA, "true");
+    env.put(StorageMetricsConfig.ENV_ENABLE_METRICS, "true");
     assertThat(StorageMetricsConfig.isEnableOtelMetrics(env::get, false)).isFalse();
 
-    env.put(StorageMetricsConfig.ENV_ENABLE_OTEL_METRICS_JAVA, "false");
+    env.put(StorageMetricsConfig.ENV_ENABLE_METRICS, "false");
     assertThat(StorageMetricsConfig.isEnableOtelMetrics(env::get, true)).isTrue();
   }
 
   @Test
   public void isEnableOtelMetrics_envVarRespectedWhenBuilderSettingNull() {
     Map<String, String> env = new HashMap<>();
-    env.put(StorageMetricsConfig.ENV_ENABLE_OTEL_METRICS_JAVA, "true");
+    env.put(StorageMetricsConfig.ENV_ENABLE_METRICS, "true");
     assertThat(StorageMetricsConfig.isEnableOtelMetrics(env::get, null)).isTrue();
 
-    env.put(StorageMetricsConfig.ENV_ENABLE_OTEL_METRICS_JAVA, "false");
+    env.put(StorageMetricsConfig.ENV_ENABLE_METRICS, "false");
     assertThat(StorageMetricsConfig.isEnableOtelMetrics(env::get, null)).isFalse();
   }
 
@@ -60,20 +74,20 @@ public final class StorageMetricsConfigTest {
   @Test
   public void isEnableOtelDebugMetrics_explicitBuilderSettingTakesPrecedenceOverEnvVar() {
     Map<String, String> env = new HashMap<>();
-    env.put(StorageMetricsConfig.ENV_ENABLE_OTEL_DEBUG_METRICS, "true");
+    env.put(StorageMetricsConfig.ENV_ENABLE_DEBUG_METRICS, "true");
     assertThat(StorageMetricsConfig.isEnableOtelDebugMetrics(env::get, false)).isFalse();
 
-    env.put(StorageMetricsConfig.ENV_ENABLE_OTEL_DEBUG_METRICS, "false");
+    env.put(StorageMetricsConfig.ENV_ENABLE_DEBUG_METRICS, "false");
     assertThat(StorageMetricsConfig.isEnableOtelDebugMetrics(env::get, true)).isTrue();
   }
 
   @Test
   public void isEnableOtelDebugMetrics_envVarRespectedWhenBuilderSettingNull() {
     Map<String, String> env = new HashMap<>();
-    env.put(StorageMetricsConfig.ENV_ENABLE_OTEL_DEBUG_METRICS, "true");
+    env.put(StorageMetricsConfig.ENV_ENABLE_DEBUG_METRICS, "true");
     assertThat(StorageMetricsConfig.isEnableOtelDebugMetrics(env::get, null)).isTrue();
 
-    env.put(StorageMetricsConfig.ENV_ENABLE_OTEL_DEBUG_METRICS, "false");
+    env.put(StorageMetricsConfig.ENV_ENABLE_DEBUG_METRICS, "false");
     assertThat(StorageMetricsConfig.isEnableOtelDebugMetrics(env::get, null)).isFalse();
   }
 
@@ -112,8 +126,8 @@ public final class StorageMetricsConfigTest {
   @Test
   public void setEnvResolverForTesting_resolution() {
     Map<String, String> env = new HashMap<>();
-    env.put(StorageMetricsConfig.ENV_ENABLE_OTEL_METRICS_JAVA, "true");
-    env.put(StorageMetricsConfig.ENV_ENABLE_OTEL_DEBUG_METRICS, "true");
+    env.put(StorageMetricsConfig.ENV_ENABLE_METRICS, "true");
+    env.put(StorageMetricsConfig.ENV_ENABLE_DEBUG_METRICS, "true");
     StorageMetricsConfig.setEnvResolverForTesting(env::get);
 
     assertThat(StorageMetricsConfig.isEnableOtelMetrics()).isTrue();
@@ -125,7 +139,7 @@ public final class StorageMetricsConfigTest {
   @Test
   public void debugMetricsGatedOnBaseMetrics_inStorageOptions() {
     Map<String, String> env = new HashMap<>();
-    env.put(StorageMetricsConfig.ENV_ENABLE_OTEL_DEBUG_METRICS, "true");
+    env.put(StorageMetricsConfig.ENV_ENABLE_DEBUG_METRICS, "true");
     StorageMetricsConfig.setEnvResolverForTesting(env::get);
 
     // Base metrics unset in env (defaults to false) -> options evaluate debug metrics to false
@@ -138,7 +152,7 @@ public final class StorageMetricsConfigTest {
     assertThat(grpcEnvDebugOnly.isEnableOtelDebugMetrics()).isFalse();
 
     // Base metrics set to true in env -> options evaluate debug metrics to true
-    env.put(StorageMetricsConfig.ENV_ENABLE_OTEL_METRICS_JAVA, "true");
+    env.put(StorageMetricsConfig.ENV_ENABLE_METRICS, "true");
     HttpStorageOptions httpEnvBoth = HttpStorageOptions.http().build();
     assertThat(httpEnvBoth.isEnableOtelMetrics()).isTrue();
     assertThat(httpEnvBoth.isEnableOtelDebugMetrics()).isTrue();

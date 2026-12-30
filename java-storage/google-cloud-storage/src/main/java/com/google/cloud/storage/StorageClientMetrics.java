@@ -19,6 +19,7 @@ package com.google.cloud.storage;
 import com.google.api.core.ApiClock;
 import com.google.api.core.CurrentMillisClock;
 import com.google.api.core.NanoClock;
+import com.google.common.annotations.VisibleForTesting;
 import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
@@ -124,7 +125,7 @@ final class StorageClientMetrics implements AutoCloseable {
               options.getConfiguredUniverseDomain(),
               options.getCredentials(),
               options.getMetricInterval(),
-              options instanceof GrpcStorageOptions ? "grpc" : "json");
+              options instanceof GrpcStorageOptions ? "GRPC" : "JSON");
       mp = ownedMeterProvider;
     }
     if (mp == null) {
@@ -556,6 +557,11 @@ final class StorageClientMetrics implements AutoCloseable {
   /** Returns a monotonic clock, replacing the wall-clock {@link CurrentMillisClock} default. */
   static ApiClock monotonicClock(ApiClock clock) {
     return clock instanceof CurrentMillisClock ? NanoClock.getDefaultClock() : clock;
+  }
+
+  @VisibleForTesting
+  @Nullable SdkMeterProvider getOwnedMeterProvider() {
+    return ownedMeterProvider;
   }
 
   @Override

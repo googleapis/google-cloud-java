@@ -18,20 +18,24 @@ package com.google.cloud.bigquery.jdbc.it;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import com.google.cloud.ServiceOptions;
+import com.google.cloud.bigquery.BigQueryException;
 import com.google.cloud.bigquery.QueryJobConfiguration;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.jdbc.BigQueryConnection;
 import com.google.cloud.bigquery.jdbc.PooledConnectionDataSource;
 import com.google.cloud.bigquery.jdbc.PooledConnectionListener;
 import com.google.cloud.bigquery.jdbc.utils.TestUtilities.TestConnectionListener;
+import java.net.HttpURLConnection;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -414,6 +418,85 @@ public class ITConnectionPoolingTest extends ITBase {
           ITBase.bigQuery.query(QueryJobConfiguration.of("DROP TABLE IF EXISTS " + qualifiedTable));
         }
       }
+    }
+  }
+
+  @Test
+  @Tag("disable_universe_domain")
+  public void testLogicalCloseAfterManualSessionAbortReusesPhysicalConnection() throws Exception {
+    PooledConnectionDataSource pooledDataSource = new PooledConnectionDataSource();
+    pooledDataSource.setURL(ITBase.connectionUrl + "EnableSession=1;ConnectionPoolSize=2;");
+
+    PooledConnection pc1 = null;
+    PooledConnection pc2 = null;
+    try {
+      pc1 = pooledDataSource.getPooledConnection();
+      Connection conn1 = pc1.getConnection();
+      assertTrue(conn1.getAutoCommit());
+      BigQueryConnection firstPhysical = conn1.unwrap(BigQueryConnection.class);
+
+      String firstSessionId;
+      try (Statement stmt = conn1.createStatement()) {
+        stmt.execute("SELECT 1");
+        firstSessionId = firstPhysical.getSessionInfoConnectionProperty().getValue();
+        assertNotNull(firstSessionId);
+        stmt.execute("CALL BQ.ABORT_SESSION();");
+        awaitSessionTerminated(stmt, firstSessionId);
+      }
+
+      conn1.close();
+      assertTrue(conn1.isClosed());
+      assertFalse(firstPhysical.isClosed());
+      assertNull(firstPhysical.getSessionInfoConnectionProperty());
+      assertEquals(
+          1, pooledDataSource.getConnectionPoolManager().getConnectionPoolCurrentCapacity());
+
+      pc2 = pooledDataSource.getPooledConnection();
+      try (Connection conn2 = pc2.getConnection();
+          Statement stmt2 = conn2.createStatement()) {
+        assertSame(firstPhysical, conn2.unwrap(BigQueryConnection.class));
+        stmt2.execute("SELECT 1");
+        String secondSessionId = firstPhysical.getSessionInfoConnectionProperty().getValue();
+        assertNotNull(secondSessionId);
+        assertNotEquals(firstSessionId, secondSessionId);
+      }
+    } finally {
+      try {
+        if (pc2 != null) {
+          pc2.close();
+        }
+      } finally {
+        if (pc1 != null) {
+          pc1.close();
+        }
+      }
+    }
+  }
+
+  // BQ.ABORT_SESSION() terminates asynchronously on BigQuery; poll until SELECT 1 is rejected.
+  private static void awaitSessionTerminated(Statement stmt, String sessionId)
+      throws SQLException, InterruptedException {
+    long deadlineNanos = System.nanoTime() + TimeUnit.SECONDS.toNanos(60);
+    long delayMs = 250;
+    int attempts = 0;
+    while (true) {
+      attempts++;
+      try {
+        stmt.execute("SELECT 1");
+      } catch (BigQueryJdbcException ex) {
+        BigQueryException cause = ex.getBigQueryException();
+        if (cause != null
+            && (cause.getCode() == HttpURLConnection.HTTP_BAD_REQUEST
+                || cause.getCode() == HttpURLConnection.HTTP_NOT_FOUND)) {
+          return;
+        }
+        throw ex;
+      }
+      if (System.nanoTime() >= deadlineNanos) {
+        fail("Session " + sessionId + " still active after " + attempts + " attempt(s)");
+      }
+      Thread.sleep(delayMs);
+      delayMs = Math.min(delayMs * 2, 2000);
     }
   }
 

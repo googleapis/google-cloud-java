@@ -16,6 +16,7 @@
 
 package com.google.cloud.bigquery.jdbc;
 
+import static com.google.cloud.bigquery.jdbc.utils.TestUtilities.assertColumnMetadata;
 import static com.google.common.truth.Truth.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -34,6 +35,9 @@ import static org.mockito.Mockito.*;
 
 import com.google.api.gax.paging.Page;
 import com.google.cloud.bigquery.*;
+import com.google.cloud.bigquery.BigQuery.DatasetField;
+import com.google.cloud.bigquery.BigQuery.DatasetOption;
+import com.google.cloud.bigquery.BigQuery.DatasetView;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.jdbc.BigQueryDatabaseMetaData.EffectiveScope;
 import com.google.cloud.bigquery.jdbc.BigQueryTypeRegistry.ColumnTypeInfo;
@@ -72,6 +76,11 @@ public class BigQueryDatabaseMetaDataTest {
 
   @RegisterExtension
   public static final OpenTelemetryExtension otelTesting = OpenTelemetryExtension.create();
+
+  private static final DatasetOption CASE_INSENSITIVE_FIELD =
+      DatasetOption.fields(DatasetField.IS_CASE_INSENSITIVE);
+  private static final DatasetOption METADATA_VIEW =
+      DatasetOption.datasetView(DatasetView.METADATA);
 
   private BigQueryConnection bigQueryConnection;
   private BigQueryDatabaseMetaData dbMetadata;
@@ -350,19 +359,118 @@ public class BigQueryDatabaseMetaDataTest {
     assertEquals("STRUCT", infoStruct.typeName);
   }
 
-  @Test
-  public void testMapBigQueryTypeToJdbc_ArrayType() {
-    Field fieldArray =
-        Field.newBuilder("test_array", StandardSQLTypeName.STRING)
-            .setMode(Field.Mode.REPEATED)
-            .build();
-
+  @ParameterizedTest
+  @MethodSource("repeatedArrayFieldProvider")
+  void testMapBigQueryTypeToJdbc_ArrayType(Field fieldArray) {
     ColumnTypeInfo infoArray = dbMetadata.mapBigQueryTypeToJdbc(fieldArray);
     assertEquals(Types.ARRAY, infoArray.jdbcType);
     assertEquals("ARRAY", infoArray.typeName);
     assertNull(infoArray.columnSize);
     assertNull(infoArray.decimalDigits);
     assertNull(infoArray.numPrecRadix);
+  }
+
+  private static Stream<Field> repeatedArrayFieldProvider() {
+    return Stream.of(
+        Field.newBuilder("test_array", StandardSQLTypeName.STRING)
+            .setMode(Field.Mode.REPEATED)
+            .build(),
+        Field.newBuilder("test_array_bounded_str", StandardSQLTypeName.STRING)
+            .setMode(Field.Mode.REPEATED)
+            .setMaxLength(50L)
+            .build(),
+        Field.newBuilder("test_array_bounded_num", StandardSQLTypeName.NUMERIC)
+            .setMode(Field.Mode.REPEATED)
+            .setPrecision(10L)
+            .setScale(2L)
+            .build());
+  }
+
+  @ParameterizedTest
+  @MethodSource("parameterizedFieldTypeProvider")
+  void testMapBigQueryTypeToJdbc_parameterizedTypes(
+      Field field,
+      int expectedJdbcType,
+      String expectedTypeName,
+      Integer expectedColumnSize,
+      Integer expectedDecimalDigits,
+      Integer expectedRadix) {
+    ColumnTypeInfo info = dbMetadata.mapBigQueryTypeToJdbc(field);
+    assertEquals(expectedJdbcType, info.jdbcType);
+    assertEquals(expectedTypeName, info.typeName);
+    assertEquals(expectedColumnSize, info.columnSize);
+    assertEquals(expectedDecimalDigits, info.decimalDigits);
+    assertEquals(expectedRadix, info.numPrecRadix);
+  }
+
+  private static Stream<Arguments> parameterizedFieldTypeProvider() {
+    return Stream.of(
+        Arguments.of(
+            Field.newBuilder("str_50", StandardSQLTypeName.STRING).setMaxLength(50L).build(),
+            Types.NVARCHAR,
+            "STRING",
+            50,
+            null,
+            null),
+        Arguments.of(
+            Field.newBuilder("str_max", StandardSQLTypeName.STRING)
+                .setMaxLength(Long.MAX_VALUE)
+                .build(),
+            Types.NVARCHAR,
+            "STRING",
+            Integer.MAX_VALUE,
+            null,
+            null),
+        Arguments.of(
+            Field.newBuilder("bytes_50", StandardSQLTypeName.BYTES).setMaxLength(50L).build(),
+            Types.VARBINARY,
+            "BYTES",
+            50,
+            null,
+            null),
+        Arguments.of(
+            Field.newBuilder("bytes_huge", StandardSQLTypeName.BYTES)
+                .setMaxLength(5_000_000_000L)
+                .build(),
+            Types.VARBINARY,
+            "BYTES",
+            Integer.MAX_VALUE,
+            null,
+            null),
+        Arguments.of(
+            Field.newBuilder("num_10_2", StandardSQLTypeName.NUMERIC)
+                .setPrecision(10L)
+                .setScale(2L)
+                .build(),
+            Types.NUMERIC,
+            "NUMERIC",
+            10,
+            2,
+            10),
+        Arguments.of(
+            Field.newBuilder("num_10", StandardSQLTypeName.NUMERIC).setPrecision(10L).build(),
+            Types.NUMERIC,
+            "NUMERIC",
+            10,
+            0,
+            10),
+        Arguments.of(
+            Field.newBuilder("bignum_40_10", StandardSQLTypeName.BIGNUMERIC)
+                .setPrecision(40L)
+                .setScale(10L)
+                .build(),
+            Types.NUMERIC,
+            "BIGNUMERIC",
+            40,
+            10,
+            10),
+        Arguments.of(
+            Field.newBuilder("bignum_30", StandardSQLTypeName.BIGNUMERIC).setPrecision(30L).build(),
+            Types.NUMERIC,
+            "BIGNUMERIC",
+            30,
+            0,
+            10));
   }
 
   @Test
@@ -3410,6 +3518,26 @@ public class BigQueryDatabaseMetaDataTest {
         .thenReturn(pagePrimary);
   }
 
+  private void mockDatasetCaseInsensitive(DatasetId datasetId, Boolean isCaseInsensitive) {
+    Dataset dataset = mock(Dataset.class);
+    when(dataset.getIsCaseInsensitive()).thenReturn(isCaseInsensitive);
+    when(bigqueryClient.getDataset(eq(datasetId), eq(CASE_INSENSITIVE_FIELD), eq(METADATA_VIEW)))
+        .thenReturn(dataset);
+  }
+
+  private List<String> tableNames(String catalog, String schemaPattern, String tableNamePattern)
+      throws SQLException {
+    try (ResultSet rs =
+        dbMetadata.getTables(catalog, schemaPattern, tableNamePattern, new String[] {"TABLE"})) {
+      return readColumnValues(rs, "TABLE_NAME");
+    }
+  }
+
+  private void verifyFlagReads(DatasetId datasetId, int count) {
+    verify(bigqueryClient, times(count))
+        .getDataset(eq(datasetId), eq(CASE_INSENSITIVE_FIELD), eq(METADATA_VIEW));
+  }
+
   private void mockRoutineIteration(DatasetId datasetId, Routine... routines) {
     Page<Routine> page = mock(Page.class, withSettings().withoutAnnotations());
     when(page.iterateAll()).thenReturn(Arrays.asList(routines));
@@ -4536,6 +4664,26 @@ public class BigQueryDatabaseMetaDataTest {
   }
 
   @Test
+  void testGetColumns_parameterizedColumnSizes() throws SQLException {
+    mockBigQueryTableWithColumns(
+        "test-project",
+        "ds",
+        "metadataexample",
+        Field.newBuilder("bounded", StandardSQLTypeName.STRING).setMaxLength(50L).build(),
+        Field.of("unbounded", StandardSQLTypeName.STRING),
+        Field.newBuilder("huge", StandardSQLTypeName.STRING).setMaxLength(Long.MAX_VALUE).build(),
+        Field.newBuilder("num_p", StandardSQLTypeName.NUMERIC).setPrecision(10L).build());
+
+    try (ResultSet rs = dbMetadata.getColumns("test-project", "ds", "metadataexample", null)) {
+      assertColumnMetadata(rs, "bounded", 50, null);
+      assertColumnMetadata(rs, "unbounded", null, null);
+      assertColumnMetadata(rs, "huge", Integer.MAX_VALUE, null);
+      assertColumnMetadata(rs, "num_p", 10, 0);
+      assertFalse(rs.next());
+    }
+  }
+
+  @Test
   public void testGetColumns_tableCaseSensitiveAndColumnAsciiCaseInsensitive() throws SQLException {
     DatasetId datasetId = DatasetId.of("test-project", "ds_cs");
     Field userId = Field.of("UserId", StandardSQLTypeName.INT64);
@@ -4579,6 +4727,7 @@ public class BigQueryDatabaseMetaDataTest {
     try (ResultSet rs = dbMetadata.getFunctionColumns("test-project", "ds\\_cs", "MyF%", "inarg")) {
       assertThat(readColumnValues(rs, "FUNCTION_NAME")).containsExactly("MyFunc");
     }
+    verify(bigqueryClient, never()).getDataset(any(DatasetId.class), any(DatasetOption[].class));
   }
 
   @Test
@@ -4620,6 +4769,153 @@ public class BigQueryDatabaseMetaDataTest {
       assertEquals("Sales_1", rs.getString("TABLE_NAME"));
       assertFalse(rs.next());
     }
+  }
+
+  @Test
+  public void testGetTables_caseInsensitiveLiteralDatasetMatchesWildcardPerCall()
+      throws SQLException {
+    DatasetId ciDatasetId = DatasetId.of("test-project", "MY_CI_DS");
+    mockDatasetCaseInsensitive(ciDatasetId, Boolean.TRUE);
+    mockTableIteration(
+        ciDatasetId,
+        mockBigQueryTable("test-project", "my_ci_ds", "Sales_1", TableDefinition.Type.TABLE, "d"),
+        mockBigQueryTable("test-project", "my_ci_ds", "SALES_2", TableDefinition.Type.TABLE, "d"),
+        mockBigQueryTable("test-project", "my_ci_ds", "Straße_1", TableDefinition.Type.TABLE, "d"),
+        mockBigQueryTable("test-project", "my_ci_ds", "SALES_ID", TableDefinition.Type.TABLE, "d"),
+        mockBigQueryTable("test-project", "my_ci_ds", "Other", TableDefinition.Type.TABLE, "d"));
+
+    assertThat(tableNames("test-project", "MY\\_CI\\_DS", "sales%"))
+        .containsExactly("Sales_1", "SALES_2", "SALES_ID");
+    verifyFlagReads(ciDatasetId, 1);
+    assertThat(tableNames("test-project", "MY\\_CI\\_DS", "STRASSE%")).containsExactly("Straße_1");
+    assertThat(tableNames("test-project", "MY\\_CI\\_DS", "Stra_e_1")).containsExactly("Straße_1");
+    assertThat(tableNames("test-project", "MY\\_CI\\_DS", "stra__e_1")).containsExactly("Straße_1");
+    assertThat(tableNames("test-project", "MY\\_CI\\_DS", "stra_e_1")).isEmpty();
+    Locale previous = Locale.getDefault();
+    try {
+      Locale.setDefault(Locale.forLanguageTag("tr-TR"));
+      assertThat(tableNames("test-project", "MY\\_CI\\_DS", "sales_id%"))
+          .containsExactly("SALES_ID");
+    } finally {
+      Locale.setDefault(previous);
+    }
+    verifyFlagReads(ciDatasetId, 4);
+  }
+
+  @Test
+  public void testGetTablesAndColumns_caseInsensitiveDefaultDatasetMatchesWildcard()
+      throws SQLException {
+    DatasetId defaultDatasetId = DatasetId.of("test-project", "MY_CI_DS");
+    mockDatasetCaseInsensitive(defaultDatasetId, Boolean.TRUE);
+    Table sales =
+        mockBigQueryTableWithColumns(
+            "test-project", "MY_CI_DS", "Sales_1", Field.of("UserId", StandardSQLTypeName.INT64));
+    when(bigQueryConnection.isFilterTablesOnDefaultDataset()).thenReturn(true);
+    when(bigQueryConnection.getCatalog()).thenReturn("test-project");
+    when(bigQueryConnection.getDefaultDataset()).thenReturn(DatasetId.of("MY_CI_DS"));
+    mockTableIteration(defaultDatasetId, sales);
+
+    assertThat(tableNames(null, null, "sales%")).containsExactly("Sales_1");
+    try (ResultSet rs = dbMetadata.getColumns(null, "%", "sales%", "userid")) {
+      assertThat(readColumnValues(rs, "COLUMN_NAME")).containsExactly("UserId");
+    }
+    verify(bigqueryClient, never())
+        .listDatasets(anyString(), any(BigQuery.DatasetListOption[].class));
+  }
+
+  @Test
+  public void testGetTables_unsetOrMissingDatasetStaysCaseSensitive() throws SQLException {
+    DatasetId csDatasetId = DatasetId.of("test-project", "ds_cs");
+    mockTableIteration(
+        csDatasetId,
+        mockBigQueryTable("test-project", "ds_cs", "Sales_1", TableDefinition.Type.TABLE, "d"));
+
+    mockDatasetCaseInsensitive(csDatasetId, null);
+    assertThat(tableNames("test-project", "ds\\_cs", "sales%")).isEmpty();
+
+    when(bigqueryClient.getDataset(eq(csDatasetId), eq(CASE_INSENSITIVE_FIELD), eq(METADATA_VIEW)))
+        .thenReturn(null);
+    assertThat(tableNames("test-project", "ds\\_cs", "sales%")).isEmpty();
+    verifyFlagReads(csDatasetId, 2);
+  }
+
+  @Test
+  public void testGetTables_skipsGetDatasetWhenUnneeded() throws SQLException {
+    DatasetId datasetId = DatasetId.of("test-project", "ds_ci");
+    mockDatasetIteration(datasetId);
+    mockTableIteration(
+        datasetId,
+        mockBigQueryTable("test-project", "ds_ci", "Sales_1", TableDefinition.Type.TABLE, "d"),
+        mockBigQueryTable("test-project", "ds_ci", "other", TableDefinition.Type.TABLE, "d"));
+
+    assertThat(tableNames("test-project", "ds\\_ci", "Sales%")).containsExactly("Sales_1");
+    assertThat(tableNames("test-project", "ds\\_ci", "%")).containsExactly("Sales_1", "other");
+    assertThat(tableNames("test-project", "ds\\_ci", null)).containsExactly("Sales_1", "other");
+    // Unescaped '_' in schemaPattern goes through datasets.list (out of scope for getDataset).
+    assertThat(tableNames("test-project", "ds_ci", "sales%")).isEmpty();
+    verify(bigqueryClient, never()).getDataset(any(DatasetId.class), any(DatasetOption[].class));
+  }
+
+  @Test
+  public void testGetTables_skipsGetDatasetForExcludedTableTypes() throws SQLException {
+    DatasetId datasetId = DatasetId.of("test-project", "ds_cs");
+    Table noType = mock(Table.class);
+    when(noType.getDefinition()).thenReturn(mock(TableDefinition.class));
+    mockTableIteration(
+        datasetId,
+        mockBigQueryTable("test-project", "ds_cs", "Sales_1", TableDefinition.Type.VIEW, "d"),
+        mock(Table.class),
+        noType,
+        mockBigQueryTable("test-project", "ds_cs", "sales_exact", TableDefinition.Type.TABLE, "d"));
+
+    assertThat(tableNames("test-project", "ds\\_cs", "sales%")).containsExactly("sales_exact");
+    verify(bigqueryClient, never()).getDataset(any(DatasetId.class), any(DatasetOption[].class));
+  }
+
+  @Test
+  public void testGetTables_multiProjectLiteralSchemaChecksEachDatasetIndependently()
+      throws SQLException {
+    DatasetId ciDatasetId = DatasetId.of("proj-ci", "my_ds");
+    DatasetId csDatasetId = DatasetId.of("proj-cs", "my_ds");
+    when(bigQueryConnection.getCatalog()).thenReturn("proj-ci");
+    when(bigQueryConnection.getAdditionalProjects()).thenReturn("proj-cs");
+    mockDatasetCaseInsensitive(ciDatasetId, Boolean.TRUE);
+    mockDatasetCaseInsensitive(csDatasetId, Boolean.FALSE);
+    mockTableIteration(
+        ciDatasetId,
+        mockBigQueryTable("proj-ci", "my_ds", "Sales_1", TableDefinition.Type.TABLE, "d"));
+    mockTableIteration(
+        csDatasetId,
+        mockBigQueryTable("proj-cs", "my_ds", "Sales_1", TableDefinition.Type.TABLE, "d"),
+        mockBigQueryTable("proj-cs", "my_ds", "sales_exact", TableDefinition.Type.TABLE, "d"));
+
+    List<String> matched = new ArrayList<>();
+    try (ResultSet rs = dbMetadata.getTables(null, "my\\_ds", "sales%", new String[] {"TABLE"})) {
+      while (rs.next()) {
+        matched.add(rs.getString("TABLE_CAT") + "." + rs.getString("TABLE_NAME"));
+      }
+    }
+    assertThat(matched).containsExactly("proj-ci.Sales_1", "proj-cs.sales_exact");
+    verifyFlagReads(ciDatasetId, 1);
+    verifyFlagReads(csDatasetId, 1);
+  }
+
+  @Test
+  public void testGetTables_getDatasetErrorThrowsBigQueryJdbcException() {
+    DatasetId datasetId = DatasetId.of("test-project", "ds_ci");
+    BigQueryException cause = new BigQueryException(403, "Access Denied");
+    mockTableIteration(
+        datasetId,
+        mockBigQueryTable("test-project", "ds_ci", "Sales_1", TableDefinition.Type.TABLE, "d"));
+    when(bigqueryClient.getDataset(eq(datasetId), eq(CASE_INSENSITIVE_FIELD), eq(METADATA_VIEW)))
+        .thenThrow(cause);
+
+    BigQueryJdbcException thrown =
+        assertThrows(
+            BigQueryJdbcException.class, () -> tableNames("test-project", "ds\\_ci", "sales%"));
+    assertSame(cause, thrown.getCause());
+    assertThat(thrown.getMessage())
+        .isEqualTo("Error while fetching dataset metadata for '" + datasetId + "'\nAccess Denied");
   }
 
   @Test

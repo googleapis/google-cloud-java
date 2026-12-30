@@ -18,7 +18,10 @@ package com.google.cloud.bigquery.jdbc;
 
 import com.google.api.gax.paging.Page;
 import com.google.cloud.bigquery.BigQuery;
+import com.google.cloud.bigquery.BigQuery.DatasetField;
 import com.google.cloud.bigquery.BigQuery.DatasetListOption;
+import com.google.cloud.bigquery.BigQuery.DatasetOption;
+import com.google.cloud.bigquery.BigQuery.DatasetView;
 import com.google.cloud.bigquery.BigQuery.RoutineField;
 import com.google.cloud.bigquery.BigQuery.RoutineOption;
 import com.google.cloud.bigquery.BigQuery.TableField;
@@ -50,6 +53,7 @@ import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.jdbc.BigQueryTypeRegistry.ColumnTypeInfo;
 import com.google.cloud.bigquery.jdbc.utils.BigQueryJdbcVersionUtility;
 import com.google.common.base.Splitter;
+import com.google.common.primitives.Ints;
 import io.opentelemetry.context.Context;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -70,10 +74,12 @@ import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CancellationException;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Future;
@@ -1340,14 +1346,15 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
     String effectiveCatalog = effectiveScope.catalog;
     String effectiveSchemaPattern = effectiveScope.schema;
 
-    String literalTableName = SqlLikePattern.literalOrNull(tableNamePattern);
-    SqlLikePattern tableMatcher =
-        (literalTableName == null) ? SqlLikePattern.compileCaseSensitive(tableNamePattern) : null;
-    List<DatasetId> targetDatasets =
-        getTargetDatasets(effectiveCatalog, effectiveSchemaPattern, effectiveScope.schemaIsPattern);
-
     final Set<String> requestedTypes =
         (types == null || types.length == 0) ? null : new HashSet<>(Arrays.asList(types));
+    String literalTableName = SqlLikePattern.literalOrNull(tableNamePattern);
+    TableMatcher tableMatcher =
+        (literalTableName == null)
+            ? tableMatcher(tableNamePattern, effectiveScope, requestedTypes)
+            : null;
+    List<DatasetId> targetDatasets =
+        getTargetDatasets(effectiveCatalog, effectiveSchemaPattern, effectiveScope.schemaIsPattern);
 
     BlockingQueue<BigQueryFieldValueListWrapper> queue =
         fetchAndPopulateQueue(
@@ -1738,8 +1745,8 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
     String effectiveSchemaPattern = effectiveScope.schema;
 
     String literalTableName = SqlLikePattern.literalOrNull(tableNamePattern);
-    SqlLikePattern tableMatcher =
-        (literalTableName == null) ? SqlLikePattern.compileCaseSensitive(tableNamePattern) : null;
+    TableMatcher tableMatcher =
+        (literalTableName == null) ? tableMatcher(tableNamePattern, effectiveScope) : null;
     SqlLikePattern columnNameMatcher =
         SqlLikePattern.compileAsciiCaseInsensitive(columnNamePattern);
 
@@ -2190,7 +2197,19 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
     if (field.getType() != null && field.getType().getStandardType() != null) {
       bqType = field.getType().getStandardType();
     }
-    return getColumnTypeInfoForSqlType(bqType);
+    ColumnTypeInfo base = getColumnTypeInfoForSqlType(bqType);
+    Long maxLength = field.getMaxLength();
+    if (maxLength != null) {
+      return base.withColumnSize(Ints.saturatedCast(maxLength));
+    }
+    Long precision = field.getPrecision();
+    if (precision != null) {
+      // GoogleSQL treats NUMERIC(P) / BIGNUMERIC(P) without a scale as scale 0, not the
+      // unparameterized default.
+      int decimalDigits = (field.getScale() == null) ? 0 : Ints.saturatedCast(field.getScale());
+      return base.withColumnSize(Ints.saturatedCast(precision)).withDecimalDigits(decimalDigits);
+    }
+    return base;
   }
 
   private Comparator<FieldValueList> defineGetColumnsComparator(FieldList resultSchemaFields) {
@@ -4851,9 +4870,101 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
     return expected == null || expected.equals(actual);
   }
 
+  /**
+   * Matches listed tables against a wildcard {@code tableNamePattern} (and, when non-null, {@code
+   * requestedTypes}, excluding tables with a missing definition/type or non-matching type before
+   * name matching) for one metadata call. A name that matches only when case is ignored counts if
+   * its dataset has {@code is_case_insensitive = TRUE}. BigQuery compares such names in uppercase
+   * ({@code ß} equals {@code SS}), so both sides are uppercased with {@link Locale#ROOT}.
+   */
+  private final class TableMatcher {
+    private final SqlLikePattern exact;
+    // Null unless the schema is a literal dataset: datasets.list does not return the flag.
+    @Nullable private final SqlLikePattern uppercase;
+    @Nullable private final Set<String> requestedTypes;
+    // ConcurrentHashMap serves parallel tasks for distinct DatasetIds; Stage 1 visits each once.
+    private final Map<DatasetId, Boolean> caseInsensitive = new ConcurrentHashMap<>();
+
+    private TableMatcher(
+        String tableNamePattern, boolean literalDataset, @Nullable Set<String> requestedTypes)
+        throws BigQueryJdbcException {
+      exact = SqlLikePattern.compileCaseSensitive(tableNamePattern);
+      uppercase =
+          literalDataset
+              ? SqlLikePattern.compileCaseSensitive(tableNamePattern.toUpperCase(Locale.ROOT))
+              : null;
+      this.requestedTypes = requestedTypes;
+    }
+
+    private boolean matches(DatasetId datasetId, Table table) throws BigQueryJdbcException {
+      if (requestedTypes != null) {
+        TableDefinition definition = table.getDefinition();
+        if (definition == null
+            || definition.getType() == null
+            || !requestedTypes.contains(definition.getType().toString())) {
+          return false;
+        }
+      }
+      String tableName = table.getTableId().getTable();
+      if (exact.matches(tableName)) {
+        return true;
+      }
+      if (uppercase == null
+          || tableName == null
+          || !uppercase.matches(tableName.toUpperCase(Locale.ROOT))) {
+        return false;
+      }
+      Boolean flag = caseInsensitive.get(datasetId);
+      if (flag == null) {
+        flag = isDatasetCaseInsensitive(datasetId);
+        caseInsensitive.put(datasetId, flag);
+      }
+      return flag;
+    }
+  }
+
+  @Nullable
+  private TableMatcher tableMatcher(@Nullable String tableNamePattern, EffectiveScope scope)
+      throws BigQueryJdbcException {
+    return tableMatcher(tableNamePattern, scope, null);
+  }
+
+  @Nullable
+  private TableMatcher tableMatcher(
+      @Nullable String tableNamePattern, EffectiveScope scope, @Nullable Set<String> requestedTypes)
+      throws BigQueryJdbcException {
+    if (tableNamePattern == null) {
+      return null;
+    }
+    return new TableMatcher(
+        tableNamePattern,
+        literalDatasetOrNull(scope.schema, scope.schemaIsPattern) != null,
+        requestedTypes);
+  }
+
+  @Nullable
+  private static String literalDatasetOrNull(@Nullable String schemaPattern, boolean isPattern)
+      throws BigQueryJdbcException {
+    return isPattern ? SqlLikePattern.literalOrNull(schemaPattern) : schemaPattern;
+  }
+
+  private boolean isDatasetCaseInsensitive(DatasetId datasetId) throws BigQueryJdbcException {
+    try {
+      Dataset dataset =
+          bigquery.getDataset(
+              datasetId,
+              DatasetOption.fields(DatasetField.IS_CASE_INSENSITIVE),
+              DatasetOption.datasetView(DatasetView.METADATA));
+      return dataset != null && Boolean.TRUE.equals(dataset.getIsCaseInsensitive());
+    } catch (BigQueryException e) {
+      throw new BigQueryJdbcException(
+          String.format("Error while fetching dataset metadata for '%s'", datasetId), e);
+    }
+  }
+
   private List<DatasetId> getTargetDatasets(String catalog, String schemaPattern, boolean isPattern)
       throws SQLException {
-    String literalDataset = isPattern ? SqlLikePattern.literalOrNull(schemaPattern) : schemaPattern;
+    String literalDataset = literalDatasetOrNull(schemaPattern, isPattern);
     if (literalDataset != null) {
       List<String> projects = resolveTargetProjects(catalog);
       List<DatasetId> datasetIds = new ArrayList<>(projects.size());
@@ -5074,7 +5185,7 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
   private void processTargetTablesConcurrently(
       List<DatasetId> targetDatasets,
       String literalTableName,
-      SqlLikePattern tableMatcher,
+      @Nullable TableMatcher tableMatcher,
       boolean requireBaseTable,
       boolean requiresFullTable,
       List<FieldValueList> collectedResults,
@@ -5133,10 +5244,11 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
                                         != TableDefinition.Type.TABLE) {
                                   continue;
                                 }
-                                String tableName = table.getTableId().getTable();
-                                if (tableMatcher != null && !tableMatcher.matches(tableName)) {
+                                if (tableMatcher != null
+                                    && !tableMatcher.matches(datasetId, table)) {
                                   continue;
                                 }
+                                String tableName = table.getTableId().getTable();
                                 // Collect task in memory to be executed in Stage 2 after listing
                                 // completes.
                                 tasks.add(
