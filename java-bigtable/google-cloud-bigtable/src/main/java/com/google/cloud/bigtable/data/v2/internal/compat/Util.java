@@ -87,52 +87,23 @@ public class Util {
       return clampDuration(initialRpcTimeout);
     }
 
-    long attemptTimeoutNanos = toClampedNanos(initialRpcTimeout);
-    long totalNanos = attemptTimeoutNanos;
-
-    Duration initialRetryDelay = retrySettings.getInitialRetryDelayDuration();
-    Duration maxRetryDelay = retrySettings.getMaxRetryDelayDuration();
-    long retryDelayNanos =
-        (initialRetryDelay.isZero() || initialRetryDelay.isNegative())
-            ? 0L
-            : toClampedNanos(initialRetryDelay);
-    long maxRetryDelayNanos =
-        (maxRetryDelay.isZero() || maxRetryDelay.isNegative()) ? 0L : toClampedNanos(maxRetryDelay);
-    long maxRpcTimeoutNanos = toClampedNanos(retrySettings.getMaxRpcTimeoutDuration());
-    double retryDelayMultiplier = retrySettings.getRetryDelayMultiplier();
-    double rpcTimeoutMultiplier = retrySettings.getRpcTimeoutMultiplier();
-
-    for (int attempt = 1; attempt < maxAttempts; attempt++) {
-      long prevAttemptTimeout = attemptTimeoutNanos;
-      long prevRetryDelay = retryDelayNanos;
-      if (attempt >= 2) {
-        retryDelayNanos = scaleCapped(retryDelayNanos, retryDelayMultiplier, maxRetryDelayNanos);
-      }
-      attemptTimeoutNanos =
-          scaleCapped(attemptTimeoutNanos, rpcTimeoutMultiplier, maxRpcTimeoutNanos);
-      totalNanos = addCapped(totalNanos, retryDelayNanos, MAX_SAFE_NANOS);
-      totalNanos = addCapped(totalNanos, attemptTimeoutNanos, MAX_SAFE_NANOS);
-      if (totalNanos >= MAX_SAFE_NANOS) {
-        break;
-      }
-      if (attempt >= 2
-          && attemptTimeoutNanos == prevAttemptTimeout
-          && retryDelayNanos == prevRetryDelay) {
-        long perAttemptNanos = addCapped(retryDelayNanos, attemptTimeoutNanos, MAX_SAFE_NANOS);
-        long remainingAttempts = (long) maxAttempts - 1L - attempt;
-        if (remainingAttempts > 0 && perAttemptNanos > 0) {
-          long remainingBudget = MAX_SAFE_NANOS - totalNanos;
-          if (remainingAttempts > remainingBudget / perAttemptNanos) {
-            totalNanos = MAX_SAFE_NANOS;
-          } else {
-            totalNanos += remainingAttempts * perAttemptNanos;
-          }
-        }
-        break;
-      }
-    }
-
-    return Duration.ofNanos(totalNanos);
+    // Sum the maxAttempts RPC timeouts and the (maxAttempts - 1) unjittered retry delays between
+    // them (matching GAX ExponentialRetryAlgorithm's upper bound). Computed in double nanos to
+    // avoid long overflow; 53-bit precision stays within a few nanoseconds even at 365 days.
+    double totalNanos =
+        sumCappedGeometric(
+                toClampedNanos(initialRpcTimeout),
+                retrySettings.getRpcTimeoutMultiplier(),
+                toClampedNanos(retrySettings.getMaxRpcTimeoutDuration()),
+                maxAttempts)
+            + sumCappedGeometric(
+                toClampedNanos(retrySettings.getInitialRetryDelayDuration()),
+                retrySettings.getRetryDelayMultiplier(),
+                toClampedNanos(retrySettings.getMaxRetryDelayDuration()),
+                maxAttempts - 1);
+    return totalNanos >= MAX_SAFE_NANOS
+        ? MAX_SAFE_DURATION
+        : Duration.ofNanos(Math.round(totalNanos));
   }
 
   /**
@@ -218,35 +189,48 @@ public class Util {
     return duration.toNanos();
   }
 
-  private static double sanitizeMultiplier(double multiplier) {
-    if (Double.isNaN(multiplier) || multiplier < 1.0) {
-      return 1.0;
+  /**
+   * Computes the O(1) closed-form sum of {@code count} terms of a capped geometric series: {@code
+   * initial, min(initial * r, cap), min(initial * r^2, cap), ...}, where {@code r = multiplier} and
+   * {@code cap = max(initialNanos, maxNanos)}.
+   *
+   * <p>When {@code 1 < r < +Infinity} and {@code initial < cap}, the series splits into two parts
+   * at the point where exponential growth reaches {@code cap}:
+   *
+   * <ul>
+   *   <li><b>Uncapped prefix:</b> terms {@code 0 .. uncapped - 1} satisfy {@code initial * r^k <=
+   *       cap}, so solving {@code initial * r^k = cap} for {@code k} gives {@code uncapped =
+   *       min(count, floor(log(cap / initial) / log(r)) + 1)}. Their sum uses the geometric series
+   *       formula {@code initial * (r^uncapped - 1) / (r - 1)}, computed via {@code
+   *       Math.expm1(uncapped * Math.log(r))} to avoid cancellation error when {@code r} is very
+   *       close to {@code 1.0}. (When {@code uncapped == 1}, the prefix is just {@code initial},
+   *       avoiding {@code expm1} overflow for huge finite multipliers like {@link
+   *       Double#MAX_VALUE}.)
+   *   <li><b>Capped tail:</b> the remaining {@code count - uncapped} terms all hit {@code cap},
+   *       contributing {@code cap * (count - uncapped)}.
+   * </ul>
+   */
+  private static double sumCappedGeometric(
+      long initialNanos, double multiplier, long maxNanos, int count) {
+    if (initialNanos <= 0 || count <= 0) {
+      return 0.0;
     }
-    return multiplier;
-  }
-
-  private static long scaleCapped(long value, double multiplier, long max) {
-    if (value <= 0 || max <= 0) {
-      return 0L;
+    long capNanos = Math.max(initialNanos, maxNanos);
+    double initial = (double) initialNanos;
+    double cap = (double) capNanos;
+    if (Double.isNaN(multiplier) || multiplier <= 1.0 || initial >= cap) {
+      return initial * count;
     }
-    double sanitized = sanitizeMultiplier(multiplier);
-    if (sanitized == 1.0) {
-      return Math.min(value, max);
+    if (Double.isInfinite(multiplier)) {
+      return initial + cap * (count - 1);
     }
-    double scaled = value * sanitized;
-    if (Double.isNaN(scaled) || scaled >= max) {
-      return max;
-    }
-    return (long) scaled;
-  }
-
-  private static long addCapped(long a, long b, long cap) {
-    if (a >= cap) {
-      return cap;
-    }
-    if (b >= cap - a) {
-      return cap;
-    }
-    return a + b;
+    double logMultiplier = Math.log(multiplier);
+    int uncapped =
+        (int) Math.min((double) count, Math.floor(Math.log(cap / initial) / logMultiplier) + 1.0);
+    double uncappedSum =
+        uncapped == 1
+            ? initial
+            : initial * Math.expm1(uncapped * logMultiplier) / (multiplier - 1.0);
+    return uncappedSum + cap * (count - uncapped);
   }
 }

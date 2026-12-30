@@ -185,7 +185,7 @@ class UtilTest {
   }
 
   @Test
-  void extractTimeout_maxValueAttempts_tinyRpcTimeout_exitsInO1ViaFixedPoint() {
+  void extractTimeout_maxValueAttempts_tinyRpcTimeout_computesInO1() {
     RetrySettings settings =
         RetrySettings.newBuilder()
             .setTotalTimeoutDuration(Duration.ZERO)
@@ -196,6 +196,18 @@ class UtilTest {
             .build();
 
     assertThat(Util.extractTimeout(settings)).isEqualTo(Duration.ofNanos(Integer.MAX_VALUE));
+
+    // Near-1 multiplier also completes in O(1) without iterating or losing precision.
+    RetrySettings nearOneMultiplier =
+        RetrySettings.newBuilder()
+            .setTotalTimeoutDuration(Duration.ZERO)
+            .setMaxAttempts(Integer.MAX_VALUE)
+            .setInitialRpcTimeoutDuration(Duration.ofNanos(1))
+            .setRpcTimeoutMultiplier(1.0 + 1e-7)
+            .setMaxRpcTimeoutDuration(Util.MAX_SAFE_DURATION)
+            .build();
+
+    assertThat(Util.extractTimeout(nearOneMultiplier)).isEqualTo(Util.MAX_SAFE_DURATION);
   }
 
   @Test
@@ -478,6 +490,20 @@ class UtilTest {
             .setMaxRetryDelayDuration(Duration.ofMillis(50))
             .build();
     assertThat(Util.extractTimeout(infMultiplier))
+        .isEqualTo(Duration.ofMillis(100 + 10 + 500 + 50 + 500));
+
+    RetrySettings maxFiniteMultiplier =
+        RetrySettings.newBuilder()
+            .setTotalTimeoutDuration(Duration.ZERO)
+            .setMaxAttempts(3)
+            .setInitialRpcTimeoutDuration(Duration.ofMillis(100))
+            .setRpcTimeoutMultiplier(Double.MAX_VALUE)
+            .setMaxRpcTimeoutDuration(Duration.ofMillis(500))
+            .setInitialRetryDelayDuration(Duration.ofMillis(10))
+            .setRetryDelayMultiplier(Double.MAX_VALUE)
+            .setMaxRetryDelayDuration(Duration.ofMillis(50))
+            .build();
+    assertThat(Util.extractTimeout(maxFiniteMultiplier))
         .isEqualTo(Duration.ofMillis(100 + 10 + 500 + 50 + 500));
 
     // Negative sub-millisecond durations slip past RetrySettings.build() on Java 9+
