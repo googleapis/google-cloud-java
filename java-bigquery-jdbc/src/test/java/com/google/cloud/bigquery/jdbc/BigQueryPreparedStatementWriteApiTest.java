@@ -2018,5 +2018,62 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
       verify(wideWriters.constructed().get(0), never()).append(any(), anyLong());
       verify(client, times(1)).batchCommitWriteStreams(any(BatchCommitWriteStreamsRequest.class));
     }
+
+    // DATETIME strings encode as packed INT64, so their 26-char text length must not trigger a
+    // false rejection near StreamWriter.getApiMaxRequestBytes().
+    int maxReq = (int) StreamWriter.getApiMaxRequestBytes();
+    int dtCount = 500;
+    String dtText = "2025-01-01 00:00:00.000000";
+    int nearChunkLen = (maxReq - dtCount * dtText.length() + 80 + 2) / 3;
+    assertTrue(3L * nearChunkLen + (long) dtCount * dtText.length() > maxReq);
+    List<Field> mixedFields = new ArrayList<>(3 + dtCount);
+    TableSchema.Builder mixedStreamBuilder = TableSchema.newBuilder();
+    for (int i = 0; i < 3; i++) {
+      mixedFields.add(Field.of("b" + i, StandardSQLTypeName.BYTES));
+      mixedStreamBuilder.addFields(
+          WriteApiProtoEncoderTest.field("b" + i, TableFieldSchema.Type.BYTES));
+    }
+    for (int i = 0; i < dtCount; i++) {
+      mixedFields.add(Field.of("d" + i, StandardSQLTypeName.DATETIME));
+      mixedStreamBuilder.addFields(
+          WriteApiProtoEncoderTest.field("d" + i, TableFieldSchema.Type.DATETIME));
+    }
+    Schema mixedDryRun = Schema.of(mixedFields);
+    PreparedSchema mixedPrepared =
+        WriteApiProtoEncoder.prepareSchema(mixedStreamBuilder.build(), mixedDryRun.getFields());
+    byte[] nearChunk = new byte[nearChunkLen];
+    String mixedSql =
+        "INSERT INTO ds.t VALUES (" + String.join(",", Collections.nCopies(3 + dtCount, "?")) + ")";
+    try (BigQueryPreparedStatement mixedStmt = prepareInsert(conn, mixedDryRun, mixedSql);
+        MockedConstruction<BigQueryJdbcBulkInsertWriter> mixedWriters =
+            mockConstruction(
+                BigQueryJdbcBulkInsertWriter.class,
+                (writer, ctx) -> {
+                  when(writer.initialize(any(), any(), any(), any()))
+                      .thenReturn(StreamValidationResult.COMPATIBLE);
+                  when(writer.getPreparedSchema()).thenReturn(mixedPrepared);
+                  when(writer.getStreamName())
+                      .thenReturn("projects/p/datasets/ds/tables/t/streams/s-mixed");
+                  when(writer.cleanup(any())).thenReturn(1L);
+                })) {
+      for (int i = 1; i <= 3; i++) {
+        mixedStmt.setBytes(i, nearChunk);
+      }
+      for (int i = 4; i <= 3 + dtCount; i++) {
+        mixedStmt.setString(i, dtText);
+      }
+      mixedStmt.addBatch();
+      assertArrayEquals(new int[] {1}, mixedStmt.executeBatch());
+      ArgumentCaptor<ProtoRows> mixedRows = ArgumentCaptor.forClass(ProtoRows.class);
+      verify(mixedWriters.constructed().get(0), times(1)).append(mixedRows.capture(), anyLong());
+      assertTrue(
+          ProtoData.newBuilder()
+                  .setWriterSchema(mixedPrepared.protoSchema)
+                  .setRows(mixedRows.getValue())
+                  .build()
+                  .getSerializedSize()
+              <= maxReq);
+      verify(client, times(2)).batchCommitWriteStreams(any(BatchCommitWriteStreamsRequest.class));
+    }
   }
 }

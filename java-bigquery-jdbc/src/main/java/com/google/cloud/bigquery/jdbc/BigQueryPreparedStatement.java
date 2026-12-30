@@ -50,6 +50,7 @@ import com.google.cloud.bigquery.storage.v1.TableSchema;
 import com.google.common.base.Strings;
 import com.google.protobuf.ByteString;
 import com.google.protobuf.CodedOutputStream;
+import com.google.protobuf.Descriptors.FieldDescriptor;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.Reader;
@@ -1067,11 +1068,12 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
         throw new BigQueryJdbcException("Mismatch between field count and parameter count.");
       }
       long minRowBytes = 0;
-      for (BigQueryJdbcParameter parameter : parameterList) {
-        Object value = parameter.getValue();
-        if (value instanceof byte[]) {
+      for (int j = 0; j < preparedSchema.columns.length; j++) {
+        Object value = parameterList.get(j).getValue();
+        FieldDescriptor.Type protoType = preparedSchema.columns[j].fieldDescriptor.getType();
+        if (protoType == FieldDescriptor.Type.BYTES && value instanceof byte[]) {
           minRowBytes += ((byte[]) value).length;
-        } else if (value instanceof String) {
+        } else if (protoType == FieldDescriptor.Type.STRING && value instanceof String) {
           minRowBytes += ((String) value).length();
         }
         if (minRowBytes > maxRequestBytes) {
