@@ -21,6 +21,7 @@ import static org.junit.Assert.fail;
 import com.google.api.core.ApiFuture;
 import com.google.api.gax.core.FixedCredentialsProvider;
 import com.google.api.gax.core.NoCredentialsProvider;
+import com.google.api.gax.grpc.GrpcCallContext;
 import com.google.api.gax.retrying.RetrySettings;
 import com.google.auth.Credentials;
 import com.google.bigtable.v2.BigtableGrpc;
@@ -29,15 +30,24 @@ import com.google.bigtable.v2.GetClientConfigurationRequest;
 import com.google.bigtable.v2.OpenSessionResponse;
 import com.google.bigtable.v2.PeerInfo;
 import com.google.bigtable.v2.SessionDiversionConfiguration;
+import com.google.bigtable.v2.SessionMutateRowResponse;
+import com.google.bigtable.v2.SessionReadRowResponse;
 import com.google.bigtable.v2.SessionRequest;
 import com.google.bigtable.v2.SessionResponse;
 import com.google.bigtable.v2.SessionScopeDiversionConfiguration;
+import com.google.bigtable.v2.TableRequest;
+import com.google.bigtable.v2.TableResponse;
+import com.google.bigtable.v2.VirtualRpcResponse;
 import com.google.cloud.bigtable.data.v2.BigtableDataSettings;
 import com.google.cloud.bigtable.data.v2.internal.util.ClientConfigurationManager;
+import com.google.cloud.bigtable.data.v2.models.BulkMutation;
+import com.google.cloud.bigtable.data.v2.models.Mutation;
 import com.google.cloud.bigtable.data.v2.models.Query;
 import com.google.cloud.bigtable.data.v2.models.Row;
 import com.google.cloud.bigtable.data.v2.models.RowMutation;
 import com.google.cloud.bigtable.data.v2.models.TableId;
+import com.google.protobuf.ByteString;
+import com.google.protobuf.InvalidProtocolBufferException;
 import com.google.protobuf.util.Durations;
 import io.grpc.Context;
 import io.grpc.ForwardingServerCall;
@@ -50,12 +60,13 @@ import io.grpc.netty.shaded.io.grpc.netty.NettyServerBuilder;
 import io.grpc.stub.StreamObserver;
 import java.io.IOException;
 import java.net.URI;
+import java.time.Duration;
 import java.util.Base64;
 import java.util.Collections;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Queue;
+import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
@@ -63,7 +74,6 @@ import java.util.concurrent.TimeUnit;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
-import org.threeten.bp.Duration;
 
 public class SessionDeadlineTest {
 
@@ -164,32 +174,32 @@ public class SessionDeadlineTest {
   public void testRetrySettingsDeadlinePropagatedToSessionChannel() throws Exception {
     RetrySettings readRowRetrySettings =
         RetrySettings.newBuilder()
-            .setTotalTimeout(Duration.ofSeconds(1))
-            .setInitialRpcTimeout(Duration.ofMillis(10))
-            .setMaxRpcTimeout(Duration.ofMillis(10))
-            .setInitialRetryDelay(Duration.ofMillis(10))
+            .setTotalTimeoutDuration(Duration.ofSeconds(1))
+            .setInitialRpcTimeoutDuration(Duration.ofMillis(10))
+            .setMaxRpcTimeoutDuration(Duration.ofMillis(10))
+            .setInitialRetryDelayDuration(Duration.ofMillis(10))
             .setRetryDelayMultiplier(2.0)
-            .setMaxRetryDelay(Duration.ofMinutes(1))
+            .setMaxRetryDelayDuration(Duration.ofMinutes(1))
             .setMaxAttempts(1)
             .build();
     RetrySettings readRowsRetrySettings =
         RetrySettings.newBuilder()
-            .setTotalTimeout(Duration.ofSeconds(1))
-            .setInitialRpcTimeout(Duration.ofMillis(10))
-            .setMaxRpcTimeout(Duration.ofMillis(10))
-            .setInitialRetryDelay(Duration.ofMillis(10))
+            .setTotalTimeoutDuration(Duration.ofSeconds(1))
+            .setInitialRpcTimeoutDuration(Duration.ofMillis(10))
+            .setMaxRpcTimeoutDuration(Duration.ofMillis(10))
+            .setInitialRetryDelayDuration(Duration.ofMillis(10))
             .setRetryDelayMultiplier(2.0)
-            .setMaxRetryDelay(Duration.ofMinutes(1))
+            .setMaxRetryDelayDuration(Duration.ofMinutes(1))
             .setMaxAttempts(1)
             .build();
     RetrySettings mutateRowRetrySettings =
         RetrySettings.newBuilder()
-            .setTotalTimeout(Duration.ofSeconds(1))
-            .setInitialRpcTimeout(Duration.ofMillis(10))
-            .setMaxRpcTimeout(Duration.ofMillis(10))
-            .setInitialRetryDelay(Duration.ofMillis(10))
+            .setTotalTimeoutDuration(Duration.ofSeconds(1))
+            .setInitialRpcTimeoutDuration(Duration.ofMillis(10))
+            .setMaxRpcTimeoutDuration(Duration.ofMillis(10))
+            .setInitialRetryDelayDuration(Duration.ofMillis(10))
             .setRetryDelayMultiplier(2.0)
-            .setMaxRetryDelay(Duration.ofMinutes(1))
+            .setMaxRetryDelayDuration(Duration.ofMinutes(1))
             .setMaxAttempts(1)
             .build();
     EnhancedBigtableStubSettings.Builder settingsBuilder =
@@ -216,8 +226,7 @@ public class SessionDeadlineTest {
             assertThat(fakeDataService.capturedDeadlines).isNotEmpty();
             com.google.protobuf.Duration captured = fakeDataService.capturedDeadlines.poll();
             assertThat(captured).isNotNull();
-            assertThat(Durations.toMillis(captured))
-                .isAtMost(java.time.Duration.ofSeconds(10).toMillis());
+            assertThat(Durations.toMillis(captured)).isAtMost(Duration.ofSeconds(10).toMillis());
             assertThat(Durations.toMillis(captured)).isGreaterThan(10);
 
             try {
@@ -231,8 +240,7 @@ public class SessionDeadlineTest {
             assertThat(fakeDataService.capturedDeadlines).isNotEmpty();
             captured = fakeDataService.capturedDeadlines.poll();
             assertThat(captured).isNotNull();
-            assertThat(Durations.toMillis(captured))
-                .isAtMost(java.time.Duration.ofSeconds(10).toMillis());
+            assertThat(Durations.toMillis(captured)).isAtMost(Duration.ofSeconds(10).toMillis());
             assertThat(Durations.toMillis(captured)).isGreaterThan(10);
 
             try {
@@ -247,11 +255,204 @@ public class SessionDeadlineTest {
             assertThat(fakeDataService.capturedDeadlines).isNotEmpty();
             captured = fakeDataService.capturedDeadlines.poll();
             assertThat(captured).isNotNull();
-            assertThat(Durations.toMillis(captured))
-                .isAtMost(java.time.Duration.ofSeconds(10).toMillis());
+            assertThat(Durations.toMillis(captured)).isAtMost(Duration.ofSeconds(10).toMillis());
             assertThat(Durations.toMillis(captured)).isGreaterThan(10);
           });
     }
+  }
+
+  @Test(timeout = 10000)
+  public void testReadRowSucceedsWithZeroTotalTimeoutAndInitialRpcTimeout() throws Exception {
+    RetrySettings readRowRetrySettings =
+        RetrySettings.newBuilder()
+            .setTotalTimeoutDuration(Duration.ZERO)
+            .setMaxAttempts(0)
+            .setInitialRpcTimeoutDuration(Duration.ofSeconds(5))
+            .setMaxRpcTimeoutDuration(Duration.ofSeconds(5))
+            .build();
+    EnhancedBigtableStubSettings.Builder settingsBuilder =
+        defaultSettings.toBuilder().setSessionsEnabled(true);
+    settingsBuilder.readRowSettings().setRetrySettings(readRowRetrySettings);
+    fakeDataService.respondToVirtualRpcs = true;
+
+    try (EnhancedBigtableStub stub = EnhancedBigtableStub.create(settingsBuilder.build())) {
+      long beforeNanos = System.nanoTime();
+      Row row =
+          stub.readRowCallable().call(Query.create(TableId.of("fake-table")).rowKey("row-key"));
+      long elapsedNanos = System.nanoTime() - beforeNanos;
+      assertThat(row).isNotNull();
+      assertThat(row.getKey()).isEqualTo(ByteString.copyFromUtf8("row-key"));
+      assertCapturedDeadline(Duration.ofSeconds(5), elapsedNanos);
+    }
+  }
+
+  @Test(timeout = 10000)
+  public void testMutateRowMultiAttemptExceedingOpDefaultNotShrunk() throws Exception {
+    RetrySettings mutateRowRetrySettings =
+        RetrySettings.newBuilder()
+            .setTotalTimeoutDuration(Duration.ZERO)
+            .setMaxAttempts(5)
+            .setInitialRpcTimeoutDuration(Duration.ofSeconds(20))
+            .setRpcTimeoutMultiplier(1.0)
+            .setMaxRpcTimeoutDuration(Duration.ofSeconds(20))
+            .setInitialRetryDelayDuration(Duration.ofMillis(10))
+            .setRetryDelayMultiplier(2.0)
+            .setMaxRetryDelayDuration(Duration.ofSeconds(60))
+            .build();
+    EnhancedBigtableStubSettings.Builder settingsBuilder =
+        defaultSettings.toBuilder().setSessionsEnabled(true);
+    settingsBuilder.mutateRowSettings().setRetrySettings(mutateRowRetrySettings);
+    fakeDataService.respondToVirtualRpcs = true;
+
+    try (EnhancedBigtableStub stub = EnhancedBigtableStub.create(settingsBuilder.build())) {
+      long beforeNanos = System.nanoTime();
+      stub.mutateRowCallable()
+          .call(RowMutation.create(TableId.of("fake-table"), "row-key").setCell("cf", "q", "v"));
+      long elapsedNanos = System.nanoTime() - beforeNanos;
+      // 5 * 20s + (10 + 20 + 40 + 80)ms = 100_150ms (must not be shrunk to mutateRow's 60s
+      // default)
+      assertCapturedDeadline(Duration.ofMillis(100_150), elapsedNanos);
+    }
+  }
+
+  @Test(timeout = 10000)
+  public void testPointReadRowsAndPointBulkMutateFallbackToOpDefaults() throws Exception {
+    RetrySettings unsetTimeouts =
+        RetrySettings.newBuilder()
+            .setTotalTimeoutDuration(Duration.ZERO)
+            .setInitialRpcTimeoutDuration(Duration.ZERO)
+            .setMaxRpcTimeoutDuration(Duration.ZERO)
+            .build();
+    EnhancedBigtableStubSettings.Builder settingsBuilder =
+        defaultSettings.toBuilder().setSessionsEnabled(true);
+    settingsBuilder.readRowsSettings().setRetrySettings(unsetTimeouts);
+    settingsBuilder.bulkMutateRowsSettings().setRetrySettings(unsetTimeouts);
+    fakeDataService.respondToVirtualRpcs = true;
+
+    try (EnhancedBigtableStub stub = EnhancedBigtableStub.create(settingsBuilder.build())) {
+      long beforeReadNanos = System.nanoTime();
+      Row row =
+          stub
+              .readRowsCallable()
+              .call(Query.create(TableId.of("fake-table")).rowKey("row-key"))
+              .stream()
+              .iterator()
+              .next();
+      long readElapsedNanos = System.nanoTime() - beforeReadNanos;
+      assertThat(row).isNotNull();
+      assertThat(row.getKey()).isEqualTo(ByteString.copyFromUtf8("row-key"));
+      assertCapturedDeadline(Duration.ofHours(12), readElapsedNanos);
+
+      long beforeMutateNanos = System.nanoTime();
+      stub.bulkMutateRowsCallable()
+          .call(
+              BulkMutation.create(TableId.of("fake-table"))
+                  .add("row-key", Mutation.create().setCell("cf", "q", "v")));
+      long mutateElapsedNanos = System.nanoTime() - beforeMutateNanos;
+      assertCapturedDeadline(Duration.ofMinutes(10), mutateElapsedNanos);
+    }
+  }
+
+  @Test(timeout = 10000)
+  public void testPerCallRetrySettingsOverrideEndToEnd() throws Exception {
+    RetrySettings stub5s =
+        RetrySettings.newBuilder()
+            .setTotalTimeoutDuration(Duration.ofSeconds(5))
+            .setInitialRpcTimeoutDuration(Duration.ofSeconds(5))
+            .setMaxRpcTimeoutDuration(Duration.ofSeconds(5))
+            .build();
+    EnhancedBigtableStubSettings.Builder settingsBuilder =
+        defaultSettings.toBuilder().setSessionsEnabled(true);
+    settingsBuilder.readRowSettings().setRetrySettings(stub5s);
+    fakeDataService.respondToVirtualRpcs = true;
+
+    RetrySettings perCall1s =
+        RetrySettings.newBuilder()
+            .setTotalTimeoutDuration(Duration.ZERO)
+            .setMaxAttempts(0)
+            .setInitialRpcTimeoutDuration(Duration.ofSeconds(1))
+            .setMaxRpcTimeoutDuration(Duration.ofSeconds(1))
+            .build();
+    RetrySettings perCall20s =
+        RetrySettings.newBuilder()
+            .setTotalTimeoutDuration(Duration.ZERO)
+            .setMaxAttempts(0)
+            .setInitialRpcTimeoutDuration(Duration.ofSeconds(20))
+            .setMaxRpcTimeoutDuration(Duration.ofSeconds(20))
+            .build();
+    RetrySettings perCallUnset =
+        RetrySettings.newBuilder()
+            .setTotalTimeoutDuration(Duration.ZERO)
+            .setInitialRpcTimeoutDuration(Duration.ZERO)
+            .setMaxRpcTimeoutDuration(Duration.ZERO)
+            .build();
+
+    try (EnhancedBigtableStub stub = EnhancedBigtableStub.create(settingsBuilder.build())) {
+      // Shorter derived per-call timeout overrides 5s stub
+      long before1Nanos = System.nanoTime();
+      Row row1 =
+          stub.readRowCallable()
+              .call(
+                  Query.create(TableId.of("fake-table")).rowKey("row-key"),
+                  GrpcCallContext.createDefault().withRetrySettings(perCall1s));
+      long elapsed1Nanos = System.nanoTime() - before1Nanos;
+      assertThat(row1).isNotNull();
+      assertCapturedDeadline(Duration.ofSeconds(1), elapsed1Nanos);
+
+      // Longer derived per-call timeout replaces 5s stub instead of taking min(5s, 20s)
+      long before2Nanos = System.nanoTime();
+      Row row2 =
+          stub.readRowCallable()
+              .call(
+                  Query.create(TableId.of("fake-table")).rowKey("row-key"),
+                  GrpcCallContext.createDefault().withRetrySettings(perCall20s));
+      long elapsed2Nanos = System.nanoTime() - before2Nanos;
+      assertThat(row2).isNotNull();
+      assertCapturedDeadline(Duration.ofSeconds(20), elapsed2Nanos);
+
+      // Unset per-call RetrySettings clears 5s stub and uses longer 20s ambient deadline
+      long before3Nanos = System.nanoTime();
+      try (Context.CancellableContext ambient20s =
+          Context.current().withDeadlineAfter(20, TimeUnit.SECONDS, contextScheduler)) {
+        ambient20s.run(
+            () -> {
+              Row row3 =
+                  stub.readRowCallable()
+                      .call(
+                          Query.create(TableId.of("fake-table")).rowKey("row-key"),
+                          GrpcCallContext.createDefault().withRetrySettings(perCallUnset));
+              assertThat(row3).isNotNull();
+            });
+      }
+      long elapsed3Nanos = System.nanoTime() - before3Nanos;
+      assertCapturedDeadline(Duration.ofSeconds(20), elapsed3Nanos);
+    }
+  }
+
+  private void assertCapturedDeadline(Duration expected, long elapsedNanos) {
+    com.google.protobuf.Duration captured = fakeDataService.capturedDeadlines.poll();
+    assertThat(captured).isNotNull();
+    long capturedMs = Durations.toMillis(captured);
+    long expectedMs = expected.toMillis();
+    long elapsedMs = TimeUnit.NANOSECONDS.toMillis(elapsedNanos);
+    assertThat(capturedMs).isAtLeast(Math.max(1L, expectedMs - elapsedMs - 100));
+    assertThat(capturedMs).isAtMost(expectedMs);
+  }
+
+  @Test
+  public void testDefaultTotalTimeouts() {
+    assertThat(ClientOperationSettings.DefaultTotalTimeouts.READ_ROW)
+        .isEqualTo(Duration.ofMinutes(10));
+    assertThat(ClientOperationSettings.DefaultTotalTimeouts.READ_ROWS)
+        .isEqualTo(Duration.ofHours(12));
+    assertThat(ClientOperationSettings.DefaultTotalTimeouts.MUTATE_ROW)
+        .isEqualTo(Duration.ofSeconds(60));
+    assertThat(ClientOperationSettings.DefaultTotalTimeouts.BULK_MUTATE_ROWS)
+        .isEqualTo(Duration.ofMinutes(10));
+    assertThat(ClientOperationSettings.DefaultTotalTimeouts.CHECK_AND_MUTATE_ROW)
+        .isEqualTo(Duration.ofSeconds(20));
+    assertThat(ClientOperationSettings.DefaultTotalTimeouts.READ_MODIFY_WRITE_ROW)
+        .isEqualTo(Duration.ofSeconds(20));
   }
 
   private static class FakeCredentials extends Credentials {
@@ -281,7 +482,9 @@ public class SessionDeadlineTest {
 
   private static class FakeDataService extends BigtableGrpc.BigtableImplBase {
     private final ScheduledExecutorService serverExecutor = Executors.newScheduledThreadPool(4);
-    private Queue<com.google.protobuf.Duration> capturedDeadlines = new LinkedList<>();
+    private final Queue<com.google.protobuf.Duration> capturedDeadlines =
+        new ConcurrentLinkedQueue<>();
+    private volatile boolean respondToVirtualRpcs;
 
     public void shutdown() {
       serverExecutor.shutdownNow();
@@ -320,8 +523,34 @@ public class SessionDeadlineTest {
                     .setOpenSession(OpenSessionResponse.getDefaultInstance())
                     .build());
           } else if (sessionRequest.hasVirtualRpc()) {
-            // server captures deadline and hangs
             capturedDeadlines.add(sessionRequest.getVirtualRpc().getDeadline());
+            if (respondToVirtualRpcs) {
+              try {
+                TableRequest tableRequest =
+                    TableRequest.parseFrom(sessionRequest.getVirtualRpc().getPayload());
+                TableResponse.Builder respBuilder = TableResponse.newBuilder();
+                if (tableRequest.hasReadRow()) {
+                  respBuilder.setReadRow(
+                      SessionReadRowResponse.newBuilder()
+                          .setRow(
+                              com.google.bigtable.v2.Row.newBuilder()
+                                  .setKey(ByteString.copyFromUtf8("row-key"))));
+                } else if (tableRequest.hasMutateRow()) {
+                  respBuilder.setMutateRow(SessionMutateRowResponse.getDefaultInstance());
+                } else {
+                  return;
+                }
+                responseObserver.onNext(
+                    SessionResponse.newBuilder()
+                        .setVirtualRpc(
+                            VirtualRpcResponse.newBuilder()
+                                .setRpcId(sessionRequest.getVirtualRpc().getRpcId())
+                                .setPayload(respBuilder.build().toByteString()))
+                        .build());
+              } catch (InvalidProtocolBufferException e) {
+                responseObserver.onError(e);
+              }
+            }
           }
         }
 

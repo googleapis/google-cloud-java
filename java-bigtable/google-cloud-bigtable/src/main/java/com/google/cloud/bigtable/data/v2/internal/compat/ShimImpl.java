@@ -20,7 +20,6 @@ import com.google.api.gax.grpc.ChannelPoolSettings;
 import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
 import com.google.api.gax.rpc.StubSettings;
 import com.google.api.gax.rpc.TransportChannelProvider;
-import com.google.api.gax.rpc.UnaryCallSettings;
 import com.google.api.gax.rpc.UnaryCallable;
 import com.google.auth.Credentials;
 import com.google.bigtable.v2.BigtableGrpc;
@@ -74,6 +73,7 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.function.Function;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /**
@@ -374,36 +374,44 @@ public class ShimImpl implements Shim {
   public <RowT> UnaryCallable<Query, RowT> decorateReadRow(
       UnaryCallable<Query, RowT> classic,
       RowAdapter<RowT> rowAdapter,
-      UnaryCallSettings<?, ?> settings) {
+      @Nullable Duration stubTimeout,
+      @Nonnull Duration defaultTimeout) {
     return new DivertingUnaryCallable<>(
         configManager,
         classic,
         new RowBuilderShim<>(readRowShim, rowAdapter, READ_ROW_EXTRACTOR),
-        Util.extractTimeout(settings),
+        stubTimeout,
+        defaultTimeout,
         debugTagTracer,
         SessionScope.READ_ROW);
   }
 
   @Override
   public UnaryCallable<RowMutation, Void> decorateMutateRow(
-      UnaryCallable<RowMutation, Void> classic, UnaryCallSettings<?, ?> settings) {
+      UnaryCallable<RowMutation, Void> classic,
+      @Nullable Duration stubTimeout,
+      @Nonnull Duration defaultTimeout) {
     return new DivertingUnaryCallable<>(
         configManager,
         classic,
         mutateRowShim,
-        Util.extractTimeout(settings),
+        stubTimeout,
+        defaultTimeout,
         debugTagTracer,
         SessionScope.MUTATE_ROW);
   }
 
   @Override
   public UnaryCallable<ConditionalRowMutation, Boolean> decorateCheckAndMutateRow(
-      UnaryCallable<ConditionalRowMutation, Boolean> classic, UnaryCallSettings<?, ?> settings) {
+      UnaryCallable<ConditionalRowMutation, Boolean> classic,
+      @Nullable Duration stubTimeout,
+      @Nonnull Duration defaultTimeout) {
     return new DivertingUnaryCallable<>(
         configManager,
         classic,
         checkAndMutateRowShim,
-        Util.extractTimeout(settings),
+        stubTimeout,
+        defaultTimeout,
         debugTagTracer,
         SessionScope.CHECK_AND_MUTATE_ROW);
   }
@@ -412,12 +420,14 @@ public class ShimImpl implements Shim {
   public <RowT> UnaryCallable<ReadModifyWriteRow, RowT> decorateReadModifyWriteRow(
       UnaryCallable<ReadModifyWriteRow, RowT> classic,
       RowAdapter<RowT> rowAdapter,
-      UnaryCallSettings<?, ?> settings) {
+      @Nullable Duration stubTimeout,
+      @Nonnull Duration defaultTimeout) {
     return new DivertingUnaryCallable<>(
         configManager,
         classic,
         new RowBuilderShim<>(readModifyWriteRowShim, rowAdapter, READ_MODIFY_WRITE_ROW_EXTRACTOR),
-        Util.extractTimeout(settings),
+        stubTimeout,
+        defaultTimeout,
         debugTagTracer,
         SessionScope.READ_MODIFY_WRITE_ROW);
   }

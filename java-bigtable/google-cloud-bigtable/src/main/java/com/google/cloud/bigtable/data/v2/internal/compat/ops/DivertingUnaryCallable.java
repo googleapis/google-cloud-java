@@ -28,6 +28,7 @@ import com.google.cloud.bigtable.data.v2.internal.compat.Util;
 import com.google.cloud.bigtable.data.v2.internal.csm.tracers.DebugTagTracer;
 import com.google.cloud.bigtable.data.v2.internal.util.ClientConfigurationManager;
 import com.google.cloud.bigtable.data.v2.internal.util.SessionScope;
+import com.google.common.base.Preconditions;
 import com.google.common.base.Throwables;
 import io.grpc.Context;
 import io.grpc.Context.CancellableContext;
@@ -41,6 +42,7 @@ import java.util.concurrent.CompletionException;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ThreadLocalRandom;
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 /** A callable to fork traffic between classic and session based operations. */
 public class DivertingUnaryCallable<ReqT, RespT> extends UnaryCallable<ReqT, RespT> {
@@ -49,6 +51,7 @@ public class DivertingUnaryCallable<ReqT, RespT> extends UnaryCallable<ReqT, Res
   private final UnaryCallable<ReqT, RespT> classic;
   private final UnaryShim<ReqT, RespT> experimental;
 
+  @Nullable private final Duration stubTimeout;
   @Nonnull private final Duration defaultTimeout;
   private final DebugTagTracer debugTagTracer;
   // The diversion scope this callable's method belongs to.
@@ -58,13 +61,26 @@ public class DivertingUnaryCallable<ReqT, RespT> extends UnaryCallable<ReqT, Res
       ClientConfigurationManager configurationManager,
       UnaryCallable<ReqT, RespT> classic,
       UnaryShim<ReqT, RespT> experimental,
+      @Nullable Duration stubTimeout,
       @Nonnull Duration defaultTimeout,
       DebugTagTracer debugTagTracer,
       SessionScope scope) {
     this.configurationManager = configurationManager;
     this.classic = classic;
     this.experimental = experimental;
-    this.defaultTimeout = defaultTimeout;
+    if (stubTimeout != null) {
+      Preconditions.checkArgument(
+          !stubTimeout.isZero() && !stubTimeout.isNegative(),
+          "stubTimeout must be positive if non-null: %s",
+          stubTimeout);
+    }
+    this.stubTimeout = stubTimeout;
+    this.defaultTimeout =
+        Preconditions.checkNotNull(defaultTimeout, "defaultTimeout can't be null");
+    Preconditions.checkArgument(
+        !defaultTimeout.isZero() && !defaultTimeout.isNegative(),
+        "defaultTimeout must be positive: %s",
+        defaultTimeout);
     this.debugTagTracer = debugTagTracer;
     this.scope = scope;
   }
@@ -83,7 +99,8 @@ public class DivertingUnaryCallable<ReqT, RespT> extends UnaryCallable<ReqT, Res
       return classic.futureCall(request, context);
     }
 
-    Deadline deadline = Util.extractDeadline((GrpcCallContext) context, defaultTimeout);
+    Deadline deadline =
+        Util.extractDeadline((GrpcCallContext) context, stubTimeout, defaultTimeout);
 
     // Java8 futures dont chain cancellations
     // ApiFutures do, so we pipe cancellation via the ambient Context

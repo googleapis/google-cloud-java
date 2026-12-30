@@ -174,6 +174,50 @@ public class ClientOperationSettings {
           .setTotalTimeout(Duration.ofMinutes(10))
           .build();
 
+  static final class DefaultTotalTimeouts {
+    static final java.time.Duration READ_ROW;
+    static final java.time.Duration READ_ROWS;
+    static final java.time.Duration MUTATE_ROW;
+    static final java.time.Duration BULK_MUTATE_ROWS;
+    static final java.time.Duration CHECK_AND_MUTATE_ROW;
+    static final java.time.Duration READ_MODIFY_WRITE_ROW;
+
+    static {
+      BigtableStubSettings.Builder baseDefaults = BigtableStubSettings.newBuilder(null);
+      READ_ROW = requirePositive(IDEMPOTENT_RETRY_SETTINGS.getTotalTimeoutDuration(), "READ_ROW");
+      READ_ROWS = requirePositive(READ_ROWS_RETRY_SETTINGS.getTotalTimeoutDuration(), "READ_ROWS");
+      MUTATE_ROW =
+          requirePositive(
+              baseDefaults.mutateRowSettings().getRetrySettings().getTotalTimeoutDuration(),
+              "MUTATE_ROW");
+      BULK_MUTATE_ROWS =
+          requirePositive(MUTATE_ROWS_RETRY_SETTINGS.getTotalTimeoutDuration(), "BULK_MUTATE_ROWS");
+      CHECK_AND_MUTATE_ROW =
+          requirePositive(
+              baseDefaults.checkAndMutateRowSettings().getRetrySettings().getTotalTimeoutDuration(),
+              "CHECK_AND_MUTATE_ROW");
+      READ_MODIFY_WRITE_ROW =
+          requirePositive(
+              baseDefaults
+                  .readModifyWriteRowSettings()
+                  .getRetrySettings()
+                  .getTotalTimeoutDuration(),
+              "READ_MODIFY_WRITE_ROW");
+    }
+
+    private static java.time.Duration requirePositive(java.time.Duration duration, String name) {
+      Preconditions.checkNotNull(duration, "%s default total timeout can't be null", name);
+      Preconditions.checkArgument(
+          !duration.isZero() && !duration.isNegative(),
+          "%s default total timeout must be positive: %s",
+          name,
+          duration);
+      return duration;
+    }
+
+    private DefaultTotalTimeouts() {}
+  }
+
   final ServerStreamingCallSettings<Query, Row> readRowsSettings;
   final UnaryCallSettings<Query, Row> readRowSettings;
   final UnaryCallSettings<String, List<KeyOffset>> sampleRowKeysSettings;

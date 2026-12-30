@@ -64,6 +64,7 @@ import com.google.cloud.bigtable.data.v2.internal.PrepareResponse;
 import com.google.cloud.bigtable.data.v2.internal.RequestContext;
 import com.google.cloud.bigtable.data.v2.internal.SqlRow;
 import com.google.cloud.bigtable.data.v2.internal.api.MaterializedViewName;
+import com.google.cloud.bigtable.data.v2.internal.compat.Util;
 import com.google.cloud.bigtable.data.v2.internal.csm.tracers.BigtableTracerStreamingCallable;
 import com.google.cloud.bigtable.data.v2.internal.csm.tracers.BigtableTracerUnaryCallable;
 import com.google.cloud.bigtable.data.v2.internal.csm.tracers.TracedBatcherUnaryCallable;
@@ -283,7 +284,8 @@ public class EnhancedBigtableStub implements AutoCloseable {
             rowAdapter,
             "ReadRows",
             perOpSettings.readRowsSettings.getRetrySettings(),
-            perOpSettings.readRowsSettings.getRetryableCodes()));
+            perOpSettings.readRowsSettings.getRetryableCodes(),
+            ClientOperationSettings.DefaultTotalTimeouts.READ_ROWS));
   }
 
   /**
@@ -305,14 +307,16 @@ public class EnhancedBigtableStub implements AutoCloseable {
         rowAdapter,
         "ReadRow",
         perOpSettings.readRowSettings.getRetrySettings(),
-        perOpSettings.readRowSettings.getRetryableCodes());
+        perOpSettings.readRowSettings.getRetryableCodes(),
+        ClientOperationSettings.DefaultTotalTimeouts.READ_ROW);
   }
 
   private <RowT> UnaryCallable<Query, RowT> createPointReadCallable(
       RowAdapter<RowT> rowAdapter,
       String spanName,
       RetrySettings retrySettings,
-      Set<StatusCode.Code> retryableCodes) {
+      Set<StatusCode.Code> retryableCodes,
+      Duration defaultTimeout) {
     ClientContext clientContext = bigtableClientContext.getClientContext();
 
     ServerStreamingCallable<ReadRowsRequest, RowT> readRowsCallable =
@@ -339,15 +343,9 @@ public class EnhancedBigtableStub implements AutoCloseable {
             getSpanName(spanName),
             /* allowNoResponse= */ true);
 
-    UnaryCallSettings<?, ?> shimSettings =
-        perOpSettings.readRowSettings.toBuilder()
-            .setRetrySettings(retrySettings)
-            .setRetryableCodes(retryableCodes)
-            .build();
-
     return bigtableClientContext
         .getSessionShim()
-        .decorateReadRow(classic, rowAdapter, shimSettings);
+        .decorateReadRow(classic, rowAdapter, Util.extractTimeout(retrySettings), defaultTimeout);
   }
 
   private <ReqT, RowT> ServerStreamingCallable<ReadRowsRequest, RowT> createReadRowsBaseCallable(
@@ -673,7 +671,10 @@ public class EnhancedBigtableStub implements AutoCloseable {
 
     return bigtableClientContext
         .getSessionShim()
-        .decorateMutateRow(classic, perOpSettings.mutateRowSettings);
+        .decorateMutateRow(
+            classic,
+            Util.extractTimeout(perOpSettings.mutateRowSettings.getRetrySettings()),
+            ClientOperationSettings.DefaultTotalTimeouts.MUTATE_ROW);
   }
 
   /**
@@ -692,12 +693,6 @@ public class EnhancedBigtableStub implements AutoCloseable {
    */
   private UnaryCallable<RowMutation, Void> createPointWriteCallable(
       UnaryCallable<BulkMutation, Void> bulkMutateRowsVoidCallable) {
-    UnaryCallSettings<RowMutation, Void> settings =
-        perOpSettings.mutateRowSettings.toBuilder()
-            .setRetrySettings(perOpSettings.bulkMutateRowsSettings.getRetrySettings())
-            .setRetryableCodes(perOpSettings.bulkMutateRowsSettings.getRetryableCodes())
-            .build();
-
     UnaryCallable<RowMutation, Void> classic =
         new UnaryCallable<RowMutation, Void>() {
           @Override
@@ -707,7 +702,12 @@ public class EnhancedBigtableStub implements AutoCloseable {
           }
         };
 
-    return bigtableClientContext.getSessionShim().decorateMutateRow(classic, settings);
+    return bigtableClientContext
+        .getSessionShim()
+        .decorateMutateRow(
+            classic,
+            Util.extractTimeout(perOpSettings.bulkMutateRowsSettings.getRetrySettings()),
+            ClientOperationSettings.DefaultTotalTimeouts.BULK_MUTATE_ROWS);
   }
 
   /**
@@ -930,7 +930,10 @@ public class EnhancedBigtableStub implements AutoCloseable {
 
     return bigtableClientContext
         .getSessionShim()
-        .decorateCheckAndMutateRow(classic, perOpSettings.checkAndMutateRowSettings);
+        .decorateCheckAndMutateRow(
+            classic,
+            Util.extractTimeout(perOpSettings.checkAndMutateRowSettings.getRetrySettings()),
+            ClientOperationSettings.DefaultTotalTimeouts.CHECK_AND_MUTATE_ROW);
   }
 
   /**
@@ -958,7 +961,11 @@ public class EnhancedBigtableStub implements AutoCloseable {
 
     return bigtableClientContext
         .getSessionShim()
-        .decorateReadModifyWriteRow(classic, rowAdapter, perOpSettings.readModifyWriteRowSettings);
+        .decorateReadModifyWriteRow(
+            classic,
+            rowAdapter,
+            Util.extractTimeout(perOpSettings.readModifyWriteRowSettings.getRetrySettings()),
+            ClientOperationSettings.DefaultTotalTimeouts.READ_MODIFY_WRITE_ROW);
   }
 
   /**
