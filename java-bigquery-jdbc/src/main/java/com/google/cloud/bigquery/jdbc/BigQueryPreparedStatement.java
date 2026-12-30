@@ -39,6 +39,7 @@ import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryManager;
 import com.google.cloud.bigquery.storage.v1.BatchCommitWriteStreamsRequest;
 import com.google.cloud.bigquery.storage.v1.BatchCommitWriteStreamsResponse;
 import com.google.cloud.bigquery.storage.v1.BigQueryWriteClient;
+import com.google.cloud.bigquery.storage.v1.StorageError;
 import com.google.cloud.bigquery.storage.v1.TableFieldSchema;
 import com.google.cloud.bigquery.storage.v1.TableName;
 import com.google.cloud.bigquery.storage.v1.TableSchema;
@@ -97,6 +98,8 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
   protected final int parameterCount;
   protected String currentQuery;
   private final Queue<ArrayList<BigQueryJdbcParameter>> batchParameters = new LinkedList<>();
+  private BigQueryJdbcBulkInsertWriter activeBulkInsertWriter;
+  private long cancelGeneration;
   // Both hold statistics.getSchema(), which reports different things per statement type: the rows
   // a SELECT returns, versus the columns an INSERT writes.
   Schema resultSchema = null; // Feeds getMetaData().
@@ -498,27 +501,52 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
   }
 
   @Override
+  Runnable onCancelLocked() {
+    this.cancelGeneration++;
+    BigQueryJdbcBulkInsertWriter writer = this.activeBulkInsertWriter;
+    this.activeBulkInsertWriter = null;
+    return writer != null ? writer::cancel : () -> {};
+  }
+
+  private void clearActiveWriter(BigQueryJdbcBulkInsertWriter writer) {
+    synchronized (this.cancelLock) {
+      if (this.activeBulkInsertWriter == writer) {
+        this.activeBulkInsertWriter = null;
+      }
+    }
+  }
+
+  private boolean isCanceledLocked(long expectedCancelGeneration) {
+    synchronized (this.cancelLock) {
+      return this.isCanceled || this.cancelGeneration != expectedCancelGeneration;
+    }
+  }
+
+  @Override
   public int[] executeBatch() throws SQLException {
     final BigQueryConnection conn;
     final List<ArrayList<BigQueryJdbcParameter>> batch;
+    final long batchCancelGen;
     synchronized (this.cancelLock) {
       validateExecution();
-      this.isCanceled = false;
       conn = this.connection;
       if (this.batchParameters.isEmpty()) {
         return new int[0];
       }
+      this.isCanceled = false;
+      batchCancelGen = this.cancelGeneration;
       batch = new ArrayList<>(this.batchParameters);
       this.batchParameters.clear();
     }
     validateBatchParameters(batch);
+    final int submittedCount = batch.size();
 
     // The constructor's dry run may have happened before the target table existed.
     if (!this.insertMetadataEvaluated
         && this.directInsertShape != null
         && this.querySettings.isUseWriteAPI()
         && sessionOrTransactionBlockReason(conn) == null
-        && batch.size() >= this.querySettings.getWriteAPIActivationRowCount()) {
+        && submittedCount >= this.querySettings.getWriteAPIActivationRowCount()) {
       try {
         QueryStatistics stats = describePositionalParameterQuery(this.currentQuery, conn);
         if (stats != null) {
@@ -528,6 +556,9 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
         }
       } catch (SQLException | RuntimeException ex) {
         LOG.warning(ex, "Could not describe INSERT target; using the standard batch path.");
+      }
+      if (isCanceledLocked(batchCancelGen)) {
+        throw new BigQueryJdbcException("Query was cancelled.");
       }
     }
 
@@ -541,15 +572,18 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
               .setQueryApiType(
                   com.google.cloud.bigquery.jdbc.telemetry.v1.QueryApiType
                       .QUERY_API_TYPE_WRITE_API);
-      try (BigQueryJdbcBulkInsertWriter bulkInsertWriter = new BigQueryJdbcBulkInsertWriter()) {
+      BigQueryJdbcBulkInsertWriter bulkInsertWriter = new BigQueryJdbcBulkInsertWriter();
+      Throwable primary = null;
+      boolean interrupted = false;
+      try {
         // Owned and closed by BigQueryConnection#closeImpl(), not per batch.
         BigQueryWriteClient writeClient = conn.getBigQueryWriteClient();
         if (!openCompatibleWriteStream(bulkInsertWriter, writeClient, conn, batch)) {
           recordWriteApiTelemetry = false;
         } else {
           LOG.info("Using Write API for bulk INSERT operation.");
-          long rowCount = appendAndCommit(bulkInsertWriter, writeClient, batch);
-          int[] insertArray = new int[Math.toIntExact(rowCount)];
+          appendAndCommit(bulkInsertWriter, writeClient, batch, submittedCount, batchCancelGen);
+          int[] insertArray = new int[submittedCount];
           Arrays.fill(insertArray, 1);
           writeApiExecutionBuilder.setStatus(Status.STATUS_SUCCESS);
           // Success-only, matching BigQueryStatement.executeBatch; failures are already captured
@@ -558,34 +592,48 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
           return insertArray;
         }
       } catch (InterruptedException e) {
-        Thread.currentThread().interrupt();
-        writeApiExecutionBuilder
-            .setStatus(Status.STATUS_ERROR)
-            .setErrorCode(TelemetryManager.extractErrorCode(e));
-        throw new BigQueryJdbcException("Interrupted during Write API batch", e);
-      } catch (DescriptorValidationException | IOException e) {
-        writeApiExecutionBuilder
-            .setStatus(Status.STATUS_ERROR)
-            .setErrorCode(TelemetryManager.extractErrorCode(e));
-        throw new BigQueryJdbcException("Failed to execute batch with Write API", e);
+        interrupted = true;
+        primary =
+            recordWriteApiFailure(
+                writeApiExecutionBuilder,
+                e,
+                new BigQueryJdbcException("Interrupted during Write API batch", e),
+                batchCancelGen);
+        throw (BigQueryJdbcException) primary;
       } catch (SQLException e) {
-        writeApiExecutionBuilder
-            .setStatus(Status.STATUS_ERROR)
-            .setErrorCode(TelemetryManager.extractErrorCode(e));
+        primary = recordWriteApiFailure(writeApiExecutionBuilder, e, e, batchCancelGen);
         throw e;
-      } catch (RuntimeException e) {
-        writeApiExecutionBuilder
-            .setStatus(Status.STATUS_ERROR)
-            .setErrorCode(TelemetryManager.extractErrorCode(e));
-        throw new BigQueryJdbcException("Failed to execute batch with Write API", e);
+      } catch (DescriptorValidationException | IOException | RuntimeException e) {
+        primary =
+            recordWriteApiFailure(
+                writeApiExecutionBuilder,
+                e,
+                new BigQueryJdbcException("Failed to execute batch with Write API", e),
+                batchCancelGen);
+        throw (BigQueryJdbcException) primary;
+      } catch (Error e) {
+        primary = e;
+        throw e;
       } finally {
-        if (recordWriteApiTelemetry) {
-          if (writeApiExecutionBuilder.getStatus() == Status.STATUS_UNSPECIFIED) {
-            writeApiExecutionBuilder.setStatus(Status.STATUS_ERROR).setErrorCode(1000);
+        try {
+          clearActiveWriter(bulkInsertWriter);
+          bulkInsertWriter.closeQuietly(primary);
+          if (recordWriteApiTelemetry) {
+            if (writeApiExecutionBuilder.getStatus() == Status.STATUS_UNSPECIFIED) {
+              writeApiExecutionBuilder.setStatus(Status.STATUS_ERROR).setErrorCode(1000);
+            }
+            long durationMs = System.currentTimeMillis() - startTime;
+            recordExecution(writeApiExecutionBuilder, durationMs);
           }
-          long durationMs = System.currentTimeMillis() - startTime;
-          recordExecution(writeApiExecutionBuilder, durationMs);
+        } finally {
+          // Restore after teardown because ConnectionWorker#close() joins and clears interrupts.
+          if (interrupted) {
+            Thread.currentThread().interrupt();
+          }
         }
+      }
+      if (isCanceledLocked(batchCancelGen)) {
+        throw new BigQueryJdbcException("Query was cancelled.");
       }
     }
 
@@ -605,6 +653,15 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
     int lastSqlRows = 0;
     String lastChunkSql = null;
     for (SqlChunk chunk : chunks) {
+      if (isCanceledLocked(batchCancelGen)) {
+        throw new BigQueryJdbcException(
+            chunk.startRow == 0
+                ? "Query was cancelled."
+                : String.format(
+                    "Query was cancelled during batch execution (first %d of %d rows in prior"
+                        + " chunks were already committed unless a transaction is active).",
+                    chunk.startRow, submittedCount));
+      }
       boolean cancelled = false;
       boolean returnedResultSet = false;
       try {
@@ -967,59 +1024,99 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
         : streamType.name().equals(bqType.name());
   }
 
-  private long appendAndCommit(
+  private SQLException recordWriteApiFailure(
+      StatementExecution.Builder builder,
+      Throwable cause,
+      SQLException toThrow,
+      long expectedCancelGeneration) {
+    builder
+        .setStatus(
+            isCanceledLocked(expectedCancelGeneration)
+                ? Status.STATUS_CANCELLED
+                : Status.STATUS_ERROR)
+        .setErrorCode(TelemetryManager.extractErrorCode(cause));
+    return toThrow;
+  }
+
+  private void appendAndCommit(
       BigQueryJdbcBulkInsertWriter bulkInsertWriter,
       BigQueryWriteClient bigQueryWriteClient,
-      List<ArrayList<BigQueryJdbcParameter>> batch)
-      throws DescriptorValidationException, IOException, BigQueryJdbcException {
+      List<ArrayList<BigQueryJdbcParameter>> batch,
+      int submittedCount,
+      long expectedCancelGeneration)
+      throws DescriptorValidationException,
+          IOException,
+          InterruptedException,
+          BigQueryJdbcException {
     LOG.finer("++enter++");
-    long rowCount;
-    String streamName;
-    try {
-
-      long offset = 0;
-      JsonArray jsonArray = new JsonArray();
-      Gson gson = new Gson();
-      int count = batch.size();
-      for (int i = 0; i < count; i++) {
-
-        ArrayList<BigQueryJdbcParameter> parameterList = batch.get(i);
-        FieldList fieldLists = this.insertSchema.getFields();
-        if (fieldLists.size() == parameterList.size()) {
-
-          JsonObject rowObject = createJsonRow(fieldLists, parameterList, gson);
-          jsonArray.add(rowObject);
-
-          if (jsonArray.size() == this.querySettings.getWriteAPIAppendRowCount()
-              || i == count - 1) {
-            bulkInsertWriter.append(jsonArray, offset);
-            LOG.finer("Append called ");
-            offset += jsonArray.size();
-            jsonArray = new JsonArray();
-          }
-        } else {
-          throw new BigQueryJdbcException("Mismatch between field count and parameter count.");
-        }
+    synchronized (this.cancelLock) {
+      if (this.isCanceled || this.cancelGeneration != expectedCancelGeneration) {
+        throw new BigQueryJdbcException("Query was cancelled.");
       }
-
-      rowCount = bulkInsertWriter.cleanup(bigQueryWriteClient);
-      streamName = bulkInsertWriter.getStreamName();
-    } catch (BigQueryJdbcException e) {
-      throw new BigQueryJdbcException("BigQueryJdbcException during bulkInsertWithWriteAPI", e);
+      this.activeBulkInsertWriter = bulkInsertWriter;
+    }
+    int appendRowCount = this.querySettings.getWriteAPIAppendRowCount();
+    if (appendRowCount <= 0) {
+      LOG.warning(
+          "Invalid SWA_AppendRowCount (%d); using default %d.",
+          appendRowCount, BigQueryJdbcUrlUtility.DEFAULT_SWA_APPEND_ROW_COUNT_VALUE);
+      appendRowCount = BigQueryJdbcUrlUtility.DEFAULT_SWA_APPEND_ROW_COUNT_VALUE;
+    }
+    long offset = 0;
+    JsonArray jsonArray = new JsonArray();
+    Gson gson = new Gson();
+    FieldList fieldLists = this.insertSchema.getFields();
+    for (int i = 0; i < submittedCount; i++) {
+      ArrayList<BigQueryJdbcParameter> parameterList = batch.get(i);
+      if (fieldLists.size() != parameterList.size()) {
+        throw new BigQueryJdbcException("Mismatch between field count and parameter count.");
+      }
+      jsonArray.add(createJsonRow(fieldLists, parameterList, gson));
+      if (jsonArray.size() == appendRowCount || i == submittedCount - 1) {
+        bulkInsertWriter.append(jsonArray, offset);
+        LOG.finer("Append called ");
+        offset += jsonArray.size();
+        jsonArray = new JsonArray();
+      }
     }
 
+    long finalizedRowCount = bulkInsertWriter.cleanup(bigQueryWriteClient);
+    if (finalizedRowCount != submittedCount) {
+      throw new BigQueryJdbcException(
+          String.format(
+              "Finalized Write API stream row count (%d) does not match submitted batch size (%d);"
+                  + " stream was not committed.",
+              finalizedRowCount, submittedCount));
+    }
     BatchCommitWriteStreamsRequest commitRequest =
         BatchCommitWriteStreamsRequest.newBuilder()
             .setParent(this.insertTableName.toString())
-            .addWriteStreams(streamName)
+            .addWriteStreams(bulkInsertWriter.getStreamName())
             .build();
+    synchronized (this.cancelLock) {
+      if (this.isCanceled || this.activeBulkInsertWriter != bulkInsertWriter) {
+        throw new BigQueryJdbcException("Query was cancelled.");
+      }
+    }
     BatchCommitWriteStreamsResponse commitResponse =
         bigQueryWriteClient.batchCommitWriteStreams(commitRequest);
-    if (commitResponse.hasCommitTime() == false) {
-      throw new BigQueryJdbcException("Error committing the streams");
+    if (!commitResponse.hasCommitTime()) {
+      StringBuilder details = new StringBuilder();
+      for (StorageError streamError : commitResponse.getStreamErrorsList()) {
+        if (details.length() > 0) {
+          details.append(", ");
+        }
+        details.append(streamError.getCode());
+        if (!streamError.getEntity().isEmpty()) {
+          details.append(" (").append(streamError.getEntity()).append(')');
+        }
+      }
+      throw new BigQueryJdbcException(
+          details.length() > 0
+              ? "Error committing the Write API stream: " + details
+              : "Error committing the Write API stream");
     }
     LOG.finer("Commit called.");
-    return rowCount;
   }
 
   static JsonObject createJsonRow(

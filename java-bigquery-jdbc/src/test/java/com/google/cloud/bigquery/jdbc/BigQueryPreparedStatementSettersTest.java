@@ -746,8 +746,8 @@ public class BigQueryPreparedStatementSettersTest {
       assertArrayEquals(new int[] {1}, stmt.executeBatch());
 
       assertEquals(2, mocked.constructed().size());
-      verify(mocked.constructed().get(0), times(1)).close();
-      verify(mocked.constructed().get(1), times(1)).close();
+      verify(mocked.constructed().get(0), times(1)).closeQuietly(null);
+      verify(mocked.constructed().get(1), times(1)).closeQuietly(null);
     }
 
     ArgumentCaptor<BatchCommitWriteStreamsRequest> commitCaptor =
@@ -792,7 +792,7 @@ public class BigQueryPreparedStatementSettersTest {
       BigQueryJdbcException thrown = assertThrows(BigQueryJdbcException.class, stmt::executeBatch);
       assertSame(appendFailure, thrown.getCause());
       assertEquals(1, mocked.constructed().size());
-      verify(mocked.constructed().get(0), times(1)).close();
+      verify(mocked.constructed().get(0), times(1)).closeQuietly(thrown);
       verify(writeClient, never()).close();
       verify(writeClient, never())
           .batchCommitWriteStreams(any(BatchCommitWriteStreamsRequest.class));
@@ -809,7 +809,7 @@ public class BigQueryPreparedStatementSettersTest {
       verify(mocked.constructed().get(1)).append(payloadCaptor.capture(), anyLong());
       assertEquals(1, payloadCaptor.getValue().size());
       assertEquals("99", payloadCaptor.getValue().get(0).getAsJsonObject().get("c").getAsString());
-      verify(mocked.constructed().get(1), times(1)).close();
+      verify(mocked.constructed().get(1), times(1)).closeQuietly(null);
     }
   }
 
@@ -831,7 +831,7 @@ public class BigQueryPreparedStatementSettersTest {
       BigQueryJdbcException thrown = assertThrows(BigQueryJdbcException.class, stmt::executeBatch);
       assertSame(initFailure, thrown.getCause());
       assertEquals(1, mocked.constructed().size());
-      verify(mocked.constructed().get(0), times(1)).close();
+      verify(mocked.constructed().get(0), times(1)).closeQuietly(thrown);
       verify(writeClient, never()).close();
 
       assertArrayEquals(new int[0], stmt.executeBatch());

@@ -68,6 +68,7 @@ import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryManager;
 import com.google.cloud.bigquery.storage.v1.BatchCommitWriteStreamsRequest;
 import com.google.cloud.bigquery.storage.v1.BatchCommitWriteStreamsResponse;
 import com.google.cloud.bigquery.storage.v1.BigQueryWriteClient;
+import com.google.cloud.bigquery.storage.v1.StorageError;
 import com.google.cloud.bigquery.storage.v1.TableFieldSchema;
 import com.google.cloud.bigquery.storage.v1.TableSchema;
 import com.google.common.base.Strings;
@@ -98,7 +99,10 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
+import java.util.logging.Handler;
 import java.util.logging.Level;
+import java.util.logging.LogRecord;
+import java.util.logging.Logger;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.parallel.ResourceLock;
@@ -1277,6 +1281,265 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
       BigQueryJdbcException ex = assertThrows(BigQueryJdbcException.class, stmt::executeBatch);
       assertTrue(ex.getMessage().contains("RANGE"));
       verify(stmt, never()).runQueryPreservingCancel(anyString(), any(), any());
+    }
+  }
+
+  @Test
+  public void testWriteApi_invalidAppendCountDefaultsTo1000AndRowCountMismatchAbortsCommit()
+      throws Exception {
+    Schema schema = Schema.of(Field.of("c", StandardSQLTypeName.INT64));
+    BigQueryWriteClient client = committingClient();
+    BigQueryConnection conn = mockSwaConnection(mock(BigQuery.class));
+    when(conn.getWriteAPIAppendRowCount()).thenReturn(0);
+    when(conn.getBigQueryWriteClient()).thenReturn(client);
+    try (BigQueryPreparedStatement stmt =
+            prepareInsert(conn, schema, "INSERT INTO ds.t VALUES (?)");
+        MockedConstruction<BigQueryJdbcBulkInsertWriter> writers =
+            mockConstruction(
+                BigQueryJdbcBulkInsertWriter.class,
+                (writer, ctx) -> {
+                  when(writer.initialize(any(), any(), any(), any()))
+                      .thenReturn(StreamValidationResult.COMPATIBLE);
+                  when(writer.getStreamName())
+                      .thenReturn("projects/p/datasets/ds/tables/t/streams/s1");
+                  when(writer.cleanup(any())).thenReturn(1000L);
+                })) {
+      capturedLogs.clear();
+      for (int i = 0; i < 1001; i++) {
+        stmt.setInt(1, i);
+        stmt.addBatch();
+      }
+      BigQueryJdbcException ex = assertThrows(BigQueryJdbcException.class, stmt::executeBatch);
+      assertTrue(ex.getMessage().contains("1000") && ex.getMessage().contains("1001"));
+      assertTrue(assertLogContains("Invalid SWA_AppendRowCount (0)"));
+      ArgumentCaptor<JsonArray> payloads = ArgumentCaptor.forClass(JsonArray.class);
+      ArgumentCaptor<Long> offsets = ArgumentCaptor.forClass(Long.class);
+      verify(writers.constructed().get(0), times(2)).append(payloads.capture(), offsets.capture());
+      assertEquals(1000, payloads.getAllValues().get(0).size());
+      assertEquals(1, payloads.getAllValues().get(1).size());
+      assertEquals(Arrays.asList(0L, 1000L), offsets.getAllValues());
+      verify(client, never()).batchCommitWriteStreams(any(BatchCommitWriteStreamsRequest.class));
+      verify(writers.constructed().get(0)).closeQuietly(ex);
+    }
+  }
+
+  @Test
+  public void testWriteApi_cancelDuringCleanupInterruptRestorationAndReuse() throws Exception {
+    Schema schema = Schema.of(Field.of("c", StandardSQLTypeName.INT64));
+    BigQueryWriteClient cancelClient = committingClient();
+    BigQueryConnection cancelConn = mockSwaConnection(mock(BigQuery.class));
+    when(cancelConn.getBigQueryWriteClient()).thenReturn(cancelClient);
+    BigQueryPreparedStatement[] holder = new BigQueryPreparedStatement[1];
+    try (BigQueryPreparedStatement stmt =
+            prepareInsert(cancelConn, schema, "INSERT INTO ds.t VALUES (?)");
+        MockedConstruction<BigQueryJdbcBulkInsertWriter> writers =
+            mockConstruction(
+                BigQueryJdbcBulkInsertWriter.class,
+                (writer, ctx) -> {
+                  when(writer.initialize(any(), any(), any(), any()))
+                      .thenReturn(StreamValidationResult.COMPATIBLE);
+                  when(writer.getStreamName())
+                      .thenReturn("projects/p/datasets/ds/tables/t/streams/s1");
+                  doAnswer(
+                          inv -> {
+                            assertFalse(Thread.holdsLock(holder[0].cancelLock));
+                            return null;
+                          })
+                      .when(writer)
+                      .cancel();
+                  doAnswer(
+                          inv -> {
+                            // Model ConnectionWorker#close() clearing the thread's interrupt flag.
+                            Thread.interrupted();
+                            return null;
+                          })
+                      .when(writer)
+                      .closeQuietly(any());
+                  when(writer.cleanup(any()))
+                      .thenAnswer(
+                          inv -> {
+                            if (ctx.getCount() == 1) {
+                              holder[0].cancel();
+                              // Intervening empty batch resets isCanceled; writer identity still
+                              // blocks committing the canceled stream.
+                              assertArrayEquals(new int[0], holder[0].executeBatch());
+                              return 1L;
+                            }
+                            if (ctx.getCount() == 2) {
+                              throw new InterruptedException("interrupted cleanup");
+                            }
+                            return 1L;
+                          });
+                })) {
+      holder[0] = stmt;
+      stmt.setInt(1, 1);
+      stmt.addBatch();
+      BigQueryJdbcException cancelEx =
+          assertThrows(BigQueryJdbcException.class, stmt::executeBatch);
+      assertTrue(cancelEx.getMessage().contains("Query was cancelled."));
+      verify(writers.constructed().get(0), times(1)).cancel();
+      verify(cancelClient, never())
+          .batchCommitWriteStreams(any(BatchCommitWriteStreamsRequest.class));
+
+      // Interrupt flag is restored after closeQuietly() runs (even when teardown clears it).
+      stmt.setInt(1, 2);
+      stmt.addBatch();
+      try {
+        BigQueryJdbcException intEx = assertThrows(BigQueryJdbcException.class, stmt::executeBatch);
+        assertTrue(Thread.currentThread().isInterrupted());
+        assertTrue(intEx.getCause() instanceof InterruptedException);
+      } finally {
+        Thread.interrupted();
+      }
+
+      // Third batch succeeds cleanly without canceling its writer.
+      stmt.setInt(1, 3);
+      stmt.addBatch();
+      assertArrayEquals(new int[] {1}, stmt.executeBatch());
+      verify(writers.constructed().get(2), never()).cancel();
+    }
+  }
+
+  @Test
+  public void testWriteApi_commitErrorIncludesCodeAndEntityAndOmitsMessage() throws Exception {
+    Schema schema = Schema.of(Field.of("c", StandardSQLTypeName.INT64));
+    TableSchema streamSchema =
+        TableSchema.newBuilder()
+            .addFields(
+                streamField("c", TableFieldSchema.Type.INT64, TableFieldSchema.Mode.NULLABLE))
+            .build();
+    BigQueryWriteClient errClient =
+        mock(BigQueryWriteClient.class, withSettings().withoutAnnotations());
+    BatchCommitWriteStreamsResponse errResp =
+        BatchCommitWriteStreamsResponse.newBuilder()
+            .addStreamErrors(
+                StorageError.newBuilder()
+                    .setCode(StorageError.StorageErrorCode.INVALID_STREAM_STATE)
+                    .setEntity("projects/p/datasets/ds/tables/t/streams/s-bad")
+                    .setErrorMessage("SECRET_COMMIT_DETAIL")
+                    .build())
+            .build();
+    when(errClient.batchCommitWriteStreams(any(BatchCommitWriteStreamsRequest.class)))
+        .thenReturn(errResp);
+    BigQueryConnection errConn = mockSwaConnection(mock(BigQuery.class));
+    when(errConn.getBigQueryWriteClient()).thenReturn(errClient);
+    try (BigQueryPreparedStatement stmt =
+            prepareInsert(errConn, schema, "INSERT INTO ds.t VALUES (?)");
+        MockedConstruction<BigQueryJdbcBulkInsertWriter> unused =
+            mockWriterWithStreamSchemas(streamSchema)) {
+      stmt.setInt(1, 1);
+      stmt.addBatch();
+      BigQueryJdbcException commitEx =
+          assertThrows(BigQueryJdbcException.class, stmt::executeBatch);
+      assertTrue(commitEx.getMessage().contains("INVALID_STREAM_STATE"));
+      assertTrue(commitEx.getMessage().contains("streams/s-bad"));
+      assertFalse(commitEx.getMessage().contains("SECRET_COMMIT_DETAIL"));
+    }
+  }
+
+  @Test
+  public void testExecuteBatch_betweenChunkCancelReportsPriorCommittedCount() throws Exception {
+    BigQueryConnection sqlConn = mockSwaConnection(mock(BigQuery.class));
+    when(sqlConn.isEnableWriteAPI()).thenReturn(false);
+    String wide = Strings.repeat("x", 5_000_000);
+    try (BigQueryPreparedStatement stmt =
+        spy(new BigQueryPreparedStatement(sqlConn, "INSERT INTO ds.t VALUES (?)", true))) {
+      doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any(), any());
+      doNothing().when(stmt).runQueryPreservingCancel(anyString(), any(), any());
+      doReturn(1L, 1L, -1L).when(stmt).getLargeUpdateCount();
+      doReturn(false).when(stmt).getMoreResults();
+      Logger psLogger = BigQueryJdbcRootLogger.getRootLogger();
+      Handler betweenChunkCanceler =
+          new Handler() {
+            @Override
+            public void publish(LogRecord record) {
+              if (record.getMessage() != null
+                  && record.getMessage().contains("produced 2 update counts")) {
+                stmt.isCanceled = true;
+              }
+            }
+
+            @Override
+            public void flush() {}
+
+            @Override
+            public void close() {}
+          };
+      psLogger.addHandler(betweenChunkCanceler);
+      try {
+        stmt.setString(1, wide);
+        stmt.addBatch();
+        stmt.setString(1, wide);
+        stmt.addBatch();
+        BigQueryJdbcException midEx = assertThrows(BigQueryJdbcException.class, stmt::executeBatch);
+        assertTrue(
+            midEx
+                .getMessage()
+                .contains("first 1 of 2 rows in prior chunks were already committed"));
+        verify(stmt, times(1)).runQueryPreservingCancel(anyString(), any(), any());
+      } finally {
+        psLogger.removeHandler(betweenChunkCanceler);
+      }
+    }
+  }
+
+  @Test
+  public void testExecuteBatch_cancelDuringInitializeBlocksFallbackAndCommit() throws Exception {
+    Schema schema = Schema.of(Field.of("c", StandardSQLTypeName.INT64));
+    BigQueryConnection rejConn = mockSwaConnection(mock(BigQuery.class));
+    BigQueryWriteClient client = committingClient();
+    when(rejConn.getBigQueryWriteClient()).thenReturn(client);
+    try (BigQueryPreparedStatement stmt =
+            spy(prepareInsert(rejConn, schema, "INSERT INTO ds.t VALUES (?)"));
+        MockedConstruction<BigQueryJdbcBulkInsertWriter> unused =
+            mockConstruction(
+                BigQueryJdbcBulkInsertWriter.class,
+                (writer, ctx) -> {
+                  int call = ctx.getCount();
+                  when(writer.getStreamName())
+                      .thenReturn("projects/p/datasets/ds/tables/t/streams/s" + call);
+                  when(writer.cleanup(any())).thenReturn(1L);
+                  when(writer.initialize(any(), any(), any(), any()))
+                      .thenAnswer(
+                          inv -> {
+                            if (call <= 2) {
+                              stmt.cancel();
+                              // Intervening empty batch must not clear isCanceled.
+                              assertArrayEquals(new int[0], stmt.executeBatch());
+                              return call == 1
+                                  ? StreamValidationResult.BATCH_INCOMPATIBLE
+                                  : StreamValidationResult.COMPATIBLE;
+                            }
+                            if (call == 3) {
+                              stmt.cancel();
+                              // Intervening non-empty replacement batch resets isCanceled; the
+                              // canceled batch's stale generation must still reject commit.
+                              stmt.setInt(1, 99);
+                              stmt.addBatch();
+                              assertArrayEquals(new int[] {1}, stmt.executeBatch());
+                            }
+                            return StreamValidationResult.COMPATIBLE;
+                          });
+                })) {
+      stmt.setInt(1, 1);
+      stmt.addBatch();
+      BigQueryJdbcException rejEx = assertThrows(BigQueryJdbcException.class, stmt::executeBatch);
+      assertTrue(rejEx.getMessage().contains("Query was cancelled."));
+      verify(stmt, never()).runQueryPreservingCancel(anyString(), any(), any());
+
+      stmt.setInt(1, 2);
+      stmt.addBatch();
+      BigQueryJdbcException compatEx =
+          assertThrows(BigQueryJdbcException.class, stmt::executeBatch);
+      assertTrue(compatEx.getMessage().contains("Query was cancelled."));
+      verify(client, never()).batchCommitWriteStreams(any(BatchCommitWriteStreamsRequest.class));
+
+      stmt.setInt(1, 3);
+      stmt.addBatch();
+      BigQueryJdbcException replacedEx =
+          assertThrows(BigQueryJdbcException.class, stmt::executeBatch);
+      assertTrue(replacedEx.getMessage().contains("Query was cancelled."));
+      verify(client, times(1)).batchCommitWriteStreams(any(BatchCommitWriteStreamsRequest.class));
     }
   }
 }
