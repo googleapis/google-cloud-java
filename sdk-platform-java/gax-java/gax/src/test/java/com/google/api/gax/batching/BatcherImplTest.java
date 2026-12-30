@@ -66,6 +66,7 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -119,6 +120,86 @@ class BatcherImplTest {
   public static void tearDownExecutor() throws InterruptedException {
     EXECUTOR.shutdown();
     EXECUTOR.awaitTermination(100, TimeUnit.MILLISECONDS);
+  }
+
+  @Test
+  void closeWaitsForDispatchAndResponse() throws Exception {
+    CountDownLatch started = new CountDownLatch(1);
+    CountDownLatch proceed = new CountDownLatch(1);
+    SettableApiFuture<List<Integer>> response = SettableApiFuture.create();
+    LabeledIntSquarerCallable callable = mock(LabeledIntSquarerCallable.class);
+    when(callable.futureCall(any(), any()))
+        .thenAnswer(
+            invocation -> {
+              started.countDown();
+              assertThat(proceed.await(10, TimeUnit.SECONDS)).isTrue();
+              return response;
+            });
+    underTest =
+        new BatcherImpl<>(
+            SQUARER_BATCHING_DESC_V2, callable, labeledIntList, batchingSettings, EXECUTOR, null);
+    ApiFuture<Integer> result = underTest.add(3);
+    Future<?> dispatch = EXECUTOR.submit(underTest::sendOutstanding);
+    try {
+      assertThat(started.await(10, TimeUnit.SECONDS)).isTrue();
+      ApiFuture<Void> closed = underTest.closeAsync();
+      assertThat(closed.isDone()).isFalse();
+      proceed.countDown();
+      dispatch.get(10, TimeUnit.SECONDS);
+      assertThat(closed.isDone()).isFalse();
+      response.set(ImmutableList.of(9));
+      closed.get(10, TimeUnit.SECONDS);
+      assertThat(result.get()).isEqualTo(9);
+    } finally {
+      proceed.countDown();
+      response.cancel(true);
+      dispatch.get(10, TimeUnit.SECONDS);
+    }
+  }
+
+  @Test
+  void contextSetupFailureCompletesBatch() throws Exception {
+    ApiCallContext context =
+        mock(ApiCallContext.class, Mockito.withSettings().withoutAnnotations());
+    when(context.withOption(any(), any())).thenThrow(new IllegalStateException("setup failed"));
+    underTest =
+        new BatcherImpl<>(
+            SQUARER_BATCHING_DESC_V2,
+            callLabeledIntSquarer,
+            labeledIntList,
+            batchingSettings,
+            EXECUTOR,
+            null,
+            context);
+    ApiFuture<Integer> result = underTest.add(3);
+
+    underTest.sendOutstanding();
+
+    assertThrows(ExecutionException.class, () -> result.get(10, TimeUnit.SECONDS));
+    assertThrows(ExecutionException.class, () -> underTest.closeAsync().get(10, TimeUnit.SECONDS));
+  }
+
+  @Test
+  void cancelDuringDispatchCancelsPendingResponse() throws Exception {
+    SettableApiFuture<List<Integer>> response = SettableApiFuture.create();
+    LabeledIntSquarerCallable callable = mock(LabeledIntSquarerCallable.class);
+    when(callable.futureCall(any(), any()))
+        .thenAnswer(
+            invocation -> {
+              underTest.cancelOutstanding();
+              return response;
+            });
+    underTest =
+        new BatcherImpl<>(
+            SQUARER_BATCHING_DESC_V2, callable, labeledIntList, batchingSettings, EXECUTOR, null);
+    ApiFuture<Integer> result = underTest.add(3);
+    try {
+      underTest.sendOutstanding();
+      assertThat(response.isCancelled()).isTrue();
+      assertThat(result.isDone()).isTrue();
+    } finally {
+      response.cancel(true);
+    }
   }
 
   /** The accumulated results in the test are resolved when {@link Batcher#flush()} is called. */
