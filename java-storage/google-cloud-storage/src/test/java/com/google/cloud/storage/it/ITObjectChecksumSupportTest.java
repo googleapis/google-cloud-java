@@ -39,6 +39,7 @@ import com.google.cloud.storage.it.runner.StorageITRunner;
 import com.google.cloud.storage.it.runner.annotations.Backend;
 import com.google.cloud.storage.it.runner.annotations.CrossRun;
 import com.google.cloud.storage.it.runner.annotations.Inject;
+import com.google.cloud.storage.it.runner.annotations.ParallelFriendly;
 import com.google.cloud.storage.it.runner.annotations.Parameterized;
 import com.google.cloud.storage.it.runner.annotations.Parameterized.Parameter;
 import com.google.cloud.storage.it.runner.annotations.Parameterized.ParametersProvider;
@@ -65,6 +66,7 @@ import org.junit.runner.RunWith;
     transports = {Transport.HTTP, Transport.GRPC},
     backends = Backend.PROD)
 @Parameterized(ChecksummedTestContentProvider.class)
+@ParallelFriendly
 public final class ITObjectChecksumSupportTest {
 
   private static final Path tmpDir = Paths.get(System.getProperty("java.io.tmpdir"));

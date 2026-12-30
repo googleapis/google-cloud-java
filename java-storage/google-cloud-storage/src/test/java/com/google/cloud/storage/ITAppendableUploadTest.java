@@ -36,6 +36,7 @@ import com.google.cloud.storage.it.runner.annotations.Backend;
 import com.google.cloud.storage.it.runner.annotations.CrossRun;
 import com.google.cloud.storage.it.runner.annotations.Inject;
 import com.google.cloud.storage.it.runner.annotations.LocationType;
+import com.google.cloud.storage.it.runner.annotations.ParallelFriendly;
 import com.google.cloud.storage.it.runner.annotations.Parameterized;
 import com.google.cloud.storage.it.runner.annotations.Parameterized.Parameter;
 import com.google.cloud.storage.it.runner.annotations.Parameterized.ParametersProvider;
@@ -63,6 +64,7 @@ import org.junit.runner.RunWith;
 // TODO: Enable REGIONAL_RAPID tests once RCU is available in prod
 @CrossRun.Ignore(locations = {LocationType.REGIONAL_RAPID})
 @Parameterized(UploadConfigParameters.class)
+@ParallelFriendly
 public final class ITAppendableUploadTest {
 
   @Inject public Storage storage;
