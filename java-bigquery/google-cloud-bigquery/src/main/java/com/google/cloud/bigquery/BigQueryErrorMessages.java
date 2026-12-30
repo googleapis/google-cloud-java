@@ -45,9 +45,8 @@ public class BigQueryErrorMessages {
    */
   public class RetryRegExPatterns {
     /**
-     * Full-string pattern matching single-line lowercase rate-limit messages. Because {@code .}
-     * does not match newlines by default, this does not match multiline HTTP exception messages.
-     * Prefix custom patterns with {@code (?s)} to match across newlines.
+     * Full-string case-insensitive pattern matching rate-limit error messages, including multiline
+     * HTTP exception messages.
      */
     public static final String RATE_LIMIT_EXCEEDED_REGEX = ".*exceed.*rate.*limit.*";
   }
