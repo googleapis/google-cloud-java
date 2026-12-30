@@ -3,5 +3,8 @@
   "methods":[{"name":"<init>","parameterTypes":[] }]},
 {
   "name":"com.google.api.client.http.HttpTransport",
-  "methods":[{"name":"buildRequest","parameterTypes":["java.lang.String","java.lang.String"] }]}
+  "methods":[{"name":"buildRequest","parameterTypes":["java.lang.String","java.lang.String"] }]},
+{
+  "name":"com.google.cloud.storage.BlobInfo$ImmutableEmptyList",
+  "methods":[{"name":"<init>","parameterTypes":[] }]}
 ]

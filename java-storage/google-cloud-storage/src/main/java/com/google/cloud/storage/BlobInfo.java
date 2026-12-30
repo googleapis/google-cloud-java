@@ -24,6 +24,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
 import com.google.api.client.util.Data;
 import com.google.api.core.ApiFunction;
 import com.google.api.core.BetaApi;
+import com.google.api.core.InternalApi;
 import com.google.cloud.StringEnumType;
 import com.google.cloud.StringEnumValue;
 import com.google.cloud.storage.Storage.BlobField;
@@ -37,6 +38,7 @@ import com.google.common.io.BaseEncoding;
 import java.io.Serializable;
 import java.nio.ByteBuffer;
 import java.time.OffsetDateTime;
+import java.util.AbstractList;
 import java.util.AbstractMap;
 import java.util.Collections;
 import java.util.HashMap;
@@ -122,6 +124,21 @@ public class BlobInfo implements Serializable {
     @Override
     public Set<Entry<K, V>> entrySet() {
       return ImmutableSet.of();
+    }
+  }
+
+  /** This class is meant for internal use only. Users are discouraged from using this class. */
+  @InternalApi
+  public static final class ImmutableEmptyList<E> extends AbstractList<E> {
+
+    @Override
+    public E get(int index) {
+      throw new IndexOutOfBoundsException("Index: " + index + ", Size: 0");
+    }
+
+    @Override
+    public int size() {
+      return 0;
     }
   }
 
