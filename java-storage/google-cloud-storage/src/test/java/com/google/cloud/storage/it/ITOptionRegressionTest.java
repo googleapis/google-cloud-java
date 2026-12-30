@@ -1190,6 +1190,20 @@ public final class ITOptionRegressionTest {
     requestAuditing.assertQueryParam("ifMetagenerationMatch", obj.getMetageneration().toString());
   }
 
+  @Test
+  public void storage_ComposeRequest_predefinedAcl() {
+    ComposeRequest request =
+        ComposeRequest.newBuilder()
+            .addSource(o.getName())
+            .addSource(o.getName())
+            .setTarget(BlobInfo.newBuilder(b, objectName()).build())
+            .setTargetOptions(Storage.BlobTargetOption.predefinedAcl(PredefinedAcl.PUBLIC_READ))
+            .build();
+
+    s.compose(request);
+    requestAuditing.assertQueryParam("destinationPredefinedAcl", "publicRead");
+  }
+
   private static String bucketName() {
     return String.format(Locale.US, "bucket-%03d", bucketCounter++);
   }
