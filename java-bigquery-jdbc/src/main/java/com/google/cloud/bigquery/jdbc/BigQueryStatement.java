@@ -222,10 +222,16 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
 
   private void resetStatementFields() {
     this.isCanceled = false;
+    resetResultFields();
+  }
+
+  void resetResultFields() {
+    synchronized (this.cancelLock) {
+      this.parentJobId = null;
+      this.currentJobIdIndex = -1;
+      this.currentUpdateCount = -1;
+    }
     this.scriptQuery = null;
-    this.parentJobId = null;
-    this.currentJobIdIndex = -1;
-    this.currentUpdateCount = -1;
 
     this.currentExecutionBuilder = StatementExecution.newBuilder();
   }
@@ -582,21 +588,33 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
     return getMoreResults(CLOSE_CURRENT_RESULT);
   }
 
-  private void closeStatementResources() throws SQLException {
-    LOG.finer("++enter++");
-    if (this.currentResultSet != null) {
-      // If Statement has 'CloseOnCompletion' set, resultset might
-      // call into the same function; In order to avoid stack overflow
-      // we will cleanup resultset before calling into 'close'.
+  ResultSet detachCurrentResultSet() {
+    synchronized (this.cancelLock) {
       ResultSet tmp = this.currentResultSet;
       this.currentResultSet = null;
+      return tmp;
+    }
+  }
+
+  private void closeStatementResources() throws SQLException {
+    LOG.finer("++enter++");
+    // Detach ResultSet and script cursor under cancelLock before closing so concurrent cancel()
+    // and batch traversal never race on double-closing or observing a reset index (and
+    // CloseOnCompletion cannot recurse).
+    ResultSet tmp;
+    synchronized (this.cancelLock) {
+      tmp = this.currentResultSet;
+      this.currentResultSet = null;
+      this.parentJobId = null;
+      this.currentJobIdIndex = -1;
+      this.currentUpdateCount = -1;
+    }
+    if (tmp != null) {
       tmp.close();
     }
     this.batchQueries.clear();
     this.arrowBatchWrapperBlockingQueue = null;
     this.bigQueryFieldValueListWrapperBlockingQueue = null;
-    this.currentUpdateCount = -1;
-    this.currentJobIdIndex = -1;
     if (this.connection != null) {
       this.connection.removeStatement(this);
     }
@@ -812,13 +830,17 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
   }
 
   Job getNextJob() {
-    if (this.parentJobId == null) {
-      return null;
-    }
-
-    while (this.currentJobIdIndex + 1 < this.parentJobId.getJobs().size()) {
-      this.currentJobIdIndex += 1;
-      Job currentJob = this.parentJobId.getJobs().get(this.currentJobIdIndex);
+    while (true) {
+      Job currentJob;
+      synchronized (this.cancelLock) {
+        if (this.isCanceled
+            || this.parentJobId == null
+            || this.currentJobIdIndex + 1 >= this.parentJobId.getJobs().size()) {
+          return null;
+        }
+        this.currentJobIdIndex += 1;
+        currentJob = this.parentJobId.getJobs().get(this.currentJobIdIndex);
+      }
       QueryStatistics queryStatistics = currentJob.getStatistics();
       ScriptStatistics scriptStatistics = queryStatistics.getScriptStatistics();
       // EXPRESSION jobs are not relevant for customer query and can be
@@ -828,7 +850,6 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
         return currentJob;
       }
     }
-    return null;
   }
 
   SqlType handleQueryResult(String query, Job job) throws SQLException, InterruptedException {
@@ -880,8 +901,13 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
           Collections.reverse(childJobList);
 
           this.scriptQuery = query;
-          this.parentJobId = new JobIdWrapper(results.getJobId(), results, childJobList);
-          this.currentJobIdIndex = -1;
+          synchronized (this.cancelLock) {
+            if (this.isCanceled) {
+              return;
+            }
+            this.parentJobId = new JobIdWrapper(results.getJobId(), results, childJobList);
+            this.currentJobIdIndex = -1;
+          }
 
           Job currentJob = getNextJob();
           if (currentJob == null) {
@@ -938,15 +964,19 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
   }
 
   private void updateAffectedRowCount(Long count) throws SQLException {
-    if (this.currentResultSet != null) {
+    ResultSet previous = detachCurrentResultSet();
+    if (previous != null) {
       try {
-        this.currentResultSet.close();
-        this.currentResultSet = null;
+        previous.close();
       } catch (SQLException ex) {
         throw new BigQueryJdbcException(ex);
       }
     }
-    this.currentUpdateCount = count;
+    synchronized (this.cancelLock) {
+      if (!this.isCanceled) {
+        this.currentUpdateCount = count;
+      }
+    }
   }
 
   @InternalApi
@@ -1216,8 +1246,17 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
         this.currentExecutionBuilder.setQueryApiType(QueryApiType.QUERY_API_TYPE_STANDARD_REST_API);
       }
     }
-    this.currentResultSet = resultSet;
-    this.currentUpdateCount = -1;
+    boolean canceled;
+    synchronized (this.cancelLock) {
+      canceled = this.isCanceled;
+      if (!canceled) {
+        this.currentResultSet = resultSet;
+        this.currentUpdateCount = -1;
+      }
+    }
+    if (canceled && resultSet != null) {
+      resultSet.close();
+    }
   }
 
   private boolean isPermissionDeniedException(Throwable t) {
@@ -1930,10 +1969,10 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
   }
 
   public boolean hasMoreResults() {
-    if (this.parentJobId == null) {
-      return false;
+    synchronized (this.cancelLock) {
+      return this.parentJobId != null
+          && this.currentJobIdIndex + 1 < this.parentJobId.getJobs().size();
     }
-    return this.currentJobIdIndex + 1 < this.parentJobId.getJobs().size();
   }
 
   @Override
@@ -1949,9 +1988,9 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
     }
 
     try {
-      if (this.currentResultSet != null) {
-        this.currentResultSet.close();
-        this.currentResultSet = null;
+      ResultSet previous = detachCurrentResultSet();
+      if (previous != null) {
+        previous.close();
         // Statement can be closed if it was the last result
         if (isClosed) {
           return false;
@@ -1962,7 +2001,7 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
       if (currentJob != null) {
         return handleQueryResult(this.scriptQuery, currentJob) == SqlType.SELECT;
       } else {
-        resetStatementFields();
+        resetResultFields();
         return false;
       }
     } catch (InterruptedException ex) {

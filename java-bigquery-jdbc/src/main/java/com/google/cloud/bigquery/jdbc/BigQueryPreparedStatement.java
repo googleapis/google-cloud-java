@@ -31,6 +31,7 @@ import com.google.cloud.bigquery.TableId;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.exception.BigQueryJdbcSqlFeatureNotSupportedException;
 import com.google.cloud.bigquery.jdbc.BigQueryJdbcBulkInsertWriter.StreamValidationResult;
+import com.google.cloud.bigquery.jdbc.BigQueryParameterHandler.BigQueryStatementParameterType;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.DriverFeature;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.StatementExecution;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.Status;
@@ -66,6 +67,7 @@ import java.sql.ResultSetMetaData;
 import java.sql.RowId;
 import java.sql.SQLException;
 import java.sql.SQLXML;
+import java.sql.Statement;
 import java.sql.Time;
 import java.sql.Timestamp;
 import java.sql.Types;
@@ -94,7 +96,7 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
   // parameterHandler is inherited from BigQueryStatement
   protected final int parameterCount;
   protected String currentQuery;
-  private Queue<ArrayList<BigQueryJdbcParameter>> batchParameters = new LinkedList<>();
+  private final Queue<ArrayList<BigQueryJdbcParameter>> batchParameters = new LinkedList<>();
   // Both hold statistics.getSchema(), which reports different things per statement type: the rows
   // a SELECT returns, versus the columns an INSERT writes.
   Schema resultSchema = null; // Feeds getMetaData().
@@ -460,40 +462,68 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
   }
 
   @Override
-  public void addBatch() {
-    ArrayList<BigQueryJdbcParameter> currentParameterList =
-        deepCopyParameterList(this.parameterHandler.parametersList);
-    this.batchParameters.add(currentParameterList);
+  public void addBatch() throws SQLException {
+    synchronized (this.cancelLock) {
+      checkClosed();
+      this.batchParameters.add(deepCopyParameterList(this.parameterHandler.parametersList));
+    }
+  }
+
+  @Override
+  public void clearBatch() {
+    synchronized (this.cancelLock) {
+      super.clearBatch();
+      this.batchParameters.clear();
+    }
+  }
+
+  @Override
+  public void close() throws SQLException {
+    try {
+      super.close();
+    } finally {
+      synchronized (this.cancelLock) {
+        this.batchParameters.clear();
+      }
+    }
   }
 
   private ArrayList<BigQueryJdbcParameter> deepCopyParameterList(
       ArrayList<BigQueryJdbcParameter> parametersList) {
-    ArrayList<BigQueryJdbcParameter> copiedParameterList = new ArrayList<>();
+    ArrayList<BigQueryJdbcParameter> copiedParameterList = new ArrayList<>(parametersList.size());
     for (BigQueryJdbcParameter parameter : parametersList) {
-      BigQueryJdbcParameter newParameter = new BigQueryJdbcParameter(parameter);
-      copiedParameterList.add(newParameter);
+      copiedParameterList.add(parameter == null ? null : new BigQueryJdbcParameter(parameter));
     }
     return copiedParameterList;
   }
 
   @Override
   public int[] executeBatch() throws SQLException {
-    validateExecution();
-    int[] result = new int[this.batchParameters.size()];
-    if (this.batchParameters.isEmpty()) {
-      return result;
+    final BigQueryConnection conn;
+    final List<ArrayList<BigQueryJdbcParameter>> batch;
+    synchronized (this.cancelLock) {
+      validateExecution();
+      this.isCanceled = false;
+      conn = this.connection;
+      if (this.batchParameters.isEmpty()) {
+        return new int[0];
+      }
+      batch = new ArrayList<>(this.batchParameters);
+      this.batchParameters.clear();
     }
+    validateBatchParameters(batch);
 
     // The constructor's dry run may have happened before the target table existed.
     if (!this.insertMetadataEvaluated
         && this.directInsertShape != null
         && this.querySettings.isUseWriteAPI()
-        && sessionOrTransactionBlockReason(this.connection) == null
-        && this.batchParameters.size() >= this.querySettings.getWriteAPIActivationRowCount()) {
+        && sessionOrTransactionBlockReason(conn) == null
+        && batch.size() >= this.querySettings.getWriteAPIActivationRowCount()) {
       try {
         QueryStatistics stats = describePositionalParameterQuery(this.currentQuery);
         if (stats != null) {
           applyInferredParameterTypes(stats);
+          refreshUntypedNulls(batch);
           captureInsertMetadata(stats);
         }
       } catch (SQLException | RuntimeException ex) {
@@ -501,7 +531,7 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
       }
     }
 
-    if (useWriteAPI()) {
+    if (useWriteAPI(conn, batch)) {
       long startTime = System.currentTimeMillis();
       boolean recordWriteApiTelemetry = true;
       StatementExecution.Builder writeApiExecutionBuilder =
@@ -513,12 +543,12 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
                       .QUERY_API_TYPE_WRITE_API);
       try (BigQueryJdbcBulkInsertWriter bulkInsertWriter = new BigQueryJdbcBulkInsertWriter()) {
         // Owned and closed by BigQueryConnection#closeImpl(), not per batch.
-        BigQueryWriteClient writeClient = this.connection.getBigQueryWriteClient();
-        if (!openCompatibleWriteStream(bulkInsertWriter, writeClient)) {
+        BigQueryWriteClient writeClient = conn.getBigQueryWriteClient();
+        if (!openCompatibleWriteStream(bulkInsertWriter, writeClient, conn, batch)) {
           recordWriteApiTelemetry = false;
         } else {
           LOG.info("Using Write API for bulk INSERT operation.");
-          long rowCount = appendAndCommit(bulkInsertWriter, writeClient);
+          long rowCount = appendAndCommit(bulkInsertWriter, writeClient, batch);
           int[] insertArray = new int[Math.toIntExact(rowCount)];
           Arrays.fill(insertArray, 1);
           writeApiExecutionBuilder.setStatus(Status.STATUS_SUCCESS);
@@ -550,7 +580,6 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
         throw new BigQueryJdbcException("Failed to execute batch with Write API", e);
       } finally {
         if (recordWriteApiTelemetry) {
-          this.batchParameters.clear();
           if (writeApiExecutionBuilder.getStatus() == Status.STATUS_UNSPECIFIED) {
             writeApiExecutionBuilder.setStatus(Status.STATUS_ERROR).setErrorCode(1000);
           }
@@ -560,10 +589,13 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
       }
     }
 
-    List<ArrayList<BigQueryJdbcParameter>> rows = new ArrayList<>(this.batchParameters);
-    this.batchParameters.clear();
-    int totalRows = rows.size();
-    List<SqlChunk> chunks = planSqlChunks(this.currentQuery, rows, this.isEnableTimestampPicos());
+    if (this.resultSchema != null) {
+      throw new BigQueryJdbcException("Batch command cannot return a result set.");
+    }
+    int totalRows = batch.size();
+    int[] result = new int[totalRows];
+    Arrays.fill(result, Statement.SUCCESS_NO_INFO);
+    List<SqlChunk> chunks = planSqlChunks(this.currentQuery, batch, this.isEnableTimestampPicos());
     LOG.info("Using individual INSERT query runs.");
     // executeBatch in PreparedStatement is used for BulkInsert/DML.
     // If not correct Type, fails later.
@@ -573,6 +605,8 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
     int lastSqlRows = 0;
     String lastChunkSql = null;
     for (SqlChunk chunk : chunks) {
+      boolean cancelled = false;
+      boolean returnedResultSet = false;
       try {
         if (chunk.rowCount != lastSqlRows) {
           if (chunk.rowCount == 1) {
@@ -588,11 +622,39 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
         QueryJobConfiguration config =
             getStandardBatchJobConfiguration(lastChunkSql, chunk.parameters);
         runQuery(lastChunkSql, config);
-        int i = 0;
-        while (getUpdateCount() != -1 && i < chunk.rowCount) {
-          result[chunk.startRow + i] = getUpdateCount();
+        int consumed = 0;
+        boolean surplusCounts = false;
+        while (true) {
+          if (consumeIfCanceled()) {
+            cancelled = true;
+            break;
+          }
+          ResultSet rs = detachCurrentResultSet();
+          if (rs != null) {
+            rs.close();
+            returnedResultSet = true;
+            break;
+          }
+          long updateCount = getLargeUpdateCount();
+          if (updateCount == -1L) {
+            cancelled = consumeIfCanceled();
+            break;
+          }
+          if (consumed < chunk.rowCount) {
+            result[chunk.startRow + consumed] = checkUpdateCount(updateCount);
+          } else {
+            surplusCounts = true;
+          }
+          consumed++;
           getMoreResults();
-          i++;
+        }
+        if (!cancelled && !returnedResultSet && surplusCounts) {
+          Arrays.fill(
+              result, chunk.startRow, chunk.startRow + chunk.rowCount, Statement.SUCCESS_NO_INFO);
+          LOG.warning(
+              "Batch chunk starting at row %d produced %d update counts for %d queued rows;"
+                  + " reporting SUCCESS_NO_INFO for that chunk.",
+              chunk.startRow + 1, consumed, chunk.rowCount);
         }
       } catch (SQLException | BigQueryException ex) {
         throw new BigQueryJdbcException(
@@ -603,9 +665,86 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
                 chunk.startRow, totalRows, chunk.rowCount),
             ex);
       }
+      if (cancelled) {
+        throw new BigQueryJdbcException(
+            String.format(
+                "Query was cancelled while reading batch results (first %d of %d rows executed in"
+                    + " prior chunks; up to %d more in this chunk may have executed; executed rows"
+                    + " are committed unless a transaction is active).",
+                chunk.startRow, totalRows, chunk.rowCount));
+      }
+      if (returnedResultSet) {
+        throw new BigQueryJdbcException(
+            String.format(
+                "Batch command returned a result set (first %d of %d rows executed in prior"
+                    + " chunks; up to %d more in this chunk may have executed; executed rows are"
+                    + " committed unless a transaction is active).",
+                chunk.startRow, totalRows, chunk.rowCount));
+      }
     }
     recordFeature(DriverFeature.DRIVER_FEATURE_BATCH_OPERATIONS);
     return result;
+  }
+
+  private boolean consumeIfCanceled() throws SQLException {
+    ResultSet rsToClose;
+    synchronized (this.cancelLock) {
+      if (!this.isCanceled) {
+        return false;
+      }
+      rsToClose = detachCurrentResultSet();
+    }
+    if (rsToClose != null) {
+      rsToClose.close();
+    }
+    return true;
+  }
+
+  private void validateBatchParameters(List<ArrayList<BigQueryJdbcParameter>> batch)
+      throws SQLException {
+    for (int rowIndex = 0; rowIndex < batch.size(); rowIndex++) {
+      ArrayList<BigQueryJdbcParameter> row = batch.get(rowIndex);
+      for (BigQueryJdbcParameter param : row) {
+        if (param == null) {
+          continue;
+        }
+        BigQueryStatementParameterType mode = param.getParamType();
+        if (param.getIndex() == -1
+            || mode == BigQueryStatementParameterType.OUT
+            || mode == BigQueryStatementParameterType.INOUT) {
+          throw new BigQueryJdbcSqlFeatureNotSupportedException(
+              "Named, OUT, and INOUT parameters are not supported in executeBatch().");
+        }
+      }
+      for (int i = 1; i <= this.parameterCount; i++) {
+        if (row.size() < i || row.get(i - 1) == null || !row.get(i - 1).isBound()) {
+          throw new BigQueryJdbcException(
+              String.format(
+                  "One or more parameters missing in batch row %d. No value was set for parameter"
+                      + " %d of %d.",
+                  rowIndex + 1, i, this.parameterCount));
+        }
+      }
+    }
+  }
+
+  private void refreshUntypedNulls(List<ArrayList<BigQueryJdbcParameter>> batch) {
+    ArrayList<BigQueryJdbcParameter> slots = this.parameterHandler.parametersList;
+    int limit = Math.min(slots.size(), this.parameterCount);
+    for (int i = 0; i < limit; i++) {
+      BigQueryJdbcParameter slot = slots.get(i);
+      StandardSQLTypeName sqlType = slot == null ? null : slot.getInferredSqlType();
+      if (sqlType == null) {
+        continue;
+      }
+      Class<?> javaType = BigQueryTypeRegistry.toJavaClass(sqlType);
+      for (ArrayList<BigQueryJdbcParameter> row : batch) {
+        BigQueryJdbcParameter param = row.get(i);
+        if (param.isUntypedNull()) {
+          param.refreshUntypedNull(javaType, sqlType);
+        }
+      }
+    }
   }
 
   static final class SqlChunk {
@@ -734,14 +873,17 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
   }
 
   private boolean openCompatibleWriteStream(
-      BigQueryJdbcBulkInsertWriter writer, BigQueryWriteClient writeClient)
+      BigQueryJdbcBulkInsertWriter writer,
+      BigQueryWriteClient writeClient,
+      BigQueryConnection conn,
+      List<ArrayList<BigQueryJdbcParameter>> batch)
       throws DescriptorValidationException, IOException, InterruptedException {
     StreamValidationResult validation =
         writer.initialize(
             this.insertTableName,
             writeClient,
-            this.connection.getRetrySettings(),
-            this::validateStreamSchema);
+            conn.getRetrySettings(),
+            schema -> validateStreamSchema(schema, batch));
     if (validation == StreamValidationResult.COMPATIBLE) {
       return true;
     }
@@ -759,7 +901,8 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
     return false;
   }
 
-  private StreamValidationResult validateStreamSchema(TableSchema streamSchema) {
+  private StreamValidationResult validateStreamSchema(
+      TableSchema streamSchema, List<ArrayList<BigQueryJdbcParameter>> batch) {
     FieldList insertFields = this.insertSchema.getFields();
     if (streamSchema == null || streamSchema.getFieldsCount() != insertFields.size()) {
       return StreamValidationResult.STRUCTURAL_MISMATCH;
@@ -803,7 +946,7 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
         return StreamValidationResult.STRUCTURAL_MISMATCH;
       }
       if (sf.getMode() == TableFieldSchema.Mode.REQUIRED && !hasRequiredNull) {
-        for (ArrayList<BigQueryJdbcParameter> row : this.batchParameters) {
+        for (ArrayList<BigQueryJdbcParameter> row : batch) {
           if (row.get(i).getValue() == null) {
             hasRequiredNull = true;
             break;
@@ -825,7 +968,9 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
   }
 
   private long appendAndCommit(
-      BigQueryJdbcBulkInsertWriter bulkInsertWriter, BigQueryWriteClient bigQueryWriteClient)
+      BigQueryJdbcBulkInsertWriter bulkInsertWriter,
+      BigQueryWriteClient bigQueryWriteClient,
+      List<ArrayList<BigQueryJdbcParameter>> batch)
       throws DescriptorValidationException, IOException, BigQueryJdbcException {
     LOG.finer("++enter++");
     long rowCount;
@@ -835,10 +980,10 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
       long offset = 0;
       JsonArray jsonArray = new JsonArray();
       Gson gson = new Gson();
-      int count = this.batchParameters.size();
+      int count = batch.size();
       for (int i = 0; i < count; i++) {
 
-        ArrayList<BigQueryJdbcParameter> parameterList = this.batchParameters.poll();
+        ArrayList<BigQueryJdbcParameter> parameterList = batch.get(i);
         FieldList fieldLists = this.insertSchema.getFields();
         if (fieldLists.size() == parameterList.size()) {
 
@@ -846,7 +991,7 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
           jsonArray.add(rowObject);
 
           if (jsonArray.size() == this.querySettings.getWriteAPIAppendRowCount()
-              || this.batchParameters.size() == 0) {
+              || i == count - 1) {
             bulkInsertWriter.append(jsonArray, offset);
             LOG.finer("Append called ");
             offset += jsonArray.size();
@@ -911,13 +1056,13 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
     return jobConfiguration.build();
   }
 
-  Boolean useWriteAPI() {
+  boolean useWriteAPI(BigQueryConnection conn, List<ArrayList<BigQueryJdbcParameter>> batch) {
     LOG.finer("++enter++");
     if (!this.querySettings.isUseWriteAPI()
-        || this.batchParameters.size() < this.querySettings.getWriteAPIActivationRowCount()) {
+        || batch.size() < this.querySettings.getWriteAPIActivationRowCount()) {
       return false;
     }
-    String reason = sessionOrTransactionBlockReason(this.connection);
+    String reason = sessionOrTransactionBlockReason(conn);
     if (reason != null) {
       logWriteApiFallbackOnce(reason);
       return false;
@@ -929,7 +1074,7 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
               + " target schema is unavailable");
       return false;
     }
-    if (!isPhase1BatchCompatible(this.insertSchema.getFields(), this.batchParameters)) {
+    if (!isPhase1BatchCompatible(this.insertSchema.getFields(), batch)) {
       logWriteApiFallbackOnce("batch contains bindings routed to standard SQL DML");
       return false;
     }

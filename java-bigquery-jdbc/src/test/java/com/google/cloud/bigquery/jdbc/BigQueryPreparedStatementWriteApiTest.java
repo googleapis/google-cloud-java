@@ -24,8 +24,11 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.clearInvocations;
+import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
@@ -47,14 +50,18 @@ import com.google.cloud.bigquery.Field;
 import com.google.cloud.bigquery.FieldElementType;
 import com.google.cloud.bigquery.FieldList;
 import com.google.cloud.bigquery.Job;
+import com.google.cloud.bigquery.JobId;
 import com.google.cloud.bigquery.JobInfo;
 import com.google.cloud.bigquery.JobStatistics.QueryStatistics;
 import com.google.cloud.bigquery.JobStatistics.QueryStatistics.StatementType;
+import com.google.cloud.bigquery.JobStatistics.ScriptStatistics;
 import com.google.cloud.bigquery.QueryParameterValue;
 import com.google.cloud.bigquery.Schema;
 import com.google.cloud.bigquery.StandardSQLTypeName;
 import com.google.cloud.bigquery.TableId;
+import com.google.cloud.bigquery.TableResult;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
+import com.google.cloud.bigquery.exception.BigQueryJdbcSqlFeatureNotSupportedException;
 import com.google.cloud.bigquery.jdbc.BigQueryJdbcBulkInsertWriter.StreamValidationResult;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryManager;
 import com.google.cloud.bigquery.storage.v1.BatchCommitWriteStreamsRequest;
@@ -62,21 +69,33 @@ import com.google.cloud.bigquery.storage.v1.BatchCommitWriteStreamsResponse;
 import com.google.cloud.bigquery.storage.v1.BigQueryWriteClient;
 import com.google.cloud.bigquery.storage.v1.TableFieldSchema;
 import com.google.cloud.bigquery.storage.v1.TableSchema;
+import com.google.common.base.Strings;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.protobuf.Int64Value;
 import java.math.BigDecimal;
 import java.math.BigInteger;
+import java.nio.CharBuffer;
 import java.sql.Date;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
 import java.sql.Time;
 import java.sql.Timestamp;
 import java.sql.Types;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
+import java.util.StringJoiner;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
 import java.util.logging.Level;
 import java.util.stream.Stream;
@@ -152,22 +171,22 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
       throws Exception {
     Schema schema = Schema.of(Field.of("c", StandardSQLTypeName.INT64));
     BigQueryConnection conn = mockSwaConnection(mock(BigQuery.class));
+    List<ArrayList<BigQueryJdbcParameter>> oneInt =
+        Collections.singletonList(singleRow(1, StandardSQLTypeName.INT64));
     try (BigQueryPreparedStatement stmt =
         prepareInsert(conn, schema, "INSERT INTO ds.t VALUES (?)")) {
-      stmt.setInt(1, 1);
-      stmt.addBatch();
-      assertTrue(stmt.useWriteAPI());
+      assertTrue(stmt.useWriteAPI(conn, oneInt));
 
       when(conn.isAutoCommitEnabled()).thenReturn(false);
-      assertFalse(stmt.useWriteAPI());
+      assertFalse(stmt.useWriteAPI(conn, oneInt));
       when(conn.isAutoCommitEnabled()).thenReturn(true);
 
       when(conn.isTransactionStarted()).thenReturn(true);
-      assertFalse(stmt.useWriteAPI());
+      assertFalse(stmt.useWriteAPI(conn, oneInt));
       when(conn.isTransactionStarted()).thenReturn(false);
 
       when(conn.isSessionEnabled()).thenReturn(true);
-      assertFalse(stmt.useWriteAPI());
+      assertFalse(stmt.useWriteAPI(conn, oneInt));
       when(conn.isSessionEnabled()).thenReturn(false);
 
       ConnectionProperty sessionProp =
@@ -177,18 +196,16 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
                   sessionProp, Collections.singletonList(sessionProp), false))
           .when(conn)
           .getSessionStateSnapshot();
-      assertFalse(stmt.useWriteAPI());
+      assertFalse(stmt.useWriteAPI(conn, oneInt));
       doReturn(BigQueryConnection.SessionState.empty()).when(conn).getSessionStateSnapshot();
-      assertTrue(stmt.useWriteAPI());
+      assertTrue(stmt.useWriteAPI(conn, oneInt));
     }
 
     BigQueryConnection legacyConn = mockSwaConnection(mock(BigQuery.class));
     when(legacyConn.getQueryDialect()).thenReturn("BIG_QUERY");
     try (BigQueryPreparedStatement legacyStmt =
         prepareInsert(legacyConn, schema, "INSERT INTO ds.t VALUES (?)")) {
-      legacyStmt.setInt(1, 1);
-      legacyStmt.addBatch();
-      assertFalse(legacyStmt.useWriteAPI());
+      assertFalse(legacyStmt.useWriteAPI(legacyConn, oneInt));
     }
   }
 
@@ -205,7 +222,7 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
         spy(new BigQueryPreparedStatement(conn, "INSERT INTO ds.t VALUES (?)", false))) {
       doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any());
       doNothing().when(stmt).runQuery(anyString(), any());
-      doReturn(-1).when(stmt).getUpdateCount();
+      doReturn(-1L).when(stmt).getLargeUpdateCount();
 
       // Below activation threshold: no warning, no retry dry-run.
       stmt.setString(1, "secret-below");
@@ -225,7 +242,6 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
       assertEquals(1L, fallbackWarningCount());
       assertFalse(
           capturedLogs.stream()
-              .filter(r -> r.getLevel().intValue() >= Level.WARNING.intValue())
               .anyMatch(r -> r.getMessage() != null && r.getMessage().contains("secret-value")));
 
       // Once session clears, the next at-threshold batch retries dry-run and populates
@@ -236,7 +252,7 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
           insertStats(Schema.of(Field.of("c", StandardSQLTypeName.STRING)), "p", "ds", "t");
       when(retryJob.getStatistics()).thenReturn(stats);
       doReturn(retryJob).when(bq).create(any(JobInfo.class));
-      doReturn(false).when(stmt).useWriteAPI();
+      doReturn(false).when(stmt).useWriteAPI(any(), anyList());
       stmt.setString(1, "ok-1");
       stmt.addBatch();
       stmt.setString(1, "ok-2");
@@ -255,17 +271,21 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
         spy(prepareInsert(conn, schema, "INSERT INTO ds.t VALUES (?)"))) {
       doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any());
       doNothing().when(stmt).runQuery(anyString(), any());
-      doReturn(-1).when(stmt).getUpdateCount();
+      doReturn(-1L).when(stmt).getLargeUpdateCount();
 
       stmt.setDate(1, Date.valueOf("2026-01-01"));
       stmt.addBatch();
-      assertFalse(stmt.useWriteAPI());
+      assertFalse(
+          stmt.useWriteAPI(
+              conn,
+              Collections.singletonList(
+                  singleRow(Date.valueOf("2026-01-01"), StandardSQLTypeName.DATE))));
       stmt.executeBatch();
       assertNotNull(stmt.insertSchema);
 
-      stmt.setNull(1, Types.DATE);
-      stmt.addBatch();
-      assertTrue(stmt.useWriteAPI());
+      assertTrue(
+          stmt.useWriteAPI(
+              conn, Collections.singletonList(singleRow(null, StandardSQLTypeName.DATE))));
     }
   }
 
@@ -497,7 +517,7 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
           .when(stmt)
           .getStandardBatchJobConfiguration(anyString(), paramsCaptor.capture());
       doNothing().when(stmt).runQuery(anyString(), any());
-      doReturn(-1).when(stmt).getUpdateCount();
+      doReturn(-1L).when(stmt).getLargeUpdateCount();
 
       stmt.setObject(1, 7, Types.DOUBLE);
       stmt.addBatch();
@@ -541,9 +561,9 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
                 Schema.of(Field.of("_PARTITIONTIME", StandardSQLTypeName.TIMESTAMP)),
                 "INSERT INTO ds.t (_partitiontime) VALUES (?)")) {
       assertNull(udfStmt.insertSchema);
-      udfStmt.setString(1, "x");
-      udfStmt.addBatch();
-      assertFalse(udfStmt.useWriteAPI());
+      assertFalse(
+          udfStmt.useWriteAPI(
+              rejectConn, Collections.singletonList(singleRow("x", StandardSQLTypeName.STRING))));
       assertNull(dupStmt.insertSchema);
       assertNull(pseudoStmt.insertSchema);
     }
@@ -694,7 +714,7 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
       capturedLogs.clear();
       doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any());
       doNothing().when(stmt).runQuery(anyString(), any());
-      doReturn(-1).when(stmt).getUpdateCount();
+      doReturn(-1L).when(stmt).getLargeUpdateCount();
 
       for (int i = 0; i < 3; i++) {
         stmt.setInt(1, i);
@@ -728,7 +748,7 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
             mockWriterWithStreamSchemas(requiredStream, requiredStream)) {
       doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any());
       doNothing().when(stmt).runQuery(anyString(), any());
-      doReturn(-1).when(stmt).getUpdateCount();
+      doReturn(-1L).when(stmt).getLargeUpdateCount();
 
       stmt.setString(1, null);
       stmt.addBatch();
@@ -768,7 +788,7 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
             mockWriterWithStreamSchemas(badTs)) {
       doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any());
       doNothing().when(stmt).runQuery(anyString(), any());
-      doReturn(-1).when(stmt).getUpdateCount();
+      doReturn(-1L).when(stmt).getLargeUpdateCount();
 
       stmt.setString(1, null);
       stmt.setNull(2, Types.TIMESTAMP);
@@ -788,7 +808,7 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
             mockWriterWithStreamSchemas(candidate)) {
       doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any());
       doNothing().when(stmt).runQuery(anyString(), any());
-      doReturn(-1).when(stmt).getUpdateCount();
+      doReturn(-1L).when(stmt).getLargeUpdateCount();
       stmt.setInt(1, 1);
       stmt.addBatch();
       stmt.executeBatch();
@@ -847,8 +867,8 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
         spy(new BigQueryPreparedStatement(conn, "INSERT INTO ds.t VALUES (?)", false))) {
       doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any());
       doNothing().when(stmt).runQuery(anyString(), any());
-      doReturn(-1).when(stmt).getUpdateCount();
-      doReturn(false).when(stmt).useWriteAPI();
+      doReturn(-1L).when(stmt).getLargeUpdateCount();
+      doReturn(false).when(stmt).useWriteAPI(any(), anyList());
 
       // Still failing on batch 1 -> remains retryable.
       stmt.setInt(1, 1);
@@ -871,6 +891,384 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
       assertNotNull(stmt.insertSchema);
       assertEquals("FLOAT64", stmt.getParameterMetaData().getParameterTypeName(1));
       verify(stmt, times(2)).describePositionalParameterQuery("INSERT INTO ds.t VALUES (?)");
+    }
+  }
+
+  private static void clearBatchWithoutThrows(BigQueryStatement stmt) {
+    stmt.clearBatch();
+  }
+
+  @Test
+  public void testBatchQueueLifecycleAndValidationAndRedaction() throws Exception {
+    BigQueryConnection conn = mockSwaConnection(mock(BigQuery.class));
+    when(conn.isEnableWriteAPI()).thenReturn(false);
+    try (BigQueryPreparedStatement stmt =
+        spy(new BigQueryPreparedStatement(conn, "INSERT INTO ds.t VALUES (?, ?)", true))) {
+      doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any());
+      doNothing().when(stmt).runQuery(anyString(), any());
+      doReturn(-1L).when(stmt).getLargeUpdateCount();
+
+      // Skip slot 1 so deepCopyParameterList preserves a null slot -> rejected, queue cleared.
+      stmt.setString(2, "top-secret-val");
+      stmt.addBatch();
+      assertThrows(BigQueryJdbcException.class, stmt::executeBatch);
+      assertArrayEquals(new int[0], stmt.executeBatch());
+
+      // Redaction at FINEST and in BigQueryJdbcParameter.toString().
+      String paramText = stmt.parameterHandler.parametersList.get(1).toString();
+      assertTrue(paramText.contains("hasValue=true"));
+      assertFalse(paramText.contains("top-secret-val"));
+      assertFalse(
+          capturedLogs.stream()
+              .anyMatch(r -> r.getMessage() != null && r.getMessage().contains("top-secret-val")));
+
+      // clearBatch() drops queued rows without throwing or clearing current bindings.
+      stmt.setInt(1, 10);
+      stmt.addBatch();
+      clearBatchWithoutThrows(stmt);
+      assertArrayEquals(new int[0], stmt.executeBatch());
+      assertEquals(10, stmt.parameterHandler.getParameter(1));
+
+      // clearParameters() leaves slot unbound -> rejected on executeBatch.
+      stmt.clearParameters();
+      stmt.addBatch();
+      assertThrows(BigQueryJdbcException.class, stmt::executeBatch);
+
+      // addBatch() after close() throws SQLException.
+      stmt.setInt(1, 1);
+      stmt.setString(2, "x");
+      stmt.addBatch();
+      stmt.close();
+      assertThrows(SQLException.class, stmt::addBatch);
+    }
+
+    // Named, OUT, and INOUT (registerOutParameter followed by setInt/setNull) rejected in batch.
+    try (BigQueryCallableStatement cs = new BigQueryCallableStatement(conn, "CALL p(?)");
+        BigQueryCallableStatement csInOut = new BigQueryCallableStatement(conn, "CALL p(?)")) {
+      cs.setString("p1", "v");
+      cs.addBatch();
+      assertThrows(BigQueryJdbcSqlFeatureNotSupportedException.class, cs::executeBatch);
+
+      cs.registerOutParameter(1, Types.INTEGER);
+      cs.addBatch();
+      assertThrows(BigQueryJdbcSqlFeatureNotSupportedException.class, cs::executeBatch);
+
+      csInOut.registerOutParameter(1, Types.INTEGER);
+      csInOut.setInt(1, 42);
+      csInOut.addBatch();
+      assertThrows(BigQueryJdbcSqlFeatureNotSupportedException.class, csInOut::executeBatch);
+
+      csInOut.setNull(1, Types.INTEGER);
+      csInOut.addBatch();
+      assertThrows(BigQueryJdbcSqlFeatureNotSupportedException.class, csInOut::executeBatch);
+    }
+  }
+
+  @Test
+  public void testParameterCopySnapshotsMutableValues() {
+    byte[] bytes = {1, 2, 3};
+    Timestamp ts = new Timestamp(-1000L);
+    ts.setNanos(123_456_789);
+    Date sqlDate = new Date(86_400_000L);
+    Time sqlTime = new Time(3_600_000L);
+    java.util.Date utilDate = new java.util.Date(12_345L);
+    JsonObject json = new JsonObject();
+    json.addProperty("k", "orig");
+
+    BigQueryJdbcParameter[] origs = {
+      singleRow(bytes, StandardSQLTypeName.BYTES).get(0),
+      singleRow(ts, StandardSQLTypeName.TIMESTAMP).get(0),
+      singleRow(sqlDate, StandardSQLTypeName.DATE).get(0),
+      singleRow(sqlTime, StandardSQLTypeName.TIME).get(0),
+      singleRow(utilDate, StandardSQLTypeName.DATE).get(0),
+      singleRow(json, StandardSQLTypeName.JSON).get(0)
+    };
+    BigQueryJdbcParameter[] copies = new BigQueryJdbcParameter[origs.length];
+    for (int i = 0; i < origs.length; i++) {
+      copies[i] = new BigQueryJdbcParameter(origs[i]);
+    }
+
+    bytes[0] = 99;
+    ts.setTime(9_999L);
+    sqlDate.setTime(0L);
+    sqlTime.setTime(0L);
+    utilDate.setTime(0L);
+    json.addProperty("k", "mutated");
+
+    assertEquals((byte) 1, ((byte[]) copies[0].getValue())[0]);
+    Timestamp tsCopy = (Timestamp) copies[1].getValue();
+    assertEquals(123_456_789, tsCopy.getNanos());
+    assertEquals(-877L, tsCopy.getTime());
+    assertEquals(86_400_000L, ((Date) copies[2].getValue()).getTime());
+    assertEquals(3_600_000L, ((Time) copies[3].getValue()).getTime());
+    assertEquals(java.util.Date.class, copies[4].getValue().getClass());
+    assertEquals(12_345L, ((java.util.Date) copies[4].getValue()).getTime());
+    assertEquals("orig", ((JsonObject) copies[5].getValue()).get("k").getAsString());
+  }
+
+  @Test
+  @SuppressWarnings("unchecked")
+  public void testUntypedNullProvenanceAndRetryRefresh() throws Exception {
+    // 1. Inferred type beats stale mismatched setter; without inference, last bound type wins.
+    BigQueryParameterHandler handler = new BigQueryParameterHandler(2);
+    handler.setInferredParameterType(1, StandardSQLTypeName.INT64);
+    handler.setParameter(1, "stale", String.class);
+    handler.setNullParameter(1, null);
+    assertEquals(StandardSQLTypeName.INT64, handler.getSqlType(1));
+
+    handler.setParameter(2, 5, Integer.class);
+    handler.setNullParameter(2, null);
+    assertEquals(StandardSQLTypeName.INT64, handler.getSqlType(2));
+
+    // 2. Retry dry-run refreshes queued + current untyped nulls, leaving explicit VARCHAR intact.
+    BigQuery bq = mock(BigQuery.class);
+    when(bq.create(any(JobInfo.class))).thenThrow(new BigQueryException(503, "transient"));
+    BigQueryConnection conn = mockSwaConnection(bq);
+    try (BigQueryPreparedStatement stmt =
+        spy(new BigQueryPreparedStatement(conn, "INSERT INTO ds.t VALUES (?, ?)", false))) {
+      ArgumentCaptor<List<QueryParameterValue>> paramsCaptor = ArgumentCaptor.forClass(List.class);
+      doReturn(null)
+          .when(stmt)
+          .getStandardBatchJobConfiguration(anyString(), paramsCaptor.capture());
+      doNothing().when(stmt).runQuery(anyString(), any());
+      doReturn(-1L).when(stmt).getLargeUpdateCount();
+
+      stmt.setObject(1, null);
+      stmt.setNull(2, Types.VARCHAR);
+      stmt.addBatch();
+
+      QueryStatistics stats =
+          insertStats(
+              Schema.of(
+                  Field.of("d", StandardSQLTypeName.DATE), Field.of("s", StandardSQLTypeName.DATE)),
+              "p",
+              "ds",
+              "t");
+      QueryParameter dateQp =
+          new QueryParameter().setParameterType(new QueryParameterType().setType("DATE"));
+      when(stats.getQueryParameters()).thenReturn(Arrays.asList(dateQp, dateQp));
+      doReturn(stats).when(stmt).describePositionalParameterQuery("INSERT INTO ds.t VALUES (?, ?)");
+      doReturn(false).when(stmt).useWriteAPI(any(), anyList());
+
+      stmt.executeBatch();
+      assertEquals(StandardSQLTypeName.DATE, paramsCaptor.getValue().get(0).getType());
+      assertEquals(StandardSQLTypeName.STRING, paramsCaptor.getValue().get(1).getType());
+      assertEquals(StandardSQLTypeName.DATE, stmt.parameterHandler.getSqlType(1));
+      assertEquals(StandardSQLTypeName.STRING, stmt.parameterHandler.getSqlType(2));
+    }
+  }
+
+  @Test
+  public void testSqlBatch_rejectsResultSetsHandlesSurplusCountsAndMidChunkCancel()
+      throws Exception {
+    BigQueryConnection conn = mockSwaConnection(mock(BigQuery.class));
+    when(conn.isEnableWriteAPI()).thenReturn(false);
+
+    // Dry-run SELECT rejected before runQuery.
+    try (BigQueryPreparedStatement stmt =
+        spy(new BigQueryPreparedStatement(conn, "SELECT ?", true))) {
+      stmt.resultSchema = Schema.of(Field.of("c", StandardSQLTypeName.INT64));
+      stmt.setInt(1, 1);
+      stmt.addBatch();
+      BigQueryJdbcException ex = assertThrows(BigQueryJdbcException.class, stmt::executeBatch);
+      assertEquals("Batch command cannot return a result set.", ex.getMessage());
+      verify(stmt, never()).runQuery(anyString(), any());
+    }
+
+    // Surplus counts yield SUCCESS_NO_INFO; trailing ResultSet after surplus count is closed &
+    // rejected.
+    try (BigQueryPreparedStatement stmt =
+        spy(new BigQueryPreparedStatement(conn, "INSERT INTO ds.t VALUES (?)", true))) {
+      doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any());
+      doNothing().when(stmt).runQuery(anyString(), any());
+      doReturn(1L, 1L, -1L).when(stmt).getLargeUpdateCount();
+      doReturn(false).when(stmt).getMoreResults();
+      stmt.setInt(1, 1);
+      stmt.addBatch();
+      assertArrayEquals(new int[] {Statement.SUCCESS_NO_INFO}, stmt.executeBatch());
+
+      ResultSet rs = mock(ResultSet.class);
+      doReturn(1L, 1L, -1L).when(stmt).getLargeUpdateCount();
+      doReturn(false)
+          .doAnswer(
+              inv -> {
+                stmt.currentResultSet = rs;
+                return true;
+              })
+          .when(stmt)
+          .getMoreResults();
+      stmt.addBatch();
+      BigQueryJdbcException ex = assertThrows(BigQueryJdbcException.class, stmt::executeBatch);
+      assertTrue(ex.getMessage().startsWith("Batch command returned a result set (first 0 of 1"));
+      assertTrue(ex.getMessage().contains("unless a transaction is active"));
+      verify(rs, times(1)).close();
+      assertNull(stmt.currentResultSet);
+
+      // Concurrent real cancel() during real processQueryResponse publication closes the
+      // ResultSet exactly once and never leaves it published, and concurrent cancel() while
+      // advancing getNextJob() returns null without IndexOutOfBoundsException.
+      BigQueryJsonResultSet canceledRs = mock(BigQueryJsonResultSet.class);
+      TableResult tableResult = mock(TableResult.class);
+      doReturn(canceledRs).when(stmt).processJsonResultSet(any(), any());
+      doReturn(1L, 1L, -1L).when(stmt).getLargeUpdateCount();
+      ExecutorService executor = Executors.newSingleThreadExecutor();
+      Future<?> cancelFuture = null;
+      try {
+        CountDownLatch inPublish = new CountDownLatch(1);
+        CountDownLatch cancelDone = new CountDownLatch(1);
+        cancelFuture =
+            executor.submit(
+                () -> {
+                  assertTrue(inPublish.await(5, TimeUnit.SECONDS));
+                  stmt.cancel();
+                  cancelDone.countDown();
+                  return null;
+                });
+        doAnswer(
+                inv -> {
+                  inPublish.countDown();
+                  assertTrue(cancelDone.await(5, TimeUnit.SECONDS));
+                  stmt.processQueryResponse("SELECT 1", tableResult, null);
+                  return false;
+                })
+            .when(stmt)
+            .getMoreResults();
+        stmt.addBatch();
+        clearInvocations(stmt);
+        BigQueryJdbcException cancelEx =
+            assertThrows(BigQueryJdbcException.class, stmt::executeBatch);
+        assertTrue(
+            cancelEx.getMessage().contains("Query was cancelled while reading batch results"));
+        assertTrue(cancelEx.getMessage().contains("unless a transaction is active"));
+        cancelFuture.get(5, TimeUnit.SECONDS);
+        verify(stmt, times(1)).getMoreResults();
+        verify(canceledRs, times(1)).close();
+        assertNull(stmt.currentResultSet);
+
+        // Concurrent cancel() while getNextJob() inspects an EXPRESSION child job returns null.
+        Job exprJob = mock(Job.class);
+        Job tailJob = mock(Job.class);
+        QueryStatistics exprStats = mock(QueryStatistics.class);
+        ScriptStatistics exprScript = mock(ScriptStatistics.class);
+        when(exprJob.getStatistics()).thenReturn(exprStats);
+        when(exprStats.getScriptStatistics()).thenReturn(exprScript);
+        when(exprScript.getEvaluationKind())
+            .thenAnswer(
+                inv -> {
+                  stmt.cancel();
+                  return "EXPRESSION";
+                });
+        synchronized (stmt.cancelLock) {
+          stmt.isCanceled = false;
+          stmt.parentJobId =
+              new BigQueryStatement.JobIdWrapper(
+                  JobId.of("p", "parent"),
+                  tableResult,
+                  new ArrayList<>(Arrays.asList(exprJob, tailJob)));
+          stmt.currentJobIdIndex = -1;
+        }
+        assertNull(stmt.getNextJob());
+        assertFalse(stmt.hasMoreResults());
+      } finally {
+        if (cancelFuture != null) {
+          cancelFuture.cancel(true);
+        }
+        executor.shutdownNow();
+      }
+    }
+
+    // Real getMoreResults() exhausting chunk 1 preserves isCanceled so chunk 2 is never submitted.
+    String wide = Strings.repeat("a", 5_000_000);
+    try (BigQueryPreparedStatement stmt =
+        spy(new BigQueryPreparedStatement(conn, "INSERT INTO ds.t VALUES (?)", true))) {
+      doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any());
+      doNothing().when(stmt).runQuery(anyString(), any());
+      doAnswer(
+              inv -> {
+                stmt.isCanceled = true;
+                return 1L;
+              })
+          .doCallRealMethod()
+          .when(stmt)
+          .getLargeUpdateCount();
+      stmt.setString(1, wide);
+      stmt.addBatch();
+      stmt.setString(1, wide);
+      stmt.addBatch();
+      BigQueryJdbcException ex = assertThrows(BigQueryJdbcException.class, stmt::executeBatch);
+      assertTrue(ex.getMessage().contains("first 0 of 2 rows"));
+      verify(stmt, times(1)).runQuery(anyString(), any());
+    }
+  }
+
+  @Test
+  @SuppressWarnings("unchecked")
+  public void testBatchSnapshotsMutableTextAndRejectsInferredRangeNull() throws Exception {
+    BigQueryConnection conn = mockSwaConnection(mock(BigQuery.class));
+    when(conn.isEnableWriteAPI()).thenReturn(false);
+    try (BigQueryPreparedStatement stmt =
+        spy(new BigQueryPreparedStatement(conn, "INSERT INTO ds.t VALUES (?, ?, ?, ?)", true))) {
+      ArgumentCaptor<List<QueryParameterValue>> paramsCaptor = ArgumentCaptor.forClass(List.class);
+      doReturn(null)
+          .when(stmt)
+          .getStandardBatchJobConfiguration(anyString(), paramsCaptor.capture());
+      doNothing().when(stmt).runQuery(anyString(), any());
+      doReturn(-1L).when(stmt).getLargeUpdateCount();
+
+      StringBuilder sb = new StringBuilder("A");
+      StringBuffer sbuf = new StringBuffer("X");
+      CharBuffer cbuf = CharBuffer.wrap(new char[] {'C'});
+      StringJoiner joiner = new StringJoiner(",").add("A");
+      stmt.setObject(1, sb, Types.VARCHAR);
+      stmt.setObject(2, sbuf, Types.VARCHAR);
+      stmt.setObject(3, cbuf, Types.VARCHAR);
+      stmt.setObject(4, joiner, Types.VARCHAR);
+      stmt.addBatch();
+      sb.setCharAt(0, 'B');
+      sbuf.setCharAt(0, 'Y');
+      cbuf.put(0, 'D');
+      joiner.add("B");
+      stmt.setObject(1, sb, Types.VARCHAR);
+      stmt.setObject(2, sbuf, Types.VARCHAR);
+      stmt.setObject(3, cbuf, Types.VARCHAR);
+      stmt.setObject(4, joiner, Types.VARCHAR);
+      stmt.addBatch();
+      stmt.executeBatch();
+      assertEquals("A", paramsCaptor.getValue().get(0).getValue());
+      assertEquals("X", paramsCaptor.getValue().get(1).getValue());
+      assertEquals("C", paramsCaptor.getValue().get(2).getValue());
+      assertEquals("A", paramsCaptor.getValue().get(3).getValue());
+      assertEquals("B", paramsCaptor.getValue().get(4).getValue());
+      assertEquals("Y", paramsCaptor.getValue().get(5).getValue());
+      assertEquals("D", paramsCaptor.getValue().get(6).getValue());
+      assertEquals("A,B", paramsCaptor.getValue().get(7).getValue());
+    }
+
+    // Retry dry-run inferring RANGE on an untyped null is rejected before chunk 1 submission.
+    BigQuery bq = mock(BigQuery.class);
+    when(bq.create(any(JobInfo.class))).thenThrow(new BigQueryException(503, "transient"));
+    BigQueryConnection rangeConn = mockSwaConnection(bq);
+    try (BigQueryPreparedStatement stmt =
+        spy(new BigQueryPreparedStatement(rangeConn, "INSERT INTO ds.t VALUES (?)", false))) {
+      stmt.setObject(1, null);
+      stmt.addBatch();
+      QueryParameter rangeQp =
+          new QueryParameter().setParameterType(new QueryParameterType().setType("RANGE"));
+      QueryStatistics stats =
+          insertStats(
+              Schema.of(
+                  Field.newBuilder("r", StandardSQLTypeName.RANGE)
+                      .setRangeElementType(FieldElementType.newBuilder().setType("DATE").build())
+                      .build()),
+              "p",
+              "ds",
+              "t");
+      when(stats.getQueryParameters()).thenReturn(Collections.singletonList(rangeQp));
+      doReturn(stats).when(stmt).describePositionalParameterQuery("INSERT INTO ds.t VALUES (?)");
+      doNothing().when(stmt).runQuery(anyString(), any());
+      BigQueryJdbcException ex = assertThrows(BigQueryJdbcException.class, stmt::executeBatch);
+      assertTrue(ex.getMessage().contains("RANGE"));
+      verify(stmt, never()).runQuery(anyString(), any());
     }
   }
 }

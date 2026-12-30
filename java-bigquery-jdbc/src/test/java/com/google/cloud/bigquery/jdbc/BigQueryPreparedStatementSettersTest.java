@@ -556,7 +556,7 @@ public class BigQueryPreparedStatementSettersTest {
             new BigQueryPreparedStatement(
                 picosConnection, "INSERT INTO t (col) VALUES (?)", false));
     doNothing().when(ps).runQuery(anyString(), any());
-    doReturn(-1).when(ps).getUpdateCount();
+    doReturn(-1L).when(ps).getLargeUpdateCount();
 
     ps.setTimestamp(1, Timestamp.from(Instant.parse("2024-01-01T12:34:56.123456789Z")));
     ps.addBatch();
@@ -615,8 +615,10 @@ public class BigQueryPreparedStatementSettersTest {
     BigQueryPreparedStatement spy = spy(preparedStatement);
     doReturn(null).when(spy).getStandardBatchJobConfiguration(anyString(), anyList());
     doNothing().when(spy).runQuery(anyString(), any());
-    doReturn(-1).when(spy).getUpdateCount();
-    spy.setInt(1, 1);
+    doReturn(-1L).when(spy).getLargeUpdateCount();
+    for (int i = 1; i <= 5; i++) {
+      spy.setInt(i, i);
+    }
     spy.addBatch();
 
     try (MockedStatic<TelemetryManager> telemetry = mockStatic(TelemetryManager.class)) {
@@ -638,7 +640,9 @@ public class BigQueryPreparedStatementSettersTest {
             429, "rate limited", new BigQueryError("rateLimitExceeded", null, "rate limited"));
     BigQueryJdbcException failure = new BigQueryJdbcException("simulated batch failure", root);
     doThrow(failure).when(spy).runQuery(anyString(), any());
-    spy.setInt(1, 1);
+    for (int i = 1; i <= 5; i++) {
+      spy.setInt(i, i);
+    }
     spy.addBatch();
 
     try (MockedStatic<TelemetryManager> telemetry = mockStatic(TelemetryManager.class)) {
@@ -659,12 +663,14 @@ public class BigQueryPreparedStatementSettersTest {
     // must wrap it in BigQueryJdbcException (JDBC 4.3), record STATUS_ERROR with the HTTP status
     // code, and not count as a BATCH_OPERATIONS feature use.
     BigQueryPreparedStatement spy = spy(preparedStatement);
-    doReturn(true).when(spy).useWriteAPI();
+    doReturn(true).when(spy).useWriteAPI(any(), anyList());
     ApiException apiException =
         ApiExceptionFactory.createException(
             "write failed", null, GrpcStatusCode.of(io.grpc.Status.Code.PERMISSION_DENIED), false);
     when(connection.getBigQueryWriteClient()).thenThrow(apiException);
-    spy.setInt(1, 1);
+    for (int i = 1; i <= 5; i++) {
+      spy.setInt(i, i);
+    }
     spy.addBatch();
 
     try (MockedStatic<TelemetryManager> telemetry =
@@ -839,7 +845,7 @@ public class BigQueryPreparedStatementSettersTest {
         spy(new BigQueryPreparedStatement(connection, "SELECT ?", false, false));
     doReturn(null).when(spy).getStandardBatchJobConfiguration(anyString(), anyList());
     doNothing().when(spy).runQuery(anyString(), any());
-    doReturn(-1).when(spy).getUpdateCount();
+    doReturn(-1L).when(spy).getLargeUpdateCount();
     spy.setInt(1, 1);
     spy.addBatch();
 
@@ -946,7 +952,7 @@ public class BigQueryPreparedStatementSettersTest {
     try (BigQueryPreparedStatement stmt =
         spy(new BigQueryPreparedStatement(connection, sqlWithComment, true))) {
       doNothing().when(stmt).runQuery(anyString(), any());
-      doReturn(-1).when(stmt).getUpdateCount();
+      doReturn(-1L).when(stmt).getLargeUpdateCount();
       stmt.setInt(1, 1);
       stmt.addBatch();
       stmt.setInt(1, 2);
@@ -996,7 +1002,7 @@ public class BigQueryPreparedStatementSettersTest {
     try (BigQueryPreparedStatement maxStmt =
         spy(new BigQueryPreparedStatement(connection, maxSql, true))) {
       doNothing().when(maxStmt).runQuery(anyString(), any());
-      doReturn(-1).when(maxStmt).getUpdateCount();
+      doReturn(-1L).when(maxStmt).getLargeUpdateCount();
       maxStmt.addBatch();
       maxStmt.executeBatch();
       ArgumentCaptor<String> sqlCaptor = ArgumentCaptor.forClass(String.class);
@@ -1142,7 +1148,7 @@ public class BigQueryPreparedStatementSettersTest {
               })
           .when(stmt)
           .runQuery(anyString(), any());
-      doReturn(1).when(stmt).getUpdateCount();
+      doReturn(1L, -1L, 1L, -1L, 1L, -1L).when(stmt).getLargeUpdateCount();
       doReturn(false).when(stmt).getMoreResults();
 
       stmt.setString(1, widePayload);
@@ -1177,7 +1183,7 @@ public class BigQueryPreparedStatementSettersTest {
     try (BigQueryPreparedStatement stmt =
         spy(new BigQueryPreparedStatement(connection, "INSERT INTO ds.t VALUES (?)", true))) {
       doNothing().when(stmt).runQuery(anyString(), any());
-      doReturn(1, 1).when(stmt).getUpdateCount();
+      doReturn(1L, -1L, 1L).when(stmt).getLargeUpdateCount();
       doReturn(false).doThrow(bqFailure).when(stmt).getMoreResults();
       stmt.setString(1, widePayload);
       stmt.addBatch();
