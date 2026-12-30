@@ -34,6 +34,7 @@ import com.google.protobuf.TypeRegistry;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.io.PushbackReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import org.jspecify.annotations.NullMarked;
@@ -74,8 +75,19 @@ public class ProtoMessageResponseParser<ResponseT extends Message>
 
   @Override
   public ResponseT parse(Reader httpContent, TypeRegistry registry) {
+    PushbackReader content = new PushbackReader(httpContent);
+    try {
+      int first = content.read();
+      if (first == -1) {
+        // An empty body, as sent with 204 No Content, is an empty message.
+        return defaultInstance;
+      }
+      content.unread(first);
+    } catch (IOException e) {
+      throw new RestSerializationException("Failed to parse response message", e);
+    }
     return ProtoRestSerializer.<ResponseT>create(registry)
-        .fromJson(httpContent, defaultInstance.newBuilderForType());
+        .fromJson(content, defaultInstance.newBuilderForType());
   }
 
   /* {@inheritDoc} */
