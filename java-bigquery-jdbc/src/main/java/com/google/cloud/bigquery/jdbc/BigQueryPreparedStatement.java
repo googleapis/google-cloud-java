@@ -517,7 +517,7 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
     }
   }
 
-  private boolean isCanceledLocked(long expectedCancelGeneration) {
+  private boolean isBatchCanceled(long expectedCancelGeneration) {
     synchronized (this.cancelLock) {
       return this.isCanceled || this.cancelGeneration != expectedCancelGeneration;
     }
@@ -558,7 +558,7 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
       } catch (SQLException | RuntimeException ex) {
         LOG.warning(ex, "Could not describe INSERT target; using the standard batch path.");
       }
-      if (isCanceledLocked(batchCancelGen)) {
+      if (isBatchCanceled(batchCancelGen)) {
         throw new BigQueryJdbcException("Query was cancelled.");
       }
     }
@@ -633,7 +633,7 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
           }
         }
       }
-      if (isCanceledLocked(batchCancelGen)) {
+      if (isBatchCanceled(batchCancelGen)) {
         throw new BigQueryJdbcException("Query was cancelled.");
       }
     }
@@ -654,7 +654,7 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
     int lastSqlRows = 0;
     String lastChunkSql = null;
     for (SqlChunk chunk : chunks) {
-      if (isCanceledLocked(batchCancelGen)) {
+      if (isBatchCanceled(batchCancelGen)) {
         throw new BigQueryJdbcException(
             chunk.startRow == 0
                 ? "Query was cancelled."
@@ -1036,7 +1036,7 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
       long expectedCancelGeneration) {
     builder
         .setStatus(
-            isCanceledLocked(expectedCancelGeneration)
+            isBatchCanceled(expectedCancelGeneration)
                 ? Status.STATUS_CANCELLED
                 : Status.STATUS_ERROR)
         .setErrorCode(TelemetryManager.extractErrorCode(cause));
