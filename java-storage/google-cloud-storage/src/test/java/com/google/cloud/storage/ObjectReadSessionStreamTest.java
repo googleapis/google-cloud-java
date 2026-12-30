@@ -328,12 +328,7 @@ public final class ObjectReadSessionStreamTest {
     private final SettableApiFuture<Throwable> fail = SettableApiFuture.create();
 
     TestObjectReadSessionStreamRead(long readId, RangeSpec rangeSpec, RetryContext retryContext) {
-      super(
-          rangeSpec,
-          new AtomicLong(rangeSpec.begin()),
-          retryContext,
-          IOAutoCloseable.noOp(),
-          false);
+      super(rangeSpec, retryContext, IOAutoCloseable.noOp());
       this.readId = readId;
     }
 
