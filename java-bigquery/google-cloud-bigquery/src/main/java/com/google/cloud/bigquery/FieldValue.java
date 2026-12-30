@@ -22,6 +22,7 @@ import static java.time.temporal.ChronoUnit.MICROS;
 import com.google.api.client.util.Data;
 import com.google.api.core.BetaApi;
 import com.google.common.base.MoreObjects;
+import com.google.common.collect.Lists;
 import com.google.common.io.BaseEncoding;
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -286,6 +287,9 @@ public class FieldValue implements Serializable {
    * the corresponding field has {@link Field.Mode#REPEATED} mode (i.e. {@link #getAttribute()} is
    * {@link FieldValue.Attribute#REPEATED}).
    *
+   * <p>For repeated records in query results with a schema, use {@link #getRecordValue()} on each
+   * element to access its fields by name.
+   *
    * @throws ClassCastException if the field has not {@link Field.Mode#REPEATED} mode
    * @throws NullPointerException if {@link #isNull()} returns {@code true}
    */
@@ -403,9 +407,15 @@ public class FieldValue implements Serializable {
       return FieldValue.of(Attribute.PRIMITIVE, cellPb, useInt64Timestamps);
     }
     if (cellPb instanceof List) {
+      List<?> elements = (List<?>) cellPb;
+      if (recordSchema != null && LegacySQLTypeName.RECORD.equals(recordSchema.getType())) {
+        // Every element shares the same record schema regardless of the array length.
+        List<FieldValue> records =
+            Lists.transform(elements, element -> fromPb(element, recordSchema, useInt64Timestamps));
+        return FieldValue.of(Attribute.REPEATED, FieldValueList.of(records));
+      }
       return FieldValue.of(
-          Attribute.REPEATED,
-          FieldValueList.fromPb((List<Object>) cellPb, null, useInt64Timestamps));
+          Attribute.REPEATED, FieldValueList.fromPb(elements, null, useInt64Timestamps));
     }
     if (cellPb instanceof Map) {
       Map<String, Object> cellMapPb = (Map<String, Object>) cellPb;

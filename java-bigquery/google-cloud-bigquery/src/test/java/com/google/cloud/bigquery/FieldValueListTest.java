@@ -152,6 +152,42 @@ class FieldValueListTest {
   }
 
   @Test
+  void testRepeatedRecordsRetainNestedSchema() {
+    Field time = Field.of("time", LegacySQLTypeName.TIMESTAMP);
+    Field visits =
+        Field.newBuilder("visits", LegacySQLTypeName.RECORD, time)
+            .setMode(Field.Mode.REPEATED)
+            .build();
+    Field id = Field.of("id", LegacySQLTypeName.INTEGER);
+    Field family =
+        Field.newBuilder("family", LegacySQLTypeName.RECORD, id, visits)
+            .setMode(Field.Mode.REPEATED)
+            .build();
+    TableCell firstVisit = new TableCell().setV(ImmutableMap.of("f", ImmutableList.of(integerPb)));
+    TableCell lastVisit = new TableCell().setV(ImmutableMap.of("f", ImmutableList.of(timestampPb)));
+    TableCell visitsPb = new TableCell().setV(ImmutableList.of(firstVisit, lastVisit));
+    TableCell member =
+        new TableCell().setV(ImmutableMap.of("f", ImmutableList.of(integerPb, visitsPb)));
+    TableCell familyPb = new TableCell().setV(ImmutableList.of(member));
+
+    FieldValueList row =
+        FieldValueList.fromPb(ImmutableList.of(familyPb), FieldList.of(family), true);
+    FieldValueList record = row.get("family").getRepeatedValue().get(0).getRecordValue();
+    assertEquals(1L, record.get("id").getLongValue());
+    FieldValueList secondVisit = record.get("visits").getRepeatedValue().get(1).getRecordValue();
+    assertEquals(42L, secondVisit.get("time").getTimestampValue());
+  }
+
+  @Test
+  void testRepeatedRecordsWithoutSchema() {
+    TableCell records = new TableCell().setV(ImmutableList.of(ImmutableMap.of("v", recordPb)));
+    FieldValueList row = FieldValueList.fromPb(ImmutableList.of(records), null);
+    FieldValueList record = row.get(0).getRepeatedValue().get(0).getRecordValue();
+    assertEquals(floatFv, record.get(0));
+    assertThrows(UnsupportedOperationException.class, () -> record.get("first"));
+  }
+
+  @Test
   void testGetByIndex() {
     assertEquals(11, fieldValues.size());
     assertEquals(booleanFv, fieldValues.get(0));
