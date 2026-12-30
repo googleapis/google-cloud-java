@@ -197,6 +197,7 @@ public final class StorageClientMetricsTest {
 
     assertThat(metricsMap).containsKey("request_active");
     assertThat(metricsMap.get("request_active").getUnit()).isEqualTo("{request}");
+    assertThat(metricsMap.get("request_active").getLongSumData().isMonotonic()).isFalse();
 
     assertThat(metricsMap).containsKey("server_unreached");
     assertThat(metricsMap.get("server_unreached").getUnit()).isEqualTo("{attempt}");

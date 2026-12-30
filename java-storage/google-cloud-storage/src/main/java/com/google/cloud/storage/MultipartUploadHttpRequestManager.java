@@ -21,6 +21,7 @@ import com.google.api.client.http.GenericUrl;
 import com.google.api.client.http.HttpHeaders;
 import com.google.api.client.http.HttpRequest;
 import com.google.api.client.http.HttpRequestFactory;
+import com.google.api.client.http.HttpResponse;
 import com.google.api.client.http.UriTemplate;
 import com.google.api.client.util.ObjectParser;
 import com.google.api.gax.core.GaxProperties;
@@ -231,7 +232,12 @@ final class MultipartUploadHttpRequestManager {
       addChecksumHeader(rewindableContent.getCrc32c(), httpRequest.getHeaders());
     }
     httpRequest.setThrowExceptionOnExecuteError(true);
-    return ChecksumResponseParser.parseUploadResponse(httpRequest.execute());
+    HttpResponse response = httpRequest.execute();
+    try {
+      return ChecksumResponseParser.parseUploadResponse(response);
+    } finally {
+      response.ignore();
+    }
   }
 
   @SuppressWarnings("DataFlowIssue")
