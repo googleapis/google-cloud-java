@@ -466,9 +466,8 @@ final class StorageErrorTypeMapper {
    * Returns {@code true} if {@code t} represents a TCP connect timeout rather than a read/idle
    * timeout: either a {@code ConnectTimeoutException} subtype (e.g., Apache HttpClient 4.x
    * extending {@link InterruptedIOException} or 5.x extending {@link SocketTimeoutException}) or a
-   * {@link SocketTimeoutException} carrying a known connect-phase message (JDK {@code
-   * PlainSocketImpl}/{@code NioSocketImpl} {@code "connect timed out"}, Jetty {@code "connect
-   * timeout"}, or OkHttp/Android {@code "failed to connect"}).
+   * {@link SocketTimeoutException} with a known connect-phase message (JDK {@code "connect timed
+   * out"}, Jetty {@code "connect timeout"}, or OkHttp/Android {@code "failed to connect"}).
    */
   private static boolean isConnectTimeout(Throwable t) {
     for (Class<?> cls = t.getClass();

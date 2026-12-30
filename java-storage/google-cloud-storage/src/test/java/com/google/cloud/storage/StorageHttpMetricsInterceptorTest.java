@@ -1390,58 +1390,50 @@ public final class StorageHttpMetricsInterceptorTest {
       boolean expectUnreached)
       throws Exception {
     InMemoryMetricReader caseReader = InMemoryMetricReader.create();
-    SdkMeterProvider caseProvider =
-        SdkMeterProvider.builder().registerMetricReader(caseReader).build();
-    HttpTransport transport =
-        createTransport(
-            (method, url) -> {
-              MockLowLevelHttpResponse resp =
-                  new MockLowLevelHttpResponse() {
-                    @Override
-                    public InputStream getContent() throws IOException {
-                      throw new IOException("broken body");
-                    }
-                  }.setStatusCode(200);
-              if (headerName != null) {
-                resp.addHeader(headerName, headerValue);
-              }
-              return resp;
-            });
+    try (SdkMeterProvider caseProvider =
+        SdkMeterProvider.builder().registerMetricReader(caseReader).build()) {
+      HttpTransport transport =
+          createTransport(
+              (method, url) -> {
+                MockLowLevelHttpResponse resp =
+                    new MockLowLevelHttpResponse() {
+                      @Override
+                      public InputStream getContent() throws IOException {
+                        throw new IOException("broken body");
+                      }
+                    }.setStatusCode(200);
+                if (headerName != null) {
+                  resp.addHeader(headerName, headerValue);
+                }
+                return resp;
+              });
 
-    try (Storage storage =
-        StorageOptions.http()
-            .setProjectId("test-project")
-            .setCredentials(NoCredentials.getInstance())
-            .setEnableOtelMetrics(true)
-            .setEnableOtelDebugMetrics(true)
-            .setMeterProvider(caseProvider)
-            .setTransportOptions(
-                HttpTransportOptions.newBuilder().setHttpTransportFactory(() -> transport).build())
-            .setRetrySettings(ServiceOptions.getNoRetrySettings())
-            .build()
-            .getService()) {
-      assertThrows(StorageException.class, () -> storage.readAllBytes(BlobId.of("my-b", "my-obj")));
-    }
+      try (Storage storage =
+          debugOptions().toBuilder()
+              .setMeterProvider(caseProvider)
+              .setTransportOptions(
+                  HttpTransportOptions.newBuilder()
+                      .setHttpTransportFactory(() -> transport)
+                      .build())
+              .setRetrySettings(ServiceOptions.getNoRetrySettings())
+              .build()
+              .getService()) {
+        assertThrows(
+            StorageException.class, () -> storage.readAllBytes(BlobId.of("my-b", "my-obj")));
+      }
 
-    assertErrorRecorded(label, caseReader, StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
-    MetricData activeMetric =
-        findMetric(caseReader, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_ACTIVE);
-    assertWithMessage(label).that(activeMetric).isNotNull();
-    assertWithMessage(label)
-        .that(
-            activeMetric.getLongSumData().getPoints().stream()
-                .mapToLong(LongPointData::getValue)
-                .sum())
-        .isEqualTo(0L);
-    if (expectUnreached) {
-      assertServerUnreachedRecorded(
-          label, caseReader, "ReadObject", StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
-    } else {
-      assertWithMessage(label)
-          .that(
-              findMetric(
-                  caseReader, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED))
-          .isNull();
+      assertErrorRecorded(label, caseReader, StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
+      assertSingleRequestActive(caseReader, 0L, "ReadObject");
+      if (expectUnreached) {
+        assertServerUnreachedRecorded(
+            label, caseReader, "ReadObject", StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
+      } else {
+        assertWithMessage(label)
+            .that(
+                findMetric(
+                    caseReader, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED))
+            .isNull();
+      }
     }
   }
 
@@ -2899,7 +2891,12 @@ public final class StorageHttpMetricsInterceptorTest {
   }
 
   private List<LongPointData> longSumPoints(String metricName) {
-    return reader.collectAllMetrics().stream()
+    return longSumPoints(reader, metricName);
+  }
+
+  private static List<LongPointData> longSumPoints(
+      InMemoryMetricReader targetReader, String metricName) {
+    return targetReader.collectAllMetrics().stream()
         .filter(m -> m.getName().equals(metricName))
         .findFirst()
         .map(m -> ImmutableList.copyOf(m.getLongSumData().getPoints()))
@@ -2907,7 +2904,13 @@ public final class StorageHttpMetricsInterceptorTest {
   }
 
   private void assertSingleRequestActive(long expectedValue, String expectedOperation) {
-    List<LongPointData> points = requestActivePoints();
+    assertSingleRequestActive(reader, expectedValue, expectedOperation);
+  }
+
+  private static void assertSingleRequestActive(
+      InMemoryMetricReader targetReader, long expectedValue, String expectedOperation) {
+    List<LongPointData> points =
+        longSumPoints(targetReader, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_ACTIVE);
     assertThat(points).hasSize(1);
     assertThat(points.get(0).getValue()).isEqualTo(expectedValue);
     assertThat(points.get(0).getAttributes())
