@@ -109,8 +109,14 @@ public class RetryLoadJobWithTimeout {
       // 3. Distinguish a non-query waitFor() timeout (PollException) from a job execution or RPC
       // failure. The timed-out load job continues running in BigQuery unless you cancel it.
       if (loadJob != null && e.getCause() instanceof PollException) {
-        loadJob.cancel();
-        System.out.println("Load job did not finish within the wait timeout and was cancelled.");
+        try {
+          loadJob.cancel();
+          System.out.println("Load job did not finish within the wait timeout and was cancelled.");
+        } catch (BigQueryException cancelException) {
+          System.out.printf(
+              "Load job did not finish within the wait timeout and cancel failed: %s%n",
+              cancelException.getMessage());
+        }
         return;
       }
       // For transient execution errors, back off and resubmit the load with a brand-new JobId.

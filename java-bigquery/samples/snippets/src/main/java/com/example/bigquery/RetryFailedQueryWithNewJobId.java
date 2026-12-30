@@ -117,8 +117,14 @@ public class RetryFailedQueryWithNewJobId {
           return;
         }
         if (!JobStatus.State.DONE.equals(completedJob.getStatus().getState())) {
-          completedJob.cancel();
-          System.out.println("Job did not finish within the deadline and was cancelled.");
+          try {
+            completedJob.cancel();
+            System.out.println("Job did not finish within the deadline and was cancelled.");
+          } catch (BigQueryException cancelException) {
+            System.out.printf(
+                "Job did not finish within the deadline and cancel failed: %s%n",
+                cancelException.getMessage());
+          }
           return;
         }
 
