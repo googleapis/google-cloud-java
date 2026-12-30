@@ -95,6 +95,7 @@ import java.math.BigInteger;
 import java.net.ConnectException;
 import java.net.UnknownHostException;
 import java.nio.channels.Channels;
+import java.time.Duration;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -4543,5 +4544,267 @@ public class BigQueryImplTest {
 
     verify(mockReadClientUs, times(1)).close();
     verify(mockReadClientEu, times(1)).close();
+  }
+
+  private BigQuery fastRetryBigQuery() {
+    return options.toBuilder()
+        .setRetrySettings(
+            ServiceOptions.getDefaultRetrySettings().toBuilder()
+                .setInitialRetryDelayDuration(Duration.ofMillis(1))
+                .setMaxRetryDelayDuration(Duration.ofMillis(1))
+                .build())
+        .build()
+        .getService();
+  }
+
+  private static com.google.api.services.bigquery.model.QueryResponse completedQueryResponse() {
+    return new com.google.api.services.bigquery.model.QueryResponse()
+        .setCacheHit(false)
+        .setJobComplete(true)
+        .setKind("bigquery#queryResponse")
+        .setPageToken(null)
+        .setRows(ImmutableList.of(TABLE_ROW))
+        .setSchema(TABLE_SCHEMA.toPb())
+        .setTotalBytesProcessed(42L)
+        .setTotalRows(BigInteger.valueOf(1L));
+  }
+
+  private static com.google.api.services.bigquery.model.QueryResponse completedArrowQueryResponse(
+      String queryId) throws IOException {
+    org.apache.arrow.vector.types.pojo.Schema arrowSchema =
+        new org.apache.arrow.vector.types.pojo.Schema(
+            ImmutableList.of(
+                org.apache.arrow.vector.types.pojo.Field.nullable(
+                    "id", new ArrowType.Int(64, true))));
+    byte[] schemaBytes;
+    try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+      MessageSerializer.serialize(new WriteChannel(Channels.newChannel(out)), arrowSchema);
+      schemaBytes = out.toByteArray();
+    }
+    return new com.google.api.services.bigquery.model.QueryResponse()
+        .setQueryId(queryId)
+        .setJobComplete(true)
+        .setTotalRows(BigInteger.ONE)
+        .setArrowSchema(
+            new com.google.api.services.bigquery.model.ArrowSchema()
+                .setSerializedSchema(BaseEncoding.base64().encode(schemaBytes)));
+  }
+
+  @Test
+  void testFastQueryWithBigQueryRetryConfigRetriesCustomMessage()
+      throws IOException, InterruptedException {
+    JobOption retryConfigOption =
+        JobOption.bigQueryRetryConfig(
+            BigQueryRetryConfig.newBuilder().retryOnMessage("custom transient error").build());
+    when(bigqueryRpcMock.queryRpcSkipExceptionTranslation(eq(PROJECT), any(QueryRequest.class)))
+        .thenThrow(new BigQueryException(400, "custom transient error"))
+        .thenThrow(new BigQueryException(400, "custom transient error"))
+        .thenReturn(completedQueryResponse());
+
+    bigquery = fastRetryBigQuery();
+    TableResult result = bigquery.query(QUERY_JOB_CONFIGURATION_FOR_QUERY, retryConfigOption);
+
+    assertThat(result.getTotalRows()).isEqualTo(1L);
+    verify(bigqueryRpcMock, times(3))
+        .queryRpcSkipExceptionTranslation(eq(PROJECT), any(QueryRequest.class));
+    verify(bigqueryRpcMock, never())
+        .createSkipExceptionTranslation(
+            any(com.google.api.services.bigquery.model.Job.class), any());
+  }
+
+  @Test
+  void testFastQueryWithEmptyBigQueryRetryConfigDoesNotRetryRateLimit() throws IOException {
+    JobOption emptyRetryConfig =
+        JobOption.bigQueryRetryConfig(BigQueryRetryConfig.newBuilder().build());
+    when(bigqueryRpcMock.queryRpcSkipExceptionTranslation(eq(PROJECT), any(QueryRequest.class)))
+        .thenThrow(new BigQueryException(400, RATE_LIMIT_ERROR_MSG));
+
+    bigquery = fastRetryBigQuery();
+    assertThrows(
+        BigQueryException.class,
+        () -> bigquery.query(QUERY_JOB_CONFIGURATION_FOR_QUERY, emptyRetryConfig));
+
+    verify(bigqueryRpcMock, times(1))
+        .queryRpcSkipExceptionTranslation(eq(PROJECT), any(QueryRequest.class));
+  }
+
+  @Test
+  void testFastQueryWithRetryOptionsShouldRetry() throws IOException, InterruptedException {
+    JobOption retryOptions = JobOption.retryOptions(RetryOption.maxAttempts(4));
+    when(bigqueryRpcMock.queryRpcSkipExceptionTranslation(eq(PROJECT), any(QueryRequest.class)))
+        .thenThrow(new BigQueryException(500, "InternalError"))
+        .thenThrow(new BigQueryException(502, "Bad Gateway"))
+        .thenThrow(new BigQueryException(503, "Service Unavailable"))
+        .thenReturn(completedQueryResponse());
+
+    bigquery = fastRetryBigQuery();
+    TableResult result = bigquery.query(QUERY_JOB_CONFIGURATION_FOR_QUERY, retryOptions);
+
+    assertThat(result.getTotalRows()).isEqualTo(1L);
+    verify(bigqueryRpcMock, times(4))
+        .queryRpcSkipExceptionTranslation(eq(PROJECT), any(QueryRequest.class));
+  }
+
+  @Test
+  void testFastQueryWithRetryOptionsMaxAttemptsOneDoesNotRetry() throws IOException {
+    JobOption retryOptions = JobOption.retryOptions(RetryOption.maxAttempts(1));
+    when(bigqueryRpcMock.queryRpcSkipExceptionTranslation(eq(PROJECT), any(QueryRequest.class)))
+        .thenThrow(new BigQueryException(500, "InternalError"))
+        .thenReturn(completedQueryResponse());
+
+    bigquery = fastRetryBigQuery();
+    assertThrows(
+        BigQueryException.class,
+        () -> bigquery.query(QUERY_JOB_CONFIGURATION_FOR_QUERY, retryOptions));
+
+    verify(bigqueryRpcMock, times(1))
+        .queryRpcSkipExceptionTranslation(eq(PROJECT), any(QueryRequest.class));
+  }
+
+  @Test
+  void testFastQueryArrowFormatHonorsRetryOptionsAndBigQueryRetryConfig()
+      throws IOException, InterruptedException {
+    QueryJobConfiguration config =
+        QueryJobConfiguration.newBuilder("SELECT 1 as id")
+            .setQueryResultsFormat(QueryResultsFormat.ARROW)
+            .build();
+    JobOption retryConfigOption =
+        JobOption.bigQueryRetryConfig(
+            BigQueryRetryConfig.newBuilder().retryOnMessage("custom arrow retry").build());
+    JobOption retryOptions = JobOption.retryOptions(RetryOption.maxAttempts(3));
+
+    when(bigqueryRpcMock.queryRpcSkipExceptionTranslation(eq(PROJECT), any(QueryRequest.class)))
+        .thenThrow(new BigQueryException(400, "custom arrow retry"))
+        .thenThrow(new BigQueryException(400, "custom arrow retry"))
+        .thenReturn(completedArrowQueryResponse("q-arrow-retry"));
+
+    bigquery = fastRetryBigQuery();
+    TableResult result = bigquery.query(config, retryConfigOption, retryOptions);
+
+    assertEquals("q-arrow-retry", result.getQueryId());
+    verify(bigqueryRpcMock, times(3))
+        .queryRpcSkipExceptionTranslation(eq(PROJECT), any(QueryRequest.class));
+    verify(bigqueryRpcMock, never())
+        .createSkipExceptionTranslation(
+            any(com.google.api.services.bigquery.model.Job.class), any());
+  }
+
+  @Test
+  void testFastQueryArrowFormatWithEmptyBigQueryRetryConfigDoesNotRetryRateLimit()
+      throws IOException {
+    QueryJobConfiguration config =
+        QueryJobConfiguration.newBuilder("SELECT 1 as id")
+            .setQueryResultsFormat(QueryResultsFormat.ARROW)
+            .build();
+    JobOption emptyRetryConfig =
+        JobOption.bigQueryRetryConfig(BigQueryRetryConfig.newBuilder().build());
+
+    when(bigqueryRpcMock.queryRpcSkipExceptionTranslation(eq(PROJECT), any(QueryRequest.class)))
+        .thenThrow(new BigQueryException(400, RATE_LIMIT_ERROR_MSG));
+
+    bigquery = fastRetryBigQuery();
+    assertThrows(BigQueryException.class, () -> bigquery.query(config, emptyRetryConfig));
+
+    verify(bigqueryRpcMock, times(1))
+        .queryRpcSkipExceptionTranslation(eq(PROJECT), any(QueryRequest.class));
+  }
+
+  @Test
+  void testQueryArrowWithRetryJobOptionsStaysOnFastPathAndHonorsRetries()
+      throws IOException, InterruptedException {
+    QueryJobConfiguration config =
+        QueryJobConfiguration.newBuilder("SELECT 1 as id")
+            .setQueryResultsFormat(QueryResultsFormat.ARROW)
+            .build();
+    JobOption retryConfigOption =
+        JobOption.bigQueryRetryConfig(
+            BigQueryRetryConfig.newBuilder().retryOnMessage("custom queryArrow retry").build());
+    JobOption retryOptions = JobOption.retryOptions(RetryOption.maxAttempts(3));
+
+    when(bigqueryRpcMock.queryRpcSkipExceptionTranslation(eq(PROJECT), any(QueryRequest.class)))
+        .thenThrow(new BigQueryException(400, "custom queryArrow retry"))
+        .thenThrow(new BigQueryException(400, "custom queryArrow retry"))
+        .thenReturn(completedArrowQueryResponse("q-arrow-direct-retry"));
+
+    bigquery = fastRetryBigQuery();
+    try (ArrowQueryResult result = bigquery.queryArrow(config, retryConfigOption, retryOptions)) {
+      assertNotNull(result);
+      assertEquals("q-arrow-direct-retry", result.getQueryId());
+    }
+
+    verify(bigqueryRpcMock, times(3))
+        .queryRpcSkipExceptionTranslation(eq(PROJECT), any(QueryRequest.class));
+    verify(bigqueryRpcMock, never())
+        .createSkipExceptionTranslation(
+            any(com.google.api.services.bigquery.model.Job.class), any());
+  }
+
+  @Test
+  void testQueryArrowWithEmptyBigQueryRetryConfigDoesNotRetryRateLimit() throws IOException {
+    QueryJobConfiguration config =
+        QueryJobConfiguration.newBuilder("SELECT 1 as id")
+            .setQueryResultsFormat(QueryResultsFormat.ARROW)
+            .build();
+    JobOption emptyRetryConfig =
+        JobOption.bigQueryRetryConfig(BigQueryRetryConfig.newBuilder().build());
+
+    when(bigqueryRpcMock.queryRpcSkipExceptionTranslation(eq(PROJECT), any(QueryRequest.class)))
+        .thenThrow(new BigQueryException(400, RATE_LIMIT_ERROR_MSG));
+
+    bigquery = fastRetryBigQuery();
+    assertThrows(BigQueryException.class, () -> bigquery.queryArrow(config, emptyRetryConfig));
+
+    verify(bigqueryRpcMock, times(1))
+        .queryRpcSkipExceptionTranslation(eq(PROJECT), any(QueryRequest.class));
+    verify(bigqueryRpcMock, never())
+        .createSkipExceptionTranslation(
+            any(com.google.api.services.bigquery.model.Job.class), any());
+  }
+
+  @Test
+  void testQueryArrowWithNonRetryJobOptionFallsBackToCreate() throws IOException {
+    QueryJobConfiguration config =
+        QueryJobConfiguration.newBuilder("SELECT 1 as id")
+            .setQueryResultsFormat(QueryResultsFormat.ARROW)
+            .build();
+    JobOption fieldsOption = JobOption.fields(USER_EMAIL);
+    when(bigqueryRpcMock.createSkipExceptionTranslation(
+            any(com.google.api.services.bigquery.model.Job.class), any()))
+        .thenThrow(new BigQueryException(400, "fallback invoked"));
+    when(bigqueryRpcMock.getJobSkipExceptionTranslation(
+            nullable(String.class), nullable(String.class), nullable(String.class), any()))
+        .thenThrow(new BigQueryException(404, "Not found"));
+
+    bigquery = options.getService();
+    assertThrows(BigQueryException.class, () -> bigquery.queryArrow(config, fieldsOption));
+
+    verify(bigqueryRpcMock, never())
+        .queryRpcSkipExceptionTranslation(eq(PROJECT), any(QueryRequest.class));
+    verify(bigqueryRpcMock, times(1))
+        .createSkipExceptionTranslation(
+            any(com.google.api.services.bigquery.model.Job.class), any());
+  }
+
+  @Test
+  void testQueryArrowWithNullOptionsArrayStaysOnFastPath()
+      throws IOException, InterruptedException {
+    QueryJobConfiguration config =
+        QueryJobConfiguration.newBuilder("SELECT 1 as id")
+            .setQueryResultsFormat(QueryResultsFormat.ARROW)
+            .build();
+    when(bigqueryRpcMock.queryRpcSkipExceptionTranslation(eq(PROJECT), any(QueryRequest.class)))
+        .thenReturn(completedArrowQueryResponse("q-arrow-null-opts"));
+
+    bigquery = options.getService();
+    try (ArrowQueryResult result = bigquery.queryArrow(config, null, (JobOption[]) null)) {
+      assertNotNull(result);
+      assertEquals("q-arrow-null-opts", result.getQueryId());
+    }
+
+    verify(bigqueryRpcMock, times(1))
+        .queryRpcSkipExceptionTranslation(eq(PROJECT), any(QueryRequest.class));
+    verify(bigqueryRpcMock, never())
+        .createSkipExceptionTranslation(
+            any(com.google.api.services.bigquery.model.Job.class), any());
   }
 }
