@@ -21,7 +21,8 @@ import static com.google.cloud.bigtable.data.v2.internal.csm.attributes.Util.ext
 import com.google.api.core.ObsoleteApi;
 import com.google.api.gax.retrying.ServerStreamingAttemptException;
 import com.google.bigtable.v2.PeerInfo;
-import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry;
+import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry.BuiltinRecorderRegistry;
+import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry.PublicRecorderRegistry;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClientInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.MethodInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.Util;
@@ -49,7 +50,8 @@ import javax.annotation.Nullable;
 class BuiltinMetricsTracer extends BigtableTracer {
   private static final MethodInfo READ_ROWS =
       MethodInfo.builder().setName("Bigtable.ReadRows").setStreaming(true).build();
-  private final MetricRegistry.RecorderRegistry recorder;
+  private final PublicRecorderRegistry recorder;
+  @Nullable private final BuiltinRecorderRegistry builtinRecorder;
   private final ClientInfo clientInfo;
   private final MethodInfo methodInfo;
 
@@ -89,9 +91,11 @@ class BuiltinMetricsTracer extends BigtableTracer {
   private volatile MetadataExtractorInterceptor.SidebandData sidebandData = new SidebandData();
 
   BuiltinMetricsTracer(
-      MetricRegistry.RecorderRegistry recorder, ClientInfo clientInfo, MethodInfo methodInfo) {
+      PublicRecorderRegistry recorder, ClientInfo clientInfo, MethodInfo methodInfo) {
 
     this.recorder = recorder;
+    this.builtinRecorder =
+        recorder instanceof BuiltinRecorderRegistry ? (BuiltinRecorderRegistry) recorder : null;
     this.clientInfo = clientInfo;
     this.methodInfo = methodInfo;
   }
@@ -366,25 +370,27 @@ class BuiltinMetricsTracer extends BigtableTracer {
         code,
         attemptTimer.elapsed());
 
-    recorder.attemptLatency2.record(
-        clientInfo,
-        tableId,
-        sidebandData.getPeerInfo(),
-        sidebandData.getClusterInfo(),
-        methodInfo,
-        code,
-        attemptTimer.elapsed());
-
-    // When operationDeadline is set, it's possible that the deadline is passed by the time we send
-    // a new attempt. In this case we'll record 0.
-    if (operationDeadline != null) {
-      recorder.remainingDeadline.record(
+    if (builtinRecorder != null) {
+      builtinRecorder.attemptLatency2.record(
           clientInfo,
           tableId,
-          methodInfo,
+          sidebandData.getPeerInfo(),
           sidebandData.getClusterInfo(),
+          methodInfo,
           code,
-          Comparators.max(remainingDeadlineAtAttemptStart, Duration.ZERO));
+          attemptTimer.elapsed());
+
+      // When operationDeadline is set, it's possible that the deadline is passed by the time we
+      // send a new attempt. In this case we'll record 0.
+      if (operationDeadline != null) {
+        builtinRecorder.remainingDeadline.record(
+            clientInfo,
+            tableId,
+            methodInfo,
+            sidebandData.getClusterInfo(),
+            code,
+            Comparators.max(remainingDeadlineAtAttemptStart, Duration.ZERO));
+      }
     }
 
     if (sidebandData.getGfeTiming() != null) {
@@ -421,13 +427,17 @@ class BuiltinMetricsTracer extends BigtableTracer {
 
   @Override
   public void setBatchWriteFlowControlTargetQps(double targetQps) {
-    recorder.batchWriteFlowControlTargetQps.record(clientInfo, methodInfo, targetQps);
+    if (builtinRecorder != null) {
+      builtinRecorder.batchWriteFlowControlTargetQps.record(clientInfo, methodInfo, targetQps);
+    }
   }
 
   @Override
   public void addBatchWriteFlowControlFactor(
       double factor, @Nullable Throwable throwable, boolean applied) {
-    recorder.batchWriteFlowControlFactor.record(
-        clientInfo, extractStatus(throwable), applied, methodInfo, factor);
+    if (builtinRecorder != null) {
+      builtinRecorder.batchWriteFlowControlFactor.record(
+          clientInfo, extractStatus(throwable), applied, methodInfo, factor);
+    }
   }
 }

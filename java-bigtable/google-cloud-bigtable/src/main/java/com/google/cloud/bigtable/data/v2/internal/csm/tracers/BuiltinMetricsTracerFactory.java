@@ -20,7 +20,7 @@ import com.google.api.gax.tracing.ApiTracer;
 import com.google.api.gax.tracing.ApiTracerFactory;
 import com.google.api.gax.tracing.BaseApiTracerFactory;
 import com.google.api.gax.tracing.SpanName;
-import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry;
+import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry.PublicRecorderRegistry;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClientInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.MethodInfo;
 
@@ -31,15 +31,15 @@ import com.google.cloud.bigtable.data.v2.internal.csm.attributes.MethodInfo;
 @InternalApi("For internal use only")
 public class BuiltinMetricsTracerFactory extends BaseApiTracerFactory {
 
-  private final MetricRegistry.RecorderRegistry recorder;
+  private final PublicRecorderRegistry recorder;
   private final ClientInfo clientInfo;
 
   public static BuiltinMetricsTracerFactory create(
-      MetricRegistry.RecorderRegistry recorder, ClientInfo clientInfo) {
+      PublicRecorderRegistry recorder, ClientInfo clientInfo) {
     return new BuiltinMetricsTracerFactory(recorder, clientInfo);
   }
 
-  BuiltinMetricsTracerFactory(MetricRegistry.RecorderRegistry recorder, ClientInfo clientInfo) {
+  BuiltinMetricsTracerFactory(PublicRecorderRegistry recorder, ClientInfo clientInfo) {
     this.recorder = recorder;
     this.clientInfo = clientInfo;
   }
