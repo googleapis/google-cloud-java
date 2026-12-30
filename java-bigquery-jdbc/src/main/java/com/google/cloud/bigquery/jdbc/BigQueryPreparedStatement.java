@@ -469,7 +469,7 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
   public void addBatch() throws SQLException {
     synchronized (this.cancelLock) {
       checkClosed();
-      this.batchParameters.add(deepCopyParameterList(this.parameterHandler.parametersList));
+      this.batchParameters.add(BigQueryJdbcParameter.copyAll(this.parameterHandler.parametersList));
     }
   }
 
@@ -490,15 +490,6 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
         this.batchParameters.clear();
       }
     }
-  }
-
-  private ArrayList<BigQueryJdbcParameter> deepCopyParameterList(
-      ArrayList<BigQueryJdbcParameter> parametersList) {
-    ArrayList<BigQueryJdbcParameter> copiedParameterList = new ArrayList<>(parametersList.size());
-    for (BigQueryJdbcParameter parameter : parametersList) {
-      copiedParameterList.add(parameter == null ? null : new BigQueryJdbcParameter(parameter));
-    }
-    return copiedParameterList;
   }
 
   @Override
@@ -681,7 +672,6 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
             getStandardBatchJobConfiguration(lastChunkSql, chunk.parameters, conn);
         runQueryPreservingCancel(lastChunkSql, config, conn);
         int consumed = 0;
-        boolean surplusCounts = false;
         while (true) {
           if (consumeIfCanceled()) {
             cancelled = true;
@@ -700,13 +690,11 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
           }
           if (consumed < chunk.rowCount) {
             result[chunk.startRow + consumed] = checkUpdateCount(updateCount);
-          } else {
-            surplusCounts = true;
           }
           consumed++;
           getMoreResults();
         }
-        if (!cancelled && !returnedResultSet && surplusCounts) {
+        if (!cancelled && !returnedResultSet && consumed != chunk.rowCount) {
           Arrays.fill(
               result, chunk.startRow, chunk.startRow + chunk.rowCount, Statement.SUCCESS_NO_INFO);
           LOG.warning(
@@ -1139,7 +1127,7 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
 
   private static long flushProtoRows(
       BigQueryJdbcBulkInsertWriter bulkInsertWriter, ProtoRows.Builder rowsBuilder, long offset)
-      throws BigQueryJdbcException {
+      throws InterruptedException, BigQueryJdbcException {
     ProtoRows rows = rowsBuilder.build();
     bulkInsertWriter.append(rows, offset);
     LOG.finer("Append called ");

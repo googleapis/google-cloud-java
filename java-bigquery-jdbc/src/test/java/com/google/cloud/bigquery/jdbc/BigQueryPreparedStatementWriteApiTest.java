@@ -20,7 +20,9 @@ import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -30,6 +32,7 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.clearInvocations;
 import static org.mockito.Mockito.doAnswer;
+import static org.mockito.Mockito.doCallRealMethod;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
@@ -59,6 +62,7 @@ import com.google.cloud.bigquery.JobInfo;
 import com.google.cloud.bigquery.JobStatistics.QueryStatistics;
 import com.google.cloud.bigquery.JobStatistics.QueryStatistics.StatementType;
 import com.google.cloud.bigquery.JobStatistics.ScriptStatistics;
+import com.google.cloud.bigquery.QueryJobConfiguration;
 import com.google.cloud.bigquery.QueryParameterValue;
 import com.google.cloud.bigquery.Schema;
 import com.google.cloud.bigquery.StandardSQLTypeName;
@@ -106,6 +110,7 @@ import io.grpc.netty.shaded.io.grpc.netty.NettyChannelBuilder;
 import io.grpc.netty.shaded.io.grpc.netty.NettyServerBuilder;
 import io.grpc.stub.ServerCalls;
 import io.grpc.stub.StreamObserver;
+import io.opentelemetry.api.OpenTelemetry;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -134,6 +139,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Function;
 import java.util.logging.Handler;
@@ -1027,19 +1033,23 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
     java.util.Date utilDate = new java.util.Date(12_345L);
     JsonObject json = new JsonObject();
     json.addProperty("k", "orig");
+    AtomicInteger atomicNum = new AtomicInteger(1);
+    json.addProperty("n", atomicNum);
+    BigDecimal sharedDecimal = new BigDecimal("12.34");
 
-    BigQueryJdbcParameter[] origs = {
-      singleRow(bytes, StandardSQLTypeName.BYTES).get(0),
-      singleRow(ts, StandardSQLTypeName.TIMESTAMP).get(0),
-      singleRow(sqlDate, StandardSQLTypeName.DATE).get(0),
-      singleRow(sqlTime, StandardSQLTypeName.TIME).get(0),
-      singleRow(utilDate, StandardSQLTypeName.DATE).get(0),
-      singleRow(json, StandardSQLTypeName.JSON).get(0)
-    };
-    BigQueryJdbcParameter[] copies = new BigQueryJdbcParameter[origs.length];
-    for (int i = 0; i < origs.length; i++) {
-      copies[i] = new BigQueryJdbcParameter(origs[i]);
-    }
+    List<BigQueryJdbcParameter> origs =
+        Arrays.asList(
+            singleRow(bytes, StandardSQLTypeName.BYTES).get(0),
+            singleRow(ts, StandardSQLTypeName.TIMESTAMP).get(0),
+            singleRow(sqlDate, StandardSQLTypeName.DATE).get(0),
+            singleRow(sqlTime, StandardSQLTypeName.TIME).get(0),
+            singleRow(utilDate, StandardSQLTypeName.DATE).get(0),
+            singleRow(json, StandardSQLTypeName.JSON).get(0),
+            singleRow(json, StandardSQLTypeName.STRING).get(0),
+            singleRow(bytes, StandardSQLTypeName.BYTES).get(0),
+            singleRow(sharedDecimal, StandardSQLTypeName.STRING).get(0),
+            singleRow(sharedDecimal, StandardSQLTypeName.NUMERIC).get(0));
+    List<BigQueryJdbcParameter> copies = BigQueryJdbcParameter.copyAll(origs);
 
     bytes[0] = 99;
     ts.setTime(9_999L);
@@ -1047,16 +1057,23 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
     sqlTime.setTime(0L);
     utilDate.setTime(0L);
     json.addProperty("k", "mutated");
+    atomicNum.set(2);
 
-    assertEquals((byte) 1, ((byte[]) copies[0].getValue())[0]);
-    Timestamp tsCopy = (Timestamp) copies[1].getValue();
+    assertEquals((byte) 1, ((byte[]) copies.get(0).getValue())[0]);
+    assertNotSame(bytes, copies.get(0).getValue());
+    assertSame(copies.get(0).getValue(), copies.get(7).getValue());
+    Timestamp tsCopy = (Timestamp) copies.get(1).getValue();
     assertEquals(123_456_789, tsCopy.getNanos());
     assertEquals(-877L, tsCopy.getTime());
-    assertEquals(86_400_000L, ((Date) copies[2].getValue()).getTime());
-    assertEquals(3_600_000L, ((Time) copies[3].getValue()).getTime());
-    assertEquals(java.util.Date.class, copies[4].getValue().getClass());
-    assertEquals(12_345L, ((java.util.Date) copies[4].getValue()).getTime());
-    assertEquals("orig", ((JsonObject) copies[5].getValue()).get("k").getAsString());
+    assertEquals(86_400_000L, ((Date) copies.get(2).getValue()).getTime());
+    assertEquals(3_600_000L, ((Time) copies.get(3).getValue()).getTime());
+    assertEquals(java.util.Date.class, copies.get(4).getValue().getClass());
+    assertEquals(12_345L, ((java.util.Date) copies.get(4).getValue()).getTime());
+    assertEquals("{\"k\":\"orig\",\"n\":1}", copies.get(5).getValue());
+    assertFalse(copies.get(6).getValue() instanceof String);
+    assertEquals("{\"k\":\"orig\",\"n\":1}", copies.get(6).getValue().toString());
+    assertFalse(copies.get(8).getValue() instanceof String);
+    assertSame(sharedDecimal, copies.get(9).getValue());
   }
 
   @Test
@@ -1142,6 +1159,13 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
       stmt.addBatch();
       assertArrayEquals(new int[] {Statement.SUCCESS_NO_INFO}, stmt.executeBatch());
 
+      // Short counts (0 < consumed < rowCount) also yield SUCCESS_NO_INFO for the whole chunk.
+      doReturn(1L, -1L).when(stmt).getLargeUpdateCount();
+      stmt.addBatch();
+      stmt.addBatch();
+      assertArrayEquals(
+          new int[] {Statement.SUCCESS_NO_INFO, Statement.SUCCESS_NO_INFO}, stmt.executeBatch());
+
       ResultSet rs = mock(ResultSet.class);
       doReturn(1L, 1L, -1L).when(stmt).getLargeUpdateCount();
       doReturn(false)
@@ -1224,6 +1248,55 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
         }
         assertNull(stmt.getNextJob());
         assertFalse(stmt.hasMoreResults());
+
+        // Real getMoreResults() returns false when cancel() fires during processQueryResponse().
+        Job selectJob = mock(Job.class);
+        QueryStatistics selectStats = mock(QueryStatistics.class);
+        ScriptStatistics selectScript = mock(ScriptStatistics.class);
+        when(selectScript.getEvaluationKind()).thenReturn("STATEMENT");
+        when(selectStats.getScriptStatistics()).thenReturn(selectScript);
+        when(selectStats.getStatementType()).thenReturn(StatementType.SELECT);
+        when(selectJob.getStatistics()).thenReturn(selectStats);
+        when(selectJob.getConfiguration()).thenReturn(QueryJobConfiguration.of("SELECT 1"));
+        when(selectJob.getQueryResults(any())).thenReturn(tableResult);
+        BigQueryJsonResultSet canceledRs2 = mock(BigQueryJsonResultSet.class);
+        doAnswer(
+                inv -> {
+                  stmt.cancel();
+                  return canceledRs2;
+                })
+            .when(stmt)
+            .processJsonResultSet(any(), any());
+        doCallRealMethod().when(stmt).getMoreResults();
+        synchronized (stmt.cancelLock) {
+          stmt.isCanceled = false;
+          stmt.parentJobId =
+              new BigQueryStatement.JobIdWrapper(
+                  JobId.of("p", "parent2"),
+                  tableResult,
+                  new ArrayList<>(Collections.singletonList(selectJob)));
+          stmt.currentJobIdIndex = -1;
+        }
+        assertFalse(stmt.getMoreResults());
+        assertNull(stmt.getResultSet());
+        verify(canceledRs2, times(1)).close();
+
+        // Concurrent cancel() during executeQuery() reports cancellation instead of returning null.
+        when(conn.getTracer()).thenReturn(OpenTelemetry.noop().getTracer("test"));
+        synchronized (stmt.cancelLock) {
+          stmt.isCanceled = false;
+        }
+        doAnswer(
+                inv -> {
+                  stmt.currentResultSet = mock(ResultSet.class);
+                  stmt.cancel();
+                  return null;
+                })
+            .when(stmt)
+            .runQuery(anyString(), any());
+        BigQueryJdbcException queryCancelEx =
+            assertThrows(BigQueryJdbcException.class, () -> stmt.executeQuery("SELECT 1"));
+        assertEquals("Query was cancelled.", queryCancelEx.getMessage());
       } finally {
         if (cancelFuture != null) {
           cancelFuture.cancel(true);
@@ -1388,7 +1461,7 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
                   when(writer.getPreparedSchema())
                       .thenReturn(WriteApiProtoEncoderTest.singleIntPreparedSchema("c"));
                   when(writer.getStreamName())
-                      .thenReturn("projects/p/datasets/ds/tables/t/streams/s1");
+                      .thenReturn("projects/p/datasets/ds/tables/t/streams/s" + ctx.getCount());
                   doAnswer(
                           inv -> {
                             assertFalse(Thread.holdsLock(holder[0].cancelLock));
@@ -1409,12 +1482,15 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
                           inv -> {
                             if (ctx.getCount() == 1) {
                               holder[0].cancel();
-                              // Intervening empty batch resets isCanceled; writer identity still
-                              // blocks committing the canceled stream.
+                              // Empty batch leaves isCanceled true; a non-empty replacement resets
+                              // it so writer identity alone blocks committing s1.
                               assertArrayEquals(new int[0], holder[0].executeBatch());
+                              holder[0].setInt(1, 99);
+                              holder[0].addBatch();
+                              assertArrayEquals(new int[] {1}, holder[0].executeBatch());
                               return 1L;
                             }
-                            if (ctx.getCount() == 2) {
+                            if (ctx.getCount() == 3) {
                               throw new InterruptedException("interrupted cleanup");
                             }
                             return 1L;
@@ -1427,8 +1503,12 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
           assertThrows(BigQueryJdbcException.class, stmt::executeBatch);
       assertTrue(cancelEx.getMessage().contains("Query was cancelled."));
       verify(writers.constructed().get(0), times(1)).cancel();
-      verify(cancelClient, never())
-          .batchCommitWriteStreams(any(BatchCommitWriteStreamsRequest.class));
+      ArgumentCaptor<BatchCommitWriteStreamsRequest> commitCaptor =
+          ArgumentCaptor.forClass(BatchCommitWriteStreamsRequest.class);
+      verify(cancelClient, times(1)).batchCommitWriteStreams(commitCaptor.capture());
+      assertEquals(
+          Collections.singletonList("projects/p/datasets/ds/tables/t/streams/s2"),
+          commitCaptor.getValue().getWriteStreamsList());
 
       // Interrupt flag is restored after closeQuietly() runs (even when teardown clears it).
       stmt.setInt(1, 2);
@@ -1441,11 +1521,11 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
         Thread.interrupted();
       }
 
-      // Third batch succeeds cleanly without canceling its writer.
+      // Subsequent batch succeeds cleanly without canceling its writer.
       stmt.setInt(1, 3);
       stmt.addBatch();
       assertArrayEquals(new int[] {1}, stmt.executeBatch());
-      verify(writers.constructed().get(2), never()).cancel();
+      verify(writers.constructed().get(3), never()).cancel();
     }
   }
 
