@@ -30,15 +30,16 @@ import com.google.common.collect.ImmutableSet;
  * <p>BigQuery surfaces some transient errors (such as rate limits) with non-5xx HTTP status codes
  * or inside job error payloads that default HTTP retries do not cover (see {@link
  * BigQueryException#isRetryable()} and <a
- * href="https://docs.cloud.google.com/bigquery/docs/errors">BigQuery error codes</a>). Job creation
- * and query polling enable rate-limit rules from {@link BigQueryErrorMessages} by default.
- * Supplying a {@code BigQueryRetryConfig} replaces those defaults.
+ * href="https://docs.cloud.google.com/bigquery/docs/errors">BigQuery error codes</a>). Job
+ * creation, initial query submission, and query polling enable rate-limit rules from {@link
+ * BigQueryErrorMessages} by default. Supplying a {@code BigQueryRetryConfig} replaces those
+ * defaults.
  *
  * <p>Rules match case-insensitively against error message text rather than {@link
  * BigQueryError#getReason()}. Pass {@code BigQueryRetryConfig.newBuilder().build()} to disable
- * message-based retries on job creation, or to disable them in {@code Job.waitFor()}'s outer
- * polling loop (inner {@code jobs.getQueryResults} RPCs still follow {@link
- * BigQueryOptions#getRetrySettings()}).
+ * message-based retries on job creation or initial query submission, or to disable them in {@code
+ * Job.waitFor()}'s outer polling loop (inner {@code jobs.getQueryResults} RPCs still retry
+ * transient rate limits under {@link BigQueryOptions#getRetrySettings()}).
  *
  * @see BigQueryErrorMessages
  */

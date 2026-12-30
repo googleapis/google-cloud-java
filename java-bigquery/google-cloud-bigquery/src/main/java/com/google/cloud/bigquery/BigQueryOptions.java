@@ -34,40 +34,49 @@ import java.util.Set;
 /**
  * Configuration options for creating a {@link BigQuery} client.
  *
- * <p>Retry and timeout configuration is organized into three layers:
+ * <p>Retry and timeout configuration for BigQuery REST RPCs has three layers:
  *
  * <ul>
- *   <li>Client-wide defaults on this builder: retry timing via {@link
- *       Builder#setRetrySettings(com.google.api.gax.retrying.RetrySettings)}, per-attempt HTTP
- *       socket timeouts via {@link Builder#setTransportOptions(TransportOptions)} with {@link
- *       HttpTransportOptions} (see {@link #getDefaultHttpTransportOptions()}), and exception retry
- *       rules via {@link
+ *   <li>Client-wide defaults on this builder (preferred for most retry configuration): retry
+ *       attempts, backoff delays, and total timeout via {@link
+ *       Builder#setRetrySettings(com.google.api.gax.retrying.RetrySettings)} (see {@link
+ *       ServiceOptions#getDefaultRetrySettings()}), per-attempt HTTP connect and read timeouts via
+ *       {@link Builder#setTransportOptions(TransportOptions)} with {@link HttpTransportOptions}
+ *       (see {@link #getDefaultHttpTransportOptions()}), and exception retry rules via {@link
  *       Builder#setResultRetryAlgorithm(com.google.api.gax.retrying.ResultRetryAlgorithm)}.
  *   <li>Per-call submission overrides on job creation and initial query submission via {@link
- *       BigQuery.JobOption}.
+ *       BigQuery.JobOption}, for individual calls on a shared client needing custom bounds or
+ *       message rules.
  *   <li>Job completion polling via {@link Job#waitFor(BigQueryRetryConfig,
- *       com.google.cloud.RetryOption...)}.
+ *       com.google.cloud.RetryOption...)} ({@link BigQueryRetryConfig} applies to query jobs only).
  * </ul>
  *
- * <p>When multiple layers are configured together:
+ * <p>Interaction rules:
  *
  * <ul>
  *   <li>{@link BigQuery.JobOption#retryOptions(com.google.cloud.RetryOption...)} merges specified
  *       timing fields onto {@link #getRetrySettings()} for that submission call only.
  *   <li>{@link Builder#setResultRetryAlgorithm(com.google.api.gax.retrying.ResultRetryAlgorithm)}
- *       and {@link BigQueryRetryConfig} are combined with logical OR, so a submission retries if
- *       either matches. Passing an empty {@link BigQueryRetryConfig} disables only message-based
- *       retries.
- *   <li>{@link HttpTransportOptions} caps each individual HTTP attempt, whereas retry total
- *       timeouts are checked between attempts and do not interrupt an in-flight read.
- *   <li>{@link Job#waitFor(BigQueryRetryConfig, com.google.cloud.RetryOption...)} controls the
- *       outer polling loop independently of {@link BigQuery.JobOption}, while each inner poll RPC
- *       still inherits this client's {@link #getRetrySettings()}, {@link #getTransportOptions()},
- *       and {@link #getResultRetryAlgorithm()}.
+ *       and {@link BigQueryRetryConfig} combine with logical OR. An empty {@link
+ *       BigQueryRetryConfig} disables only message-based retries, and a custom {@link
+ *       ResultRetryAlgorithm} alone does not disable default rate-limit message retries on
+ *       submissions. Under the default handler, HTTP 5xx responses are retried on read, lookup, and
+ *       polling RPCs, not job creation or initial query submission.
+ *   <li>{@link HttpTransportOptions} caps each HTTP attempt. BigQuery REST RPCs ignore per-attempt
+ *       RPC timeout fields on {@link com.google.api.gax.retrying.RetrySettings}, and total timeouts
+ *       are checked between attempts without interrupting an in-flight read.
+ *   <li>{@link Job#waitFor(BigQueryRetryConfig, com.google.cloud.RetryOption...)} controls outer
+ *       polling independently of {@link BigQuery.JobOption}, while inner poll RPCs inherit {@link
+ *       #getRetrySettings()}, {@link #getTransportOptions()}, and {@link
+ *       #getResultRetryAlgorithm()} (inner {@code jobs.getQueryResults} RPCs also keep default
+ *       rate-limit message retries).
  * </ul>
  *
- * <p>For exponential backoff, jitter, and retry bound semantics, see <a
- * href="https://docs.cloud.google.com/java/docs/client-retries">Configure client-side retries</a>.
+ * <p>For backoff, jitter, and retry bound concepts, see <a
+ * href="https://docs.cloud.google.com/java/docs/client-retries">Configure client-side retries</a>
+ * (BigQuery REST RPCs use {@link HttpTransportOptions} instead of {@link
+ * com.google.api.gax.retrying.RetrySettings} RPC timeouts, and Arrow Storage Read API streams do
+ * not inherit these REST settings).
  */
 public class BigQueryOptions extends ServiceOptions<BigQuery, BigQueryOptions> {
 
@@ -204,12 +213,12 @@ public class BigQueryOptions extends ServiceOptions<BigQuery, BigQueryOptions> {
 
     /**
      * Sets a custom {@link ResultRetryAlgorithm} to determine which exceptions or responses are
-     * retried on eligible RPCs.
+     * retried on eligible REST RPCs.
      *
-     * <p>If not set, {@code BigQueryOptions} uses the default BigQuery retry handler, which retries
-     * transient network exceptions and retryable errors (see {@link
-     * BigQueryException#isRetryable()}). Supplying a custom algorithm replaces that default
-     * behavior.
+     * <p>If unset, uses BigQuery's default retry handler, which retries transient network
+     * exceptions and, on read, lookup, and polling RPCs (not job creation or initial query
+     * submission), HTTP 5xx responses (see {@link BigQueryException#isRetryable()}). Supplying a
+     * custom algorithm replaces that default.
      */
     public Builder setResultRetryAlgorithm(ResultRetryAlgorithm<?> resultRetryAlgorithm) {
       this.resultRetryAlgorithm = resultRetryAlgorithm;
@@ -362,8 +371,8 @@ public class BigQueryOptions extends ServiceOptions<BigQuery, BigQueryOptions> {
   }
 
   /**
-   * Returns the {@link ResultRetryAlgorithm} used to decide which exceptions or responses are
-   * retried on eligible RPCs.
+   * Returns the {@link ResultRetryAlgorithm} used on eligible REST RPCs, defaulting to BigQuery's
+   * default exception retry handler when unset.
    */
   public ResultRetryAlgorithm<?> getResultRetryAlgorithm() {
     return resultRetryAlgorithm;
