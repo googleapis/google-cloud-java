@@ -35,6 +35,7 @@ import com.google.common.util.concurrent.MoreExecutors;
 import com.google.gson.JsonArray;
 import com.google.protobuf.Descriptors.DescriptorValidationException;
 import io.grpc.Status;
+import io.grpc.StatusRuntimeException;
 import java.io.IOException;
 import java.util.concurrent.Phaser;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -101,7 +102,10 @@ class BigQueryJdbcBulkInsertWriter {
   }
 
   void append(JsonArray data, long offset)
-      throws DescriptorValidationException, IOException, BigQueryJdbcException {
+      throws DescriptorValidationException,
+          IOException,
+          InterruptedException,
+          BigQueryJdbcException {
     if (LOG.isLoggable(Level.FINER)) {
       LOG.finer("Appending %d rows at offset %d", data.size(), offset);
     }
@@ -117,7 +121,20 @@ class BigQueryJdbcBulkInsertWriter {
     AppendCompleteCallback callback = new AppendCompleteCallback(this);
     this.openRequestCount.register();
     try {
-      ApiFuture<AppendRowsResponse> future = this.jsonStreamWriter.append(data, offset);
+      ApiFuture<AppendRowsResponse> future;
+      try {
+        future = this.jsonStreamWriter.append(data, offset);
+      } catch (StatusRuntimeException ex) {
+        if (ex.getStatus().getCode() == Status.Code.CANCELLED
+            && ex.getCause() instanceof InterruptedException) {
+          // ConnectionWorker#maybeWaitForInflightQuota clears the interrupt flag and wraps it.
+          InterruptedException wrapped =
+              new InterruptedException("Interrupted while waiting for Write API quota.");
+          wrapped.initCause(ex);
+          throw wrapped;
+        }
+        throw ex;
+      }
       ApiFutures.addCallback(future, callback, MoreExecutors.directExecutor());
     } catch (Throwable t) {
       callback.done();
@@ -206,24 +223,8 @@ class BigQueryJdbcBulkInsertWriter {
 
     @Override
     public void onSuccess(AppendRowsResponse response) {
-      try {
-        if (response != null && response.hasError()) {
-          int code = response.getError().getCode();
-          RuntimeException fallback =
-              Status.fromCodeValue(code)
-                  .withDescription(response.getError().getMessage())
-                  .asRuntimeException();
-          StorageException storageException = null;
-          try {
-            storageException = Exceptions.toStorageException(response.getError(), null);
-          } finally {
-            this.parent.recordError(storageException != null ? storageException : fallback);
-          }
-          LOG.warning("Append failed for stream %s: status=%d", this.parent.streamName, code);
-        }
-      } finally {
-        done();
-      }
+      // StreamWriter completes the future exceptionally on both RPC and in-stream errors.
+      done();
     }
 
     @Override

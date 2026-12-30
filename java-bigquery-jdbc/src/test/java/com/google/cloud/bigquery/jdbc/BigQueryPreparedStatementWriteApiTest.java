@@ -1412,7 +1412,7 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
                   when(writer.initialize(any(), any(), any(), any()))
                       .thenReturn(StreamValidationResult.COMPATIBLE);
                   when(writer.getStreamName())
-                      .thenReturn("projects/p/datasets/ds/tables/t/streams/s1");
+                      .thenReturn("projects/p/datasets/ds/tables/t/streams/s" + ctx.getCount());
                   doAnswer(
                           inv -> {
                             assertFalse(Thread.holdsLock(holder[0].cancelLock));
@@ -1433,12 +1433,15 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
                           inv -> {
                             if (ctx.getCount() == 1) {
                               holder[0].cancel();
-                              // Intervening empty batch resets isCanceled; writer identity still
-                              // blocks committing the canceled stream.
+                              // Empty batch leaves isCanceled true; a non-empty replacement resets
+                              // it so writer identity alone blocks committing s1.
                               assertArrayEquals(new int[0], holder[0].executeBatch());
+                              holder[0].setInt(1, 99);
+                              holder[0].addBatch();
+                              assertArrayEquals(new int[] {1}, holder[0].executeBatch());
                               return 1L;
                             }
-                            if (ctx.getCount() == 2) {
+                            if (ctx.getCount() == 3) {
                               throw new InterruptedException("interrupted cleanup");
                             }
                             return 1L;
@@ -1451,8 +1454,12 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
           assertThrows(BigQueryJdbcException.class, stmt::executeBatch);
       assertTrue(cancelEx.getMessage().contains("Query was cancelled."));
       verify(writers.constructed().get(0), times(1)).cancel();
-      verify(cancelClient, never())
-          .batchCommitWriteStreams(any(BatchCommitWriteStreamsRequest.class));
+      ArgumentCaptor<BatchCommitWriteStreamsRequest> commitCaptor =
+          ArgumentCaptor.forClass(BatchCommitWriteStreamsRequest.class);
+      verify(cancelClient, times(1)).batchCommitWriteStreams(commitCaptor.capture());
+      assertEquals(
+          Collections.singletonList("projects/p/datasets/ds/tables/t/streams/s2"),
+          commitCaptor.getValue().getWriteStreamsList());
 
       // Interrupt flag is restored after closeQuietly() runs (even when teardown clears it).
       stmt.setInt(1, 2);
@@ -1465,11 +1472,11 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
         Thread.interrupted();
       }
 
-      // Third batch succeeds cleanly without canceling its writer.
+      // Subsequent batch succeeds cleanly without canceling its writer.
       stmt.setInt(1, 3);
       stmt.addBatch();
       assertArrayEquals(new int[] {1}, stmt.executeBatch());
-      verify(writers.constructed().get(2), never()).cancel();
+      verify(writers.constructed().get(3), never()).cancel();
     }
   }
 

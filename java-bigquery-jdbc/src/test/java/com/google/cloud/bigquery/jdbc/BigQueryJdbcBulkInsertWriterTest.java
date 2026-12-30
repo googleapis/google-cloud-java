@@ -53,7 +53,8 @@ import com.google.cloud.bigquery.storage.v1.TableName;
 import com.google.cloud.bigquery.storage.v1.TableSchema;
 import com.google.cloud.bigquery.storage.v1.WriteStream;
 import com.google.gson.JsonArray;
-import com.google.rpc.Status;
+import io.grpc.Status;
+import io.grpc.StatusRuntimeException;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -196,13 +197,23 @@ public class BigQueryJdbcBulkInsertWriterTest {
     BigQueryWriteClient client =
         mock(BigQueryWriteClient.class, withSettings().withoutAnnotations());
     JsonStreamWriter delegate = mock(JsonStreamWriter.class, withSettings().withoutAnnotations());
-    when(delegate.append(any(JsonArray.class), anyLong())).thenThrow(new IOException("sync fail"));
+    StatusRuntimeException quotaInterrupt =
+        Status.CANCELLED.withCause(new InterruptedException("quota")).asRuntimeException();
+    StatusRuntimeException plainCancel = Status.CANCELLED.asRuntimeException();
+    when(delegate.append(any(JsonArray.class), anyLong()))
+        .thenThrow(new IOException("sync fail"), quotaInterrupt, plainCancel);
     when(client.finalizeWriteStream(streamName))
         .thenReturn(FinalizeWriteStreamResponse.newBuilder().setRowCount(0L).build());
 
     BigQueryJdbcBulkInsertWriter writer = initializedWriter(streamName, delegate, client);
     assertThrows(IOException.class, () -> writer.append(new JsonArray(), 0L));
-    // Synchronous throw must have deregistered its Phaser party so cleanup completes immediately.
+    InterruptedException wrapped =
+        assertThrows(InterruptedException.class, () -> writer.append(new JsonArray(), 0L));
+    assertSame(quotaInterrupt, wrapped.getCause());
+    assertSame(
+        plainCancel,
+        assertThrows(StatusRuntimeException.class, () -> writer.append(new JsonArray(), 0L)));
+    // Synchronous throws must have deregistered their Phaser parties so cleanup finishes.
     assertEquals(0L, writer.cleanup(client));
 
     // Wait-free cancel unblocks cleanup awaiting an in-flight append without calling close().
@@ -246,7 +257,7 @@ public class BigQueryJdbcBulkInsertWriterTest {
   }
 
   @Test
-  public void testCallbacks_redactionErrorPrecedenceAndResponseError() throws Exception {
+  public void testCallbacks_redactionAndErrorPrecedence() throws Exception {
     String streamName = "projects/p/datasets/ds/tables/t/streams/s-err";
     Logger logger = BigQueryJdbcRootLogger.getRootLogger();
     List<String> messages = new ArrayList<>();
@@ -281,10 +292,8 @@ public class BigQueryJdbcBulkInsertWriterTest {
       ApiException apiEx =
           ApiExceptionFactory.createException(
               "SECRET_ROW_VALUE_123",
-              io.grpc.Status.INVALID_ARGUMENT
-                  .withDescription("SECRET_ROW_VALUE_123")
-                  .asRuntimeException(),
-              GrpcStatusCode.of(io.grpc.Status.Code.INVALID_ARGUMENT),
+              Status.INVALID_ARGUMENT.withDescription("SECRET_ROW_VALUE_123").asRuntimeException(),
+              GrpcStatusCode.of(Status.Code.INVALID_ARGUMENT),
               false);
       failedFuture.setException(apiEx);
       when(delegate.append(any(JsonArray.class), anyLong())).thenReturn(failedFuture);
@@ -304,25 +313,6 @@ public class BigQueryJdbcBulkInsertWriterTest {
           messages.stream()
               .anyMatch(m -> m.contains(streamName) && m.contains("INVALID_ARGUMENT")));
       assertTrue(messages.stream().noneMatch(m -> m.contains("SECRET_ROW_VALUE_123")));
-
-      // onSuccess with AppendRowsResponse.hasError() records error without logging raw message.
-      messages.clear();
-      JsonStreamWriter respDelegate =
-          mock(JsonStreamWriter.class, withSettings().withoutAnnotations());
-      SettableApiFuture<AppendRowsResponse> respErrFuture = SettableApiFuture.create();
-      respErrFuture.set(
-          AppendRowsResponse.newBuilder()
-              .setError(
-                  Status.newBuilder()
-                      .setCode(io.grpc.Status.Code.INVALID_ARGUMENT.value())
-                      .setMessage("SECRET_RESP_456")
-                      .build())
-              .build());
-      when(respDelegate.append(any(JsonArray.class), anyLong())).thenReturn(respErrFuture);
-      BigQueryJdbcBulkInsertWriter respWriter = initializedWriter(streamName, respDelegate, client);
-      respWriter.append(new JsonArray(), 0L);
-      assertThrows(RuntimeException.class, () -> respWriter.cleanup(client));
-      assertTrue(messages.stream().noneMatch(m -> m.contains("SECRET_RESP_456")));
 
       // A throwing log handler must not prevent recording the append failure before deregistering.
       JsonStreamWriter handlerFailDelegate =
