@@ -16,6 +16,7 @@
 
 package com.google.cloud.secretmanager.v1.stub;
 
+import static com.google.cloud.secretmanager.v1.SecretManagerServiceClient.ListLocationsPagedResponse;
 import static com.google.cloud.secretmanager.v1.SecretManagerServiceClient.ListSecretVersionsPagedResponse;
 import static com.google.cloud.secretmanager.v1.SecretManagerServiceClient.ListSecretsPagedResponse;
 
@@ -46,6 +47,10 @@ import com.google.api.gax.rpc.StubSettings;
 import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.api.gax.rpc.UnaryCallSettings;
 import com.google.api.gax.rpc.UnaryCallable;
+import com.google.cloud.location.GetLocationRequest;
+import com.google.cloud.location.ListLocationsRequest;
+import com.google.cloud.location.ListLocationsResponse;
+import com.google.cloud.location.Location;
 import com.google.cloud.secretmanager.v1.AccessSecretVersionRequest;
 import com.google.cloud.secretmanager.v1.AccessSecretVersionResponse;
 import com.google.cloud.secretmanager.v1.AddSecretVersionRequest;
@@ -167,6 +172,10 @@ public class SecretManagerServiceStubSettings
   private final UnaryCallSettings<EnableManagedRotationRequest, SecretVersion>
       enableManagedRotationSettings;
   private final UnaryCallSettings<RotateSecretRequest, SecretVersion> rotateSecretSettings;
+  private final PagedCallSettings<
+          ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
+      listLocationsSettings;
+  private final UnaryCallSettings<GetLocationRequest, Location> getLocationSettings;
 
   private static final PagedListDescriptor<ListSecretsRequest, ListSecretsResponse, Secret>
       LIST_SECRETS_PAGE_STR_DESC =
@@ -240,6 +249,40 @@ public class SecretManagerServiceStubSettings
             }
           };
 
+  private static final PagedListDescriptor<ListLocationsRequest, ListLocationsResponse, Location>
+      LIST_LOCATIONS_PAGE_STR_DESC =
+          new PagedListDescriptor<ListLocationsRequest, ListLocationsResponse, Location>() {
+            @Override
+            public String emptyToken() {
+              return "";
+            }
+
+            @Override
+            public ListLocationsRequest injectToken(ListLocationsRequest payload, String token) {
+              return ListLocationsRequest.newBuilder(payload).setPageToken(token).build();
+            }
+
+            @Override
+            public ListLocationsRequest injectPageSize(ListLocationsRequest payload, int pageSize) {
+              return ListLocationsRequest.newBuilder(payload).setPageSize(pageSize).build();
+            }
+
+            @Override
+            public Integer extractPageSize(ListLocationsRequest payload) {
+              return payload.getPageSize();
+            }
+
+            @Override
+            public String extractNextToken(ListLocationsResponse payload) {
+              return payload.getNextPageToken();
+            }
+
+            @Override
+            public Iterable<Location> extractResources(ListLocationsResponse payload) {
+              return payload.getLocationsList();
+            }
+          };
+
   private static final PagedListResponseFactory<
           ListSecretsRequest, ListSecretsResponse, ListSecretsPagedResponse>
       LIST_SECRETS_PAGE_STR_FACT =
@@ -275,6 +318,23 @@ public class SecretManagerServiceStubSettings
                       PageContext.create(
                           callable, LIST_SECRET_VERSIONS_PAGE_STR_DESC, request, context);
               return ListSecretVersionsPagedResponse.createAsync(pageContext, futureResponse);
+            }
+          };
+
+  private static final PagedListResponseFactory<
+          ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
+      LIST_LOCATIONS_PAGE_STR_FACT =
+          new PagedListResponseFactory<
+              ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>() {
+            @Override
+            public ApiFuture<ListLocationsPagedResponse> getFuturePagedResponse(
+                UnaryCallable<ListLocationsRequest, ListLocationsResponse> callable,
+                ListLocationsRequest request,
+                ApiCallContext context,
+                ApiFuture<ListLocationsResponse> futureResponse) {
+              PageContext<ListLocationsRequest, ListLocationsResponse, Location> pageContext =
+                  PageContext.create(callable, LIST_LOCATIONS_PAGE_STR_DESC, request, context);
+              return ListLocationsPagedResponse.createAsync(pageContext, futureResponse);
             }
           };
 
@@ -370,6 +430,17 @@ public class SecretManagerServiceStubSettings
   /** Returns the object with the settings used for calls to rotateSecret. */
   public UnaryCallSettings<RotateSecretRequest, SecretVersion> rotateSecretSettings() {
     return rotateSecretSettings;
+  }
+
+  /** Returns the object with the settings used for calls to listLocations. */
+  public PagedCallSettings<ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
+      listLocationsSettings() {
+    return listLocationsSettings;
+  }
+
+  /** Returns the object with the settings used for calls to getLocation. */
+  public UnaryCallSettings<GetLocationRequest, Location> getLocationSettings() {
+    return getLocationSettings;
   }
 
   public SecretManagerServiceStub createStub() throws IOException {
@@ -500,6 +571,8 @@ public class SecretManagerServiceStubSettings
     testIamPermissionsSettings = settingsBuilder.testIamPermissionsSettings().build();
     enableManagedRotationSettings = settingsBuilder.enableManagedRotationSettings().build();
     rotateSecretSettings = settingsBuilder.rotateSecretSettings().build();
+    listLocationsSettings = settingsBuilder.listLocationsSettings().build();
+    getLocationSettings = settingsBuilder.getLocationSettings().build();
   }
 
   @Override
@@ -545,6 +618,10 @@ public class SecretManagerServiceStubSettings
         enableManagedRotationSettings;
     private final UnaryCallSettings.Builder<RotateSecretRequest, SecretVersion>
         rotateSecretSettings;
+    private final PagedCallSettings.Builder<
+            ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
+        listLocationsSettings;
+    private final UnaryCallSettings.Builder<GetLocationRequest, Location> getLocationSettings;
     private static final ImmutableMap<String, ImmutableSet<StatusCode.Code>>
         RETRYABLE_CODE_DEFINITIONS;
 
@@ -558,6 +635,7 @@ public class SecretManagerServiceStubSettings
           ImmutableSet.copyOf(
               Lists.<StatusCode.Code>newArrayList(
                   StatusCode.Code.UNAVAILABLE, StatusCode.Code.RESOURCE_EXHAUSTED)));
+      definitions.put("no_retry_codes", ImmutableSet.copyOf(Lists.<StatusCode.Code>newArrayList()));
       RETRYABLE_CODE_DEFINITIONS = definitions.build();
     }
 
@@ -585,6 +663,8 @@ public class SecretManagerServiceStubSettings
               .setTotalTimeoutDuration(Duration.ofMillis(60000L))
               .build();
       definitions.put("retry_policy_1_params", settings);
+      settings = RetrySettings.newBuilder().setRpcTimeoutMultiplier(1.0).build();
+      definitions.put("no_retry_params", settings);
       RETRY_PARAM_DEFINITIONS = definitions.build();
     }
 
@@ -612,6 +692,8 @@ public class SecretManagerServiceStubSettings
       testIamPermissionsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       enableManagedRotationSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       rotateSecretSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      listLocationsSettings = PagedCallSettings.newBuilder(LIST_LOCATIONS_PAGE_STR_FACT);
+      getLocationSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
 
       unaryMethodSettingsBuilders =
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
@@ -631,7 +713,9 @@ public class SecretManagerServiceStubSettings
               getIamPolicySettings,
               testIamPermissionsSettings,
               enableManagedRotationSettings,
-              rotateSecretSettings);
+              rotateSecretSettings,
+              listLocationsSettings,
+              getLocationSettings);
       initDefaults(this);
     }
 
@@ -655,6 +739,8 @@ public class SecretManagerServiceStubSettings
       testIamPermissionsSettings = settings.testIamPermissionsSettings.toBuilder();
       enableManagedRotationSettings = settings.enableManagedRotationSettings.toBuilder();
       rotateSecretSettings = settings.rotateSecretSettings.toBuilder();
+      listLocationsSettings = settings.listLocationsSettings.toBuilder();
+      getLocationSettings = settings.getLocationSettings.toBuilder();
 
       unaryMethodSettingsBuilders =
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
@@ -674,7 +760,9 @@ public class SecretManagerServiceStubSettings
               getIamPolicySettings,
               testIamPermissionsSettings,
               enableManagedRotationSettings,
-              rotateSecretSettings);
+              rotateSecretSettings,
+              listLocationsSettings,
+              getLocationSettings);
     }
 
     private static Builder createDefault() {
@@ -786,6 +874,16 @@ public class SecretManagerServiceStubSettings
           .rotateSecretSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_0_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_0_params"));
+
+      builder
+          .listLocationsSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .getLocationSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
 
       return builder;
     }
@@ -900,6 +998,18 @@ public class SecretManagerServiceStubSettings
     /** Returns the builder for the settings used for calls to rotateSecret. */
     public UnaryCallSettings.Builder<RotateSecretRequest, SecretVersion> rotateSecretSettings() {
       return rotateSecretSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to listLocations. */
+    public PagedCallSettings.Builder<
+            ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
+        listLocationsSettings() {
+      return listLocationsSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to getLocation. */
+    public UnaryCallSettings.Builder<GetLocationRequest, Location> getLocationSettings() {
+      return getLocationSettings;
     }
 
     @Override

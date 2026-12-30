@@ -17,10 +17,15 @@
 package com.google.cloud.locationfinder.v1.stub;
 
 import static com.google.cloud.locationfinder.v1.CloudLocationFinderClient.ListCloudLocationsPagedResponse;
+import static com.google.cloud.locationfinder.v1.CloudLocationFinderClient.ListLocationsPagedResponse;
 import static com.google.cloud.locationfinder.v1.CloudLocationFinderClient.SearchCloudLocationsPagedResponse;
 
 import com.google.api.gax.core.BackgroundResource;
 import com.google.api.gax.rpc.UnaryCallable;
+import com.google.cloud.location.GetLocationRequest;
+import com.google.cloud.location.ListLocationsRequest;
+import com.google.cloud.location.ListLocationsResponse;
+import com.google.cloud.location.Location;
 import com.google.cloud.locationfinder.v1.CloudLocation;
 import com.google.cloud.locationfinder.v1.GetCloudLocationRequest;
 import com.google.cloud.locationfinder.v1.ListCloudLocationsRequest;
@@ -62,6 +67,19 @@ public abstract class CloudLocationFinderStub implements BackgroundResource {
   public UnaryCallable<SearchCloudLocationsRequest, SearchCloudLocationsResponse>
       searchCloudLocationsCallable() {
     throw new UnsupportedOperationException("Not implemented: searchCloudLocationsCallable()");
+  }
+
+  public UnaryCallable<ListLocationsRequest, ListLocationsPagedResponse>
+      listLocationsPagedCallable() {
+    throw new UnsupportedOperationException("Not implemented: listLocationsPagedCallable()");
+  }
+
+  public UnaryCallable<ListLocationsRequest, ListLocationsResponse> listLocationsCallable() {
+    throw new UnsupportedOperationException("Not implemented: listLocationsCallable()");
+  }
+
+  public UnaryCallable<GetLocationRequest, Location> getLocationCallable() {
+    throw new UnsupportedOperationException("Not implemented: getLocationCallable()");
   }
 
   @Override

@@ -27,6 +27,11 @@ import com.google.api.gax.rpc.ClientContext;
 import com.google.api.gax.rpc.ClientSettings;
 import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.api.gax.rpc.UnaryCallSettings;
+import com.google.iam.v1.GetIamPolicyRequest;
+import com.google.iam.v1.Policy;
+import com.google.iam.v1.SetIamPolicyRequest;
+import com.google.iam.v1.TestIamPermissionsRequest;
+import com.google.iam.v1.TestIamPermissionsResponse;
 import com.google.protos.google.cloud.binaryauthorization.v1.stub.ValidationHelperV1StubSettings;
 import java.io.IOException;
 import java.util.List;
@@ -96,6 +101,22 @@ public class ValidationHelperV1Settings extends ClientSettings<ValidationHelperV
       validateAttestationOccurrenceSettings() {
     return ((ValidationHelperV1StubSettings) getStubSettings())
         .validateAttestationOccurrenceSettings();
+  }
+
+  /** Returns the object with the settings used for calls to setIamPolicy. */
+  public UnaryCallSettings<SetIamPolicyRequest, Policy> setIamPolicySettings() {
+    return ((ValidationHelperV1StubSettings) getStubSettings()).setIamPolicySettings();
+  }
+
+  /** Returns the object with the settings used for calls to getIamPolicy. */
+  public UnaryCallSettings<GetIamPolicyRequest, Policy> getIamPolicySettings() {
+    return ((ValidationHelperV1StubSettings) getStubSettings()).getIamPolicySettings();
+  }
+
+  /** Returns the object with the settings used for calls to testIamPermissions. */
+  public UnaryCallSettings<TestIamPermissionsRequest, TestIamPermissionsResponse>
+      testIamPermissionsSettings() {
+    return ((ValidationHelperV1StubSettings) getStubSettings()).testIamPermissionsSettings();
   }
 
   public static final ValidationHelperV1Settings create(ValidationHelperV1StubSettings stub)
@@ -216,6 +237,22 @@ public class ValidationHelperV1Settings extends ClientSettings<ValidationHelperV
             Service.ValidateAttestationOccurrenceResponse>
         validateAttestationOccurrenceSettings() {
       return getStubSettingsBuilder().validateAttestationOccurrenceSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to setIamPolicy. */
+    public UnaryCallSettings.Builder<SetIamPolicyRequest, Policy> setIamPolicySettings() {
+      return getStubSettingsBuilder().setIamPolicySettings();
+    }
+
+    /** Returns the builder for the settings used for calls to getIamPolicy. */
+    public UnaryCallSettings.Builder<GetIamPolicyRequest, Policy> getIamPolicySettings() {
+      return getStubSettingsBuilder().getIamPolicySettings();
+    }
+
+    /** Returns the builder for the settings used for calls to testIamPermissions. */
+    public UnaryCallSettings.Builder<TestIamPermissionsRequest, TestIamPermissionsResponse>
+        testIamPermissionsSettings() {
+      return getStubSettingsBuilder().testIamPermissionsSettings();
     }
 
     @Override

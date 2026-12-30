@@ -31,6 +31,11 @@ import com.google.api.gax.rpc.PagedCallSettings;
 import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.api.gax.rpc.UnaryCallSettings;
 import com.google.cloud.binaryauthorization.v1beta1.stub.BinauthzManagementServiceV1Beta1StubSettings;
+import com.google.iam.v1.GetIamPolicyRequest;
+import com.google.iam.v1.Policy;
+import com.google.iam.v1.SetIamPolicyRequest;
+import com.google.iam.v1.TestIamPermissionsRequest;
+import com.google.iam.v1.TestIamPermissionsResponse;
 import com.google.protobuf.Empty;
 import java.io.IOException;
 import java.util.List;
@@ -97,12 +102,14 @@ public class BinauthzManagementServiceV1Beta1Settings
     extends ClientSettings<BinauthzManagementServiceV1Beta1Settings> {
 
   /** Returns the object with the settings used for calls to getPolicy. */
-  public UnaryCallSettings<GetPolicyRequest, Policy> getPolicySettings() {
+  public UnaryCallSettings<GetPolicyRequest, com.google.cloud.binaryauthorization.v1beta1.Policy>
+      getPolicySettings() {
     return ((BinauthzManagementServiceV1Beta1StubSettings) getStubSettings()).getPolicySettings();
   }
 
   /** Returns the object with the settings used for calls to updatePolicy. */
-  public UnaryCallSettings<UpdatePolicyRequest, Policy> updatePolicySettings() {
+  public UnaryCallSettings<UpdatePolicyRequest, com.google.cloud.binaryauthorization.v1beta1.Policy>
+      updatePolicySettings() {
     return ((BinauthzManagementServiceV1Beta1StubSettings) getStubSettings())
         .updatePolicySettings();
   }
@@ -135,6 +142,25 @@ public class BinauthzManagementServiceV1Beta1Settings
   public UnaryCallSettings<DeleteAttestorRequest, Empty> deleteAttestorSettings() {
     return ((BinauthzManagementServiceV1Beta1StubSettings) getStubSettings())
         .deleteAttestorSettings();
+  }
+
+  /** Returns the object with the settings used for calls to setIamPolicy. */
+  public UnaryCallSettings<SetIamPolicyRequest, Policy> setIamPolicySettings() {
+    return ((BinauthzManagementServiceV1Beta1StubSettings) getStubSettings())
+        .setIamPolicySettings();
+  }
+
+  /** Returns the object with the settings used for calls to getIamPolicy. */
+  public UnaryCallSettings<GetIamPolicyRequest, Policy> getIamPolicySettings() {
+    return ((BinauthzManagementServiceV1Beta1StubSettings) getStubSettings())
+        .getIamPolicySettings();
+  }
+
+  /** Returns the object with the settings used for calls to testIamPermissions. */
+  public UnaryCallSettings<TestIamPermissionsRequest, TestIamPermissionsResponse>
+      testIamPermissionsSettings() {
+    return ((BinauthzManagementServiceV1Beta1StubSettings) getStubSettings())
+        .testIamPermissionsSettings();
   }
 
   public static final BinauthzManagementServiceV1Beta1Settings create(
@@ -251,12 +277,16 @@ public class BinauthzManagementServiceV1Beta1Settings
     }
 
     /** Returns the builder for the settings used for calls to getPolicy. */
-    public UnaryCallSettings.Builder<GetPolicyRequest, Policy> getPolicySettings() {
+    public UnaryCallSettings.Builder<
+            GetPolicyRequest, com.google.cloud.binaryauthorization.v1beta1.Policy>
+        getPolicySettings() {
       return getStubSettingsBuilder().getPolicySettings();
     }
 
     /** Returns the builder for the settings used for calls to updatePolicy. */
-    public UnaryCallSettings.Builder<UpdatePolicyRequest, Policy> updatePolicySettings() {
+    public UnaryCallSettings.Builder<
+            UpdatePolicyRequest, com.google.cloud.binaryauthorization.v1beta1.Policy>
+        updatePolicySettings() {
       return getStubSettingsBuilder().updatePolicySettings();
     }
 
@@ -285,6 +315,22 @@ public class BinauthzManagementServiceV1Beta1Settings
     /** Returns the builder for the settings used for calls to deleteAttestor. */
     public UnaryCallSettings.Builder<DeleteAttestorRequest, Empty> deleteAttestorSettings() {
       return getStubSettingsBuilder().deleteAttestorSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to setIamPolicy. */
+    public UnaryCallSettings.Builder<SetIamPolicyRequest, Policy> setIamPolicySettings() {
+      return getStubSettingsBuilder().setIamPolicySettings();
+    }
+
+    /** Returns the builder for the settings used for calls to getIamPolicy. */
+    public UnaryCallSettings.Builder<GetIamPolicyRequest, Policy> getIamPolicySettings() {
+      return getStubSettingsBuilder().getIamPolicySettings();
+    }
+
+    /** Returns the builder for the settings used for calls to testIamPermissions. */
+    public UnaryCallSettings.Builder<TestIamPermissionsRequest, TestIamPermissionsResponse>
+        testIamPermissionsSettings() {
+      return getStubSettingsBuilder().testIamPermissionsSettings();
     }
 
     @Override

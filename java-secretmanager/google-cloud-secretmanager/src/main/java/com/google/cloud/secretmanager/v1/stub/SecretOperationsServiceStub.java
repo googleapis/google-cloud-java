@@ -17,10 +17,15 @@
 package com.google.cloud.secretmanager.v1.stub;
 
 import static com.google.cloud.secretmanager.v1.SecretOperationsServiceClient.ListBackupsPagedResponse;
+import static com.google.cloud.secretmanager.v1.SecretOperationsServiceClient.ListLocationsPagedResponse;
 
 import com.google.api.gax.core.BackgroundResource;
 import com.google.api.gax.rpc.OperationCallable;
 import com.google.api.gax.rpc.UnaryCallable;
+import com.google.cloud.location.GetLocationRequest;
+import com.google.cloud.location.ListLocationsRequest;
+import com.google.cloud.location.ListLocationsResponse;
+import com.google.cloud.location.Location;
 import com.google.cloud.secretmanager.v1.Backup;
 import com.google.cloud.secretmanager.v1.CreateBackupRequest;
 import com.google.cloud.secretmanager.v1.DeleteBackupRequest;
@@ -103,6 +108,19 @@ public abstract class SecretOperationsServiceStub implements BackgroundResource 
 
   public UnaryCallable<RestoreBackupRequest, Operation> restoreBackupCallable() {
     throw new UnsupportedOperationException("Not implemented: restoreBackupCallable()");
+  }
+
+  public UnaryCallable<ListLocationsRequest, ListLocationsPagedResponse>
+      listLocationsPagedCallable() {
+    throw new UnsupportedOperationException("Not implemented: listLocationsPagedCallable()");
+  }
+
+  public UnaryCallable<ListLocationsRequest, ListLocationsResponse> listLocationsCallable() {
+    throw new UnsupportedOperationException("Not implemented: listLocationsCallable()");
+  }
+
+  public UnaryCallable<GetLocationRequest, Location> getLocationCallable() {
+    throw new UnsupportedOperationException("Not implemented: getLocationCallable()");
   }
 
   @Override

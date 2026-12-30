@@ -13,8 +13,14 @@
             "GetCloudLocation": {
               "methods": ["getCloudLocation", "getCloudLocation", "getCloudLocation", "getCloudLocationCallable"]
             },
+            "GetLocation": {
+              "methods": ["getLocation", "getLocationCallable"]
+            },
             "ListCloudLocations": {
               "methods": ["listCloudLocations", "listCloudLocations", "listCloudLocations", "listCloudLocationsPagedCallable", "listCloudLocationsCallable"]
+            },
+            "ListLocations": {
+              "methods": ["listLocations", "listLocationsPagedCallable", "listLocationsCallable"]
             },
             "SearchCloudLocations": {
               "methods": ["searchCloudLocations", "searchCloudLocations", "searchCloudLocations", "searchCloudLocations", "searchCloudLocations", "searchCloudLocationsPagedCallable", "searchCloudLocationsCallable"]

@@ -42,6 +42,10 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Lists;
+import com.google.iam.v1.GetIamPolicyRequest;
+import com.google.iam.v1.SetIamPolicyRequest;
+import com.google.iam.v1.TestIamPermissionsRequest;
+import com.google.iam.v1.TestIamPermissionsResponse;
 import java.io.IOException;
 import java.util.List;
 import javax.annotation.Generated;
@@ -109,10 +113,32 @@ public class SystemPolicyV1Beta1StubSettings extends StubSettings<SystemPolicyV1
       ImmutableList.<String>builder().add("https://www.googleapis.com/auth/cloud-platform").build();
 
   private final UnaryCallSettings<GetSystemPolicyRequest, Policy> getSystemPolicySettings;
+  private final UnaryCallSettings<SetIamPolicyRequest, com.google.iam.v1.Policy>
+      setIamPolicySettings;
+  private final UnaryCallSettings<GetIamPolicyRequest, com.google.iam.v1.Policy>
+      getIamPolicySettings;
+  private final UnaryCallSettings<TestIamPermissionsRequest, TestIamPermissionsResponse>
+      testIamPermissionsSettings;
 
   /** Returns the object with the settings used for calls to getSystemPolicy. */
   public UnaryCallSettings<GetSystemPolicyRequest, Policy> getSystemPolicySettings() {
     return getSystemPolicySettings;
+  }
+
+  /** Returns the object with the settings used for calls to setIamPolicy. */
+  public UnaryCallSettings<SetIamPolicyRequest, com.google.iam.v1.Policy> setIamPolicySettings() {
+    return setIamPolicySettings;
+  }
+
+  /** Returns the object with the settings used for calls to getIamPolicy. */
+  public UnaryCallSettings<GetIamPolicyRequest, com.google.iam.v1.Policy> getIamPolicySettings() {
+    return getIamPolicySettings;
+  }
+
+  /** Returns the object with the settings used for calls to testIamPermissions. */
+  public UnaryCallSettings<TestIamPermissionsRequest, TestIamPermissionsResponse>
+      testIamPermissionsSettings() {
+    return testIamPermissionsSettings;
   }
 
   public SystemPolicyV1Beta1Stub createStub() throws IOException {
@@ -227,6 +253,9 @@ public class SystemPolicyV1Beta1StubSettings extends StubSettings<SystemPolicyV1
     super(settingsBuilder);
 
     getSystemPolicySettings = settingsBuilder.getSystemPolicySettings().build();
+    setIamPolicySettings = settingsBuilder.setIamPolicySettings().build();
+    getIamPolicySettings = settingsBuilder.getIamPolicySettings().build();
+    testIamPermissionsSettings = settingsBuilder.testIamPermissionsSettings().build();
   }
 
   @Override
@@ -243,6 +272,12 @@ public class SystemPolicyV1Beta1StubSettings extends StubSettings<SystemPolicyV1
       extends StubSettings.Builder<SystemPolicyV1Beta1StubSettings, Builder> {
     private final ImmutableList<UnaryCallSettings.Builder<?, ?>> unaryMethodSettingsBuilders;
     private final UnaryCallSettings.Builder<GetSystemPolicyRequest, Policy> getSystemPolicySettings;
+    private final UnaryCallSettings.Builder<SetIamPolicyRequest, com.google.iam.v1.Policy>
+        setIamPolicySettings;
+    private final UnaryCallSettings.Builder<GetIamPolicyRequest, com.google.iam.v1.Policy>
+        getIamPolicySettings;
+    private final UnaryCallSettings.Builder<TestIamPermissionsRequest, TestIamPermissionsResponse>
+        testIamPermissionsSettings;
     private static final ImmutableMap<String, ImmutableSet<StatusCode.Code>>
         RETRYABLE_CODE_DEFINITIONS;
 
@@ -271,9 +306,16 @@ public class SystemPolicyV1Beta1StubSettings extends StubSettings<SystemPolicyV1
       super(clientContext);
 
       getSystemPolicySettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      setIamPolicySettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      getIamPolicySettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      testIamPermissionsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
 
       unaryMethodSettingsBuilders =
-          ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(getSystemPolicySettings);
+          ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
+              getSystemPolicySettings,
+              setIamPolicySettings,
+              getIamPolicySettings,
+              testIamPermissionsSettings);
       initDefaults(this);
     }
 
@@ -281,9 +323,16 @@ public class SystemPolicyV1Beta1StubSettings extends StubSettings<SystemPolicyV1
       super(settings);
 
       getSystemPolicySettings = settings.getSystemPolicySettings.toBuilder();
+      setIamPolicySettings = settings.setIamPolicySettings.toBuilder();
+      getIamPolicySettings = settings.getIamPolicySettings.toBuilder();
+      testIamPermissionsSettings = settings.testIamPermissionsSettings.toBuilder();
 
       unaryMethodSettingsBuilders =
-          ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(getSystemPolicySettings);
+          ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
+              getSystemPolicySettings,
+              setIamPolicySettings,
+              getIamPolicySettings,
+              testIamPermissionsSettings);
     }
 
     private static Builder createDefault() {
@@ -316,6 +365,21 @@ public class SystemPolicyV1Beta1StubSettings extends StubSettings<SystemPolicyV1
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
 
+      builder
+          .setIamPolicySettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .getIamPolicySettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .testIamPermissionsSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
       return builder;
     }
 
@@ -337,6 +401,24 @@ public class SystemPolicyV1Beta1StubSettings extends StubSettings<SystemPolicyV1
     /** Returns the builder for the settings used for calls to getSystemPolicy. */
     public UnaryCallSettings.Builder<GetSystemPolicyRequest, Policy> getSystemPolicySettings() {
       return getSystemPolicySettings;
+    }
+
+    /** Returns the builder for the settings used for calls to setIamPolicy. */
+    public UnaryCallSettings.Builder<SetIamPolicyRequest, com.google.iam.v1.Policy>
+        setIamPolicySettings() {
+      return setIamPolicySettings;
+    }
+
+    /** Returns the builder for the settings used for calls to getIamPolicy. */
+    public UnaryCallSettings.Builder<GetIamPolicyRequest, com.google.iam.v1.Policy>
+        getIamPolicySettings() {
+      return getIamPolicySettings;
+    }
+
+    /** Returns the builder for the settings used for calls to testIamPermissions. */
+    public UnaryCallSettings.Builder<TestIamPermissionsRequest, TestIamPermissionsResponse>
+        testIamPermissionsSettings() {
+      return testIamPermissionsSettings;
     }
 
     @Override

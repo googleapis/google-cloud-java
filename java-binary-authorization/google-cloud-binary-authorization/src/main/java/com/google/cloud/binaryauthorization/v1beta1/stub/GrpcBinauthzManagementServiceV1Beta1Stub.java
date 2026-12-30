@@ -36,6 +36,10 @@ import com.google.cloud.binaryauthorization.v1beta1.ListAttestorsResponse;
 import com.google.cloud.binaryauthorization.v1beta1.Policy;
 import com.google.cloud.binaryauthorization.v1beta1.UpdateAttestorRequest;
 import com.google.cloud.binaryauthorization.v1beta1.UpdatePolicyRequest;
+import com.google.iam.v1.GetIamPolicyRequest;
+import com.google.iam.v1.SetIamPolicyRequest;
+import com.google.iam.v1.TestIamPermissionsRequest;
+import com.google.iam.v1.TestIamPermissionsResponse;
 import com.google.longrunning.stub.GrpcOperationsStub;
 import com.google.protobuf.Empty;
 import io.grpc.MethodDescriptor;
@@ -134,6 +138,40 @@ public class GrpcBinauthzManagementServiceV1Beta1Stub extends BinauthzManagement
               .setSampledToLocalTracing(true)
               .build();
 
+  private static final MethodDescriptor<SetIamPolicyRequest, com.google.iam.v1.Policy>
+      setIamPolicyMethodDescriptor =
+          MethodDescriptor.<SetIamPolicyRequest, com.google.iam.v1.Policy>newBuilder()
+              .setType(MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName("google.iam.v1.IAMPolicy/SetIamPolicy")
+              .setRequestMarshaller(ProtoUtils.marshaller(SetIamPolicyRequest.getDefaultInstance()))
+              .setResponseMarshaller(
+                  ProtoUtils.marshaller(com.google.iam.v1.Policy.getDefaultInstance()))
+              .setSampledToLocalTracing(true)
+              .build();
+
+  private static final MethodDescriptor<GetIamPolicyRequest, com.google.iam.v1.Policy>
+      getIamPolicyMethodDescriptor =
+          MethodDescriptor.<GetIamPolicyRequest, com.google.iam.v1.Policy>newBuilder()
+              .setType(MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName("google.iam.v1.IAMPolicy/GetIamPolicy")
+              .setRequestMarshaller(ProtoUtils.marshaller(GetIamPolicyRequest.getDefaultInstance()))
+              .setResponseMarshaller(
+                  ProtoUtils.marshaller(com.google.iam.v1.Policy.getDefaultInstance()))
+              .setSampledToLocalTracing(true)
+              .build();
+
+  private static final MethodDescriptor<TestIamPermissionsRequest, TestIamPermissionsResponse>
+      testIamPermissionsMethodDescriptor =
+          MethodDescriptor.<TestIamPermissionsRequest, TestIamPermissionsResponse>newBuilder()
+              .setType(MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName("google.iam.v1.IAMPolicy/TestIamPermissions")
+              .setRequestMarshaller(
+                  ProtoUtils.marshaller(TestIamPermissionsRequest.getDefaultInstance()))
+              .setResponseMarshaller(
+                  ProtoUtils.marshaller(TestIamPermissionsResponse.getDefaultInstance()))
+              .setSampledToLocalTracing(true)
+              .build();
+
   private final UnaryCallable<GetPolicyRequest, Policy> getPolicyCallable;
   private final UnaryCallable<UpdatePolicyRequest, Policy> updatePolicyCallable;
   private final UnaryCallable<CreateAttestorRequest, Attestor> createAttestorCallable;
@@ -143,6 +181,10 @@ public class GrpcBinauthzManagementServiceV1Beta1Stub extends BinauthzManagement
   private final UnaryCallable<ListAttestorsRequest, ListAttestorsPagedResponse>
       listAttestorsPagedCallable;
   private final UnaryCallable<DeleteAttestorRequest, Empty> deleteAttestorCallable;
+  private final UnaryCallable<SetIamPolicyRequest, com.google.iam.v1.Policy> setIamPolicyCallable;
+  private final UnaryCallable<GetIamPolicyRequest, com.google.iam.v1.Policy> getIamPolicyCallable;
+  private final UnaryCallable<TestIamPermissionsRequest, TestIamPermissionsResponse>
+      testIamPermissionsCallable;
 
   private final BackgroundResource backgroundResources;
   private final GrpcOperationsStub operationsStub;
@@ -266,6 +308,40 @@ public class GrpcBinauthzManagementServiceV1Beta1Stub extends BinauthzManagement
                 })
             .setResourceNameExtractor(request -> request.getName())
             .build();
+    GrpcCallSettings<SetIamPolicyRequest, com.google.iam.v1.Policy> setIamPolicyTransportSettings =
+        GrpcCallSettings.<SetIamPolicyRequest, com.google.iam.v1.Policy>newBuilder()
+            .setMethodDescriptor(setIamPolicyMethodDescriptor)
+            .setParamsExtractor(
+                request -> {
+                  RequestParamsBuilder builder = RequestParamsBuilder.create();
+                  builder.add("resource", String.valueOf(request.getResource()));
+                  return builder.build();
+                })
+            .setResourceNameExtractor(request -> request.getResource())
+            .build();
+    GrpcCallSettings<GetIamPolicyRequest, com.google.iam.v1.Policy> getIamPolicyTransportSettings =
+        GrpcCallSettings.<GetIamPolicyRequest, com.google.iam.v1.Policy>newBuilder()
+            .setMethodDescriptor(getIamPolicyMethodDescriptor)
+            .setParamsExtractor(
+                request -> {
+                  RequestParamsBuilder builder = RequestParamsBuilder.create();
+                  builder.add("resource", String.valueOf(request.getResource()));
+                  return builder.build();
+                })
+            .setResourceNameExtractor(request -> request.getResource())
+            .build();
+    GrpcCallSettings<TestIamPermissionsRequest, TestIamPermissionsResponse>
+        testIamPermissionsTransportSettings =
+            GrpcCallSettings.<TestIamPermissionsRequest, TestIamPermissionsResponse>newBuilder()
+                .setMethodDescriptor(testIamPermissionsMethodDescriptor)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("resource", String.valueOf(request.getResource()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getResource())
+                .build();
 
     this.getPolicyCallable =
         callableFactory.createUnaryCallable(
@@ -291,6 +367,17 @@ public class GrpcBinauthzManagementServiceV1Beta1Stub extends BinauthzManagement
     this.deleteAttestorCallable =
         callableFactory.createUnaryCallable(
             deleteAttestorTransportSettings, settings.deleteAttestorSettings(), clientContext);
+    this.setIamPolicyCallable =
+        callableFactory.createUnaryCallable(
+            setIamPolicyTransportSettings, settings.setIamPolicySettings(), clientContext);
+    this.getIamPolicyCallable =
+        callableFactory.createUnaryCallable(
+            getIamPolicyTransportSettings, settings.getIamPolicySettings(), clientContext);
+    this.testIamPermissionsCallable =
+        callableFactory.createUnaryCallable(
+            testIamPermissionsTransportSettings,
+            settings.testIamPermissionsSettings(),
+            clientContext);
 
     this.backgroundResources =
         new BackgroundResourceAggregation(clientContext.getBackgroundResources());
@@ -339,6 +426,22 @@ public class GrpcBinauthzManagementServiceV1Beta1Stub extends BinauthzManagement
   @Override
   public UnaryCallable<DeleteAttestorRequest, Empty> deleteAttestorCallable() {
     return deleteAttestorCallable;
+  }
+
+  @Override
+  public UnaryCallable<SetIamPolicyRequest, com.google.iam.v1.Policy> setIamPolicyCallable() {
+    return setIamPolicyCallable;
+  }
+
+  @Override
+  public UnaryCallable<GetIamPolicyRequest, com.google.iam.v1.Policy> getIamPolicyCallable() {
+    return getIamPolicyCallable;
+  }
+
+  @Override
+  public UnaryCallable<TestIamPermissionsRequest, TestIamPermissionsResponse>
+      testIamPermissionsCallable() {
+    return testIamPermissionsCallable;
   }
 
   @Override

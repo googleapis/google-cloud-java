@@ -17,6 +17,7 @@
 package com.google.cloud.translate.v3beta1.stub;
 
 import static com.google.cloud.translate.v3beta1.TranslationServiceClient.ListGlossariesPagedResponse;
+import static com.google.cloud.translate.v3beta1.TranslationServiceClient.ListLocationsPagedResponse;
 
 import com.google.api.core.ApiFunction;
 import com.google.api.core.ApiFuture;
@@ -49,6 +50,10 @@ import com.google.api.gax.rpc.StubSettings;
 import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.api.gax.rpc.UnaryCallSettings;
 import com.google.api.gax.rpc.UnaryCallable;
+import com.google.cloud.location.GetLocationRequest;
+import com.google.cloud.location.ListLocationsRequest;
+import com.google.cloud.location.ListLocationsResponse;
+import com.google.cloud.location.Location;
 import com.google.cloud.translate.v3beta1.BatchTranslateDocumentMetadata;
 import com.google.cloud.translate.v3beta1.BatchTranslateDocumentRequest;
 import com.google.cloud.translate.v3beta1.BatchTranslateDocumentResponse;
@@ -208,6 +213,10 @@ public class TranslationServiceStubSettings extends StubSettings<TranslationServ
           DeleteGlossaryRequest, DeleteGlossaryResponse, DeleteGlossaryMetadata>
       deleteGlossaryOperationSettings;
   private final UnaryCallSettings<RefineTextRequest, RefineTextResponse> refineTextSettings;
+  private final PagedCallSettings<
+          ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
+      listLocationsSettings;
+  private final UnaryCallSettings<GetLocationRequest, Location> getLocationSettings;
 
   private static final PagedListDescriptor<ListGlossariesRequest, ListGlossariesResponse, Glossary>
       LIST_GLOSSARIES_PAGE_STR_DESC =
@@ -244,6 +253,40 @@ public class TranslationServiceStubSettings extends StubSettings<TranslationServ
             }
           };
 
+  private static final PagedListDescriptor<ListLocationsRequest, ListLocationsResponse, Location>
+      LIST_LOCATIONS_PAGE_STR_DESC =
+          new PagedListDescriptor<ListLocationsRequest, ListLocationsResponse, Location>() {
+            @Override
+            public String emptyToken() {
+              return "";
+            }
+
+            @Override
+            public ListLocationsRequest injectToken(ListLocationsRequest payload, String token) {
+              return ListLocationsRequest.newBuilder(payload).setPageToken(token).build();
+            }
+
+            @Override
+            public ListLocationsRequest injectPageSize(ListLocationsRequest payload, int pageSize) {
+              return ListLocationsRequest.newBuilder(payload).setPageSize(pageSize).build();
+            }
+
+            @Override
+            public Integer extractPageSize(ListLocationsRequest payload) {
+              return payload.getPageSize();
+            }
+
+            @Override
+            public String extractNextToken(ListLocationsResponse payload) {
+              return payload.getNextPageToken();
+            }
+
+            @Override
+            public Iterable<Location> extractResources(ListLocationsResponse payload) {
+              return payload.getLocationsList();
+            }
+          };
+
   private static final PagedListResponseFactory<
           ListGlossariesRequest, ListGlossariesResponse, ListGlossariesPagedResponse>
       LIST_GLOSSARIES_PAGE_STR_FACT =
@@ -258,6 +301,23 @@ public class TranslationServiceStubSettings extends StubSettings<TranslationServ
               PageContext<ListGlossariesRequest, ListGlossariesResponse, Glossary> pageContext =
                   PageContext.create(callable, LIST_GLOSSARIES_PAGE_STR_DESC, request, context);
               return ListGlossariesPagedResponse.createAsync(pageContext, futureResponse);
+            }
+          };
+
+  private static final PagedListResponseFactory<
+          ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
+      LIST_LOCATIONS_PAGE_STR_FACT =
+          new PagedListResponseFactory<
+              ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>() {
+            @Override
+            public ApiFuture<ListLocationsPagedResponse> getFuturePagedResponse(
+                UnaryCallable<ListLocationsRequest, ListLocationsResponse> callable,
+                ListLocationsRequest request,
+                ApiCallContext context,
+                ApiFuture<ListLocationsResponse> futureResponse) {
+              PageContext<ListLocationsRequest, ListLocationsResponse, Location> pageContext =
+                  PageContext.create(callable, LIST_LOCATIONS_PAGE_STR_DESC, request, context);
+              return ListLocationsPagedResponse.createAsync(pageContext, futureResponse);
             }
           };
 
@@ -348,6 +408,17 @@ public class TranslationServiceStubSettings extends StubSettings<TranslationServ
   /** Returns the object with the settings used for calls to refineText. */
   public UnaryCallSettings<RefineTextRequest, RefineTextResponse> refineTextSettings() {
     return refineTextSettings;
+  }
+
+  /** Returns the object with the settings used for calls to listLocations. */
+  public PagedCallSettings<ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
+      listLocationsSettings() {
+    return listLocationsSettings;
+  }
+
+  /** Returns the object with the settings used for calls to getLocation. */
+  public UnaryCallSettings<GetLocationRequest, Location> getLocationSettings() {
+    return getLocationSettings;
   }
 
   public TranslationServiceStub createStub() throws IOException {
@@ -478,6 +549,8 @@ public class TranslationServiceStubSettings extends StubSettings<TranslationServ
     deleteGlossarySettings = settingsBuilder.deleteGlossarySettings().build();
     deleteGlossaryOperationSettings = settingsBuilder.deleteGlossaryOperationSettings().build();
     refineTextSettings = settingsBuilder.refineTextSettings().build();
+    listLocationsSettings = settingsBuilder.listLocationsSettings().build();
+    getLocationSettings = settingsBuilder.getLocationSettings().build();
   }
 
   @Override
@@ -529,6 +602,10 @@ public class TranslationServiceStubSettings extends StubSettings<TranslationServ
         deleteGlossaryOperationSettings;
     private final UnaryCallSettings.Builder<RefineTextRequest, RefineTextResponse>
         refineTextSettings;
+    private final PagedCallSettings.Builder<
+            ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
+        listLocationsSettings;
+    private final UnaryCallSettings.Builder<GetLocationRequest, Location> getLocationSettings;
     private static final ImmutableMap<String, ImmutableSet<StatusCode.Code>>
         RETRYABLE_CODE_DEFINITIONS;
 
@@ -597,6 +674,8 @@ public class TranslationServiceStubSettings extends StubSettings<TranslationServ
       deleteGlossarySettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       deleteGlossaryOperationSettings = OperationCallSettings.newBuilder();
       refineTextSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      listLocationsSettings = PagedCallSettings.newBuilder(LIST_LOCATIONS_PAGE_STR_FACT);
+      getLocationSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
 
       unaryMethodSettingsBuilders =
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
@@ -610,7 +689,9 @@ public class TranslationServiceStubSettings extends StubSettings<TranslationServ
               listGlossariesSettings,
               getGlossarySettings,
               deleteGlossarySettings,
-              refineTextSettings);
+              refineTextSettings,
+              listLocationsSettings,
+              getLocationSettings);
       initDefaults(this);
     }
 
@@ -634,6 +715,8 @@ public class TranslationServiceStubSettings extends StubSettings<TranslationServ
       deleteGlossarySettings = settings.deleteGlossarySettings.toBuilder();
       deleteGlossaryOperationSettings = settings.deleteGlossaryOperationSettings.toBuilder();
       refineTextSettings = settings.refineTextSettings.toBuilder();
+      listLocationsSettings = settings.listLocationsSettings.toBuilder();
+      getLocationSettings = settings.getLocationSettings.toBuilder();
 
       unaryMethodSettingsBuilders =
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
@@ -647,7 +730,9 @@ public class TranslationServiceStubSettings extends StubSettings<TranslationServ
               listGlossariesSettings,
               getGlossarySettings,
               deleteGlossarySettings,
-              refineTextSettings);
+              refineTextSettings,
+              listLocationsSettings,
+              getLocationSettings);
     }
 
     private static Builder createDefault() {
@@ -727,6 +812,16 @@ public class TranslationServiceStubSettings extends StubSettings<TranslationServ
 
       builder
           .refineTextSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .listLocationsSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .getLocationSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
 
@@ -936,6 +1031,18 @@ public class TranslationServiceStubSettings extends StubSettings<TranslationServ
     /** Returns the builder for the settings used for calls to refineText. */
     public UnaryCallSettings.Builder<RefineTextRequest, RefineTextResponse> refineTextSettings() {
       return refineTextSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to listLocations. */
+    public PagedCallSettings.Builder<
+            ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
+        listLocationsSettings() {
+      return listLocationsSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to getLocation. */
+    public UnaryCallSettings.Builder<GetLocationRequest, Location> getLocationSettings() {
+      return getLocationSettings;
     }
 
     @Override

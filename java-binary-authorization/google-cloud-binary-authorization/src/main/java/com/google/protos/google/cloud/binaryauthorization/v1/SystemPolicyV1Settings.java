@@ -27,6 +27,11 @@ import com.google.api.gax.rpc.ClientContext;
 import com.google.api.gax.rpc.ClientSettings;
 import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.api.gax.rpc.UnaryCallSettings;
+import com.google.iam.v1.GetIamPolicyRequest;
+import com.google.iam.v1.Policy;
+import com.google.iam.v1.SetIamPolicyRequest;
+import com.google.iam.v1.TestIamPermissionsRequest;
+import com.google.iam.v1.TestIamPermissionsResponse;
 import com.google.protos.google.cloud.binaryauthorization.v1.stub.SystemPolicyV1StubSettings;
 import java.io.IOException;
 import java.util.List;
@@ -92,6 +97,22 @@ public class SystemPolicyV1Settings extends ClientSettings<SystemPolicyV1Setting
   public UnaryCallSettings<Service.GetSystemPolicyRequest, Resources.Policy>
       getSystemPolicySettings() {
     return ((SystemPolicyV1StubSettings) getStubSettings()).getSystemPolicySettings();
+  }
+
+  /** Returns the object with the settings used for calls to setIamPolicy. */
+  public UnaryCallSettings<SetIamPolicyRequest, Policy> setIamPolicySettings() {
+    return ((SystemPolicyV1StubSettings) getStubSettings()).setIamPolicySettings();
+  }
+
+  /** Returns the object with the settings used for calls to getIamPolicy. */
+  public UnaryCallSettings<GetIamPolicyRequest, Policy> getIamPolicySettings() {
+    return ((SystemPolicyV1StubSettings) getStubSettings()).getIamPolicySettings();
+  }
+
+  /** Returns the object with the settings used for calls to testIamPermissions. */
+  public UnaryCallSettings<TestIamPermissionsRequest, TestIamPermissionsResponse>
+      testIamPermissionsSettings() {
+    return ((SystemPolicyV1StubSettings) getStubSettings()).testIamPermissionsSettings();
   }
 
   public static final SystemPolicyV1Settings create(SystemPolicyV1StubSettings stub)
@@ -210,6 +231,22 @@ public class SystemPolicyV1Settings extends ClientSettings<SystemPolicyV1Setting
     public UnaryCallSettings.Builder<Service.GetSystemPolicyRequest, Resources.Policy>
         getSystemPolicySettings() {
       return getStubSettingsBuilder().getSystemPolicySettings();
+    }
+
+    /** Returns the builder for the settings used for calls to setIamPolicy. */
+    public UnaryCallSettings.Builder<SetIamPolicyRequest, Policy> setIamPolicySettings() {
+      return getStubSettingsBuilder().setIamPolicySettings();
+    }
+
+    /** Returns the builder for the settings used for calls to getIamPolicy. */
+    public UnaryCallSettings.Builder<GetIamPolicyRequest, Policy> getIamPolicySettings() {
+      return getStubSettingsBuilder().getIamPolicySettings();
+    }
+
+    /** Returns the builder for the settings used for calls to testIamPermissions. */
+    public UnaryCallSettings.Builder<TestIamPermissionsRequest, TestIamPermissionsResponse>
+        testIamPermissionsSettings() {
+      return getStubSettingsBuilder().testIamPermissionsSettings();
     }
 
     @Override
