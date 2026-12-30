@@ -140,13 +140,58 @@ jobs:
           path: ~/.sonar/cache
           key: ${{ runner.os }}-sonar
           restore-keys: ${{ runner.os }}-sonar
-      # Install the target module and its local upstream reactor dependencies before running tests.
+      # Strip repository-ID tracking files (_remote.repositories) and negative-cache markers
+      # (*.lastUpdated) from the restored Maven cache so cached release artifacts are reused
+      # across modules that declare different repository IDs (maven-central vs central).
+      - name: Normalize restored Maven cache
+        shell: bash
+        run: |
+          if [[ -d "${HOME}/.m2/repository" ]]; then
+            find "${HOME}/.m2/repository" -type f \( -name '_remote.repositories' -o -name '*.lastUpdated' \) -delete || true
+          fi
+      # Install only the target module's submodules, their Maven reactor dependencies (--also-make),
+      # and shared POM-only BOMs imported via <scope>import</scope> so unrelated modules are skipped.
       - name: Install module dependencies
         shell: bash
-        run: .kokoro/build.sh
         env:
-          BUILD_SUBDIR: ${{ matrix.module }}
-          JOB_TYPE: install
+          MODULE: ${{ matrix.module }}
+        run: |
+          source ./.kokoro/common.sh
+          parse_submodules "${MODULE}"
+          # Include lightweight POM-only BOM descriptors that Maven --also-make does not always
+          # add automatically when imported via <scope>import</scope>.
+          bom_modules=(
+            'sdk-platform-java/java-shared-dependencies'
+            'sdk-platform-java/java-shared-dependencies/first-party-dependencies'
+            'sdk-platform-java/java-shared-dependencies/third-party-dependencies'
+            'sdk-platform-java/gapic-generator-java-bom'
+            'sdk-platform-java/gax-java/gax-bom'
+            'sdk-platform-java/java-core/google-cloud-core-bom'
+            'google-auth-library-java/bom'
+            'java-monitoring/google-cloud-monitoring-bom'
+            'gapic-libraries-bom'
+          )
+          project_list="${submodules}"
+          for bom in "${bom_modules[@]}"; do
+            if [[ ",${project_list}," != *",${bom},"* ]]; then
+              project_list="${project_list},${bom}"
+            fi
+          done
+          # Use a 4-retry exponential backoff window (15s+30s+60s+120s) to survive brief Maven
+          # Central hiccups, and deactivate clirr-compatibility-check to avoid duplicate compiles.
+          retry_with_backoff 4 15 \
+            mvn install --projects "${project_list}" --also-make \
+              -B -ntp \
+              -Pquick-build \
+              -P=-clirr-compatibility-check \
+              -DtrimStackTrace=false \
+              -Dorg.slf4j.simpleLogger.showDateTime=true \
+              -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
+              -DskipTests=true \
+              -Dmaven.javadoc.skip=true \
+              -Dgcloud.download.skip=true \
+              -Dmaven.wagon.http.retryHandler.count=5 \
+              -T 1C
       # Run unit tests with JaCoCo enabled and invoke jacoco:report explicitly so modules that
       # bind report generation to a later phase (such as prepare-package) still emit jacoco.xml.
       - name: Run unit tests with JaCoCo
