@@ -32,6 +32,7 @@ import com.google.cloud.storage.Acl.User;
 import com.google.cloud.storage.BlobInfo.CustomerEncryption;
 import com.google.cloud.storage.BlobInfo.ObjectContexts;
 import com.google.cloud.storage.BlobInfo.ObjectCustomContextPayload;
+import com.google.cloud.storage.Storage.BlobField;
 import com.google.cloud.storage.UnifiedOpts.NamedField;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
@@ -94,6 +95,8 @@ public class BlobInfoTest {
       Collections.singletonMap("contextKey", payload);
   private static final ObjectContexts OBJECT_CONTEXTS =
       ObjectContexts.newBuilder().setCustom(customContexts).build();
+  private static final ObjectContexts EMPTY_CONTEXTS =
+      ObjectContexts.newBuilder().setCustom(ImmutableMap.of()).build();
 
   private static final BlobInfo BLOB_INFO =
       BlobInfo.newBuilder("b", "n", GENERATION)
@@ -357,6 +360,48 @@ public class BlobInfoTest {
   @Test
   public void testBlobId() {
     assertEquals(BlobId.of("b", "n", GENERATION), BLOB_INFO.getBlobId());
+  }
+
+  @Test
+  public void modifiedFields_clearMapsOnNewBuilder() {
+    BlobInfo empty =
+        BlobInfo.newBuilder("bucket", "object")
+            .setMetadata(ImmutableMap.of())
+            .setContexts(EMPTY_CONTEXTS)
+            .build();
+    BlobInfo cleared =
+        BlobInfo.newBuilder("bucket", "object").setMetadata(null).setContexts(null).build();
+
+    assertThat(empty.getModifiedFields())
+        .containsExactly(BlobField.METADATA, BlobField.OBJECT_CONTEXTS);
+    assertThat(cleared.getModifiedFields())
+        .containsExactly(BlobField.METADATA, BlobField.OBJECT_CONTEXTS);
+  }
+
+  @Test
+  public void modifiedFields_toBuilderWithUnsetMaps() {
+    BlobInfo base = BlobInfo.newBuilder("bucket", "object").build();
+
+    assertThat(base.toBuilder().setMetadata(ImmutableMap.of()).build().getModifiedFields())
+        .containsExactly(BlobField.METADATA);
+    assertThat(base.toBuilder().setMetadata(null).build().getModifiedFields())
+        .containsExactly(BlobField.METADATA);
+    assertThat(base.toBuilder().setContexts(EMPTY_CONTEXTS).build().getModifiedFields())
+        .containsExactly(BlobField.OBJECT_CONTEXTS);
+    assertThat(base.toBuilder().setContexts(null).build().getModifiedFields())
+        .containsExactly(BlobField.OBJECT_CONTEXTS);
+  }
+
+  @Test
+  public void modifiedFields_clearPopulatedMaps() {
+    BlobInfo empty =
+        BLOB_INFO.toBuilder().setMetadata(ImmutableMap.of()).setContexts(EMPTY_CONTEXTS).build();
+    BlobInfo cleared = BLOB_INFO.toBuilder().setMetadata(null).setContexts(null).build();
+
+    assertThat(empty.getModifiedFields().stream().map(NamedField::getGrpcName))
+        .containsExactly("metadata.n1", "metadata.n2", "contexts.custom.contextKey");
+    assertThat(cleared.getModifiedFields().stream().map(NamedField::getGrpcName))
+        .containsExactly("metadata.n1", "metadata.n2", "contexts");
   }
 
   @Test

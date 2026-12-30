@@ -45,7 +45,10 @@ import com.google.cloud.storage.BucketInfo.LifecycleRule.LifecycleCondition;
 import com.google.cloud.storage.BucketInfo.LifecycleRule.SetStorageClassLifecycleAction;
 import com.google.cloud.storage.BucketInfo.PublicAccessPrevention;
 import com.google.cloud.storage.Conversions.Codec;
+import com.google.cloud.storage.Storage.BucketField;
+import com.google.cloud.storage.UnifiedOpts.NamedField;
 import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableMap;
 import java.io.IOException;
 import java.io.StringWriter;
 import java.util.Arrays;
@@ -192,6 +195,45 @@ public class BucketInfoTest {
   public void testToBuilderIncomplete() throws Exception {
     BucketInfo incompleteBucketInfo = BucketInfo.newBuilder("b").build();
     compareBuckets(incompleteBucketInfo, incompleteBucketInfo.toBuilder().build());
+  }
+
+  @Test
+  public void modifiedFields_clearLabelsOnNewBuilder() {
+    BucketInfo empty = BucketInfo.newBuilder("bucket").setLabels(ImmutableMap.of()).build();
+    BucketInfo cleared = BucketInfo.newBuilder("bucket").setLabels(null).build();
+
+    assertThat(empty.getModifiedFields()).containsExactly(BucketField.LABELS);
+    assertThat(cleared.getModifiedFields()).containsExactly(BucketField.LABELS);
+  }
+
+  @Test
+  public void modifiedFields_toBuilderWithUnsetLabels() {
+    BucketInfo base = BucketInfo.of("bucket");
+    BucketInfo empty = base.toBuilder().setLabels(ImmutableMap.of()).build();
+    BucketInfo cleared = base.toBuilder().setLabels(null).build();
+
+    assertThat(empty.getModifiedFields()).containsExactly(BucketField.LABELS);
+    assertThat(cleared.getModifiedFields()).containsExactly(BucketField.LABELS);
+  }
+
+  @Test
+  public void modifiedFields_clearPopulatedLabels() {
+    BucketInfo empty = BUCKET_INFO.toBuilder().setLabels(ImmutableMap.of()).build();
+    BucketInfo cleared = BUCKET_INFO.toBuilder().setLabels(null).build();
+
+    assertThat(empty.getModifiedFields().stream().map(NamedField::getGrpcName))
+        .containsExactly("labels.label1", "labels.label2");
+    assertThat(cleared.getModifiedFields().stream().map(NamedField::getGrpcName))
+        .containsExactly("labels.label1", "labels.label2");
+  }
+
+  @Test
+  public void modifiedFields_updateOneLabel() {
+    BucketInfo updated =
+        BUCKET_INFO.toBuilder().setLabels(ImmutableMap.of("label1", "updated")).build();
+
+    assertThat(updated.getModifiedFields().stream().map(NamedField::getGrpcName))
+        .containsExactly("labels.label1");
   }
 
   @Test
