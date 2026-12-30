@@ -20,9 +20,12 @@ import static com.google.common.base.Preconditions.checkNotNull;
 import com.google.common.collect.ImmutableSet;
 
 /**
- * Configures error-message and regular-expression retry rules for job creation ({@link
- * BigQuery.JobOption#bigQueryRetryConfig(BigQueryRetryConfig)}) and query job polling ({@link
- * Job#waitFor(BigQueryRetryConfig, com.google.cloud.RetryOption...)}).
+ * Configures error-message and regular-expression retry rules for job creation, initial query
+ * submission ({@link BigQuery.JobOption#bigQueryRetryConfig(BigQueryRetryConfig)}), and query
+ * polling ({@link Job#waitFor(BigQueryRetryConfig, com.google.cloud.RetryOption...)}).
+ *
+ * <p>This class controls only which BigQuery error messages match. See {@link BigQueryOptions} for
+ * retry timing, attempt limits, and how client-wide, per-call, and polling retry layers combine.
  *
  * <p>BigQuery surfaces some transient errors (such as rate limits) with non-5xx HTTP status codes
  * or inside job error payloads that default HTTP retries do not cover (see {@link

@@ -663,7 +663,23 @@ public interface BigQuery extends Service<BigQueryOptions>, AutoCloseable {
     }
   }
 
-  /** Class for specifying job get, create, and query options. */
+  /**
+   * Per-call options for job RPCs.
+   *
+   * <p>Options fall into two categories:
+   *
+   * <ul>
+   *   <li>REST request parameter: {@link #fields(JobField...)} sets the BigQuery REST {@code
+   *       fields} partial-response query parameter on {@code jobs.insert} and {@code jobs.get} (see
+   *       <a
+   *       href="https://docs.cloud.google.com/bigquery/docs/api-performance#partial-response">Partial
+   *       response</a>).
+   *   <li>Client-side retry overrides (never sent over HTTP): {@link #retryOptions(RetryOption...)}
+   *       and {@link #bigQueryRetryConfig(BigQueryRetryConfig)} configure retries for job creation
+   *       and initial query submission. See {@link BigQueryOptions} for how client-wide, per-call,
+   *       and polling retry settings interact.
+   * </ul>
+   */
   class JobOption extends Option {
 
     private static final long serialVersionUID = -3111736712316353664L;
@@ -673,11 +689,14 @@ public interface BigQuery extends Service<BigQueryOptions>, AutoCloseable {
     }
 
     /**
-     * Returns an option to specify the job's fields to be returned by the RPC call. If this option
-     * is not provided all job's fields are returned. {@code JobOption.fields()} can be used to
-     * specify only the fields of interest. {@link JobInfo#getJobId()} as well as type-specific
-     * configuration (e.g. {@link QueryJobConfiguration#getQuery()} for Query Jobs) are always
-     * returned, even if not specified.
+     * Restricts which {@link Job} fields BigQuery returns via the REST {@code fields} query
+     * parameter (partial response), reducing payload size and deserialization overhead (for
+     * example, passing {@link JobField#STATUS} when polling or no fields to check existence without
+     * fetching large {@link JobField#STATISTICS} query plans).
+     *
+     * <p>If omitted, all job fields are returned. {@link JobField#JOB_REFERENCE} ({@link
+     * JobInfo#getJobId()}) and {@link JobField#CONFIGURATION} are always included. Applies to
+     * {@code jobs.insert} and {@code jobs.get} calls rather than {@code jobs.query} responses.
      */
     public static JobOption fields(JobField... fields) {
       return new JobOption(
@@ -685,28 +704,33 @@ public interface BigQuery extends Service<BigQueryOptions>, AutoCloseable {
     }
 
     /**
-     * Returns an option that sets the {@link BigQueryRetryConfig} for job creation calls such as
-     * {@link BigQuery#create(JobInfo, JobOption...)} and {@link Table} job helpers. Not applied to
-     * query result polling (use {@link Job#waitFor(BigQueryRetryConfig, RetryOption...)}), {@link
-     * BigQuery#getJob(JobId, JobOption...)}, or {@link Job#reload(JobOption...)}.
-     *
-     * <p>Replaces the default rate-limit rules from {@link BigQueryErrorMessages}. Pass {@code
-     * BigQueryRetryConfig.newBuilder().build()} to disable message-based retries on job creation.
+     * Client-side option setting {@link BigQueryRetryConfig} for job creation and initial query
+     * submission calls (never sent over HTTP, and ignored by read-only job lookups and completion
+     * polling). Replaces default rate-limit rules from {@link BigQueryErrorMessages}. Pass {@code
+     * BigQueryRetryConfig.newBuilder().build()} to disable message-based retries on that call.
      */
     public static JobOption bigQueryRetryConfig(BigQueryRetryConfig bigQueryRetryConfig) {
       return new JobOption(BigQueryRpc.Option.BIGQUERY_RETRY_CONFIG, bigQueryRetryConfig);
     }
 
     /**
-     * Returns an option that merges per-call {@link RetryOption} overrides onto {@link
-     * BigQueryOptions#getRetrySettings()} for job creation calls such as {@link
-     * BigQuery#create(JobInfo, JobOption...)} and {@link Table} job helpers. Not applied to query
-     * result polling (use {@link Job#waitFor(BigQueryRetryConfig, RetryOption...)}), {@link
-     * BigQuery#getJob(JobId, JobOption...)}, or {@link Job#reload(JobOption...)}.
+     * Client-side option that overrides individual retry timing and attempt-limit fields on {@link
+     * BigQueryOptions#getRetrySettings()} (via {@link RetryOption#mergeToSettings}) for job
+     * creation and initial query submission calls (never sent over HTTP, and ignored by read-only
+     * job lookups and completion polling).
      *
-     * <p>{@link RetryOption#totalTimeoutDuration(java.time.Duration)} is checked between retry
-     * attempts and does not cap the per-attempt HTTP read timeout in {@link
-     * BigQueryOptions#getTransportOptions()}.
+     * <p>{@link RetryOption} overrides backoff and operation-bound fields (such as total timeout,
+     * max attempts, and retry delays) while leaving unspecified fields inherited from {@link
+     * BigQueryOptions#getRetrySettings()}. Whichever bound ({@link
+     * RetryOption#totalTimeoutDuration(java.time.Duration)} or {@link
+     * RetryOption#maxAttempts(int)}) is reached first stops retries (pass {@code
+     * RetryOption.maxAttempts(1)} to disable retries for a call). Per-attempt HTTP timeouts are not
+     * configurable via {@link RetryOption}. Configure them on the client via {@link
+     * com.google.cloud.http.HttpTransportOptions}.
+     *
+     * <p>See <a href="https://docs.cloud.google.com/java/docs/client-retries">Configure client-side
+     * retries</a> for exponential backoff, jitter, and timeout behavior, and {@link
+     * BigQueryOptions} for how client-wide, per-call, and polling retry settings interact.
      */
     public static JobOption retryOptions(RetryOption... options) {
       return new JobOption(BigQueryRpc.Option.RETRY_OPTIONS, options);

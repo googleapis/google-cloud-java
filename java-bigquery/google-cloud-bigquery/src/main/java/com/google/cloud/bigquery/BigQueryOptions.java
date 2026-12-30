@@ -34,14 +34,38 @@ import java.util.Set;
 /**
  * Configuration options for creating a {@link BigQuery} client.
  *
- * <p>Configure overall retry bounds (such as maximum attempts, retry delays, and total timeout) via
- * {@link Builder#setRetrySettings(com.google.api.gax.retrying.RetrySettings)}. Configure
- * per-attempt HTTP connect and read timeouts via {@link
- * Builder#setTransportOptions(TransportOptions)} with {@link HttpTransportOptions} (by default,
- * {@link #getDefaultHttpTransportOptions()} sets a 60-second read timeout).
+ * <p>Retry and timeout configuration is organized into three layers:
  *
- * <p>For message-based retries on job creation and query job status polling, see {@link
- * BigQueryRetryConfig}.
+ * <ul>
+ *   <li>Client-wide defaults on this builder: retry timing via {@link
+ *       Builder#setRetrySettings(com.google.api.gax.retrying.RetrySettings)}, per-attempt HTTP
+ *       socket timeouts via {@link Builder#setTransportOptions(TransportOptions)} with {@link
+ *       HttpTransportOptions} (see {@link #getDefaultHttpTransportOptions()}), and exception retry
+ *       rules via {@link Builder#setResultRetryAlgorithm(ResultRetryAlgorithm)}.
+ *   <li>Per-call submission overrides on job creation and initial query submission via {@link
+ *       BigQuery.JobOption}.
+ *   <li>Job completion polling via {@link Job#waitFor(BigQueryRetryConfig,
+ *       com.google.cloud.RetryOption...)}.
+ * </ul>
+ *
+ * <p>When multiple layers are configured together:
+ *
+ * <ul>
+ *   <li>{@link BigQuery.JobOption#retryOptions(com.google.cloud.RetryOption...)} merges specified
+ *       timing fields onto {@link #getRetrySettings()} for that submission call only.
+ *   <li>{@link Builder#setResultRetryAlgorithm(ResultRetryAlgorithm)} and {@link
+ *       BigQueryRetryConfig} are combined with logical OR, so a submission retries if either
+ *       matches. Passing an empty {@link BigQueryRetryConfig} disables only message-based retries.
+ *   <li>{@link HttpTransportOptions} caps each individual HTTP attempt, whereas retry total
+ *       timeouts are checked between attempts and do not interrupt an in-flight read.
+ *   <li>{@link Job#waitFor(BigQueryRetryConfig, com.google.cloud.RetryOption...)} controls the
+ *       outer polling loop independently of {@link BigQuery.JobOption}, while each inner poll RPC
+ *       still inherits this client's {@link #getRetrySettings()}, {@link #getTransportOptions()},
+ *       and {@link #getResultRetryAlgorithm()}.
+ * </ul>
+ *
+ * <p>For exponential backoff, jitter, and retry bound semantics, see <a
+ * href="https://docs.cloud.google.com/java/docs/client-retries">Configure client-side retries</a>.
  */
 public class BigQueryOptions extends ServiceOptions<BigQuery, BigQueryOptions> {
 
@@ -335,6 +359,10 @@ public class BigQueryOptions extends ServiceOptions<BigQuery, BigQueryOptions> {
     return openTelemetryTracer;
   }
 
+  /**
+   * Returns the {@link ResultRetryAlgorithm} used to decide which exceptions or responses are
+   * retried on eligible RPCs.
+   */
   public ResultRetryAlgorithm<?> getResultRetryAlgorithm() {
     return resultRetryAlgorithm;
   }
