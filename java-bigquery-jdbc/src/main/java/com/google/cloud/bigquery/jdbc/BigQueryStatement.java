@@ -315,11 +315,23 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
     jobConfiguration = setDestinationDatasetAndTableInJobConfig(jobConfiguration);
     runQuery(sql, jobConfiguration.build());
 
-    if (!isSingularResultSet()) {
+    boolean canceled;
+    boolean singular;
+    ResultSet resultSet;
+    synchronized (this.cancelLock) {
+      canceled = this.isCanceled;
+      resultSet = this.currentResultSet;
+      singular =
+          resultSet != null && (this.parentJobId == null || this.parentJobId.getJobs().size() == 1);
+    }
+    if (canceled) {
+      throw new BigQueryJdbcException("Query was cancelled.");
+    }
+    if (!singular) {
       throw new BigQueryJdbcException(
           "Query returned more than one or didn't return any ResultSet.");
     }
-    return getCurrentResultSet();
+    return resultSet;
   }
 
   @Override
@@ -337,11 +349,12 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
     QueryJobConfiguration.Builder jobConfiguration = getJobConfig(sql);
     jobConfiguration = applyParametersIfPresent(jobConfiguration);
     runQuery(sql, jobConfiguration.build());
-    if (this.currentUpdateCount == -1) {
+    long updateCount = getLargeUpdateCount();
+    if (updateCount == -1) {
       throw new BigQueryJdbcException(
           "Update query expected to return affected row count. Double check query type.");
     }
-    return this.currentUpdateCount;
+    return updateCount;
   }
 
   @Override
@@ -665,22 +678,26 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
 
   @Override
   public ResultSet getResultSet() {
-    return this.currentResultSet;
+    return getCurrentResultSet();
   }
 
   @VisibleForTesting
   void setUpdateCount(long count) {
-    this.currentUpdateCount = count;
+    synchronized (this.cancelLock) {
+      this.currentUpdateCount = count;
+    }
   }
 
   @Override
   public int getUpdateCount() {
-    return (int) this.currentUpdateCount;
+    return (int) getLargeUpdateCount();
   }
 
   @Override
   public long getLargeUpdateCount() {
-    return this.currentUpdateCount;
+    synchronized (this.cancelLock) {
+      return this.currentUpdateCount;
+    }
   }
 
   @Override
@@ -694,11 +711,6 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
       this.currentResultSet = null;
       return tmp;
     }
-  }
-
-  private boolean isSingularResultSet() {
-    return this.currentResultSet != null
-        && (this.parentJobId == null || this.parentJobId.getJobs().size() == 1);
   }
 
   private String generateJobId() {
@@ -2030,7 +2042,9 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
   }
 
   ResultSet getCurrentResultSet() {
-    return this.currentResultSet;
+    synchronized (this.cancelLock) {
+      return this.currentResultSet;
+    }
   }
 
   @Override
@@ -2136,8 +2150,12 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
     runQuery(combinedQueries, jobConfiguration.build());
 
     int i = 0;
-    while (getUpdateCount() != -1 && i < this.batchQueries.size()) {
-      result[i] = getUpdateCount();
+    while (i < this.batchQueries.size()) {
+      int updateCount = getUpdateCount();
+      if (updateCount == -1) {
+        break;
+      }
+      result[i] = updateCount;
       getMoreResults();
       i++;
     }
@@ -2195,7 +2213,12 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
 
       Job currentJob = getNextJob();
       if (currentJob != null) {
-        return handleQueryResult(this.scriptQuery, currentJob) == SqlType.SELECT;
+        if (handleQueryResult(this.scriptQuery, currentJob) != SqlType.SELECT) {
+          return false;
+        }
+        synchronized (this.cancelLock) {
+          return !this.isCanceled && this.currentResultSet != null;
+        }
       } else {
         resetResultFields();
         return false;
