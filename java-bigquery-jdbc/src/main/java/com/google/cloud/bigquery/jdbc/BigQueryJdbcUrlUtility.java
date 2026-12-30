@@ -19,10 +19,13 @@ package com.google.cloud.bigquery.jdbc;
 import com.google.api.client.util.escape.CharEscapers;
 import com.google.cloud.bigquery.BigQueryOptions;
 import com.google.cloud.bigquery.DatasetId;
+import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.exception.BigQueryJdbcRuntimeException;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryPropertyUtility;
+import com.google.common.base.CharMatcher;
 import com.google.common.base.Splitter;
 import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableSet;
 import java.security.KeyStore;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -93,7 +96,6 @@ final class BigQueryJdbcUrlUtility {
   static final String OAUTH2_TOKEN_URI_PROPERTY_NAME = "OAUTH2";
   static final String HTAPI_ENDPOINT_OVERRIDE_PROPERTY_NAME = "READ_API";
   static final String BIGQUERY_ENDPOINT_OVERRIDE_PROPERTY_NAME = "BIGQUERY";
-  static final String STS_ENDPOINT_OVERRIDE_PROPERTY_NAME = "STS";
   static final String OAUTH_ACCESS_TOKEN_PROPERTY_NAME = "OAuthAccessToken";
   static final String GCP_TELEMETRY_PROJECT_ID_PROPERTY_NAME = "gcpTelemetryProjectId";
   static final String GCP_TELEMETRY_CREDENTIALS_PROPERTY_NAME = "gcpTelemetryCredentials";
@@ -191,12 +193,19 @@ final class BigQueryJdbcUrlUtility {
   static final String LABELS_PROPERTY_NAME = "Labels";
   static final String ENABLE_GRAPH_METADATA_PROPERTY_NAME = "EnableGraphMetadata";
   static final boolean DEFAULT_ENABLE_GRAPH_METADATA_VALUE = false;
-  static final List<String> OVERRIDE_PROPERTIES =
-      Arrays.asList(
+  static final ImmutableSet<String> OVERRIDE_PROPERTIES =
+      ImmutableSet.of(
           BIGQUERY_ENDPOINT_OVERRIDE_PROPERTY_NAME,
           OAUTH2_TOKEN_URI_PROPERTY_NAME,
-          HTAPI_ENDPOINT_OVERRIDE_PROPERTY_NAME,
-          STS_ENDPOINT_OVERRIDE_PROPERTY_NAME);
+          HTAPI_ENDPOINT_OVERRIDE_PROPERTY_NAME);
+  private static final int MAX_REPORTED_PROPERTY_KEY_LENGTH = 32;
+  private static final Splitter OVERRIDE_ENTRY_SPLITTER = Splitter.on(CharMatcher.anyOf(",;"));
+  private static final CharMatcher VALID_OVERRIDE_KEY_CHAR =
+      CharMatcher.inRange('A', 'Z')
+          .or(CharMatcher.inRange('a', 'z'))
+          .or(CharMatcher.inRange('0', '9'))
+          .or(CharMatcher.is('_'))
+          .precomputed();
   static final String REQUEST_REASON_PROPERTY_NAME = "RequestReason";
   static final List<String> BYOID_PROPERTIES =
       Arrays.asList(
@@ -723,9 +732,6 @@ final class BigQueryJdbcUrlUtility {
     for (BigQueryConnectionProperty p : PROXY_PROPERTIES) {
       map.put(p.getName().toUpperCase(Locale.ROOT), p.getName());
     }
-    for (String p : OVERRIDE_PROPERTIES) {
-      map.put(p.toUpperCase(Locale.ROOT), p);
-    }
     for (String p : BYOID_PROPERTIES) {
       map.put(p.toUpperCase(Locale.ROOT), p);
     }
@@ -992,10 +998,7 @@ final class BigQueryJdbcUrlUtility {
       if (canonicalPropertyName == null) {
         // Some tools pass unknown keys; preserve compatibility by warning in Phase 2 instead of
         // failing the connection.
-        String truncatedPropertyKey =
-            uppercasePropertyKey.length() > 32
-                ? uppercasePropertyKey.substring(0, 32) + "..."
-                : uppercasePropertyKey;
+        String truncatedPropertyKey = truncatePropertyKey(uppercasePropertyKey);
         unknownPropertyKeys.add(BigQueryConnection.sanitizeForLog(truncatedPropertyKey));
         continue;
       }
@@ -1160,6 +1163,53 @@ final class BigQueryJdbcUrlUtility {
         LOG.info("%s value not provided, defaulting to %s.", LOG_LEVEL_PROPERTY_NAME, Level.OFF);
         return Level.OFF;
     }
+  }
+
+  static String truncatePropertyKey(String propertyKey) {
+    return propertyKey.length() > MAX_REPORTED_PROPERTY_KEY_LENGTH
+        ? propertyKey.substring(0, MAX_REPORTED_PROPERTY_KEY_LENGTH) + "..."
+        : propertyKey;
+  }
+
+  static Map<String, String> parseOverrideProperties(String overridePropertiesString)
+      throws BigQueryJdbcException {
+    Map<String, String> overrideProps = new HashMap<>();
+    if (overridePropertiesString == null || overridePropertiesString.isEmpty()) {
+      return overrideProps;
+    }
+
+    for (String rawEntry : OVERRIDE_ENTRY_SPLITTER.split(overridePropertiesString)) {
+      String entry = rawEntry.trim();
+      int eqIndex = entry.indexOf('=');
+      String rawKey = eqIndex > 0 ? entry.substring(0, eqIndex).trim() : "";
+      if (rawKey.isEmpty() || !VALID_OVERRIDE_KEY_CHAR.matchesAllOf(rawKey)) {
+        throw new BigQueryJdbcException(
+            "Malformed endpoint override entry. Expected comma- or semicolon-separated KEY=VALUE"
+                + " pairs.");
+      }
+      String canonicalKey = rawKey.toUpperCase(Locale.ROOT);
+      if (!OVERRIDE_PROPERTIES.contains(canonicalKey)) {
+        String safeKey = truncatePropertyKey(rawKey);
+        String stsAlternative =
+            "STS".equals(canonicalKey)
+                ? " Configure STS via BYOID_TokenUri or token_url in the External Account JSON."
+                : "";
+        throw new BigQueryJdbcException(
+            String.format(
+                "Unsupported endpoint override property: %s. Supported keys: %s.%s",
+                safeKey, String.join(", ", OVERRIDE_PROPERTIES), stsAlternative));
+      }
+      String value = entry.substring(eqIndex + 1).trim();
+      if (value.isEmpty()) {
+        throw new BigQueryJdbcException(
+            String.format("Empty value for endpoint override property: %s", canonicalKey));
+      }
+      if (overrideProps.put(canonicalKey, value) != null) {
+        throw new BigQueryJdbcException(
+            String.format("Duplicate endpoint override property: %s", canonicalKey));
+      }
+    }
+    return overrideProps;
   }
 
   static Map<String, String> parsePropertiesMapFromValue(

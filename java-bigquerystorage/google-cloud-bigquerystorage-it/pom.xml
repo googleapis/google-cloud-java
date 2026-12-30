@@ -289,6 +289,12 @@
             </dependencies>
             <configuration>
               <skipTests>false</skipTests>
+              <!-- Run Surefire in JUnit Platform dry-run mode to collect test UIDs without executing tests on JVM. -->
+              <properties>
+                <configurationParameters>
+                  junit.platform.execution.dryRun.enabled=true
+                </configurationParameters>
+              </properties>
               <!-- Include all tests during native image testing. -->
               <excludes combine.self="override">
                 <exclude>**/ITBigQueryWrite*RetryTest.java</exclude>
@@ -313,6 +319,8 @@
               </execution>
             </executions>
             <configuration>
+              <!-- Use quick-build mode (-Ob) to speed up native test image compilation. -->
+              <quickBuild>true</quickBuild>
               <buildArgs>
                 <buildArg>--no-fallback</buildArg>
                 <buildArg>--no-server</buildArg>

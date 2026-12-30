@@ -25,8 +25,8 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 final class StorageMetricsConfig {
   private static final Logger LOGGER = Logger.getLogger(StorageMetricsConfig.class.getName());
 
-  static final String ENV_ENABLE_OTEL_METRICS_JAVA = "GCP_STORAGE_JAVA_ENABLE_OTEL_METRICS";
-  static final String ENV_ENABLE_OTEL_DEBUG_METRICS = "GCP_STORAGE_JAVA_ENABLE_OTEL_DEBUG_METRICS";
+  static final String ENV_ENABLE_METRICS = "GOOGLE_CLOUD_JAVA_STORAGE_ENABLE_METRICS";
+  static final String ENV_ENABLE_DEBUG_METRICS = "GOOGLE_CLOUD_JAVA_STORAGE_ENABLE_DEBUG_METRICS";
 
   private static volatile Function<String, String> envResolver = System::getenv;
 
@@ -51,13 +51,13 @@ final class StorageMetricsConfig {
   @VisibleForTesting
   static boolean isEnableOtelMetrics(
       Function<String, String> env, @Nullable Boolean builderSetting) {
-    return resolveFlag(env, builderSetting, ENV_ENABLE_OTEL_METRICS_JAVA);
+    return resolveFlag(env, builderSetting, ENV_ENABLE_METRICS);
   }
 
   @VisibleForTesting
   static boolean isEnableOtelDebugMetrics(
       Function<String, String> env, @Nullable Boolean builderSetting) {
-    return resolveFlag(env, builderSetting, ENV_ENABLE_OTEL_DEBUG_METRICS);
+    return resolveFlag(env, builderSetting, ENV_ENABLE_DEBUG_METRICS);
   }
 
   private static boolean resolveFlag(

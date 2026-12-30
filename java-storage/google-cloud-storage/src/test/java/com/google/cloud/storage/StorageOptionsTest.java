@@ -68,6 +68,8 @@ public final class StorageOptionsTest {
 
   @Test
   public void defaultState_metricsDisabled() throws Exception {
+    StorageMetricsConfig.setEnvResolverForTesting(name -> null);
+
     forEachTransport(
         builder -> {
           StorageOptions options = builder.build();
@@ -108,8 +110,8 @@ public final class StorageOptionsTest {
   @Test
   public void precedence_builderTakesPrecedenceOverEnv() throws Exception {
     Map<String, String> env = new HashMap<>();
-    env.put(StorageMetricsConfig.ENV_ENABLE_OTEL_METRICS_JAVA, "true");
-    env.put(StorageMetricsConfig.ENV_ENABLE_OTEL_DEBUG_METRICS, "true");
+    env.put(StorageMetricsConfig.ENV_ENABLE_METRICS, "true");
+    env.put(StorageMetricsConfig.ENV_ENABLE_DEBUG_METRICS, "true");
     StorageMetricsConfig.setEnvResolverForTesting(env::get);
 
     forEachTransport(
@@ -120,8 +122,8 @@ public final class StorageOptionsTest {
           assertThat(disabled.isEnableOtelDebugMetrics()).isFalse();
         });
 
-    env.put(StorageMetricsConfig.ENV_ENABLE_OTEL_METRICS_JAVA, "false");
-    env.put(StorageMetricsConfig.ENV_ENABLE_OTEL_DEBUG_METRICS, "false");
+    env.put(StorageMetricsConfig.ENV_ENABLE_METRICS, "false");
+    env.put(StorageMetricsConfig.ENV_ENABLE_DEBUG_METRICS, "false");
 
     forEachTransport(
         builder -> {
@@ -176,7 +178,7 @@ public final class StorageOptionsTest {
   @Test
   public void debugMetricsGatedOnBaseMetrics_env() throws Exception {
     Map<String, String> env = new HashMap<>();
-    env.put(StorageMetricsConfig.ENV_ENABLE_OTEL_DEBUG_METRICS, "true");
+    env.put(StorageMetricsConfig.ENV_ENABLE_DEBUG_METRICS, "true");
     StorageMetricsConfig.setEnvResolverForTesting(env::get);
 
     // Base metrics unset (defaults to false) -> debug metrics should evaluate to false
@@ -188,7 +190,7 @@ public final class StorageOptionsTest {
         });
 
     // Base metrics explicitly false in env -> debug metrics should evaluate to false
-    env.put(StorageMetricsConfig.ENV_ENABLE_OTEL_METRICS_JAVA, "false");
+    env.put(StorageMetricsConfig.ENV_ENABLE_METRICS, "false");
     forEachTransport(
         builder -> {
           StorageOptions envExplicitFalse = builder.build();
@@ -197,7 +199,7 @@ public final class StorageOptionsTest {
         });
 
     // Base metrics enabled in env -> debug metrics should evaluate to true
-    env.put(StorageMetricsConfig.ENV_ENABLE_OTEL_METRICS_JAVA, "true");
+    env.put(StorageMetricsConfig.ENV_ENABLE_METRICS, "true");
     forEachTransport(
         builder -> {
           StorageOptions envBoth = builder.build();
@@ -214,7 +216,7 @@ public final class StorageOptionsTest {
           .that(StorageMetricsConfig.parseBooleanValue(val, "TEST_VAR"))
           .isTrue();
       Map<String, String> env = new HashMap<>();
-      env.put(StorageMetricsConfig.ENV_ENABLE_OTEL_METRICS_JAVA, val);
+      env.put(StorageMetricsConfig.ENV_ENABLE_METRICS, val);
       // When builderSetting is null, env var is parsed and respected
       assertWithMessage("Failed for input value: '%s'", val)
           .that(StorageMetricsConfig.isEnableOtelMetrics(env::get, null))
@@ -237,7 +239,7 @@ public final class StorageOptionsTest {
           .that(StorageMetricsConfig.parseBooleanValue(val, "TEST_VAR"))
           .isFalse();
       Map<String, String> env = new HashMap<>();
-      env.put(StorageMetricsConfig.ENV_ENABLE_OTEL_METRICS_JAVA, val);
+      env.put(StorageMetricsConfig.ENV_ENABLE_METRICS, val);
       // When builderSetting is null, env var is parsed and respected
       assertWithMessage("Failed for input value: '%s'", val)
           .that(StorageMetricsConfig.isEnableOtelMetrics(env::get, null))
@@ -260,7 +262,7 @@ public final class StorageOptionsTest {
           .that(StorageMetricsConfig.parseBooleanValue(val, "TEST_VAR"))
           .isNull();
       Map<String, String> env = new HashMap<>();
-      env.put(StorageMetricsConfig.ENV_ENABLE_OTEL_METRICS_JAVA, val);
+      env.put(StorageMetricsConfig.ENV_ENABLE_METRICS, val);
       // Unrecognized values fall back to builder setting if provided
       assertWithMessage("Failed for input value: '%s'", val)
           .that(StorageMetricsConfig.isEnableOtelMetrics(env::get, true))
@@ -288,8 +290,8 @@ public final class StorageOptionsTest {
 
     forEachTransport(
         builder -> {
-          env.put(StorageMetricsConfig.ENV_ENABLE_OTEL_METRICS_JAVA, "true");
-          env.put(StorageMetricsConfig.ENV_ENABLE_OTEL_DEBUG_METRICS, "true");
+          env.put(StorageMetricsConfig.ENV_ENABLE_METRICS, "true");
+          env.put(StorageMetricsConfig.ENV_ENABLE_DEBUG_METRICS, "true");
           StorageMetricsConfig.setEnvResolverForTesting(env::get);
 
           StorageOptions options = builder.build();
@@ -307,8 +309,8 @@ public final class StorageOptionsTest {
   @Test
   public void environmentVariableJava() throws Exception {
     Map<String, String> env = new HashMap<>();
-    env.put(StorageMetricsConfig.ENV_ENABLE_OTEL_METRICS_JAVA, "true");
-    env.put(StorageMetricsConfig.ENV_ENABLE_OTEL_DEBUG_METRICS, "true");
+    env.put(StorageMetricsConfig.ENV_ENABLE_METRICS, "true");
+    env.put(StorageMetricsConfig.ENV_ENABLE_DEBUG_METRICS, "true");
     StorageMetricsConfig.setEnvResolverForTesting(env::get);
 
     forEachTransport(

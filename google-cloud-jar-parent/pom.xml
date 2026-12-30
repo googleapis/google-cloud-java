@@ -33,6 +33,8 @@
          discovery generates required test metadata.
     -->
     <skipUnitTests>true</skipUnitTests>
+    <!-- Default for @{argLine} so surefire resolves it cleanly when JaCoCo is skipped. -->
+    <argLine></argLine>
     <ignoreNonCompile>true</ignoreNonCompile><!-- maven-dependency-plugin:analyze to skip test scope dependencies -->
   </properties>
 
@@ -195,7 +197,9 @@
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-surefire-plugin</artifactId>
             <configuration>
+              <!-- Prefix @{argLine} to preserve the JaCoCo agent injected by jacoco:prepare-agent. -->
               <argLine>
+                @{argLine}
                 --add-opens=java.base/java.time=ALL-UNNAMED
                 --add-opens=java.base/java.math=ALL-UNNAMED
                 --add-opens=java.base/sun.security.rsa=ALL-UNNAMED

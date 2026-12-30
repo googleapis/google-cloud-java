@@ -1727,15 +1727,13 @@ public class BulkWriterTest {
     for (SettableApiFuture<BatchWriteResponse> resp : initialResponses) {
       resp.set(buildFailedBatchResponse(1, Code.ABORTED_VALUE));
     }
-    // Drain two single-threaded executor hops: hop 1 runs the retry callbacks (scheduling each
-    // 1-op retry batch); hop 2 runs those scheduled sendBatchLocked tasks before close().
-    timeoutExecutor.submit(() -> {}).get();
-    timeoutExecutor.submit(() -> {}).get();
-
-    assertEquals(6, capturedRequests.size());
+    // Wait for all 3 retried writes to finish before close() so every retry batch is recorded
+    // before asserting the request count.
     f0.get(1, TimeUnit.SECONDS);
     f1.get(1, TimeUnit.SECONDS);
     f2.get(1, TimeUnit.SECONDS);
+
+    assertEquals(6, capturedRequests.size());
 
     bulkWriter.close();
 

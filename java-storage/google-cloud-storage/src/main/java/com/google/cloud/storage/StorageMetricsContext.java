@@ -25,6 +25,7 @@ import io.grpc.CallOptions;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.api.common.AttributesBuilder;
+import io.opentelemetry.api.metrics.LongHistogram;
 import io.opentelemetry.context.Context;
 import io.opentelemetry.context.ContextKey;
 import io.opentelemetry.context.Scope;
@@ -48,6 +49,8 @@ final class StorageMetricsContext {
 
   private static final long HTTP_STATUS_OK = 200L;
   private static final long HTTP_STATUS_UNSET = 0L;
+  private static final String WRITE_OBJECT_OPERATION = "WriteObject";
+  private static final String READ_OBJECT_OPERATION = "ReadObject";
 
   @Nullable private final StorageClientMetrics metrics;
   private final String operationName;
@@ -220,6 +223,17 @@ final class StorageMetricsContext {
                 .build();
         metrics.getGcpClientRequestDuration().record(getElapsedSeconds(), durationAttributes);
       }
+
+      recordBodySize(
+          metrics.getRequestBodySize(),
+          WRITE_OBJECT_OPERATION,
+          requestBytes.get(),
+          operationAttributes);
+      recordBodySize(
+          metrics.getResponseBodySize(),
+          READ_OBJECT_OPERATION,
+          responseBytes.get(),
+          operationAttributes);
     }
   }
 
@@ -250,8 +264,26 @@ final class StorageMetricsContext {
     if (metrics == null) {
       return;
     }
+    recordAttemptFailure(metrics, StorageErrorTypeMapper.mapThrowable(e), e, HTTP_STATUS_UNSET);
+  }
+
+  /**
+   * Records a failed attempt that google-http-client retried internally (for example a 401
+   * credential refresh or an {@code IOException}), which {@link Retrying} never observes.
+   */
+  void recordAttemptFailure(String errorType, long httpStatusCode) {
+    recordAttemptFailure(this.metrics, errorType, null, httpStatusCode);
+  }
+
+  private void recordAttemptFailure(
+      @Nullable StorageClientMetrics metrics,
+      String errorType,
+      @Nullable Throwable e,
+      long defaultHttpStatus) {
+    if (metrics == null) {
+      return;
+    }
     try (Scope ignore = otelContext.makeCurrent()) {
-      String errorType = StorageErrorTypeMapper.mapThrowable(e);
       String networkPath = resolveNetworkPath();
       Attributes attemptBase = buildAttemptBaseAttributes(metrics);
       if (metrics.getErrors() != null) {
@@ -267,14 +299,52 @@ final class StorageMetricsContext {
             attemptBase.toBuilder()
                 .put(StorageClientMetrics.KEY_ERROR_TYPE, errorType)
                 .put(StorageClientMetrics.KEY_NETWORK_PATH, networkPath);
-        putAttemptStatusCodes(builder, e, StorageErrorTypeMapper.STATUS_UNKNOWN, HTTP_STATUS_UNSET);
+        putAttemptStatusCodes(builder, e, StorageErrorTypeMapper.STATUS_UNKNOWN, defaultHttpStatus);
         metrics.getAttempts().add(1, builder.build());
       }
     }
   }
 
+  /**
+   * Records a mid-stream read failure ({@code gcp.storage.client.attempts} and {@code
+   * gcp.storage.client.errors}, plus {@code gcp.storage.client.retries} when retried).
+   */
+  void recordMidStreamFailure(Throwable error, boolean retried) {
+    if (metrics == null) {
+      return;
+    }
+    Throwable coalesced = StorageException.coalesce(error);
+    recordAttemptFailure(metrics, coalesced);
+    if (retried) {
+      recordRetry(metrics, coalesced);
+    }
+  }
+
+  void recordRetry(@Nullable StorageClientMetrics metrics, Throwable priorError) {
+    if (metrics == null) {
+      return;
+    }
+    metrics.recordRetry(
+        otelContext,
+        operationName,
+        resolveNetworkPath(),
+        StorageErrorTypeMapper.mapThrowable(priorError));
+  }
+
   void setNetworkPath(String networkPath) {
     this.networkPath = networkPath;
+  }
+
+  private void recordBodySize(
+      @Nullable LongHistogram histogram,
+      String expectedOperation,
+      long bytes,
+      Attributes operationAttributes) {
+    if (histogram != null && expectedOperation.equals(operationName)) {
+      Attributes bodySizeAttributes =
+          operationAttributes.toBuilder().remove(StorageClientMetrics.KEY_ERROR_TYPE).build();
+      histogram.record(bytes, bodySizeAttributes);
+    }
   }
 
   /**
@@ -390,12 +460,20 @@ final class StorageMetricsContext {
     return requestBytes.addAndGet(bytes);
   }
 
+  void setRequestBytes(long bytes) {
+    requestBytes.set(bytes);
+  }
+
   long getRequestBytes() {
     return requestBytes.get();
   }
 
   long addResponseBytes(long bytes) {
     return responseBytes.addAndGet(bytes);
+  }
+
+  void setResponseBytes(long bytes) {
+    responseBytes.set(bytes);
   }
 
   long getResponseBytes() {

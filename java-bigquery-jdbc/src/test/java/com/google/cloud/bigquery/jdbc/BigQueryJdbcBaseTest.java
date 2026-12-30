@@ -19,6 +19,8 @@ package com.google.cloud.bigquery.jdbc;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import com.google.cloud.bigquery.BigQuery;
+import com.google.cloud.bigquery.BigQueryError;
+import com.google.cloud.bigquery.BigQueryException;
 import com.google.cloud.bigquery.BigQueryOptions;
 import com.google.cloud.bigquery.ConnectionProperty;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryTestUtils;
@@ -149,5 +151,17 @@ public class BigQueryJdbcBaseTest {
     assertEquals(1, queryProperties.size());
     assertEquals(expectedKey, queryProperties.get(0).getKey());
     assertEquals(expectedValue, queryProperties.get(0).getValue());
+  }
+
+  static BigQueryError sessionExpiredError(String sessionId) {
+    return new BigQueryError(
+        "resourcesExceeded",
+        null,
+        "Session " + sessionId + " has expired and is no longer available.");
+  }
+
+  static BigQueryException sessionExpiredException(String sessionId) {
+    BigQueryError error = sessionExpiredError(sessionId);
+    return new BigQueryException(400, error.getMessage(), error);
   }
 }

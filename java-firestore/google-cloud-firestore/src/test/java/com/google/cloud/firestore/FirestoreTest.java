@@ -27,10 +27,13 @@ import static com.google.cloud.firestore.LocalFirestoreHelper.getAllResponseWith
 import static com.google.cloud.firestore.LocalFirestoreHelper.transform;
 import static com.google.cloud.firestore.LocalFirestoreHelper.update;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.doReturn;
+import static org.mockito.Mockito.verify;
 
 import com.google.api.gax.rpc.ResponseObserver;
 import com.google.api.gax.rpc.ServerStreamingCallable;
@@ -44,6 +47,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.atomic.AtomicBoolean;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.ArgumentCaptor;
@@ -221,5 +225,58 @@ public class FirestoreTest {
             transform("array", arrayRemove(SINGLE_FIELD_VALUE)));
     CommitRequest actualRequest = commitCapture.getValue();
     assertEquals(expectedRequest, actualRequest);
+  }
+
+  @Test
+  public void isClosedSetBeforeCloseShutdownAndShutdownNow() throws Exception {
+    FirestoreOptions options = FirestoreOptions.newBuilder().setProjectId("test-project").build();
+
+    FirestoreRpc closeRpc = Mockito.mock(FirestoreRpc.class);
+    FirestoreImpl closeFirestore = new FirestoreImpl(options, closeRpc);
+    AtomicBoolean closedDuringClose = new AtomicBoolean(false);
+    doAnswer(
+            invocation -> {
+              closedDuringClose.set(closeFirestore.isClosed());
+              return null;
+            })
+        .when(closeRpc)
+        .close();
+    assertFalse(closeFirestore.isClosed());
+    closeFirestore.close();
+    assertTrue(closedDuringClose.get());
+    assertTrue(closeFirestore.isClosed());
+    verify(closeRpc).close();
+
+    FirestoreRpc shutdownRpc = Mockito.mock(FirestoreRpc.class);
+    FirestoreImpl shutdownFirestore = new FirestoreImpl(options, shutdownRpc);
+    AtomicBoolean closedDuringShutdown = new AtomicBoolean(false);
+    doAnswer(
+            invocation -> {
+              closedDuringShutdown.set(shutdownFirestore.isClosed());
+              return null;
+            })
+        .when(shutdownRpc)
+        .shutdown();
+    assertFalse(shutdownFirestore.isClosed());
+    shutdownFirestore.shutdown();
+    assertTrue(closedDuringShutdown.get());
+    assertTrue(shutdownFirestore.isClosed());
+    verify(shutdownRpc).shutdown();
+
+    FirestoreRpc shutdownNowRpc = Mockito.mock(FirestoreRpc.class);
+    FirestoreImpl shutdownNowFirestore = new FirestoreImpl(options, shutdownNowRpc);
+    AtomicBoolean closedDuringShutdownNow = new AtomicBoolean(false);
+    doAnswer(
+            invocation -> {
+              closedDuringShutdownNow.set(shutdownNowFirestore.isClosed());
+              return null;
+            })
+        .when(shutdownNowRpc)
+        .shutdownNow();
+    assertFalse(shutdownNowFirestore.isClosed());
+    shutdownNowFirestore.shutdownNow();
+    assertTrue(closedDuringShutdownNow.get());
+    assertTrue(shutdownNowFirestore.isClosed());
+    verify(shutdownNowRpc).shutdownNow();
   }
 }

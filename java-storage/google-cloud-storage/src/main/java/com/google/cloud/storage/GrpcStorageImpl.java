@@ -80,6 +80,7 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Streams;
 import com.google.common.io.ByteStreams;
+import com.google.common.io.CountingInputStream;
 import com.google.common.util.concurrent.MoreExecutors;
 import com.google.iam.v1.GetIamPolicyRequest;
 import com.google.iam.v1.SetIamPolicyRequest;
@@ -297,8 +298,15 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
               .setRequest(req)
               .build();
 
+      CountingInputStream countingStream =
+          metricsContext != null ? new CountingInputStream(inputStreamParam) : null;
       try (UnbufferedWritableByteChannel c = session.open()) {
-        ByteStreams.copy(Channels.newChannel(inputStreamParam), c);
+        ByteStreams.copy(
+            Channels.newChannel(countingStream != null ? countingStream : inputStreamParam), c);
+      } finally {
+        if (countingStream != null) {
+          metricsContext.setRequestBytes(countingStream.getCount());
+        }
       }
       ApiFuture<WriteObjectResponse> responseApiFuture = session.getResult();
       Blob blob = this.getBlob(responseApiFuture);
@@ -363,7 +371,11 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
                       opts.getHasher()),
               MoreExecutors.directExecutor());
       GrpcResumableSession got = session2.get();
-      ResumableOperationResult<@Nullable Object> put = got.put(RewindableContent.of(path));
+      RewindableContent content = RewindableContent.of(path);
+      if (multiContext != null) {
+        multiContext.setRequestBytes(content.getLength());
+      }
+      ResumableOperationResult<@Nullable Object> put = got.put(content);
       Object object = put.getObject();
       if (object == null) {
         // if by some odd chance the put didn't get the Object, query for it
@@ -399,11 +411,14 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
     GrpcCallContext grpcCallContext =
         opts.grpcMetadataMapper().apply(GrpcCallContext.createDefault());
     WriteObjectRequest req = getWriteObjectRequest(blobInfo, opts);
-    // Specifically not in the try-with, so we don't close the provided stream
-    ReadableByteChannel src =
-        Channels.newChannel(firstNonNull(in, new ByteArrayInputStream(ZERO_BYTES)));
+    InputStream inputStreamParam = firstNonNull(in, new ByteArrayInputStream(ZERO_BYTES));
 
     StorageMetricsContext multiContext = startMultiStep("WriteObject");
+    CountingInputStream countingStream =
+        multiContext != null ? new CountingInputStream(inputStreamParam) : null;
+    // Specifically not in the try-with, so we don't close the provided stream
+    ReadableByteChannel src =
+        Channels.newChannel(countingStream != null ? countingStream : inputStreamParam);
     Throwable error = null;
     try {
       ApiFuture<ResumableWrite> start =
@@ -426,6 +441,10 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
         ByteStreams.copy(src, dst);
       } catch (Exception e) {
         throw StorageException.coalesce(e);
+      } finally {
+        if (countingStream != null) {
+          multiContext.setRequestBytes(countingStream.getCount());
+        }
       }
       return getBlob(session.getResult());
     } catch (Throwable t) {
@@ -835,7 +854,8 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
   @Override
   public byte[] readAllBytes(BlobId blob, BlobSourceOption... options) {
     ByteArrayOutputStream baos = new ByteArrayOutputStream();
-    readToChannel(blob, () -> Channels.newChannel(baos), options);
+    readToChannel(
+        blob, () -> Channels.newChannel(baos), /* recordPartialBytesOnError= */ false, options);
     return baos.toByteArray();
   }
 
@@ -868,12 +888,20 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
 
   @Override
   public void downloadTo(BlobId blob, Path path, BlobSourceOption... options) {
-    readToChannel(blob, () -> Files.newByteChannel(path, WRITE_OPS), options);
+    readToChannel(
+        blob,
+        () -> Files.newByteChannel(path, WRITE_OPS),
+        /* recordPartialBytesOnError= */ true,
+        options);
   }
 
   @Override
   public void downloadTo(BlobId blob, OutputStream outputStream, BlobSourceOption... options) {
-    readToChannel(blob, () -> Channels.newChannel(outputStream), options);
+    readToChannel(
+        blob,
+        () -> Channels.newChannel(outputStream),
+        /* recordPartialBytesOnError= */ true,
+        options);
   }
 
   @Override
@@ -925,6 +953,9 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
         optsWithDefaults.grpcMetadataMapper().apply(GrpcCallContext.createDefault());
     WriteObjectRequest req = getWriteObjectRequest(blobInfo, optsWithDefaults);
     Hasher hasher = opts.getHasher();
+    if (metricsContext != null) {
+      metricsContext.setRequestBytes(buf.remaining());
+    }
     GrpcCallContext merge = Utils.merge(grpcCallContext, Retrying.newCallContext(metricsContext));
     RewindableContent content = RewindableContent.of(buf);
     return retrier.run(
@@ -1562,10 +1593,19 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
     opts.bidiReadObjectRequest().apply(b);
     BidiReadObjectRequest req = b.build();
 
-    GrpcCallContext context = opts.grpcMetadataMapper().apply(GrpcCallContext.createDefault());
-    ApiFuture<ObjectReadSession> session = storageDataClient.readSession(req, context);
-
-    return BlobReadSessionAdapter.wrap(session);
+    StorageMetricsContext metricsContext = startMultiStep("ReadObject");
+    try {
+      GrpcCallContext baseContext =
+          metricsContext != null
+              ? metricsContext.attach(GrpcCallContext.createDefault())
+              : GrpcCallContext.createDefault();
+      GrpcCallContext context = opts.grpcMetadataMapper().apply(baseContext);
+      ApiFuture<ObjectReadSession> session = storageDataClient.readSession(req, context);
+      return BlobReadSessionAdapter.wrap(session, metricsContext);
+    } catch (Throwable t) {
+      recordOperation(metricsContext, t);
+      throw t;
+    }
   }
 
   @Override
@@ -2006,13 +2046,20 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
   private void readToChannel(
       BlobId blob,
       StorageException.IOExceptionCallable<WritableByteChannel> targetSupplier,
+      boolean recordPartialBytesOnError,
       BlobSourceOption... options) {
     StorageMetricsContext multiContext = startMultiStep("ReadObject");
     Throwable error = null;
     try (UnbufferedReadableByteChannel r =
             unbufferedReadSession(blob, options, multiContext).open();
-        WritableByteChannel w = targetSupplier.call()) {
-      ByteStreams.copy(r, w);
+        WritableByteChannel w =
+            recordPartialBytesOnError
+                ? countBytes(targetSupplier.call(), multiContext)
+                : targetSupplier.call()) {
+      long copied = ByteStreams.copy(r, w);
+      if (!recordPartialBytesOnError && multiContext != null) {
+        multiContext.setResponseBytes(copied);
+      }
     } catch (ApiException | IOException e) {
       BaseServiceException se = StorageException.coalesce(e);
       error = se;
@@ -2520,5 +2567,32 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
     return new ZeroCopyServerStreamingCallable<>(
         storageClient.readObjectCallable().withDefaultCallContext(grpcCallContext),
         responseContentLifecycleManager);
+  }
+
+  private static WritableByteChannel countBytes(
+      WritableByteChannel delegate, @Nullable StorageMetricsContext metricsContext) {
+    if (metricsContext == null) {
+      return delegate;
+    }
+    return new WritableByteChannel() {
+      @Override
+      public int write(ByteBuffer src) throws IOException {
+        int written = delegate.write(src);
+        if (written > 0) {
+          metricsContext.addResponseBytes(written);
+        }
+        return written;
+      }
+
+      @Override
+      public boolean isOpen() {
+        return delegate.isOpen();
+      }
+
+      @Override
+      public void close() throws IOException {
+        delegate.close();
+      }
+    };
   }
 }
