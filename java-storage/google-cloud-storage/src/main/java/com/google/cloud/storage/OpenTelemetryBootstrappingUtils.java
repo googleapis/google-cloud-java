@@ -489,9 +489,22 @@ final class OpenTelemetryBootstrappingUtils {
       Attributes detectedAttributes,
       boolean shouldSuppressExceptions) {
 
+    MonitoredResourceDescription monitoredResourceDescription =
+        new MonitoredResourceDescription(
+            "storage.googleapis.com/Client",
+            ImmutableSet.of(
+                "project_id", "location", "cloud_platform", "host_id", "instance_id", "api"));
+
     MetricExporter cloudMonitoringExporter =
         GoogleCloudMetricExporter.createWithConfiguration(
-            createStorageMetricConfiguration(metricServiceSettings, projectIdToUse));
+            MetricConfiguration.builder()
+                .setMonitoredResourceDescription(monitoredResourceDescription)
+                .setInstrumentationLibraryLabelsEnabled(false)
+                .setMetricServiceSettings(metricServiceSettings)
+                .setPrefix("storage.googleapis.com/client")
+                .setUseServiceTimeSeries(true)
+                .setProjectId(projectIdToUse)
+                .build());
 
     SdkMeterProviderBuilder providerBuilder = SdkMeterProvider.builder();
 
@@ -536,8 +549,8 @@ final class OpenTelemetryBootstrappingUtils {
         providerBuilder,
         projectIdToUse,
         null,
-        // Keep lowercase "grpc" on the legacy path to preserve existing monitored-resource series.
         "grpc",
+        "storage.googleapis.com/Client",
         detectedAttributes,
         Duration.ofSeconds(60),
         shouldSuppressExceptions);
@@ -614,7 +627,7 @@ final class OpenTelemetryBootstrappingUtils {
     // Register views for client histograms and counters
     registerClientViews(providerBuilder);
 
-    return buildMeterProvider(
+    return buildClientMeterProvider(
         cloudMonitoringExporter,
         providerBuilder,
         projectIdToUse,
@@ -640,7 +653,7 @@ final class OpenTelemetryBootstrappingUtils {
   }
 
   @VisibleForTesting
-  static SdkMeterProvider buildMeterProvider(
+  static SdkMeterProvider buildClientMeterProvider(
       MetricExporter cloudMonitoringExporter,
       SdkMeterProviderBuilder providerBuilder,
       String projectIdToUse,
@@ -649,10 +662,6 @@ final class OpenTelemetryBootstrappingUtils {
       @Nullable Attributes detectedAttributes,
       @Nullable Duration metricInterval,
       boolean shouldSuppressExceptions) {
-    MetricExporter exporter =
-        shouldSuppressExceptions
-            ? new PermissionDeniedSingleReportMetricsExporter(cloudMonitoringExporter)
-            : cloudMonitoringExporter;
     AttributesBuilder attributesBuilder = Attributes.builder();
     if (detectedAttributes != null) {
       attributesBuilder.putAll(detectedAttributes);
@@ -675,6 +684,72 @@ final class OpenTelemetryBootstrappingUtils {
             !Strings.isNullOrEmpty(detectedCloudPlatform) ? detectedCloudPlatform : "unknown")
         .put("host_id", resolveHostId(detectedAttributes));
 
+    return buildMeterProvider(
+        cloudMonitoringExporter,
+        providerBuilder,
+        Resource.create(attributesBuilder.build()),
+        metricInterval,
+        shouldSuppressExceptions);
+  }
+
+  @VisibleForTesting
+  static SdkMeterProvider buildMeterProvider(
+      MetricExporter cloudMonitoringExporter,
+      SdkMeterProviderBuilder providerBuilder,
+      String projectIdToUse,
+      @Nullable String instanceId,
+      String api,
+      @Nullable String customResourceType,
+      Attributes detectedAttributes,
+      @Nullable Duration metricInterval,
+      boolean shouldSuppressExceptions) {
+    AttributesBuilder attributesBuilder = Attributes.builder();
+    if (detectedAttributes != null) {
+      attributesBuilder.putAll(detectedAttributes);
+    }
+    attributesBuilder
+        .put("project_id", projectIdToUse)
+        .put("instance_id", instanceId != null ? instanceId : UUID.randomUUID().toString())
+        .put("api", api);
+    if (customResourceType != null) {
+      attributesBuilder.put("gcp.resource_type", customResourceType);
+    }
+    String detectedLocation =
+        detectedAttributes != null
+            ? detectedAttributes.get(AttributeKey.stringKey("cloud.region"))
+            : null;
+    attributesBuilder.put("location", detectedLocation != null ? detectedLocation : "global");
+    String detectedCloudPlatform =
+        detectedAttributes != null
+            ? detectedAttributes.get(AttributeKey.stringKey("cloud.platform"))
+            : null;
+    attributesBuilder.put(
+        "cloud_platform", detectedCloudPlatform != null ? detectedCloudPlatform : "unknown");
+    String detectedHostId =
+        detectedAttributes != null
+            ? detectedAttributes.get(AttributeKey.stringKey("host.id"))
+            : null;
+    attributesBuilder.put("host_id", detectedHostId != null ? detectedHostId : "unknown");
+
+    return buildMeterProvider(
+        cloudMonitoringExporter,
+        providerBuilder,
+        Resource.create(attributesBuilder.build()),
+        metricInterval,
+        shouldSuppressExceptions);
+  }
+
+  private static SdkMeterProvider buildMeterProvider(
+      MetricExporter cloudMonitoringExporter,
+      SdkMeterProviderBuilder providerBuilder,
+      Resource resource,
+      @Nullable Duration metricInterval,
+      boolean shouldSuppressExceptions) {
+    MetricExporter exporter =
+        shouldSuppressExceptions
+            ? new PermissionDeniedSingleReportMetricsExporter(cloudMonitoringExporter)
+            : cloudMonitoringExporter;
+
     // Drop OpenTelemetry SDK internal self-telemetry (opentelemetry-sdk-metrics records
     // otel.sdk.metric_reader.collection.duration with empty explicit bucket boundaries, which
     // Cloud Monitoring rejects starting on the second periodic export).
@@ -686,7 +761,7 @@ final class OpenTelemetryBootstrappingUtils {
             PeriodicMetricReader.builder(exporter)
                 .setInterval(metricInterval != null ? metricInterval : Duration.ofSeconds(60))
                 .build())
-        .setResource(Resource.create(attributesBuilder.build()));
+        .setResource(resource);
 
     return providerBuilder.build();
   }

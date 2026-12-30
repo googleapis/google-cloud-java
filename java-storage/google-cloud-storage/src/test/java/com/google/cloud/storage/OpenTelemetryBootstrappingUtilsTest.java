@@ -219,19 +219,28 @@ public final class OpenTelemetryBootstrappingUtilsTest {
             Duration.ofHours(1),
             /* shouldSuppressExceptions= */ false,
             "GRPC")) {
+      Attributes clientAttributes =
+          Attributes.builder()
+              .put(
+                  StorageClientMetrics.KEY_GCP_CLIENT_SERVICE, StorageClientMetrics.SERVICE_STORAGE)
+              .put(StorageClientMetrics.KEY_GCP_CLIENT_VERSION, "1.2.3")
+              .put(
+                  StorageClientMetrics.KEY_GCP_CLIENT_ARTIFACT,
+                  StorageClientMetrics.ARTIFACT_STORAGE)
+              .build();
       Meter meter = provider.get(StorageClientMetrics.METER_NAME);
       meter
           .counterBuilder(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS)
           .build()
-          .add(1L);
+          .add(1L, clientAttributes);
       meter
           .histogramBuilder(StorageClientMetrics.METRIC_GCP_CLIENT_REQUEST_DURATION)
           .build()
-          .record(0.05);
+          .record(0.05, clientAttributes);
       meter
           .histogramBuilder(StorageClientMetrics.METRIC_RPC_CLIENT_CALL_DURATION)
           .build()
-          .record(0.01);
+          .record(0.01, clientAttributes);
 
       assertThat(provider.forceFlush().join(10, TimeUnit.SECONDS).isSuccess()).isTrue();
 
@@ -266,9 +275,14 @@ public final class OpenTelemetryBootstrappingUtilsTest {
         exportedMetricTypes.add(
             (String) metric.getField(metric.getDescriptorForType().findFieldByName("type")));
         Map<String, String> metricLabels = extractProtoStringMap(metric, "labels");
-        assertThat(metricLabels).doesNotContainKey("service_name");
-        assertThat(metricLabels).doesNotContainKey("instrumentation_source");
-        assertThat(metricLabels).doesNotContainKey("instrumentation_version");
+        assertThat(metricLabels)
+            .containsExactly(
+                "gcp_client_service",
+                StorageClientMetrics.SERVICE_STORAGE,
+                "gcp_client_version",
+                "1.2.3",
+                "gcp_client_artifact",
+                StorageClientMetrics.ARTIFACT_STORAGE);
       }
 
       assertThat(exportedMetricTypes)
@@ -365,7 +379,7 @@ public final class OpenTelemetryBootstrappingUtilsTest {
     SdkMeterProviderBuilder builder =
         OpenTelemetryBootstrappingUtils.registerClientViews(SdkMeterProvider.builder());
     try (SdkMeterProvider provider =
-        OpenTelemetryBootstrappingUtils.buildMeterProvider(
+        OpenTelemetryBootstrappingUtils.buildClientMeterProvider(
             exporter,
             builder,
             "test-project",
@@ -427,7 +441,7 @@ public final class OpenTelemetryBootstrappingUtilsTest {
   }
 
   @Test
-  public void buildMeterProvider_resolvesHostIdFromHostOrFaasAttributes() {
+  public void buildClientMeterProvider_resolvesHostIdFromHostOrFaasAttributes() {
     assertResourceAttribute(
         Attributes.builder().put("host.id", "vm-123").put("faas.instance", "cr-456").build(),
         "host_id",
@@ -452,7 +466,7 @@ public final class OpenTelemetryBootstrappingUtilsTest {
   }
 
   @Test
-  public void buildMeterProvider_resolvesLocationAndCloudPlatformWithFallbacks() {
+  public void buildClientMeterProvider_resolvesLocationAndCloudPlatformWithFallbacks() {
     assertResourceAttribute(
         Attributes.builder()
             .put("cloud.region", "us-east1")
@@ -871,13 +885,13 @@ public final class OpenTelemetryBootstrappingUtilsTest {
   }
 
   @Test
-  public void buildMeterProvider_dropsOtelSdkInternalMetricsAcrossRepeatedFlushes() {
+  public void buildClientMeterProvider_dropsOtelSdkInternalMetricsAcrossRepeatedFlushes() {
     InMemoryMetricExporter exporter = InMemoryMetricExporter.create();
 
     SdkMeterProviderBuilder builder =
         OpenTelemetryBootstrappingUtils.registerClientViews(SdkMeterProvider.builder());
     try (SdkMeterProvider provider =
-        OpenTelemetryBootstrappingUtils.buildMeterProvider(
+        OpenTelemetryBootstrappingUtils.buildClientMeterProvider(
             exporter,
             builder,
             "test-project",
@@ -921,7 +935,7 @@ public final class OpenTelemetryBootstrappingUtilsTest {
     SdkMeterProviderBuilder builder =
         OpenTelemetryBootstrappingUtils.registerClientViews(SdkMeterProvider.builder());
     try (SdkMeterProvider provider =
-        OpenTelemetryBootstrappingUtils.buildMeterProvider(
+        OpenTelemetryBootstrappingUtils.buildClientMeterProvider(
             exporter,
             builder,
             "test-project",
