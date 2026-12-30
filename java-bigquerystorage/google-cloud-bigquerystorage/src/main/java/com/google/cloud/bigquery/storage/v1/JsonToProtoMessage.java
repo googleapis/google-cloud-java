@@ -50,6 +50,7 @@ import java.time.temporal.TemporalAccessor;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -470,7 +471,7 @@ public class JsonToProtoMessage implements ToProtoConverter<Object> {
 
     // We want lowercase here to support case-insensitive data writes.
     // The protobuf descriptor that is used is assumed to have all lowercased fields
-    String jsonFieldLocator = jsonName.toLowerCase();
+    String jsonFieldLocator = jsonName.toLowerCase(Locale.ROOT);
 
     // If jsonName is not compatible with proto naming convention, we should look by its
     // placeholder name.
@@ -521,7 +522,10 @@ public class JsonToProtoMessage implements ToProtoConverter<Object> {
         }
       }
 
-      if (!fieldSchema.getName().toLowerCase().equals(BigQuerySchemaUtil.getFieldName(field))) {
+      if (!fieldSchema
+          .getName()
+          .toLowerCase(Locale.ROOT)
+          .equals(BigQuerySchemaUtil.getFieldName(field))) {
         throw new ValidationException(
             "Field at index "
                 + field.getIndex()

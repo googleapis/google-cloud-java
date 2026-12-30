@@ -30,6 +30,7 @@ import com.google.protobuf.Message;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.logging.Logger;
 
@@ -199,7 +200,7 @@ public class BQTableSchemaToProtoDescriptor {
   static FieldDescriptorProto convertBQTableFieldToProtoField(
       TableFieldSchema BQTableField, int index, String scope) {
     TableFieldSchema.Mode mode = BQTableField.getMode();
-    String fieldName = BQTableField.getName().toLowerCase();
+    String fieldName = BQTableField.getName().toLowerCase(Locale.ROOT);
 
     FieldDescriptorProto.Builder fieldDescriptor =
         FieldDescriptorProto.newBuilder()
