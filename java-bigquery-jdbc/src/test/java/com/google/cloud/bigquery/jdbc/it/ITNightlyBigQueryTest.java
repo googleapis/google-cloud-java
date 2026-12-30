@@ -1301,6 +1301,127 @@ public class ITNightlyBigQueryTest extends ITBase {
     }
   }
 
+  @Test
+  public void testBulkInsert_reorderedPartialAndSessionGating() throws SQLException {
+    String table = String.format("%s.JDBC_BULK_INSERT_GATING_%d", DATASET, randomNumber);
+    String swaUrl =
+        ITNightlyBigQueryTest.connection_uri
+            + "EnableWriteAPI=1;SWA_ActivationRowCount=3;SWA_AppendRowCount=500;";
+    bigQueryStatement.execute(
+        String.format("CREATE OR REPLACE TABLE %s (c_a INT64, c_b STRING DEFAULT 'def');", table));
+    try {
+      try (Connection conn = DriverManager.getConnection(swaUrl);
+          Statement verifyStmt = conn.createStatement()) {
+        // Explicit reordered columns covering full schema -> SWA.
+        try (SwaLogCapture swaLogs = new SwaLogCapture();
+            PreparedStatement ps =
+                conn.prepareStatement(
+                    String.format("INSERT INTO %s (c_b, c_a) VALUES (?, ?)", table))) {
+          for (int i = 0; i < 3; i++) {
+            ps.setString(1, "v" + i);
+            ps.setInt(2, i);
+            ps.addBatch();
+          }
+          assertArrayEquals(new int[] {1, 1, 1}, ps.executeBatch());
+          assertEquals(1, swaLogs.count());
+        }
+        // Partial column list -> SQL DML so DDL DEFAULT 'def' applies.
+        try (SwaLogCapture swaLogs = new SwaLogCapture();
+            PreparedStatement ps =
+                conn.prepareStatement(String.format("INSERT INTO %s (c_a) VALUES (?)", table))) {
+          for (int i = 10; i < 13; i++) {
+            ps.setInt(1, i);
+            ps.addBatch();
+          }
+          assertArrayEquals(new int[] {1, 1, 1}, ps.executeBatch());
+          assertEquals(0, swaLogs.count());
+        }
+        try (ResultSet rs =
+            verifyStmt.executeQuery(String.format("SELECT c_a, c_b FROM %s ORDER BY c_a", table))) {
+          for (int i = 0; i < 3; i++) {
+            assertTrue(rs.next());
+            assertEquals(i, rs.getInt("c_a"));
+            assertEquals("v" + i, rs.getString("c_b"));
+          }
+          for (int i = 10; i < 13; i++) {
+            assertTrue(rs.next());
+            assertEquals(i, rs.getInt("c_a"));
+            assertEquals("def", rs.getString("c_b"));
+          }
+          assertFalse(rs.next());
+        }
+      }
+
+      // EnableSession=true rollback, _SESSION temp table, and attached session_id -> SQL DML.
+      String sessionUrl = swaUrl + "EnableSession=1;";
+      try (Connection conn = DriverManager.getConnection(sessionUrl);
+          Statement stmt = conn.createStatement()) {
+        conn.setAutoCommit(false);
+        try (SwaLogCapture swaLogs = new SwaLogCapture();
+            PreparedStatement ps =
+                conn.prepareStatement(
+                    String.format("INSERT INTO %s (c_a, c_b) VALUES (?, ?)", table))) {
+          for (int i = 20; i < 23; i++) {
+            ps.setInt(1, i);
+            ps.setString(2, "rolled-back");
+            ps.addBatch();
+          }
+          ps.executeBatch();
+          assertEquals(0, swaLogs.count());
+        }
+        conn.rollback();
+        conn.setAutoCommit(true);
+
+        stmt.execute("CREATE TEMP TABLE _SESSION.tmp_swa_gate (x INT64)");
+        try (SwaLogCapture swaLogs = new SwaLogCapture();
+            PreparedStatement ps =
+                conn.prepareStatement("INSERT INTO _SESSION.tmp_swa_gate VALUES (?)")) {
+          for (int i = 0; i < 3; i++) {
+            ps.setInt(1, i);
+            ps.addBatch();
+          }
+          ps.executeBatch();
+          assertEquals(0, swaLogs.count());
+        }
+
+        String sessionId;
+        try (ResultSet rs = stmt.executeQuery("SELECT @@session_id")) {
+          assertTrue(rs.next());
+          sessionId = rs.getString(1);
+          assertNotNull(sessionId);
+        }
+        String attachedUrl =
+            swaUrl + "EnableSession=0;QueryProperties=session_id=" + sessionId + ";";
+        try (Connection attached = DriverManager.getConnection(attachedUrl);
+            Statement attachedStmt = attached.createStatement()) {
+          attachedStmt.execute("BEGIN TRANSACTION");
+          try (SwaLogCapture swaLogs = new SwaLogCapture();
+              PreparedStatement ps =
+                  attached.prepareStatement(
+                      String.format("INSERT INTO %s (c_a, c_b) VALUES (?, ?)", table))) {
+            for (int i = 30; i < 33; i++) {
+              ps.setInt(1, i);
+              ps.setString(2, "attached-rb");
+              ps.addBatch();
+            }
+            ps.executeBatch();
+            assertEquals(0, swaLogs.count());
+          }
+          attachedStmt.execute("ROLLBACK TRANSACTION");
+        }
+      }
+
+      try (ResultSet rs =
+          bigQueryStatement.executeQuery(
+              String.format("SELECT COUNT(*) FROM %s WHERE c_a >= 20", table))) {
+        assertTrue(rs.next());
+        assertEquals(0L, rs.getLong(1));
+      }
+    } finally {
+      bigQueryStatement.execute(String.format("DROP TABLE IF EXISTS %s", table));
+    }
+  }
+
   // Verifies batch inserts via BigQuery Storage Write API succeed when parameters are bound to
   // null.
   @Test

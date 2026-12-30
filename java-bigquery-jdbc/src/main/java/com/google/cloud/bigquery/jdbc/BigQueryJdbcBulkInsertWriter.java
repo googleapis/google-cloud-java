@@ -28,16 +28,24 @@ import com.google.cloud.bigquery.storage.v1.Exceptions.StorageException;
 import com.google.cloud.bigquery.storage.v1.FinalizeWriteStreamResponse;
 import com.google.cloud.bigquery.storage.v1.JsonStreamWriter;
 import com.google.cloud.bigquery.storage.v1.TableName;
+import com.google.cloud.bigquery.storage.v1.TableSchema;
 import com.google.cloud.bigquery.storage.v1.WriteStream;
 import com.google.common.util.concurrent.MoreExecutors;
 import com.google.gson.JsonArray;
 import com.google.protobuf.Descriptors.DescriptorValidationException;
 import java.io.IOException;
 import java.util.concurrent.Phaser;
+import java.util.function.Function;
 import java.util.logging.Level;
 import javax.annotation.concurrent.GuardedBy;
 
 class BigQueryJdbcBulkInsertWriter implements AutoCloseable {
+  enum StreamValidationResult {
+    COMPATIBLE,
+    STRUCTURAL_MISMATCH,
+    BATCH_INCOMPATIBLE
+  }
+
   private static final BigQueryJdbcCustomLogger LOG =
       new BigQueryJdbcCustomLogger(BigQueryJdbcBulkInsertWriter.class.getName());
   JsonStreamWriter jsonStreamWriter;
@@ -47,7 +55,11 @@ class BigQueryJdbcBulkInsertWriter implements AutoCloseable {
   @GuardedBy("lock")
   private RuntimeException error = null;
 
-  void initialize(TableName parentTable, BigQueryWriteClient client, RetrySettings retrySettings)
+  StreamValidationResult initialize(
+      TableName parentTable,
+      BigQueryWriteClient client,
+      RetrySettings retrySettings,
+      Function<TableSchema, StreamValidationResult> schemaValidator)
       throws IOException, DescriptorValidationException, InterruptedException {
     LOG.finer("++enter++");
     LOG.fine("Initializing bulk insert writer for table: %s", parentTable);
@@ -59,6 +71,11 @@ class BigQueryJdbcBulkInsertWriter implements AutoCloseable {
             .setWriteStream(stream)
             .build();
     WriteStream writeStream = client.createWriteStream(createWriteStreamRequest);
+    StreamValidationResult validation =
+        schemaValidator.apply(writeStream.hasTableSchema() ? writeStream.getTableSchema() : null);
+    if (validation != StreamValidationResult.COMPATIBLE) {
+      return validation;
+    }
 
     JsonStreamWriter.Builder jsonStreamWriterBuilder =
         JsonStreamWriter.newBuilder(writeStream.getName(), writeStream.getTableSchema(), client);
@@ -68,6 +85,7 @@ class BigQueryJdbcBulkInsertWriter implements AutoCloseable {
     }
 
     this.jsonStreamWriter = jsonStreamWriterBuilder.build();
+    return StreamValidationResult.COMPATIBLE;
   }
 
   void append(JsonArray data, long offset) throws DescriptorValidationException, IOException {
