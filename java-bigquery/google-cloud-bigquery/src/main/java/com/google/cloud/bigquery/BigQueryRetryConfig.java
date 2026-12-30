@@ -77,11 +77,12 @@ public class BigQueryRetryConfig {
     }
 
     /**
-     * Adds regular expression patterns to retry on. Both pattern and error message are lowercased
-     * and matched against the full message via {@link java.util.regex.Pattern#matches(String,
-     * CharSequence)}, so avoid uppercase escapes like {@code \D} or {@code \S}. Prefix with {@code
-     * (?s)} (for example, {@code "(?s).*rate limit.*"}) when matching multiline HTTP error
-     * messages.
+     * Adds regular expression patterns to retry on. Patterns are compiled with {@link
+     * java.util.regex.Pattern#CASE_INSENSITIVE}, {@link java.util.regex.Pattern#UNICODE_CASE}, and
+     * {@link java.util.regex.Pattern#DOTALL} and matched against the entire error message,
+     * including multiline messages. Because matching applies to the full message rather than a
+     * substring, include wildcards where needed (for example, {@code ".*rate limit.*"} rather than
+     * {@code "rate limit"}).
      */
     public final Builder retryOnRegEx(String... regExPatterns) {
       for (String regExPattern : regExPatterns) {

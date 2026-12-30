@@ -29,6 +29,7 @@ import com.google.api.services.bigquery.model.ErrorProto;
 import com.google.api.services.bigquery.model.Job;
 import java.time.Duration;
 import java.util.Iterator;
+import java.util.Locale;
 import java.util.UUID;
 import java.util.concurrent.CancellationException;
 import java.util.logging.Level;
@@ -116,15 +117,11 @@ public class BigQueryRetryAlgorithm<ResponseT> extends RetryAlgorithm<ResponseT>
     }
 
     if (errorDesc != null) {
-      errorDesc = errorDesc.toLowerCase(); // for case insensitive comparison
+      String lowerErrorDesc = errorDesc.toLowerCase(Locale.ROOT);
       for (Iterator<String> retriableMessages =
               bigQueryRetryConfig.getRetriableErrorMessages().iterator();
           retriableMessages.hasNext(); ) {
-        if (errorDesc.contains(
-            retriableMessages
-                .next()
-                .toLowerCase())) { // Error message should be retried, implementing cases
-          // insensitive match
+        if (lowerErrorDesc.contains(retriableMessages.next().toLowerCase(Locale.ROOT))) {
           return true;
         }
       }
@@ -140,9 +137,15 @@ public class BigQueryRetryAlgorithm<ResponseT> extends RetryAlgorithm<ResponseT>
     return false;
   }
 
-  public static boolean matchRegEx(
-      String retriableRegEx, String errorDesc) { // cases insensitive match regex matching
-    return Pattern.matches(retriableRegEx.toLowerCase(), errorDesc.toLowerCase());
+  /**
+   * Performs a case-insensitive full-string regex match against {@code errorDesc}, with {@link
+   * Pattern#DOTALL} enabled so {@code .} matches line terminators in multiline error messages.
+   */
+  public static boolean matchRegEx(String retriableRegEx, String errorDesc) {
+    return Pattern.compile(
+            retriableRegEx, Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE | Pattern.DOTALL)
+        .matcher(errorDesc)
+        .matches();
   }
 
   /*Duplicating this method as it can not be inherited from the RetryAlgorithm due to the default access modifier*/
