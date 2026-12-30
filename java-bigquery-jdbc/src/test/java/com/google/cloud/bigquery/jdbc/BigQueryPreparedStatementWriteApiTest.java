@@ -42,6 +42,9 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.withSettings;
 
+import com.google.api.gax.core.NoCredentialsProvider;
+import com.google.api.gax.grpc.GrpcTransportChannel;
+import com.google.api.gax.rpc.FixedTransportChannelProvider;
 import com.google.api.services.bigquery.model.QueryParameter;
 import com.google.api.services.bigquery.model.QueryParameterType;
 import com.google.cloud.bigquery.BigQuery;
@@ -63,21 +66,52 @@ import com.google.cloud.bigquery.TableId;
 import com.google.cloud.bigquery.TableResult;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.exception.BigQueryJdbcSqlFeatureNotSupportedException;
+import com.google.cloud.bigquery.jdbc.BigQueryJdbcBulkInsertWriter.StreamValidation;
 import com.google.cloud.bigquery.jdbc.BigQueryJdbcBulkInsertWriter.StreamValidationResult;
+import com.google.cloud.bigquery.jdbc.WriteApiProtoEncoder.PreparedSchema;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryManager;
+import com.google.cloud.bigquery.storage.v1.AnnotationsProto;
+import com.google.cloud.bigquery.storage.v1.AppendRowsRequest;
+import com.google.cloud.bigquery.storage.v1.AppendRowsRequest.ProtoData;
+import com.google.cloud.bigquery.storage.v1.AppendRowsResponse;
 import com.google.cloud.bigquery.storage.v1.BatchCommitWriteStreamsRequest;
 import com.google.cloud.bigquery.storage.v1.BatchCommitWriteStreamsResponse;
 import com.google.cloud.bigquery.storage.v1.BigQueryWriteClient;
+import com.google.cloud.bigquery.storage.v1.BigQueryWriteSettings;
+import com.google.cloud.bigquery.storage.v1.CreateWriteStreamRequest;
+import com.google.cloud.bigquery.storage.v1.FinalizeWriteStreamRequest;
+import com.google.cloud.bigquery.storage.v1.FinalizeWriteStreamResponse;
+import com.google.cloud.bigquery.storage.v1.ProtoRows;
 import com.google.cloud.bigquery.storage.v1.StorageError;
+import com.google.cloud.bigquery.storage.v1.StreamWriter;
 import com.google.cloud.bigquery.storage.v1.TableFieldSchema;
 import com.google.cloud.bigquery.storage.v1.TableSchema;
+import com.google.cloud.bigquery.storage.v1.WriteStream;
 import com.google.common.base.Strings;
-import com.google.gson.Gson;
-import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.google.protobuf.ByteString;
+import com.google.protobuf.DescriptorProtos.FieldDescriptorProto;
+import com.google.protobuf.DescriptorProtos.FileDescriptorProto;
+import com.google.protobuf.Descriptors.Descriptor;
+import com.google.protobuf.Descriptors.FileDescriptor;
+import com.google.protobuf.DynamicMessage;
+import com.google.protobuf.ExtensionRegistry;
 import com.google.protobuf.Int64Value;
+import com.google.protobuf.MessageLite;
+import io.grpc.ManagedChannel;
+import io.grpc.MethodDescriptor;
+import io.grpc.Server;
+import io.grpc.ServerServiceDefinition;
+import io.grpc.netty.shaded.io.grpc.netty.NettyChannelBuilder;
+import io.grpc.netty.shaded.io.grpc.netty.NettyServerBuilder;
+import io.grpc.stub.ServerCalls;
+import io.grpc.stub.StreamObserver;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.math.BigDecimal;
 import java.math.BigInteger;
+import java.net.InetSocketAddress;
 import java.nio.CharBuffer;
 import java.sql.Date;
 import java.sql.ResultSet;
@@ -93,11 +127,14 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.StringJoiner;
+import java.util.TimeZone;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Function;
 import java.util.logging.Handler;
 import java.util.logging.Level;
@@ -270,7 +307,7 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
 
   @Test
   public void testIncompatibleBatchPreservesInsertSchemaForSubsequentBatch() throws Exception {
-    Schema schema = Schema.of(Field.of("c", StandardSQLTypeName.DATE));
+    Schema schema = Schema.of(Field.of("c", StandardSQLTypeName.FLOAT64));
     BigQueryConnection conn = mockSwaConnection(mock(BigQuery.class));
     try (BigQueryPreparedStatement stmt =
         spy(prepareInsert(conn, schema, "INSERT INTO ds.t VALUES (?)"))) {
@@ -278,19 +315,17 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
       doNothing().when(stmt).runQueryPreservingCancel(anyString(), any(), any());
       doReturn(-1L).when(stmt).getLargeUpdateCount();
 
-      stmt.setDate(1, Date.valueOf("2026-01-01"));
+      stmt.setDouble(1, Double.NaN);
       stmt.addBatch();
       assertFalse(
           stmt.useWriteAPI(
-              conn,
-              Collections.singletonList(
-                  singleRow(Date.valueOf("2026-01-01"), StandardSQLTypeName.DATE))));
+              conn, Collections.singletonList(singleRow(Double.NaN, StandardSQLTypeName.FLOAT64))));
       stmt.executeBatch();
       assertNotNull(stmt.insertSchema);
 
       assertTrue(
           stmt.useWriteAPI(
-              conn, Collections.singletonList(singleRow(null, StandardSQLTypeName.DATE))));
+              conn, Collections.singletonList(singleRow(1.5d, StandardSQLTypeName.FLOAT64))));
     }
   }
 
@@ -313,7 +348,7 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
     }
   }
 
-  static Stream<Arguments> phase1CompatibilityCases() {
+  static Stream<Arguments> writeApiCompatibilityCases() {
     JsonObject json = new JsonObject();
     json.addProperty("k", "v");
     return Stream.of(
@@ -349,18 +384,18 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
         Arguments.of(StandardSQLTypeName.TIMESTAMP, StandardSQLTypeName.TIMESTAMP, null, true),
         Arguments.of(StandardSQLTypeName.DATETIME, StandardSQLTypeName.STRING, null, true),
         Arguments.of(StandardSQLTypeName.BIGNUMERIC, StandardSQLTypeName.BIGNUMERIC, null, true),
-        // Evicted types and cross-type coercions.
+        // Scalar temporal, BYTES, and JsonObject bindings are now supported by proto encoder.
         Arguments.of(
-            StandardSQLTypeName.DATE, StandardSQLTypeName.DATE, Date.valueOf("2026-01-01"), false),
+            StandardSQLTypeName.DATE, StandardSQLTypeName.DATE, Date.valueOf("2026-01-01"), true),
         Arguments.of(
-            StandardSQLTypeName.TIME, StandardSQLTypeName.TIME, Time.valueOf("12:00:00"), false),
+            StandardSQLTypeName.TIME, StandardSQLTypeName.TIME, Time.valueOf("12:00:00"), true),
         Arguments.of(
             StandardSQLTypeName.TIMESTAMP,
             StandardSQLTypeName.TIMESTAMP,
             Timestamp.from(Instant.EPOCH),
-            false),
-        Arguments.of(StandardSQLTypeName.BYTES, StandardSQLTypeName.BYTES, new byte[] {1}, false),
-        Arguments.of(StandardSQLTypeName.JSON, StandardSQLTypeName.JSON, json, false),
+            true),
+        Arguments.of(StandardSQLTypeName.BYTES, StandardSQLTypeName.BYTES, new byte[] {1}, true),
+        Arguments.of(StandardSQLTypeName.JSON, StandardSQLTypeName.JSON, json, true),
         Arguments.of(StandardSQLTypeName.INT64, StandardSQLTypeName.INT64, BigInteger.ONE, false),
         Arguments.of(StandardSQLTypeName.FLOAT64, StandardSQLTypeName.FLOAT64, Double.NaN, false),
         Arguments.of(
@@ -397,8 +432,8 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
   }
 
   @ParameterizedTest
-  @MethodSource("phase1CompatibilityCases")
-  public void testIsPhase1BatchCompatible(
+  @MethodSource("writeApiCompatibilityCases")
+  public void testIsBatchCompatible(
       StandardSQLTypeName colType, StandardSQLTypeName paramType, Object value, boolean expected) {
     Field field =
         colType == StandardSQLTypeName.RANGE
@@ -409,92 +444,86 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
     FieldList fields = FieldList.of(field);
     assertEquals(
         expected,
-        BigQueryPreparedStatement.isPhase1BatchCompatible(
+        WriteApiProtoEncoder.isBatchCompatible(
             fields, Collections.singletonList(singleRow(value, paramType))));
   }
 
   @Test
-  public void testIsPhase1BatchCompatible_rejectsRequiredNullRepeatedAndMalformedRows() {
+  public void testIsBatchCompatible_rejectsRequiredNullRepeatedAndMalformedRows() {
     Field structField =
         Field.of("c", StandardSQLTypeName.STRUCT, Field.of("sub", StandardSQLTypeName.INT64));
     assertFalse(
-        BigQueryPreparedStatement.isPhase1BatchCompatible(
+        WriteApiProtoEncoder.isBatchCompatible(
             FieldList.of(structField),
             Collections.singletonList(singleRow(null, StandardSQLTypeName.STRUCT))));
     Field required =
         Field.newBuilder("c", StandardSQLTypeName.STRING).setMode(Field.Mode.REQUIRED).build();
     assertFalse(
-        BigQueryPreparedStatement.isPhase1BatchCompatible(
+        WriteApiProtoEncoder.isBatchCompatible(
             FieldList.of(required),
             Collections.singletonList(singleRow(null, StandardSQLTypeName.STRING))));
 
     Field repeated =
         Field.newBuilder("c", StandardSQLTypeName.INT64).setMode(Field.Mode.REPEATED).build();
     assertFalse(
-        BigQueryPreparedStatement.isPhase1BatchCompatible(
+        WriteApiProtoEncoder.isBatchCompatible(
             FieldList.of(repeated),
             Collections.singletonList(singleRow(1L, StandardSQLTypeName.INT64))));
 
     FieldList nullable = FieldList.of(Field.of("c", StandardSQLTypeName.INT64));
     assertFalse(
-        BigQueryPreparedStatement.isPhase1BatchCompatible(
+        WriteApiProtoEncoder.isBatchCompatible(
             FieldList.of(), Collections.singletonList(new ArrayList<>())));
     assertFalse(
-        BigQueryPreparedStatement.isPhase1BatchCompatible(
+        WriteApiProtoEncoder.isBatchCompatible(
             nullable, Collections.singletonList(new ArrayList<>())));
     assertFalse(
-        BigQueryPreparedStatement.isPhase1BatchCompatible(
+        WriteApiProtoEncoder.isBatchCompatible(
             nullable, Collections.singletonList(new ArrayList<>(Collections.singletonList(null)))));
 
     BigQueryJdbcParameter unbound = new BigQueryJdbcParameter();
     unbound.setIndex(1);
     assertFalse(
-        BigQueryPreparedStatement.isPhase1BatchCompatible(
+        WriteApiProtoEncoder.isBatchCompatible(
             nullable,
             Collections.singletonList(new ArrayList<>(Collections.singletonList(unbound)))));
   }
 
   @Test
-  public void testNormalizeNumericSourceAndCreateJsonRow() {
-    assertEquals(
-        BigDecimal.ZERO, BigQueryPreparedStatement.normalizeNumericSource(new BigDecimal("0E+50")));
-    assertEquals(
-        "1.23",
-        BigQueryPreparedStatement.normalizeNumericSource(new BigDecimal("1.2300000000"))
-            .toPlainString());
-    assertEquals(
-        "0.000000001",
-        BigQueryPreparedStatement.normalizeNumericSource(new BigDecimal("0.0000000010"))
-            .toPlainString());
-    assertEquals(
-        "100",
-        BigQueryPreparedStatement.normalizeNumericSource(new BigDecimal("100")).toPlainString());
-    assertNotNull(
-        BigQueryPreparedStatement.normalizeNumericSource(
-            new BigDecimal("-99999999999999999999999999999.999999999")));
-    assertNull(BigQueryPreparedStatement.normalizeNumericSource(new BigDecimal("9E-10")));
-    assertNull(BigQueryPreparedStatement.normalizeNumericSource(new BigDecimal("1E+1000000000")));
+  public void testStreamDecimalPrecisionOverflowFallsBackWithoutClearingSchema() throws Exception {
+    Schema schema = Schema.of(Field.of("n", StandardSQLTypeName.NUMERIC));
+    TableSchema narrowStream =
+        TableSchema.newBuilder()
+            .addFields(
+                TableFieldSchema.newBuilder()
+                    .setName("n")
+                    .setType(TableFieldSchema.Type.NUMERIC)
+                    .setMode(TableFieldSchema.Mode.NULLABLE)
+                    .setPrecision(5)
+                    .setScale(2)
+                    .build())
+            .build();
+    BigQueryConnection conn = mockSwaConnection(mock(BigQuery.class));
+    stubCommittingClient(conn);
+    try (BigQueryPreparedStatement stmt =
+            spy(prepareInsert(conn, schema, "INSERT INTO ds.t VALUES (?)"));
+        MockedConstruction<BigQueryJdbcBulkInsertWriter> writers =
+            mockWriterWithStreamSchemas(narrowStream, narrowStream)) {
+      doReturn(null).when(stmt).getStandardBatchJobConfiguration(anyString(), any(), any());
+      doNothing().when(stmt).runQueryPreservingCancel(anyString(), any(), any());
+      doReturn(-1L).when(stmt).getLargeUpdateCount();
 
-    FieldList fields =
-        FieldList.of(
-            Field.of("f", StandardSQLTypeName.FLOAT64),
-            Field.of("n1", StandardSQLTypeName.NUMERIC),
-            Field.of("n2", StandardSQLTypeName.NUMERIC),
-            Field.of("n3", StandardSQLTypeName.NUMERIC),
-            Field.of("j", StandardSQLTypeName.JSON));
-    List<BigQueryJdbcParameter> row = new ArrayList<>();
-    row.add(singleRow(0.1f, StandardSQLTypeName.FLOAT64).get(0));
-    row.add(singleRow(new BigDecimal("1.2300000000"), StandardSQLTypeName.NUMERIC).get(0));
-    row.add(singleRow(new BigDecimal("0E+50"), StandardSQLTypeName.NUMERIC).get(0));
-    row.add(singleRow(new BigDecimal("1.0000000001"), StandardSQLTypeName.NUMERIC).get(0));
-    row.add(singleRow("{\"a\":1}", StandardSQLTypeName.STRING).get(0));
+      stmt.setBigDecimal(1, new BigDecimal("1000.00"));
+      stmt.addBatch();
+      stmt.executeBatch();
+      assertNotNull(stmt.insertSchema);
+      verify(stmt, times(1)).runQueryPreservingCancel(anyString(), any(), any());
 
-    JsonObject json = BigQueryPreparedStatement.createJsonRow(fields, row, new Gson());
-    assertEquals(Double.toString((double) 0.1f), json.get("f").getAsString());
-    assertEquals("1.23", json.get("n1").getAsString());
-    assertEquals("0", json.get("n2").getAsString());
-    assertEquals("1.0000000001", json.get("n3").getAsString());
-    assertEquals("{\"a\":1}", json.get("j").getAsString());
+      stmt.setBigDecimal(1, new BigDecimal("999.99"));
+      stmt.addBatch();
+      assertArrayEquals(new int[] {1}, stmt.executeBatch());
+      verify(writers.constructed().get(1), times(1)).append(any(), anyLong());
+    }
   }
 
   @Test
@@ -650,12 +679,16 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
         (writer, ctx) -> {
           int idx = Math.min(ctx.getCount() - 1, schemas.length - 1);
           TableSchema streamSchema = schemas[idx];
+          AtomicReference<PreparedSchema> preparedRef = new AtomicReference<>();
           when(writer.initialize(any(), any(), any(), any()))
               .thenAnswer(
                   inv -> {
-                    Function<TableSchema, StreamValidationResult> validator = inv.getArgument(3);
-                    return validator.apply(streamSchema);
+                    Function<TableSchema, StreamValidation> validator = inv.getArgument(3);
+                    StreamValidation validation = validator.apply(streamSchema);
+                    preparedRef.set(validation.schema);
+                    return validation.result;
                   });
+          when(writer.getPreparedSchema()).thenAnswer(inv -> preparedRef.get());
           when(writer.getStreamName()).thenReturn("projects/p/datasets/ds/tables/t/streams/s1");
           when(writer.cleanup(any())).thenReturn(1L);
         });
@@ -686,10 +719,13 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
       stmt.addBatch();
       assertArrayEquals(new int[] {1}, stmt.executeBatch());
       assertTrue(assertLogContains("Using Write API for bulk INSERT operation."));
-      ArgumentCaptor<JsonArray> payload = ArgumentCaptor.forClass(JsonArray.class);
+      ArgumentCaptor<ProtoRows> payload = ArgumentCaptor.forClass(ProtoRows.class);
       verify(writers.constructed().get(0)).append(payload.capture(), anyLong());
-      assertEquals("2.5", payload.getValue().get(0).getAsJsonObject().get("b").getAsString());
-      assertEquals("7", payload.getValue().get(0).getAsJsonObject().get("a").getAsString());
+      PreparedSchema prepared = writers.constructed().get(0).getPreparedSchema();
+      DynamicMessage decoded =
+          DynamicMessage.parseFrom(prepared.descriptor, payload.getValue().getSerializedRows(0));
+      assertEquals(2.5d, decoded.getField(prepared.descriptor.findFieldByName("b")));
+      assertEquals(7L, decoded.getField(prepared.descriptor.findFieldByName("a")));
     }
 
     // Attempt 1 swaps names while keeping ordinal types identical; attempt 2 keeps names matching
@@ -825,25 +861,34 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
 
   @Test
   @ResourceLock(Resources.LOCALE)
-  public void testStreamValidation_rejectsTurkishLocaleMismatchAndMalformedStream()
+  public void testStreamValidation_acceptsTurkishLocaleAndRejectsMalformedStream()
       throws Exception {
     Schema schema = Schema.of(Field.of("ID", StandardSQLTypeName.INT64));
     TableSchema upperIdStream =
         TableSchema.newBuilder()
-            .addFields(
-                streamField("ID", TableFieldSchema.Type.INT64, TableFieldSchema.Mode.NULLABLE))
+            .addFields(WriteApiProtoEncoderTest.field("ID", TableFieldSchema.Type.INT64))
             .build();
-    // Recreated table with lowercase "id" still fails under tr-TR because JSON key "ID" -> "ıd".
     TableSchema lowerIdStream =
         TableSchema.newBuilder()
-            .addFields(
-                streamField("id", TableFieldSchema.Type.INT64, TableFieldSchema.Mode.NULLABLE))
+            .addFields(WriteApiProtoEncoderTest.field("id", TableFieldSchema.Type.INT64))
             .build();
     Locale prev = Locale.getDefault();
     try {
       Locale.setDefault(Locale.forLanguageTag("tr-TR"));
-      assertStreamRejectedAndFallsBack(schema, upperIdStream);
-      assertStreamRejectedAndFallsBack(schema, lowerIdStream);
+      // Proto encoder pre-lowercases with Locale.ROOT, so ID/id both succeed under tr-TR.
+      for (TableSchema okStream : new TableSchema[] {upperIdStream, lowerIdStream}) {
+        BigQueryConnection okConn = mockSwaConnection(mock(BigQuery.class));
+        stubCommittingClient(okConn);
+        try (BigQueryPreparedStatement stmt =
+                prepareInsert(okConn, schema, "INSERT INTO ds.t VALUES (?)");
+            MockedConstruction<BigQueryJdbcBulkInsertWriter> writers =
+                mockWriterWithStreamSchemas(okStream)) {
+          stmt.setInt(1, 7);
+          stmt.addBatch();
+          assertArrayEquals(new int[] {1}, stmt.executeBatch());
+          verify(writers.constructed().get(0), times(1)).append(any(), anyLong());
+        }
+      }
     } finally {
       Locale.setDefault(prev);
     }
@@ -1300,6 +1345,8 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
                 (writer, ctx) -> {
                   when(writer.initialize(any(), any(), any(), any()))
                       .thenReturn(StreamValidationResult.COMPATIBLE);
+                  when(writer.getPreparedSchema())
+                      .thenReturn(WriteApiProtoEncoderTest.singleIntPreparedSchema("c"));
                   when(writer.getStreamName())
                       .thenReturn("projects/p/datasets/ds/tables/t/streams/s1");
                   when(writer.cleanup(any())).thenReturn(1000L);
@@ -1312,11 +1359,11 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
       BigQueryJdbcException ex = assertThrows(BigQueryJdbcException.class, stmt::executeBatch);
       assertTrue(ex.getMessage().contains("1000") && ex.getMessage().contains("1001"));
       assertTrue(assertLogContains("Invalid SWA_AppendRowCount (0)"));
-      ArgumentCaptor<JsonArray> payloads = ArgumentCaptor.forClass(JsonArray.class);
+      ArgumentCaptor<ProtoRows> payloads = ArgumentCaptor.forClass(ProtoRows.class);
       ArgumentCaptor<Long> offsets = ArgumentCaptor.forClass(Long.class);
       verify(writers.constructed().get(0), times(2)).append(payloads.capture(), offsets.capture());
-      assertEquals(1000, payloads.getAllValues().get(0).size());
-      assertEquals(1, payloads.getAllValues().get(1).size());
+      assertEquals(1000, payloads.getAllValues().get(0).getSerializedRowsCount());
+      assertEquals(1, payloads.getAllValues().get(1).getSerializedRowsCount());
       assertEquals(Arrays.asList(0L, 1000L), offsets.getAllValues());
       verify(client, never()).batchCommitWriteStreams(any(BatchCommitWriteStreamsRequest.class));
       verify(writers.constructed().get(0)).closeQuietly(ex);
@@ -1338,6 +1385,8 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
                 (writer, ctx) -> {
                   when(writer.initialize(any(), any(), any(), any()))
                       .thenReturn(StreamValidationResult.COMPATIBLE);
+                  when(writer.getPreparedSchema())
+                      .thenReturn(WriteApiProtoEncoderTest.singleIntPreparedSchema("c"));
                   when(writer.getStreamName())
                       .thenReturn("projects/p/datasets/ds/tables/t/streams/s1");
                   doAnswer(
@@ -1498,6 +1547,8 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
                   int call = ctx.getCount();
                   when(writer.getStreamName())
                       .thenReturn("projects/p/datasets/ds/tables/t/streams/s" + call);
+                  when(writer.getPreparedSchema())
+                      .thenReturn(WriteApiProtoEncoderTest.singleIntPreparedSchema("c"));
                   when(writer.cleanup(any())).thenReturn(1L);
                   when(writer.initialize(any(), any(), any(), any()))
                       .thenAnswer(
@@ -1539,6 +1590,295 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
       BigQueryJdbcException replacedEx =
           assertThrows(BigQueryJdbcException.class, stmt::executeBatch);
       assertTrue(replacedEx.getMessage().contains("Query was cancelled."));
+      verify(client, times(1)).batchCommitWriteStreams(any(BatchCommitWriteStreamsRequest.class));
+    }
+  }
+
+  private static <T extends MessageLite> MethodDescriptor.Marshaller<T> protoMarshaller(
+      T defaultInstance, ExtensionRegistry registry) {
+    return new MethodDescriptor.Marshaller<T>() {
+      @Override
+      public InputStream stream(T value) {
+        return new ByteArrayInputStream(value.toByteArray());
+      }
+
+      @Override
+      @SuppressWarnings("unchecked")
+      public T parse(InputStream stream) {
+        try {
+          return (T) defaultInstance.getParserForType().parseFrom(stream, registry);
+        } catch (IOException e) {
+          throw new RuntimeException(e);
+        }
+      }
+    };
+  }
+
+  @Test
+  @ResourceLock(Resources.LOCALE)
+  @ResourceLock(Resources.TIME_ZONE)
+  public void testWriteApi_grpcParityAcrossLocalesTimeZonesAndPicosFlag() throws Exception {
+    String streamName = "projects/p/datasets/ds/tables/t/streams/s-grpc";
+    TableSchema tableSchema =
+        TableSchema.newBuilder()
+            .addFields(
+                streamField("ID", TableFieldSchema.Type.INT64, TableFieldSchema.Mode.NULLABLE))
+            .addFields(
+                streamField(
+                    "c-str-é", TableFieldSchema.Type.STRING, TableFieldSchema.Mode.NULLABLE))
+            .addFields(
+                streamField("by", TableFieldSchema.Type.BYTES, TableFieldSchema.Mode.NULLABLE))
+            .addFields(
+                streamField("ts", TableFieldSchema.Type.TIMESTAMP, TableFieldSchema.Mode.NULLABLE))
+            .addFields(
+                TableFieldSchema.newBuilder()
+                    .setName("ts12")
+                    .setType(TableFieldSchema.Type.TIMESTAMP)
+                    .setMode(TableFieldSchema.Mode.NULLABLE)
+                    .setTimestampPrecision(Int64Value.of(12L))
+                    .build())
+            .build();
+    Schema dryRunSchema =
+        Schema.of(
+            Field.of("ID", StandardSQLTypeName.INT64),
+            Field.of("c-str-é", StandardSQLTypeName.STRING),
+            Field.of("by", StandardSQLTypeName.BYTES),
+            Field.of("ts", StandardSQLTypeName.TIMESTAMP),
+            Field.of("ts12", StandardSQLTypeName.TIMESTAMP));
+    ExtensionRegistry registry = ExtensionRegistry.newInstance();
+    AnnotationsProto.registerAllExtensions(registry);
+    List<AppendRowsRequest> captured = new CopyOnWriteArrayList<>();
+
+    ServerServiceDefinition service =
+        ServerServiceDefinition.builder("google.cloud.bigquery.storage.v1.BigQueryWrite")
+            .addMethod(
+                MethodDescriptor.<CreateWriteStreamRequest, WriteStream>newBuilder()
+                    .setType(MethodDescriptor.MethodType.UNARY)
+                    .setFullMethodName(
+                        "google.cloud.bigquery.storage.v1.BigQueryWrite/CreateWriteStream")
+                    .setRequestMarshaller(
+                        protoMarshaller(CreateWriteStreamRequest.getDefaultInstance(), registry))
+                    .setResponseMarshaller(
+                        protoMarshaller(WriteStream.getDefaultInstance(), registry))
+                    .build(),
+                ServerCalls.asyncUnaryCall(
+                    (req, resp) -> {
+                      resp.onNext(
+                          WriteStream.newBuilder()
+                              .setName(streamName)
+                              .setType(WriteStream.Type.PENDING)
+                              .setTableSchema(tableSchema)
+                              .build());
+                      resp.onCompleted();
+                    }))
+            .addMethod(
+                MethodDescriptor.<AppendRowsRequest, AppendRowsResponse>newBuilder()
+                    .setType(MethodDescriptor.MethodType.BIDI_STREAMING)
+                    .setFullMethodName("google.cloud.bigquery.storage.v1.BigQueryWrite/AppendRows")
+                    .setRequestMarshaller(
+                        protoMarshaller(AppendRowsRequest.getDefaultInstance(), registry))
+                    .setResponseMarshaller(
+                        protoMarshaller(AppendRowsResponse.getDefaultInstance(), registry))
+                    .build(),
+                ServerCalls.asyncBidiStreamingCall(
+                    resp ->
+                        new StreamObserver<AppendRowsRequest>() {
+                          @Override
+                          public void onNext(AppendRowsRequest req) {
+                            captured.add(req);
+                            resp.onNext(
+                                AppendRowsResponse.newBuilder()
+                                    .setAppendResult(
+                                        AppendRowsResponse.AppendResult.newBuilder()
+                                            .setOffset(req.getOffset())
+                                            .build())
+                                    .build());
+                          }
+
+                          @Override
+                          public void onError(Throwable t) {}
+
+                          @Override
+                          public void onCompleted() {
+                            resp.onCompleted();
+                          }
+                        }))
+            .addMethod(
+                MethodDescriptor
+                    .<FinalizeWriteStreamRequest, FinalizeWriteStreamResponse>newBuilder()
+                    .setType(MethodDescriptor.MethodType.UNARY)
+                    .setFullMethodName(
+                        "google.cloud.bigquery.storage.v1.BigQueryWrite/FinalizeWriteStream")
+                    .setRequestMarshaller(
+                        protoMarshaller(FinalizeWriteStreamRequest.getDefaultInstance(), registry))
+                    .setResponseMarshaller(
+                        protoMarshaller(FinalizeWriteStreamResponse.getDefaultInstance(), registry))
+                    .build(),
+                ServerCalls.asyncUnaryCall(
+                    (req, resp) -> {
+                      resp.onNext(FinalizeWriteStreamResponse.newBuilder().setRowCount(1L).build());
+                      resp.onCompleted();
+                    }))
+            .addMethod(
+                MethodDescriptor
+                    .<BatchCommitWriteStreamsRequest, BatchCommitWriteStreamsResponse>newBuilder()
+                    .setType(MethodDescriptor.MethodType.UNARY)
+                    .setFullMethodName(
+                        "google.cloud.bigquery.storage.v1.BigQueryWrite/BatchCommitWriteStreams")
+                    .setRequestMarshaller(
+                        protoMarshaller(
+                            BatchCommitWriteStreamsRequest.getDefaultInstance(), registry))
+                    .setResponseMarshaller(
+                        protoMarshaller(
+                            BatchCommitWriteStreamsResponse.getDefaultInstance(), registry))
+                    .build(),
+                ServerCalls.asyncUnaryCall(
+                    (req, resp) -> {
+                      BatchCommitWriteStreamsResponse.Builder commitResp =
+                          BatchCommitWriteStreamsResponse.newBuilder();
+                      commitResp.getCommitTimeBuilder().setSeconds(1L);
+                      resp.onNext(commitResp.build());
+                      resp.onCompleted();
+                    }))
+            .build();
+
+    Server server =
+        NettyServerBuilder.forAddress(new InetSocketAddress("localhost", 0))
+            .addService(service)
+            .build()
+            .start();
+    try {
+      ManagedChannel channel =
+          NettyChannelBuilder.forAddress("localhost", server.getPort()).usePlaintext().build();
+      try (BigQueryWriteClient writeClient =
+          BigQueryWriteClient.create(
+              BigQueryWriteSettings.newBuilder()
+                  .setTransportChannelProvider(
+                      FixedTransportChannelProvider.create(GrpcTransportChannel.create(channel)))
+                  .setCredentialsProvider(NoCredentialsProvider.create())
+                  .build())) {
+        Locale[] locales = {Locale.US, Locale.FRANCE, Locale.JAPAN, Locale.forLanguageTag("tr-TR")};
+        String[] zones = {"UTC", "America/New_York", "Asia/Tokyo", "Pacific/Kiritimati"};
+        Instant instant = Instant.parse("2024-06-15T12:34:56.123456789Z");
+        Locale prevLocale = Locale.getDefault();
+        TimeZone prevZone = TimeZone.getDefault();
+        ByteString baselineRow = null;
+        try {
+          for (int i = 0; i < locales.length; i++) {
+            for (boolean picos : new boolean[] {false, true}) {
+              Locale.setDefault(locales[i]);
+              TimeZone.setDefault(TimeZone.getTimeZone(zones[i]));
+              captured.clear();
+              BigQueryConnection conn = mockSwaConnection(mock(BigQuery.class));
+              when(conn.isEnableTimestampPicos()).thenReturn(picos);
+              when(conn.getBigQueryWriteClient()).thenReturn(writeClient);
+              try (BigQueryPreparedStatement stmt =
+                  prepareInsert(
+                      conn,
+                      dryRunSchema,
+                      "INSERT INTO ds.t (ID, `c-str-é`, by, ts, ts12) VALUES (?, ?, ?, ?, ?)")) {
+                stmt.setInt(1, 7);
+                stmt.setString(2, "café");
+                stmt.setBytes(3, new byte[] {9, 8});
+                stmt.setTimestamp(4, Timestamp.from(instant));
+                stmt.setTimestamp(5, Timestamp.from(instant));
+                stmt.addBatch();
+                assertArrayEquals(new int[] {1}, stmt.executeBatch());
+              }
+              assertEquals(1, captured.size());
+              AppendRowsRequest req = captured.get(0);
+              FileDescriptor fileDesc =
+                  FileDescriptor.buildFrom(
+                      FileDescriptorProto.newBuilder()
+                          .addMessageType(req.getProtoRows().getWriterSchema().getProtoDescriptor())
+                          .build(),
+                      new FileDescriptor[0]);
+              Descriptor wireDesc = fileDesc.getMessageTypes().get(0);
+              boolean foundAnnotated = false;
+              for (FieldDescriptorProto fdp :
+                  req.getProtoRows().getWriterSchema().getProtoDescriptor().getFieldList()) {
+                if ("c-str-é".equals(fdp.getOptions().getExtension(AnnotationsProto.columnName))) {
+                  foundAnnotated = true;
+                }
+              }
+              assertTrue(foundAnnotated);
+              ByteString wireRow = req.getProtoRows().getRows().getSerializedRows(0);
+              if (baselineRow == null) {
+                baselineRow = wireRow;
+              } else {
+                assertEquals(baselineRow, wireRow);
+              }
+              DynamicMessage decoded = DynamicMessage.parseFrom(wireDesc, wireRow);
+              assertEquals(7L, decoded.getField(wireDesc.findFieldByName("id")));
+              assertEquals(
+                  "2024-06-15 12:34:56.123456Z",
+                  decoded.getField(wireDesc.findFieldByName("ts12")));
+            }
+          }
+        } finally {
+          Locale.setDefault(prevLocale);
+          TimeZone.setDefault(prevZone);
+        }
+      } finally {
+        channel.shutdownNow();
+      }
+    } finally {
+      server.shutdownNow();
+      server.awaitTermination(5, TimeUnit.SECONDS);
+    }
+  }
+
+  @Test
+  public void testExecuteBatch_writeApi_splitsWideRowsUnderApiMaxRequestBytes() throws Exception {
+    Schema dryRunSchema = Schema.of(Field.of("b", StandardSQLTypeName.BYTES));
+    TableSchema streamSchema =
+        TableSchema.newBuilder()
+            .addFields(WriteApiProtoEncoderTest.field("b", TableFieldSchema.Type.BYTES))
+            .build();
+    PreparedSchema prepared =
+        WriteApiProtoEncoder.prepareSchema(streamSchema, dryRunSchema.getFields());
+    BigQueryWriteClient client = committingClient();
+    BigQueryConnection conn = mockSwaConnection(mock(BigQuery.class));
+    when(conn.getBigQueryWriteClient()).thenReturn(client);
+    when(conn.getWriteAPIAppendRowCount()).thenReturn(1000);
+    byte[] elevenMiB = new byte[11 * 1024 * 1024];
+    byte[] sixMiB = new byte[6 * 1024 * 1024];
+    try (BigQueryPreparedStatement stmt =
+            prepareInsert(conn, dryRunSchema, "INSERT INTO ds.t VALUES (?)");
+        MockedConstruction<BigQueryJdbcBulkInsertWriter> writers =
+            mockConstruction(
+                BigQueryJdbcBulkInsertWriter.class,
+                (writer, ctx) -> {
+                  when(writer.initialize(any(), any(), any(), any()))
+                      .thenReturn(StreamValidationResult.COMPATIBLE);
+                  when(writer.getPreparedSchema()).thenReturn(prepared);
+                  when(writer.getStreamName())
+                      .thenReturn("projects/p/datasets/ds/tables/t/streams/s1");
+                  when(writer.cleanup(any())).thenReturn(3L);
+                })) {
+      stmt.setBytes(1, elevenMiB);
+      stmt.addBatch();
+      stmt.setBytes(1, sixMiB);
+      stmt.addBatch();
+      stmt.setBytes(1, sixMiB);
+      stmt.addBatch();
+      assertArrayEquals(new int[] {1, 1, 1}, stmt.executeBatch());
+      BigQueryJdbcBulkInsertWriter writer = writers.constructed().get(0);
+      ArgumentCaptor<ProtoRows> rowsCaptor = ArgumentCaptor.forClass(ProtoRows.class);
+      ArgumentCaptor<Long> offsetCaptor = ArgumentCaptor.forClass(Long.class);
+      verify(writer, times(2)).append(rowsCaptor.capture(), offsetCaptor.capture());
+      assertEquals(Arrays.asList(0L, 2L), offsetCaptor.getAllValues());
+      assertEquals(2, rowsCaptor.getAllValues().get(0).getSerializedRowsCount());
+      assertEquals(1, rowsCaptor.getAllValues().get(1).getSerializedRowsCount());
+      for (ProtoRows rows : rowsCaptor.getAllValues()) {
+        int protoDataSize =
+            ProtoData.newBuilder()
+                .setWriterSchema(prepared.protoSchema)
+                .setRows(rows)
+                .build()
+                .getSerializedSize();
+        assertTrue(protoDataSize <= StreamWriter.getApiMaxRequestBytes());
+      }
       verify(client, times(1)).batchCommitWriteStreams(any(BatchCommitWriteStreamsRequest.class));
     }
   }

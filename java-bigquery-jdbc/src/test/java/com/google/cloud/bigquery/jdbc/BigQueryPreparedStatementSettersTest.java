@@ -65,6 +65,7 @@ import com.google.cloud.bigquery.StandardSQLTypeName;
 import com.google.cloud.bigquery.TableId;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.jdbc.BigQueryJdbcBulkInsertWriter.StreamValidationResult;
+import com.google.cloud.bigquery.jdbc.WriteApiProtoEncoder.PreparedSchema;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.DriverFeature;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.QueryApiType;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.StatementExecution;
@@ -73,11 +74,12 @@ import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryManager;
 import com.google.cloud.bigquery.storage.v1.BatchCommitWriteStreamsRequest;
 import com.google.cloud.bigquery.storage.v1.BatchCommitWriteStreamsResponse;
 import com.google.cloud.bigquery.storage.v1.BigQueryWriteClient;
+import com.google.cloud.bigquery.storage.v1.ProtoRows;
+import com.google.cloud.bigquery.storage.v1.TableFieldSchema;
+import com.google.cloud.bigquery.storage.v1.TableSchema;
 import com.google.common.base.Strings;
-import com.google.gson.Gson;
-import com.google.gson.JsonArray;
-import com.google.gson.JsonNull;
-import com.google.gson.JsonObject;
+import com.google.protobuf.ByteString;
+import com.google.protobuf.DynamicMessage;
 import java.io.IOException;
 import java.sql.Array;
 import java.sql.Date;
@@ -408,10 +410,9 @@ public class BigQueryPreparedStatementSettersTest {
     assertEquals(StandardSQLTypeName.STRING, config.getPositionalParameters().get(0).getType());
   }
 
-  // Verifies Storage Write API JSON row serialization maps null parameter values to
-  // JsonNull.INSTANCE.
+  // Verifies Storage Write API proto row serialization omits null parameter values.
   @Test
-  public void testCreateJsonRowWithSetObjectNull() throws Exception {
+  public void testEncodeRowWithSetObjectNull() throws Exception {
     preparedStatement.setObject(1, null);
     preparedStatement.setInt(2, 42);
     preparedStatement.setString(3, "test");
@@ -425,14 +426,23 @@ public class BigQueryPreparedStatementSettersTest {
             Field.of("col3", StandardSQLTypeName.STRING),
             Field.of("col4", StandardSQLTypeName.FLOAT64),
             Field.of("col5", StandardSQLTypeName.BOOL));
+    TableSchema streamSchema =
+        TableSchema.newBuilder()
+            .addFields(WriteApiProtoEncoderTest.field("col1", TableFieldSchema.Type.STRING))
+            .addFields(WriteApiProtoEncoderTest.field("col2", TableFieldSchema.Type.INT64))
+            .addFields(WriteApiProtoEncoderTest.field("col3", TableFieldSchema.Type.STRING))
+            .addFields(WriteApiProtoEncoderTest.field("col4", TableFieldSchema.Type.DOUBLE))
+            .addFields(WriteApiProtoEncoderTest.field("col5", TableFieldSchema.Type.BOOL))
+            .build();
+    PreparedSchema prepared = WriteApiProtoEncoder.prepareSchema(streamSchema, fieldList);
 
     ArrayList<BigQueryJdbcParameter> params = preparedStatement.parameterHandler.parametersList;
-    JsonObject jsonRow = BigQueryPreparedStatement.createJsonRow(fieldList, params, new Gson());
+    ByteString encoded = WriteApiProtoEncoder.encodeRow(prepared, params);
+    DynamicMessage decoded = DynamicMessage.parseFrom(prepared.descriptor, encoded);
 
-    assertNotNull(jsonRow);
-    assertEquals(JsonNull.INSTANCE, jsonRow.get("col1"));
-    assertTrue(jsonRow.get("col1").isJsonNull());
-    assertEquals("42", jsonRow.get("col2").getAsString());
+    assertFalse(decoded.hasField(prepared.descriptor.findFieldByName("col1")));
+    assertEquals(42L, decoded.getField(prepared.descriptor.findFieldByName("col2")));
+    assertEquals("test", decoded.getField(prepared.descriptor.findFieldByName("col3")));
   }
 
   @Test
@@ -733,6 +743,8 @@ public class BigQueryPreparedStatementSettersTest {
                 (mockWriter, context) -> {
                   when(mockWriter.initialize(any(), any(), any(), any()))
                       .thenReturn(StreamValidationResult.COMPATIBLE);
+                  when(mockWriter.getPreparedSchema())
+                      .thenReturn(WriteApiProtoEncoderTest.singleIntPreparedSchema("c"));
                   when(mockWriter.getStreamName())
                       .thenReturn("projects/p/datasets/ds/tables/t/streams/s" + context.getCount());
                   when(mockWriter.cleanup(any(BigQueryWriteClient.class))).thenReturn(1L);
@@ -766,7 +778,7 @@ public class BigQueryPreparedStatementSettersTest {
   public void testExecuteBatch_writeApi_appendFailureClosesWriterAndClearsRemainingBatch()
       throws Exception {
     BigQueryWriteClient writeClient = committingWriteClient();
-    IOException appendFailure = new IOException("append failed");
+    RuntimeException appendFailure = new RuntimeException("append failed");
     try (BigQueryPreparedStatement stmt = createSwaInsertStatement(writeClient, 2);
         MockedConstruction<BigQueryJdbcBulkInsertWriter> mocked =
             mockConstruction(
@@ -774,8 +786,10 @@ public class BigQueryPreparedStatementSettersTest {
                 (mockWriter, context) -> {
                   when(mockWriter.initialize(any(), any(), any(), any()))
                       .thenReturn(StreamValidationResult.COMPATIBLE);
+                  when(mockWriter.getPreparedSchema())
+                      .thenReturn(WriteApiProtoEncoderTest.singleIntPreparedSchema("c"));
                   if (context.getCount() == 1) {
-                    doThrow(appendFailure).when(mockWriter).append(any(JsonArray.class), anyLong());
+                    doThrow(appendFailure).when(mockWriter).append(any(ProtoRows.class), anyLong());
                   } else {
                     when(mockWriter.getStreamName())
                         .thenReturn("projects/p/datasets/ds/tables/t/streams/s2");
@@ -805,10 +819,14 @@ public class BigQueryPreparedStatementSettersTest {
       assertArrayEquals(new int[] {1}, stmt.executeBatch());
 
       assertEquals(2, mocked.constructed().size());
-      ArgumentCaptor<JsonArray> payloadCaptor = ArgumentCaptor.forClass(JsonArray.class);
+      ArgumentCaptor<ProtoRows> payloadCaptor = ArgumentCaptor.forClass(ProtoRows.class);
       verify(mocked.constructed().get(1)).append(payloadCaptor.capture(), anyLong());
-      assertEquals(1, payloadCaptor.getValue().size());
-      assertEquals("99", payloadCaptor.getValue().get(0).getAsJsonObject().get("c").getAsString());
+      assertEquals(1, payloadCaptor.getValue().getSerializedRowsCount());
+      PreparedSchema prepared = WriteApiProtoEncoderTest.singleIntPreparedSchema("c");
+      DynamicMessage decoded =
+          DynamicMessage.parseFrom(
+              prepared.descriptor, payloadCaptor.getValue().getSerializedRows(0));
+      assertEquals(99L, decoded.getField(prepared.descriptor.findFieldByName("c")));
       verify(mocked.constructed().get(1), times(1)).closeQuietly(null);
     }
   }

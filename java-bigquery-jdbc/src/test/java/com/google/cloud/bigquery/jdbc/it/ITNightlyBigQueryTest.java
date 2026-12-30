@@ -22,6 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -49,6 +50,9 @@ import java.sql.Time;
 import java.sql.Timestamp;
 import java.sql.Types;
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -1510,6 +1514,137 @@ public class ITNightlyBigQueryTest extends ITBase {
       }
     } finally {
       bigQueryStatement.execute(String.format("DROP TABLE IF EXISTS %s", table));
+    }
+  }
+
+  @Test
+  public void testBulkInsert_protoEncoderParityAndTimestampPicos() throws SQLException {
+    String table = DATASET + ".JDBC_BULK_INSERT_PROTO_" + randomNumber;
+    String picosTable = DATASET + ".JDBC_BULK_INSERT_PICOS_" + randomNumber;
+    String swaUrl =
+        ITNightlyBigQueryTest.connection_uri
+            + "EnableWriteAPI=1;SWA_ActivationRowCount=1;SWA_AppendRowCount=10;";
+    bigQueryStatement.execute(
+        String.format(
+            "CREATE OR REPLACE TABLE %s ("
+                + "id INT64, `c-str-é` STRING, c_bytes BYTES, b BOOL, f FLOAT64, "
+                + "n NUMERIC(12, 3), bn BIGNUMERIC, d DATE, t TIME, dt DATETIME, "
+                + "ts TIMESTAMP, j JSON, g GEOGRAPHY, iv INTERVAL);",
+            table));
+    bigQueryStatement.execute(
+        String.format("CREATE OR REPLACE TABLE %s (id INT64, ts12 TIMESTAMP(12));", picosTable));
+    try {
+      try (Connection conn = DriverManager.getConnection(swaUrl);
+          Statement verifyStmt = conn.createStatement()) {
+        String sql =
+            String.format(
+                "INSERT INTO %s (id, `c-str-é`, c_bytes, b, f, n, bn, d, t, dt, ts, j, g, iv) "
+                    + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                table);
+        // Strictly separated SWA-positive batch covering all supported scalar types.
+        try (SwaLogCapture swaLogs = new SwaLogCapture();
+            PreparedStatement ps = conn.prepareStatement(sql)) {
+          ps.setInt(1, 1);
+          ps.setString(2, "café");
+          ps.setBytes(3, new byte[] {1, 2, 3});
+          ps.setBoolean(4, true);
+          ps.setFloat(5, 0.25f);
+          ps.setBigDecimal(6, new BigDecimal("12345.678000"));
+          ps.setBigDecimal(7, new BigDecimal("98765.4321"));
+          ps.setObject(8, LocalDate.of(2024, 2, 29));
+          ps.setObject(9, LocalTime.of(12, 34, 56, 123_456_789));
+          ps.setObject(10, LocalDateTime.of(2024, 2, 29, 12, 34, 56, 654_321_999));
+          ps.setTimestamp(11, Timestamp.from(Instant.parse("1969-12-31T23:59:59.500000Z")));
+          ps.setString(12, "{\"k\":1}");
+          ps.setString(13, "POINT(1 2)");
+          ps.setString(14, "1-2 3 4:5:6");
+          ps.addBatch();
+
+          // Second row with NULLs across nullable columns.
+          ps.setInt(1, 2);
+          for (int col = 2; col <= 14; col++) {
+            ps.setObject(col, null);
+          }
+          ps.addBatch();
+
+          assertArrayEquals(new int[] {1, 1}, ps.executeBatch());
+          assertEquals(1, swaLogs.count());
+        }
+
+        // Strictly separated fallback-negative batch (Double.NaN -> SQL DML).
+        try (SwaLogCapture swaLogs = new SwaLogCapture();
+            PreparedStatement ps = conn.prepareStatement(sql)) {
+          ps.setInt(1, 3);
+          for (int col = 2; col <= 14; col++) {
+            ps.setObject(col, null);
+          }
+          ps.setDouble(5, Double.NaN);
+          ps.addBatch();
+          assertArrayEquals(new int[] {1}, ps.executeBatch());
+          assertEquals(0, swaLogs.count());
+        }
+
+        try (ResultSet rs =
+            verifyStmt.executeQuery(
+                String.format(
+                    "SELECT id, `c-str-é`, c_bytes, b, f, n, bn, d, t, dt, ts, "
+                        + "CASE WHEN j IS NULL THEN NULL ELSE TO_JSON_STRING(j) END, "
+                        + "ST_ASTEXT(g), CAST(iv AS STRING) "
+                        + "FROM %s ORDER BY id",
+                    table))) {
+          assertTrue(rs.next());
+          assertEquals(1, rs.getInt(1));
+          assertEquals("café", rs.getString(2));
+          assertArrayEquals(new byte[] {1, 2, 3}, rs.getBytes(3));
+          assertTrue(rs.getBoolean(4));
+          assertEquals(0.25d, rs.getDouble(5));
+          assertEquals(0, new BigDecimal("12345.678").compareTo(rs.getBigDecimal(6)));
+          assertEquals(0, new BigDecimal("98765.4321").compareTo(rs.getBigDecimal(7)));
+          assertEquals(Date.valueOf("2024-02-29"), rs.getDate(8));
+          assertEquals("12:34:56.123456", rs.getString(9));
+          assertEquals("2024-02-29 12:34:56.654321", rs.getString(10).replace('T', ' '));
+          assertEquals(
+              Instant.parse("1969-12-31T23:59:59.500000Z"), rs.getTimestamp(11).toInstant());
+          assertEquals("{\"k\":1}", rs.getString(12));
+          assertEquals("POINT(1 2)", rs.getString(13));
+          assertEquals("1-2 3 4:5:6", rs.getString(14));
+
+          assertTrue(rs.next());
+          assertEquals(2, rs.getInt(1));
+          for (int col = 2; col <= 14; col++) {
+            assertNull(rs.getObject(col));
+          }
+
+          assertTrue(rs.next());
+          assertEquals(3, rs.getInt(1));
+          assertTrue(Double.isNaN(rs.getDouble(5)));
+          assertFalse(rs.next());
+        }
+      }
+
+      // Live SWA-only TIMESTAMP(12) round-trip with EnableTimestampPicos=1 readback.
+      try (Connection picosConn = DriverManager.getConnection(swaUrl + "EnableTimestampPicos=1;");
+          SwaLogCapture swaLogs = new SwaLogCapture();
+          PreparedStatement ps =
+              picosConn.prepareStatement(
+                  String.format("INSERT INTO %s (id, ts12) VALUES (?, ?)", picosTable));
+          Statement verifyStmt = picosConn.createStatement()) {
+        ps.setInt(1, 1);
+        ps.setTimestamp(2, Timestamp.from(Instant.parse("2024-06-15T12:34:56.123456789Z")));
+        ps.addBatch();
+        assertArrayEquals(new int[] {1}, ps.executeBatch());
+        assertEquals(1, swaLogs.count());
+        try (ResultSet rs =
+            verifyStmt.executeQuery(String.format("SELECT ts12 FROM %s ORDER BY id", picosTable))) {
+          assertTrue(rs.next());
+          assertEquals(
+              Instant.parse("2024-06-15T12:34:56.123456Z"), rs.getTimestamp(1).toInstant());
+          assertFalse(rs.next());
+        }
+      }
+    } finally {
+      bigQueryStatement.execute(String.format("DROP TABLE IF EXISTS %s", table));
+      bigQueryStatement.execute(String.format("DROP TABLE IF EXISTS %s", picosTable));
     }
   }
 
