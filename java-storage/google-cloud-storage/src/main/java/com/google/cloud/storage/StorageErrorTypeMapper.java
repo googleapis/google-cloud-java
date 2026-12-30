@@ -247,7 +247,7 @@ final class StorageErrorTypeMapper {
       return mapGrpcStatus(((StatusException) t).getStatus(), depth + 1);
     }
 
-    if (t instanceof SocketTimeoutException && isConnectTimeout((SocketTimeoutException) t)) {
+    if (isConnectTimeout(t)) {
       return STATUS_CONNECTION_ERROR;
     }
 
@@ -366,6 +366,7 @@ final class StorageErrorTypeMapper {
       if (current instanceof WatchdogTimeoutException
           || current instanceof TimeoutException
           || current instanceof CancellationException
+          || isConnectTimeout(current)
           || isChecksumMismatch(current)
           || (includeAuth && isAuthException(current))
           || (current instanceof IOException
@@ -462,9 +463,27 @@ final class StorageErrorTypeMapper {
     return false;
   }
 
-  private static boolean isConnectTimeout(SocketTimeoutException e) {
-    String message = e.getMessage();
-    return message != null && Ascii.toLowerCase(message).contains("connect timed out");
+  private static boolean isConnectTimeout(Throwable t) {
+    for (Class<?> cls = t.getClass();
+        cls != null && cls != Throwable.class;
+        cls = cls.getSuperclass()) {
+      String simpleName = cls.getSimpleName();
+      if ("ConnectTimeoutException".equals(simpleName)
+          || "HttpConnectTimeoutException".equals(simpleName)) {
+        return true;
+      }
+    }
+    if (t instanceof SocketTimeoutException) {
+      String message = t.getMessage();
+      if (message != null) {
+        String lower = Ascii.toLowerCase(message);
+        return lower.contains("connect timed out")
+            || lower.contains("connection timed out")
+            || lower.contains("connect timeout")
+            || lower.contains("failed to connect");
+      }
+    }
+    return false;
   }
 
   private StorageErrorTypeMapper() {}

@@ -1366,6 +1366,77 @@ public final class StorageHttpMetricsInterceptorTest {
   }
 
   @Test
+  public void endToEnd_debugMetrics_200WithMarkerAndGetContentThrows_doesNotRecordServerUnreached()
+      throws Exception {
+    HttpTransport transport =
+        createTransport(
+            (method, url) -> {
+              MockLowLevelHttpResponse resp =
+                  new MockLowLevelHttpResponse() {
+                    @Override
+                    public InputStream getContent() throws IOException {
+                      throw new IOException("broken body");
+                    }
+                  }.setStatusCode(200);
+              resp.addHeader(StorageHttpMetricsInterceptor.HEADER_UPLOADER_UPLOAD_ID, "u-123");
+              return resp;
+            });
+
+    try (Storage storage =
+        debugOptions().toBuilder()
+            .setTransportOptions(
+                HttpTransportOptions.newBuilder().setHttpTransportFactory(() -> transport).build())
+            .setRetrySettings(ServiceOptions.getNoRetrySettings())
+            .build()
+            .getService()) {
+      assertThrows(StorageException.class, () -> storage.readAllBytes(BlobId.of("my-b", "my-obj")));
+    }
+
+    assertErrorRecorded(
+        "debug getContent IOException with marker",
+        reader,
+        StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
+    assertSingleRequestActive(0L, "ReadObject");
+    assertThat(findMetric(reader, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED))
+        .isNull();
+  }
+
+  @Test
+  public void endToEnd_debugMetrics_200WithoutMarkerAndGetContentThrows_recordsServerUnreached()
+      throws Exception {
+    HttpTransport transport =
+        createTransport(
+            (method, url) ->
+                new MockLowLevelHttpResponse() {
+                  @Override
+                  public InputStream getContent() throws IOException {
+                    throw new IOException("broken body");
+                  }
+                }.setStatusCode(200));
+
+    try (Storage storage =
+        debugOptions().toBuilder()
+            .setTransportOptions(
+                HttpTransportOptions.newBuilder().setHttpTransportFactory(() -> transport).build())
+            .setRetrySettings(ServiceOptions.getNoRetrySettings())
+            .build()
+            .getService()) {
+      assertThrows(StorageException.class, () -> storage.readAllBytes(BlobId.of("my-b", "my-obj")));
+    }
+
+    assertErrorRecorded(
+        "debug getContent IOException without marker",
+        reader,
+        StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
+    assertSingleRequestActive(0L, "ReadObject");
+    assertServerUnreachedRecorded(
+        "debug getContent IOException without marker",
+        reader,
+        "ReadObject",
+        StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
+  }
+
+  @Test
   public void initialize_resetsHttpResponseReceivedBeforeDelegateInitialize() throws IOException {
     AtomicBoolean failDelegateInitialize = new AtomicBoolean(false);
     StorageHttpMetricsInterceptor interceptor =

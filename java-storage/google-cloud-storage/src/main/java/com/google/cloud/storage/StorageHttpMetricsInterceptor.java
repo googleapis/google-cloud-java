@@ -696,6 +696,21 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
     return value != null && !value.isEmpty();
   }
 
+  private static boolean hasReachabilityHeader(LowLevelHttpResponse response) throws IOException {
+    int count = response.getHeaderCount();
+    for (int i = 0; i < count; i++) {
+      String name = response.getHeaderName(i);
+      if (HEADER_UPLOADER_UPLOAD_ID.equalsIgnoreCase(name)
+          || HEADER_GFE_SERVICE_TIME.equalsIgnoreCase(name)) {
+        String value = response.getHeaderValue(i);
+        if (value != null && !value.isEmpty()) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
   private static final class ActiveRequestHttpTransport extends HttpTransport {
     private static final @Nullable Method BUILD_REQUEST = initBuildRequestMethod();
     private final HttpTransport delegate;
@@ -843,6 +858,15 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
           return response;
         } catch (Throwable t) {
           if (response != null) {
+            if (ctx != null) {
+              try {
+                if (hasReachabilityHeader(response)) {
+                  ctx.markHttpResponseReceived();
+                }
+              } catch (Throwable suppressed) {
+                t.addSuppressed(suppressed);
+              }
+            }
             try {
               response.disconnect();
             } catch (Throwable suppressed) {
