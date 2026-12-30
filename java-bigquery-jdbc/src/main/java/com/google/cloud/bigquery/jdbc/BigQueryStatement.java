@@ -2135,9 +2135,14 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
     runQuery(combinedQueries, jobConfiguration.build());
 
     int i = 0;
-    while (i < this.batchQueries.size()) {
+    while (i < result.length) {
       int updateCount = getUpdateCount();
       if (updateCount == -1) {
+        synchronized (this.cancelLock) {
+          if (this.isCanceled) {
+            throw new BigQueryJdbcException("Query was cancelled.");
+          }
+        }
         break;
       }
       result[i] = updateCount;
