@@ -1297,6 +1297,30 @@ public class BigQueryPreparedStatementWriteApiTest extends BigQueryJdbcLoggingBa
         BigQueryJdbcException queryCancelEx =
             assertThrows(BigQueryJdbcException.class, () -> stmt.executeQuery("SELECT 1"));
         assertEquals("Query was cancelled.", queryCancelEx.getMessage());
+
+        // Concurrent cancel() during plain Statement.executeBatch() throws instead of [count, 0].
+        try (BigQueryStatement plain = spy(new BigQueryStatement(conn))) {
+          doReturn(BigQueryStatement.SqlType.DML).when(plain).getQueryType(any(), any());
+          plain.addBatch("INSERT INTO ds.t VALUES (1)");
+          plain.addBatch("INSERT INTO ds.t VALUES (2)");
+          doAnswer(
+                  inv -> {
+                    plain.setUpdateCount(1L);
+                    return null;
+                  })
+              .when(plain)
+              .runQuery(anyString(), any());
+          doAnswer(
+                  inv -> {
+                    plain.cancel();
+                    return false;
+                  })
+              .when(plain)
+              .getMoreResults();
+          BigQueryJdbcException batchCancelEx =
+              assertThrows(BigQueryJdbcException.class, plain::executeBatch);
+          assertEquals("Query was cancelled.", batchCancelEx.getMessage());
+        }
       } finally {
         if (cancelFuture != null) {
           cancelFuture.cancel(true);
