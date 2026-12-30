@@ -30,6 +30,7 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.util.concurrent.MoreExecutors;
 import io.opentelemetry.api.common.Attributes;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -464,6 +465,24 @@ public class ConnectionWorkerPool {
       connectionToWriteStream.keySet().removeAll(connectionToRemove);
     } finally {
       lock.unlock();
+    }
+  }
+
+  // Snapshots and closes all pooled workers outside the lock for test teardown.
+  @VisibleForTesting
+  void closeAll() {
+    List<ConnectionWorker> workersToClose;
+    lock.lock();
+    try {
+      workersToClose = new ArrayList<>(connectionWorkerPool);
+      connectionWorkerPool.clear();
+      streamWriterToConnection.clear();
+      connectionToWriteStream.clear();
+    } finally {
+      lock.unlock();
+    }
+    for (ConnectionWorker worker : workersToClose) {
+      worker.close();
     }
   }
 
