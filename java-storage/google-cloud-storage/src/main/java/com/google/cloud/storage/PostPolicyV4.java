@@ -20,7 +20,9 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import java.net.URI;
 import java.net.URISyntaxException;
-import java.text.SimpleDateFormat;
+import java.time.Instant;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
@@ -219,7 +221,9 @@ public final class PostPolicyV4 {
   public static final class PostConditionsV4 {
     private Set<ConditionV4> conditions;
 
-    private static SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'");
+    // Unlike SimpleDateFormat, DateTimeFormatter is safe to share between threads.
+    private static final DateTimeFormatter EXPIRES_FORMAT =
+        DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US).withZone(ZoneOffset.UTC);
 
     public PostConditionsV4(Builder builder) {
       this.conditions = builder.conditions;
@@ -318,7 +322,7 @@ public final class PostPolicyV4 {
       }
 
       public Builder addExpiresCondition(long expires) {
-        return addExpiresCondition(dateFormat.format(expires));
+        return addExpiresCondition(EXPIRES_FORMAT.format(Instant.ofEpochMilli(expires)));
       }
 
       public Builder addExpiresCondition(String expires) {
