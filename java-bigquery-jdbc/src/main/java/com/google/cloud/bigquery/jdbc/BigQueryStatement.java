@@ -83,9 +83,11 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.ExecutorService;
@@ -122,6 +124,7 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
   protected ResultSet currentResultSet;
   protected long currentUpdateCount = -1;
   protected List<JobId> jobIds = new ArrayList<>();
+  private final Set<JobId> cancelingJobIds = new HashSet<>();
   protected JobIdWrapper parentJobId = null;
   protected int currentJobIdIndex = -1;
   protected List<String> batchQueries = new ArrayList<>();
@@ -218,11 +221,6 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
     this.connectionId = connection.getConnectionId();
     this.bigQuery = connection.getBigQuery();
     this.querySettings = generateBigQuerySettings();
-  }
-
-  private void resetStatementFields() {
-    this.isCanceled = false;
-    resetResultFields();
   }
 
   void resetResultFields() {
@@ -379,11 +377,20 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
     return getCurrentResultSet() != null;
   }
 
-  StatementType getStatementType(QueryJobConfiguration queryJobConfiguration) throws SQLException {
+  private BigQueryConnection requireConnection() throws BigQueryJdbcException {
+    BigQueryConnection conn = this.connection;
+    if (conn == null) {
+      throw new BigQueryJdbcException("This statement has been closed.");
+    }
+    return conn;
+  }
+
+  StatementType getStatementType(
+      QueryJobConfiguration queryJobConfiguration, BigQueryConnection conn) throws SQLException {
     LOG.finer("++enter++");
     // BQ Read-only tokens are not recommended to use, they have a lot of known flaws.
     // We're supporting them in a limited capacity, for pure SELECT statements.
-    if (this.connection != null && this.connection.isReadOnlyTokenUsed()) {
+    if (conn != null && conn.isReadOnlyTokenUsed()) {
       LOG.warning(
           "Read-only token detected, skipping dry run and assuming StatementType is SELECT.");
       return StatementType.SELECT;
@@ -406,9 +413,15 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
 
   SqlType getQueryType(QueryJobConfiguration jobConfiguration, StatementType statementType)
       throws SQLException {
+    return getQueryType(jobConfiguration, statementType, this.connection);
+  }
+
+  private SqlType getQueryType(
+      QueryJobConfiguration jobConfiguration, StatementType statementType, BigQueryConnection conn)
+      throws SQLException {
     LOG.finer("++enter++");
     if (statementType == null) {
-      statementType = getStatementType(jobConfiguration);
+      statementType = getStatementType(jobConfiguration, conn);
     }
 
     SqlType sqlType = BigQuerySqlTypeConverter.getSqlTypeFromStatementType(statementType);
@@ -447,22 +460,19 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
    */
   @Override
   public void close() throws SQLException {
-    if (isClosed()) {
-      return;
+    synchronized (this.cancelLock) {
+      if (this.isClosed) {
+        return;
+      }
+      this.isClosed = true;
     }
-    this.isClosed = true;
     LOG.fine("Closing Statement %s.", this);
 
-    boolean cancelSucceeded = false;
     try {
-      cancelInternal(); // Cancels jobs and calls closeStatementResources(); no telemetry.
-      cancelSucceeded = true;
+      cancelInternal(true); // Cancels jobs and detaches resources; no telemetry.
     } catch (SQLException e) {
       LOG.warning("Failed to cancel statement during close().", e);
     } finally {
-      if (!cancelSucceeded) {
-        closeStatementResources();
-      }
       this.connection = null;
       this.logicalConnection = null;
       this.logicalStatementProxy = null;
@@ -518,39 +528,114 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
   @Override
   public void cancel() throws SQLException {
     LOG.finer("Statement %s cancelled", this);
-    cancelInternal();
+    cancelInternal(false);
     if (this.cancelRecorded.compareAndSet(false, true)) {
       recordFeature(DriverFeature.DRIVER_FEATURE_STATEMENT_CANCEL);
     }
+  }
+
+  private static boolean isJobAlreadyDone(BigQueryException e) {
+    String message = e.getMessage();
+    return message != null
+        && (message.contains("Job is already in state DONE") || message.contains("Error: 3848323"));
   }
 
   /**
    * Cancels running jobs and releases statement resources without recording telemetry. Used by
    * {@link #close()}, where cancellation is housekeeping, not a user-initiated cancel.
    */
-  private void cancelInternal() throws SQLException {
+  private void cancelInternal(boolean closing) throws SQLException {
     LOG.finer("Statement %s cancelled internally", this);
-    synchronized (cancelLock) {
+    List<JobId> jobsToCancel;
+    ResultSet rsToClose;
+    BigQueryConnection connToRemove;
+    synchronized (this.cancelLock) {
+      if (!closing) {
+        checkClosed();
+      }
       this.isCanceled = true;
+      jobsToCancel = new ArrayList<>(this.jobIds.size());
       for (JobId jobId : this.jobIds) {
-        try {
-          this.bigQuery.cancel(jobId);
-          LOG.info("Job " + jobId + "cancelled.");
-        } catch (BigQueryException e) {
-          if (e.getMessage() != null
-              && (e.getMessage().contains("Job is already in state DONE")
-                  || e.getMessage().contains("Error: 3848323"))) {
-            LOG.warning("Attempted to cancel a job that was already done: " + jobId);
-          } else {
-            throw new BigQueryJdbcException(e);
-          }
+        if (this.cancelingJobIds.add(jobId)) {
+          jobsToCancel.add(jobId);
         }
       }
-      jobIds.clear();
+      rsToClose = this.currentResultSet;
+      this.currentResultSet = null;
+      this.batchQueries.clear();
+      this.arrowBatchWrapperBlockingQueue = null;
+      this.bigQueryFieldValueListWrapperBlockingQueue = null;
+      this.parentJobId = null;
+      this.currentUpdateCount = -1;
+      this.currentJobIdIndex = -1;
+      connToRemove = closing ? this.connection : null;
     }
-    // If a ResultSet exists, then it will be closed as well, closing the
-    // ownedThreads
-    closeStatementResources();
+    SQLException primary = null;
+    if (rsToClose != null) {
+      try {
+        rsToClose.close();
+      } catch (SQLException e) {
+        primary = BigQueryConnection.accumulateException(primary, e);
+      } catch (RuntimeException e) {
+        primary = BigQueryConnection.accumulateException(primary, new BigQueryJdbcException(e));
+      }
+    }
+    if (connToRemove != null) {
+      try {
+        connToRemove.removeStatement(this);
+      } catch (RuntimeException e) {
+        primary = BigQueryConnection.accumulateException(primary, new BigQueryJdbcException(e));
+      }
+    }
+    for (JobId jobId : jobsToCancel) {
+      boolean allowCloseRetry = !closing;
+      boolean released = false;
+      try {
+        while (true) {
+          boolean canceled = false;
+          try {
+            this.bigQuery.cancel(jobId);
+            canceled = true;
+            LOG.info("Job %s cancelled.", jobId);
+          } catch (BigQueryException e) {
+            if (isJobAlreadyDone(e)) {
+              canceled = true;
+              LOG.warning("Attempted to cancel a job that was already done: %s", jobId);
+            } else {
+              primary =
+                  BigQueryConnection.accumulateException(primary, new BigQueryJdbcException(e));
+            }
+          } catch (RuntimeException e) {
+            primary = BigQueryConnection.accumulateException(primary, new BigQueryJdbcException(e));
+          }
+          if (!shouldRetryForClose(jobId, canceled, allowCloseRetry)) {
+            released = true;
+            break;
+          }
+          allowCloseRetry = false;
+        }
+      } finally {
+        if (!released) {
+          shouldRetryForClose(jobId, false, false);
+        }
+      }
+    }
+    if (primary != null) {
+      throw primary;
+    }
+  }
+
+  private boolean shouldRetryForClose(JobId jobId, boolean canceled, boolean allowCloseRetry) {
+    synchronized (this.cancelLock) {
+      if (!canceled && allowCloseRetry && this.isClosed && this.jobIds.contains(jobId)) {
+        return true;
+      }
+      this.cancelingJobIds.remove(jobId);
+      if (canceled || this.isClosed) {
+        this.jobIds.remove(jobId);
+      }
+      return false;
+    }
   }
 
   @Override
@@ -596,30 +681,6 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
     }
   }
 
-  private void closeStatementResources() throws SQLException {
-    LOG.finer("++enter++");
-    // Detach ResultSet and script cursor under cancelLock before closing so concurrent cancel()
-    // and batch traversal never race on double-closing or observing a reset index (and
-    // CloseOnCompletion cannot recurse).
-    ResultSet tmp;
-    synchronized (this.cancelLock) {
-      tmp = this.currentResultSet;
-      this.currentResultSet = null;
-      this.parentJobId = null;
-      this.currentJobIdIndex = -1;
-      this.currentUpdateCount = -1;
-    }
-    if (tmp != null) {
-      tmp.close();
-    }
-    this.batchQueries.clear();
-    this.arrowBatchWrapperBlockingQueue = null;
-    this.bigQueryFieldValueListWrapperBlockingQueue = null;
-    if (this.connection != null) {
-      this.connection.removeStatement(this);
-    }
-  }
-
   private boolean isSingularResultSet() {
     return this.currentResultSet != null
         && (this.parentJobId == null || this.parentJobId.getJobs().size() == 1);
@@ -640,18 +701,18 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
   }
 
   @InternalApi
-  ExecuteResult executeJob(QueryJobConfiguration jobConfiguration)
+  ExecuteResult executeJob(QueryJobConfiguration jobConfiguration, BigQueryConnection conn)
       throws InterruptedException, BigQueryException, BigQueryJdbcException {
     LOG.finer("++enter++");
     Job job = null;
     // Location is not properly passed from the connection,
     // so we need to explicitly set it;
     // Do not set custom JobId here or it will disable jobless queries.
-    JobId jobId = JobId.newBuilder().setLocation(connection.getLocation()).build();
+    JobId jobId = JobId.newBuilder().setLocation(conn.getLocation()).build();
     Object result = bigQuery.queryWithTimeout(jobConfiguration, jobId, null);
     if (result instanceof TableResult) {
       TableResult tableResult = (TableResult) result;
-      saveSessionIdIfPresent(tableResult, null);
+      saveSessionIdIfPresent(tableResult, null, conn);
       this.currentExecutionBuilder.setQueryApiType(QueryApiType.QUERY_API_TYPE_JOBLESS_QUERY);
       return new ExecuteResult(tableResult, null);
     }
@@ -662,44 +723,126 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
       throw new BigQueryJdbcException("Unexpected result type from queryWithTimeout");
     }
 
+    boolean canceled;
+    boolean claimed = false;
+    boolean allowCloseRetry = false;
     synchronized (cancelLock) {
-      if (isCanceled) {
-        job.cancel();
-        throw new BigQueryJdbcException("Query was cancelled.");
-      }
+      canceled = isCanceled;
       jobId = job.getJobId();
-      jobIds.add(jobId);
+      if (!canceled) {
+        jobIds.add(jobId);
+      } else if (jobId != null) {
+        if (!this.jobIds.contains(jobId)) {
+          this.jobIds.add(jobId);
+        }
+        claimed = this.cancelingJobIds.add(jobId);
+        allowCloseRetry = !this.isClosed;
+      }
     }
-    LOG.info("Query submitted with Job ID: " + job.getJobId().getJob());
-    TableResult tableResult =
-        job.getQueryResults(QueryResultsOption.pageSize(querySettings.getMaxResultPerPage()));
-    synchronized (cancelLock) {
-      jobIds.remove(jobId);
+    if (canceled) {
+      BigQueryJdbcException cancelEx = new BigQueryJdbcException("Query was cancelled.");
+      if (claimed) {
+        runClaimedJobCancel(jobId, job, cancelEx, allowCloseRetry);
+      } else if (jobId == null) {
+        cancelJobSuppressing(job, cancelEx);
+      }
+      throw cancelEx;
     }
-    saveSessionIdIfPresent(tableResult, null);
+    LOG.info("Query submitted with Job ID: %s", jobId.getJob());
+    TableResult tableResult;
+    boolean completed = false;
+    Throwable waitFailure = null;
+    try {
+      tableResult =
+          job.getQueryResults(QueryResultsOption.pageSize(querySettings.getMaxResultPerPage()));
+      completed = true;
+    } catch (InterruptedException | RuntimeException ex) {
+      waitFailure = ex;
+      throw ex;
+    } finally {
+      boolean cancelHere = false;
+      boolean allowWaitCloseRetry = false;
+      synchronized (cancelLock) {
+        if (completed) {
+          this.jobIds.remove(jobId);
+        } else if (this.jobIds.contains(jobId) && this.cancelingJobIds.add(jobId)) {
+          cancelHere = true;
+          allowWaitCloseRetry = !this.isClosed;
+        }
+      }
+      if (cancelHere) {
+        runClaimedJobCancel(jobId, job, waitFailure, allowWaitCloseRetry);
+      }
+    }
+    saveSessionIdIfPresent(tableResult, null, conn);
     if (jobId != null && bigQuery != null) {
       Job refreshedJob = bigQuery.getJob(jobId);
       if (refreshedJob != null) {
         job = refreshedJob;
       }
     }
-    saveSessionIdIfPresent(null, job);
+    saveSessionIdIfPresent(null, job, conn);
     this.currentExecutionBuilder.setQueryApiType(QueryApiType.QUERY_API_TYPE_STANDARD_REST_API);
     return new ExecuteResult(tableResult, job);
   }
 
-  private void saveSessionIdIfPresent(TableResult tableResult, Job job) {
-    if (this.connection == null) {
+  private void runClaimedJobCancel(
+      JobId jobId, Job job, Throwable primary, boolean allowCloseRetry) {
+    boolean released = false;
+    try {
+      while (true) {
+        boolean canceled = cancelJobSuppressing(job, primary);
+        if (!shouldRetryForClose(jobId, canceled, allowCloseRetry)) {
+          released = true;
+          break;
+        }
+        allowCloseRetry = false;
+      }
+    } finally {
+      if (!released) {
+        shouldRetryForClose(jobId, false, false);
+      }
+    }
+  }
+
+  private static boolean cancelJobSuppressing(Job job, Throwable primary) {
+    try {
+      job.cancel();
+      return true;
+    } catch (BigQueryException ex) {
+      if (isJobAlreadyDone(ex)) {
+        return true;
+      }
+      if (primary != null) {
+        primary.addSuppressed(ex);
+      }
+      return false;
+    } catch (RuntimeException ex) {
+      if (primary != null) {
+        primary.addSuppressed(ex);
+      }
+      return false;
+    }
+  }
+
+  private void saveSessionIdIfPresent(TableResult tableResult, Job job, BigQueryConnection conn) {
+    if (conn == null) {
       return;
     }
     SessionInfo sessionInfo = tableResult != null ? tableResult.getSessionInfo() : null;
     if (sessionInfo == null && job != null && job.getStatistics() != null) {
       sessionInfo = job.getStatistics().getSessionInfo();
     }
-    if (sessionInfo != null) {
-      String sessionId = sessionInfo.getSessionId();
-      if (sessionId != null && !sessionId.isEmpty()) {
-        this.connection.initSessionInfo(sessionId);
+    if (sessionInfo == null) {
+      return;
+    }
+    String sessionId = sessionInfo.getSessionId();
+    if (sessionId == null || sessionId.isEmpty()) {
+      return;
+    }
+    synchronized (this.cancelLock) {
+      if (!this.isClosed && this.connection == conn) {
+        conn.initSessionInfo(sessionId);
       }
     }
   }
@@ -731,6 +874,30 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
    */
   @InternalApi
   void runQuery(String query, QueryJobConfiguration jobConfiguration) throws SQLException {
+    BigQueryConnection conn;
+    synchronized (this.cancelLock) {
+      checkClosed();
+      this.isCanceled = false;
+      conn = requireConnection();
+    }
+    runQueryInternal(query, jobConfiguration, conn);
+  }
+
+  void runQueryPreservingCancel(
+      String query, QueryJobConfiguration jobConfiguration, BigQueryConnection conn)
+      throws SQLException {
+    synchronized (this.cancelLock) {
+      checkClosed();
+      if (this.isCanceled) {
+        throw new BigQueryJdbcException("Query was cancelled.");
+      }
+    }
+    runQueryInternal(query, jobConfiguration, conn);
+  }
+
+  private void runQueryInternal(
+      String query, QueryJobConfiguration jobConfiguration, BigQueryConnection conn)
+      throws SQLException {
     LOG.finer("++enter++");
     LOG.fine("Run Query started");
 
@@ -745,14 +912,14 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
     int errorCode = UNKNOWN_ERROR_CODE;
 
     try {
-      resetStatementFields();
-      ExecuteResult executeResult = executeJob(jobConfiguration);
+      resetResultFields();
+      ExecuteResult executeResult = executeJob(jobConfiguration, conn);
       StatementType statementType = getStatementType(executeResult);
 
       this.currentExecutionBuilder.setStatementType(
           TelemetryManager.toStatementType(statementType));
 
-      SqlType queryType = getQueryType(jobConfiguration, statementType);
+      SqlType queryType = getQueryType(jobConfiguration, statementType, conn);
       handleQueryResult(query, executeResult.tableResult, queryType, executeResult.job);
 
       this.currentExecutionBuilder.setStatus(
@@ -778,9 +945,13 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
       // propagated as an uncaught RuntimeException, so failures are never reported as UNSPECIFIED.
       if (this.currentExecutionBuilder.getStatus()
           == com.google.cloud.bigquery.jdbc.telemetry.v1.Status.STATUS_UNSPECIFIED) {
+        boolean canceled;
+        synchronized (this.cancelLock) {
+          canceled = this.isCanceled;
+        }
         this.currentExecutionBuilder
             .setStatus(
-                isCanceled
+                canceled
                     ? com.google.cloud.bigquery.jdbc.telemetry.v1.Status.STATUS_CANCELLED
                     : com.google.cloud.bigquery.jdbc.telemetry.v1.Status.STATUS_ERROR)
             .setErrorCode(errorCode);
@@ -1673,7 +1844,12 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
     return ((QueryJobConfiguration) job.getConfiguration()).getDestinationTable();
   }
 
-  QueryJobConfiguration.Builder getJobConfig(String query) {
+  QueryJobConfiguration.Builder getJobConfig(String query) throws BigQueryJdbcException {
+    return getJobConfig(query, requireConnection());
+  }
+
+  QueryJobConfiguration.Builder getJobConfig(String query, BigQueryConnection conn)
+      throws BigQueryJdbcException {
     LOG.finer("++enter++");
     QueryJobConfiguration.Builder queryConfigBuilder = QueryJobConfiguration.newBuilder(query);
     if (this.querySettings.getJobTimeoutMs() > 0) {
@@ -1696,11 +1872,19 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
     queryConfigBuilder.setUseQueryCache(this.querySettings.getUseQueryCache());
     queryConfigBuilder.setMaxResults(this.querySettings.getMaxResultPerPage());
 
-    // Only reachable from execute paths, which call checkClosed() first, so this.connection is
-    // non-null here; close() is the only thing that nulls it.
-    BigQueryConnection.SessionState snapshot = this.connection.getSessionStateSnapshot();
+    boolean isSessionEnabled = conn.isSessionEnabled();
+    BigQueryConnection.SessionState snapshot;
+    synchronized (this.cancelLock) {
+      if (this.isClosed || this.connection != conn) {
+        throw new BigQueryJdbcException("This statement has been closed.");
+      }
+      snapshot = conn.getSessionStateSnapshot();
+      if (snapshot.sessionInfo == null && isSessionEnabled) {
+        queryConfigBuilder.setCreateSession(true);
+        conn.markSessionCreatedByDriver();
+      }
+    }
     ConnectionProperty sessionProperty = snapshot.sessionInfo;
-    boolean isSessionEnabled = this.connection.isSessionEnabled();
     List<ConnectionProperty> queryProperties = snapshot.queryProperties;
 
     List<ConnectionProperty> props =
@@ -1713,9 +1897,6 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
       if (!hasSessionId) {
         props.add(sessionProperty);
       }
-    } else if (isSessionEnabled) {
-      queryConfigBuilder.setCreateSession(true);
-      this.connection.markSessionCreatedByDriver();
     }
 
     if (!props.isEmpty()) {
@@ -1758,7 +1939,7 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
     DatasetInfo.Builder datasetInfoBuilder =
         DatasetInfo.newBuilder(datasetName)
             .setDefaultTableLifetime(this.querySettings.getDestinationDatasetExpirationTime());
-    String location = this.connection.getLocation();
+    String location = requireConnection().getLocation();
     if (location != null && !location.isEmpty()) {
       datasetInfoBuilder.setLocation(location);
     }
@@ -2150,7 +2331,12 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
 
   QueryStatistics describePositionalParameterQuery(String query)
       throws BigQueryJdbcException, BigQueryJdbcSqlSyntaxErrorException {
+    return describePositionalParameterQuery(query, requireConnection());
+  }
+
+  QueryStatistics describePositionalParameterQuery(String query, BigQueryConnection conn)
+      throws BigQueryJdbcException, BigQueryJdbcSqlSyntaxErrorException {
     LOG.finer("++enter++");
-    return getQueryStatistics(getJobConfig(query).setParameterMode("POSITIONAL").build());
+    return getQueryStatistics(getJobConfig(query, conn).setParameterMode("POSITIONAL").build());
   }
 }
