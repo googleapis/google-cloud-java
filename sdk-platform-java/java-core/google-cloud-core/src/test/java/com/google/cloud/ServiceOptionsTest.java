@@ -37,6 +37,7 @@ import com.google.api.client.testing.http.MockLowLevelHttpRequest;
 import com.google.api.client.testing.http.MockLowLevelHttpResponse;
 import com.google.api.core.ApiClock;
 import com.google.api.core.CurrentMillisClock;
+import com.google.api.gax.rpc.FixedHeaderProvider;
 import com.google.auth.ApiKeyCredentials;
 import com.google.auth.http.HttpTransportFactory;
 import com.google.auth.oauth2.GoogleCredentials;
@@ -966,6 +967,19 @@ class ServiceOptionsTest {
     IllegalArgumentException exception =
         assertThrows(IllegalArgumentException.class, options::hasValidUniverseDomain);
     assertThat(exception.getMessage()).isEqualTo("The universe domain cannot be empty");
+  }
+
+  @Test
+  void testToBuilder_preservesHeaderProvider() {
+    TestServiceOptions original =
+        TestServiceOptions.newBuilder()
+            .setProjectId("project-id")
+            .setHeaderProvider(FixedHeaderProvider.create("user-agent", "test-agent"))
+            .build();
+
+    TestServiceOptions rebuilt = original.toBuilder().build();
+
+    assertThat(rebuilt.getUserAgent()).isEqualTo("test-agent");
   }
 
   @Test
