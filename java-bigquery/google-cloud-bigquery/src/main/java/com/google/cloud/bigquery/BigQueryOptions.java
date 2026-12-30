@@ -41,7 +41,8 @@ import java.util.Set;
  *       Builder#setRetrySettings(com.google.api.gax.retrying.RetrySettings)}, per-attempt HTTP
  *       socket timeouts via {@link Builder#setTransportOptions(TransportOptions)} with {@link
  *       HttpTransportOptions} (see {@link #getDefaultHttpTransportOptions()}), and exception retry
- *       rules via {@link Builder#setResultRetryAlgorithm(ResultRetryAlgorithm)}.
+ *       rules via {@link
+ *       Builder#setResultRetryAlgorithm(com.google.api.gax.retrying.ResultRetryAlgorithm)}.
  *   <li>Per-call submission overrides on job creation and initial query submission via {@link
  *       BigQuery.JobOption}.
  *   <li>Job completion polling via {@link Job#waitFor(BigQueryRetryConfig,
@@ -53,9 +54,10 @@ import java.util.Set;
  * <ul>
  *   <li>{@link BigQuery.JobOption#retryOptions(com.google.cloud.RetryOption...)} merges specified
  *       timing fields onto {@link #getRetrySettings()} for that submission call only.
- *   <li>{@link Builder#setResultRetryAlgorithm(ResultRetryAlgorithm)} and {@link
- *       BigQueryRetryConfig} are combined with logical OR, so a submission retries if either
- *       matches. Passing an empty {@link BigQueryRetryConfig} disables only message-based retries.
+ *   <li>{@link Builder#setResultRetryAlgorithm(com.google.api.gax.retrying.ResultRetryAlgorithm)}
+ *       and {@link BigQueryRetryConfig} are combined with logical OR, so a submission retries if
+ *       either matches. Passing an empty {@link BigQueryRetryConfig} disables only message-based
+ *       retries.
  *   <li>{@link HttpTransportOptions} caps each individual HTTP attempt, whereas retry total
  *       timeouts are checked between attempts and do not interrupt an in-flight read.
  *   <li>{@link Job#waitFor(BigQueryRetryConfig, com.google.cloud.RetryOption...)} controls the
