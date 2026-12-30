@@ -26,6 +26,7 @@ import com.google.api.core.InternalApi;
 import com.google.api.gax.core.FixedCredentialsProvider;
 import com.google.api.gax.core.NoCredentialsProvider;
 import com.google.api.gax.paging.Page;
+import com.google.api.gax.retrying.RetrySettings;
 import com.google.api.gax.rpc.HeaderProvider;
 import com.google.api.gax.rpc.NoHeaderProvider;
 import com.google.api.gax.rpc.ServerStream;
@@ -964,15 +965,10 @@ final class BigQueryImpl extends BaseService<BigQueryOptions> implements BigQuer
                       }
                     }
                   },
-                  getRetryOptions(optionsMap) != null
-                      ? RetryOption.mergeToSettings(
-                          getOptions().getRetrySettings(), getRetryOptions(optionsMap))
-                      : getOptions().getRetrySettings(),
+                  resolveRetrySettings(optionsMap),
                   getOptions().getResultRetryAlgorithm(),
                   getOptions().getClock(),
-                  getBigQueryRetryConfig(optionsMap) != null
-                      ? getBigQueryRetryConfig(optionsMap)
-                      : DEFAULT_RETRY_CONFIG,
+                  resolveBigQueryRetryConfig(optionsMap),
                   getOptions().isOpenTelemetryTracingEnabled(),
                   getOptions().getOpenTelemetryTracer()));
         } catch (BigQueryRetryHelperException e) {
@@ -2415,8 +2411,19 @@ final class BigQueryImpl extends BaseService<BigQueryOptions> implements BigQuer
     return query(configuration, null, options);
   }
 
+  /**
+   * Executes a fast-path query RPC via {@code jobs.query}.
+   *
+   * <p>Per-call retry options ({@link BigQuery.JobOption#retryOptions(RetryOption...)} and {@link
+   * BigQuery.JobOption#bigQueryRetryConfig(BigQueryRetryConfig)}) govern this initial submission
+   * RPC so fast-path queries match {@link #create(JobInfo, JobOption...)}. Retries reuse the
+   * request's {@code requestId} for server-side idempotency. If the query does not finish within
+   * the RPC timeout, callers still transition to default polling rather than applying RPC attempt
+   * caps to the polling loop.
+   */
   private Object queryRpc(final String projectId, final QueryRequest content, JobOption... options)
       throws InterruptedException {
+    final Map<BigQueryRpc.Option, ?> optionsMap = optionMap(options);
     com.google.api.services.bigquery.model.QueryResponse results;
     Span queryRpc = null;
     if (getOptions().isOpenTelemetryTracingEnabled()
@@ -2440,10 +2447,10 @@ final class BigQueryImpl extends BaseService<BigQueryOptions> implements BigQuer
                   return bigQueryRpc.queryRpcSkipExceptionTranslation(projectId, content);
                 }
               },
-              getOptions().getRetrySettings(),
+              resolveRetrySettings(optionsMap),
               getOptions().getResultRetryAlgorithm(),
               getOptions().getClock(),
-              DEFAULT_RETRY_CONFIG,
+              resolveBigQueryRetryConfig(optionsMap),
               getOptions().isOpenTelemetryTracingEnabled(),
               getOptions().getOpenTelemetryTracer());
     } catch (BigQueryRetryHelper.BigQueryRetryHelperException e) {
@@ -2489,7 +2496,7 @@ final class BigQueryImpl extends BaseService<BigQueryOptions> implements BigQuer
           .setPageNoSchema(
               new PageImpl<>(
                   // fetch next pages of results
-                  new QueryPageFetcher(jobId, schema, getOptions(), cursor, optionMap(options)),
+                  new QueryPageFetcher(jobId, schema, getOptions(), cursor, optionsMap),
                   cursor,
                   transformTableData(
                       results.getRows(), schema, getOptions().getDataFormatOptions())))
@@ -2502,7 +2509,7 @@ final class BigQueryImpl extends BaseService<BigQueryOptions> implements BigQuer
         .setSchema(schema)
         .setPageNoSchema(
             new PageImpl<>(
-                new TableDataPageFetcher(null, schema, getOptions(), null, optionMap(options)),
+                new TableDataPageFetcher(null, schema, getOptions(), null, optionsMap),
                 null,
                 transformTableData(results.getRows(), schema, getOptions().getDataFormatOptions())))
         // Return the JobID of the successful job
@@ -2550,7 +2557,10 @@ final class BigQueryImpl extends BaseService<BigQueryOptions> implements BigQuer
    *
    * <p>Deserializes the returned Arrow IPC schema and record batch into standard {@link
    * TableResult} row-based representations, configuring {@link ArrowQueryPageFetcher} for
-   * subsequent pages when pagination tokens are returned.
+   * subsequent pages when pagination tokens are returned. Per-call retry options in {@code options}
+   * govern this initial {@code jobs.query} RPC (matching {@link #create(JobInfo, JobOption...)} and
+   * {@link #queryRpc(String, QueryRequest, JobOption...)}) rather than subsequent polling if the
+   * query is incomplete.
    *
    * @param projectId project ID in which to execute the query
    * @param content query request content PB
@@ -2561,6 +2571,7 @@ final class BigQueryImpl extends BaseService<BigQueryOptions> implements BigQuer
   private Object queryRpcArrow(
       final String projectId, final QueryRequest content, JobOption... options)
       throws InterruptedException {
+    final Map<BigQueryRpc.Option, ?> optionsMap = optionMap(options);
     com.google.api.services.bigquery.model.QueryResponse results;
     Span queryRpc = null;
     if (getOptions().isOpenTelemetryTracingEnabled()
@@ -2578,10 +2589,10 @@ final class BigQueryImpl extends BaseService<BigQueryOptions> implements BigQuer
       results =
           BigQueryRetryHelper.runWithRetries(
               () -> bigQueryRpc.queryRpcSkipExceptionTranslation(projectId, content),
-              getOptions().getRetrySettings(),
+              resolveRetrySettings(optionsMap),
               getOptions().getResultRetryAlgorithm(),
               getOptions().getClock(),
-              DEFAULT_RETRY_CONFIG,
+              resolveBigQueryRetryConfig(optionsMap),
               getOptions().isOpenTelemetryTracingEnabled(),
               getOptions().getOpenTelemetryTracer());
     } catch (BigQueryRetryHelper.BigQueryRetryHelperException e) {
@@ -2668,7 +2679,7 @@ final class BigQueryImpl extends BaseService<BigQueryOptions> implements BigQuer
       }
       JobId jobId = JobId.fromPb(results.getJobReference());
       String cursor = results.getPageToken();
-      Map<BigQueryRpc.Option, Object> fetcherOptions = new HashMap<>(optionMap(options));
+      Map<BigQueryRpc.Option, Object> fetcherOptions = new HashMap<>(optionsMap);
       if (content.getMaxResults() != null
           && !fetcherOptions.containsKey(BigQueryRpc.Option.MAX_RESULTS)) {
         fetcherOptions.put(BigQueryRpc.Option.MAX_RESULTS, content.getMaxResults());
@@ -2697,7 +2708,7 @@ final class BigQueryImpl extends BaseService<BigQueryOptions> implements BigQuer
         .setSchema(schema)
         .setPageNoSchema(
             new PageImpl<>(
-                new TableDataPageFetcher(null, schema, getOptions(), null, optionMap(options)),
+                new TableDataPageFetcher(null, schema, getOptions(), null, optionsMap),
                 null,
                 firstPageRows))
         .setJobId(
@@ -2830,14 +2841,28 @@ final class BigQueryImpl extends BaseService<BigQueryOptions> implements BigQuer
       QueryRequestInfo requestInfo =
           new QueryRequestInfo(arrowConfig, getOptions().getDataFormatOptions());
 
-      // 2. Check if fast-path query execution is supported (no destination table or custom job ID)
+      Map<BigQueryRpc.Option, ?> optionsMap =
+          options != null ? optionMap(options) : Collections.emptyMap();
+
+      // 2. Check if fast-path query execution is supported. Retry JobOptions are handled purely on
+      // the client side and stay on jobs.query, whereas wire options like JobOption.fields() are
+      // specific to jobs.insert and force the fallback path.
+      boolean hasOnlyRetryOptions = true;
+      for (BigQueryRpc.Option rpcOption : optionsMap.keySet()) {
+        if (rpcOption != BigQueryRpc.Option.BIGQUERY_RETRY_CONFIG
+            && rpcOption != BigQueryRpc.Option.RETRY_OPTIONS) {
+          hasOnlyRetryOptions = false;
+          break;
+        }
+      }
       boolean useFastPath =
           requestInfo.isFastQuerySupported()
               && (jobId == null || jobId.getJob() == null)
-              && (options == null || options.length == 0);
+              && hasOnlyRetryOptions;
 
       if (useFastPath) {
-        // Fast Path: Execute query directly via the jobs.query REST RPC
+        // Fast Path: Execute query directly via the jobs.query REST RPC, honoring per-call retry
+        // options on this initial RPC to stay consistent with the jobs.insert fallback path.
         String projectId =
             jobId != null && jobId.getProject() != null
                 ? jobId.getProject()
@@ -2853,10 +2878,10 @@ final class BigQueryImpl extends BaseService<BigQueryOptions> implements BigQuer
           results =
               BigQueryRetryHelper.runWithRetries(
                   () -> bigQueryRpc.queryRpcSkipExceptionTranslation(projectId, content),
-                  getOptions().getRetrySettings(),
+                  resolveRetrySettings(optionsMap),
                   getOptions().getResultRetryAlgorithm(),
                   getOptions().getClock(),
-                  DEFAULT_RETRY_CONFIG,
+                  resolveBigQueryRetryConfig(optionsMap),
                   getOptions().isOpenTelemetryTracingEnabled(),
                   getOptions().getOpenTelemetryTracer());
         } catch (BigQueryRetryHelper.BigQueryRetryHelperException e) {
@@ -3541,6 +3566,38 @@ final class BigQueryImpl extends BaseService<BigQueryOptions> implements BigQuer
         .put("bq.policy.version", getFieldAsString(policy.getVersion()))
         .put("bq.policy.bindings", getFieldAsString(policy.getBindings()))
         .build();
+  }
+
+  /**
+   * Resolves the effective {@link RetrySettings} for a job creation or fast-path query RPC.
+   *
+   * <p>{@link RetrySettings} is the complete client-wide retry timing configuration on {@link
+   * BigQueryOptions} (attempt limits, backoff delays, and total timeout). {@link RetryOption}
+   * values passed via {@link BigQuery.JobOption#retryOptions(RetryOption...)} are per-call partial
+   * overrides that patch only the specified fields onto the client's {@link RetrySettings} via
+   * {@link RetryOption#mergeToSettings}. Both {@code jobs.insert} and fast-path {@code jobs.query}
+   * share this helper so per-call timing overrides behave identically regardless of execution path.
+   */
+  private RetrySettings resolveRetrySettings(Map<BigQueryRpc.Option, ?> optionsMap) {
+    RetryOption[] retryOptions = getRetryOptions(optionsMap);
+    return retryOptions != null
+        ? RetryOption.mergeToSettings(getOptions().getRetrySettings(), retryOptions)
+        : getOptions().getRetrySettings();
+  }
+
+  /**
+   * Resolves the effective {@link BigQueryRetryConfig} for a job creation or fast-path query RPC.
+   *
+   * <p>Unlike {@link RetrySettings} (which controls retry timing and attempt counts), {@link
+   * BigQueryRetryConfig} controls which BigQuery error messages or regexes trigger a retry. A
+   * caller-supplied config from {@link BigQuery.JobOption#bigQueryRetryConfig(BigQueryRetryConfig)}
+   * replaces {@link #DEFAULT_RETRY_CONFIG} in full (passing an empty config disables message-based
+   * retries instead of falling back to defaults).
+   */
+  private static BigQueryRetryConfig resolveBigQueryRetryConfig(
+      Map<BigQueryRpc.Option, ?> optionsMap) {
+    BigQueryRetryConfig retryConfig = getBigQueryRetryConfig(optionsMap);
+    return retryConfig != null ? retryConfig : DEFAULT_RETRY_CONFIG;
   }
 
   static BigQueryRetryConfig getBigQueryRetryConfig(Map<BigQueryRpc.Option, ?> options) {
