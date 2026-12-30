@@ -19,10 +19,16 @@ package com.google.cloud.bigquery.jdbc;
 import com.google.cloud.bigquery.StandardSQLTypeName;
 import com.google.cloud.bigquery.jdbc.BigQueryParameterHandler.BigQueryStatementParameterType;
 import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import java.nio.CharBuffer;
 import java.sql.Date;
 import java.sql.Time;
 import java.sql.Timestamp;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.IdentityHashMap;
+import java.util.List;
+import java.util.Map;
 
 class BigQueryJdbcParameter {
 
@@ -53,8 +59,14 @@ class BigQueryJdbcParameter {
   BigQueryJdbcParameter() {}
 
   BigQueryJdbcParameter(BigQueryJdbcParameter parameter) {
+    this(parameter, null);
+  }
+
+  private BigQueryJdbcParameter(
+      BigQueryJdbcParameter parameter,
+      Map<StandardSQLTypeName, IdentityHashMap<Object, Object>> snapshotCache) {
     this.index = parameter.index;
-    this.value = snapshotValue(parameter.value, parameter.sqlType);
+    this.value = snapshotValue(parameter.value, parameter.sqlType, snapshotCache);
     this.type = parameter.type;
     this.sqlType = parameter.sqlType;
     this.inferredSqlType = parameter.inferredSqlType;
@@ -65,7 +77,38 @@ class BigQueryJdbcParameter {
     this.binding = parameter.binding;
   }
 
-  private static Object snapshotValue(Object value, StandardSQLTypeName sqlType) {
+  static ArrayList<BigQueryJdbcParameter> copyAll(List<BigQueryJdbcParameter> parametersList) {
+    ArrayList<BigQueryJdbcParameter> copied = new ArrayList<>(parametersList.size());
+    Map<StandardSQLTypeName, IdentityHashMap<Object, Object>> cache =
+        parametersList.size() > 1 ? new HashMap<>() : null;
+    for (BigQueryJdbcParameter parameter : parametersList) {
+      copied.add(parameter == null ? null : new BigQueryJdbcParameter(parameter, cache));
+    }
+    return copied;
+  }
+
+  private static Object snapshotValue(
+      Object value,
+      StandardSQLTypeName sqlType,
+      Map<StandardSQLTypeName, IdentityHashMap<Object, Object>> cache) {
+    if (value == null) {
+      return null;
+    }
+    IdentityHashMap<Object, Object> byRef = cache == null ? null : cache.get(sqlType);
+    if (byRef != null) {
+      Object cached = byRef.get(value);
+      if (cached != null) {
+        return cached;
+      }
+    }
+    Object snapshot = copyValue(value, sqlType);
+    if (cache != null && snapshot != value) {
+      cache.computeIfAbsent(sqlType, k -> new IdentityHashMap<>()).put(value, snapshot);
+    }
+    return snapshot;
+  }
+
+  private static Object copyValue(Object value, StandardSQLTypeName sqlType) {
     if (value instanceof byte[]) {
       return ((byte[]) value).clone();
     }
@@ -84,14 +127,16 @@ class BigQueryJdbcParameter {
     if (value instanceof java.util.Date) {
       return new java.util.Date(((java.util.Date) value).getTime());
     }
-    if (value instanceof JsonElement) {
-      return ((JsonElement) value).deepCopy();
+    if (value instanceof JsonObject && sqlType == StandardSQLTypeName.JSON) {
+      // JsonPrimitive.deepCopy() returns this, so mutable Numbers (e.g. AtomicInteger) alias.
+      // toString() freezes the value without JsonParser rewriting unquoted NaN to "NaN".
+      return value.toString();
     }
-    if (value != null
-        && !(value instanceof String)
+    if (!(value instanceof String)
         && (sqlType == StandardSQLTypeName.STRING
             || sqlType == StandardSQLTypeName.GEOGRAPHY
-            || value instanceof CharSequence)) {
+            || value instanceof CharSequence
+            || value instanceof JsonElement)) {
       // Snapshot non-String text bindings (e.g. StringBuilder, CharBuffer, StringJoiner) into an
       // immutable non-String CharBuffer so queued rows cannot alias and non-String routing stays.
       return CharBuffer.wrap(value.toString()).asReadOnlyBuffer();
