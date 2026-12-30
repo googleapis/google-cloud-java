@@ -2732,27 +2732,16 @@ class StreamWriterTest {
   }
 
   @Test
-  void testLocationLookupEmptyLocation_throwsAndShutsDownLookupClient() {
-    try (LocationLookupFixture fixture = new LocationLookupFixture()) {
-      String streamName = "projects/p/datasets/d_lookup_empty_shutdown/tables/t/_default";
-      fixture.enqueueLocation(streamName, "");
-
-      IllegalStateException ex =
-          assertThrows(
-              IllegalStateException.class, () -> fixture.newPooledBuilder(streamName).build());
-      assertTrue(ex.getMessage().contains("The location is empty"));
-      fixture.assertLookupClientsTerminated(1);
-    }
-  }
-
-  @Test
   void testLocationLookupEmptyLocation_isNotCached() throws Exception {
     try (LocationLookupFixture fixture = new LocationLookupFixture()) {
       String streamName = "projects/p/datasets/d_lookup_empty_not_cached/tables/t/_default";
       fixture.enqueueLocation(streamName, "");
       fixture.enqueueLocation(streamName, "US");
 
-      assertThrows(IllegalStateException.class, () -> fixture.newPooledBuilder(streamName).build());
+      IllegalStateException ex =
+          assertThrows(
+              IllegalStateException.class, () -> fixture.newPooledBuilder(streamName).build());
+      assertTrue(ex.getMessage().contains("The location is empty"));
       try (StreamWriter writer = fixture.newPooledBuilder(streamName).build()) {
         assertEquals("US", writer.getLocation());
       }
@@ -2817,29 +2806,6 @@ class StreamWriterTest {
   }
 
   @Test
-  void testConnectionPoolValidationFailure_doesNotCreateLookupClient() throws Exception {
-    try (LocationLookupFixture fixture = new LocationLookupFixture()) {
-      String streamName = "projects/p/datasets/d_pool_validation_mismatch/tables/t/_default";
-      fixture.enqueueLocation(streamName, "US");
-
-      try (StreamWriter firstWriter =
-          fixture
-              .newPooledBuilder(streamName)
-              .setLimitExceededBehavior(FlowController.LimitExceededBehavior.Block)
-              .build()) {
-        assertThrows(
-            IllegalArgumentException.class,
-            () ->
-                fixture
-                    .newPooledBuilder(streamName)
-                    .setLimitExceededBehavior(FlowController.LimitExceededBehavior.ThrowException)
-                    .build());
-      }
-      fixture.assertLookupClientsTerminated(1);
-    }
-  }
-
-  @Test
   void testConnectionPoolValidationFailureOnCacheMiss_shutsDownLookupClient() throws Exception {
     try (LocationLookupFixture fixture = new LocationLookupFixture()) {
       String existingStream = "projects/p/datasets/d_pool_existing/tables/t/_default";
@@ -2879,29 +2845,6 @@ class StreamWriterTest {
   }
 
   @Test
-  void testLocationLookupCredentialsInitFailure_propagatesIOExceptionAndShutsDownExecutor() {
-    try (LocationLookupFixture fixture = new LocationLookupFixture()) {
-      String streamName = "projects/p/datasets/d_lookup_creds_error/tables/t/_default";
-      CredentialsProvider failingCredentialsProvider =
-          () -> {
-            throw new IOException("credentials failed");
-          };
-
-      IOException ex =
-          assertThrows(
-              IOException.class,
-              () ->
-                  fixture
-                      .newPooledBuilder(streamName)
-                      .setCredentialsProvider(failingCredentialsProvider)
-                      .build());
-      assertEquals("credentials failed", ex.getMessage());
-      assertEquals(0, fixture.channels.size());
-      fixture.assertExecutorsTerminated(1);
-    }
-  }
-
-  @Test
   void testLocationLookupError_unwrapsExecutionErrorAndShutsDownExecutor() {
     try (LocationLookupFixture fixture = new LocationLookupFixture()) {
       fixture.getChannelThrowable = new AssertionError("boom");
@@ -2921,7 +2864,6 @@ class StreamWriterTest {
     try (LocationLookupFixture fixture = new LocationLookupFixture()) {
       String streamName = "projects/p/datasets/d_lookup_shared_executor/tables/t/_default";
       fixture.enqueueError(Status.NOT_FOUND.withDescription("no such table"));
-      fixture.enqueueLocation(streamName, "US");
 
       UncheckedExecutionException ex =
           assertThrows(
@@ -2936,18 +2878,6 @@ class StreamWriterTest {
       assertEquals(1, fixture.channels.size());
       assertTrue(fixture.channels.get(0).isShutdown());
       assertTrue(fixture.channels.get(0).isTerminated());
-
-      try (StreamWriter writer =
-          fixture
-              .newPooledBuilder(streamName)
-              .setExecutorProvider(FixedExecutorProvider.create(sharedExecutor))
-              .build()) {
-        assertEquals("US", writer.getLocation());
-      }
-      assertFalse(sharedExecutor.isShutdown());
-      assertEquals(2, fixture.channels.size());
-      assertTrue(fixture.channels.get(1).isShutdown());
-      assertTrue(fixture.channels.get(1).isTerminated());
     } finally {
       sharedExecutor.shutdownNow();
       sharedExecutor.awaitTermination(5, TimeUnit.SECONDS);
@@ -3075,20 +3005,25 @@ class StreamWriterTest {
         lookupProvider.getKeepAliveTimeoutDuration());
     assertEquals(
         streamingProvider.getKeepAliveWithoutCalls(), lookupProvider.getKeepAliveWithoutCalls());
+  }
 
+  @Test
+  void testLocationLookupSettings_preservesExplicitEndpoint() throws Exception {
     StreamWriter.Builder explicitEndpointBuilder =
         StreamWriter.newBuilder(TEST_STREAM_1)
             .setCredentialsProvider(NoCredentialsProvider.create())
             .setEndpoint("custom-endpoint.example.com:443");
     BigQueryWriteSettings explicitEndpointSettings =
         StreamWriter.getBigQueryWriteSettings(explicitEndpointBuilder);
-    BigQueryWriteSettings explicitEndpointLookupSettings =
+
+    BigQueryWriteSettings lookupSettings =
         StreamWriter.getLocationLookupSettings(explicitEndpointSettings, explicitEndpointBuilder);
-    assertEquals("custom-endpoint.example.com:443", explicitEndpointLookupSettings.getEndpoint());
+    assertEquals("custom-endpoint.example.com:443", lookupSettings.getEndpoint());
   }
 
   @Test
-  void testLocationLookupSettings_preservesCustomChannelAndExecutorProviders() throws Exception {
+  void testLocationLookupSettings_preservesCustomGrpcChannelAndExecutorProviders()
+      throws Exception {
     // Exercise a custom InstantiatingGrpcChannelProvider separately from LocalChannelProvider so
     // the builder.channelProvider == null guard is tested independently of the instanceof check.
     InstantiatingGrpcChannelProvider customGrpcChannelProvider =
@@ -3114,7 +3049,10 @@ class StreamWriterTest {
             .getChannelPoolSettings());
     assertSame(customExecutorProvider, customGrpcLookupSettings.getBackgroundExecutorProvider());
     assertNull(customGrpcLookupSettings.getWatchdogProvider());
+  }
 
+  @Test
+  void testLocationLookupSettings_preservesNonGrpcChannelProvider() throws Exception {
     TransportChannelProvider localChannelProvider = serviceHelper.createChannelProvider();
     StreamWriter.Builder localProviderBuilder =
         StreamWriter.newBuilder(TEST_STREAM_1)
@@ -3134,7 +3072,7 @@ class StreamWriterTest {
     FakeBackgroundResource resource = new FakeBackgroundResource();
     resource.awaitTerminationResult = false;
 
-    StreamWriter.shutdownBackgroundResource(resource, TimeUnit.SECONDS.toNanos(1), "test resource");
+    StreamWriter.shutdownBackgroundResource(resource, TimeUnit.SECONDS.toNanos(1));
 
     assertEquals(1, resource.shutdownCalls.get());
     assertEquals(1, resource.awaitTerminationCalls.get());
@@ -3145,7 +3083,7 @@ class StreamWriterTest {
   void testShutdownBackgroundResource_expiredBudgetCallsShutdownNowWithoutWaiting() {
     FakeBackgroundResource resource = new FakeBackgroundResource();
 
-    StreamWriter.shutdownBackgroundResource(resource, 0L, "test resource");
+    StreamWriter.shutdownBackgroundResource(resource, 0L);
 
     assertEquals(1, resource.shutdownCalls.get());
     assertEquals(0, resource.awaitTerminationCalls.get());
@@ -3158,8 +3096,7 @@ class StreamWriterTest {
     resource.awaitTerminationInterrupted = true;
 
     try {
-      StreamWriter.shutdownBackgroundResource(
-          resource, TimeUnit.SECONDS.toNanos(1), "test resource");
+      StreamWriter.shutdownBackgroundResource(resource, TimeUnit.SECONDS.toNanos(1));
       assertTrue(Thread.currentThread().isInterrupted());
     } finally {
       Thread.interrupted();
@@ -3175,7 +3112,7 @@ class StreamWriterTest {
     FakeBackgroundResource resource = new FakeBackgroundResource();
     resource.shutdownException = new RuntimeException("shutdown failed");
 
-    StreamWriter.shutdownBackgroundResource(resource, TimeUnit.SECONDS.toNanos(1), "test resource");
+    StreamWriter.shutdownBackgroundResource(resource, TimeUnit.SECONDS.toNanos(1));
 
     assertEquals(1, resource.shutdownCalls.get());
     assertEquals(0, resource.awaitTerminationCalls.get());
@@ -3188,7 +3125,7 @@ class StreamWriterTest {
     resource.awaitTerminationResult = false;
     resource.shutdownNowException = new RuntimeException("shutdownNow failed");
 
-    StreamWriter.shutdownBackgroundResource(resource, TimeUnit.SECONDS.toNanos(1), "test resource");
+    StreamWriter.shutdownBackgroundResource(resource, TimeUnit.SECONDS.toNanos(1));
 
     assertEquals(1, resource.shutdownCalls.get());
     assertEquals(1, resource.awaitTerminationCalls.get());

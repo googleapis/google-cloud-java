@@ -415,7 +415,8 @@ public class StreamWriter implements AutoCloseable {
   }
 
   // Checked sentinel so Guava skips caching empty locations and routes them through
-  // ExecutionException rather than UncheckedExecutionException.
+  // ExecutionException instead of UncheckedExecutionException, preserving the direct
+  // IllegalStateException contract.
   private static final class EmptyLocationException extends Exception {
     EmptyLocationException(String message) {
       super(message);
@@ -432,9 +433,11 @@ public class StreamWriter implements AutoCloseable {
         throws IOException {
       BigQueryWriteSettings lookupSettings = getLocationLookupSettings(clientSettings, builder);
       ExecutorProvider executorProvider = lookupSettings.getBackgroundExecutorProvider();
-      // Acquire any auto-closeable executor before BigQueryWriteClient.create() and pass it via a
-      // non-auto-close FixedExecutorProvider so close() still shuts it down if credential or
-      // channel initialization fails inside ClientContext.create().
+      // Pre-acquire any auto-closeable executor and pass it via a non-auto-close
+      // FixedExecutorProvider. GAX's ClientContext.create() acquires the executor before
+      // credentials or channel initialization and does not close it if a later step throws,
+      // leaving callers with no handle to close on failure. Holding the executor here keeps
+      // cleanup self-contained across GAX versions.
       if (executorProvider != null && executorProvider.shouldAutoClose()) {
         ownedExecutor = executorProvider.getExecutor();
         if (ownedExecutor != null) {
@@ -453,21 +456,19 @@ public class StreamWriter implements AutoCloseable {
       if (client == null && ownedExecutor == null) {
         return;
       }
-      // Share one timeout budget across client and executor teardown. Shut down the client first
-      // so its channels stop scheduling work before the executor terminates.
+      // Share one 10-second timeout budget across client and executor teardown rather than relying
+      // on GAX's BackgroundResourceAggregation, which applies the full timeout per resource. Shut
+      // down the client first so its channels stop scheduling work before the executor terminates.
       long deadlineNanos =
           System.nanoTime() + TimeUnit.SECONDS.toNanos(LOOKUP_CLIENT_SHUTDOWN_TIMEOUT_SECONDS);
       try {
         if (client != null) {
-          shutdownBackgroundResource(
-              client, deadlineNanos - System.nanoTime(), "temporary location-lookup client");
+          shutdownBackgroundResource(client, deadlineNanos - System.nanoTime());
         }
       } finally {
         if (ownedExecutor != null) {
           shutdownBackgroundResource(
-              new ExecutorAsBackgroundResource(ownedExecutor),
-              deadlineNanos - System.nanoTime(),
-              "temporary location-lookup executor");
+              new ExecutorAsBackgroundResource(ownedExecutor), deadlineNanos - System.nanoTime());
         }
       }
     }
@@ -476,30 +477,29 @@ public class StreamWriter implements AutoCloseable {
   // Best-effort teardown: force shutdown on timeout, interruption, or error, and log cleanup
   // failures instead of throwing so they cannot mask the primary lookup error.
   @VisibleForTesting
-  static void shutdownBackgroundResource(
-      BackgroundResource resource, long timeoutNanos, String resourceDescription) {
+  static void shutdownBackgroundResource(BackgroundResource resource, long timeoutNanos) {
+    boolean forceShutdown = false;
     try {
       resource.shutdown();
       if (timeoutNanos <= 0 || !resource.awaitTermination(timeoutNanos, TimeUnit.NANOSECONDS)) {
-        log.log(
-            Level.WARNING,
-            "Timed out waiting for " + resourceDescription + " to terminate; forcing shutdown.");
-        shutdownNowQuietly(resource, resourceDescription);
+        log.warning(
+            "Timed out waiting for temporary location-lookup resource to terminate; forcing"
+                + " shutdown.");
+        forceShutdown = true;
       }
     } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
-      shutdownNowQuietly(resource, resourceDescription);
+      forceShutdown = true;
     } catch (RuntimeException e) {
-      log.log(Level.WARNING, "Failed to shut down " + resourceDescription + ".", e);
-      shutdownNowQuietly(resource, resourceDescription);
+      log.log(Level.WARNING, "Failed to shut down temporary location-lookup resource.", e);
+      forceShutdown = true;
     }
-  }
-
-  private static void shutdownNowQuietly(BackgroundResource resource, String resourceDescription) {
-    try {
-      resource.shutdownNow();
-    } catch (RuntimeException e) {
-      log.log(Level.WARNING, "Failed to force-shut down " + resourceDescription + ".", e);
+    if (forceShutdown) {
+      try {
+        resource.shutdownNow();
+      } catch (RuntimeException e) {
+        log.log(Level.WARNING, "Failed to force-shut down temporary location-lookup resource.", e);
+      }
     }
   }
 
