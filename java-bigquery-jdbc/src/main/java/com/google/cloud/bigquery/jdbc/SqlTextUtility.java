@@ -139,7 +139,7 @@ final class SqlTextUtility {
         char c = sql.charAt(j);
         if (c == '\\') {
           j += 2;
-        } else if (c == ch && j + 2 < len && sql.charAt(j + 1) == ch && sql.charAt(j + 2) == ch) {
+        } else if (c == ch && isTripleQuoted(sql, j, ch)) {
           return OptionalInt.of(j + 3);
         } else {
           j++;
