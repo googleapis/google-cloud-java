@@ -31,9 +31,11 @@ import com.google.cloud.bigtable.data.v2.internal.csm.NoopMetrics.NoopSessionTra
 import com.google.cloud.bigtable.data.v2.internal.csm.NoopMetrics.NoopVrpcTracer;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClientInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.EnvInfo;
+import com.google.cloud.bigtable.data.v2.internal.csm.attributes.MethodInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.exporter.BigtableCloudMonitoringExporter;
 import com.google.cloud.bigtable.data.v2.internal.csm.exporter.BigtableFilteringExporter;
 import com.google.cloud.bigtable.data.v2.internal.csm.exporter.BigtablePeriodicReader;
+import com.google.cloud.bigtable.data.v2.internal.csm.metrics.MetricAttributes;
 import com.google.cloud.bigtable.data.v2.internal.csm.opencensus.MetricsTracerFactory;
 import com.google.cloud.bigtable.data.v2.internal.csm.opencensus.RpcMeasureConstants;
 import com.google.cloud.bigtable.data.v2.internal.csm.tracers.BuiltinMetricsTracerFactory;
@@ -100,6 +102,7 @@ public class MetricsImpl implements Metrics, Closeable {
   private final @Nullable OpenTelemetrySdk internalOtel;
   private final @Nullable BuiltinRecorderRegistry internalRecorder;
   private final @Nullable PublicRecorderRegistry userRecorder;
+  private final MetricAttributes metricAttributes = new MetricAttributes();
   private final ScheduledExecutorService executor;
   private final Tagger ocTagger;
   private final StatsRecorder ocRecorder;
@@ -209,17 +212,27 @@ public class MetricsImpl implements Metrics, Closeable {
   public VRpcTracer newTableTracer(
       SessionPoolInfo poolInfo, VRpcDescriptor descriptor, Deadline deadline) {
     ImmutableList.Builder<VRpcTracer> builder = ImmutableList.builder();
+    MethodInfo methodInfo = descriptor.getMethodInfo();
+    MetricAttributes tableAttrs =
+        (internalRecorder != null || userRecorder != null)
+            ? metricAttributes.forTable(poolInfo.getClientInfo(), methodInfo, poolInfo.getName())
+            : null;
     if (internalRecorder != null) {
+      MetricAttributes transportAttrs = metricAttributes.forSession(poolInfo, methodInfo);
       builder.add(
           new VRpcTracerImpl(
               internalRecorder,
               poolInfo,
-              descriptor.getMethodInfo(),
+              methodInfo,
+              tableAttrs,
+              transportAttrs,
               deadline,
               enableCustomMetric));
     }
     if (userRecorder != null) {
-      builder.add(new VRpcTracerImpl(userRecorder, poolInfo, descriptor.getMethodInfo(), deadline));
+      builder.add(
+          new VRpcTracerImpl(
+              userRecorder, poolInfo, methodInfo, tableAttrs, null, deadline, false));
     }
     // Check if the end user set a custom tracer factory
     if (!BaseApiTracerFactory.getInstance().equals(userTracerFactory)) {
