@@ -60,13 +60,13 @@ public final class StorageClientMetricsTest {
           StorageClientMetrics::getErrors,
           StorageClientMetrics::getTtfb,
           StorageClientMetrics::getRequestBodySize,
-          StorageClientMetrics::getResponseBodySize);
+          StorageClientMetrics::getResponseBodySize,
+          StorageClientMetrics::getServerUnreached);
 
   private static final List<Function<StorageClientMetrics, Object>> DEBUG_INSTRUMENTS =
       ImmutableList.of(
           StorageClientMetrics::getRequestActive,
           StorageClientMetrics::getServerDuration,
-          StorageClientMetrics::getServerUnreached,
           StorageClientMetrics::getStallDuration,
           StorageClientMetrics::getNetworkIo,
           StorageClientMetrics::getCredentialRefreshDuration);
@@ -200,7 +200,7 @@ public final class StorageClientMetricsTest {
     assertThat(metricsMap.get("request_active").getLongSumData().isMonotonic()).isFalse();
 
     assertThat(metricsMap).containsKey("server_unreached");
-    assertThat(metricsMap.get("server_unreached").getUnit()).isEqualTo("{attempt}");
+    assertThat(metricsMap.get("server_unreached").getUnit()).isEqualTo("{request}");
 
     assertThat(metricsMap).containsKey("network_io");
   }
