@@ -19,9 +19,7 @@ import com.google.api.core.ApiFuture;
 import com.google.api.gax.batching.FlowController;
 import com.google.api.gax.core.BackgroundResource;
 import com.google.api.gax.core.CredentialsProvider;
-import com.google.api.gax.core.ExecutorAsBackgroundResource;
 import com.google.api.gax.core.ExecutorProvider;
-import com.google.api.gax.core.FixedExecutorProvider;
 import com.google.api.gax.grpc.ChannelPoolSettings;
 import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
 import com.google.api.gax.retrying.RetrySettings;
@@ -58,9 +56,9 @@ import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutionException;
-import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.locks.Lock;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -358,16 +356,19 @@ public class StreamWriter implements AutoCloseable {
       throws IOException {
     String datasetAndProjectName = extractDatasetAndProjectName(streamName);
     // Create the temporary client lazily inside Cache.get so concurrent cold misses share one
-    // client, and close it outside Cache.get so waiting callers unblock as soon as the location is
-    // fetched rather than waiting for teardown.
-    try (TemporaryLookupClient temporaryLookupClient = new TemporaryLookupClient()) {
+    // client, and shut it down outside Cache.get so waiting callers unblock as soon as the location
+    // is fetched rather than waiting for teardown.
+    AtomicReference<BigQueryWriteClient> ownedClient = new AtomicReference<>();
+    try {
       return projectAndDatasetToLocation.get(
           datasetAndProjectName,
           () -> {
-            BigQueryWriteClient lookupClient =
-                builder.client != null
-                    ? builder.client
-                    : temporaryLookupClient.create(builder, clientSettings);
+            BigQueryWriteClient lookupClient = builder.client;
+            if (lookupClient == null) {
+              lookupClient =
+                  BigQueryWriteClient.create(getLocationLookupSettings(clientSettings, builder));
+              ownedClient.set(lookupClient);
+            }
             return fetchLocation(lookupClient, datasetAndProjectName);
           });
     } catch (ExecutionException e) {
@@ -387,6 +388,11 @@ public class StreamWriter implements AutoCloseable {
         throw (Error) cause;
       }
       throw e;
+    } finally {
+      BigQueryWriteClient lookupClient = ownedClient.get();
+      if (lookupClient != null) {
+        shutdownClient(lookupClient);
+      }
     }
   }
 
@@ -423,67 +429,16 @@ public class StreamWriter implements AutoCloseable {
     }
   }
 
-  // Owns the temporary lookup client and its auto-closeable background executor so teardown runs
-  // on every exit path, including partial failures inside BigQueryWriteClient.create().
-  private static final class TemporaryLookupClient implements AutoCloseable {
-    @Nullable private BigQueryWriteClient client;
-    @Nullable private ScheduledExecutorService ownedExecutor;
-
-    BigQueryWriteClient create(Builder builder, BigQueryWriteSettings clientSettings)
-        throws IOException {
-      BigQueryWriteSettings lookupSettings = getLocationLookupSettings(clientSettings, builder);
-      ExecutorProvider executorProvider = lookupSettings.getBackgroundExecutorProvider();
-      // Pre-acquire any auto-closeable executor and pass it via a non-auto-close
-      // FixedExecutorProvider. GAX's ClientContext.create() acquires the executor before
-      // credentials or channel initialization and does not close it if a later step throws,
-      // leaving callers with no handle to close on failure. Holding the executor here keeps
-      // cleanup self-contained across GAX versions.
-      if (executorProvider != null && executorProvider.shouldAutoClose()) {
-        ownedExecutor = executorProvider.getExecutor();
-        if (ownedExecutor != null) {
-          lookupSettings =
-              lookupSettings.toBuilder()
-                  .setBackgroundExecutorProvider(FixedExecutorProvider.create(ownedExecutor))
-                  .build();
-        }
-      }
-      client = BigQueryWriteClient.create(lookupSettings);
-      return client;
-    }
-
-    @Override
-    public void close() {
-      if (client == null && ownedExecutor == null) {
-        return;
-      }
-      // Share one 10-second timeout budget across client and executor teardown rather than relying
-      // on GAX's BackgroundResourceAggregation, which applies the full timeout per resource. Shut
-      // down the client first so its channels stop scheduling work before the executor terminates.
-      long deadlineNanos =
-          System.nanoTime() + TimeUnit.SECONDS.toNanos(LOOKUP_CLIENT_SHUTDOWN_TIMEOUT_SECONDS);
-      try {
-        if (client != null) {
-          shutdownBackgroundResource(client, deadlineNanos - System.nanoTime());
-        }
-      } finally {
-        if (ownedExecutor != null) {
-          shutdownBackgroundResource(
-              new ExecutorAsBackgroundResource(ownedExecutor), deadlineNanos - System.nanoTime());
-        }
-      }
-    }
-  }
-
   // Best-effort teardown: force shutdown on timeout, interruption, or error, and log cleanup
   // failures instead of throwing so they cannot mask the primary lookup error.
   @VisibleForTesting
-  static void shutdownBackgroundResource(BackgroundResource resource, long timeoutNanos) {
+  static void shutdownClient(BackgroundResource client) {
     boolean forceShutdown = false;
     try {
-      resource.shutdown();
-      if (timeoutNanos <= 0 || !resource.awaitTermination(timeoutNanos, TimeUnit.NANOSECONDS)) {
+      client.shutdown();
+      if (!client.awaitTermination(LOOKUP_CLIENT_SHUTDOWN_TIMEOUT_SECONDS, TimeUnit.SECONDS)) {
         log.warning(
-            "Timed out waiting for temporary location-lookup resource to terminate; forcing"
+            "Timed out waiting for temporary location-lookup client to terminate; forcing"
                 + " shutdown.");
         forceShutdown = true;
       }
@@ -491,14 +446,14 @@ public class StreamWriter implements AutoCloseable {
       Thread.currentThread().interrupt();
       forceShutdown = true;
     } catch (RuntimeException e) {
-      log.log(Level.WARNING, "Failed to shut down temporary location-lookup resource.", e);
+      log.log(Level.WARNING, "Failed to shut down temporary location-lookup client.", e);
       forceShutdown = true;
     }
     if (forceShutdown) {
       try {
-        resource.shutdownNow();
+        client.shutdownNow();
       } catch (RuntimeException e) {
-        log.log(Level.WARNING, "Failed to force-shut down temporary location-lookup resource.", e);
+        log.log(Level.WARNING, "Failed to force-shut down temporary location-lookup client.", e);
       }
     }
   }
@@ -591,9 +546,9 @@ public class StreamWriter implements AutoCloseable {
     return settingsBuilder.build();
   }
 
-  // Size down default resources for a single unary GetWriteStream RPC: disable the streaming
-  // watchdog, use 1 gRPC channel, and use 1 executor thread. Caller-supplied channelProvider and
-  // executorProvider instances are preserved verbatim to avoid altering explicit configuration.
+  // Strips down the streaming writer's defaults for a single unary GetWriteStream location check:
+  // disables the streaming watchdog, uses 1 gRPC channel, and uses 1 executor thread.
+  // Caller-supplied channelProvider and executorProvider instances are preserved verbatim.
   @VisibleForTesting
   static BigQueryWriteSettings getLocationLookupSettings(
       BigQueryWriteSettings clientSettings, Builder builder) throws IOException {

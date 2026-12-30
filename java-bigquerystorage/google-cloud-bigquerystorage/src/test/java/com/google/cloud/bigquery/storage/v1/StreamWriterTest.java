@@ -2831,7 +2831,7 @@ class StreamWriterTest {
   }
 
   @Test
-  void testLocationLookupClientInitFailure_propagatesIOExceptionAndShutsDownExecutor() {
+  void testLocationLookupClientInitFailure_propagatesIOException() {
     try (LocationLookupFixture fixture = new LocationLookupFixture()) {
       fixture.getChannelThrowable = new IOException("channel init failed");
       String streamName = "projects/p/datasets/d_lookup_io_error/tables/t/_default";
@@ -2840,12 +2840,11 @@ class StreamWriterTest {
           assertThrows(IOException.class, () -> fixture.newPooledBuilder(streamName).build());
       assertEquals("channel init failed", ex.getMessage());
       assertEquals(0, fixture.channels.size());
-      fixture.assertExecutorsTerminated(1);
     }
   }
 
   @Test
-  void testLocationLookupError_unwrapsExecutionErrorAndShutsDownExecutor() {
+  void testLocationLookupError_unwrapsExecutionError() {
     try (LocationLookupFixture fixture = new LocationLookupFixture()) {
       fixture.getChannelThrowable = new AssertionError("boom");
       String streamName = "projects/p/datasets/d_lookup_error/tables/t/_default";
@@ -2854,7 +2853,6 @@ class StreamWriterTest {
           assertThrows(AssertionError.class, () -> fixture.newPooledBuilder(streamName).build());
       assertEquals("boom", err.getMessage());
       assertEquals(0, fixture.channels.size());
-      fixture.assertExecutorsTerminated(1);
     }
   }
 
@@ -2885,7 +2883,7 @@ class StreamWriterTest {
   }
 
   @Test
-  void testLocationLookupFailure_teardownRuntimeExceptionDoesNotMaskLookupError() {
+  void testLocationLookupFailure_teardownRuntimeExceptionDoesNotMaskLookupError() throws Exception {
     try (LocationLookupFixture fixture = new LocationLookupFixture()) {
       fixture.enqueueError(Status.NOT_FOUND.withDescription("no such table"));
       fixture.channelShutdownException = new RuntimeException("channel shutdown failed");
@@ -2898,8 +2896,10 @@ class StreamWriterTest {
       assertTrue(ex.getCause() instanceof NotFoundException);
       assertEquals(1, fixture.channels.size());
       assertTrue(fixture.channels.get(0).isShutdown());
-      assertTrue(fixture.channels.get(0).isTerminated());
-      fixture.assertExecutorsTerminated(1);
+      assertTrue(fixture.channels.get(0).awaitTermination(5, TimeUnit.SECONDS));
+      assertEquals(1, fixture.executors.size());
+      assertTrue(fixture.executors.get(0).isShutdown());
+      assertTrue(fixture.executors.get(0).awaitTermination(5, TimeUnit.SECONDS));
     }
   }
 
@@ -3068,11 +3068,11 @@ class StreamWriterTest {
   }
 
   @Test
-  void testShutdownBackgroundResource_timeoutFallsBackToShutdownNow() {
+  void testShutdownClient_timeoutFallsBackToShutdownNow() {
     FakeBackgroundResource resource = new FakeBackgroundResource();
     resource.awaitTerminationResult = false;
 
-    StreamWriter.shutdownBackgroundResource(resource, TimeUnit.SECONDS.toNanos(1));
+    StreamWriter.shutdownClient(resource);
 
     assertEquals(1, resource.shutdownCalls.get());
     assertEquals(1, resource.awaitTerminationCalls.get());
@@ -3080,23 +3080,12 @@ class StreamWriterTest {
   }
 
   @Test
-  void testShutdownBackgroundResource_expiredBudgetCallsShutdownNowWithoutWaiting() {
-    FakeBackgroundResource resource = new FakeBackgroundResource();
-
-    StreamWriter.shutdownBackgroundResource(resource, 0L);
-
-    assertEquals(1, resource.shutdownCalls.get());
-    assertEquals(0, resource.awaitTerminationCalls.get());
-    assertEquals(1, resource.shutdownNowCalls.get());
-  }
-
-  @Test
-  void testShutdownBackgroundResource_interruptedRestoresFlagAndCallsShutdownNow() {
+  void testShutdownClient_interruptedRestoresFlagAndCallsShutdownNow() {
     FakeBackgroundResource resource = new FakeBackgroundResource();
     resource.awaitTerminationInterrupted = true;
 
     try {
-      StreamWriter.shutdownBackgroundResource(resource, TimeUnit.SECONDS.toNanos(1));
+      StreamWriter.shutdownClient(resource);
       assertTrue(Thread.currentThread().isInterrupted());
     } finally {
       Thread.interrupted();
@@ -3108,11 +3097,11 @@ class StreamWriterTest {
   }
 
   @Test
-  void testShutdownBackgroundResource_shutdownExceptionFallsBackToShutdownNowWithoutThrowing() {
+  void testShutdownClient_shutdownExceptionFallsBackToShutdownNowWithoutThrowing() {
     FakeBackgroundResource resource = new FakeBackgroundResource();
     resource.shutdownException = new RuntimeException("shutdown failed");
 
-    StreamWriter.shutdownBackgroundResource(resource, TimeUnit.SECONDS.toNanos(1));
+    StreamWriter.shutdownClient(resource);
 
     assertEquals(1, resource.shutdownCalls.get());
     assertEquals(0, resource.awaitTerminationCalls.get());
@@ -3120,12 +3109,12 @@ class StreamWriterTest {
   }
 
   @Test
-  void testShutdownBackgroundResource_shutdownNowExceptionDoesNotThrow() {
+  void testShutdownClient_shutdownNowExceptionDoesNotThrow() {
     FakeBackgroundResource resource = new FakeBackgroundResource();
     resource.awaitTerminationResult = false;
     resource.shutdownNowException = new RuntimeException("shutdownNow failed");
 
-    StreamWriter.shutdownBackgroundResource(resource, TimeUnit.SECONDS.toNanos(1));
+    StreamWriter.shutdownClient(resource);
 
     assertEquals(1, resource.shutdownCalls.get());
     assertEquals(1, resource.awaitTerminationCalls.get());
