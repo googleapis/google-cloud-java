@@ -238,94 +238,131 @@ public class Job extends JobInfo {
     return getStatus() != null && JobStatus.State.DONE.equals(getStatus().getState());
   }
 
-  /** See {@link #waitFor(BigQueryRetryConfig, RetryOption[])} */
+  /**
+   * See {@link #waitFor(BigQueryRetryConfig, RetryOption...)}. For query jobs, uses the default
+   * polling retry configuration ({@link BigQueryErrorMessages#RATE_LIMIT_EXCEEDED_MSG}).
+   */
   public Job waitFor(RetryOption... waitOptions) throws InterruptedException {
     return waitForInternal(DEFAULT_RETRY_CONFIG, waitOptions);
   }
 
   /**
-   * Blocks until this job completes its execution, either failing or succeeding. This method
-   * returns current job's latest information. If the job no longer exists, this method returns
-   * {@code null}. By default, the job status is checked using jittered exponential backoff with 1
-   * second as an initial delay, 2.0 as a backoff factor, 1 minute as maximum delay between polls,
-   * 12 hours as a total timeout and unlimited number of attempts. For query jobs, the job status
-   * check can be configured to retry on specific BigQuery error messages using {@link
-   * BigQueryRetryConfig}. This {@link BigQueryRetryConfig} configuration is not available for
-   * non-query jobs.
+   * Blocks until this job completes its execution and returns the latest {@link Job} snapshot. If
+   * the job no longer exists, non-query jobs return {@code null} while query jobs throw {@link
+   * BigQueryException}.
    *
-   * <p>By default, {@link #waitFor(RetryOption...)} retries query job polling on {@link
-   * BigQueryErrorMessages#RATE_LIMIT_EXCEEDED_MSG} for up to 12 hours so transient API-level
-   * throttling on {@code jobs.getQueryResults} is handled automatically while a query is running.
-   * However, because {@code jobs.getQueryResults} also returns rate-limit errors when the query job
-   * itself fails during execution (such as table update or DML rate limits, see <a
+   * <p>If the job completes with an execution error, this method throws {@link BigQueryException}
+   * (via {@link #reload(JobOption...)}) rather than returning a {@code Job} with a non-null {@link
+   * JobStatus#getError()}. To inspect a failed job's {@link JobStatus} without throwing, use {@link
+   * BigQuery#getJob(JobId, BigQuery.JobOption...)}.
+   *
+   * <p>By default, query jobs poll with jittered exponential backoff (1-second initial delay, 2.0
+   * multiplier, 1-minute max delay, 12-hour total timeout, unlimited attempts) and non-query jobs
+   * poll with jittered 3-second delays up to a 12-hour total timeout. Pass {@link RetryOption}
+   * arguments to override polling delays or the total timeout. When {@link
+   * RetryOption#totalTimeoutDuration(Duration)} expires before completion, non-query jobs throw
+   * {@link BigQueryException}, whereas query jobs return the current (still running) {@link Job}
+   * snapshot without throwing. Callers passing a bounded timeout for query jobs must check {@link
+   * JobStatus.State#DONE} before calling {@link #getQueryResults(QueryResultsOption...)}.
+   *
+   * <p>For query jobs, the outer polling loop can be configured to retry on specific BigQuery error
+   * messages using {@link BigQueryRetryConfig} (this parameter is ignored for non-query jobs). By
+   * default, {@link #waitFor(RetryOption...)} retries that outer 12-hour loop on {@link
+   * BigQueryErrorMessages#RATE_LIMIT_EXCEEDED_MSG}. Because {@link BigQueryRetryConfig} uses
+   * case-insensitive substring matching, this default also matches job-level rate-limit errors
+   * ({@code "Job exceeded rate limits: ..."}, see <a
    * href="https://docs.cloud.google.com/bigquery/docs/troubleshoot-quotas#ts-job-rate-limit-exceeded">
-   * Job exceeded rate limits</a> for quota details and mitigation steps), and retry matching
-   * inspects only the error message, this default can cause {@code waitFor()} to keep polling a
-   * failed {@link JobId} until the 12-hour timeout expires. If you see {@code waitFor()} blocking
-   * on failed jobs or want to surface quota errors promptly and resubmit the query with a new
-   * {@link JobId} after backoff (see <a
-   * href="https://docs.cloud.google.com/bigquery/docs/managing-jobs#repeat_jobs">Repeat jobs</a>
-   * for how to rerun a job under a new ID), pass an empty {@code
-   * BigQueryRetryConfig.newBuilder().build()} to disable message-based retries and a bounded {@link
-   * RetryOption#totalTimeoutDuration(Duration)} to cap total wait time. Note that disabling
-   * message-based retries also disables automatic retries for transient API-level rate limits
-   * during polling.
+   * Job exceeded rate limits</a>) returned by {@code jobs.getQueryResults} when a query job fails
+   * during execution, which can cause {@code waitFor()} to keep polling a terminally failed {@link
+   * JobId} until the 12-hour timeout expires.
+   *
+   * <p>To prevent 12-hour polling on terminally failed query jobs, pass an empty {@code
+   * BigQueryRetryConfig.newBuilder().build()} to disable message-based retries in the outer polling
+   * loop and pass a bounded {@link RetryOption#totalTimeoutDuration(Duration)} to cap wait time.
+   * Note that each individual {@code jobs.getQueryResults} RPC called inside {@code waitFor()}
+   * still runs an inner retry loop with default rate-limit rules under {@link
+   * BigQueryOptions#getRetrySettings()} (up to 6 attempts or 50 seconds by default). Transient
+   * API-level rate limits on individual polls therefore remain retried within {@link
+   * BigQueryOptions#getRetrySettings()}, and a failed query job with a rate-limit error still
+   * exhausts that inner retry window before {@code waitFor()} throws {@link BigQueryException}. To
+   * bound that inner window as well, configure {@link
+   * BigQueryOptions.Builder#setRetrySettings(RetrySettings)}. For transient job execution failures,
+   * back off and resubmit the query with a new {@link JobId} (see <a
+   * href="https://docs.cloud.google.com/bigquery/docs/managing-jobs#repeat_jobs">Repeat jobs</a>).
    *
    * <p>Example usage of {@code waitFor()}.
    *
    * <pre>{@code
-   * Job completedJob = job.waitFor();
-   * if (completedJob == null) {
-   *   // job no longer exists
-   * } else if (completedJob.getStatus().getError() != null) {
-   *   // job failed, handle error
-   * } else {
-   *   // job completed successfully
-   * }
-   * }</pre>
-   *
-   * <p>Example usage of {@code waitFor()} with checking period and timeout.
-   *
-   * <pre>{@code
-   * Job completedJob =
-   *     job.waitFor(
-   *         RetryOption.initialRetryDelay(Duration.ofSeconds(1)),
-   *         RetryOption.totalTimeout(Duration.ofMinutes(1)));
-   * if (completedJob == null) {
-   *   // job no longer exists
-   * } else if (completedJob.getStatus().getError() != null) {
-   *   // job failed, handle error
-   * } else {
-   *   // job completed successfully
-   * }
-   * }</pre>
-   *
-   * <p>Example usage of {@code waitFor()} that disables message-based retries on query polling and
-   * bounds total wait time so terminally failed jobs fail promptly instead of polling for up to 12
-   * hours.
-   *
-   * <pre>{@code
-   * BigQueryRetryConfig noMessageRetries = BigQueryRetryConfig.newBuilder().build();
    * try {
-   *   Job completedJob =
-   *       job.waitFor(
-   *           noMessageRetries,
-   *           RetryOption.initialRetryDelayDuration(Duration.ofSeconds(1)),
-   *           RetryOption.totalTimeoutDuration(Duration.ofMinutes(5)));
+   *   Job completedJob = job.waitFor();
    *   if (completedJob == null) {
    *     // job no longer exists
    *   } else {
    *     // job completed successfully
    *   }
    * } catch (BigQueryException e) {
-   *   // Job failed or polling failed. For transient rate-limit failures, back off and resubmit
-   *   // with a new JobId.
+   *   // job failed, polling timed out (non-query), or RPC failed
+   * } catch (InterruptedException e) {
+   *   Thread.currentThread().interrupt();
    * }
    * }</pre>
    *
-   * @param bigQueryRetryConfig configures retries for query jobs for BigQuery failures
+   * <p>Example usage of {@code waitFor()} with checking period and timeout.
+   *
+   * <pre>{@code
+   * try {
+   *   Job completedJob =
+   *       job.waitFor(
+   *           RetryOption.initialRetryDelayDuration(Duration.ofSeconds(1)),
+   *           RetryOption.totalTimeoutDuration(Duration.ofMinutes(1)));
+   *   if (completedJob == null) {
+   *     // job no longer exists
+   *   } else if (!JobStatus.State.DONE.equals(completedJob.getStatus().getState())) {
+   *     // query job did not finish within the wait timeout
+   *   } else {
+   *     // job completed successfully
+   *   }
+   * } catch (BigQueryException e) {
+   *   // job failed, polling timed out (non-query), or RPC failed
+   * } catch (InterruptedException e) {
+   *   Thread.currentThread().interrupt();
+   * }
+   * }</pre>
+   *
+   * <p>Example usage of {@code waitFor()} that disables message-based retries in the outer query
+   * polling loop and bounds total wait time so terminally failed query jobs stop polling instead of
+   * waiting up to 12 hours.
+   *
+   * <pre>{@code
+   * BigQueryRetryConfig noOuterMessageRetries = BigQueryRetryConfig.newBuilder().build();
+   * try {
+   *   Job completedJob =
+   *       job.waitFor(
+   *           noOuterMessageRetries,
+   *           RetryOption.initialRetryDelayDuration(Duration.ofSeconds(1)),
+   *           RetryOption.maxRetryDelayDuration(Duration.ofSeconds(10)),
+   *           RetryOption.totalTimeoutDuration(Duration.ofMinutes(5)));
+   *   if (completedJob == null) {
+   *     // job no longer exists
+   *   } else if (!JobStatus.State.DONE.equals(completedJob.getStatus().getState())) {
+   *     // query job did not finish within the wait timeout (still running unless cancelled)
+   *   } else {
+   *     // job completed successfully
+   *   }
+   * } catch (BigQueryException e) {
+   *   // Job failed or polling failed. Inspect e.getReason() and, for transient execution errors,
+   *   // back off and resubmit with a new JobId.
+   * } catch (InterruptedException e) {
+   *   Thread.currentThread().interrupt();
+   * }
+   * }</pre>
+   *
+   * @param bigQueryRetryConfig configures outer polling loop retries for query jobs on matching
+   *     BigQuery error messages
    * @param waitOptions options to configure checking period and timeout
-   * @throws BigQueryException upon failure, check {@link BigQueryException#getCause()} for details
+   * @throws BigQueryException if the job completes with an error, a non-query job polling timeout
+   *     expires, or an RPC error occurs (check {@link BigQueryException#getReason()}, {@link
+   *     BigQueryException#getError()}, and {@link BigQueryException#getCause()} for details)
    * @throws InterruptedException if the current thread gets interrupted while waiting for the job
    *     to complete
    */
@@ -372,9 +409,12 @@ public class Job extends JobInfo {
    * JobConfiguration.Type.QUERY}, otherwise this method will throw {@link
    * UnsupportedOperationException}.
    *
-   * <p>If the job hasn't finished, this method waits for the job to complete. However, the state of
-   * the current {@code Job} instance is not updated. To get the new state, call {@link
-   * #waitFor(RetryOption...)} or {@link #reload(JobOption...)}.
+   * <p>If the job hasn't finished, this method waits for the job to complete using the default
+   * 12-hour polling settings and default {@link BigQueryErrorMessages#RATE_LIMIT_EXCEEDED_MSG}
+   * retry rule. To configure polling timeouts or {@link BigQueryRetryConfig}, call {@link
+   * #waitFor(BigQueryRetryConfig, RetryOption...)} first and verify {@link JobStatus.State#DONE}
+   * before calling this method. The state of the current {@code Job} instance is not updated. To
+   * get the new state, call {@link #waitFor(RetryOption...)} or {@link #reload(JobOption...)}.
    *
    * @throws BigQueryException upon failure
    */

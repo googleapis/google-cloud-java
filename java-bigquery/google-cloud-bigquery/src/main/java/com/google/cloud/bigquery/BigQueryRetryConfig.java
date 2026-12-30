@@ -29,16 +29,20 @@ import com.google.common.collect.ImmutableSet;
  * status codes (such as 403 or 400) or inside job error payloads that are not retried automatically
  * by default HTTP status retries (see {@link BigQueryException#isRetryable()} and <a
  * href="https://docs.cloud.google.com/bigquery/docs/errors">BigQuery API HTTP status and error
- * codes</a>). This class lets callers opt into retrying eligible calls when an error message
- * matches configured substrings or patterns, such as the constants in {@link
- * BigQueryErrorMessages}.
+ * codes</a>). By default, job creation and query job polling enable rate-limit rules from {@link
+ * BigQueryErrorMessages}. Supplying a {@code BigQueryRetryConfig} replaces those defaults with
+ * custom substrings or regular expression patterns.
  *
  * <p>Rules match case-insensitively against the exception or response error message text rather
  * than structured {@link BigQueryError#getReason()} codes directly. Job creation via {@link
  * BigQuery.JobOption#bigQueryRetryConfig(BigQueryRetryConfig)} applies to all job types, whereas
  * {@link Job#waitFor(BigQueryRetryConfig, com.google.cloud.RetryOption...)} applies this
  * configuration only to query jobs and ignores it for non-query jobs. Pass an empty configuration
- * ({@code BigQueryRetryConfig.newBuilder().build()}) to disable message-based retries.
+ * ({@code BigQueryRetryConfig.newBuilder().build()}) to disable message-based retries on job
+ * creation, or to disable message-based retries in the outer polling loop of {@link
+ * Job#waitFor(BigQueryRetryConfig, com.google.cloud.RetryOption...)} (each individual {@code
+ * jobs.getQueryResults} RPC inside {@code waitFor()} still applies default rate-limit retries under
+ * {@link BigQueryOptions#getRetrySettings()}).
  *
  * @see BigQueryErrorMessages
  * @see <a href="https://docs.cloud.google.com/bigquery/docs/errors">BigQuery API HTTP status and
@@ -83,10 +87,12 @@ public class BigQueryRetryConfig {
 
     /**
      * Adds regular expression patterns to retry on. Both the pattern and the error message are
-     * lowercased before performing a full-string regular expression match, so patterns must match
-     * the entire error message rather than only a substring (for example, {@code ".*rate limit.*"}
-     * rather than {@code "rate limit"}) and should avoid uppercase regex character escapes such as
-     * {@code \D} or {@code \S}.
+     * lowercased before performing a full-string regular expression match via {@link
+     * java.util.regex.Pattern#matches(String, CharSequence)}, so patterns must match the entire
+     * error message rather than only a substring and should avoid uppercase regex character escapes
+     * such as {@code \D} or {@code \S}. Because {@code .} does not match line terminators by
+     * default, prefix patterns with {@code (?s)} (for example, {@code "(?s).*rate limit.*"}) when
+     * matching multiline HTTP error messages such as {@code GoogleJsonResponseException}.
      */
     public final Builder retryOnRegEx(String... regExPatterns) {
       for (String regExPattern : regExPatterns) {

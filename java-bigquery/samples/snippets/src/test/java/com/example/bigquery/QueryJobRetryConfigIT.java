@@ -45,8 +45,12 @@ public class QueryJobRetryConfigIT {
   public void tearDown() {
     // restores print statements in the original method
     System.out.flush();
-    System.setOut(originalPrintStream);
-    log.log(Level.INFO, "\n" + bout.toString());
+    if (originalPrintStream != null) {
+      System.setOut(originalPrintStream);
+    }
+    if (bout != null) {
+      log.log(Level.INFO, "\n" + bout.toString());
+    }
   }
 
   @Test
