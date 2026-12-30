@@ -66,7 +66,7 @@ public final class ITCustomJsonFactoryTest {
 
     Page<Bucket> bucketPage = s.list(BucketListOption.pageSize(10));
     List<Bucket> buckets =
-        StreamSupport.stream(bucketPage.iterateAll().spliterator(), false)
+        StreamSupport.stream(bucketPage.getValues().spliterator(), false)
             .collect(Collectors.toList());
     // if we reach here, we're good the call didn't fail, and we parsed some json.
 
