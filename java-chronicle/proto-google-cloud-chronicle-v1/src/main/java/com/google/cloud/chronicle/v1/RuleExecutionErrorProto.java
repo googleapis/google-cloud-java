@@ -96,15 +96,12 @@ public final class RuleExecutionErrorProto extends com.google.protobuf.Generated
           + "www.googleapis.com/auth/chronicle,https:"
           + "//www.googleapis.com/auth/chronicle.read"
           + "only,https://www.googleapis.com/auth/clo"
-          + "ud-platformB\320\002\n\035com.google.cloud.chronic"
+          + "ud-platformB\316\001\n\035com.google.cloud.chronic"
           + "le.v1B\027RuleExecutionErrorProtoP\001Z;cloud."
           + "google.com/go/chronicle/apiv1/chroniclep"
           + "b;chroniclepb\252\002\031Google.Cloud.Chronicle.V"
           + "1\312\002\031Google\\Cloud\\Chronicle\\V1\352\002\034Google::"
-          + "Cloud::Chronicle::V1\352A\177\n$chronicle.googl"
-          + "eapis.com/CuratedRule\022Wprojects/{project"
-          + "}/locations/{location}/instances/{instan"
-          + "ce}/curatedRules/{curatedRule}b\006proto3"
+          + "Cloud::Chronicle::V1b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -156,7 +153,6 @@ public final class RuleExecutionErrorProto extends com.google.protobuf.Generated
     registry.add(com.google.api.ClientProto.methodSignature);
     registry.add(com.google.api.ClientProto.oauthScopes);
     registry.add(com.google.api.ResourceProto.resource);
-    registry.add(com.google.api.ResourceProto.resourceDefinition);
     registry.add(com.google.api.ResourceProto.resourceReference);
     com.google.protobuf.Descriptors.FileDescriptor.internalUpdateFileDescriptor(
         descriptor, registry);

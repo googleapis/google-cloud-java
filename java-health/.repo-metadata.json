@@ -12,5 +12,6 @@
   "distribution_name": "com.google.cloud:google-cloud-health",
   "api_id": "health.googleapis.com",
   "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=1914241",
   "rpc_documentation": "https://developers.google.com/health/api/reference/rpc"
 }

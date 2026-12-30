@@ -19,6 +19,8 @@ package com.google.cloud.spanner;
 import static com.google.common.truth.Truth.assertThat;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -31,10 +33,13 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.withSettings;
 
+import com.google.api.core.ApiFuture;
+import com.google.api.core.ForwardingApiFuture;
 import com.google.api.core.SettableApiFuture;
 import com.google.api.gax.core.ExecutorProvider;
 import com.google.api.gax.retrying.RetrySettings;
 import com.google.cloud.spanner.Options.RpcPriority;
+import com.google.cloud.spanner.SpannerOptions.CloseableExecutorProvider;
 import com.google.cloud.spanner.XGoogSpannerRequestId.NoopRequestIdCreator;
 import com.google.cloud.spanner.spi.v1.SpannerRpc;
 import com.google.cloud.spanner.spi.v1.SpannerRpc.Option;
@@ -46,12 +51,15 @@ import com.google.spanner.v1.ExecuteBatchDmlRequest;
 import com.google.spanner.v1.ExecuteSqlRequest;
 import com.google.spanner.v1.ExecuteSqlRequest.QueryMode;
 import com.google.spanner.v1.ExecuteSqlRequest.QueryOptions;
+import com.google.spanner.v1.PartialResultSet;
 import com.google.spanner.v1.ReadRequest;
 import com.google.spanner.v1.ReadRequest.LockHint;
 import com.google.spanner.v1.ReadRequest.OrderBy;
 import com.google.spanner.v1.RequestOptions;
 import com.google.spanner.v1.RequestOptions.Priority;
+import com.google.spanner.v1.ResultSetMetadata;
 import com.google.spanner.v1.SessionName;
+import com.google.spanner.v1.StructType;
 import com.google.spanner.v1.TransactionOptions;
 import com.google.spanner.v1.TransactionSelector;
 import io.opencensus.trace.Tracing;
@@ -62,7 +70,9 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
@@ -72,6 +82,7 @@ import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
 import org.junit.runners.Parameterized.Parameter;
 import org.junit.runners.Parameterized.Parameters;
+import org.mockito.ArgumentCaptor;
 
 @RunWith(Parameterized.class)
 public class AbstractReadContextTest {
@@ -177,10 +188,7 @@ public class AbstractReadContextTest {
     ExecuteSqlRequest request =
         context
             .getExecuteSqlRequestBuilder(
-                Statement.of("SELECT FOO FROM BAR"),
-                QueryMode.NORMAL,
-                Options.fromQueryOptions(),
-                true)
+                Statement.of("SELECT FOO FROM BAR"), QueryMode.NORMAL, Options.fromQueryOptions())
             .build();
     assertThat(request.getSql()).isEqualTo("SELECT FOO FROM BAR");
     assertThat(request.getQueryOptions()).isEqualTo(defaultQueryOptions);
@@ -199,8 +207,7 @@ public class AbstractReadContextTest {
                             .build())
                     .build(),
                 QueryMode.NORMAL,
-                Options.fromQueryOptions(),
-                true)
+                Options.fromQueryOptions())
             .build();
     assertThat(request.getSql()).isEqualTo("SELECT FOO FROM BAR");
     assertThat(request.getQueryOptions().getOptimizerVersion()).isEqualTo("2.0");
@@ -261,8 +268,7 @@ public class AbstractReadContextTest {
         context.getExecuteSqlRequestBuilder(
             Statement.of("SELECT * FROM FOO"),
             QueryMode.NORMAL,
-            Options.fromQueryOptions(Options.priority(RpcPriority.MEDIUM)),
-            false);
+            Options.fromQueryOptions(Options.priority(RpcPriority.MEDIUM)));
     assertEquals(Priority.PRIORITY_MEDIUM, request.getRequestOptions().getPriority());
   }
 
@@ -272,8 +278,7 @@ public class AbstractReadContextTest {
         context.getExecuteSqlRequestBuilder(
             Statement.of("SELECT * FROM FOO"),
             QueryMode.NORMAL,
-            Options.fromQueryOptions(Options.dataBoostEnabled(true)),
-            false);
+            Options.fromQueryOptions(Options.dataBoostEnabled(true)));
     assertTrue(request.getDataBoostEnabled());
   }
 
@@ -323,16 +328,14 @@ public class AbstractReadContextTest {
             .getExecuteSqlRequestBuilder(
                 Statement.of("insert into test (id) values (1)"),
                 QueryMode.NORMAL,
-                Options.fromUpdateOptions(),
-                false)
+                Options.fromUpdateOptions())
             .getLastStatement());
     assertTrue(
         context
             .getExecuteSqlRequestBuilder(
                 Statement.of("insert into test (id) values (1)"),
                 QueryMode.NORMAL,
-                Options.fromUpdateOptions(Options.lastStatement()),
-                false)
+                Options.fromUpdateOptions(Options.lastStatement()))
             .getLastStatement());
   }
 
@@ -358,8 +361,7 @@ public class AbstractReadContextTest {
             .getExecuteSqlRequestBuilder(
                 Statement.newBuilder("SELECT FOO FROM BAR").build(),
                 QueryMode.NORMAL,
-                Options.fromUpdateOptions(Options.tag("app=spanner,env=test,action=query")),
-                false)
+                Options.fromUpdateOptions(Options.tag("app=spanner,env=test,action=query")))
             .build();
     assertThat(request.getSql()).isEqualTo("SELECT FOO FROM BAR");
     assertThat(request.getRequestOptions().getRequestTag())
@@ -389,8 +391,7 @@ public class AbstractReadContextTest {
             .getExecuteSqlRequestBuilder(
                 Statement.newBuilder("SELECT FOO FROM BAR").build(),
                 QueryMode.NORMAL,
-                Options.fromUpdateOptions(Options.tag("app=spanner,env=test,action=query")),
-                false)
+                Options.fromUpdateOptions(Options.tag("app=spanner,env=test,action=query")))
             .build();
     assertThat(request.getSql()).isEqualTo("SELECT FOO FROM BAR");
     assertThat(request.getRequestOptions().getRequestTag())
@@ -411,13 +412,62 @@ public class AbstractReadContextTest {
   }
 
   @Test
+  public void testBuildRequestOptionsPreexistingClientContextPrecedence() {
+    RequestOptions.ClientContext defaultClientContext =
+        RequestOptions.ClientContext.newBuilder()
+            .putSecureContext(
+                "key1", com.google.protobuf.Value.newBuilder().setStringValue("default1").build())
+            .putSecureContext(
+                "key2", com.google.protobuf.Value.newBuilder().setStringValue("default2").build())
+            .build();
+    when(context.session.getSpanner().getOptions().getClientContext())
+        .thenReturn(defaultClientContext);
+
+    RequestOptions.ClientContext preexistingContext =
+        RequestOptions.ClientContext.newBuilder()
+            .putSecureContext(
+                "key2",
+                com.google.protobuf.Value.newBuilder().setStringValue("preexisting2").build())
+            .putSecureContext(
+                "key3",
+                com.google.protobuf.Value.newBuilder().setStringValue("preexisting3").build())
+            .build();
+
+    RequestOptions.ClientContext explicitContext =
+        RequestOptions.ClientContext.newBuilder()
+            .putSecureContext(
+                "key3", com.google.protobuf.Value.newBuilder().setStringValue("explicit3").build())
+            .putSecureContext(
+                "key4", com.google.protobuf.Value.newBuilder().setStringValue("explicit4").build())
+            .build();
+
+    RequestOptions requestOptions =
+        context.buildRequestOptions(
+            Options.fromQueryOptions(Options.clientContext(explicitContext)),
+            false,
+            preexistingContext);
+
+    assertEquals(
+        "default1",
+        requestOptions.getClientContext().getSecureContextOrThrow("key1").getStringValue());
+    assertEquals(
+        "preexisting2",
+        requestOptions.getClientContext().getSecureContextOrThrow("key2").getStringValue());
+    assertEquals(
+        "explicit3",
+        requestOptions.getClientContext().getSecureContextOrThrow("key3").getStringValue());
+    assertEquals(
+        "explicit4",
+        requestOptions.getClientContext().getSecureContextOrThrow("key4").getStringValue());
+  }
+
+  @Test
   public void testGetExecuteSqlRequestBuilderWithDirectedReadOptions() {
     ExecuteSqlRequest.Builder request =
         context.getExecuteSqlRequestBuilder(
             Statement.of("SELECT * FROM FOO"),
             QueryMode.NORMAL,
-            Options.fromQueryOptions(Options.directedRead(DIRECTED_READ_OPTIONS)),
-            false);
+            Options.fromQueryOptions(Options.directedRead(DIRECTED_READ_OPTIONS)));
     assertEquals(DIRECTED_READ_OPTIONS, request.getDirectedReadOptions());
   }
 
@@ -832,5 +882,331 @@ public class AbstractReadContextTest {
     verify(rpc, never()).executeQuery(any(), any(), any(), any(), anyBoolean());
     assertEquals(1, onDoneCalls.get());
     assertEquals(0, onErrorCalls.get());
+  }
+
+  @Test
+  public void testExecuteQueryInternalWithExecuteSqlRequestPrecedence() {
+    DirectedReadOptions defaultDirectedRead =
+        DirectedReadOptions.newBuilder()
+            .setIncludeReplicas(
+                IncludeReplicas.newBuilder()
+                    .addReplicaSelections(
+                        ReplicaSelection.newBuilder().setLocation("us-east1").build()))
+            .build();
+    SessionImpl session = mock(SessionImpl.class);
+    when(session.getName()).thenReturn("session-1");
+    when(session.getRequestIdCreator()).thenReturn(NoopRequestIdCreator.INSTANCE);
+    SpannerImpl spanner = mock(SpannerImpl.class);
+    SpannerOptions spannerOptions = mock(SpannerOptions.class);
+    when(spannerOptions.isAutoTaggingEnabled()).thenReturn(true);
+    when(spannerOptions.getAutoTaggingTracerLimit()).thenReturn(20);
+    when(spannerOptions.getAutoTaggingPackages())
+        .thenReturn(Collections.singletonList(AbstractReadContextTest.class.getName()));
+    when(spanner.getOptions()).thenReturn(spannerOptions);
+    when(session.getSpanner()).thenReturn(spanner);
+
+    SpannerRpc rpc = mock(SpannerRpc.class);
+    when(rpc.getExecuteQueryRetrySettings()).thenReturn(RetrySettings.newBuilder().build());
+    when(rpc.getExecuteQueryRetryableCodes()).thenReturn(Collections.emptySet());
+    ArgumentCaptor<ExecuteSqlRequest> requestCaptor =
+        ArgumentCaptor.forClass(ExecuteSqlRequest.class);
+    when(rpc.executeQuery(requestCaptor.capture(), any(), any(), any(), anyBoolean()))
+        .thenAnswer(
+            invocation -> {
+              SpannerRpc.ResultStreamConsumer consumer = invocation.getArgument(1);
+              consumer.onPartialResultSet(
+                  PartialResultSet.newBuilder()
+                      .setMetadata(
+                          ResultSetMetadata.newBuilder()
+                              .setRowType(StructType.newBuilder().build())
+                              .build())
+                      .build());
+              consumer.onCompleted();
+              return mock(SpannerRpc.StreamingCall.class);
+            });
+
+    TestReadContext testContext =
+        new TestReadContextBuilder()
+            .setSession(session)
+            .setRpc(rpc)
+            .setDefaultQueryOptions(defaultQueryOptions)
+            .setDefaultDirectedReadOptions(defaultDirectedRead)
+            .setExecutorProvider(mock(ExecutorProvider.class, withSettings().withoutAnnotations()))
+            .setTracer(
+                new TraceWrapper(Tracing.getTracer(), OpenTelemetry.noop().getTracer(""), false))
+            .setSpan(createTestSpan())
+            .build();
+
+    ExecuteSqlRequest inputWithPreexistingOptions =
+        ExecuteSqlRequest.newBuilder()
+            .setSql("SELECT 1")
+            .setQueryMode(QueryMode.PLAN)
+            .setQueryOptions(QueryOptions.newBuilder().setOptimizerVersion("2.0").build())
+            .setDirectedReadOptions(DIRECTED_READ_OPTIONS)
+            .setRequestOptions(
+                RequestOptions.newBuilder()
+                    .setPriority(Priority.PRIORITY_LOW)
+                    .setRequestTag("partition-tag")
+                    .build())
+            .build();
+
+    try (ResultSet resultSet =
+        testContext.executeQueryInternalWithOptions(
+            inputWithPreexistingOptions, /* options= */ null, ByteString.copyFromUtf8("token"))) {
+      assertFalse(resultSet.next());
+    }
+
+    ExecuteSqlRequest sentWithPreexisting = requestCaptor.getAllValues().get(0);
+    assertEquals(QueryMode.NORMAL, sentWithPreexisting.getQueryMode());
+    assertEquals("2.0", sentWithPreexisting.getQueryOptions().getOptimizerVersion());
+    assertEquals(
+        defaultQueryOptions.getOptimizerStatisticsPackage(),
+        sentWithPreexisting.getQueryOptions().getOptimizerStatisticsPackage());
+    assertEquals(DIRECTED_READ_OPTIONS, sentWithPreexisting.getDirectedReadOptions());
+    assertEquals("partition-tag", sentWithPreexisting.getRequestOptions().getRequestTag());
+    assertEquals(Priority.PRIORITY_LOW, sentWithPreexisting.getRequestOptions().getPriority());
+    assertEquals(ByteString.copyFromUtf8("token"), sentWithPreexisting.getPartitionToken());
+    verify(spannerOptions, never()).getAutoTaggingTracerLimit();
+
+    // Without a preexisting request tag or directed read options, defaults and auto-tagging apply.
+    ExecuteSqlRequest inputWithoutTagsOrDirectedRead =
+        ExecuteSqlRequest.newBuilder().setSql("SELECT 1").build();
+    try (ResultSet resultSet =
+        testContext.executeQueryInternalWithOptions(
+            inputWithoutTagsOrDirectedRead,
+            /* options= */ null,
+            ByteString.copyFromUtf8("token-2"))) {
+      assertFalse(resultSet.next());
+    }
+
+    ExecuteSqlRequest sentWithDefaults = requestCaptor.getAllValues().get(1);
+    assertEquals(defaultDirectedRead, sentWithDefaults.getDirectedReadOptions());
+    assertEquals(
+        "xecuteQueryInternalWithExecuteSqlRequestPrecedence",
+        sentWithDefaults.getRequestOptions().getRequestTag());
+    assertEquals(ByteString.copyFromUtf8("token-2"), sentWithDefaults.getPartitionToken());
+
+    // Explicit query options override preexisting ExecuteSqlRequest options.
+    try (ResultSet resultSet =
+        testContext.executeQueryInternalWithOptions(
+            inputWithPreexistingOptions,
+            Options.fromQueryOptions(
+                Options.tag("override-tag"), Options.directedRead(defaultDirectedRead)),
+            ByteString.copyFromUtf8("token-3"))) {
+      assertFalse(resultSet.next());
+    }
+
+    ExecuteSqlRequest sentWithOverride = requestCaptor.getAllValues().get(2);
+    assertEquals(defaultDirectedRead, sentWithOverride.getDirectedReadOptions());
+    assertEquals("override-tag", sentWithOverride.getRequestOptions().getRequestTag());
+    assertEquals(Priority.PRIORITY_LOW, sentWithOverride.getRequestOptions().getPriority());
+    assertEquals(ByteString.copyFromUtf8("token-3"), sentWithOverride.getPartitionToken());
+  }
+
+  @Test
+  public void testAwaitTransactionIdAsyncCompletedFutureSucceedsOnPreInterruptedThread()
+      throws Exception {
+    ByteString expectedTransactionId = ByteString.copyFromUtf8("tx-pre-interrupted");
+    SettableApiFuture<ByteString> completedTransactionIdFuture = SettableApiFuture.create();
+    completedTransactionIdFuture.set(expectedTransactionId);
+    try (CloseableExecutorProvider executorProvider =
+        SpannerOptions.createAsyncExecutorProvider(1, 60L, TimeUnit.SECONDS)) {
+      ScheduledThreadPoolExecutor scheduler =
+          (ScheduledThreadPoolExecutor) executorProvider.getExecutor();
+      Thread.currentThread().interrupt();
+      try {
+        ApiFuture<ByteString> resultFuture =
+            AbstractReadContext.awaitTransactionIdAsync(
+                completedTransactionIdFuture,
+                60_000L,
+                scheduler,
+                SpannerExceptionFactory::asSpannerException,
+                SpannerExceptionFactory::propagateTimeout);
+        assertTrue(Thread.currentThread().isInterrupted());
+        assertTrue(resultFuture.isDone());
+        Thread.interrupted();
+        assertEquals(expectedTransactionId, resultFuture.get(1, TimeUnit.SECONDS));
+        assertTrue(scheduler.getQueue().isEmpty());
+      } finally {
+        Thread.interrupted();
+      }
+    }
+  }
+
+  @Test
+  public void testAwaitTransactionIdAsyncShutdownSchedulerReturnsFailedFuture() {
+    ScheduledThreadPoolExecutor shutdownScheduler = new ScheduledThreadPoolExecutor(1);
+    shutdownScheduler.shutdownNow();
+    SettableApiFuture<ByteString> pendingTransactionIdFuture = SettableApiFuture.create();
+
+    ApiFuture<ByteString> rejectedFuture =
+        AbstractReadContext.awaitTransactionIdAsync(
+            pendingTransactionIdFuture,
+            60_000L,
+            shutdownScheduler,
+            SpannerExceptionFactory::asSpannerException,
+            SpannerExceptionFactory::propagateTimeout);
+    assertTrue(rejectedFuture.isDone());
+    ExecutionException executionException =
+        assertThrows(ExecutionException.class, () -> rejectedFuture.get(1, TimeUnit.SECONDS));
+    assertTrue(executionException.getCause() instanceof SpannerException);
+  }
+
+  @Test
+  public void testAwaitTransactionIdAsyncCancelledSourceTranslatesToCancelled() {
+    try (CloseableExecutorProvider executorProvider =
+        SpannerOptions.createAsyncExecutorProvider(1, 60L, TimeUnit.SECONDS)) {
+      ScheduledThreadPoolExecutor scheduler =
+          (ScheduledThreadPoolExecutor) executorProvider.getExecutor();
+      SettableApiFuture<ByteString> sourceFuture = SettableApiFuture.create();
+      ApiFuture<ByteString> pendingFuture =
+          AbstractReadContext.awaitTransactionIdAsync(
+              sourceFuture,
+              60_000L,
+              scheduler,
+              SpannerExceptionFactory::asSpannerException,
+              SpannerExceptionFactory::propagateTimeout);
+      sourceFuture.cancel(false);
+
+      ExecutionException executionException =
+          assertThrows(ExecutionException.class, () -> pendingFuture.get(1, TimeUnit.SECONDS));
+      assertTrue(executionException.getCause() instanceof SpannerException);
+      assertEquals(
+          ErrorCode.CANCELLED, ((SpannerException) executionException.getCause()).getErrorCode());
+      assertTrue(scheduler.getQueue().isEmpty());
+    }
+  }
+
+  @Test
+  public void testAwaitTransactionSelectorReturnsSelectorForResolvedFuture() {
+    ByteString expectedTransactionId = ByteString.copyFromUtf8("tx-sync-resolved");
+    SettableApiFuture<ByteString> pendingFuture = SettableApiFuture.create();
+    AtomicBoolean timedGetInvoked = new AtomicBoolean(false);
+    ApiFuture<ByteString> interceptingFuture =
+        new ForwardingApiFuture<ByteString>(pendingFuture) {
+          @Override
+          public ByteString get(long timeout, TimeUnit unit)
+              throws InterruptedException, ExecutionException, TimeoutException {
+            timedGetInvoked.set(true);
+            assertEquals(1234L, timeout);
+            assertEquals(TimeUnit.MILLISECONDS, unit);
+            pendingFuture.set(expectedTransactionId);
+            return super.get(timeout, unit);
+          }
+        };
+
+    TransactionSelector selector =
+        AbstractReadContext.awaitTransactionSelector(
+            interceptingFuture,
+            1234L,
+            SpannerExceptionFactory::asSpannerException,
+            SpannerExceptionFactory::propagateTimeout);
+
+    assertTrue(timedGetInvoked.get());
+    assertEquals(expectedTransactionId, selector.getId());
+    assertFalse(selector.hasBegin());
+  }
+
+  @Test
+  public void testAwaitTransactionSelectorSyncCancellationTranslatesToCancelled() {
+    SettableApiFuture<ByteString> cancelledFuture = SettableApiFuture.create();
+    cancelledFuture.cancel(false);
+    SpannerException cancelledException =
+        assertThrows(
+            SpannerException.class,
+            () ->
+                AbstractReadContext.awaitTransactionSelector(
+                    cancelledFuture,
+                    60_000L,
+                    SpannerExceptionFactory::asSpannerException,
+                    SpannerExceptionFactory::propagateTimeout));
+    assertEquals(ErrorCode.CANCELLED, cancelledException.getErrorCode());
+  }
+
+  @Test
+  public void testAwaitTransactionSelectorSyncInterruptRestoresInterruptFlag() {
+    SettableApiFuture<ByteString> pendingFuture = SettableApiFuture.create();
+    Thread.currentThread().interrupt();
+    try {
+      SpannerException interruptedException =
+          assertThrows(
+              SpannerException.class,
+              () ->
+                  AbstractReadContext.awaitTransactionSelector(
+                      pendingFuture,
+                      60_000L,
+                      SpannerExceptionFactory::asSpannerException,
+                      SpannerExceptionFactory::propagateTimeout));
+      assertEquals(ErrorCode.CANCELLED, interruptedException.getErrorCode());
+      assertTrue(Thread.currentThread().isInterrupted());
+    } finally {
+      Thread.interrupted();
+    }
+  }
+
+  @Test
+  public void testBaseGetTransactionSelectorAsyncNullSchedulerThrowsNullPointerException() {
+    assertThrows(NullPointerException.class, () -> context.getTransactionSelectorAsync(null));
+  }
+
+  @Test
+  public void testBaseGetTransactionSelectorAsyncReturnsImmediateSelector() throws Exception {
+    try (CloseableExecutorProvider executorProvider =
+        SpannerOptions.createAsyncExecutorProvider(1, 60L, TimeUnit.SECONDS)) {
+      ScheduledThreadPoolExecutor scheduler =
+          (ScheduledThreadPoolExecutor) executorProvider.getExecutor();
+      ApiFuture<TransactionSelector> selectorFuture =
+          context.getTransactionSelectorAsync(scheduler);
+      assertTrue(selectorFuture.isDone());
+      assertEquals(
+          TransactionSelector.getDefaultInstance(), selectorFuture.get(1, TimeUnit.SECONDS));
+      assertTrue(scheduler.getQueue().isEmpty());
+    }
+  }
+
+  @Test
+  public void testSingleReadContextStrongReturnsNullSelectorAsync() throws Exception {
+    try (CloseableExecutorProvider executorProvider =
+            SpannerOptions.createAsyncExecutorProvider(1, 60L, TimeUnit.SECONDS);
+        SingleReadContext strongReadContext =
+            SingleReadContext.newBuilder()
+                .setSession(context.session)
+                .setRpc(context.rpc)
+                .setSpan(mock(ISpan.class))
+                .setTracer(mock(TraceWrapper.class))
+                .setTimestampBound(TimestampBound.strong())
+                .build()) {
+      ScheduledThreadPoolExecutor scheduler =
+          (ScheduledThreadPoolExecutor) executorProvider.getExecutor();
+      ApiFuture<TransactionSelector> selectorFuture =
+          strongReadContext.getTransactionSelectorAsync(scheduler);
+      assertTrue(selectorFuture.isDone());
+      assertNull(selectorFuture.get(1, TimeUnit.SECONDS));
+      assertTrue(scheduler.getQueue().isEmpty());
+    }
+  }
+
+  @Test
+  public void testSingleReadContextStaleReturnsSingleUseSelectorAsync() throws Exception {
+    try (CloseableExecutorProvider executorProvider =
+            SpannerOptions.createAsyncExecutorProvider(1, 60L, TimeUnit.SECONDS);
+        SingleReadContext staleReadContext =
+            SingleReadContext.newBuilder()
+                .setSession(context.session)
+                .setRpc(context.rpc)
+                .setSpan(mock(ISpan.class))
+                .setTracer(mock(TraceWrapper.class))
+                .setTimestampBound(TimestampBound.ofMaxStaleness(10L, TimeUnit.SECONDS))
+                .build()) {
+      ScheduledThreadPoolExecutor scheduler =
+          (ScheduledThreadPoolExecutor) executorProvider.getExecutor();
+      ApiFuture<TransactionSelector> selectorFuture =
+          staleReadContext.getTransactionSelectorAsync(scheduler);
+      assertTrue(selectorFuture.isDone());
+      TransactionSelector selector = selectorFuture.get(1, TimeUnit.SECONDS);
+      assertNotNull(selector);
+      assertTrue(selector.hasSingleUse());
+      assertTrue(scheduler.getQueue().isEmpty());
+    }
   }
 }

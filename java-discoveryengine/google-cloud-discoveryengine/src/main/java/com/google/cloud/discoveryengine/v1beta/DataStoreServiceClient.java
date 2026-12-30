@@ -54,7 +54,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DataStoreServiceClient dataStoreServiceClient = DataStoreServiceClient.create()) {
  *   DataStoreName name =
  *       DataStoreName.ofProjectLocationDataStoreName("[PROJECT]", "[LOCATION]", "[DATA_STORE]");
@@ -82,7 +82,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createDataStoreAsync(CreateDataStoreRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createDataStoreAsync(CollectionName parent, DataStore dataStore, String dataStoreId)
  *           <li><p> createDataStoreAsync(String parent, DataStore dataStore, String dataStoreId)
@@ -141,7 +141,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteDataStoreAsync(DeleteDataStoreRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteDataStoreAsync(DataStoreName name)
  *           <li><p> deleteDataStoreAsync(String name)
@@ -176,8 +176,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of DataStoreServiceSettings to
  * create(). For example:
@@ -189,13 +190,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DataStoreServiceSettings dataStoreServiceSettings =
  *     DataStoreServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DataStoreServiceClient dataStoreServiceClient =
  *     DataStoreServiceClient.create(dataStoreServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataStoreServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -205,11 +209,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DataStoreServiceSettings dataStoreServiceSettings =
  *     DataStoreServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DataStoreServiceClient dataStoreServiceClient =
  *     DataStoreServiceClient.create(dataStoreServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataStoreServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -220,11 +227,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DataStoreServiceSettings dataStoreServiceSettings =
  *     DataStoreServiceSettings.newHttpJsonBuilder().build();
  * DataStoreServiceClient dataStoreServiceClient =
  *     DataStoreServiceClient.create(dataStoreServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataStoreServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -314,6 +323,16 @@ public class DataStoreServiceClient implements BackgroundResource {
    * these documents for Search, or Recommendation use case, an
    * [Engine][google.cloud.discoveryengine.v1beta.Engine] needs to be created separately.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -321,7 +340,7 @@ public class DataStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataStoreServiceClient dataStoreServiceClient = DataStoreServiceClient.create()) {
    *   CollectionName parent = CollectionName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]");
    *   DataStore dataStore = DataStore.newBuilder().build();
@@ -341,7 +360,6 @@ public class DataStoreServiceClient implements BackgroundResource {
    *     name.
    *     <p>This field must conform to [RFC-1034](https://tools.ietf.org/html/rfc1034) standard with
    *     a length limit of 63 characters. Otherwise, an INVALID_ARGUMENT error is returned.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DataStore, CreateDataStoreMetadata> createDataStoreAsync(
       @Nullable CollectionName parent, DataStore dataStore, String dataStoreId) {
@@ -362,6 +380,16 @@ public class DataStoreServiceClient implements BackgroundResource {
    * these documents for Search, or Recommendation use case, an
    * [Engine][google.cloud.discoveryengine.v1beta.Engine] needs to be created separately.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -369,7 +397,7 @@ public class DataStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataStoreServiceClient dataStoreServiceClient = DataStoreServiceClient.create()) {
    *   String parent = CollectionName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]").toString();
    *   DataStore dataStore = DataStore.newBuilder().build();
@@ -389,7 +417,6 @@ public class DataStoreServiceClient implements BackgroundResource {
    *     name.
    *     <p>This field must conform to [RFC-1034](https://tools.ietf.org/html/rfc1034) standard with
    *     a length limit of 63 characters. Otherwise, an INVALID_ARGUMENT error is returned.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DataStore, CreateDataStoreMetadata> createDataStoreAsync(
       String parent, DataStore dataStore, String dataStoreId) {
@@ -410,6 +437,16 @@ public class DataStoreServiceClient implements BackgroundResource {
    * these documents for Search, or Recommendation use case, an
    * [Engine][google.cloud.discoveryengine.v1beta.Engine] needs to be created separately.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -417,7 +454,7 @@ public class DataStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataStoreServiceClient dataStoreServiceClient = DataStoreServiceClient.create()) {
    *   CreateDataStoreRequest request =
    *       CreateDataStoreRequest.newBuilder()
@@ -432,7 +469,6 @@ public class DataStoreServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DataStore, CreateDataStoreMetadata> createDataStoreAsync(
       CreateDataStoreRequest request) {
@@ -441,7 +477,16 @@ public class DataStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [DataStore][google.cloud.discoveryengine.v1beta.DataStore].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createDataStoreAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataStoreServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a [DataStore][google.cloud.discoveryengine.v1beta.DataStore].
    *
    * <p>DataStore is for storing [Documents][google.cloud.discoveryengine.v1beta.Document]. To serve
    * these documents for Search, or Recommendation use case, an
@@ -454,7 +499,7 @@ public class DataStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataStoreServiceClient dataStoreServiceClient = DataStoreServiceClient.create()) {
    *   CreateDataStoreRequest request =
    *       CreateDataStoreRequest.newBuilder()
@@ -478,7 +523,15 @@ public class DataStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [DataStore][google.cloud.discoveryengine.v1beta.DataStore].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createDataStoreAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataStoreServiceSettings}.
+   *
+   * <p>Creates a [DataStore][google.cloud.discoveryengine.v1beta.DataStore].
    *
    * <p>DataStore is for storing [Documents][google.cloud.discoveryengine.v1beta.Document]. To serve
    * these documents for Search, or Recommendation use case, an
@@ -491,7 +544,7 @@ public class DataStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataStoreServiceClient dataStoreServiceClient = DataStoreServiceClient.create()) {
    *   CreateDataStoreRequest request =
    *       CreateDataStoreRequest.newBuilder()
@@ -523,7 +576,7 @@ public class DataStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataStoreServiceClient dataStoreServiceClient = DataStoreServiceClient.create()) {
    *   DataStoreName name =
    *       DataStoreName.ofProjectLocationDataStoreName("[PROJECT]", "[LOCATION]", "[DATA_STORE]");
@@ -558,7 +611,7 @@ public class DataStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataStoreServiceClient dataStoreServiceClient = DataStoreServiceClient.create()) {
    *   String name =
    *       DataStoreName.ofProjectLocationDataStoreName("[PROJECT]", "[LOCATION]", "[DATA_STORE]")
@@ -593,7 +646,7 @@ public class DataStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataStoreServiceClient dataStoreServiceClient = DataStoreServiceClient.create()) {
    *   GetDataStoreRequest request =
    *       GetDataStoreRequest.newBuilder()
@@ -615,7 +668,13 @@ public class DataStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a [DataStore][google.cloud.discoveryengine.v1beta.DataStore].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDataStore(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataStoreServiceSettings}.
+   *
+   * <p>Gets a [DataStore][google.cloud.discoveryengine.v1beta.DataStore].
    *
    * <p>Sample code:
    *
@@ -624,7 +683,7 @@ public class DataStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataStoreServiceClient dataStoreServiceClient = DataStoreServiceClient.create()) {
    *   GetDataStoreRequest request =
    *       GetDataStoreRequest.newBuilder()
@@ -656,7 +715,7 @@ public class DataStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataStoreServiceClient dataStoreServiceClient = DataStoreServiceClient.create()) {
    *   CollectionName parent = CollectionName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]");
    *   for (DataStore element : dataStoreServiceClient.listDataStores(parent).iterateAll()) {
@@ -692,7 +751,7 @@ public class DataStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataStoreServiceClient dataStoreServiceClient = DataStoreServiceClient.create()) {
    *   String parent = CollectionName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]").toString();
    *   for (DataStore element : dataStoreServiceClient.listDataStores(parent).iterateAll()) {
@@ -725,7 +784,7 @@ public class DataStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataStoreServiceClient dataStoreServiceClient = DataStoreServiceClient.create()) {
    *   ListDataStoresRequest request =
    *       ListDataStoresRequest.newBuilder()
@@ -759,7 +818,7 @@ public class DataStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataStoreServiceClient dataStoreServiceClient = DataStoreServiceClient.create()) {
    *   ListDataStoresRequest request =
    *       ListDataStoresRequest.newBuilder()
@@ -784,8 +843,15 @@ public class DataStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the [DataStore][google.cloud.discoveryengine.v1beta.DataStore]s associated with the
-   * project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDataStores(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataStoreServiceSettings}.
+   *
+   * <p>Lists all the [DataStore][google.cloud.discoveryengine.v1beta.DataStore]s associated with
+   * the project.
    *
    * <p>Sample code:
    *
@@ -794,7 +860,7 @@ public class DataStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataStoreServiceClient dataStoreServiceClient = DataStoreServiceClient.create()) {
    *   ListDataStoresRequest request =
    *       ListDataStoresRequest.newBuilder()
@@ -828,6 +894,16 @@ public class DataStoreServiceClient implements BackgroundResource {
   /**
    * Deletes a [DataStore][google.cloud.discoveryengine.v1beta.DataStore].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -835,7 +911,7 @@ public class DataStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataStoreServiceClient dataStoreServiceClient = DataStoreServiceClient.create()) {
    *   DataStoreName name =
    *       DataStoreName.ofProjectLocationDataStoreName("[PROJECT]", "[LOCATION]", "[DATA_STORE]");
@@ -851,7 +927,6 @@ public class DataStoreServiceClient implements BackgroundResource {
    *     exists, a PERMISSION_DENIED error is returned.
    *     <p>If the [DataStore][google.cloud.discoveryengine.v1beta.DataStore] to delete does not
    *     exist, a NOT_FOUND error is returned.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteDataStoreMetadata> deleteDataStoreAsync(
       @Nullable DataStoreName name) {
@@ -864,6 +939,16 @@ public class DataStoreServiceClient implements BackgroundResource {
   /**
    * Deletes a [DataStore][google.cloud.discoveryengine.v1beta.DataStore].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -871,7 +956,7 @@ public class DataStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataStoreServiceClient dataStoreServiceClient = DataStoreServiceClient.create()) {
    *   String name =
    *       DataStoreName.ofProjectLocationDataStoreName("[PROJECT]", "[LOCATION]", "[DATA_STORE]")
@@ -888,7 +973,6 @@ public class DataStoreServiceClient implements BackgroundResource {
    *     exists, a PERMISSION_DENIED error is returned.
    *     <p>If the [DataStore][google.cloud.discoveryengine.v1beta.DataStore] to delete does not
    *     exist, a NOT_FOUND error is returned.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteDataStoreMetadata> deleteDataStoreAsync(String name) {
     DeleteDataStoreRequest request = DeleteDataStoreRequest.newBuilder().setName(name).build();
@@ -899,6 +983,16 @@ public class DataStoreServiceClient implements BackgroundResource {
   /**
    * Deletes a [DataStore][google.cloud.discoveryengine.v1beta.DataStore].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -906,7 +1000,7 @@ public class DataStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataStoreServiceClient dataStoreServiceClient = DataStoreServiceClient.create()) {
    *   DeleteDataStoreRequest request =
    *       DeleteDataStoreRequest.newBuilder()
@@ -920,7 +1014,6 @@ public class DataStoreServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteDataStoreMetadata> deleteDataStoreAsync(
       DeleteDataStoreRequest request) {
@@ -929,7 +1022,16 @@ public class DataStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a [DataStore][google.cloud.discoveryengine.v1beta.DataStore].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteDataStoreAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataStoreServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a [DataStore][google.cloud.discoveryengine.v1beta.DataStore].
    *
    * <p>Sample code:
    *
@@ -938,7 +1040,7 @@ public class DataStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataStoreServiceClient dataStoreServiceClient = DataStoreServiceClient.create()) {
    *   DeleteDataStoreRequest request =
    *       DeleteDataStoreRequest.newBuilder()
@@ -961,7 +1063,15 @@ public class DataStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a [DataStore][google.cloud.discoveryengine.v1beta.DataStore].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteDataStoreAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataStoreServiceSettings}.
+   *
+   * <p>Deletes a [DataStore][google.cloud.discoveryengine.v1beta.DataStore].
    *
    * <p>Sample code:
    *
@@ -970,7 +1080,7 @@ public class DataStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataStoreServiceClient dataStoreServiceClient = DataStoreServiceClient.create()) {
    *   DeleteDataStoreRequest request =
    *       DeleteDataStoreRequest.newBuilder()
@@ -1001,7 +1111,7 @@ public class DataStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataStoreServiceClient dataStoreServiceClient = DataStoreServiceClient.create()) {
    *   DataStore dataStore = DataStore.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1041,7 +1151,7 @@ public class DataStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataStoreServiceClient dataStoreServiceClient = DataStoreServiceClient.create()) {
    *   UpdateDataStoreRequest request =
    *       UpdateDataStoreRequest.newBuilder()
@@ -1061,7 +1171,13 @@ public class DataStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a [DataStore][google.cloud.discoveryengine.v1beta.DataStore]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateDataStore(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataStoreServiceSettings}.
+   *
+   * <p>Updates a [DataStore][google.cloud.discoveryengine.v1beta.DataStore]
    *
    * <p>Sample code:
    *
@@ -1070,7 +1186,7 @@ public class DataStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataStoreServiceClient dataStoreServiceClient = DataStoreServiceClient.create()) {
    *   UpdateDataStoreRequest request =
    *       UpdateDataStoreRequest.newBuilder()

@@ -32,12 +32,19 @@ package com.google.api.gax.tracing;
 import static com.google.common.truth.Truth.assertThat;
 
 import com.google.api.gax.rpc.ApiException;
+import com.google.api.gax.rpc.DeadlineExceededException;
+import com.google.api.gax.rpc.InternalException;
 import com.google.api.gax.rpc.StatusCode;
+import com.google.api.gax.rpc.UnavailableException;
+import com.google.api.gax.rpc.UnknownException;
 import com.google.api.gax.rpc.testing.FakeStatusCode;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.truth.Truth;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
+import java.io.IOException;
+import java.net.UnknownHostException;
+import java.security.GeneralSecurityException;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 
@@ -212,6 +219,150 @@ class ObservabilityUtilsTest {
         .containsEntry(
             ObservabilityAttributes.HTTP_RESPONSE_STATUS_ATTRIBUTE,
             (long) StatusCode.Code.CANCELLED.getHttpStatusCode());
+  }
+
+  /**
+   * Verifies that HTTP client timeouts omit {@code http.response.status_code} and classify {@code
+   * error.type} as {@code CLIENT_TIMEOUT}.
+   */
+  @Test
+  void testGetResponseAttributes_http_clientTimeout_omitsHttpStatusCode() {
+    Throwable error =
+        new DeadlineExceededException(
+            "Deadline exceeded",
+            null,
+            new FakeStatusCode(StatusCode.Code.DEADLINE_EXCEEDED),
+            false);
+    Map<String, Object> attributes =
+        ObservabilityUtils.getResponseAttributes(error, ApiTracerContext.Transport.HTTP);
+    assertThat(attributes)
+        .containsEntry(ObservabilityAttributes.RPC_RESPONSE_STATUS_ATTRIBUTE, "DEADLINE_EXCEEDED");
+    assertThat(attributes)
+        .containsEntry(ObservabilityAttributes.ERROR_TYPE_ATTRIBUTE, "CLIENT_TIMEOUT");
+    assertThat(attributes)
+        .doesNotContainKey(ObservabilityAttributes.HTTP_RESPONSE_STATUS_ATTRIBUTE);
+  }
+
+  /**
+   * Verifies that gRPC client timeouts report {@code rpc.response.status_code} as {@code
+   * DEADLINE_EXCEEDED} and {@code error.type} as {@code CLIENT_TIMEOUT}.
+   */
+  @Test
+  void testGetResponseAttributes_grpc_clientTimeout_reportsClientTimeout() {
+    Throwable error =
+        new DeadlineExceededException(
+            "Deadline exceeded",
+            null,
+            new FakeStatusCode(StatusCode.Code.DEADLINE_EXCEEDED),
+            false);
+    Map<String, Object> attributes =
+        ObservabilityUtils.getResponseAttributes(error, ApiTracerContext.Transport.GRPC);
+    assertThat(attributes)
+        .containsEntry(ObservabilityAttributes.RPC_RESPONSE_STATUS_ATTRIBUTE, "DEADLINE_EXCEEDED");
+    assertThat(attributes)
+        .containsEntry(ObservabilityAttributes.ERROR_TYPE_ATTRIBUTE, "CLIENT_TIMEOUT");
+    assertThat(attributes)
+        .doesNotContainKey(ObservabilityAttributes.HTTP_RESPONSE_STATUS_ATTRIBUTE);
+  }
+
+  /**
+   * Verifies that an HTTP/JSON {@link UnknownException} wrapping {@link UnknownHostException} omits
+   * synthetic {@code http.response.status_code} and classifies {@code error.type} as {@code
+   * CLIENT_CONNECTION_ERROR}.
+   */
+  @Test
+  void testGetResponseAttributes_http_unknownHost_omitsHttpStatusCode() {
+    Throwable error =
+        new UnknownException(
+            new UnknownHostException("non-existent"),
+            httpStatusCode(StatusCode.Code.UNKNOWN, 500),
+            false);
+    Map<String, Object> attributes =
+        ObservabilityUtils.getResponseAttributes(error, ApiTracerContext.Transport.HTTP);
+    assertThat(attributes)
+        .containsEntry(ObservabilityAttributes.RPC_RESPONSE_STATUS_ATTRIBUTE, "UNKNOWN");
+    assertThat(attributes)
+        .containsEntry(ObservabilityAttributes.ERROR_TYPE_ATTRIBUTE, "CLIENT_CONNECTION_ERROR");
+    assertThat(attributes)
+        .doesNotContainKey(ObservabilityAttributes.HTTP_RESPONSE_STATUS_ATTRIBUTE);
+  }
+
+  /**
+   * Verifies that an HTTP/JSON {@link UnknownException} wrapping {@link GeneralSecurityException}
+   * omits synthetic {@code http.response.status_code} and classifies {@code error.type} as {@code
+   * CLIENT_AUTHENTICATION_ERROR}.
+   */
+  @Test
+  void testGetResponseAttributes_http_clientAuthError_omitsHttpStatusCode() {
+    Throwable error =
+        new UnknownException(
+            new GeneralSecurityException("tls failure"),
+            httpStatusCode(StatusCode.Code.UNKNOWN, 500),
+            false);
+    Map<String, Object> attributes =
+        ObservabilityUtils.getResponseAttributes(error, ApiTracerContext.Transport.HTTP);
+    assertThat(attributes)
+        .containsEntry(ObservabilityAttributes.RPC_RESPONSE_STATUS_ATTRIBUTE, "UNKNOWN");
+    assertThat(attributes)
+        .containsEntry(ObservabilityAttributes.ERROR_TYPE_ATTRIBUTE, "CLIENT_AUTHENTICATION_ERROR");
+    assertThat(attributes)
+        .doesNotContainKey(ObservabilityAttributes.HTTP_RESPONSE_STATUS_ATTRIBUTE);
+  }
+
+  /**
+   * Verifies that a real HTTP/JSON server 500 error retains {@code http.response.status_code = 500}
+   * and {@code error.type = "500"}.
+   */
+  @Test
+  void testGetResponseAttributes_http_server500_retainsHttpStatusCode() {
+    Throwable error =
+        new InternalException(
+            new IOException("HTTP 500 Internal Server Error"),
+            httpStatusCode(StatusCode.Code.INTERNAL, 500),
+            false);
+    Map<String, Object> attributes =
+        ObservabilityUtils.getResponseAttributes(error, ApiTracerContext.Transport.HTTP);
+    assertThat(attributes)
+        .containsEntry(ObservabilityAttributes.RPC_RESPONSE_STATUS_ATTRIBUTE, "INTERNAL");
+    assertThat(attributes)
+        .containsEntry(ObservabilityAttributes.HTTP_RESPONSE_STATUS_ATTRIBUTE, 500L);
+    assertThat(attributes).containsEntry(ObservabilityAttributes.ERROR_TYPE_ATTRIBUTE, "500");
+  }
+
+  /**
+   * Verifies that a gRPC {@link UnavailableException} wrapping a nested {@link
+   * UnknownHostException} reports {@code CLIENT_CONNECTION_ERROR}.
+   */
+  @Test
+  void testGetResponseAttributes_grpc_unknownHost_reportsClientConnectionError() {
+    Throwable error =
+        new UnavailableException(
+            new RuntimeException("dns failure", new UnknownHostException("non-existent")),
+            new FakeStatusCode(StatusCode.Code.UNAVAILABLE),
+            true);
+    Map<String, Object> attributes =
+        ObservabilityUtils.getResponseAttributes(error, ApiTracerContext.Transport.GRPC);
+    assertThat(attributes)
+        .containsEntry(ObservabilityAttributes.RPC_RESPONSE_STATUS_ATTRIBUTE, "UNAVAILABLE");
+    assertThat(attributes)
+        .containsEntry(ObservabilityAttributes.ERROR_TYPE_ATTRIBUTE, "CLIENT_CONNECTION_ERROR");
+    assertThat(attributes)
+        .doesNotContainKey(ObservabilityAttributes.HTTP_RESPONSE_STATUS_ATTRIBUTE);
+  }
+
+  /** Creates a {@link StatusCode} backed by an integer HTTP transport code. */
+  private static StatusCode httpStatusCode(StatusCode.Code code, int httpStatus) {
+    return new StatusCode() {
+      @Override
+      public Code getCode() {
+        return code;
+      }
+
+      @Override
+      public Object getTransportCode() {
+        return httpStatus;
+      }
+    };
   }
 
   @Test

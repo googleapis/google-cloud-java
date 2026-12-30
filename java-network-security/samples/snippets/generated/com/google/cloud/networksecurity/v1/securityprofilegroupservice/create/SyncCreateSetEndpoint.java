@@ -19,7 +19,6 @@ package com.google.cloud.networksecurity.v1.samples;
 // [START networksecurity_v1_generated_SecurityProfileGroupService_Create_SetEndpoint_sync]
 import com.google.cloud.networksecurity.v1.SecurityProfileGroupServiceClient;
 import com.google.cloud.networksecurity.v1.SecurityProfileGroupServiceSettings;
-import com.google.cloud.networksecurity.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     SecurityProfileGroupServiceSettings securityProfileGroupServiceSettings =
         SecurityProfileGroupServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     SecurityProfileGroupServiceClient securityProfileGroupServiceClient =
         SecurityProfileGroupServiceClient.create(securityProfileGroupServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    securityProfileGroupServiceClient.close();
   }
 }
 // [END networksecurity_v1_generated_SecurityProfileGroupService_Create_SetEndpoint_sync]

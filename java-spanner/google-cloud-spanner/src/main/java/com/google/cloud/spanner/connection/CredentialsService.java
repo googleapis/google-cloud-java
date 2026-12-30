@@ -28,6 +28,7 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Arrays;
 
 /** Service class for getting credentials from key files. */
 class CredentialsService {
@@ -51,48 +52,43 @@ class CredentialsService {
    *     cannot be accessed.
    */
   GoogleCredentials createCredentials(String credentialsUrl) {
-    try {
-      if (credentialsUrl == null) {
+    if (credentialsUrl == null) {
+      try {
         return internalGetApplicationDefault();
-      } else {
-        return getCredentialsFromUrl(credentialsUrl);
-      }
-    } catch (IOException e) {
-      String msg = "Invalid credentials path specified: ";
-      if (credentialsUrl == null) {
-        msg =
-            msg
+      } catch (IOException exception) {
+        String message =
+            "Invalid credentials path specified: "
                 + "There are no credentials set in the connection string, and the default"
                 + " application credentials are not set or are pointing to an invalid or"
                 + " non-existing file.\n"
                 + "Please check the GOOGLE_APPLICATION_CREDENTIALS environment variable and/or the"
                 + " credentials that have been set using the Google Cloud SDK gcloud auth"
                 + " application-default login command";
-      } else {
-        msg = msg + credentialsUrl;
+        throw SpannerExceptionFactory.newSpannerException(
+            ErrorCode.INVALID_ARGUMENT, message, exception);
       }
-      throw SpannerExceptionFactory.newSpannerException(ErrorCode.INVALID_ARGUMENT, msg, e);
     }
+    return getCredentialsFromUrl(credentialsUrl);
   }
 
   GoogleCredentials decodeCredentials(String encodedCredentials) {
     byte[] decodedBytes;
     try {
       decodedBytes = BaseEncoding.base64Url().decode(encodedCredentials);
-    } catch (IllegalArgumentException e) {
+    } catch (IllegalArgumentException exception) {
       throw SpannerExceptionFactory.newSpannerException(
           ErrorCode.INVALID_ARGUMENT,
           "The encoded credentials could not be decoded as a base64 string. "
-              + "Please ensure that the provided string is a valid base64 string.",
-          e);
+              + "Please ensure that the provided string is a valid base64 string.");
     }
     try {
       return GoogleCredentials.fromStream(new ByteArrayInputStream(decodedBytes));
-    } catch (IllegalArgumentException | IOException e) {
+    } catch (IllegalArgumentException | IOException exception) {
       throw SpannerExceptionFactory.newSpannerException(
           ErrorCode.INVALID_ARGUMENT,
-          "The encoded credentials do not contain a valid Google Cloud credentials JSON string.",
-          e);
+          "The encoded credentials do not contain a valid Google Cloud credentials JSON string.");
+    } finally {
+      Arrays.fill(decodedBytes, (byte) 0);
     }
   }
 
@@ -101,25 +97,54 @@ class CredentialsService {
     return GoogleCredentials.getApplicationDefault();
   }
 
-  private GoogleCredentials getCredentialsFromUrl(String credentialsUrl) throws IOException {
-    Preconditions.checkNotNull(credentialsUrl);
+  private GoogleCredentials getCredentialsFromUrl(String credentialsUrl) {
     Preconditions.checkArgument(
-        credentialsUrl.length() > 0, "credentialsUrl may not be an empty string");
+        !credentialsUrl.isEmpty(), "credentialsUrl may not be an empty string");
     if (credentialsUrl.startsWith("gs://")) {
-      throw new IOException(GCS_NOT_SUPPORTED_MSG);
-    } else {
-      return getCredentialsFromLocalFile(credentialsUrl);
+      String message =
+          ConnectionProperty.containsPotentialQueryDelimiter(credentialsUrl)
+              ? "Invalid credentials path specified: " + GCS_NOT_SUPPORTED_MSG
+              : "Invalid credentials path specified: " + credentialsUrl;
+      throw SpannerExceptionFactory.newSpannerException(
+          ErrorCode.INVALID_ARGUMENT, message, new IOException(GCS_NOT_SUPPORTED_MSG));
     }
+    return getCredentialsFromLocalFile(credentialsUrl);
   }
 
-  private GoogleCredentials getCredentialsFromLocalFile(String filePath) throws IOException {
+  private GoogleCredentials getCredentialsFromLocalFile(String filePath) {
+    boolean hasQueryDelimiter = ConnectionProperty.containsPotentialQueryDelimiter(filePath);
     File credentialsFile = new File(filePath);
     if (!credentialsFile.isFile()) {
-      throw new IOException(
-          String.format("Error reading credential file %s: File does not exist", filePath));
+      if (hasQueryDelimiter) {
+        throw SpannerExceptionFactory.newSpannerException(
+            ErrorCode.INVALID_ARGUMENT, "Invalid credentials path specified: File does not exist");
+      }
+      IOException cause =
+          new IOException(
+              String.format("Error reading credential file %s: File does not exist", filePath));
+      throw SpannerExceptionFactory.newSpannerException(
+          ErrorCode.INVALID_ARGUMENT, "Invalid credentials path specified: " + filePath, cause);
     }
     try (InputStream credentialsStream = new FileInputStream(credentialsFile)) {
-      return GoogleCredentials.fromStream(credentialsStream);
+      try {
+        return GoogleCredentials.fromStream(credentialsStream);
+      } catch (IOException | IllegalArgumentException exception) {
+        // Omit the parser cause even for non-delimited paths so malformed credentials JSON
+        // snippets cannot leak private keys or tokens.
+        String message =
+            hasQueryDelimiter
+                ? "Invalid credentials path specified: Failed to parse credentials file"
+                : "Invalid credentials path specified: " + filePath;
+        throw SpannerExceptionFactory.newSpannerException(ErrorCode.INVALID_ARGUMENT, message);
+      }
+    } catch (IOException exception) {
+      if (hasQueryDelimiter) {
+        throw SpannerExceptionFactory.newSpannerException(
+            ErrorCode.INVALID_ARGUMENT,
+            "Invalid credentials path specified: Failed to open credentials file");
+      }
+      throw SpannerExceptionFactory.newSpannerException(
+          ErrorCode.INVALID_ARGUMENT, "Invalid credentials path specified: " + filePath, exception);
     }
   }
 }

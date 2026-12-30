@@ -116,7 +116,7 @@ public interface PrivatePoolV1ConfigOrBuilder
    * </code>
    *
    * @deprecated google.devtools.cloudbuild.v1.PrivatePoolV1Config.private_service_connect is
-   *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=2974
+   *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=4207
    * @return Whether the privateServiceConnect field is set.
    */
   @java.lang.Deprecated
@@ -135,7 +135,7 @@ public interface PrivatePoolV1ConfigOrBuilder
    * </code>
    *
    * @deprecated google.devtools.cloudbuild.v1.PrivatePoolV1Config.private_service_connect is
-   *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=2974
+   *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=4207
    * @return The privateServiceConnect.
    */
   @java.lang.Deprecated

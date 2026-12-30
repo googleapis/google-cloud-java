@@ -18,6 +18,7 @@ package com.google.cloud.bigtable.data.v2.internal.csm.exporter;
 import com.google.api.core.ApiFuture;
 import com.google.api.core.ApiFutureCallback;
 import com.google.api.core.ApiFutures;
+import com.google.api.core.InternalApi;
 import com.google.api.gax.core.CredentialsProvider;
 import com.google.api.gax.core.FixedCredentialsProvider;
 import com.google.api.gax.core.NoCredentialsProvider;
@@ -88,6 +89,21 @@ public class BigtableCloudMonitoringExporter implements MetricExporter {
     Closed
   }
 
+  @InternalApi
+  @Nullable
+  public static String getMonitoringEndpointOverride() {
+    return trimToNull(MONITORING_ENDPOINT_OVERRIDE_SYS_PROP);
+  }
+
+  @Nullable
+  private static String trimToNull(@Nullable String value) {
+    if (value == null) {
+      return null;
+    }
+    String trimmed = value.trim();
+    return trimmed.isEmpty() ? null : trimmed;
+  }
+
   public static BigtableCloudMonitoringExporter create(
       MetricRegistry metricRegistry,
       Supplier<EnvInfo> envInfo,
@@ -107,15 +123,17 @@ public class BigtableCloudMonitoringExporter implements MetricExporter {
                     .<CredentialsProvider>map(FixedCredentialsProvider::create)
                     .orElse(NoCredentialsProvider.create()));
 
-    if (MONITORING_ENDPOINT_OVERRIDE_SYS_PROP != null) {
+    String monitoringEndpointOverride = getMonitoringEndpointOverride();
+    if (monitoringEndpointOverride != null) {
       LOGGER.warning(
           "Setting the monitoring endpoint through system variable will be removed in future"
               + " versions");
-      settingsBuilder.setEndpoint(MONITORING_ENDPOINT_OVERRIDE_SYS_PROP);
+      settingsBuilder.setEndpoint(monitoringEndpointOverride);
     }
 
-    if (endpoint != null) {
-      settingsBuilder.setEndpoint(endpoint);
+    String normalizedEndpoint = trimToNull(endpoint);
+    if (normalizedEndpoint != null) {
+      settingsBuilder.setEndpoint(normalizedEndpoint);
     }
 
     Duration timeout = Duration.ofMinutes(1);

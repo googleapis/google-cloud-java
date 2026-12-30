@@ -38,7 +38,6 @@ public class ResourceManagerOptions
   private static final String API_SHORT_NAME = "ResourceManager";
   private static final String GCRM_SCOPE = "https://www.googleapis.com/auth/cloud-platform";
   private static final Set<String> SCOPES = ImmutableSet.of(GCRM_SCOPE);
-  private static final String DEFAULT_HOST = "https://cloudresourcemanager.googleapis.com";
 
   public static class DefaultResourceManagerFactory implements ResourceManagerFactory {
     private static final ResourceManagerFactory INSTANCE = new DefaultResourceManagerFactory();
@@ -66,7 +65,7 @@ public class ResourceManagerOptions
 
   @Override
   protected String getDefaultHost() {
-    return DEFAULT_HOST;
+    return "https://cloudresourcemanager." + resolveUniverseDomain();
   }
 
   public static class Builder

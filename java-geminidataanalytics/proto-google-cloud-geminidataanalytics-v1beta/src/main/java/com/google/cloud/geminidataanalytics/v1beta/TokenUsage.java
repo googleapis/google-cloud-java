@@ -24,7 +24,7 @@ package com.google.cloud.geminidataanalytics.v1beta;
  *
  *
  * <pre>
- * Overall token usage tracking for the response.
+ * Overall token usage tracking for the request.
  * </pre>
  *
  * Protobuf type {@code google.cloud.geminidataanalytics.v1beta.TokenUsage}
@@ -280,7 +280,7 @@ public final class TokenUsage extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Overall token usage tracking for the response.
+   * Overall token usage tracking for the request.
    * </pre>
    *
    * Protobuf type {@code google.cloud.geminidataanalytics.v1beta.TokenUsage}

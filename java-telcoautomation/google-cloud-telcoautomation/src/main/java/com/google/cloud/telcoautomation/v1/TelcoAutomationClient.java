@@ -60,7 +60,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
  *   OrchestrationClusterName name =
  *       OrchestrationClusterName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]");
@@ -126,7 +126,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createOrchestrationClusterAsync(CreateOrchestrationClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createOrchestrationClusterAsync(LocationName parent, OrchestrationCluster orchestrationCluster, String orchestrationClusterId)
  *           <li><p> createOrchestrationClusterAsync(String parent, OrchestrationCluster orchestrationCluster, String orchestrationClusterId)
@@ -146,7 +146,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteOrchestrationClusterAsync(DeleteOrchestrationClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteOrchestrationClusterAsync(OrchestrationClusterName name)
  *           <li><p> deleteOrchestrationClusterAsync(String name)
@@ -205,7 +205,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createEdgeSlmAsync(CreateEdgeSlmRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createEdgeSlmAsync(LocationName parent, EdgeSlm edgeSlm, String edgeSlmId)
  *           <li><p> createEdgeSlmAsync(String parent, EdgeSlm edgeSlm, String edgeSlmId)
@@ -225,7 +225,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteEdgeSlmAsync(DeleteEdgeSlmRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteEdgeSlmAsync(EdgeSlmName name)
  *           <li><p> deleteEdgeSlmAsync(String name)
@@ -808,8 +808,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of TelcoAutomationSettings to
  * create(). For example:
@@ -821,13 +822,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * TelcoAutomationSettings telcoAutomationSettings =
  *     TelcoAutomationSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * TelcoAutomationClient telcoAutomationClient =
  *     TelcoAutomationClient.create(telcoAutomationSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * telcoAutomationClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -837,11 +841,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * TelcoAutomationSettings telcoAutomationSettings =
  *     TelcoAutomationSettings.newBuilder().setEndpoint(myEndpoint).build();
  * TelcoAutomationClient telcoAutomationClient =
  *     TelcoAutomationClient.create(telcoAutomationSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * telcoAutomationClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -852,11 +859,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * TelcoAutomationSettings telcoAutomationSettings =
  *     TelcoAutomationSettings.newHttpJsonBuilder().build();
  * TelcoAutomationClient telcoAutomationClient =
  *     TelcoAutomationClient.create(telcoAutomationSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * telcoAutomationClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -948,7 +957,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (OrchestrationCluster element :
@@ -981,7 +990,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (OrchestrationCluster element :
@@ -1011,7 +1020,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ListOrchestrationClustersRequest request =
    *       ListOrchestrationClustersRequest.newBuilder()
@@ -1047,7 +1056,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ListOrchestrationClustersRequest request =
    *       ListOrchestrationClustersRequest.newBuilder()
@@ -1074,7 +1083,14 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists OrchestrationClusters in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listOrchestrationClusters(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TelcoAutomationSettings}.
+   *
+   * <p>Lists OrchestrationClusters in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1083,7 +1099,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ListOrchestrationClustersRequest request =
    *       ListOrchestrationClustersRequest.newBuilder()
@@ -1125,7 +1141,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   OrchestrationClusterName name =
    *       OrchestrationClusterName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]");
@@ -1156,7 +1172,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String name =
    *       OrchestrationClusterName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]")
@@ -1185,7 +1201,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   GetOrchestrationClusterRequest request =
    *       GetOrchestrationClusterRequest.newBuilder()
@@ -1207,7 +1223,14 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single OrchestrationCluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getOrchestrationCluster(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TelcoAutomationSettings}.
+   *
+   * <p>Gets details of a single OrchestrationCluster.
    *
    * <p>Sample code:
    *
@@ -1216,7 +1239,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   GetOrchestrationClusterRequest request =
    *       GetOrchestrationClusterRequest.newBuilder()
@@ -1240,6 +1263,16 @@ public class TelcoAutomationClient implements BackgroundResource {
   /**
    * Creates a new OrchestrationCluster in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1247,7 +1280,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   OrchestrationCluster orchestrationCluster = OrchestrationCluster.newBuilder().build();
@@ -1264,7 +1297,6 @@ public class TelcoAutomationClient implements BackgroundResource {
    * @param orchestrationClusterId Required. Id of the requesting object If auto-generating Id
    *     server-side, remove this field and orchestration_cluster_id from the method_signature of
    *     Create RPC
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<OrchestrationCluster, OperationMetadata>
       createOrchestrationClusterAsync(
@@ -1284,6 +1316,16 @@ public class TelcoAutomationClient implements BackgroundResource {
   /**
    * Creates a new OrchestrationCluster in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1291,7 +1333,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   OrchestrationCluster orchestrationCluster = OrchestrationCluster.newBuilder().build();
@@ -1308,7 +1350,6 @@ public class TelcoAutomationClient implements BackgroundResource {
    * @param orchestrationClusterId Required. Id of the requesting object If auto-generating Id
    *     server-side, remove this field and orchestration_cluster_id from the method_signature of
    *     Create RPC
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<OrchestrationCluster, OperationMetadata>
       createOrchestrationClusterAsync(
@@ -1326,6 +1367,16 @@ public class TelcoAutomationClient implements BackgroundResource {
   /**
    * Creates a new OrchestrationCluster in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1333,7 +1384,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   CreateOrchestrationClusterRequest request =
    *       CreateOrchestrationClusterRequest.newBuilder()
@@ -1348,7 +1399,6 @@ public class TelcoAutomationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<OrchestrationCluster, OperationMetadata>
       createOrchestrationClusterAsync(CreateOrchestrationClusterRequest request) {
@@ -1357,7 +1407,16 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new OrchestrationCluster in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createOrchestrationClusterAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TelcoAutomationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new OrchestrationCluster in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1366,7 +1425,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   CreateOrchestrationClusterRequest request =
    *       CreateOrchestrationClusterRequest.newBuilder()
@@ -1390,7 +1449,16 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new OrchestrationCluster in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createOrchestrationClusterAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TelcoAutomationSettings}.
+   *
+   * <p>Creates a new OrchestrationCluster in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1399,7 +1467,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   CreateOrchestrationClusterRequest request =
    *       CreateOrchestrationClusterRequest.newBuilder()
@@ -1424,6 +1492,16 @@ public class TelcoAutomationClient implements BackgroundResource {
   /**
    * Deletes a single OrchestrationCluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1431,7 +1509,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   OrchestrationClusterName name =
    *       OrchestrationClusterName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]");
@@ -1440,7 +1518,6 @@ public class TelcoAutomationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteOrchestrationClusterAsync(
       @Nullable OrchestrationClusterName name) {
@@ -1455,6 +1532,16 @@ public class TelcoAutomationClient implements BackgroundResource {
   /**
    * Deletes a single OrchestrationCluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1462,7 +1549,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String name =
    *       OrchestrationClusterName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]")
@@ -1472,7 +1559,6 @@ public class TelcoAutomationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteOrchestrationClusterAsync(
       String name) {
@@ -1485,6 +1571,16 @@ public class TelcoAutomationClient implements BackgroundResource {
   /**
    * Deletes a single OrchestrationCluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1492,7 +1588,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   DeleteOrchestrationClusterRequest request =
    *       DeleteOrchestrationClusterRequest.newBuilder()
@@ -1506,7 +1602,6 @@ public class TelcoAutomationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteOrchestrationClusterAsync(
       DeleteOrchestrationClusterRequest request) {
@@ -1515,7 +1610,16 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single OrchestrationCluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteOrchestrationClusterAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TelcoAutomationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single OrchestrationCluster.
    *
    * <p>Sample code:
    *
@@ -1524,7 +1628,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   DeleteOrchestrationClusterRequest request =
    *       DeleteOrchestrationClusterRequest.newBuilder()
@@ -1547,7 +1651,16 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single OrchestrationCluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteOrchestrationClusterAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TelcoAutomationSettings}.
+   *
+   * <p>Deletes a single OrchestrationCluster.
    *
    * <p>Sample code:
    *
@@ -1556,7 +1669,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   DeleteOrchestrationClusterRequest request =
    *       DeleteOrchestrationClusterRequest.newBuilder()
@@ -1588,7 +1701,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (EdgeSlm element : telcoAutomationClient.listEdgeSlms(parent).iterateAll()) {
@@ -1619,7 +1732,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (EdgeSlm element : telcoAutomationClient.listEdgeSlms(parent).iterateAll()) {
@@ -1647,7 +1760,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ListEdgeSlmsRequest request =
    *       ListEdgeSlmsRequest.newBuilder()
@@ -1681,7 +1794,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ListEdgeSlmsRequest request =
    *       ListEdgeSlmsRequest.newBuilder()
@@ -1707,7 +1820,14 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists EdgeSlms in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listEdgeSlms(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TelcoAutomationSettings}.
+   *
+   * <p>Lists EdgeSlms in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1716,7 +1836,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ListEdgeSlmsRequest request =
    *       ListEdgeSlmsRequest.newBuilder()
@@ -1756,7 +1876,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   EdgeSlmName name = EdgeSlmName.of("[PROJECT]", "[LOCATION]", "[EDGE_SLM]");
    *   EdgeSlm response = telcoAutomationClient.getEdgeSlm(name);
@@ -1783,7 +1903,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String name = EdgeSlmName.of("[PROJECT]", "[LOCATION]", "[EDGE_SLM]").toString();
    *   EdgeSlm response = telcoAutomationClient.getEdgeSlm(name);
@@ -1809,7 +1929,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   GetEdgeSlmRequest request =
    *       GetEdgeSlmRequest.newBuilder()
@@ -1828,7 +1948,13 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single EdgeSlm.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getEdgeSlm(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TelcoAutomationSettings}.
+   *
+   * <p>Gets details of a single EdgeSlm.
    *
    * <p>Sample code:
    *
@@ -1837,7 +1963,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   GetEdgeSlmRequest request =
    *       GetEdgeSlmRequest.newBuilder()
@@ -1857,6 +1983,16 @@ public class TelcoAutomationClient implements BackgroundResource {
   /**
    * Creates a new EdgeSlm in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1864,7 +2000,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   EdgeSlm edgeSlm = EdgeSlm.newBuilder().build();
@@ -1877,7 +2013,6 @@ public class TelcoAutomationClient implements BackgroundResource {
    * @param edgeSlm Required. The resource being created
    * @param edgeSlmId Required. Id of the requesting object If auto-generating Id server-side,
    *     remove this field and edge_slm_id from the method_signature of Create RPC
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<EdgeSlm, OperationMetadata> createEdgeSlmAsync(
       @Nullable LocationName parent, EdgeSlm edgeSlm, String edgeSlmId) {
@@ -1894,6 +2029,16 @@ public class TelcoAutomationClient implements BackgroundResource {
   /**
    * Creates a new EdgeSlm in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1901,7 +2046,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   EdgeSlm edgeSlm = EdgeSlm.newBuilder().build();
@@ -1914,7 +2059,6 @@ public class TelcoAutomationClient implements BackgroundResource {
    * @param edgeSlm Required. The resource being created
    * @param edgeSlmId Required. Id of the requesting object If auto-generating Id server-side,
    *     remove this field and edge_slm_id from the method_signature of Create RPC
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<EdgeSlm, OperationMetadata> createEdgeSlmAsync(
       String parent, EdgeSlm edgeSlm, String edgeSlmId) {
@@ -1931,6 +2075,16 @@ public class TelcoAutomationClient implements BackgroundResource {
   /**
    * Creates a new EdgeSlm in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1938,7 +2092,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   CreateEdgeSlmRequest request =
    *       CreateEdgeSlmRequest.newBuilder()
@@ -1952,7 +2106,6 @@ public class TelcoAutomationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<EdgeSlm, OperationMetadata> createEdgeSlmAsync(
       CreateEdgeSlmRequest request) {
@@ -1961,7 +2114,16 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new EdgeSlm in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createEdgeSlmAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TelcoAutomationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new EdgeSlm in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1970,7 +2132,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   CreateEdgeSlmRequest request =
    *       CreateEdgeSlmRequest.newBuilder()
@@ -1993,7 +2155,15 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new EdgeSlm in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createEdgeSlmAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TelcoAutomationSettings}.
+   *
+   * <p>Creates a new EdgeSlm in a given project and location.
    *
    * <p>Sample code:
    *
@@ -2002,7 +2172,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   CreateEdgeSlmRequest request =
    *       CreateEdgeSlmRequest.newBuilder()
@@ -2026,6 +2196,16 @@ public class TelcoAutomationClient implements BackgroundResource {
   /**
    * Deletes a single EdgeSlm.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2033,7 +2213,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   EdgeSlmName name = EdgeSlmName.of("[PROJECT]", "[LOCATION]", "[EDGE_SLM]");
    *   telcoAutomationClient.deleteEdgeSlmAsync(name).get();
@@ -2041,7 +2221,6 @@ public class TelcoAutomationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteEdgeSlmAsync(
       @Nullable EdgeSlmName name) {
@@ -2054,6 +2233,16 @@ public class TelcoAutomationClient implements BackgroundResource {
   /**
    * Deletes a single EdgeSlm.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2061,7 +2250,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String name = EdgeSlmName.of("[PROJECT]", "[LOCATION]", "[EDGE_SLM]").toString();
    *   telcoAutomationClient.deleteEdgeSlmAsync(name).get();
@@ -2069,7 +2258,6 @@ public class TelcoAutomationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteEdgeSlmAsync(String name) {
     DeleteEdgeSlmRequest request = DeleteEdgeSlmRequest.newBuilder().setName(name).build();
@@ -2080,6 +2268,16 @@ public class TelcoAutomationClient implements BackgroundResource {
   /**
    * Deletes a single EdgeSlm.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2087,7 +2285,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   DeleteEdgeSlmRequest request =
    *       DeleteEdgeSlmRequest.newBuilder()
@@ -2099,7 +2297,6 @@ public class TelcoAutomationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteEdgeSlmAsync(
       DeleteEdgeSlmRequest request) {
@@ -2108,7 +2305,16 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single EdgeSlm.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteEdgeSlmAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TelcoAutomationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single EdgeSlm.
    *
    * <p>Sample code:
    *
@@ -2117,7 +2323,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   DeleteEdgeSlmRequest request =
    *       DeleteEdgeSlmRequest.newBuilder()
@@ -2138,7 +2344,15 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single EdgeSlm.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteEdgeSlmAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TelcoAutomationSettings}.
+   *
+   * <p>Deletes a single EdgeSlm.
    *
    * <p>Sample code:
    *
@@ -2147,7 +2361,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   DeleteEdgeSlmRequest request =
    *       DeleteEdgeSlmRequest.newBuilder()
@@ -2176,7 +2390,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   OrchestrationClusterName parent =
    *       OrchestrationClusterName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]");
@@ -2214,7 +2428,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String parent =
    *       OrchestrationClusterName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]")
@@ -2252,7 +2466,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   CreateBlueprintRequest request =
    *       CreateBlueprintRequest.newBuilder()
@@ -2275,7 +2489,13 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a blueprint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createBlueprint(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TelcoAutomationSettings}.
+   *
+   * <p>Creates a blueprint.
    *
    * <p>Sample code:
    *
@@ -2284,7 +2504,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   CreateBlueprintRequest request =
    *       CreateBlueprintRequest.newBuilder()
@@ -2316,7 +2536,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   Blueprint blueprint = Blueprint.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2349,7 +2569,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   UpdateBlueprintRequest request =
    *       UpdateBlueprintRequest.newBuilder()
@@ -2369,7 +2589,13 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a blueprint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateBlueprint(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TelcoAutomationSettings}.
+   *
+   * <p>Updates a blueprint.
    *
    * <p>Sample code:
    *
@@ -2378,7 +2604,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   UpdateBlueprintRequest request =
    *       UpdateBlueprintRequest.newBuilder()
@@ -2407,7 +2633,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   BlueprintName name =
    *       BlueprintName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]", "[BLUEPRINT]");
@@ -2438,7 +2664,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String name =
    *       BlueprintName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]", "[BLUEPRINT]")
@@ -2469,7 +2695,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   GetBlueprintRequest request =
    *       GetBlueprintRequest.newBuilder()
@@ -2492,7 +2718,13 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the requested blueprint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBlueprint(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TelcoAutomationSettings}.
+   *
+   * <p>Returns the requested blueprint.
    *
    * <p>Sample code:
    *
@@ -2501,7 +2733,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   GetBlueprintRequest request =
    *       GetBlueprintRequest.newBuilder()
@@ -2533,7 +2765,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   BlueprintName name =
    *       BlueprintName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]", "[BLUEPRINT]");
@@ -2563,7 +2795,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String name =
    *       BlueprintName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]", "[BLUEPRINT]")
@@ -2593,7 +2825,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   DeleteBlueprintRequest request =
    *       DeleteBlueprintRequest.newBuilder()
@@ -2615,7 +2847,13 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a blueprint and all its revisions.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteBlueprint(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TelcoAutomationSettings}.
+   *
+   * <p>Deletes a blueprint and all its revisions.
    *
    * <p>Sample code:
    *
@@ -2624,7 +2862,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   DeleteBlueprintRequest request =
    *       DeleteBlueprintRequest.newBuilder()
@@ -2654,7 +2892,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   OrchestrationClusterName parent =
    *       OrchestrationClusterName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]");
@@ -2688,7 +2926,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String parent =
    *       OrchestrationClusterName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]")
@@ -2719,7 +2957,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ListBlueprintsRequest request =
    *       ListBlueprintsRequest.newBuilder()
@@ -2754,7 +2992,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ListBlueprintsRequest request =
    *       ListBlueprintsRequest.newBuilder()
@@ -2781,7 +3019,14 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all blueprints.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBlueprints(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TelcoAutomationSettings}.
+   *
+   * <p>List all blueprints.
    *
    * <p>Sample code:
    *
@@ -2790,7 +3035,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ListBlueprintsRequest request =
    *       ListBlueprintsRequest.newBuilder()
@@ -2833,7 +3078,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   BlueprintName name =
    *       BlueprintName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]", "[BLUEPRINT]");
@@ -2862,7 +3107,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String name =
    *       BlueprintName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]", "[BLUEPRINT]")
@@ -2891,7 +3136,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ApproveBlueprintRequest request =
    *       ApproveBlueprintRequest.newBuilder()
@@ -2913,7 +3158,14 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Approves a blueprint and commits a new revision.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code approveBlueprint(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TelcoAutomationSettings}.
+   *
+   * <p>Approves a blueprint and commits a new revision.
    *
    * <p>Sample code:
    *
@@ -2922,7 +3174,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ApproveBlueprintRequest request =
    *       ApproveBlueprintRequest.newBuilder()
@@ -2953,7 +3205,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   BlueprintName name =
    *       BlueprintName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]", "[BLUEPRINT]");
@@ -2981,7 +3233,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String name =
    *       BlueprintName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]", "[BLUEPRINT]")
@@ -3009,7 +3261,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ProposeBlueprintRequest request =
    *       ProposeBlueprintRequest.newBuilder()
@@ -3031,7 +3283,14 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Proposes a blueprint for approval of changes.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code proposeBlueprint(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TelcoAutomationSettings}.
+   *
+   * <p>Proposes a blueprint for approval of changes.
    *
    * <p>Sample code:
    *
@@ -3040,7 +3299,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ProposeBlueprintRequest request =
    *       ProposeBlueprintRequest.newBuilder()
@@ -3071,7 +3330,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   BlueprintName name =
    *       BlueprintName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]", "[BLUEPRINT]");
@@ -3099,7 +3358,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String name =
    *       BlueprintName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]", "[BLUEPRINT]")
@@ -3127,7 +3386,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   RejectBlueprintRequest request =
    *       RejectBlueprintRequest.newBuilder()
@@ -3149,7 +3408,13 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Rejects a blueprint revision proposal and flips it back to Draft state.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code rejectBlueprint(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TelcoAutomationSettings}.
+   *
+   * <p>Rejects a blueprint revision proposal and flips it back to Draft state.
    *
    * <p>Sample code:
    *
@@ -3158,7 +3423,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   RejectBlueprintRequest request =
    *       RejectBlueprintRequest.newBuilder()
@@ -3189,7 +3454,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   BlueprintName name =
    *       BlueprintName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]", "[BLUEPRINT]");
@@ -3222,7 +3487,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String name =
    *       BlueprintName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]", "[BLUEPRINT]")
@@ -3253,7 +3518,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ListBlueprintRevisionsRequest request =
    *       ListBlueprintRevisionsRequest.newBuilder()
@@ -3289,7 +3554,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ListBlueprintRevisionsRequest request =
    *       ListBlueprintRevisionsRequest.newBuilder()
@@ -3316,7 +3581,14 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List blueprint revisions of a given blueprint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBlueprintRevisions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TelcoAutomationSettings}.
+   *
+   * <p>List blueprint revisions of a given blueprint.
    *
    * <p>Sample code:
    *
@@ -3325,7 +3597,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ListBlueprintRevisionsRequest request =
    *       ListBlueprintRevisionsRequest.newBuilder()
@@ -3368,7 +3640,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   OrchestrationClusterName parent =
    *       OrchestrationClusterName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]");
@@ -3409,7 +3681,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String parent =
    *       OrchestrationClusterName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]")
@@ -3448,7 +3720,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   SearchBlueprintRevisionsRequest request =
    *       SearchBlueprintRevisionsRequest.newBuilder()
@@ -3485,7 +3757,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   SearchBlueprintRevisionsRequest request =
    *       SearchBlueprintRevisionsRequest.newBuilder()
@@ -3512,7 +3784,14 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Searches across blueprint revisions.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchBlueprintRevisions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TelcoAutomationSettings}.
+   *
+   * <p>Searches across blueprint revisions.
    *
    * <p>Sample code:
    *
@@ -3521,7 +3800,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   SearchBlueprintRevisionsRequest request =
    *       SearchBlueprintRevisionsRequest.newBuilder()
@@ -3564,7 +3843,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   OrchestrationClusterName parent =
    *       OrchestrationClusterName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]");
@@ -3605,7 +3884,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String parent =
    *       OrchestrationClusterName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]")
@@ -3644,7 +3923,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   SearchDeploymentRevisionsRequest request =
    *       SearchDeploymentRevisionsRequest.newBuilder()
@@ -3681,7 +3960,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   SearchDeploymentRevisionsRequest request =
    *       SearchDeploymentRevisionsRequest.newBuilder()
@@ -3709,7 +3988,14 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Searches across deployment revisions.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchDeploymentRevisions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TelcoAutomationSettings}.
+   *
+   * <p>Searches across deployment revisions.
    *
    * <p>Sample code:
    *
@@ -3718,7 +4004,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   SearchDeploymentRevisionsRequest request =
    *       SearchDeploymentRevisionsRequest.newBuilder()
@@ -3762,7 +4048,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   BlueprintName name =
    *       BlueprintName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]", "[BLUEPRINT]");
@@ -3795,7 +4081,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String name =
    *       BlueprintName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]", "[BLUEPRINT]")
@@ -3826,7 +4112,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   DiscardBlueprintChangesRequest request =
    *       DiscardBlueprintChangesRequest.newBuilder()
@@ -3850,7 +4136,14 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Discards the changes in a blueprint and reverts the blueprint to the last approved blueprint
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code discardBlueprintChanges(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TelcoAutomationSettings}.
+   *
+   * <p>Discards the changes in a blueprint and reverts the blueprint to the last approved blueprint
    * revision. No changes take place if a blueprint does not have revisions.
    *
    * <p>Sample code:
@@ -3860,7 +4153,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   DiscardBlueprintChangesRequest request =
    *       DiscardBlueprintChangesRequest.newBuilder()
@@ -3892,7 +4185,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (PublicBlueprint element :
@@ -3926,7 +4219,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (PublicBlueprint element :
@@ -3957,7 +4250,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ListPublicBlueprintsRequest request =
    *       ListPublicBlueprintsRequest.newBuilder()
@@ -3991,7 +4284,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ListPublicBlueprintsRequest request =
    *       ListPublicBlueprintsRequest.newBuilder()
@@ -4015,7 +4308,14 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the blueprints in TNA's public catalog. Default page size = 20, Max Page Size = 100.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPublicBlueprints(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TelcoAutomationSettings}.
+   *
+   * <p>Lists the blueprints in TNA's public catalog. Default page size = 20, Max Page Size = 100.
    *
    * <p>Sample code:
    *
@@ -4024,7 +4324,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ListPublicBlueprintsRequest request =
    *       ListPublicBlueprintsRequest.newBuilder()
@@ -4064,7 +4364,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   PublicBlueprintName name =
    *       PublicBlueprintName.of("[PROJECT]", "[LOCATION]", "[PUBLIC_LUEPRINT]");
@@ -4094,7 +4394,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String name =
    *       PublicBlueprintName.of("[PROJECT]", "[LOCATION]", "[PUBLIC_LUEPRINT]").toString();
@@ -4122,7 +4422,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   GetPublicBlueprintRequest request =
    *       GetPublicBlueprintRequest.newBuilder()
@@ -4142,7 +4442,14 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the requested public blueprint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPublicBlueprint(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TelcoAutomationSettings}.
+   *
+   * <p>Returns the requested public blueprint.
    *
    * <p>Sample code:
    *
@@ -4151,7 +4458,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   GetPublicBlueprintRequest request =
    *       GetPublicBlueprintRequest.newBuilder()
@@ -4181,7 +4488,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   OrchestrationClusterName parent =
    *       OrchestrationClusterName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]");
@@ -4220,7 +4527,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String parent =
    *       OrchestrationClusterName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]")
@@ -4260,7 +4567,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   CreateDeploymentRequest request =
    *       CreateDeploymentRequest.newBuilder()
@@ -4283,7 +4590,14 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a deployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDeployment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TelcoAutomationSettings}.
+   *
+   * <p>Creates a deployment.
    *
    * <p>Sample code:
    *
@@ -4292,7 +4606,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   CreateDeploymentRequest request =
    *       CreateDeploymentRequest.newBuilder()
@@ -4324,7 +4638,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   Deployment deployment = Deployment.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4357,7 +4671,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   UpdateDeploymentRequest request =
    *       UpdateDeploymentRequest.newBuilder()
@@ -4377,7 +4691,14 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a deployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateDeployment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TelcoAutomationSettings}.
+   *
+   * <p>Updates a deployment.
    *
    * <p>Sample code:
    *
@@ -4386,7 +4707,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   UpdateDeploymentRequest request =
    *       UpdateDeploymentRequest.newBuilder()
@@ -4415,7 +4736,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   DeploymentName name =
    *       DeploymentName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]", "[DEPLOYMENT]");
@@ -4446,7 +4767,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String name =
    *       DeploymentName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]", "[DEPLOYMENT]")
@@ -4477,7 +4798,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   GetDeploymentRequest request =
    *       GetDeploymentRequest.newBuilder()
@@ -4500,7 +4821,13 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the requested deployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDeployment(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TelcoAutomationSettings}.
+   *
+   * <p>Returns the requested deployment.
    *
    * <p>Sample code:
    *
@@ -4509,7 +4836,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   GetDeploymentRequest request =
    *       GetDeploymentRequest.newBuilder()
@@ -4542,7 +4869,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   DeploymentName name =
    *       DeploymentName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]", "[DEPLOYMENT]");
@@ -4571,7 +4898,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String name =
    *       DeploymentName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]", "[DEPLOYMENT]")
@@ -4600,7 +4927,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   RemoveDeploymentRequest request =
    *       RemoveDeploymentRequest.newBuilder()
@@ -4622,8 +4949,15 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Removes the deployment by marking it as DELETING. Post which deployment and it's revisions gets
-   * deleted.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code removeDeployment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TelcoAutomationSettings}.
+   *
+   * <p>Removes the deployment by marking it as DELETING. Post which deployment and it's revisions
+   * gets deleted.
    *
    * <p>Sample code:
    *
@@ -4632,7 +4966,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   RemoveDeploymentRequest request =
    *       RemoveDeploymentRequest.newBuilder()
@@ -4663,7 +4997,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   OrchestrationClusterName parent =
    *       OrchestrationClusterName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]");
@@ -4697,7 +5031,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String parent =
    *       OrchestrationClusterName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]")
@@ -4728,7 +5062,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ListDeploymentsRequest request =
    *       ListDeploymentsRequest.newBuilder()
@@ -4763,7 +5097,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ListDeploymentsRequest request =
    *       ListDeploymentsRequest.newBuilder()
@@ -4790,7 +5124,14 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all deployments.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDeployments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TelcoAutomationSettings}.
+   *
+   * <p>List all deployments.
    *
    * <p>Sample code:
    *
@@ -4799,7 +5140,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ListDeploymentsRequest request =
    *       ListDeploymentsRequest.newBuilder()
@@ -4842,7 +5183,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   DeploymentName name =
    *       DeploymentName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]", "[DEPLOYMENT]");
@@ -4875,7 +5216,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String name =
    *       DeploymentName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]", "[DEPLOYMENT]")
@@ -4906,7 +5247,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ListDeploymentRevisionsRequest request =
    *       ListDeploymentRevisionsRequest.newBuilder()
@@ -4943,7 +5284,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ListDeploymentRevisionsRequest request =
    *       ListDeploymentRevisionsRequest.newBuilder()
@@ -4970,7 +5311,14 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List deployment revisions of a given deployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDeploymentRevisions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TelcoAutomationSettings}.
+   *
+   * <p>List deployment revisions of a given deployment.
    *
    * <p>Sample code:
    *
@@ -4979,7 +5327,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ListDeploymentRevisionsRequest request =
    *       ListDeploymentRevisionsRequest.newBuilder()
@@ -5023,7 +5371,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   DeploymentName name =
    *       DeploymentName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]", "[DEPLOYMENT]");
@@ -5056,7 +5404,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String name =
    *       DeploymentName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]", "[DEPLOYMENT]")
@@ -5087,7 +5435,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   DiscardDeploymentChangesRequest request =
    *       DiscardDeploymentChangesRequest.newBuilder()
@@ -5111,8 +5459,15 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Discards the changes in a deployment and reverts the deployment to the last approved deployment
-   * revision. No changes take place if a deployment does not have revisions.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * discardDeploymentChanges(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TelcoAutomationSettings}.
+   *
+   * <p>Discards the changes in a deployment and reverts the deployment to the last approved
+   * deployment revision. No changes take place if a deployment does not have revisions.
    *
    * <p>Sample code:
    *
@@ -5121,7 +5476,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   DiscardDeploymentChangesRequest request =
    *       DiscardDeploymentChangesRequest.newBuilder()
@@ -5153,7 +5508,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   DeploymentName name =
    *       DeploymentName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]", "[DEPLOYMENT]");
@@ -5181,7 +5536,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String name =
    *       DeploymentName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]", "[DEPLOYMENT]")
@@ -5209,7 +5564,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ApplyDeploymentRequest request =
    *       ApplyDeploymentRequest.newBuilder()
@@ -5231,7 +5586,13 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Applies the deployment's YAML files to the parent orchestration cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code applyDeployment(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TelcoAutomationSettings}.
+   *
+   * <p>Applies the deployment's YAML files to the parent orchestration cluster.
    *
    * <p>Sample code:
    *
@@ -5240,7 +5601,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ApplyDeploymentRequest request =
    *       ApplyDeploymentRequest.newBuilder()
@@ -5271,7 +5632,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   DeploymentName name =
    *       DeploymentName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]", "[DEPLOYMENT]");
@@ -5303,7 +5664,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String name =
    *       DeploymentName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]", "[DEPLOYMENT]")
@@ -5333,7 +5694,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ComputeDeploymentStatusRequest request =
    *       ComputeDeploymentStatusRequest.newBuilder()
@@ -5357,7 +5718,14 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the requested deployment status.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code computeDeploymentStatus(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TelcoAutomationSettings}.
+   *
+   * <p>Returns the requested deployment status.
    *
    * <p>Sample code:
    *
@@ -5366,7 +5734,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ComputeDeploymentStatusRequest request =
    *       ComputeDeploymentStatusRequest.newBuilder()
@@ -5398,7 +5766,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   DeploymentName name =
    *       DeploymentName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]", "[DEPLOYMENT]");
@@ -5431,7 +5799,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String name =
    *       DeploymentName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]", "[DEPLOYMENT]")
@@ -5462,7 +5830,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   RollbackDeploymentRequest request =
    *       RollbackDeploymentRequest.newBuilder()
@@ -5485,7 +5853,14 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Rollback the active deployment to the given past approved deployment revision.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code rollbackDeployment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TelcoAutomationSettings}.
+   *
+   * <p>Rollback the active deployment to the given past approved deployment revision.
    *
    * <p>Sample code:
    *
@@ -5494,7 +5869,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   RollbackDeploymentRequest request =
    *       RollbackDeploymentRequest.newBuilder()
@@ -5526,7 +5901,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   HydratedDeploymentName name =
    *       HydratedDeploymentName.of(
@@ -5561,7 +5936,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String name =
    *       HydratedDeploymentName.of(
@@ -5595,7 +5970,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   GetHydratedDeploymentRequest request =
    *       GetHydratedDeploymentRequest.newBuilder()
@@ -5621,7 +5996,14 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the requested hydrated deployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getHydratedDeployment(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TelcoAutomationSettings}.
+   *
+   * <p>Returns the requested hydrated deployment.
    *
    * <p>Sample code:
    *
@@ -5630,7 +6012,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   GetHydratedDeploymentRequest request =
    *       GetHydratedDeploymentRequest.newBuilder()
@@ -5666,7 +6048,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   DeploymentName parent =
    *       DeploymentName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]", "[DEPLOYMENT]");
@@ -5700,7 +6082,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String parent =
    *       DeploymentName.of("[PROJECT]", "[LOCATION]", "[ORCHESTRATION_CLUSTER]", "[DEPLOYMENT]")
@@ -5732,7 +6114,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ListHydratedDeploymentsRequest request =
    *       ListHydratedDeploymentsRequest.newBuilder()
@@ -5769,7 +6151,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ListHydratedDeploymentsRequest request =
    *       ListHydratedDeploymentsRequest.newBuilder()
@@ -5796,7 +6178,14 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all hydrated deployments present under a deployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listHydratedDeployments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TelcoAutomationSettings}.
+   *
+   * <p>List all hydrated deployments present under a deployment.
    *
    * <p>Sample code:
    *
@@ -5805,7 +6194,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ListHydratedDeploymentsRequest request =
    *       ListHydratedDeploymentsRequest.newBuilder()
@@ -5848,7 +6237,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   HydratedDeployment hydratedDeployment = HydratedDeployment.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5883,7 +6272,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   UpdateHydratedDeploymentRequest request =
    *       UpdateHydratedDeploymentRequest.newBuilder()
@@ -5904,7 +6293,14 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a hydrated deployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateHydratedDeployment(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TelcoAutomationSettings}.
+   *
+   * <p>Updates a hydrated deployment.
    *
    * <p>Sample code:
    *
@@ -5913,7 +6309,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   UpdateHydratedDeploymentRequest request =
    *       UpdateHydratedDeploymentRequest.newBuilder()
@@ -5943,7 +6339,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   HydratedDeploymentName name =
    *       HydratedDeploymentName.of(
@@ -5978,7 +6374,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   String name =
    *       HydratedDeploymentName.of(
@@ -6012,7 +6408,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ApplyHydratedDeploymentRequest request =
    *       ApplyHydratedDeploymentRequest.newBuilder()
@@ -6038,7 +6434,14 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Applies a hydrated deployment to a workload cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code applyHydratedDeployment(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TelcoAutomationSettings}.
+   *
+   * <p>Applies a hydrated deployment to a workload cluster.
    *
    * <p>Sample code:
    *
@@ -6047,7 +6450,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ApplyHydratedDeploymentRequest request =
    *       ApplyHydratedDeploymentRequest.newBuilder()
@@ -6083,7 +6486,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -6116,7 +6519,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -6141,7 +6544,14 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TelcoAutomationSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -6150,7 +6560,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -6190,7 +6600,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = telcoAutomationClient.getLocation(request);
@@ -6206,7 +6616,13 @@ public class TelcoAutomationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TelcoAutomationSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -6215,7 +6631,7 @@ public class TelcoAutomationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TelcoAutomationClient telcoAutomationClient = TelcoAutomationClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = telcoAutomationClient.getLocationCallable().futureCall(request);

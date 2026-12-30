@@ -12,6 +12,7 @@
   "distribution_name": "com.google.cloud:google-cloud-aiplatform",
   "api_id": "aiplatform.googleapis.com",
   "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=1130925\u0026template=1637248",
   "rest_documentation": "https://cloud.google.com/vertex-ai/docs/reference/rest",
   "rpc_documentation": "https://cloud.google.com/vertex-ai/docs/reference/rpc"
 }

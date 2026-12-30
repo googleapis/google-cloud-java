@@ -16,6 +16,7 @@
 
 package com.google.cloud.datastore.spi.v1;
 
+import static com.google.cloud.datastore.DatastoreUtils.isDefaultHost;
 import static com.google.cloud.datastore.DatastoreUtils.isEmulator;
 import static com.google.cloud.datastore.DatastoreUtils.removeScheme;
 import static com.google.cloud.datastore.spi.v1.RpcUtils.retrySettingSetter;
@@ -205,8 +206,7 @@ public class GrpcDatastoreRpc implements DatastoreRpc {
     // and validates credentials against it.
     settingsBuilder.setUniverseDomain(datastoreOptions.getUniverseDomain());
     // Preserve custom host overrides; default hosts are resolved by GAX from the universe domain.
-    if (datastoreOptions.getHost() != null
-        && !DatastoreSettings.getDefaultEndpoint().equals(datastoreOptions.getHost())) {
+    if (datastoreOptions.getHost() != null && !isDefaultHost(datastoreOptions.getHost())) {
       settingsBuilder.setEndpoint(datastoreOptions.getHost());
     }
     return ClientContext.create(settingsBuilder.build());

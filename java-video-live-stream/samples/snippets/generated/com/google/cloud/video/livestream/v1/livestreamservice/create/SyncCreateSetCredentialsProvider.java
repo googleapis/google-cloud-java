@@ -18,9 +18,9 @@ package com.google.cloud.video.livestream.v1.samples;
 
 // [START livestream_v1_generated_LivestreamService_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.video.livestream.v1.LivestreamServiceClient;
 import com.google.cloud.video.livestream.v1.LivestreamServiceSettings;
-import com.google.cloud.video.livestream.v1.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     LivestreamServiceSettings livestreamServiceSettings =
         LivestreamServiceSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     LivestreamServiceClient livestreamServiceClient =
         LivestreamServiceClient.create(livestreamServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    livestreamServiceClient.close();
   }
 }
 // [END livestream_v1_generated_LivestreamService_Create_SetCredentialsProvider_sync]

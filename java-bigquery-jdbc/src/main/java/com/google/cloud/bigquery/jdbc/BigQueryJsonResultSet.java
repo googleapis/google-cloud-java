@@ -246,7 +246,8 @@ class BigQueryJsonResultSet extends BigQueryBaseResultSet {
       } catch (InterruptedException e) {
         Thread.currentThread().interrupt();
         throw new BigQueryJdbcException(
-            "Error occurred while advancing the cursor. This could happen when connection is closed while we call the next method",
+            "Error occurred while advancing the cursor. This could happen when connection is closed"
+                + " while we call the next method",
             e);
       }
     }

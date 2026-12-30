@@ -16,6 +16,8 @@
 
 package com.google.cloud.devtools.cloudbuild.v1.stub;
 
+import static com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient.ListBitbucketServerConfigsPagedResponse;
+import static com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient.ListBitbucketServerRepositoriesPagedResponse;
 import static com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient.ListBuildTriggersPagedResponse;
 import static com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient.ListBuildsPagedResponse;
 import static com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient.ListWorkerPoolsPagedResponse;
@@ -24,35 +26,63 @@ import com.google.api.gax.core.BackgroundResource;
 import com.google.api.gax.rpc.OperationCallable;
 import com.google.api.gax.rpc.UnaryCallable;
 import com.google.cloudbuild.v1.ApproveBuildRequest;
+import com.google.cloudbuild.v1.BatchCreateBitbucketServerConnectedRepositoriesRequest;
+import com.google.cloudbuild.v1.BatchCreateBitbucketServerConnectedRepositoriesResponse;
+import com.google.cloudbuild.v1.BatchCreateBitbucketServerConnectedRepositoriesResponseMetadata;
+import com.google.cloudbuild.v1.BitbucketServerConfig;
 import com.google.cloudbuild.v1.Build;
 import com.google.cloudbuild.v1.BuildOperationMetadata;
 import com.google.cloudbuild.v1.BuildTrigger;
 import com.google.cloudbuild.v1.CancelBuildRequest;
+import com.google.cloudbuild.v1.CreateBitbucketServerConfigOperationMetadata;
+import com.google.cloudbuild.v1.CreateBitbucketServerConfigRequest;
 import com.google.cloudbuild.v1.CreateBuildRequest;
 import com.google.cloudbuild.v1.CreateBuildTriggerRequest;
+import com.google.cloudbuild.v1.CreateGitHubEnterpriseConfigOperationMetadata;
+import com.google.cloudbuild.v1.CreateGitHubEnterpriseConfigRequest;
 import com.google.cloudbuild.v1.CreateWorkerPoolOperationMetadata;
 import com.google.cloudbuild.v1.CreateWorkerPoolRequest;
 import com.google.cloudbuild.v1.DefaultServiceAccount;
+import com.google.cloudbuild.v1.DeleteBitbucketServerConfigOperationMetadata;
+import com.google.cloudbuild.v1.DeleteBitbucketServerConfigRequest;
 import com.google.cloudbuild.v1.DeleteBuildTriggerRequest;
+import com.google.cloudbuild.v1.DeleteGitHubEnterpriseConfigOperationMetadata;
+import com.google.cloudbuild.v1.DeleteGitHubEnterpriseConfigRequest;
 import com.google.cloudbuild.v1.DeleteWorkerPoolOperationMetadata;
 import com.google.cloudbuild.v1.DeleteWorkerPoolRequest;
+import com.google.cloudbuild.v1.GetBitbucketServerConfigRequest;
 import com.google.cloudbuild.v1.GetBuildRequest;
 import com.google.cloudbuild.v1.GetBuildTriggerRequest;
 import com.google.cloudbuild.v1.GetDefaultServiceAccountRequest;
+import com.google.cloudbuild.v1.GetGitHubEnterpriseConfigRequest;
 import com.google.cloudbuild.v1.GetWorkerPoolRequest;
+import com.google.cloudbuild.v1.GitHubEnterpriseConfig;
+import com.google.cloudbuild.v1.ListBitbucketServerConfigsRequest;
+import com.google.cloudbuild.v1.ListBitbucketServerConfigsResponse;
+import com.google.cloudbuild.v1.ListBitbucketServerRepositoriesRequest;
+import com.google.cloudbuild.v1.ListBitbucketServerRepositoriesResponse;
 import com.google.cloudbuild.v1.ListBuildTriggersRequest;
 import com.google.cloudbuild.v1.ListBuildTriggersResponse;
 import com.google.cloudbuild.v1.ListBuildsRequest;
 import com.google.cloudbuild.v1.ListBuildsResponse;
+import com.google.cloudbuild.v1.ListGithubEnterpriseConfigsRequest;
+import com.google.cloudbuild.v1.ListGithubEnterpriseConfigsResponse;
 import com.google.cloudbuild.v1.ListWorkerPoolsRequest;
 import com.google.cloudbuild.v1.ListWorkerPoolsResponse;
 import com.google.cloudbuild.v1.ReceiveTriggerWebhookRequest;
 import com.google.cloudbuild.v1.ReceiveTriggerWebhookResponse;
+import com.google.cloudbuild.v1.RegionalWebhookRequest;
+import com.google.cloudbuild.v1.RemoveBitbucketServerConnectedRepositoryRequest;
 import com.google.cloudbuild.v1.RetryBuildRequest;
 import com.google.cloudbuild.v1.RunBuildTriggerRequest;
+import com.google.cloudbuild.v1.UpdateBitbucketServerConfigOperationMetadata;
+import com.google.cloudbuild.v1.UpdateBitbucketServerConfigRequest;
 import com.google.cloudbuild.v1.UpdateBuildTriggerRequest;
+import com.google.cloudbuild.v1.UpdateGitHubEnterpriseConfigOperationMetadata;
+import com.google.cloudbuild.v1.UpdateGitHubEnterpriseConfigRequest;
 import com.google.cloudbuild.v1.UpdateWorkerPoolOperationMetadata;
 import com.google.cloudbuild.v1.UpdateWorkerPoolRequest;
+import com.google.cloudbuild.v1.WebhookRequest;
 import com.google.cloudbuild.v1.WorkerPool;
 import com.google.longrunning.Operation;
 import com.google.longrunning.stub.OperationsStub;
@@ -158,9 +188,171 @@ public abstract class CloudBuildStub implements BackgroundResource {
     throw new UnsupportedOperationException("Not implemented: runBuildTriggerCallable()");
   }
 
+  public UnaryCallable<WebhookRequest, Empty> receiveGitHubDotComWebhookCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: receiveGitHubDotComWebhookCallable()");
+  }
+
+  public UnaryCallable<RegionalWebhookRequest, Empty> receiveRegionalWebhookCallable() {
+    throw new UnsupportedOperationException("Not implemented: receiveRegionalWebhookCallable()");
+  }
+
+  public UnaryCallable<WebhookRequest, Empty> receiveWebhookCallable() {
+    throw new UnsupportedOperationException("Not implemented: receiveWebhookCallable()");
+  }
+
   public UnaryCallable<ReceiveTriggerWebhookRequest, ReceiveTriggerWebhookResponse>
       receiveTriggerWebhookCallable() {
     throw new UnsupportedOperationException("Not implemented: receiveTriggerWebhookCallable()");
+  }
+
+  public OperationCallable<
+          CreateBitbucketServerConfigRequest,
+          BitbucketServerConfig,
+          CreateBitbucketServerConfigOperationMetadata>
+      createBitbucketServerConfigOperationCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: createBitbucketServerConfigOperationCallable()");
+  }
+
+  public UnaryCallable<CreateBitbucketServerConfigRequest, Operation>
+      createBitbucketServerConfigCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: createBitbucketServerConfigCallable()");
+  }
+
+  public OperationCallable<
+          UpdateBitbucketServerConfigRequest,
+          BitbucketServerConfig,
+          UpdateBitbucketServerConfigOperationMetadata>
+      updateBitbucketServerConfigOperationCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: updateBitbucketServerConfigOperationCallable()");
+  }
+
+  public UnaryCallable<UpdateBitbucketServerConfigRequest, Operation>
+      updateBitbucketServerConfigCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: updateBitbucketServerConfigCallable()");
+  }
+
+  public UnaryCallable<GetBitbucketServerConfigRequest, BitbucketServerConfig>
+      getBitbucketServerConfigCallable() {
+    throw new UnsupportedOperationException("Not implemented: getBitbucketServerConfigCallable()");
+  }
+
+  public UnaryCallable<ListBitbucketServerConfigsRequest, ListBitbucketServerConfigsPagedResponse>
+      listBitbucketServerConfigsPagedCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: listBitbucketServerConfigsPagedCallable()");
+  }
+
+  public UnaryCallable<ListBitbucketServerConfigsRequest, ListBitbucketServerConfigsResponse>
+      listBitbucketServerConfigsCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: listBitbucketServerConfigsCallable()");
+  }
+
+  public OperationCallable<
+          DeleteBitbucketServerConfigRequest, Empty, DeleteBitbucketServerConfigOperationMetadata>
+      deleteBitbucketServerConfigOperationCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: deleteBitbucketServerConfigOperationCallable()");
+  }
+
+  public UnaryCallable<DeleteBitbucketServerConfigRequest, Operation>
+      deleteBitbucketServerConfigCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: deleteBitbucketServerConfigCallable()");
+  }
+
+  public UnaryCallable<
+          ListBitbucketServerRepositoriesRequest, ListBitbucketServerRepositoriesPagedResponse>
+      listBitbucketServerRepositoriesPagedCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: listBitbucketServerRepositoriesPagedCallable()");
+  }
+
+  public UnaryCallable<
+          ListBitbucketServerRepositoriesRequest, ListBitbucketServerRepositoriesResponse>
+      listBitbucketServerRepositoriesCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: listBitbucketServerRepositoriesCallable()");
+  }
+
+  public UnaryCallable<RemoveBitbucketServerConnectedRepositoryRequest, Empty>
+      removeBitbucketServerConnectedRepositoryCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: removeBitbucketServerConnectedRepositoryCallable()");
+  }
+
+  public OperationCallable<
+          BatchCreateBitbucketServerConnectedRepositoriesRequest,
+          BatchCreateBitbucketServerConnectedRepositoriesResponse,
+          BatchCreateBitbucketServerConnectedRepositoriesResponseMetadata>
+      batchCreateBitbucketServerConnectedRepositoriesOperationCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: batchCreateBitbucketServerConnectedRepositoriesOperationCallable()");
+  }
+
+  public UnaryCallable<BatchCreateBitbucketServerConnectedRepositoriesRequest, Operation>
+      batchCreateBitbucketServerConnectedRepositoriesCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: batchCreateBitbucketServerConnectedRepositoriesCallable()");
+  }
+
+  public OperationCallable<
+          CreateGitHubEnterpriseConfigRequest,
+          GitHubEnterpriseConfig,
+          CreateGitHubEnterpriseConfigOperationMetadata>
+      createGitHubEnterpriseConfigOperationCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: createGitHubEnterpriseConfigOperationCallable()");
+  }
+
+  public UnaryCallable<CreateGitHubEnterpriseConfigRequest, Operation>
+      createGitHubEnterpriseConfigCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: createGitHubEnterpriseConfigCallable()");
+  }
+
+  public OperationCallable<
+          UpdateGitHubEnterpriseConfigRequest,
+          GitHubEnterpriseConfig,
+          UpdateGitHubEnterpriseConfigOperationMetadata>
+      updateGitHubEnterpriseConfigOperationCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: updateGitHubEnterpriseConfigOperationCallable()");
+  }
+
+  public UnaryCallable<UpdateGitHubEnterpriseConfigRequest, Operation>
+      updateGitHubEnterpriseConfigCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: updateGitHubEnterpriseConfigCallable()");
+  }
+
+  public UnaryCallable<GetGitHubEnterpriseConfigRequest, GitHubEnterpriseConfig>
+      getGitHubEnterpriseConfigCallable() {
+    throw new UnsupportedOperationException("Not implemented: getGitHubEnterpriseConfigCallable()");
+  }
+
+  public UnaryCallable<ListGithubEnterpriseConfigsRequest, ListGithubEnterpriseConfigsResponse>
+      listGitHubEnterpriseConfigsCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: listGitHubEnterpriseConfigsCallable()");
+  }
+
+  public OperationCallable<
+          DeleteGitHubEnterpriseConfigRequest, Empty, DeleteGitHubEnterpriseConfigOperationMetadata>
+      deleteGitHubEnterpriseConfigOperationCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: deleteGitHubEnterpriseConfigOperationCallable()");
+  }
+
+  public UnaryCallable<DeleteGitHubEnterpriseConfigRequest, Operation>
+      deleteGitHubEnterpriseConfigCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: deleteGitHubEnterpriseConfigCallable()");
   }
 
   public OperationCallable<CreateWorkerPoolRequest, WorkerPool, CreateWorkerPoolOperationMetadata>

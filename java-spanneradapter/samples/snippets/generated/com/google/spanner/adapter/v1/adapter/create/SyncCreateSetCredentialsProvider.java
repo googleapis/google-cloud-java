@@ -18,9 +18,9 @@ package com.google.spanner.adapter.v1.samples;
 
 // [START spanner_v1_generated_Adapter_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.spanner.adapter.v1.AdapterClient;
 import com.google.spanner.adapter.v1.AdapterSettings;
-import com.google.spanner.adapter.v1.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,12 +33,15 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     AdapterSettings adapterSettings =
         AdapterSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     AdapterClient adapterClient = AdapterClient.create(adapterSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    adapterClient.close();
   }
 }
 // [END spanner_v1_generated_Adapter_Create_SetCredentialsProvider_sync]

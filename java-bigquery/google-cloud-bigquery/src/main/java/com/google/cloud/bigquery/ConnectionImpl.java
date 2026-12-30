@@ -1141,7 +1141,7 @@ class ConnectionImpl implements Connection {
             i); // mapping for getting against the field name in the result set
       }
       root = new VectorSchemaRoot(vectors);
-      loader = new VectorLoader(root);
+      loader = ArrowDeserializer.createVectorLoader(root);
     }
 
     /**

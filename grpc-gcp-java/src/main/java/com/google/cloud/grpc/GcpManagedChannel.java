@@ -2184,10 +2184,11 @@ public class GcpManagedChannel extends ManagedChannel {
   }
 
   /**
-   * Returns a {@link ChannelRef} from the pool for a binding call. If round-robin on bind is
-   * enabled, uses {@link #getChannelRefRoundRobin()} otherwise {@link #getChannelRef(String)}
+   * Returns a {@link GcpManagedChannel.ChannelRef} from the pool for a binding call. If round-robin
+   * on bind is enabled, uses {@link #getChannelRefRoundRobin()} otherwise {@link
+   * #getChannelRef(String)}
    *
-   * @return {@link ChannelRef} channel to use for a call.
+   * @return {@link GcpManagedChannel.ChannelRef} channel to use for a call.
    */
   protected ChannelRef getChannelRefForBind() {
     ChannelRef channelRef;
@@ -2208,10 +2209,10 @@ public class GcpManagedChannel extends ManagedChannel {
   }
 
   /**
-   * Returns a {@link ChannelRef} from the pool in round-robin manner. Creates a new channel in the
-   * pool until the pool reaches its max size.
+   * Returns a {@link GcpManagedChannel.ChannelRef} from the pool in round-robin manner. Creates a
+   * new channel in the pool until the pool reaches its max size.
    *
-   * @return {@link ChannelRef}
+   * @return {@link GcpManagedChannel.ChannelRef}
    */
   protected synchronized ChannelRef getChannelRefRoundRobin() {
     ChannelRef first = createFirstChannel();
@@ -2235,11 +2236,12 @@ public class GcpManagedChannel extends ManagedChannel {
   }
 
   /**
-   * Pick a {@link ChannelRef} (and create a new one if necessary). If notReadyFallbackEnabled is
-   * true in the {@link GcpResiliencyOptions} then instead of a channel in a non-READY state another
-   * channel in the READY state and having picker load below the maximum allowed threshold will be
-   * provided if available. Subsequent calls with the same affinity key will provide the same
-   * fallback channel as long as the fallback channel is in the READY state.
+   * Pick a {@link GcpManagedChannel.ChannelRef} (and create a new one if necessary). If
+   * notReadyFallbackEnabled is true in the {@link GcpManagedChannelOptions.GcpResiliencyOptions}
+   * then instead of a channel in a non-READY state another channel in the READY state and having
+   * picker load below the maximum allowed threshold will be provided if available. Subsequent calls
+   * with the same affinity key will provide the same fallback channel as long as the fallback
+   * channel is in the READY state.
    *
    * @param key affinity key. If it is specified, pick the ChannelRef bound with the affinity key.
    *     Otherwise pick using the lowest picker load: active streams plus active error penalty.
@@ -2322,9 +2324,10 @@ public class GcpManagedChannel extends ManagedChannel {
   }
 
   /**
-   * Picks a {@link ChannelRef} using a caller-owned reference instead of grpc-gcp's affinity map. A
-   * reference remains sticky while its delegate is open, including while the channel drains, and
-   * re-resolves after delegate shutdown or an explicit request to use a different channel.
+   * Picks a {@link GcpManagedChannel.ChannelRef} using a caller-owned reference instead of
+   * grpc-gcp's affinity map. A reference remains sticky while its delegate is open, including while
+   * the channel drains, and re-resolves after delegate shutdown or an explicit request to use a
+   * different channel.
    */
   protected ChannelRef getChannelRefByAffinityRef(ChannelAffinityRef affinityRef) {
     // Retry if another thread updates the caller-owned affinity ref while we are picking a channel.

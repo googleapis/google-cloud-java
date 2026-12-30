@@ -19,7 +19,6 @@ package com.google.cloud.bigquery.datapolicies.v2.samples;
 // [START bigquerydatapolicy_v2_generated_DataPolicyService_Create_SetEndpoint_sync]
 import com.google.cloud.bigquery.datapolicies.v2.DataPolicyServiceClient;
 import com.google.cloud.bigquery.datapolicies.v2.DataPolicyServiceSettings;
-import com.google.cloud.bigquery.datapolicies.v2.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     DataPolicyServiceSettings dataPolicyServiceSettings =
         DataPolicyServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     DataPolicyServiceClient dataPolicyServiceClient =
         DataPolicyServiceClient.create(dataPolicyServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    dataPolicyServiceClient.close();
   }
 }
 // [END bigquerydatapolicy_v2_generated_DataPolicyService_Create_SetEndpoint_sync]

@@ -16,6 +16,8 @@
 
 package com.google.cloud.spanner;
 
+import static com.google.cloud.spanner.OperationCallSettingsTestHelper.createFixedDelayPollAlgorithm;
+import static com.google.cloud.spanner.OperationCallSettingsTestHelper.setInitialCallRetrySettings;
 import static com.google.cloud.spanner.SpannerApiFutures.get;
 import static com.google.cloud.spanner.testing.TimestampHelper.afterDays;
 import static com.google.common.truth.Truth.assertThat;
@@ -28,7 +30,7 @@ import com.google.api.gax.longrunning.OperationTimedPollAlgorithm;
 import com.google.api.gax.paging.Page;
 import com.google.api.gax.retrying.RetrySettings;
 import com.google.api.gax.retrying.RetryingFuture;
-import com.google.api.gax.rpc.UnaryCallSettings;
+import com.google.api.gax.rpc.OperationCallSettings;
 import com.google.cloud.Identity;
 import com.google.cloud.NoCredentials;
 import com.google.cloud.Policy;
@@ -36,6 +38,7 @@ import com.google.cloud.Role;
 import com.google.cloud.Timestamp;
 import com.google.cloud.spanner.DatabaseInfo.State;
 import com.google.cloud.spanner.MockSpannerServiceImpl.SimulatedExecutionTime;
+import com.google.cloud.spanner.admin.database.v1.stub.DatabaseAdminStubSettings;
 import com.google.longrunning.Operation;
 import com.google.protobuf.InvalidProtocolBufferException;
 import com.google.rpc.ErrorInfo;
@@ -115,75 +118,17 @@ public class DatabaseAdminClientTest {
             .setRpcTimeoutMultiplier(1.5)
             .setTotalTimeoutDuration(Duration.ofMinutes(48L))
             .build();
-    builder
-        .getDatabaseAdminStubSettingsBuilder()
-        .createBackupOperationSettings()
-        .setInitialCallSettings(
-            UnaryCallSettings.<CreateBackupRequest, OperationSnapshot>newUnaryCallSettingsBuilder()
-                .setRetrySettings(longRunningInitialRetrySettings)
-                .build());
-    builder
-        .getDatabaseAdminStubSettingsBuilder()
-        .createBackupOperationSettings()
-        .setPollingAlgorithm(
-            OperationTimedPollAlgorithm.create(
-                RetrySettings.newBuilder()
-                    .setInitialRpcTimeoutDuration(Duration.ofMillis(20L))
-                    .setInitialRetryDelayDuration(Duration.ofMillis(10L))
-                    .setMaxRetryDelayDuration(Duration.ofMillis(150L))
-                    .setMaxRpcTimeoutDuration(Duration.ofMillis(150L))
-                    .setMaxAttempts(10)
-                    .setTotalTimeoutDuration(Duration.ofMillis(5000L))
-                    .setRetryDelayMultiplier(1.3)
-                    .setRpcTimeoutMultiplier(1.3)
-                    .build()));
-
-    builder
-        .getDatabaseAdminStubSettingsBuilder()
-        .createDatabaseOperationSettings()
-        .setInitialCallSettings(
-            UnaryCallSettings
-                .<CreateDatabaseRequest, OperationSnapshot>newUnaryCallSettingsBuilder()
-                .setRetrySettings(longRunningInitialRetrySettings)
-                .build());
-    builder
-        .getDatabaseAdminStubSettingsBuilder()
-        .createDatabaseOperationSettings()
-        .setPollingAlgorithm(
-            OperationTimedPollAlgorithm.create(
-                RetrySettings.newBuilder()
-                    .setInitialRpcTimeoutDuration(Duration.ofMillis(20L))
-                    .setInitialRetryDelayDuration(Duration.ofMillis(10L))
-                    .setMaxRetryDelayDuration(Duration.ofMillis(150L))
-                    .setMaxRpcTimeoutDuration(Duration.ofMillis(150L))
-                    .setMaxAttempts(10)
-                    .setTotalTimeoutDuration(Duration.ofMillis(5000L))
-                    .setRetryDelayMultiplier(1.3)
-                    .setRpcTimeoutMultiplier(1.3)
-                    .build()));
-    builder
-        .getDatabaseAdminStubSettingsBuilder()
-        .restoreDatabaseOperationSettings()
-        .setInitialCallSettings(
-            UnaryCallSettings
-                .<RestoreDatabaseRequest, OperationSnapshot>newUnaryCallSettingsBuilder()
-                .setRetrySettings(longRunningInitialRetrySettings)
-                .build());
-    builder
-        .getDatabaseAdminStubSettingsBuilder()
-        .restoreDatabaseOperationSettings()
-        .setPollingAlgorithm(
-            OperationTimedPollAlgorithm.create(
-                RetrySettings.newBuilder()
-                    .setInitialRpcTimeoutDuration(Duration.ofMillis(20L))
-                    .setInitialRetryDelayDuration(Duration.ofMillis(10L))
-                    .setMaxRetryDelayDuration(Duration.ofMillis(150L))
-                    .setMaxRpcTimeoutDuration(Duration.ofMillis(150L))
-                    .setMaxAttempts(10)
-                    .setTotalTimeoutDuration(Duration.ofMillis(5000L))
-                    .setRetryDelayMultiplier(1.3)
-                    .setRpcTimeoutMultiplier(1.3)
-                    .build()));
+    DatabaseAdminStubSettings.Builder stubSettings = builder.getDatabaseAdminStubSettingsBuilder();
+    OperationTimedPollAlgorithm pollingAlgorithm =
+        createFixedDelayPollAlgorithm(Duration.ofMillis(1L));
+    for (OperationCallSettings.Builder<?, ?, ?> operationSettings :
+        Arrays.asList(
+            stubSettings.createBackupOperationSettings(),
+            stubSettings.createDatabaseOperationSettings(),
+            stubSettings.restoreDatabaseOperationSettings())) {
+      setInitialCallRetrySettings(operationSettings, longRunningInitialRetrySettings)
+          .setPollingAlgorithm(pollingAlgorithm);
+    }
     builder.setRetryAdministrativeRequestsSettings(
         SpannerOptions.Builder.DEFAULT_ADMIN_REQUESTS_LIMIT_EXCEEDED_RETRY_SETTINGS.toBuilder()
             .setInitialRetryDelayDuration(Duration.ofNanos(1L))

@@ -57,33 +57,31 @@ public final class CustomTargetingKeyMessagesProto extends com.google.protobuf.G
           + ";google/ads/admanager/v1/custom_targeting_key_messages.proto\022\027google.ads.admana"
           + "ger.v1\0328google/ads/admanager/v1/custom_t"
           + "argeting_key_enums.proto\032\037google/api/fie"
-          + "ld_behavior.proto\032\031google/api/resource.proto\"\362\005\n"
+          + "ld_behavior.proto\032\031google/api/resource.proto\"\250\005\n"
           + "\022CustomTargetingKey\022\022\n"
-          + "\004name\030\001 \001(\tB\004\342A\001\010\022,\n"
-          + "\027custom_targeting_key_id\030\002"
-          + " \001(\003B\006\030\001\342A\001\003H\000\210\001\001\022\036\n"
-          + "\013ad_tag_name\030\003 \001(\tB\004\342A\001\005H\001\210\001\001\022\037\n"
-          + "\014display_name\030\004 \001(\tB\004\342A\001\001H\002\210\001\001\022c\n"
-          + "\004type\030\005 \001(\0162J.google.ads.admanager.v1.C"
-          + "ustomTargetingKeyTypeEnum.CustomTargetingKeyTypeB\004\342A\001\002H\003\210\001\001\022i\n"
-          + "\006status\030\006 \001(\0162N.google.ads.admanager.v1.CustomTargetingKey"
-          + "StatusEnum.CustomTargetingKeyStatusB\004\342A\001\003H\004\210\001\001\022\202\001\n"
-          + "\017reportable_type\030\007 \001(\0162^.google.ads.admanager.v1.CustomTargetingKeyRep"
-          + "ortableTypeEnum.CustomTargetingKeyReportableTypeB\004\342A\001\002H\005\210\001\001:\236\001\352A\232\001\n"
-          + "+admanager.googleapis.com/CustomTargetingKey\022Bnetwork"
-          + "s/{network_code}/customTargetingKeys/{cu"
-          + "stom_targeting_key}*\023customTargetingKeys2\022customTargetingKeyB\032\n"
-          + "\030_custom_targeting_key_idB\016\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\022\036\n"
+          + "\013ad_tag_name\030\003 \001(\tB\004\342A\001\005H\000\210\001\001\022\037\n"
+          + "\014display_name\030\004 \001(\tB\004\342A\001\001H\001\210\001\001\022c\n"
+          + "\004type\030\005 \001(\0162J.google.ads.admanager.v1.CustomT"
+          + "argetingKeyTypeEnum.CustomTargetingKeyTypeB\004\342A\001\002H\002\210\001\001\022i\n"
+          + "\006status\030\006 \001(\0162N.google.ads.admanager.v1.CustomTargetingKeyStatus"
+          + "Enum.CustomTargetingKeyStatusB\004\342A\001\003H\003\210\001\001\022\202\001\n"
+          + "\017reportable_type\030\007 \001(\0162^.google.ads."
+          + "admanager.v1.CustomTargetingKeyReportabl"
+          + "eTypeEnum.CustomTargetingKeyReportableTypeB\004\342A\001\002H\004\210\001\001:\236\001\352A\232\001\n"
+          + "+admanager.googleapis.com/CustomTargetingKey\022Bnetworks/{net"
+          + "work_code}/customTargetingKeys/{custom_t"
+          + "argeting_key}*\023customTargetingKeys2\022customTargetingKeyB\016\n"
           + "\014_ad_tag_nameB\017\n\r"
           + "_display_nameB\007\n"
           + "\005_typeB\t\n"
           + "\007_statusB\022\n"
           + "\020_reportable_typeB\323\001\n"
-          + "\033com.google.ads.admanager.v1B\037CustomTargetingKeyMessagesProtoP\001Z@google.gol"
-          + "ang.org/genproto/googleapis/ads/admanage"
-          + "r/v1;admanager\252\002\027Google.Ads.AdManager.V1"
-          + "\312\002\027Google\\Ads\\AdManager\\V1\352\002\032Google::Ads"
-          + "::AdManager::V1b\006proto3"
+          + "\033com.google.ads.admanager.v1B\037CustomTargetingKeyMessagesProtoP\001Z@goog"
+          + "le.golang.org/genproto/googleapis/ads/ad"
+          + "manager/v1;admanager\252\002\027Google.Ads.AdMana"
+          + "ger.V1\312\002\027Google\\Ads\\AdManager\\V1\352\002\032Googl"
+          + "e::Ads::AdManager::V1b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -99,13 +97,7 @@ public final class CustomTargetingKeyMessagesProto extends com.google.protobuf.G
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_CustomTargetingKey_descriptor,
             new java.lang.String[] {
-              "Name",
-              "CustomTargetingKeyId",
-              "AdTagName",
-              "DisplayName",
-              "Type",
-              "Status",
-              "ReportableType",
+              "Name", "AdTagName", "DisplayName", "Type", "Status", "ReportableType",
             });
     descriptor.resolveAllFeaturesImmutable();
     com.google.ads.admanager.v1.CustomTargetingKeyEnumsProto.getDescriptor();

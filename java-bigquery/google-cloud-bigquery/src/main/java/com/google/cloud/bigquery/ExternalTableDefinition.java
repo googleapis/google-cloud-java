@@ -309,8 +309,8 @@ public abstract class ExternalTableDefinition extends TableDefinition {
    * Returns whether BigQuery should allow extra values that are not represented in the table
    * schema. If true, the extra values are ignored. If false, records with extra columns are treated
    * as bad records, and if there are too many bad records, an invalid error is returned in the job
-   * result. The default value is false. The value of {@link #getFormatOptions()} determines what
-   * BigQuery treats as an extra value.
+   * result. The default value is false. The value of {@link #getFormatOptions getFormatOptions()}
+   * determines what BigQuery treats as an extra value.
    *
    * @see <a
    *     href="https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#ExternalDataConfiguration.FIELDS.ignore_unknown_values">

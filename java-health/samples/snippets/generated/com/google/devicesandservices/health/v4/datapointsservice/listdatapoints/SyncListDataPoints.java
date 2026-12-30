@@ -33,7 +33,7 @@ public class SyncListDataPoints {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
       ListDataPointsRequest request =
           ListDataPointsRequest.newBuilder()
@@ -41,6 +41,7 @@ public class SyncListDataPoints {
               .setPageSize(883849137)
               .setPageToken("pageToken873572522")
               .setFilter("filter-1274492040")
+              .setDataSourceFamily("dataSourceFamily586548265")
               .build();
       for (DataPoint element : dataPointsServiceClient.listDataPoints(request).iterateAll()) {
         // doThingsWith(element);

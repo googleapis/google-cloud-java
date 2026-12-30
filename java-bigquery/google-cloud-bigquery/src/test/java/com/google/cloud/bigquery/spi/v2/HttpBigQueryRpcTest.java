@@ -270,7 +270,8 @@ public class HttpBigQueryRpcTest {
     @Test
     public void testListDatasetsTelemetry() throws Exception {
       setMockResponse(
-          "{\"kind\":\"bigquery#datasetList\",\"datasets\":[], \"nextPageToken\":\"next-page-token\"}");
+          "{\"kind\":\"bigquery#datasetList\",\"datasets\":[],"
+              + " \"nextPageToken\":\"next-page-token\"}");
 
       rpc.listDatasetsSkipExceptionTranslation(PROJECT_ID, new HashMap<>());
 
@@ -286,7 +287,8 @@ public class HttpBigQueryRpcTest {
     @Test
     public void testListProjects() throws Exception {
       setMockResponse(
-          "{\"kind\":\"bigquery#projectList\",\"projects\":[{\"id\":\"p1\",\"friendlyName\":\"Project 1\"}], \"nextPageToken\":\"token2\"}");
+          "{\"kind\":\"bigquery#projectList\",\"projects\":[{\"id\":\"p1\",\"friendlyName\":\"Project"
+              + " 1\"}], \"nextPageToken\":\"token2\"}");
 
       Map<BigQueryRpc.Option, Object> options = new java.util.HashMap<>();
       options.put(BigQueryRpc.Option.MAX_RESULTS, 10L);
@@ -593,7 +595,8 @@ public class HttpBigQueryRpcTest {
     @Test
     public void testListRoutinesTelemetry() throws Exception {
       setMockResponse(
-          "{\"kind\":\"bigquery#routineList\",\"routines\":[], \"nextPageToken\":\"next-page-token\"}");
+          "{\"kind\":\"bigquery#routineList\",\"routines\":[],"
+              + " \"nextPageToken\":\"next-page-token\"}");
 
       rpc.listRoutinesSkipExceptionTranslation(PROJECT_ID, DATASET_ID, new HashMap<>());
 
@@ -1117,7 +1120,9 @@ public class HttpBigQueryRpcTest {
       mockResponse.setStatusCode(400);
       mockResponse.setContentType(Json.MEDIA_TYPE);
       mockResponse.setContent(
-          "{\"error\":{\"code\":400,\"message\":\"Invalid request\",\"errors\":[{\"message\":\"Invalid request\",\"domain\":\"global\",\"reason\":\"invalid\"}]}}");
+          "{\"error\":{\"code\":400,\"message\":\"Invalid"
+              + " request\",\"errors\":[{\"message\":\"Invalid"
+              + " request\",\"domain\":\"global\",\"reason\":\"invalid\"}]}}");
 
       assertThrows(
           IOException.class,

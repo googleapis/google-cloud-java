@@ -145,12 +145,13 @@ public final class Exceptions {
   }
 
   /**
-   * Converts a {@link com.google.rpc.Status} into a {@link StorageException}, if possible. Examines
-   * the embedded {@link StorageError}, and returns a {@link StreamFinalizedException}, {@link
-   * StreamNotFound}, {@link SchemaMismatchedException}, {@link OffsetOutOfRange}, or {@link
-   * OffsetAlreadyExists} (all derive from {@link StorageException}). If there is no {@code
-   * StorageError}, or the {@code StorageError} code is not mapped, this method returns {@code
-   * null}. See the <a
+   * Converts a {@link com.google.rpc.Status} into a {@link Exceptions.StorageException}, if
+   * possible. Examines the embedded {@link com.google.cloud.bigquery.storage.v1.StorageError
+   * StorageError}, and returns a {@link Exceptions.StreamFinalizedException}, {@link
+   * Exceptions.StreamNotFound}, {@link Exceptions.SchemaMismatchedException}, {@link
+   * Exceptions.OffsetOutOfRange}, or {@link Exceptions.OffsetAlreadyExists} (all derive from {@link
+   * Exceptions.StorageException}). If there is no {@code StorageError}, or the {@code StorageError}
+   * code is not mapped, this method returns {@code null}. See the <a
    * href="https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.cloud.bigquery.storage.v1#google.cloud.bigquery.storage.v1.StorageError">StorageError
    * RPC reference</a> for the {@code StorageErrorCode} enum values mapped by this method, and <a
    * href="https://docs.cloud.google.com/bigquery/docs/write-api-grpc#error_handling">Storage Write
@@ -218,12 +219,13 @@ public final class Exceptions {
   }
 
   /**
-   * Converts a {@link Throwable} into a {@link StorageException}, if possible. Examines the
-   * embedded {@link StorageError}, and returns a {@link StreamFinalizedException}, {@link
-   * StreamNotFound}, {@link SchemaMismatchedException}, {@link OffsetOutOfRange}, or {@link
-   * OffsetAlreadyExists} (all derive from {@link StorageException}). If there is no {@code
-   * StorageError}, or the {@code StorageError} code is not mapped, this method returns {@code
-   * null}. See the <a
+   * Converts a {@link Throwable} into a {@link Exceptions.StorageException}, if possible. Examines
+   * the embedded {@link com.google.cloud.bigquery.storage.v1.StorageError StorageError}, and
+   * returns a {@link Exceptions.StreamFinalizedException}, {@link Exceptions.StreamNotFound},
+   * {@link Exceptions.SchemaMismatchedException}, {@link Exceptions.OffsetOutOfRange}, or {@link
+   * Exceptions.OffsetAlreadyExists} (all derive from {@link Exceptions.StorageException}). If there
+   * is no {@code StorageError}, or the {@code StorageError} code is not mapped, this method returns
+   * {@code null}. See the <a
    * href="https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.cloud.bigquery.storage.v1#google.cloud.bigquery.storage.v1.StorageError">StorageError
    * RPC reference</a> for the {@code StorageErrorCode} enum values mapped by this method, and <a
    * href="https://docs.cloud.google.com/bigquery/docs/write-api-grpc#error_handling">Storage Write
@@ -238,7 +240,7 @@ public final class Exceptions {
 
   /**
    * This class has a typo in the name. It will be removed soon. Please use {@link
-   * AppendSerializationError}
+   * Exceptions.AppendSerializationError}
    */
   public static class AppendSerializtionError extends StatusRuntimeException {
     private final Map<Integer, String> rowIndexToErrorMessage;
@@ -264,10 +266,10 @@ public final class Exceptions {
   }
 
   /**
-   * This exception is thrown from {@link SchemaAwareStreamWriter#append(Iterable)} when the client
-   * side Proto serialization fails. It can also be thrown by the server in case rows contains
-   * invalid data. The exception contains a Map of indexes of faulty rows and the corresponding
-   * error message.
+   * This exception is thrown from {@link SchemaAwareStreamWriter#append(java.lang.Iterable)
+   * SchemaAwareStreamWriter#append(Iterable)} when the client side Proto serialization fails. It
+   * can also be thrown by the server in case rows contains invalid data. The exception contains a
+   * Map of indexes of faulty rows and the corresponding error message.
    */
   public static class AppendSerializationError extends AppendSerializtionError {
 
@@ -416,7 +418,7 @@ public final class Exceptions {
 
   /**
    * This class is replaced by a generic one. It will be removed soon. Please use {@link
-   * DataHasUnknownFieldException}
+   * Exceptions.DataHasUnknownFieldException}
    */
   public static final class JsonDataHasUnknownFieldException extends DataHasUnknownFieldException {
     protected JsonDataHasUnknownFieldException(String jsonFieldName) {

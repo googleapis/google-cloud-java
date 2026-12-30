@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
  *   CreateVehicleRequest request =
  *       CreateVehicleRequest.newBuilder()
@@ -214,8 +214,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of VehicleServiceSettings to
  * create(). For example:
@@ -227,12 +228,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * VehicleServiceSettings vehicleServiceSettings =
  *     VehicleServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create(vehicleServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * vehicleServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -242,10 +246,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * VehicleServiceSettings vehicleServiceSettings =
  *     VehicleServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create(vehicleServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * vehicleServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -343,7 +350,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   CreateVehicleRequest request =
    *       CreateVehicleRequest.newBuilder()
@@ -365,8 +372,14 @@ public class VehicleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Instantiates a new vehicle associated with an on-demand rideshare or deliveries provider. Each
-   * `Vehicle` must have a unique vehicle ID.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createVehicle(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VehicleServiceSettings}.
+   *
+   * <p>Instantiates a new vehicle associated with an on-demand rideshare or deliveries provider.
+   * Each `Vehicle` must have a unique vehicle ID.
    *
    * <p>The following `Vehicle` fields are required when creating a `Vehicle`:
    *
@@ -405,7 +418,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   CreateVehicleRequest request =
    *       CreateVehicleRequest.newBuilder()
@@ -435,7 +448,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   GetVehicleRequest request =
    *       GetVehicleRequest.newBuilder()
@@ -457,7 +470,13 @@ public class VehicleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a vehicle from the Fleet Engine.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getVehicle(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VehicleServiceSettings}.
+   *
+   * <p>Returns a vehicle from the Fleet Engine.
    *
    * <p>Sample code:
    *
@@ -466,7 +485,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   GetVehicleRequest request =
    *       GetVehicleRequest.newBuilder()
@@ -498,7 +517,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   VehicleName name = VehicleName.of("[PROVIDER]", "[VEHICLE]");
    *   vehicleServiceClient.deleteVehicle(name);
@@ -529,7 +548,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   String name = VehicleName.of("[PROVIDER]", "[VEHICLE]").toString();
    *   vehicleServiceClient.deleteVehicle(name);
@@ -559,7 +578,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   DeleteVehicleRequest request =
    *       DeleteVehicleRequest.newBuilder()
@@ -579,7 +598,13 @@ public class VehicleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a Vehicle from the Fleet Engine.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteVehicle(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VehicleServiceSettings}.
+   *
+   * <p>Deletes a Vehicle from the Fleet Engine.
    *
    * <p>Returns FAILED_PRECONDITION if the Vehicle has active Trips. assigned to it.
    *
@@ -590,7 +615,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   DeleteVehicleRequest request =
    *       DeleteVehicleRequest.newBuilder()
@@ -635,7 +660,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   UpdateVehicleRequest request =
    *       UpdateVehicleRequest.newBuilder()
@@ -657,7 +682,13 @@ public class VehicleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Writes updated vehicle data to the Fleet Engine.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateVehicle(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VehicleServiceSettings}.
+   *
+   * <p>Writes updated vehicle data to the Fleet Engine.
    *
    * <p>When updating a `Vehicle`, the following fields cannot be updated since they are managed by
    * the server:
@@ -683,7 +714,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   UpdateVehicleRequest request =
    *       UpdateVehicleRequest.newBuilder()
@@ -716,7 +747,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   UpdateVehicleAttributesRequest request =
    *       UpdateVehicleAttributesRequest.newBuilder()
@@ -739,8 +770,15 @@ public class VehicleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Partially updates a vehicle's attributes. Only the attributes mentioned in the request will be
-   * updated, other attributes will NOT be altered. Note: this is different in `UpdateVehicle`,
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateVehicleAttributes(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VehicleServiceSettings}.
+   *
+   * <p>Partially updates a vehicle's attributes. Only the attributes mentioned in the request will
+   * be updated, other attributes will NOT be altered. Note: this is different in `UpdateVehicle`,
    * where the whole `attributes` field will be replaced by the one in `UpdateVehicleRequest`,
    * attributes not in the request would be removed.
    *
@@ -751,7 +789,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   UpdateVehicleAttributesRequest request =
    *       UpdateVehicleAttributesRequest.newBuilder()
@@ -782,7 +820,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   ListVehiclesRequest request =
    *       ListVehiclesRequest.newBuilder()
@@ -826,7 +864,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   ListVehiclesRequest request =
    *       ListVehiclesRequest.newBuilder()
@@ -862,7 +900,15 @@ public class VehicleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a paginated list of vehicles associated with a provider that match the request options.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listVehicles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VehicleServiceSettings}.
+   *
+   * <p>Returns a paginated list of vehicles associated with a provider that match the request
+   * options.
    *
    * <p>Sample code:
    *
@@ -871,7 +917,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   ListVehiclesRequest request =
    *       ListVehiclesRequest.newBuilder()
@@ -921,7 +967,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   SearchVehiclesRequest request =
    *       SearchVehiclesRequest.newBuilder()
@@ -955,7 +1001,13 @@ public class VehicleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of vehicles that match the request options.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code searchVehicles(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VehicleServiceSettings}.
+   *
+   * <p>Returns a list of vehicles that match the request options.
    *
    * <p>Sample code:
    *
@@ -964,7 +1016,7 @@ public class VehicleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create()) {
    *   SearchVehiclesRequest request =
    *       SearchVehiclesRequest.newBuilder()

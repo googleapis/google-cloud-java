@@ -145,9 +145,9 @@ public class TableInfo implements Serializable {
     /**
      * Sets the labels applied to this table.
      *
-     * <p>When used with {@link BigQuery#update(TableInfo, TableOption...)}, setting {@code labels}
-     * to {@code null} removes all labels; otherwise all keys that are mapped to {@code null} values
-     * are removed and other keys are updated to their respective values.
+     * <p>When used with {@link BigQuery#update(TableInfo, BigQuery.TableOption[])}, setting {@code
+     * labels} to {@code null} removes all labels; otherwise all keys that are mapped to {@code
+     * null} values are removed and other keys are updated to their respective values.
      *
      * @see <a href="https://docs.cloud.google.com/bigquery/docs/labels-intro">Introduction to
      *     labels</a>

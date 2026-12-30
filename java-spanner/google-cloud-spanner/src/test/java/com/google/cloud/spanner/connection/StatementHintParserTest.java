@@ -21,6 +21,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assume.assumeTrue;
 
 import com.google.cloud.spanner.Dialect;
 import com.google.common.collect.ImmutableMap;
@@ -200,6 +201,77 @@ public class StatementHintParserTest {
     assertInvalidHints("@{statement_tag value1}");
     assertInvalidHints("@{statement_tag='value1}");
     assertInvalidHints("@{statement_tag=value1'}");
+  }
+
+  @Test
+  public void testPostgreSqlHintTokenLexing() {
+    assumeTrue(dialect == Dialect.POSTGRESQL);
+
+    StatementHintParser parser = parserFor("/*@ STATEMENT_TAG='*/ SELECT 1 /*' */ DELETE FROM t");
+    assertTrue(parser.hasStatementHints());
+    assertEquals(
+        ImmutableMap.of("STATEMENT_TAG", "*/ SELECT 1 /*"), parser.getClientSideStatementHints());
+    assertEquals(" DELETE FROM t", parser.getSqlWithoutClientSideHints());
+
+    parser = parserFor("/*@ STATEMENT_TAG='/*' */ DELETE FROM t WHERE col = '*/ SELECT 1'");
+    assertTrue(parser.hasStatementHints());
+    assertEquals(ImmutableMap.of("STATEMENT_TAG", "/*"), parser.getClientSideStatementHints());
+    assertEquals(" DELETE FROM t WHERE col = '*/ SELECT 1'", parser.getSqlWithoutClientSideHints());
+
+    parser = parserFor("/*@ -- */ SELECT 1 /*\nSTATEMENT_TAG='x' */ DELETE FROM t");
+    assertTrue(parser.hasStatementHints());
+    assertEquals(ImmutableMap.of("STATEMENT_TAG", "x"), parser.getClientSideStatementHints());
+    assertEquals(" DELETE FROM t", parser.getSqlWithoutClientSideHints());
+
+    parser = parserFor("/*@ statement_tag='a''*/ SELECT 1 --' */ DELETE FROM t");
+    assertTrue(parser.hasStatementHints());
+    assertEquals(
+        ImmutableMap.of("statement_tag", "a''*/ SELECT 1 --"),
+        parser.getClientSideStatementHints());
+    assertEquals(" DELETE FROM t", parser.getSqlWithoutClientSideHints());
+
+    parser = parserFor("-- */\n/*@ statement_tag='foo\\' */ SELECT 1");
+    assertTrue(parser.hasStatementHints());
+    assertEquals(ImmutableMap.of("statement_tag", "foo\\"), parser.getClientSideStatementHints());
+    assertEquals(" SELECT 1", parser.getSqlWithoutClientSideHints());
+
+    String splitStart = "/ * @ STATEMENT_TAG='x' * / DELETE FROM t";
+    parser = parserFor(splitStart);
+    assertFalse(parser.hasStatementHints());
+    assertEquals(NO_HINTS, parser.getClientSideStatementHints());
+    assertSame(splitStart, parser.getSqlWithoutClientSideHints());
+
+    String outerNested = "/* outer /*@ statement_tag='x' */ still */ SELECT 1";
+    parser = parserFor(outerNested);
+    assertFalse(parser.hasStatementHints());
+    assertEquals(NO_HINTS, parser.getClientSideStatementHints());
+    assertSame(outerNested, parser.getSqlWithoutClientSideHints());
+
+    assertInvalidHints("/*@ STATEMENT_TAG='x' * / DELETE FROM t");
+    assertInvalidHints("/*@*/ SELECT 1");
+    assertInvalidHints("/*@ */ SELECT 1");
+    assertInvalidHints("/*@ statement_tag='x', */ SELECT 1");
+    assertInvalidHints("/*@ statement_tag='x'");
+  }
+
+  @Test
+  public void testGoogleSqlHintBackslashEscapes() {
+    assumeTrue(dialect == Dialect.GOOGLE_STANDARD_SQL);
+
+    StatementHintParser parser =
+        parserFor("@{STATEMENT_TAG='\\' } DELETE FROM t -- \\''} SELECT 1");
+    assertTrue(parser.hasStatementHints());
+    assertEquals(
+        ImmutableMap.of("STATEMENT_TAG", "\\' } DELETE FROM t -- \\'"),
+        parser.getClientSideStatementHints());
+    assertEquals(" SELECT 1", parser.getSqlWithoutClientSideHints());
+
+    parser = parserFor("@{STATEMENT_TAG='foo\\\\'} SELECT 1");
+    assertTrue(parser.hasStatementHints());
+    assertEquals(ImmutableMap.of("STATEMENT_TAG", "foo\\\\"), parser.getClientSideStatementHints());
+    assertEquals(" SELECT 1", parser.getSqlWithoutClientSideHints());
+
+    assertInvalidHints("@{STATEMENT_TAG='\\' } DELETE FROM t");
   }
 
   private void assertInvalidHints(String sql) {

@@ -12,5 +12,6 @@
   "distribution_name": "com.google.cloud:google-cloud-chat",
   "api_id": "chat.googleapis.com",
   "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=350158\u0026template=1047346",
   "rest_documentation": "https://developers.google.com/chat/api/reference/rest"
 }

@@ -32,7 +32,8 @@ import java.util.concurrent.ExecutionException;
 
 /**
  * Utility class for retrying operations. For more details about the parameters, see {@link
- * RetrySettings}. In case if retrying is unsuccessful, {@link RetryHelperException} will be thrown.
+ * RetrySettings}. In case if retrying is unsuccessful, {@link RetryHelper.RetryHelperException}
+ * will be thrown.
  */
 @BetaApi
 public class RetryHelper {

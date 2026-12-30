@@ -1079,10 +1079,12 @@ public class JdbcParameterStoreTest {
     assertUnclosedLiteral("?'''?it\\'?s \n ?it\\'?s'?");
 
     assertEquals(
-        "select 1, @p1, 'test?test', \"test?test\", foo.* from `foo` where col1=@p2 and col2='test' and col3=@p3 and col4='?' and col5=\"?\" and col6='?''?''?'",
+        "select 1, @p1, 'test?test', \"test?test\", foo.* from `foo` where col1=@p2 and col2='test'"
+            + " and col3=@p3 and col4='?' and col5=\"?\" and col6='?''?''?'",
         parser.convertPositionalParametersToNamedParameters(
                 '?',
-                "select 1, ?, 'test?test', \"test?test\", foo.* from `foo` where col1=? and col2='test' and col3=? and col4='?' and col5=\"?\" and col6='?''?''?'")
+                "select 1, ?, 'test?test', \"test?test\", foo.* from `foo` where col1=? and"
+                    + " col2='test' and col3=? and col4='?' and col5=\"?\" and col6='?''?''?'")
             .sqlWithNamedParameters);
 
     assertEquals(
@@ -1171,10 +1173,12 @@ public class JdbcParameterStoreTest {
             .sqlWithNamedParameters);
 
     assertEquals(
-        "select 1, $1, 'test?test', \"test?test\", foo.* from `foo` where col1=$2 and col2='test' and col3=$3 and col4='?' and col5=\"?\" and col6='?''?''?'",
+        "select 1, $1, 'test?test', \"test?test\", foo.* from `foo` where col1=$2 and col2='test'"
+            + " and col3=$3 and col4='?' and col5=\"?\" and col6='?''?''?'",
         parser.convertPositionalParametersToNamedParameters(
                 '?',
-                "select 1, ?, 'test?test', \"test?test\", foo.* from `foo` where col1=? and col2='test' and col3=? and col4='?' and col5=\"?\" and col6='?''?''?'")
+                "select 1, ?, 'test?test', \"test?test\", foo.* from `foo` where col1=? and"
+                    + " col2='test' and col3=? and col4='?' and col5=\"?\" and col6='?''?''?'")
             .sqlWithNamedParameters);
 
     assertEquals(

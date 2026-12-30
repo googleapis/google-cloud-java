@@ -31,6 +31,7 @@ import com.google.cloud.spanner.TimestampBound;
 import com.google.cloud.spanner.TimestampBound.Mode;
 import com.google.cloud.spanner.connection.PgTransactionMode.AccessMode;
 import com.google.cloud.spanner.connection.PgTransactionMode.IsolationLevel;
+import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Function;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Strings;
@@ -294,16 +295,26 @@ class ClientSideStatementValueConverters {
   /** Converter from string to possible values for read only staleness ({@link TimestampBound}). */
   static class ReadOnlyStalenessConverter
       implements ClientSideStatementValueConverter<TimestampBound> {
-    // Some backslashes need to be specified as hexcode.
-    // See https://github.com/google/google-java-format/issues/1253
+    private static final String RFC3339_TIMESTAMP_PATTERN =
+        "((\\d{4})-(\\d{2})-(\\d{2})([Tt](\\d{2}):(\\d{2}):(\\d{2})(\\.\\d{1,9})?)"
+            + "([Zz]|([+-])(\\d{2}):(\\d{2})))";
+    private static final String DURATION_PATTERN = "((\\d{1,19})(s|ms|us|ns))";
+
+    @VisibleForTesting
+    static final String ALLOWED_VALUES =
+        "'((STRONG)"
+            + "|(MIN_READ_TIMESTAMP)[\\t ]+"
+            + RFC3339_TIMESTAMP_PATTERN
+            + "|(READ_TIMESTAMP)[\\t ]+"
+            + RFC3339_TIMESTAMP_PATTERN
+            + "|(MAX_STALENESS)[\\t ]+"
+            + DURATION_PATTERN
+            + "|(EXACT_STALENESS)[\\t ]+"
+            + DURATION_PATTERN
+            + ")'";
+
     static final ReadOnlyStalenessConverter INSTANCE =
-        new ReadOnlyStalenessConverter(
-            "'((STRONG)|(MIN_READ_TIMESTAMP)[\\t"
-                + " ]+((\\d{4})-(\\d{2})-(\\d{2})([Tt](\\d{2}):(\\d{2}):(\\d{2})(\\.\\d{1,9})?)([Zz]|([+-])(\\d{2}):(\\d{2})))|(READ_TIMESTAMP)[\u005Ct"
-                + " ]+((\\d{4})-(\\d{2})-(\\d{2})([Tt](\\d{2}):(\\d{2}):(   "
-                + " \\d{2})(\\.\\d{1,9})?)([Zz]|([+-])(\\d{2}):(\\d{2})))|(MAX_STALENESS)[\u005Ct"
-                + " ]+((\\d{1,19})(s|ms|us|ns))|(EXACT_STALENESS)[\\t"
-                + " ]+((\\d{1,19})(s|ms|us|ns)))'");
+        new ReadOnlyStalenessConverter(ALLOWED_VALUES);
 
     private final Pattern allowedValues;
     private final CaseInsensitiveEnumMap<Mode> values = new CaseInsensitiveEnumMap<>(Mode.class);
@@ -539,6 +550,43 @@ class ClientSideStatementValueConverters {
     @Override
     public String convert(String value) {
       return value;
+    }
+  }
+
+  /**
+   * Converter and validator for {@link ConnectionProperties#DEFAULT_SEQUENCE_KIND}. Accepts SQL
+   * identifier tokens starting with an ASCII letter or underscore followed by ASCII letters,
+   * digits, or underscores, plus empty strings as an unset no-op, while rejecting quotes and SQL
+   * metacharacters that could break out of a DDL literal.
+   */
+  static class DefaultSequenceKindConverter implements ClientSideStatementValueConverter<String> {
+    private static final Pattern VALID_SEQUENCE_KIND_PATTERN =
+        Pattern.compile("\\A(?:[a-zA-Z_][a-zA-Z0-9_]*)?\\z");
+    static final DefaultSequenceKindConverter INSTANCE = new DefaultSequenceKindConverter();
+
+    private DefaultSequenceKindConverter() {}
+
+    @Override
+    public Class<String> getParameterClass() {
+      return String.class;
+    }
+
+    @Override
+    public String convert(String value) {
+      return isValidValue(value) ? value : null;
+    }
+
+    @Override
+    public boolean isValid(String value) {
+      return isValidValue(value);
+    }
+
+    /**
+     * Returns {@code true} if {@code value} is non-null and matches {@code
+     * \A(?:[a-zA-Z_][a-zA-Z0-9_]*)?\z} (or is empty, which {@link DdlClient} treats as unset).
+     */
+    static boolean isValidValue(String value) {
+      return value != null && VALID_SEQUENCE_KIND_PATTERN.matcher(value).matches();
     }
   }
 
@@ -806,6 +854,11 @@ class ClientSideStatementValueConverters {
               ErrorCode.FAILED_PRECONDITION,
               ConnectionOptions.generateGuardedConnectionPropertyError(
                   systemPropertyName, connectionPropertyName));
+        }
+        if (ConnectionProperty.containsPotentialQueryDelimiter(className)) {
+          throw SpannerExceptionFactory.newSpannerException(
+              ErrorCode.INVALID_ARGUMENT,
+              "Unknown or invalid " + targetClass.getSimpleName() + " class name");
         }
         try {
           ClassLoader classLoader =

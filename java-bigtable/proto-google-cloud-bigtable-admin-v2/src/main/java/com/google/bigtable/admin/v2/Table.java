@@ -2122,12 +2122,13 @@ public final class Table extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Required. How long the automated backups should be retained. Values must
-     * be at least 3 days and at most 90 days.
+     * Optional. How long the automated backups should be retained. Values must
+     * be at least 3 days and at most 90 days. Required unless automated backups
+     * are disabled.
      * </pre>
      *
      * <code>
-     * .google.protobuf.Duration retention_period = 1 [(.google.api.field_behavior) = REQUIRED];
+     * .google.protobuf.Duration retention_period = 1 [(.google.api.field_behavior) = OPTIONAL];
      * </code>
      *
      * @return Whether the retentionPeriod field is set.
@@ -2138,12 +2139,13 @@ public final class Table extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Required. How long the automated backups should be retained. Values must
-     * be at least 3 days and at most 90 days.
+     * Optional. How long the automated backups should be retained. Values must
+     * be at least 3 days and at most 90 days. Required unless automated backups
+     * are disabled.
      * </pre>
      *
      * <code>
-     * .google.protobuf.Duration retention_period = 1 [(.google.api.field_behavior) = REQUIRED];
+     * .google.protobuf.Duration retention_period = 1 [(.google.api.field_behavior) = OPTIONAL];
      * </code>
      *
      * @return The retentionPeriod.
@@ -2154,12 +2156,13 @@ public final class Table extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Required. How long the automated backups should be retained. Values must
-     * be at least 3 days and at most 90 days.
+     * Optional. How long the automated backups should be retained. Values must
+     * be at least 3 days and at most 90 days. Required unless automated backups
+     * are disabled.
      * </pre>
      *
      * <code>
-     * .google.protobuf.Duration retention_period = 1 [(.google.api.field_behavior) = REQUIRED];
+     * .google.protobuf.Duration retention_period = 1 [(.google.api.field_behavior) = OPTIONAL];
      * </code>
      */
     com.google.protobuf.DurationOrBuilder getRetentionPeriodOrBuilder();
@@ -2418,12 +2421,13 @@ public final class Table extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Required. How long the automated backups should be retained. Values must
-     * be at least 3 days and at most 90 days.
+     * Optional. How long the automated backups should be retained. Values must
+     * be at least 3 days and at most 90 days. Required unless automated backups
+     * are disabled.
      * </pre>
      *
      * <code>
-     * .google.protobuf.Duration retention_period = 1 [(.google.api.field_behavior) = REQUIRED];
+     * .google.protobuf.Duration retention_period = 1 [(.google.api.field_behavior) = OPTIONAL];
      * </code>
      *
      * @return Whether the retentionPeriod field is set.
@@ -2437,12 +2441,13 @@ public final class Table extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Required. How long the automated backups should be retained. Values must
-     * be at least 3 days and at most 90 days.
+     * Optional. How long the automated backups should be retained. Values must
+     * be at least 3 days and at most 90 days. Required unless automated backups
+     * are disabled.
      * </pre>
      *
      * <code>
-     * .google.protobuf.Duration retention_period = 1 [(.google.api.field_behavior) = REQUIRED];
+     * .google.protobuf.Duration retention_period = 1 [(.google.api.field_behavior) = OPTIONAL];
      * </code>
      *
      * @return The retentionPeriod.
@@ -2458,12 +2463,13 @@ public final class Table extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Required. How long the automated backups should be retained. Values must
-     * be at least 3 days and at most 90 days.
+     * Optional. How long the automated backups should be retained. Values must
+     * be at least 3 days and at most 90 days. Required unless automated backups
+     * are disabled.
      * </pre>
      *
      * <code>
-     * .google.protobuf.Duration retention_period = 1 [(.google.api.field_behavior) = REQUIRED];
+     * .google.protobuf.Duration retention_period = 1 [(.google.api.field_behavior) = OPTIONAL];
      * </code>
      */
     @java.lang.Override
@@ -3189,12 +3195,13 @@ public final class Table extends com.google.protobuf.GeneratedMessage
        *
        *
        * <pre>
-       * Required. How long the automated backups should be retained. Values must
-       * be at least 3 days and at most 90 days.
+       * Optional. How long the automated backups should be retained. Values must
+       * be at least 3 days and at most 90 days. Required unless automated backups
+       * are disabled.
        * </pre>
        *
        * <code>
-       * .google.protobuf.Duration retention_period = 1 [(.google.api.field_behavior) = REQUIRED];
+       * .google.protobuf.Duration retention_period = 1 [(.google.api.field_behavior) = OPTIONAL];
        * </code>
        *
        * @return Whether the retentionPeriod field is set.
@@ -3207,12 +3214,13 @@ public final class Table extends com.google.protobuf.GeneratedMessage
        *
        *
        * <pre>
-       * Required. How long the automated backups should be retained. Values must
-       * be at least 3 days and at most 90 days.
+       * Optional. How long the automated backups should be retained. Values must
+       * be at least 3 days and at most 90 days. Required unless automated backups
+       * are disabled.
        * </pre>
        *
        * <code>
-       * .google.protobuf.Duration retention_period = 1 [(.google.api.field_behavior) = REQUIRED];
+       * .google.protobuf.Duration retention_period = 1 [(.google.api.field_behavior) = OPTIONAL];
        * </code>
        *
        * @return The retentionPeriod.
@@ -3231,12 +3239,13 @@ public final class Table extends com.google.protobuf.GeneratedMessage
        *
        *
        * <pre>
-       * Required. How long the automated backups should be retained. Values must
-       * be at least 3 days and at most 90 days.
+       * Optional. How long the automated backups should be retained. Values must
+       * be at least 3 days and at most 90 days. Required unless automated backups
+       * are disabled.
        * </pre>
        *
        * <code>
-       * .google.protobuf.Duration retention_period = 1 [(.google.api.field_behavior) = REQUIRED];
+       * .google.protobuf.Duration retention_period = 1 [(.google.api.field_behavior) = OPTIONAL];
        * </code>
        */
       public Builder setRetentionPeriod(com.google.protobuf.Duration value) {
@@ -3257,12 +3266,13 @@ public final class Table extends com.google.protobuf.GeneratedMessage
        *
        *
        * <pre>
-       * Required. How long the automated backups should be retained. Values must
-       * be at least 3 days and at most 90 days.
+       * Optional. How long the automated backups should be retained. Values must
+       * be at least 3 days and at most 90 days. Required unless automated backups
+       * are disabled.
        * </pre>
        *
        * <code>
-       * .google.protobuf.Duration retention_period = 1 [(.google.api.field_behavior) = REQUIRED];
+       * .google.protobuf.Duration retention_period = 1 [(.google.api.field_behavior) = OPTIONAL];
        * </code>
        */
       public Builder setRetentionPeriod(com.google.protobuf.Duration.Builder builderForValue) {
@@ -3280,12 +3290,13 @@ public final class Table extends com.google.protobuf.GeneratedMessage
        *
        *
        * <pre>
-       * Required. How long the automated backups should be retained. Values must
-       * be at least 3 days and at most 90 days.
+       * Optional. How long the automated backups should be retained. Values must
+       * be at least 3 days and at most 90 days. Required unless automated backups
+       * are disabled.
        * </pre>
        *
        * <code>
-       * .google.protobuf.Duration retention_period = 1 [(.google.api.field_behavior) = REQUIRED];
+       * .google.protobuf.Duration retention_period = 1 [(.google.api.field_behavior) = OPTIONAL];
        * </code>
        */
       public Builder mergeRetentionPeriod(com.google.protobuf.Duration value) {
@@ -3311,12 +3322,13 @@ public final class Table extends com.google.protobuf.GeneratedMessage
        *
        *
        * <pre>
-       * Required. How long the automated backups should be retained. Values must
-       * be at least 3 days and at most 90 days.
+       * Optional. How long the automated backups should be retained. Values must
+       * be at least 3 days and at most 90 days. Required unless automated backups
+       * are disabled.
        * </pre>
        *
        * <code>
-       * .google.protobuf.Duration retention_period = 1 [(.google.api.field_behavior) = REQUIRED];
+       * .google.protobuf.Duration retention_period = 1 [(.google.api.field_behavior) = OPTIONAL];
        * </code>
        */
       public Builder clearRetentionPeriod() {
@@ -3334,12 +3346,13 @@ public final class Table extends com.google.protobuf.GeneratedMessage
        *
        *
        * <pre>
-       * Required. How long the automated backups should be retained. Values must
-       * be at least 3 days and at most 90 days.
+       * Optional. How long the automated backups should be retained. Values must
+       * be at least 3 days and at most 90 days. Required unless automated backups
+       * are disabled.
        * </pre>
        *
        * <code>
-       * .google.protobuf.Duration retention_period = 1 [(.google.api.field_behavior) = REQUIRED];
+       * .google.protobuf.Duration retention_period = 1 [(.google.api.field_behavior) = OPTIONAL];
        * </code>
        */
       public com.google.protobuf.Duration.Builder getRetentionPeriodBuilder() {
@@ -3352,12 +3365,13 @@ public final class Table extends com.google.protobuf.GeneratedMessage
        *
        *
        * <pre>
-       * Required. How long the automated backups should be retained. Values must
-       * be at least 3 days and at most 90 days.
+       * Optional. How long the automated backups should be retained. Values must
+       * be at least 3 days and at most 90 days. Required unless automated backups
+       * are disabled.
        * </pre>
        *
        * <code>
-       * .google.protobuf.Duration retention_period = 1 [(.google.api.field_behavior) = REQUIRED];
+       * .google.protobuf.Duration retention_period = 1 [(.google.api.field_behavior) = OPTIONAL];
        * </code>
        */
       public com.google.protobuf.DurationOrBuilder getRetentionPeriodOrBuilder() {
@@ -3374,12 +3388,13 @@ public final class Table extends com.google.protobuf.GeneratedMessage
        *
        *
        * <pre>
-       * Required. How long the automated backups should be retained. Values must
-       * be at least 3 days and at most 90 days.
+       * Optional. How long the automated backups should be retained. Values must
+       * be at least 3 days and at most 90 days. Required unless automated backups
+       * are disabled.
        * </pre>
        *
        * <code>
-       * .google.protobuf.Duration retention_period = 1 [(.google.api.field_behavior) = REQUIRED];
+       * .google.protobuf.Duration retention_period = 1 [(.google.api.field_behavior) = OPTIONAL];
        * </code>
        */
       private com.google.protobuf.SingleFieldBuilder<

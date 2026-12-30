@@ -11,5 +11,6 @@
   "repo_short": "java-maps-area-insights",
   "distribution_name": "com.google.maps:google-maps-area-insights",
   "api_id": "maps-area-insights.googleapis.com",
-  "library_type": "GAPIC_AUTO"
+  "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=1624013\u0026template=2026178"
 }

@@ -31,11 +31,13 @@ public class SyncCreateUseHttpJsonTransport {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     ValidationHelperV1Settings validationHelperV1Settings =
         ValidationHelperV1Settings.newHttpJsonBuilder().build();
     ValidationHelperV1Client validationHelperV1Client =
         ValidationHelperV1Client.create(validationHelperV1Settings);
+    // Reuse the client across requests, and close it on application shutdown.
+    validationHelperV1Client.close();
   }
 }
 // [END binaryauthorization_v1_generated_ValidationHelperV1_Create_UseHttpJsonTransport_sync]

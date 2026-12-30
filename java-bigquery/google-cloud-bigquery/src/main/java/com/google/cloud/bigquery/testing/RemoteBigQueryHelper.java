@@ -18,23 +18,21 @@ package com.google.cloud.bigquery.testing;
 
 import com.google.api.gax.retrying.RetrySettings;
 import com.google.auth.oauth2.ServiceAccountCredentials;
+import com.google.cloud.ServiceOptions;
 import com.google.cloud.bigquery.BigQuery;
 import com.google.cloud.bigquery.BigQueryException;
 import com.google.cloud.bigquery.BigQueryOptions;
 import com.google.cloud.http.HttpTransportOptions;
 import java.io.IOException;
 import java.io.InputStream;
-import java.time.Duration;
 import java.util.UUID;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
  * Utility to create a remote BigQuery configuration for testing. BigQuery options can be obtained
- * via the {@link #getOptions()} method. Returned options have custom {@link
- * BigQueryOptions#getRetrySettings()}: {@link RetrySettings#getMaxAttempts()} is {@code 10}, {@link
- * RetrySettings#getMaxRetryDelay()} is {@code 30000}, {@link RetrySettings#getTotalTimeout()} is
- * {@code 120000} and {@link RetrySettings#getInitialRetryDelay()} is {@code 250}. {@link
+ * via the {@link #getOptions()} method. Returned options use {@link
+ * ServiceOptions#getDefaultRetrySettings()} for {@link BigQueryOptions#getRetrySettings()}. {@link
  * HttpTransportOptions#getConnectTimeout()} and {@link HttpTransportOptions#getReadTimeout()} are
  * both set to {@code 60000}.
  */
@@ -150,26 +148,10 @@ public class RemoteBigQueryHelper {
     return new RemoteBigQueryHelper(builder.build());
   }
 
-  // Opt to keep these settings a small as possible to minimize the total test time.
-  // These values can be adjusted per test case, but these serve as default values.
+  // Use default production retry settings so integration tests can absorb transient backend errors
+  // (e.g., HTTP 503) instead of exhausting a short test-only timeout budget.
   private static RetrySettings retrySettings() {
-    double backoffMultiplier = 1.5;
-    int maxAttempts = 10;
-    long initialRetryDelayMs = 100L; // 0.1s initial retry delay
-    long maxRetryDelayMs = 1000L; // 1s max retry delay between retry
-    long initialRpcTimeoutMs = 1000L; // 1s initial rpc duration
-    long maxRpcTimeoutMs = 2000L; // 2s max rpc duration
-    long totalTimeoutMs = 3000L; // 3s total timeout
-    return RetrySettings.newBuilder()
-        .setMaxAttempts(maxAttempts)
-        .setTotalTimeoutDuration(Duration.ofMillis(totalTimeoutMs))
-        .setInitialRetryDelayDuration(Duration.ofMillis(initialRetryDelayMs))
-        .setMaxRetryDelayDuration(Duration.ofMillis(maxRetryDelayMs))
-        .setRetryDelayMultiplier(backoffMultiplier)
-        .setInitialRpcTimeoutDuration(Duration.ofMillis(initialRpcTimeoutMs))
-        .setMaxRpcTimeoutDuration(Duration.ofMillis(maxRpcTimeoutMs))
-        .setRpcTimeoutMultiplier(backoffMultiplier)
-        .build();
+    return ServiceOptions.getDefaultRetrySettings();
   }
 
   public static class BigQueryHelperException extends RuntimeException {

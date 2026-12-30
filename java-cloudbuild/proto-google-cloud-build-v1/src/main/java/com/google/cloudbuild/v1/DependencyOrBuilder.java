@@ -91,5 +91,46 @@ public interface DependencyOrBuilder
    */
   com.google.cloudbuild.v1.Dependency.GitSourceDependencyOrBuilder getGitSourceOrBuilder();
 
+  /**
+   *
+   *
+   * <pre>
+   * Represents a generic artifact as a build dependency.
+   * </pre>
+   *
+   * <code>.google.devtools.cloudbuild.v1.Dependency.GenericArtifactDependency generic_artifact = 3;
+   * </code>
+   *
+   * @return Whether the genericArtifact field is set.
+   */
+  boolean hasGenericArtifact();
+
+  /**
+   *
+   *
+   * <pre>
+   * Represents a generic artifact as a build dependency.
+   * </pre>
+   *
+   * <code>.google.devtools.cloudbuild.v1.Dependency.GenericArtifactDependency generic_artifact = 3;
+   * </code>
+   *
+   * @return The genericArtifact.
+   */
+  com.google.cloudbuild.v1.Dependency.GenericArtifactDependency getGenericArtifact();
+
+  /**
+   *
+   *
+   * <pre>
+   * Represents a generic artifact as a build dependency.
+   * </pre>
+   *
+   * <code>.google.devtools.cloudbuild.v1.Dependency.GenericArtifactDependency generic_artifact = 3;
+   * </code>
+   */
+  com.google.cloudbuild.v1.Dependency.GenericArtifactDependencyOrBuilder
+      getGenericArtifactOrBuilder();
+
   com.google.cloudbuild.v1.Dependency.DepCase getDepCase();
 }

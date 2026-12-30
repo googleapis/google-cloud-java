@@ -140,6 +140,10 @@ public final class SharedProto extends com.google.protobuf.GeneratedFile {
       internal_static_google_cloud_dataproc_v1_PyPiRepositoryConfig_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_dataproc_v1_PyPiRepositoryConfig_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_SparkApplication_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_SparkApplication_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor getDescriptor() {
     return descriptor;
@@ -153,19 +157,21 @@ public final class SharedProto extends com.google.protobuf.GeneratedFile {
           + "%google/cloud/dataproc/v1/shared.proto\022"
           + "\030google.cloud.dataproc.v1\032\037google/api/fi"
           + "eld_behavior.proto\032\031google/api/resource."
-          + "proto\032\036google/protobuf/duration.proto\032\037google/protobuf/timestamp.proto\"\373\002\n\r"
+          + "proto\032+google/cloud/dataproc/v1/spark_co"
+          + "mmon.proto\032\036google/protobuf/duration.proto\032\037google/protobuf/timestamp.proto\"\373\002\n\r"
           + "RuntimeConfig\022\025\n"
           + "\007version\030\001 \001(\tB\004\342A\001\001\022\035\n"
           + "\017container_image\030\002 \001(\tB\004\342A\001\001\022Q\n\n"
-          + "properties\030\003 \003"
-          + "(\01327.google.cloud.dataproc.v1.RuntimeConfig.PropertiesEntryB\004\342A\001\001\022K\n"
+          + "properties\030\003"
+          + " \003(\01327.google.cloud.dataproc.v1.RuntimeConfig.PropertiesEntryB\004\342A\001\001\022K\n"
           + "\021repository_config\030\005"
           + " \001(\0132*.google.cloud.dataproc.v1.RepositoryConfigB\004\342A\001\001\022K\n"
           + "\021autotuning_config\030\006"
           + " \001(\0132*.google.cloud.dataproc.v1.AutotuningConfigB\004\342A\001\001\022\024\n"
           + "\006cohort\030\007 \001(\tB\004\342A\001\001\0321\n"
           + "\017PropertiesEntry\022\013\n"
-          + "\003key\030\001 \001(\t\022\r\n"
+          + "\003key\030\001 \001(\t\022\r"
+          + "\n"
           + "\005value\030\002 \001(\t:\0028\001\"\255\001\n"
           + "\021EnvironmentConfig\022I\n"
           + "\020execution_config\030\001"
@@ -183,10 +189,10 @@ public final class SharedProto extends com.google.protobuf.GeneratedFile {
           + "\003ttl\030\t \001(\0132\031.google.protobuf.DurationB\004\342A\001\001\022\034\n"
           + "\016staging_bucket\030\n"
           + " \001(\tB\004\342A\001\001\022S\n"
-          + "\025authentication_config\030\013 \001(\0132..google.clo"
-          + "ud.dataproc.v1.AuthenticationConfigB\004\342A\001\001\022g\n"
-          + "\025resource_manager_tags\030\014 \003(\0132B.googl"
-          + "e.cloud.dataproc.v1.ExecutionConfig.ResourceManagerTagsEntryB\004\342A\001\001\032:\n"
+          + "\025authentication_config\030\013 \001(\0132..googl"
+          + "e.cloud.dataproc.v1.AuthenticationConfigB\004\342A\001\001\022g\n"
+          + "\025resource_manager_tags\030\014 \003(\0132B."
+          + "google.cloud.dataproc.v1.ExecutionConfig.ResourceManagerTagsEntryB\004\342A\001\001\032:\n"
           + "\030ResourceManagerTagsEntry\022\013\n"
           + "\003key\030\001 \001(\t\022\r\n"
           + "\005value\030\002 \001(\t:\0028\001B\t\n"
@@ -199,14 +205,14 @@ public final class SharedProto extends com.google.protobuf.GeneratedFile {
           + "\033spark_history_server_config\030\002"
           + " \001(\01322.google.cloud.dataproc.v1.SparkHistoryServerConfigB\004\342A\001\001\"\334\002\n"
           + "\013RuntimeInfo\022M\n"
-          + "\tendpoints\030\001 \003(\01324.google.cloud.datap"
-          + "roc.v1.RuntimeInfo.EndpointsEntryB\004\342A\001\003\022\030\n\n"
+          + "\tendpoints\030\001 \003(\01324.google.cloud."
+          + "dataproc.v1.RuntimeInfo.EndpointsEntryB\004\342A\001\003\022\030\n\n"
           + "output_uri\030\002 \001(\tB\004\342A\001\003\022#\n"
           + "\025diagnostic_output_uri\030\003 \001(\tB\004\342A\001\003\022G\n"
           + "\021approximate_usage\030\006"
           + " \001(\0132&.google.cloud.dataproc.v1.UsageMetricsB\004\342A\001\003\022D\n\r"
-          + "current_usage\030\007 \001(\0132\'"
-          + ".google.cloud.dataproc.v1.UsageSnapshotB\004\342A\001\003\0320\n"
+          + "current_usage\030\007 "
+          + "\001(\0132\'.google.cloud.dataproc.v1.UsageSnapshotB\004\342A\001\003\0320\n"
           + "\016EndpointsEntry\022\013\n"
           + "\003key\030\001 \001(\t\022\r\n"
           + "\005value\030\002 \001(\t:\0028\001\"\331\001\n"
@@ -229,32 +235,33 @@ public final class SharedProto extends com.google.protobuf.GeneratedFile {
           + "\020GkeClusterConfig\022E\n"
           + "\022gke_cluster_target\030\002 \001(\tB)\342A\001\001\372A\"\n"
           + " container.googleapis.com/Cluster\022K\n"
-          + "\020node_pool_target\030\003 \003(\0132+.google.clo"
-          + "ud.dataproc.v1.GkeNodePoolTargetB\004\342A\001\001\"\365\001\n"
+          + "\020node_pool_target\030\003 \003(\0132+.googl"
+          + "e.cloud.dataproc.v1.GkeNodePoolTargetB\004\342A\001\001\"\365\001\n"
           + "\027KubernetesClusterConfig\022\"\n"
           + "\024kubernetes_namespace\030\001 \001(\tB\004\342A\001\001\022N\n"
           + "\022gke_cluster_config\030\002"
           + " \001(\0132*.google.cloud.dataproc.v1.GkeClusterConfigB\004\342A\001\002H\000\022\\\n"
-          + "\032kubernetes_software_config\030\003"
-          + " \001(\01322.google.cloud.dataproc.v1.KubernetesSoftwareConfigB\004\342A\001\001B\010\n"
+          + "\032kubernetes_software_config\030\003 \001(\01322.google.cloud.d"
+          + "ataproc.v1.KubernetesSoftwareConfigB\004\342A\001\001B\010\n"
           + "\006config\"\303\002\n"
           + "\030KubernetesSoftwareConfig\022c\n"
-          + "\021component_version\030\001 \003(\0132H.google.cloud.da"
-          + "taproc.v1.KubernetesSoftwareConfig.ComponentVersionEntry\022V\n\n"
-          + "properties\030\002 \003(\0132B.g"
-          + "oogle.cloud.dataproc.v1.KubernetesSoftwareConfig.PropertiesEntry\0327\n"
+          + "\021component_version\030\001 \003(\0132H.google.clo"
+          + "ud.dataproc.v1.KubernetesSoftwareConfig.ComponentVersionEntry\022V\n\n"
+          + "properties\030\002 \003("
+          + "\0132B.google.cloud.dataproc.v1.KubernetesSoftwareConfig.PropertiesEntry\0327\n"
           + "\025ComponentVersionEntry\022\013\n"
           + "\003key\030\001 \001(\t\022\r\n"
           + "\005value\030\002 \001(\t:\0028\001\0321\n"
           + "\017PropertiesEntry\022\013\n"
-          + "\003key\030\001 \001(\t\022\r\n"
+          + "\003key\030\001 \001(\t\022\r"
+          + "\n"
           + "\005value\030\002 \001(\t:\0028\001\"\241\002\n"
           + "\021GkeNodePoolTarget\022\027\n"
           + "\tnode_pool\030\001 \001(\tB\004\342A\001\002\022E\n"
-          + "\005roles\030\002 \003(\01620.goo"
-          + "gle.cloud.dataproc.v1.GkeNodePoolTarget.RoleB\004\342A\001\002\022K\n"
-          + "\020node_pool_config\030\003 \001(\0132+.g"
-          + "oogle.cloud.dataproc.v1.GkeNodePoolConfigB\004\342A\001\004\"_\n"
+          + "\005roles\030\002 \003(\0162"
+          + "0.google.cloud.dataproc.v1.GkeNodePoolTarget.RoleB\004\342A\001\002\022K\n"
+          + "\020node_pool_config\030\003 \001("
+          + "\0132+.google.cloud.dataproc.v1.GkeNodePoolConfigB\004\342A\001\004\"_\n"
           + "\004Role\022\024\n"
           + "\020ROLE_UNSPECIFIED\020\000\022\013\n"
           + "\007DEFAULT\020\001\022\016\n\n"
@@ -262,19 +269,19 @@ public final class SharedProto extends com.google.protobuf.GeneratedFile {
           + "\014SPARK_DRIVER\020\003\022\022\n"
           + "\016SPARK_EXECUTOR\020\004\"\354\005\n"
           + "\021GkeNodePoolConfig\022O\n"
-          + "\006config\030\002 \001(\01329.google.cloud.da"
-          + "taproc.v1.GkeNodePoolConfig.GkeNodeConfigB\004\342A\001\001\022\027\n"
+          + "\006config\030\002 \001(\01329.google.clo"
+          + "ud.dataproc.v1.GkeNodePoolConfig.GkeNodeConfigB\004\342A\001\001\022\027\n"
           + "\tlocations\030\r"
           + " \003(\tB\004\342A\001\001\022c\n"
-          + "\013autoscaling\030\004 \001(\0132H.google.cloud.dataproc.v1"
-          + ".GkeNodePoolConfig.GkeNodePoolAutoscalingConfigB\004\342A\001\001\032\306\002\n\r"
+          + "\013autoscaling\030\004 \001(\0132H.google.cloud.datapr"
+          + "oc.v1.GkeNodePoolConfig.GkeNodePoolAutoscalingConfigB\004\342A\001\001\032\306\002\n\r"
           + "GkeNodeConfig\022\032\n"
           + "\014machine_type\030\001 \001(\tB\004\342A\001\001\022\035\n"
           + "\017local_ssd_count\030\007 \001(\005B\004\342A\001\001\022\031\n"
           + "\013preemptible\030\n"
           + " \001(\010B\004\342A\001\001\022d\n"
-          + "\014accelerators\030\013 \003(\0132H.google.cloud.datap"
-          + "roc.v1.GkeNodePoolConfig.GkeNodePoolAcceleratorConfigB\004\342A\001\001\022\036\n"
+          + "\014accelerators\030\013 \003(\0132H.google.cloud."
+          + "dataproc.v1.GkeNodePoolConfig.GkeNodePoolAcceleratorConfigB\004\342A\001\001\022\036\n"
           + "\020min_cpu_platform\030\r"
           + " \001(\tB\004\342A\001\001\022E\n"
           + "\021boot_disk_kms_key\030\027 \001(\tB*\342A\001\001\372A#\n"
@@ -288,15 +295,15 @@ public final class SharedProto extends com.google.protobuf.GeneratedFile {
           + "\016min_node_count\030\002 \001(\005\022\026\n"
           + "\016max_node_count\030\003 \001(\005\"\364\001\n"
           + "\024AuthenticationConfig\022r\n"
-          + "!user_workload_authentication_type\030\001 "
-          + "\001(\0162A.google.cloud.dataproc.v1.AuthenticationConfig.AuthenticationTypeB\004\342A\001\001\"h\n"
+          + "!user_workload_authentication_type\030\001 \001(\0162A.google.cloud.dataproc.v1.Auth"
+          + "enticationConfig.AuthenticationTypeB\004\342A\001\001\"h\n"
           + "\022AuthenticationType\022#\n"
           + "\037AUTHENTICATION_TYPE_UNSPECIFIED\020\000\022\023\n"
           + "\017SERVICE_ACCOUNT\020\001\022\030\n"
           + "\024END_USER_CREDENTIALS\020\002\"\314\001\n"
           + "\020AutotuningConfig\022L\n"
-          + "\tscenarios\030\002 \003(\01623.google.cloud.da"
-          + "taproc.v1.AutotuningConfig.ScenarioB\004\342A\001\001\"j\n"
+          + "\tscenarios\030\002 \003(\01623.google.clo"
+          + "ud.dataproc.v1.AutotuningConfig.ScenarioB\004\342A\001\001\"j\n"
           + "\010Scenario\022\030\n"
           + "\024SCENARIO_UNSPECIFIED\020\000\022\013\n"
           + "\007SCALING\020\002\022\027\n"
@@ -305,10 +312,18 @@ public final class SharedProto extends com.google.protobuf.GeneratedFile {
           + "\004NONE\020\005\022\010\n"
           + "\004AUTO\020\006\"h\n"
           + "\020RepositoryConfig\022T\n"
-          + "\026pypi_repository_config\030\001 \001("
-          + "\0132..google.cloud.dataproc.v1.PyPiRepositoryConfigB\004\342A\001\001\"5\n"
+          + "\026pypi_repository_config\030\001"
+          + " \001(\0132..google.cloud.dataproc.v1.PyPiRepositoryConfigB\004\342A\001\001\"5\n"
           + "\024PyPiRepositoryConfig\022\035\n"
-          + "\017pypi_repository\030\001 \001(\tB\004\342A\001\001*\221\002\n"
+          + "\017pypi_repository\030\001 \001(\tB\004\342A\001\001\"\367\002\n"
+          + "\020SparkApplication\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\022D\n"
+          + "\013application\030\002"
+          + " \001(\0132).google.cloud.dataproc.v1.ApplicationInfoB\004\342A\001\003:\210\002\352A\204\002\n"
+          + "(dataproc.googleapis.com/SparkApplication\022Wpro"
+          + "jects/{project}/locations/{location}/batches/{batch}/sparkApplications/{applicat"
+          + "ion}\022Zprojects/{project}/locations/{location}/sessions/{session}/sparkApplicatio"
+          + "ns/{application}*\021sparkApplications2\020sparkApplication*\221\002\n"
           + "\tComponent\022\031\n"
           + "\025COMPONENT_UNSPECIFIED\020\000\022\014\n"
           + "\010ANACONDA\020\005\022\t\n"
@@ -335,14 +350,14 @@ public final class SharedProto extends com.google.protobuf.GeneratedFile {
           + "\032FAILURE_ACTION_UNSPECIFIED\020\000\022\r\n"
           + "\tNO_ACTION\020\001\022\n\n"
           + "\006DELETE\020\002B\247\003\n"
-          + "\034com.google.cloud.dataproc.v1B\013SharedProtoP\001Z;cloud.go"
-          + "ogle.com/go/dataproc/v2/apiv1/dataprocpb;dataprocpb\352A^\n"
-          + " container.googleapis.com"
-          + "/Cluster\022:projects/{project}/locations/{location}/clusters/{cluster}\352A^\n"
-          + " metastore.googleapis.com/Service\022:projects/{pro"
-          + "ject}/locations/{location}/services/{service}\352Ax\n"
-          + "!cloudkms.googleapis.com/CryptoKey\022Sprojects/{project}/locations/{locat"
-          + "ion}/keyRings/{key_ring}/cryptoKeys/{crypto_key}b\006proto3"
+          + "\034com.google.cloud.dataproc.v1B\013"
+          + "SharedProtoP\001Z;cloud.google.com/go/dataproc/v2/apiv1/dataprocpb;dataprocpb\352A^\n"
+          + " container.googleapis.com/Cluster\022:project"
+          + "s/{project}/locations/{location}/clusters/{cluster}\352A^\n"
+          + " metastore.googleapis.com"
+          + "/Service\022:projects/{project}/locations/{location}/services/{service}\352Ax\n"
+          + "!cloudkms.googleapis.com/CryptoKey\022Sprojects/{pr"
+          + "oject}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{crypto_key}b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -350,6 +365,7 @@ public final class SharedProto extends com.google.protobuf.GeneratedFile {
             new com.google.protobuf.Descriptors.FileDescriptor[] {
               com.google.api.FieldBehaviorProto.getDescriptor(),
               com.google.api.ResourceProto.getDescriptor(),
+              com.google.cloud.dataproc.v1.SparkCommonProto.getDescriptor(),
               com.google.protobuf.DurationProto.getDescriptor(),
               com.google.protobuf.TimestampProto.getDescriptor(),
             });
@@ -586,14 +602,24 @@ public final class SharedProto extends com.google.protobuf.GeneratedFile {
             new java.lang.String[] {
               "PypiRepository",
             });
+    internal_static_google_cloud_dataproc_v1_SparkApplication_descriptor =
+        getDescriptor().getMessageType(17);
+    internal_static_google_cloud_dataproc_v1_SparkApplication_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_SparkApplication_descriptor,
+            new java.lang.String[] {
+              "Name", "Application",
+            });
     descriptor.resolveAllFeaturesImmutable();
     com.google.api.FieldBehaviorProto.getDescriptor();
     com.google.api.ResourceProto.getDescriptor();
+    com.google.cloud.dataproc.v1.SparkCommonProto.getDescriptor();
     com.google.protobuf.DurationProto.getDescriptor();
     com.google.protobuf.TimestampProto.getDescriptor();
     com.google.protobuf.ExtensionRegistry registry =
         com.google.protobuf.ExtensionRegistry.newInstance();
     registry.add(com.google.api.FieldBehaviorProto.fieldBehavior);
+    registry.add(com.google.api.ResourceProto.resource);
     registry.add(com.google.api.ResourceProto.resourceDefinition);
     registry.add(com.google.api.ResourceProto.resourceReference);
     com.google.protobuf.Descriptors.FileDescriptor.internalUpdateFileDescriptor(

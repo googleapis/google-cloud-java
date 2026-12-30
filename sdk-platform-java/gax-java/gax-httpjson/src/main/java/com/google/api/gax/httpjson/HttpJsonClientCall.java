@@ -41,19 +41,21 @@ import org.jspecify.annotations.Nullable;
  * <p>Instances are created by a {@link HttpJsonChannel} and used by stubs to invoke their remote
  * behavior.
  *
- * <p>{@link #start} must be called prior to calling any other methods, with the exception of {@link
- * #cancel}. Whereas {@link #cancel} must not be followed by any other methods, but can be called
- * more than once, while only the first one has effect.
+ * <p>{@link #start(Listener,HttpJsonMetadata)} must be called prior to calling any other methods,
+ * with the exception of {@link #cancel(String,Throwable)}. Whereas {@link
+ * #cancel(String,Throwable)} must not be followed by any other methods, but can be called more than
+ * once, while only the first one has effect.
  *
  * <p>Methods are potentially blocking but are designed to execute quickly. The implementations of
  * this class are expected to be thread-safe.
  *
- * <p>There is a race between {@link #cancel} and the completion/failure of the RPC in other ways.
- * If {@link #cancel} won the race, {@link HttpJsonClientCall.Listener#onClose Listener.onClose()}
- * is called with {@code statusCode} corresponding to {@link
- * com.google.api.gax.rpc.StatusCode.Code#CANCELLED CANCELLED}. Otherwise, {@link
- * HttpJsonClientCall.Listener#onClose Listener.onClose()} is called with whatever status the RPC
- * was finished. We ensure that at most one is called.
+ * <p>There is a race between {@link #cancel(String,Throwable)} and the completion/failure of the
+ * RPC in other ways. If {@link #cancel(String,Throwable)} won the race, {@link
+ * HttpJsonClientCall.Listener#onClose(int,HttpJsonMetadata) Listener.onClose()} is called with
+ * {@code statusCode} corresponding to {@link com.google.api.gax.rpc.StatusCode.Code#CANCELLED
+ * CANCELLED}. Otherwise, {@link HttpJsonClientCall.Listener#onClose(int,HttpJsonMetadata)
+ * Listener.onClose()} is called with whatever status the RPC was finished. We ensure that at most
+ * one is called.
  *
  * @param <RequestT> type of message sent to the server
  * @param <ResponseT> type of message received one or more times from the server
@@ -101,8 +103,8 @@ public abstract class HttpJsonClientCall<RequestT, ResponseT> {
   /**
    * Start a call, using {@code responseListener} for processing response messages.
    *
-   * <p>It must be called prior to any other method on this class, except for {@link #cancel} which
-   * may be called at any time.
+   * <p>It must be called prior to any other method on this class, except for {@link
+   * #cancel(String,Throwable)} which may be called at any time.
    *
    * @param responseListener receives response messages
    * @param requestHeaders which can contain extra call metadata, e.g. authentication credentials.
@@ -131,8 +133,8 @@ public abstract class HttpJsonClientCall<RequestT, ResponseT> {
   /**
    * Prevent any further processing for this {@code HttpJsonClientCall}. No further messages may be
    * sent or will be received. The server is not informed of cancellations. Cancellation is
-   * permitted even if previously {@link #halfClose}d. Cancelling an already {@code cancel()}ed
-   * {@code ClientCall} has no effect.
+   * permitted even if previously {@link #halfClose() halfClosed}. Cancelling an already {@code
+   * cancel()}ed {@code ClientCall} has no effect.
    *
    * <p>No other methods on this class can be called after this method has been called.
    *

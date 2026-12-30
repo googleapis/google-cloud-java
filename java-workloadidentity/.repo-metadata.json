@@ -11,5 +11,6 @@
   "repo_short": "java-workloadidentity",
   "distribution_name": "com.google.cloud:google-cloud-workloadidentity",
   "api_id": "workloadidentity.googleapis.com",
-  "library_type": "GAPIC_AUTO"
+  "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=943104\u0026template=2144157"
 }

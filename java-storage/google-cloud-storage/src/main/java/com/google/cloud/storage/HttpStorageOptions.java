@@ -19,6 +19,8 @@ package com.google.cloud.storage;
 import static com.google.common.base.Preconditions.checkArgument;
 import static java.util.Objects.requireNonNull;
 
+import com.google.api.client.http.HttpRequestInitializer;
+import com.google.api.client.http.HttpTransport;
 import com.google.api.core.ApiClock;
 import com.google.api.core.BetaApi;
 import com.google.api.core.InternalApi;
@@ -59,6 +61,8 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 @TransportCompatibility(Transport.HTTP)
 // non-final because of mocking frameworks
 public class HttpStorageOptions extends StorageOptions {
+  /** The {@code ServiceOptions} default host, which maps to the storage host. */
+  private static final String SERVICE_OPTIONS_DEFAULT_HOST = "https://www.googleapis.com";
 
   private static final long serialVersionUID = -5302637952911052045L;
   private static final String API_SHORT_NAME = "Storage";
@@ -108,6 +112,11 @@ public class HttpStorageOptions extends StorageOptions {
   @Override
   public HttpStorageOptions.Builder toBuilder() {
     return new HttpStorageOptions.Builder(this);
+  }
+
+  @Override
+  boolean usesDefaultHost() {
+    return getHost().equals("https://storage." + getResolvedUniverseDomain() + "/");
   }
 
   @Override
@@ -163,6 +172,33 @@ public class HttpStorageOptions extends StorageOptions {
   @InternalApi
   RetryingDependencies asRetryDependencies() {
     return retryDepsAdapter;
+  }
+
+  /**
+   * Wraps {@code initializer} to record {@code http.client.request.duration} metrics, or returns it
+   * unchanged when OpenTelemetry metrics are disabled.
+   */
+  @InternalApi
+  @Nullable
+  public HttpRequestInitializer decorateWithMetrics(@Nullable HttpRequestInitializer initializer) {
+    StorageClientMetrics metrics = getStorageClientMetrics();
+    if (metrics == null) {
+      return initializer;
+    }
+    return new StorageHttpMetricsInterceptor(initializer, metrics, getClock());
+  }
+
+  /**
+   * Wraps {@code transport} to track {@code gcp.storage.client.request.active} when debug metrics
+   * are enabled, or returns it unchanged otherwise.
+   */
+  @InternalApi
+  public HttpTransport decorateTransportWithMetrics(HttpTransport transport) {
+    StorageClientMetrics metrics = getStorageClientMetrics();
+    if (metrics == null || metrics.getRequestActive() == null) {
+      return transport;
+    }
+    return StorageHttpMetricsInterceptor.decorateTransport(transport, metrics);
   }
 
   public static class Builder extends StorageOptions.Builder {
@@ -306,17 +342,18 @@ public class HttpStorageOptions extends StorageOptions {
 
     @Override
     public HttpStorageOptions build() {
-      HttpStorageOptions options = new HttpStorageOptions(this, defaults());
-
-      // todo: In the future, this step will be done automatically, and the getResolvedApiaryHost
-      // helper method will
-      // be removed. When that happens, delete the following block.
-      // https://github.com/googleapis/google-api-java-client-services/issues/19286
-      if (options.getHost() != null) { // user did not manually set a host
-        this.setHost(options.getResolvedApiaryHost("storage"));
-        return new HttpStorageOptions(this, defaults());
+      String universeDomain =
+          MoreObjects.firstNonNull(
+              resolveBuilderUniverseDomain(), Credentials.GOOGLE_DEFAULT_UNIVERSE);
+      if (isHostManuallySet()) {
+        HttpStorageOptions options = new HttpStorageOptions(this, defaults());
+        // The ServiceOptions default host maps to the storage host for the universe domain.
+        if (!SERVICE_OPTIONS_DEFAULT_HOST.equals(options.getHost())) {
+          return options;
+        }
       }
-      return options;
+      setResolvedHostInternal("https://storage." + universeDomain + "/");
+      return new HttpStorageOptions(this, defaults());
     }
 
     /**

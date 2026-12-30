@@ -19,7 +19,6 @@ package com.google.analytics.data.v1beta.samples;
 // [START analyticsdata_v1beta_generated_BetaAnalyticsData_Create_SetEndpoint_sync]
 import com.google.analytics.data.v1beta.BetaAnalyticsDataClient;
 import com.google.analytics.data.v1beta.BetaAnalyticsDataSettings;
-import com.google.analytics.data.v1beta.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     BetaAnalyticsDataSettings betaAnalyticsDataSettings =
         BetaAnalyticsDataSettings.newBuilder().setEndpoint(myEndpoint).build();
     BetaAnalyticsDataClient betaAnalyticsDataClient =
         BetaAnalyticsDataClient.create(betaAnalyticsDataSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    betaAnalyticsDataClient.close();
   }
 }
 // [END analyticsdata_v1beta_generated_BetaAnalyticsData_Create_SetEndpoint_sync]

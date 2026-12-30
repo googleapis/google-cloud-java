@@ -310,8 +310,9 @@ public final class GrpcStorageOptions extends StorageOptions
             .setCredentialsProvider(credentialsProvider)
             .setClock(getClock());
 
-    if (this.getUniverseDomain() != null) {
-      builder.setUniverseDomain(this.getUniverseDomain());
+    String configuredUniverseDomain = getConfiguredUniverseDomain();
+    if (configuredUniverseDomain != null) {
+      builder.setUniverseDomain(configuredUniverseDomain);
     }
 
     // this MUST come after credentials, service options set value has higher priority than creds
@@ -334,7 +335,18 @@ public final class GrpcStorageOptions extends StorageOptions
           Collections.singletonList(InstantiatingGrpcChannelProvider.HardBoundTokenTypes.ALTS));
     }
 
-    if (!NoopGrpcInterceptorProvider.INSTANCE.equals(grpcInterceptorProvider)) {
+    StorageClientMetrics clientMetrics = getStorageClientMetrics();
+    if (clientMetrics != null) {
+      StorageGrpcMetricsInterceptor metricsInterceptor =
+          new StorageGrpcMetricsInterceptor(clientMetrics, getClock());
+      GrpcInterceptorProvider userProvider = grpcInterceptorProvider;
+      channelProviderBuilder.setInterceptorProvider(
+          () ->
+              ImmutableList.<ClientInterceptor>builder()
+                  .addAll(userProvider.getInterceptors())
+                  .add(metricsInterceptor)
+                  .build());
+    } else if (!NoopGrpcInterceptorProvider.INSTANCE.equals(grpcInterceptorProvider)) {
       channelProviderBuilder.setInterceptorProvider(grpcInterceptorProvider);
     }
 
@@ -352,7 +364,8 @@ public final class GrpcStorageOptions extends StorageOptions
               ChannelConfigurator.lift(channelProviderBuilder.getChannelConfigurator()),
               endpoint,
               this.getProjectId(),
-              this.getUniverseDomain(),
+              configuredUniverseDomain,
+              this.getCredentials(),
               !grpcClientMetricsManuallyEnabled);
       channelProviderBuilder.setChannelConfigurator(channelConfigurator);
     }
@@ -428,6 +441,11 @@ public final class GrpcStorageOptions extends StorageOptions
   }
 
   @Override
+  boolean usesDefaultHost() {
+    return getHost().equals("https://storage." + getResolvedUniverseDomain());
+  }
+
+  @Override
   public int hashCode() {
     return Objects.hash(
         retryAlgorithmManager,
@@ -473,7 +491,7 @@ public final class GrpcStorageOptions extends StorageOptions
    * @since 2.14.0
    */
   public static GrpcStorageOptions.Builder newBuilder() {
-    return new GrpcStorageOptions.Builder().setHost(DEFAULT_HOST);
+    return new GrpcStorageOptions.Builder();
   }
 
   /**
@@ -852,10 +870,18 @@ public final class GrpcStorageOptions extends StorageOptions
      */
     @Override
     public GrpcStorageOptions build() {
+      String universeDomain =
+          MoreObjects.firstNonNull(
+              resolveBuilderUniverseDomain(), Credentials.GOOGLE_DEFAULT_UNIVERSE);
+      String resolvedHost = "https://storage." + universeDomain;
+      if (!isHostManuallySet()) {
+        setResolvedHostInternal(resolvedHost);
+        return new GrpcStorageOptions(this, defaults());
+      }
       GrpcStorageOptions options = new GrpcStorageOptions(this, defaults());
-      // TODO: Remove when https://github.com/googleapis/sdk-platform-java/issues/2911 is resolved
-      if (options.getUniverseDomain() != null) {
-        this.setHost("https://storage." + options.getUniverseDomain());
+      // The default host literal counts as unset; rebuild only when the resolved host differs.
+      if (DEFAULT_HOST.equals(options.getHost()) && !resolvedHost.equals(options.getHost())) {
+        setResolvedHostInternal(resolvedHost);
         return new GrpcStorageOptions(this, defaults());
       }
       return options;

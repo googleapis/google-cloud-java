@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (EntitySignalsMappingServiceClient entitySignalsMappingServiceClient =
  *     EntitySignalsMappingServiceClient.create()) {
  *   EntitySignalsMappingName name =
@@ -181,8 +181,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * EntitySignalsMappingServiceSettings to create(). For example:
@@ -194,13 +195,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * EntitySignalsMappingServiceSettings entitySignalsMappingServiceSettings =
  *     EntitySignalsMappingServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * EntitySignalsMappingServiceClient entitySignalsMappingServiceClient =
  *     EntitySignalsMappingServiceClient.create(entitySignalsMappingServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * entitySignalsMappingServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -210,11 +214,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * EntitySignalsMappingServiceSettings entitySignalsMappingServiceSettings =
  *     EntitySignalsMappingServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * EntitySignalsMappingServiceClient entitySignalsMappingServiceClient =
  *     EntitySignalsMappingServiceClient.create(entitySignalsMappingServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * entitySignalsMappingServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -284,7 +291,7 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntitySignalsMappingServiceClient entitySignalsMappingServiceClient =
    *     EntitySignalsMappingServiceClient.create()) {
    *   EntitySignalsMappingName name =
@@ -318,7 +325,7 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntitySignalsMappingServiceClient entitySignalsMappingServiceClient =
    *     EntitySignalsMappingServiceClient.create()) {
    *   String name =
@@ -349,7 +356,7 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntitySignalsMappingServiceClient entitySignalsMappingServiceClient =
    *     EntitySignalsMappingServiceClient.create()) {
    *   GetEntitySignalsMappingRequest request =
@@ -373,7 +380,14 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `EntitySignalsMapping` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getEntitySignalsMapping(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EntitySignalsMappingServiceSettings}.
+   *
+   * <p>Retrieves a `EntitySignalsMapping` object.
    *
    * <p>Sample code:
    *
@@ -382,7 +396,7 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntitySignalsMappingServiceClient entitySignalsMappingServiceClient =
    *     EntitySignalsMappingServiceClient.create()) {
    *   GetEntitySignalsMappingRequest request =
@@ -414,7 +428,7 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntitySignalsMappingServiceClient entitySignalsMappingServiceClient =
    *     EntitySignalsMappingServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -449,7 +463,7 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntitySignalsMappingServiceClient entitySignalsMappingServiceClient =
    *     EntitySignalsMappingServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -481,7 +495,7 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntitySignalsMappingServiceClient entitySignalsMappingServiceClient =
    *     EntitySignalsMappingServiceClient.create()) {
    *   ListEntitySignalsMappingsRequest request =
@@ -519,7 +533,7 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntitySignalsMappingServiceClient entitySignalsMappingServiceClient =
    *     EntitySignalsMappingServiceClient.create()) {
    *   ListEntitySignalsMappingsRequest request =
@@ -550,7 +564,14 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `EntitySignalsMapping` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listEntitySignalsMappings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EntitySignalsMappingServiceSettings}.
+   *
+   * <p>Lists `EntitySignalsMapping` objects.
    *
    * <p>Sample code:
    *
@@ -559,7 +580,7 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntitySignalsMappingServiceClient entitySignalsMappingServiceClient =
    *     EntitySignalsMappingServiceClient.create()) {
    *   ListEntitySignalsMappingsRequest request =
@@ -603,7 +624,7 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntitySignalsMappingServiceClient entitySignalsMappingServiceClient =
    *     EntitySignalsMappingServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -640,7 +661,7 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntitySignalsMappingServiceClient entitySignalsMappingServiceClient =
    *     EntitySignalsMappingServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -677,7 +698,7 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntitySignalsMappingServiceClient entitySignalsMappingServiceClient =
    *     EntitySignalsMappingServiceClient.create()) {
    *   CreateEntitySignalsMappingRequest request =
@@ -700,7 +721,14 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an `EntitySignalsMapping` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createEntitySignalsMapping(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EntitySignalsMappingServiceSettings}.
+   *
+   * <p>Creates an `EntitySignalsMapping` object.
    *
    * <p>Sample code:
    *
@@ -709,7 +737,7 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntitySignalsMappingServiceClient entitySignalsMappingServiceClient =
    *     EntitySignalsMappingServiceClient.create()) {
    *   CreateEntitySignalsMappingRequest request =
@@ -742,7 +770,7 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntitySignalsMappingServiceClient entitySignalsMappingServiceClient =
    *     EntitySignalsMappingServiceClient.create()) {
    *   EntitySignalsMapping entitySignalsMapping = EntitySignalsMapping.newBuilder().build();
@@ -780,7 +808,7 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntitySignalsMappingServiceClient entitySignalsMappingServiceClient =
    *     EntitySignalsMappingServiceClient.create()) {
    *   UpdateEntitySignalsMappingRequest request =
@@ -803,7 +831,14 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an `EntitySignalsMapping` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateEntitySignalsMapping(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EntitySignalsMappingServiceSettings}.
+   *
+   * <p>Updates an `EntitySignalsMapping` object.
    *
    * <p>Sample code:
    *
@@ -812,7 +847,7 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntitySignalsMappingServiceClient entitySignalsMappingServiceClient =
    *     EntitySignalsMappingServiceClient.create()) {
    *   UpdateEntitySignalsMappingRequest request =
@@ -845,7 +880,7 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntitySignalsMappingServiceClient entitySignalsMappingServiceClient =
    *     EntitySignalsMappingServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -883,7 +918,7 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntitySignalsMappingServiceClient entitySignalsMappingServiceClient =
    *     EntitySignalsMappingServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -921,7 +956,7 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntitySignalsMappingServiceClient entitySignalsMappingServiceClient =
    *     EntitySignalsMappingServiceClient.create()) {
    *   BatchCreateEntitySignalsMappingsRequest request =
@@ -944,7 +979,14 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates `EntitySignalsMapping` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchCreateEntitySignalsMappings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EntitySignalsMappingServiceSettings}.
+   *
+   * <p>Creates `EntitySignalsMapping` objects.
    *
    * <p>Sample code:
    *
@@ -953,7 +995,7 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntitySignalsMappingServiceClient entitySignalsMappingServiceClient =
    *     EntitySignalsMappingServiceClient.create()) {
    *   BatchCreateEntitySignalsMappingsRequest request =
@@ -987,7 +1029,7 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntitySignalsMappingServiceClient entitySignalsMappingServiceClient =
    *     EntitySignalsMappingServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -1025,7 +1067,7 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntitySignalsMappingServiceClient entitySignalsMappingServiceClient =
    *     EntitySignalsMappingServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1063,7 +1105,7 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntitySignalsMappingServiceClient entitySignalsMappingServiceClient =
    *     EntitySignalsMappingServiceClient.create()) {
    *   BatchUpdateEntitySignalsMappingsRequest request =
@@ -1086,7 +1128,14 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch updates `EntitySignalsMapping` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchUpdateEntitySignalsMappings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EntitySignalsMappingServiceSettings}.
+   *
+   * <p>Batch updates `EntitySignalsMapping` objects.
    *
    * <p>Sample code:
    *
@@ -1095,7 +1144,7 @@ public class EntitySignalsMappingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntitySignalsMappingServiceClient entitySignalsMappingServiceClient =
    *     EntitySignalsMappingServiceClient.create()) {
    *   BatchUpdateEntitySignalsMappingsRequest request =

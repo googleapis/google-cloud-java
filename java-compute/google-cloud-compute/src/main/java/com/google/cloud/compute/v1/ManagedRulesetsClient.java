@@ -48,7 +48,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ManagedRulesetsClient managedRulesetsClient = ManagedRulesetsClient.create()) {
  *   String project = "project-309310695";
  *   String managedRuleset = "managedRuleset1612348231";
@@ -109,8 +109,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ManagedRulesetsSettings to
  * create(). For example:
@@ -122,13 +123,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ManagedRulesetsSettings managedRulesetsSettings =
  *     ManagedRulesetsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ManagedRulesetsClient managedRulesetsClient =
  *     ManagedRulesetsClient.create(managedRulesetsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * managedRulesetsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -138,11 +142,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ManagedRulesetsSettings managedRulesetsSettings =
  *     ManagedRulesetsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ManagedRulesetsClient managedRulesetsClient =
  *     ManagedRulesetsClient.create(managedRulesetsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * managedRulesetsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -209,7 +216,7 @@ public class ManagedRulesetsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedRulesetsClient managedRulesetsClient = ManagedRulesetsClient.create()) {
    *   String project = "project-309310695";
    *   String managedRuleset = "managedRuleset1612348231";
@@ -241,7 +248,7 @@ public class ManagedRulesetsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedRulesetsClient managedRulesetsClient = ManagedRulesetsClient.create()) {
    *   GetManagedRulesetRequest request =
    *       GetManagedRulesetRequest.newBuilder()
@@ -261,7 +268,13 @@ public class ManagedRulesetsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details for the specified managed ruleset name.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link ManagedRulesetsSettings}.
+   *
+   * <p>Gets the details for the specified managed ruleset name.
    *
    * <p>Sample code:
    *
@@ -270,7 +283,7 @@ public class ManagedRulesetsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedRulesetsClient managedRulesetsClient = ManagedRulesetsClient.create()) {
    *   GetManagedRulesetRequest request =
    *       GetManagedRulesetRequest.newBuilder()
@@ -298,7 +311,7 @@ public class ManagedRulesetsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedRulesetsClient managedRulesetsClient = ManagedRulesetsClient.create()) {
    *   String project = "project-309310695";
    *   for (ManagedRuleset element : managedRulesetsClient.list(project).iterateAll()) {
@@ -327,7 +340,7 @@ public class ManagedRulesetsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedRulesetsClient managedRulesetsClient = ManagedRulesetsClient.create()) {
    *   ListManagedRulesetsRequest request =
    *       ListManagedRulesetsRequest.newBuilder()
@@ -361,7 +374,7 @@ public class ManagedRulesetsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedRulesetsClient managedRulesetsClient = ManagedRulesetsClient.create()) {
    *   ListManagedRulesetsRequest request =
    *       ListManagedRulesetsRequest.newBuilder()
@@ -386,7 +399,14 @@ public class ManagedRulesetsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the list of all the managed rulesets available.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ManagedRulesetsSettings}.
+   *
+   * <p>Retrieves the list of all the managed rulesets available.
    *
    * <p>Sample code:
    *
@@ -395,7 +415,7 @@ public class ManagedRulesetsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedRulesetsClient managedRulesetsClient = ManagedRulesetsClient.create()) {
    *   ListManagedRulesetsRequest request =
    *       ListManagedRulesetsRequest.newBuilder()

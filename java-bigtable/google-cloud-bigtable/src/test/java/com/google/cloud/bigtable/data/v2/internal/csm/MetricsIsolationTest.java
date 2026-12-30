@@ -16,11 +16,23 @@
 package com.google.cloud.bigtable.data.v2.internal.csm;
 
 import static com.google.common.truth.Truth.assertThat;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.withSettings;
 
+import com.google.api.gax.tracing.ApiTracer;
 import com.google.api.gax.tracing.ApiTracerFactory;
+import com.google.api.gax.tracing.ApiTracerFactory.OperationType;
+import com.google.api.gax.tracing.BaseApiTracerFactory;
+import com.google.api.gax.tracing.SpanName;
 import com.google.bigtable.v2.PeerInfo;
+import com.google.bigtable.v2.SessionReadRowRequest;
 import com.google.bigtable.v2.VirtualRpcResponse;
 import com.google.cloud.bigtable.data.v2.internal.api.InstanceName;
+import com.google.cloud.bigtable.data.v2.internal.csm.NoopMetrics.NoopVrpcTracer;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClientInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.metrics.ClientTransportLatency;
 import com.google.cloud.bigtable.data.v2.internal.csm.metrics.TableApplicationBlockingLatency;
@@ -40,6 +52,7 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Iterables;
 import com.google.common.truth.Correspondence;
 import io.grpc.Deadline;
+import io.grpc.Status;
 import io.opencensus.stats.StatsRecorder;
 import io.opencensus.tags.Tagger;
 import io.opentelemetry.api.OpenTelemetry;
@@ -47,6 +60,7 @@ import io.opentelemetry.sdk.OpenTelemetrySdk;
 import io.opentelemetry.sdk.metrics.SdkMeterProvider;
 import io.opentelemetry.sdk.metrics.data.MetricData;
 import io.opentelemetry.sdk.testing.exporter.InMemoryMetricReader;
+import java.time.Duration;
 import java.util.List;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
@@ -107,7 +121,7 @@ class MetricsIsolationTest {
         new MetricsImpl(
             registry,
             clientInfo,
-            Mockito.mock(ApiTracerFactory.class, Mockito.withSettings().withoutAnnotations()),
+            BaseApiTracerFactory.getInstance(),
             internalOtel,
             userOtel,
             Mockito.mock(Tagger.class),
@@ -157,5 +171,153 @@ class MetricsIsolationTest {
     assertThat(internalReader.collectAllMetrics())
         .comparingElementsUsing(METRIC_DATA_NAME)
         .containsAtLeastElementsIn(Iterables.concat(PUBLIC_METRICS, INTERNAL_METRICS));
+  }
+
+  @Test
+  void testNewTableTracerRecordsUserMetricsAndInvokesUserTracerWhenInternalOtelIsNull() {
+    InMemoryMetricReader customUserReader = InMemoryMetricReader.create();
+    OpenTelemetrySdk customUserOtel =
+        OpenTelemetrySdk.builder()
+            .setMeterProvider(
+                SdkMeterProvider.builder().registerMetricReader(customUserReader).build())
+            .build();
+    ApiTracerFactory userTracerFactory =
+        mock(ApiTracerFactory.class, withSettings().withoutAnnotations());
+    ApiTracer userTracer = mock(ApiTracer.class, withSettings().withoutAnnotations());
+    when(userTracerFactory.newTracer(null, SpanName.of("Bigtable", "ReadRow"), OperationType.Unary))
+        .thenReturn(userTracer);
+
+    MetricsImpl metricsWithoutInternal =
+        new MetricsImpl(
+            new MetricRegistry(),
+            clientInfo,
+            userTracerFactory,
+            null,
+            customUserOtel,
+            mock(Tagger.class),
+            mock(StatsRecorder.class),
+            executor);
+    try {
+      metricsWithoutInternal.start();
+
+      SessionPoolInfo poolInfo =
+          SessionPoolInfo.create(
+              ClientInfo.builder()
+                  .setClientName("fake-client")
+                  .setInstanceName(InstanceName.of("fake-project", "fake-instance"))
+                  .setAppProfileId("default")
+                  .build(),
+              VRpcDescriptor.TABLE_SESSION,
+              "fake-table");
+
+      VRpcTracer tracer =
+          metricsWithoutInternal.newTableTracer(
+              poolInfo, VRpcDescriptor.READ_ROW, Deadline.after(1, TimeUnit.MINUTES));
+
+      tracer.onAttemptStart(SessionReadRowRequest.getDefaultInstance());
+      tracer.onRequestSent(PeerInfo.getDefaultInstance());
+      tracer.onResponseReceived();
+      tracer.onAttemptFinish(VRpcResult.createServerOk(VirtualRpcResponse.getDefaultInstance()));
+      tracer.onOperationFinish(VRpcResult.createServerOk(VirtualRpcResponse.getDefaultInstance()));
+
+      assertThat(customUserReader.collectAllMetrics())
+          .comparingElementsUsing(METRIC_DATA_NAME)
+          .containsAtLeastElementsIn(PUBLIC_METRICS);
+      assertThat(customUserReader.collectAllMetrics())
+          .comparingElementsUsing(METRIC_DATA_NAME)
+          .containsNoneIn(INTERNAL_METRICS);
+
+      verify(userTracerFactory)
+          .newTracer(null, SpanName.of("Bigtable", "ReadRow"), OperationType.Unary);
+      verify(userTracer).attemptStarted(any(), eq(0));
+      verify(userTracer).requestSent();
+      verify(userTracer).responseReceived();
+      verify(userTracer).attemptSucceeded();
+      verify(userTracer).operationSucceeded();
+    } finally {
+      metricsWithoutInternal.close();
+      customUserOtel.close();
+    }
+  }
+
+  @Test
+  void testNewTableTracerInvokesUserTracerWhenBothOtelsAreNull() {
+    ApiTracerFactory userTracerFactory =
+        mock(ApiTracerFactory.class, withSettings().withoutAnnotations());
+    ApiTracer userTracer = mock(ApiTracer.class, withSettings().withoutAnnotations());
+    when(userTracerFactory.newTracer(null, SpanName.of("Bigtable", "ReadRow"), OperationType.Unary))
+        .thenReturn(userTracer);
+
+    MetricsImpl metricsWithOnlyUserTracer =
+        new MetricsImpl(
+            new MetricRegistry(),
+            clientInfo,
+            userTracerFactory,
+            null,
+            null,
+            mock(Tagger.class),
+            mock(StatsRecorder.class),
+            executor);
+    try {
+      SessionPoolInfo poolInfo =
+          SessionPoolInfo.create(
+              ClientInfo.builder()
+                  .setClientName("fake-client")
+                  .setInstanceName(InstanceName.of("fake-project", "fake-instance"))
+                  .setAppProfileId("default")
+                  .build(),
+              VRpcDescriptor.TABLE_SESSION,
+              "fake-table");
+
+      VRpcTracer tracer =
+          metricsWithOnlyUserTracer.newTableTracer(
+              poolInfo, VRpcDescriptor.READ_ROW, Deadline.after(1, TimeUnit.MINUTES));
+
+      VRpcResult errorResult = VRpcResult.createLocalTransportError(Status.UNAVAILABLE);
+      tracer.onAttemptStart(SessionReadRowRequest.getDefaultInstance());
+      tracer.onAttemptFinish(errorResult);
+      tracer.onOperationFinish(errorResult);
+
+      verify(userTracerFactory)
+          .newTracer(null, SpanName.of("Bigtable", "ReadRow"), OperationType.Unary);
+      verify(userTracer).attemptStarted(any(), eq(0));
+      verify(userTracer).attemptFailedDuration(any(), eq(Duration.ZERO));
+      verify(userTracer).operationFailed(any());
+    } finally {
+      metricsWithOnlyUserTracer.close();
+    }
+  }
+
+  @Test
+  void testNewTableTracerReturnsNoopWhenAllDisabled() {
+    MetricsImpl noopMetrics =
+        new MetricsImpl(
+            new MetricRegistry(),
+            clientInfo,
+            BaseApiTracerFactory.getInstance(),
+            null,
+            null,
+            mock(Tagger.class),
+            mock(StatsRecorder.class),
+            executor);
+    try {
+      SessionPoolInfo poolInfo =
+          SessionPoolInfo.create(
+              ClientInfo.builder()
+                  .setClientName("fake-client")
+                  .setInstanceName(InstanceName.of("fake-project", "fake-instance"))
+                  .setAppProfileId("default")
+                  .build(),
+              VRpcDescriptor.TABLE_SESSION,
+              "fake-table");
+
+      VRpcTracer tracer =
+          noopMetrics.newTableTracer(
+              poolInfo, VRpcDescriptor.READ_ROW, Deadline.after(1, TimeUnit.MINUTES));
+
+      assertThat(tracer).isSameInstanceAs(NoopVrpcTracer.INSTANCE);
+    } finally {
+      noopMetrics.close();
+    }
   }
 }

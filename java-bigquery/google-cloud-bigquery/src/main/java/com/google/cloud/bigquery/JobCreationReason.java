@@ -72,7 +72,8 @@ public class JobCreationReason {
   }
 
   /**
-   * @return JobCreationReason code or {@link Code#UNKNOWN} if mapping does not exist.
+   * @return JobCreationReason code or {@link JobCreationReason.Code#UNKNOWN} if mapping does not
+   *     exist.
    */
   public Code getCode() {
     return code;

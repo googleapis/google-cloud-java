@@ -17,7 +17,6 @@ package com.google.cloud.bigtable.data.v2.it;
 
 import static com.google.cloud.bigtable.misc_utilities.AuthorizedViewTestHelper.AUTHORIZED_VIEW_COLUMN_QUALIFIER;
 import static com.google.cloud.bigtable.misc_utilities.AuthorizedViewTestHelper.AUTHORIZED_VIEW_ROW_PREFIX;
-import static com.google.cloud.bigtable.misc_utilities.AuthorizedViewTestHelper.createTestAuthorizedView;
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.TruthJUnit.assume;
 import static org.junit.Assert.fail;
@@ -25,7 +24,6 @@ import static org.junit.Assert.fail;
 import com.google.api.core.ApiFuture;
 import com.google.api.gax.batching.Batcher;
 import com.google.api.gax.rpc.ServerStream;
-import com.google.cloud.bigtable.admin.v2.models.AuthorizedView;
 import com.google.cloud.bigtable.data.v2.BigtableDataClient;
 import com.google.cloud.bigtable.data.v2.models.AuthorizedViewId;
 import com.google.cloud.bigtable.data.v2.models.Query;
@@ -56,6 +54,7 @@ public class RowMutationEntryBatcherIT {
     TableId tableId = testEnvRule.env().getTableId();
     String family = testEnvRule.env().getFamilyId();
     String rowPrefix = UUID.randomUUID().toString();
+    long timestampMicros = System.currentTimeMillis() * 1_000;
 
     try (Batcher<RowMutationEntry, Void> batcher = client.newBulkMutationBatcher(tableId)) {
       for (int i = 0; i < 10; i++) {
@@ -63,7 +62,7 @@ public class RowMutationEntryBatcherIT {
         ApiFuture<Void> ignored =
             batcher.add(
                 RowMutationEntry.create(rowPrefix + "-" + i)
-                    .setCell(family, "qualifier", 10_000L, "value-" + i));
+                    .setCell(family, "qualifier", timestampMicros, "value-" + i));
       }
     }
 
@@ -76,7 +75,7 @@ public class RowMutationEntryBatcherIT {
                   RowCell.create(
                       family,
                       ByteString.copyFromUtf8("qualifier"),
-                      10_000L,
+                      timestampMicros,
                       ImmutableList.<String>of(),
                       ByteString.copyFromUtf8("value-" + i)))));
     }
@@ -92,21 +91,23 @@ public class RowMutationEntryBatcherIT {
         .that(testEnvRule.env())
         .isNotInstanceOf(EmulatorEnv.class);
 
-    AuthorizedView testAuthorizedView = createTestAuthorizedView(testEnvRule);
+    AuthorizedViewId authorizedViewId = testEnvRule.env().getAuthorizedViewId();
 
     BigtableDataClient client = testEnvRule.env().getDataClient();
     TableId tableId = testEnvRule.env().getTableId();
     String family = testEnvRule.env().getFamilyId();
     String rowPrefix = AUTHORIZED_VIEW_ROW_PREFIX + UUID.randomUUID();
+    long timestampMicros = System.currentTimeMillis() * 1_000;
 
     try (Batcher<RowMutationEntry, Void> batcher =
-        client.newBulkMutationBatcher(AuthorizedViewId.of(tableId, testAuthorizedView.getId()))) {
+        client.newBulkMutationBatcher(authorizedViewId)) {
       for (int i = 0; i < 10; i++) {
         @SuppressWarnings("UnusedVariable")
         ApiFuture<Void> ignored =
             batcher.add(
                 RowMutationEntry.create(rowPrefix + "-" + i)
-                    .setCell(family, AUTHORIZED_VIEW_COLUMN_QUALIFIER, 10_000L, "value-" + i));
+                    .setCell(
+                        family, AUTHORIZED_VIEW_COLUMN_QUALIFIER, timestampMicros, "value-" + i));
       }
     }
 
@@ -119,7 +120,7 @@ public class RowMutationEntryBatcherIT {
                   RowCell.create(
                       family,
                       ByteString.copyFromUtf8(AUTHORIZED_VIEW_COLUMN_QUALIFIER),
-                      10_000L,
+                      timestampMicros,
                       ImmutableList.<String>of(),
                       ByteString.copyFromUtf8("value-" + i)))));
     }
@@ -131,22 +132,16 @@ public class RowMutationEntryBatcherIT {
     String rowKeyOutsideAuthorizedView = UUID.randomUUID() + "-outside-authorized-view";
     try {
       try (Batcher<RowMutationEntry, Void> batcher =
-          client.newBulkMutationBatcher(AuthorizedViewId.of(tableId, testAuthorizedView.getId()))) {
+          client.newBulkMutationBatcher(authorizedViewId)) {
         @SuppressWarnings("UnusedVariable")
         ApiFuture<Void> ignored =
             batcher.add(
                 RowMutationEntry.create(rowKeyOutsideAuthorizedView)
-                    .setCell(family, AUTHORIZED_VIEW_COLUMN_QUALIFIER, 10_000L, "value"));
+                    .setCell(family, AUTHORIZED_VIEW_COLUMN_QUALIFIER, timestampMicros, "value"));
       }
       fail("Should not be able to apply bulk mutation on rows outside authorized view");
     } catch (Exception e) {
       // Ignore.
     }
-
-    testEnvRule
-        .env()
-        .getTableAdminClient()
-        .deleteAuthorizedView(
-            testEnvRule.env().getTableId().getTableId(), testAuthorizedView.getId());
   }
 }

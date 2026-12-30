@@ -17,13 +17,13 @@
 package com.google.cloud.datastore.aggregation;
 
 import com.google.api.core.InternalExtensionOnly;
+import com.google.cloud.datastore.AggregationQuery;
 
 /**
  * An interface to represent the builders which build and customize {@link Aggregation} for {@link
  * com.google.cloud.datastore.AggregationQuery}.
  *
- * <p>Used by {@link
- * com.google.cloud.datastore.AggregationQuery.Builder#addAggregation(AggregationBuilder)}.
+ * <p>Used by {@link AggregationQuery.Builder#addAggregation(AggregationBuilder)}.
  */
 @InternalExtensionOnly
 public interface AggregationBuilder<A extends Aggregation> {

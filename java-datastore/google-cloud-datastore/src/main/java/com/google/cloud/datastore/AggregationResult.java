@@ -21,7 +21,10 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Objects;
 
-/** Represents a result of an {@link AggregationQuery} query submission. */
+/**
+ * Represents a result of an {@link com.google.cloud.datastore.AggregationQuery AggregationQuery}
+ * query submission.
+ */
 public class AggregationResult {
 
   private final Map<String, ? extends Value<?>> properties;

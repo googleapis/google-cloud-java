@@ -118,6 +118,180 @@ public interface TemplateCreativeDetailsOrBuilder
    *
    *
    * <pre>
+   * Output only. The SSL compatibility scan result of this creative.
+   * </pre>
+   *
+   * <code>
+   * optional .google.ads.admanager.v1.CreativeSslScanResultEnum.CreativeSslScanResult ssl_scan_result = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return Whether the sslScanResult field is set.
+   */
+  boolean hasSslScanResult();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The SSL compatibility scan result of this creative.
+   * </pre>
+   *
+   * <code>
+   * optional .google.ads.admanager.v1.CreativeSslScanResultEnum.CreativeSslScanResult ssl_scan_result = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The enum numeric value on the wire for sslScanResult.
+   */
+  int getSslScanResultValue();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The SSL compatibility scan result of this creative.
+   * </pre>
+   *
+   * <code>
+   * optional .google.ads.admanager.v1.CreativeSslScanResultEnum.CreativeSslScanResult ssl_scan_result = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The sslScanResult.
+   */
+  com.google.ads.admanager.v1.CreativeSslScanResultEnum.CreativeSslScanResult getSslScanResult();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The manual override for the SSL compatibility of this creative.
+   * </pre>
+   *
+   * <code>
+   * optional .google.ads.admanager.v1.CreativeSslOverrideEnum.CreativeSslOverride ssl_manual_override = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the sslManualOverride field is set.
+   */
+  boolean hasSslManualOverride();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The manual override for the SSL compatibility of this creative.
+   * </pre>
+   *
+   * <code>
+   * optional .google.ads.admanager.v1.CreativeSslOverrideEnum.CreativeSslOverride ssl_manual_override = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The enum numeric value on the wire for sslManualOverride.
+   */
+  int getSslManualOverrideValue();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The manual override for the SSL compatibility of this creative.
+   * </pre>
+   *
+   * <code>
+   * optional .google.ads.admanager.v1.CreativeSslOverrideEnum.CreativeSslOverride ssl_manual_override = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The sslManualOverride.
+   */
+  com.google.ads.admanager.v1.CreativeSslOverrideEnum.CreativeSslOverride getSslManualOverride();
+
+  /**
+   *
+   *
+   * <pre>
+   * Required. Immutable. The resource name of the
+   * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate] that this
+   * creative is created from. Format:
+   * `networks/{network_code}/creativeTemplates/{creative_template_id}`
+   * </pre>
+   *
+   * <code>
+   * optional string creative_template = 6 [(.google.api.field_behavior) = REQUIRED, (.google.api.field_behavior) = IMMUTABLE, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return Whether the creativeTemplate field is set.
+   */
+  boolean hasCreativeTemplate();
+
+  /**
+   *
+   *
+   * <pre>
+   * Required. Immutable. The resource name of the
+   * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate] that this
+   * creative is created from. Format:
+   * `networks/{network_code}/creativeTemplates/{creative_template_id}`
+   * </pre>
+   *
+   * <code>
+   * optional string creative_template = 6 [(.google.api.field_behavior) = REQUIRED, (.google.api.field_behavior) = IMMUTABLE, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The creativeTemplate.
+   */
+  java.lang.String getCreativeTemplate();
+
+  /**
+   *
+   *
+   * <pre>
+   * Required. Immutable. The resource name of the
+   * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate] that this
+   * creative is created from. Format:
+   * `networks/{network_code}/creativeTemplates/{creative_template_id}`
+   * </pre>
+   *
+   * <code>
+   * optional string creative_template = 6 [(.google.api.field_behavior) = REQUIRED, (.google.api.field_behavior) = IMMUTABLE, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The bytes for creativeTemplate.
+   */
+  com.google.protobuf.ByteString getCreativeTemplateBytes();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Whether this template creative is eligible for native
+   * adserving. This value is based on the
+   * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+   * </pre>
+   *
+   * <code>optional bool native_eligible = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+   *
+   * @return Whether the nativeEligible field is set.
+   */
+  boolean hasNativeEligible();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Whether this template creative is eligible for native
+   * adserving. This value is based on the
+   * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+   * </pre>
+   *
+   * <code>optional bool native_eligible = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+   *
+   * @return The nativeEligible.
+   */
+  boolean getNativeEligible();
+
+  /**
+   *
+   *
+   * <pre>
    * Optional. The URL that the user is directed to if they click on the
    * creative. This attribute is required unless the `destinationUrlType` is
    * `NONE`, and has a maximum length of 1024 characters.
@@ -207,4 +381,110 @@ public interface TemplateCreativeDetailsOrBuilder
    */
   com.google.ads.admanager.v1.CreativeDestinationUrlTypeEnum.CreativeDestinationUrlType
       getDestinationUrlType();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Whether the [Creative][google.ads.admanager.v1.Creative] is
+   * compatible for SafeFrame rendering. This value is based on the
+   * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+   * </pre>
+   *
+   * <code>optional bool safe_frame_compatible = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return Whether the safeFrameCompatible field is set.
+   */
+  boolean hasSafeFrameCompatible();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Whether the [Creative][google.ads.admanager.v1.Creative] is
+   * compatible for SafeFrame rendering. This value is based on the
+   * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+   * </pre>
+   *
+   * <code>optional bool safe_frame_compatible = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The safeFrameCompatible.
+   */
+  boolean getSafeFrameCompatible();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The values of the variables in the
+   * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+   * </pre>
+   *
+   * <code>
+   * repeated .google.ads.admanager.v1.CreativeTemplateVariableValue creative_template_variable_values = 17 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  java.util.List<com.google.ads.admanager.v1.CreativeTemplateVariableValue>
+      getCreativeTemplateVariableValuesList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The values of the variables in the
+   * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+   * </pre>
+   *
+   * <code>
+   * repeated .google.ads.admanager.v1.CreativeTemplateVariableValue creative_template_variable_values = 17 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  com.google.ads.admanager.v1.CreativeTemplateVariableValue getCreativeTemplateVariableValues(
+      int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The values of the variables in the
+   * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+   * </pre>
+   *
+   * <code>
+   * repeated .google.ads.admanager.v1.CreativeTemplateVariableValue creative_template_variable_values = 17 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  int getCreativeTemplateVariableValuesCount();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The values of the variables in the
+   * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+   * </pre>
+   *
+   * <code>
+   * repeated .google.ads.admanager.v1.CreativeTemplateVariableValue creative_template_variable_values = 17 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  java.util.List<? extends com.google.ads.admanager.v1.CreativeTemplateVariableValueOrBuilder>
+      getCreativeTemplateVariableValuesOrBuilderList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The values of the variables in the
+   * [CreativeTemplate][google.ads.admanager.v1.CreativeTemplate].
+   * </pre>
+   *
+   * <code>
+   * repeated .google.ads.admanager.v1.CreativeTemplateVariableValue creative_template_variable_values = 17 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  com.google.ads.admanager.v1.CreativeTemplateVariableValueOrBuilder
+      getCreativeTemplateVariableValuesOrBuilder(int index);
 }

@@ -236,63 +236,161 @@ public interface SearchAdReviewCenterAdsRequestOrBuilder
    *
    *
    * <pre>
-   * Optional. Only return ads with the given AdReviewCenterAd IDs. If provided,
-   * no other filter can be set (other than page size and page token).
+   * Optional. Deprecated: Use `ad_review_center_ads` instead.
+   * Only return ads with the given AdReviewCenterAd IDs. If provided, no other
+   * filter can be set (other than page size and page token).
    * </pre>
    *
-   * <code>repeated string ad_review_center_ad_id = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * <code>
+   * repeated string ad_review_center_ad_id = 5 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
    * </code>
    *
+   * @deprecated google.ads.admanager.v1.SearchAdReviewCenterAdsRequest.ad_review_center_ad_id is
+   *     deprecated. See google/ads/admanager/v1/ad_review_center_ad_service.proto;l=164
    * @return A list containing the adReviewCenterAdId.
    */
+  @java.lang.Deprecated
   java.util.List<java.lang.String> getAdReviewCenterAdIdList();
 
   /**
    *
    *
    * <pre>
-   * Optional. Only return ads with the given AdReviewCenterAd IDs. If provided,
-   * no other filter can be set (other than page size and page token).
+   * Optional. Deprecated: Use `ad_review_center_ads` instead.
+   * Only return ads with the given AdReviewCenterAd IDs. If provided, no other
+   * filter can be set (other than page size and page token).
    * </pre>
    *
-   * <code>repeated string ad_review_center_ad_id = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * <code>
+   * repeated string ad_review_center_ad_id = 5 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
    * </code>
    *
+   * @deprecated google.ads.admanager.v1.SearchAdReviewCenterAdsRequest.ad_review_center_ad_id is
+   *     deprecated. See google/ads/admanager/v1/ad_review_center_ad_service.proto;l=164
    * @return The count of adReviewCenterAdId.
    */
+  @java.lang.Deprecated
   int getAdReviewCenterAdIdCount();
 
   /**
    *
    *
    * <pre>
-   * Optional. Only return ads with the given AdReviewCenterAd IDs. If provided,
-   * no other filter can be set (other than page size and page token).
+   * Optional. Deprecated: Use `ad_review_center_ads` instead.
+   * Only return ads with the given AdReviewCenterAd IDs. If provided, no other
+   * filter can be set (other than page size and page token).
    * </pre>
    *
-   * <code>repeated string ad_review_center_ad_id = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * <code>
+   * repeated string ad_review_center_ad_id = 5 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
    * </code>
    *
+   * @deprecated google.ads.admanager.v1.SearchAdReviewCenterAdsRequest.ad_review_center_ad_id is
+   *     deprecated. See google/ads/admanager/v1/ad_review_center_ad_service.proto;l=164
    * @param index The index of the element to return.
    * @return The adReviewCenterAdId at the given index.
    */
+  @java.lang.Deprecated
   java.lang.String getAdReviewCenterAdId(int index);
 
   /**
    *
    *
    * <pre>
-   * Optional. Only return ads with the given AdReviewCenterAd IDs. If provided,
-   * no other filter can be set (other than page size and page token).
+   * Optional. Deprecated: Use `ad_review_center_ads` instead.
+   * Only return ads with the given AdReviewCenterAd IDs. If provided, no other
+   * filter can be set (other than page size and page token).
    * </pre>
    *
-   * <code>repeated string ad_review_center_ad_id = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * <code>
+   * repeated string ad_review_center_ad_id = 5 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
    * </code>
    *
+   * @deprecated google.ads.admanager.v1.SearchAdReviewCenterAdsRequest.ad_review_center_ad_id is
+   *     deprecated. See google/ads/admanager/v1/ad_review_center_ad_service.proto;l=164
    * @param index The index of the value to return.
    * @return The bytes of the adReviewCenterAdId at the given index.
    */
+  @java.lang.Deprecated
   com.google.protobuf.ByteString getAdReviewCenterAdIdBytes(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Only return ads with the given
+   * [AdReviewCenterAd][google.ads.admanager.v1.AdReviewCenterAd] instances. If
+   * provided, no other filter can be set (other than page size and page token).
+   * Format:
+   * `networks/{network_code}/webProperties/{web_property_code}/adReviewCenterAds/{ad_review_center_ad_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string ad_review_center_ads = 19 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return A list containing the adReviewCenterAds.
+   */
+  java.util.List<java.lang.String> getAdReviewCenterAdsList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Only return ads with the given
+   * [AdReviewCenterAd][google.ads.admanager.v1.AdReviewCenterAd] instances. If
+   * provided, no other filter can be set (other than page size and page token).
+   * Format:
+   * `networks/{network_code}/webProperties/{web_property_code}/adReviewCenterAds/{ad_review_center_ad_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string ad_review_center_ads = 19 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The count of adReviewCenterAds.
+   */
+  int getAdReviewCenterAdsCount();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Only return ads with the given
+   * [AdReviewCenterAd][google.ads.admanager.v1.AdReviewCenterAd] instances. If
+   * provided, no other filter can be set (other than page size and page token).
+   * Format:
+   * `networks/{network_code}/webProperties/{web_property_code}/adReviewCenterAds/{ad_review_center_ad_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string ad_review_center_ads = 19 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @param index The index of the element to return.
+   * @return The adReviewCenterAds at the given index.
+   */
+  java.lang.String getAdReviewCenterAds(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Only return ads with the given
+   * [AdReviewCenterAd][google.ads.admanager.v1.AdReviewCenterAd] instances. If
+   * provided, no other filter can be set (other than page size and page token).
+   * Format:
+   * `networks/{network_code}/webProperties/{web_property_code}/adReviewCenterAds/{ad_review_center_ad_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string ad_review_center_ads = 19 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @param index The index of the value to return.
+   * @return The bytes of the adReviewCenterAds at the given index.
+   */
+  com.google.protobuf.ByteString getAdReviewCenterAdsBytes(int index);
 
   /**
    *
@@ -414,47 +512,139 @@ public interface SearchAdReviewCenterAdsRequestOrBuilder
    *
    *
    * <pre>
-   * Optional. If provided, restrict the search to creatives belonging to one of
-   * the given Adx buyer account IDs. Only applicable to RTB creatives. Adx
-   * buyer account IDs can be found using the `ProgrammaticBuyerService`.
+   * Optional. Deprecated: Use `programmatic_buyers` instead.
+   * If provided, restrict the search to creatives belonging to one of the given
+   * Adx buyer account IDs. Only applicable to RTB creatives. Adx buyer account
+   * IDs can be found using the `ProgrammaticBuyerService`.
    * </pre>
    *
-   * <code>repeated int64 buyer_account_id = 8 [(.google.api.field_behavior) = OPTIONAL];</code>
+   * <code>
+   * repeated int64 buyer_account_id = 8 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+   * </code>
    *
+   * @deprecated google.ads.admanager.v1.SearchAdReviewCenterAdsRequest.buyer_account_id is
+   *     deprecated. See google/ads/admanager/v1/ad_review_center_ad_service.proto;l=196
    * @return A list containing the buyerAccountId.
    */
+  @java.lang.Deprecated
   java.util.List<java.lang.Long> getBuyerAccountIdList();
 
   /**
    *
    *
    * <pre>
-   * Optional. If provided, restrict the search to creatives belonging to one of
-   * the given Adx buyer account IDs. Only applicable to RTB creatives. Adx
-   * buyer account IDs can be found using the `ProgrammaticBuyerService`.
+   * Optional. Deprecated: Use `programmatic_buyers` instead.
+   * If provided, restrict the search to creatives belonging to one of the given
+   * Adx buyer account IDs. Only applicable to RTB creatives. Adx buyer account
+   * IDs can be found using the `ProgrammaticBuyerService`.
    * </pre>
    *
-   * <code>repeated int64 buyer_account_id = 8 [(.google.api.field_behavior) = OPTIONAL];</code>
+   * <code>
+   * repeated int64 buyer_account_id = 8 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+   * </code>
    *
+   * @deprecated google.ads.admanager.v1.SearchAdReviewCenterAdsRequest.buyer_account_id is
+   *     deprecated. See google/ads/admanager/v1/ad_review_center_ad_service.proto;l=196
    * @return The count of buyerAccountId.
    */
+  @java.lang.Deprecated
   int getBuyerAccountIdCount();
 
   /**
    *
    *
    * <pre>
-   * Optional. If provided, restrict the search to creatives belonging to one of
-   * the given Adx buyer account IDs. Only applicable to RTB creatives. Adx
-   * buyer account IDs can be found using the `ProgrammaticBuyerService`.
+   * Optional. Deprecated: Use `programmatic_buyers` instead.
+   * If provided, restrict the search to creatives belonging to one of the given
+   * Adx buyer account IDs. Only applicable to RTB creatives. Adx buyer account
+   * IDs can be found using the `ProgrammaticBuyerService`.
    * </pre>
    *
-   * <code>repeated int64 buyer_account_id = 8 [(.google.api.field_behavior) = OPTIONAL];</code>
+   * <code>
+   * repeated int64 buyer_account_id = 8 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+   * </code>
    *
+   * @deprecated google.ads.admanager.v1.SearchAdReviewCenterAdsRequest.buyer_account_id is
+   *     deprecated. See google/ads/admanager/v1/ad_review_center_ad_service.proto;l=196
    * @param index The index of the element to return.
    * @return The buyerAccountId at the given index.
    */
+  @java.lang.Deprecated
   long getBuyerAccountId(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. If provided, restrict the search to creatives belonging to one of
+   * the given [ProgrammaticBuyer][google.ads.admanager.v1.ProgrammaticBuyer]
+   * instances. Only applicable to RTB creatives. Format:
+   * `networks/{network_code}/programmaticBuyers/{programmatic_buyer_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string programmatic_buyers = 20 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return A list containing the programmaticBuyers.
+   */
+  java.util.List<java.lang.String> getProgrammaticBuyersList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. If provided, restrict the search to creatives belonging to one of
+   * the given [ProgrammaticBuyer][google.ads.admanager.v1.ProgrammaticBuyer]
+   * instances. Only applicable to RTB creatives. Format:
+   * `networks/{network_code}/programmaticBuyers/{programmatic_buyer_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string programmatic_buyers = 20 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The count of programmaticBuyers.
+   */
+  int getProgrammaticBuyersCount();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. If provided, restrict the search to creatives belonging to one of
+   * the given [ProgrammaticBuyer][google.ads.admanager.v1.ProgrammaticBuyer]
+   * instances. Only applicable to RTB creatives. Format:
+   * `networks/{network_code}/programmaticBuyers/{programmatic_buyer_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string programmatic_buyers = 20 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @param index The index of the element to return.
+   * @return The programmaticBuyers at the given index.
+   */
+  java.lang.String getProgrammaticBuyers(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. If provided, restrict the search to creatives belonging to one of
+   * the given [ProgrammaticBuyer][google.ads.admanager.v1.ProgrammaticBuyer]
+   * instances. Only applicable to RTB creatives. Format:
+   * `networks/{network_code}/programmaticBuyers/{programmatic_buyer_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string programmatic_buyers = 20 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @param index The index of the value to return.
+   * @return The bytes of the programmaticBuyers at the given index.
+   */
+  com.google.protobuf.ByteString getProgrammaticBuyersBytes(int index);
 
   /**
    *

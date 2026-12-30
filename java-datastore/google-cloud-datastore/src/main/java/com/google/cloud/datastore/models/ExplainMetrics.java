@@ -41,7 +41,8 @@ public class ExplainMetrics {
 
   /**
    * Returns the aggregated stats from the execution of the query, if present. Only present when
-   * 'analyze' is set to true for {@link ExplainOptions}.
+   * 'analyze' is set to true for {@link com.google.cloud.datastore.models.ExplainOptions
+   * ExplainOptions}.
    */
   public Optional<ExecutionStats> getExecutionStats() {
     return Optional.ofNullable(executionStats);

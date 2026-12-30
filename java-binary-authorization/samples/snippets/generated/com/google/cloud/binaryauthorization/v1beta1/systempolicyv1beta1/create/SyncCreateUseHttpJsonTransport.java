@@ -31,11 +31,13 @@ public class SyncCreateUseHttpJsonTransport {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     SystemPolicyV1Beta1Settings systemPolicyV1Beta1Settings =
         SystemPolicyV1Beta1Settings.newHttpJsonBuilder().build();
     SystemPolicyV1Beta1Client systemPolicyV1Beta1Client =
         SystemPolicyV1Beta1Client.create(systemPolicyV1Beta1Settings);
+    // Reuse the client across requests, and close it on application shutdown.
+    systemPolicyV1Beta1Client.close();
   }
 }
 // [END binaryauthorization_v1beta1_generated_SystemPolicyV1Beta1_Create_UseHttpJsonTransport_sync]

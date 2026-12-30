@@ -207,7 +207,7 @@ public final class Field implements Serializable {
       return setType(LegacySQLTypeName.legacySQLTypeName(type), subFields);
     }
 
-    /** Sets the mode of the field. When not specified {@link Mode#NULLABLE} is used. */
+    /** Sets the mode of the field. When not specified {@link Field.Mode#NULLABLE} is used. */
     public Builder setMode(Mode mode) {
       this.mode = mode != null ? mode.name() : null;
       return this;
@@ -361,7 +361,7 @@ public final class Field implements Serializable {
     return type;
   }
 
-  /** Returns the field mode. By default {@link Mode#NULLABLE} is used. */
+  /** Returns the field mode. By default {@link Field.Mode#NULLABLE} is used. */
   public Mode getMode() {
     return mode != null ? Mode.valueOf(mode) : null;
   }

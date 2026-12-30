@@ -101,9 +101,10 @@ public class DatastoreOpenTelemetryOptions {
   }
 
   /**
-   * Returns a new {@link Builder} initialized with the values from this options instance.
+   * Returns a new {@link DatastoreOpenTelemetryOptions.Builder} initialized with the values from
+   * this options instance.
    *
-   * @return a new {@link Builder}.
+   * @return a new {@link DatastoreOpenTelemetryOptions.Builder}.
    */
   @Nonnull
   public DatastoreOpenTelemetryOptions.Builder toBuilder() {
@@ -111,9 +112,9 @@ public class DatastoreOpenTelemetryOptions {
   }
 
   /**
-   * Returns a new default {@link Builder}.
+   * Returns a new default {@link DatastoreOpenTelemetryOptions.Builder}.
    *
-   * @return a new {@link Builder}.
+   * @return a new {@link DatastoreOpenTelemetryOptions.Builder}.
    */
   @Nonnull
   public static DatastoreOpenTelemetryOptions.Builder newBuilder() {

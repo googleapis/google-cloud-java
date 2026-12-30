@@ -65,6 +65,8 @@ import com.google.cloud.apihub.v1.ListPluginInstancesRequest;
 import com.google.cloud.apihub.v1.ListPluginInstancesResponse;
 import com.google.cloud.apihub.v1.ListPluginsRequest;
 import com.google.cloud.apihub.v1.ListPluginsResponse;
+import com.google.cloud.apihub.v1.ManagePluginInstanceSourceDataRequest;
+import com.google.cloud.apihub.v1.ManagePluginInstanceSourceDataResponse;
 import com.google.cloud.apihub.v1.OperationMetadata;
 import com.google.cloud.apihub.v1.Plugin;
 import com.google.cloud.apihub.v1.PluginInstance;
@@ -101,8 +103,8 @@ import org.jspecify.annotations.Nullable;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of getPlugin:
  *
  * <pre>{@code
@@ -110,7 +112,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ApiHubPluginStubSettings.Builder apiHubPluginSettingsBuilder =
  *     ApiHubPluginStubSettings.newBuilder();
  * apiHubPluginSettingsBuilder
@@ -132,20 +134,22 @@ import org.jspecify.annotations.Nullable;
  * ApiHubPluginStubSettings apiHubPluginSettings = apiHubPluginSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for deletePlugin:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * deletePlugin:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ApiHubPluginStubSettings.Builder apiHubPluginSettingsBuilder =
  *     ApiHubPluginStubSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
@@ -168,7 +172,11 @@ import org.jspecify.annotations.Nullable;
 public class ApiHubPluginStubSettings extends StubSettings<ApiHubPluginStubSettings> {
   /** The default scopes of the service. */
   private static final ImmutableList<String> DEFAULT_SERVICE_SCOPES =
-      ImmutableList.<String>builder().add("https://www.googleapis.com/auth/cloud-platform").build();
+      ImmutableList.<String>builder()
+          .add("https://www.googleapis.com/auth/apihub.readonly")
+          .add("https://www.googleapis.com/auth/apihub.readwrite")
+          .add("https://www.googleapis.com/auth/cloud-platform")
+          .build();
 
   private final UnaryCallSettings<GetPluginRequest, Plugin> getPluginSettings;
   private final UnaryCallSettings<EnablePluginRequest, Plugin> enablePluginSettings;
@@ -214,6 +222,9 @@ public class ApiHubPluginStubSettings extends StubSettings<ApiHubPluginStubSetti
       deletePluginInstanceSettings;
   private final OperationCallSettings<DeletePluginInstanceRequest, Empty, OperationMetadata>
       deletePluginInstanceOperationSettings;
+  private final UnaryCallSettings<
+          ManagePluginInstanceSourceDataRequest, ManagePluginInstanceSourceDataResponse>
+      managePluginInstanceSourceDataSettings;
   private final PagedCallSettings<
           ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
       listLocationsSettings;
@@ -500,6 +511,13 @@ public class ApiHubPluginStubSettings extends StubSettings<ApiHubPluginStubSetti
     return deletePluginInstanceOperationSettings;
   }
 
+  /** Returns the object with the settings used for calls to managePluginInstanceSourceData. */
+  public UnaryCallSettings<
+          ManagePluginInstanceSourceDataRequest, ManagePluginInstanceSourceDataResponse>
+      managePluginInstanceSourceDataSettings() {
+    return managePluginInstanceSourceDataSettings;
+  }
+
   /** Returns the object with the settings used for calls to listLocations. */
   public PagedCallSettings<ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
       listLocationsSettings() {
@@ -621,6 +639,8 @@ public class ApiHubPluginStubSettings extends StubSettings<ApiHubPluginStubSetti
     deletePluginInstanceSettings = settingsBuilder.deletePluginInstanceSettings().build();
     deletePluginInstanceOperationSettings =
         settingsBuilder.deletePluginInstanceOperationSettings().build();
+    managePluginInstanceSourceDataSettings =
+        settingsBuilder.managePluginInstanceSourceDataSettings().build();
     listLocationsSettings = settingsBuilder.listLocationsSettings().build();
     getLocationSettings = settingsBuilder.getLocationSettings().build();
   }
@@ -687,6 +707,9 @@ public class ApiHubPluginStubSettings extends StubSettings<ApiHubPluginStubSetti
     private final OperationCallSettings.Builder<
             DeletePluginInstanceRequest, Empty, OperationMetadata>
         deletePluginInstanceOperationSettings;
+    private final UnaryCallSettings.Builder<
+            ManagePluginInstanceSourceDataRequest, ManagePluginInstanceSourceDataResponse>
+        managePluginInstanceSourceDataSettings;
     private final PagedCallSettings.Builder<
             ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
         listLocationsSettings;
@@ -763,6 +786,7 @@ public class ApiHubPluginStubSettings extends StubSettings<ApiHubPluginStubSetti
       updatePluginInstanceSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       deletePluginInstanceSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       deletePluginInstanceOperationSettings = OperationCallSettings.newBuilder();
+      managePluginInstanceSourceDataSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       listLocationsSettings = PagedCallSettings.newBuilder(LIST_LOCATIONS_PAGE_STR_FACT);
       getLocationSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
 
@@ -782,6 +806,7 @@ public class ApiHubPluginStubSettings extends StubSettings<ApiHubPluginStubSetti
               disablePluginInstanceActionSettings,
               updatePluginInstanceSettings,
               deletePluginInstanceSettings,
+              managePluginInstanceSourceDataSettings,
               listLocationsSettings,
               getLocationSettings);
       initDefaults(this);
@@ -817,6 +842,8 @@ public class ApiHubPluginStubSettings extends StubSettings<ApiHubPluginStubSetti
       deletePluginInstanceSettings = settings.deletePluginInstanceSettings.toBuilder();
       deletePluginInstanceOperationSettings =
           settings.deletePluginInstanceOperationSettings.toBuilder();
+      managePluginInstanceSourceDataSettings =
+          settings.managePluginInstanceSourceDataSettings.toBuilder();
       listLocationsSettings = settings.listLocationsSettings.toBuilder();
       getLocationSettings = settings.getLocationSettings.toBuilder();
 
@@ -836,6 +863,7 @@ public class ApiHubPluginStubSettings extends StubSettings<ApiHubPluginStubSetti
               disablePluginInstanceActionSettings,
               updatePluginInstanceSettings,
               deletePluginInstanceSettings,
+              managePluginInstanceSourceDataSettings,
               listLocationsSettings,
               getLocationSettings);
     }
@@ -922,6 +950,11 @@ public class ApiHubPluginStubSettings extends StubSettings<ApiHubPluginStubSetti
           .deletePluginInstanceSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .managePluginInstanceSourceDataSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_1_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_1_params"));
 
       builder
           .listLocationsSettings()
@@ -1228,6 +1261,13 @@ public class ApiHubPluginStubSettings extends StubSettings<ApiHubPluginStubSetti
     public OperationCallSettings.Builder<DeletePluginInstanceRequest, Empty, OperationMetadata>
         deletePluginInstanceOperationSettings() {
       return deletePluginInstanceOperationSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to managePluginInstanceSourceData. */
+    public UnaryCallSettings.Builder<
+            ManagePluginInstanceSourceDataRequest, ManagePluginInstanceSourceDataResponse>
+        managePluginInstanceSourceDataSettings() {
+      return managePluginInstanceSourceDataSettings;
     }
 
     /** Returns the builder for the settings used for calls to listLocations. */

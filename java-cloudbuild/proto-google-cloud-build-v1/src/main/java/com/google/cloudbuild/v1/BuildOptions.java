@@ -63,8 +63,10 @@ public final class BuildOptions extends com.google.protobuf.GeneratedMessage
     secretEnv_ = com.google.protobuf.LazyStringArrayList.emptyList();
     volumes_ = java.util.Collections.emptyList();
     defaultLogsBucketBehavior_ = 0;
+    pubsubTopic_ = "";
     workerRelease_ = "";
     resolvedWorkerRelease_ = "";
+    rankedMachineSeries_ = emptyIntList();
   }
 
   public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
@@ -2753,7 +2755,7 @@ public final class BuildOptions extends com.google.protobuf.GeneratedMessage
    * <code>string worker_pool = 7 [deprecated = true];</code>
    *
    * @deprecated google.devtools.cloudbuild.v1.BuildOptions.worker_pool is deprecated. See
-   *     google/devtools/cloudbuild/v1/cloudbuild.proto;l=2599
+   *     google/devtools/cloudbuild/v1/cloudbuild.proto;l=3310
    * @return The workerPool.
    */
   @java.lang.Override
@@ -2780,7 +2782,7 @@ public final class BuildOptions extends com.google.protobuf.GeneratedMessage
    * <code>string worker_pool = 7 [deprecated = true];</code>
    *
    * @deprecated google.devtools.cloudbuild.v1.BuildOptions.worker_pool is deprecated. See
-   *     google/devtools/cloudbuild/v1/cloudbuild.proto;l=2599
+   *     google/devtools/cloudbuild/v1/cloudbuild.proto;l=3310
    * @return The bytes for workerPool.
    */
   @java.lang.Override
@@ -3257,6 +3259,65 @@ public final class BuildOptions extends com.google.protobuf.GeneratedMessage
     return enableStructuredLogging_;
   }
 
+  public static final int PUBSUB_TOPIC_FIELD_NUMBER = 24;
+
+  @SuppressWarnings("serial")
+  private volatile java.lang.Object pubsubTopic_ = "";
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Option to specify the Pub/Sub topic to receive build status
+   * updates.
+   * </pre>
+   *
+   * <code>
+   * string pubsub_topic = 24 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The pubsubTopic.
+   */
+  @java.lang.Override
+  public java.lang.String getPubsubTopic() {
+    java.lang.Object ref = pubsubTopic_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      pubsubTopic_ = s;
+      return s;
+    }
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Option to specify the Pub/Sub topic to receive build status
+   * updates.
+   * </pre>
+   *
+   * <code>
+   * string pubsub_topic = 24 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The bytes for pubsubTopic.
+   */
+  @java.lang.Override
+  public com.google.protobuf.ByteString getPubsubTopicBytes() {
+    java.lang.Object ref = pubsubTopic_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b =
+          com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+      pubsubTopic_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
   public static final int WORKER_RELEASE_FIELD_NUMBER = 25;
 
   @SuppressWarnings("serial")
@@ -3365,6 +3426,143 @@ public final class BuildOptions extends com.google.protobuf.GeneratedMessage
     }
   }
 
+  public static final int RANKED_MACHINE_SERIES_FIELD_NUMBER = 30;
+
+  @SuppressWarnings("serial")
+  private com.google.protobuf.Internal.IntList rankedMachineSeries_ = emptyIntList();
+
+  private static final com.google.protobuf.Internal.IntListAdapter.IntConverter<
+          com.google.cloudbuild.v1.MachineSeries>
+      rankedMachineSeries_converter_ =
+          new com.google.protobuf.Internal.IntListAdapter.IntConverter<
+              com.google.cloudbuild.v1.MachineSeries>() {
+            public com.google.cloudbuild.v1.MachineSeries convert(int from) {
+              com.google.cloudbuild.v1.MachineSeries result =
+                  com.google.cloudbuild.v1.MachineSeries.forNumber(from);
+              return result == null ? com.google.cloudbuild.v1.MachineSeries.UNRECOGNIZED : result;
+            }
+          };
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Deprecated: Use
+   * [PrivatePoolV1Config.WorkerConfig.ranked_machine_series][google.devtools.cloudbuild.v1.PrivatePoolV1Config.WorkerConfig.ranked_machine_series]
+   * instead. This field has no effect.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 30 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @deprecated google.devtools.cloudbuild.v1.BuildOptions.ranked_machine_series is deprecated. See
+   *     google/devtools/cloudbuild/v1/cloudbuild.proto;l=3375
+   * @return A list containing the rankedMachineSeries.
+   */
+  @java.lang.Override
+  @java.lang.Deprecated
+  public java.util.List<com.google.cloudbuild.v1.MachineSeries> getRankedMachineSeriesList() {
+    return new com.google.protobuf.Internal.IntListAdapter<com.google.cloudbuild.v1.MachineSeries>(
+        rankedMachineSeries_, rankedMachineSeries_converter_);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Deprecated: Use
+   * [PrivatePoolV1Config.WorkerConfig.ranked_machine_series][google.devtools.cloudbuild.v1.PrivatePoolV1Config.WorkerConfig.ranked_machine_series]
+   * instead. This field has no effect.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 30 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @deprecated google.devtools.cloudbuild.v1.BuildOptions.ranked_machine_series is deprecated. See
+   *     google/devtools/cloudbuild/v1/cloudbuild.proto;l=3375
+   * @return The count of rankedMachineSeries.
+   */
+  @java.lang.Override
+  @java.lang.Deprecated
+  public int getRankedMachineSeriesCount() {
+    return rankedMachineSeries_.size();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Deprecated: Use
+   * [PrivatePoolV1Config.WorkerConfig.ranked_machine_series][google.devtools.cloudbuild.v1.PrivatePoolV1Config.WorkerConfig.ranked_machine_series]
+   * instead. This field has no effect.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 30 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @deprecated google.devtools.cloudbuild.v1.BuildOptions.ranked_machine_series is deprecated. See
+   *     google/devtools/cloudbuild/v1/cloudbuild.proto;l=3375
+   * @param index The index of the element to return.
+   * @return The rankedMachineSeries at the given index.
+   */
+  @java.lang.Override
+  @java.lang.Deprecated
+  public com.google.cloudbuild.v1.MachineSeries getRankedMachineSeries(int index) {
+    return rankedMachineSeries_converter_.convert(rankedMachineSeries_.getInt(index));
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Deprecated: Use
+   * [PrivatePoolV1Config.WorkerConfig.ranked_machine_series][google.devtools.cloudbuild.v1.PrivatePoolV1Config.WorkerConfig.ranked_machine_series]
+   * instead. This field has no effect.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 30 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @deprecated google.devtools.cloudbuild.v1.BuildOptions.ranked_machine_series is deprecated. See
+   *     google/devtools/cloudbuild/v1/cloudbuild.proto;l=3375
+   * @return A list containing the enum numeric values on the wire for rankedMachineSeries.
+   */
+  @java.lang.Override
+  @java.lang.Deprecated
+  public java.util.List<java.lang.Integer> getRankedMachineSeriesValueList() {
+    return rankedMachineSeries_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Deprecated: Use
+   * [PrivatePoolV1Config.WorkerConfig.ranked_machine_series][google.devtools.cloudbuild.v1.PrivatePoolV1Config.WorkerConfig.ranked_machine_series]
+   * instead. This field has no effect.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 30 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @deprecated google.devtools.cloudbuild.v1.BuildOptions.ranked_machine_series is deprecated. See
+   *     google/devtools/cloudbuild/v1/cloudbuild.proto;l=3375
+   * @param index The index of the value to return.
+   * @return The enum numeric value on the wire of rankedMachineSeries at the given index.
+   */
+  @java.lang.Override
+  @java.lang.Deprecated
+  public int getRankedMachineSeriesValue(int index) {
+    return rankedMachineSeries_.getInt(index);
+  }
+
+  private int rankedMachineSeriesMemoizedSerializedSize;
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -3439,11 +3637,21 @@ public final class BuildOptions extends com.google.protobuf.GeneratedMessage
     if (enableStructuredLogging_ != false) {
       output.writeBool(23, enableStructuredLogging_);
     }
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(pubsubTopic_)) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 24, pubsubTopic_);
+    }
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(workerRelease_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 25, workerRelease_);
     }
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(resolvedWorkerRelease_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 26, resolvedWorkerRelease_);
+    }
+    if (getRankedMachineSeriesList().size() > 0) {
+      output.writeUInt32NoTag(242);
+      output.writeUInt32NoTag(rankedMachineSeriesMemoizedSerializedSize);
+    }
+    for (int i = 0; i < rankedMachineSeries_.size(); i++) {
+      output.writeEnumNoTag(rankedMachineSeries_.getInt(i));
     }
     getUnknownFields().writeTo(output);
   }
@@ -3530,11 +3738,28 @@ public final class BuildOptions extends com.google.protobuf.GeneratedMessage
     if (enableStructuredLogging_ != false) {
       size += com.google.protobuf.CodedOutputStream.computeBoolSize(23, enableStructuredLogging_);
     }
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(pubsubTopic_)) {
+      size += com.google.protobuf.GeneratedMessage.computeStringSize(24, pubsubTopic_);
+    }
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(workerRelease_)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(25, workerRelease_);
     }
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(resolvedWorkerRelease_)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(26, resolvedWorkerRelease_);
+    }
+    {
+      int dataSize = 0;
+      for (int i = 0; i < rankedMachineSeries_.size(); i++) {
+        dataSize +=
+            com.google.protobuf.CodedOutputStream.computeEnumSizeNoTag(
+                rankedMachineSeries_.getInt(i));
+      }
+      size += dataSize;
+      if (!getRankedMachineSeriesList().isEmpty()) {
+        size += 2;
+        size += com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(dataSize);
+      }
+      rankedMachineSeriesMemoizedSerializedSize = dataSize;
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -3570,8 +3795,10 @@ public final class BuildOptions extends com.google.protobuf.GeneratedMessage
     if (!getVolumesList().equals(other.getVolumesList())) return false;
     if (defaultLogsBucketBehavior_ != other.defaultLogsBucketBehavior_) return false;
     if (getEnableStructuredLogging() != other.getEnableStructuredLogging()) return false;
+    if (!getPubsubTopic().equals(other.getPubsubTopic())) return false;
     if (!getWorkerRelease().equals(other.getWorkerRelease())) return false;
     if (!getResolvedWorkerRelease().equals(other.getResolvedWorkerRelease())) return false;
+    if (!rankedMachineSeries_.equals(other.rankedMachineSeries_)) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -3625,10 +3852,16 @@ public final class BuildOptions extends com.google.protobuf.GeneratedMessage
     hash = (53 * hash) + defaultLogsBucketBehavior_;
     hash = (37 * hash) + ENABLE_STRUCTURED_LOGGING_FIELD_NUMBER;
     hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(getEnableStructuredLogging());
+    hash = (37 * hash) + PUBSUB_TOPIC_FIELD_NUMBER;
+    hash = (53 * hash) + getPubsubTopic().hashCode();
     hash = (37 * hash) + WORKER_RELEASE_FIELD_NUMBER;
     hash = (53 * hash) + getWorkerRelease().hashCode();
     hash = (37 * hash) + RESOLVED_WORKER_RELEASE_FIELD_NUMBER;
     hash = (53 * hash) + getResolvedWorkerRelease().hashCode();
+    if (getRankedMachineSeriesCount() > 0) {
+      hash = (37 * hash) + RANKED_MACHINE_SERIES_FIELD_NUMBER;
+      hash = (53 * hash) + rankedMachineSeries_.hashCode();
+    }
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -3804,8 +4037,10 @@ public final class BuildOptions extends com.google.protobuf.GeneratedMessage
       bitField0_ = (bitField0_ & ~0x00002000);
       defaultLogsBucketBehavior_ = 0;
       enableStructuredLogging_ = false;
+      pubsubTopic_ = "";
       workerRelease_ = "";
       resolvedWorkerRelease_ = "";
+      rankedMachineSeries_ = emptyIntList();
       return this;
     }
 
@@ -3906,10 +4141,17 @@ public final class BuildOptions extends com.google.protobuf.GeneratedMessage
         result.enableStructuredLogging_ = enableStructuredLogging_;
       }
       if (((from_bitField0_ & 0x00010000) != 0)) {
-        result.workerRelease_ = workerRelease_;
+        result.pubsubTopic_ = pubsubTopic_;
       }
       if (((from_bitField0_ & 0x00020000) != 0)) {
+        result.workerRelease_ = workerRelease_;
+      }
+      if (((from_bitField0_ & 0x00040000) != 0)) {
         result.resolvedWorkerRelease_ = resolvedWorkerRelease_;
+      }
+      if (((from_bitField0_ & 0x00080000) != 0)) {
+        rankedMachineSeries_.makeImmutable();
+        result.rankedMachineSeries_ = rankedMachineSeries_;
       }
       result.bitField0_ |= to_bitField0_;
     }
@@ -4022,14 +4264,30 @@ public final class BuildOptions extends com.google.protobuf.GeneratedMessage
       if (other.getEnableStructuredLogging() != false) {
         setEnableStructuredLogging(other.getEnableStructuredLogging());
       }
+      if (!other.getPubsubTopic().isEmpty()) {
+        pubsubTopic_ = other.pubsubTopic_;
+        bitField0_ |= 0x00010000;
+        onChanged();
+      }
       if (!other.getWorkerRelease().isEmpty()) {
         workerRelease_ = other.workerRelease_;
-        bitField0_ |= 0x00010000;
+        bitField0_ |= 0x00020000;
         onChanged();
       }
       if (!other.getResolvedWorkerRelease().isEmpty()) {
         resolvedWorkerRelease_ = other.resolvedWorkerRelease_;
-        bitField0_ |= 0x00020000;
+        bitField0_ |= 0x00040000;
+        onChanged();
+      }
+      if (!other.rankedMachineSeries_.isEmpty()) {
+        if (rankedMachineSeries_.isEmpty()) {
+          rankedMachineSeries_ = other.rankedMachineSeries_;
+          rankedMachineSeries_.makeImmutable();
+          bitField0_ |= 0x00080000;
+        } else {
+          ensureRankedMachineSeriesIsMutable();
+          rankedMachineSeries_.addAll(other.rankedMachineSeries_);
+        }
         onChanged();
       }
       this.mergeUnknownFields(other.getUnknownFields());
@@ -4174,18 +4432,42 @@ public final class BuildOptions extends com.google.protobuf.GeneratedMessage
                 bitField0_ |= 0x00008000;
                 break;
               } // case 184
+            case 194:
+              {
+                pubsubTopic_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00010000;
+                break;
+              } // case 194
             case 202:
               {
                 workerRelease_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00010000;
+                bitField0_ |= 0x00020000;
                 break;
               } // case 202
             case 210:
               {
                 resolvedWorkerRelease_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00020000;
+                bitField0_ |= 0x00040000;
                 break;
               } // case 210
+            case 240:
+              {
+                int tmpRaw = input.readEnum();
+                ensureRankedMachineSeriesIsMutable();
+                rankedMachineSeries_.addInt(tmpRaw);
+                break;
+              } // case 240
+            case 242:
+              {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureRankedMachineSeriesIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  rankedMachineSeries_.addInt(input.readEnum());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 242
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -5098,7 +5380,7 @@ public final class BuildOptions extends com.google.protobuf.GeneratedMessage
      * <code>string worker_pool = 7 [deprecated = true];</code>
      *
      * @deprecated google.devtools.cloudbuild.v1.BuildOptions.worker_pool is deprecated. See
-     *     google/devtools/cloudbuild/v1/cloudbuild.proto;l=2599
+     *     google/devtools/cloudbuild/v1/cloudbuild.proto;l=3310
      * @return The workerPool.
      */
     @java.lang.Deprecated
@@ -5124,7 +5406,7 @@ public final class BuildOptions extends com.google.protobuf.GeneratedMessage
      * <code>string worker_pool = 7 [deprecated = true];</code>
      *
      * @deprecated google.devtools.cloudbuild.v1.BuildOptions.worker_pool is deprecated. See
-     *     google/devtools/cloudbuild/v1/cloudbuild.proto;l=2599
+     *     google/devtools/cloudbuild/v1/cloudbuild.proto;l=3310
      * @return The bytes for workerPool.
      */
     @java.lang.Deprecated
@@ -5150,7 +5432,7 @@ public final class BuildOptions extends com.google.protobuf.GeneratedMessage
      * <code>string worker_pool = 7 [deprecated = true];</code>
      *
      * @deprecated google.devtools.cloudbuild.v1.BuildOptions.worker_pool is deprecated. See
-     *     google/devtools/cloudbuild/v1/cloudbuild.proto;l=2599
+     *     google/devtools/cloudbuild/v1/cloudbuild.proto;l=3310
      * @param value The workerPool to set.
      * @return This builder for chaining.
      */
@@ -5175,7 +5457,7 @@ public final class BuildOptions extends com.google.protobuf.GeneratedMessage
      * <code>string worker_pool = 7 [deprecated = true];</code>
      *
      * @deprecated google.devtools.cloudbuild.v1.BuildOptions.worker_pool is deprecated. See
-     *     google/devtools/cloudbuild/v1/cloudbuild.proto;l=2599
+     *     google/devtools/cloudbuild/v1/cloudbuild.proto;l=3310
      * @return This builder for chaining.
      */
     @java.lang.Deprecated
@@ -5196,7 +5478,7 @@ public final class BuildOptions extends com.google.protobuf.GeneratedMessage
      * <code>string worker_pool = 7 [deprecated = true];</code>
      *
      * @deprecated google.devtools.cloudbuild.v1.BuildOptions.worker_pool is deprecated. See
-     *     google/devtools/cloudbuild/v1/cloudbuild.proto;l=2599
+     *     google/devtools/cloudbuild/v1/cloudbuild.proto;l=3310
      * @param value The bytes for workerPool to set.
      * @return This builder for chaining.
      */
@@ -6680,6 +6962,132 @@ public final class BuildOptions extends com.google.protobuf.GeneratedMessage
       return this;
     }
 
+    private java.lang.Object pubsubTopic_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Option to specify the Pub/Sub topic to receive build status
+     * updates.
+     * </pre>
+     *
+     * <code>
+     * string pubsub_topic = 24 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return The pubsubTopic.
+     */
+    public java.lang.String getPubsubTopic() {
+      java.lang.Object ref = pubsubTopic_;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        pubsubTopic_ = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Option to specify the Pub/Sub topic to receive build status
+     * updates.
+     * </pre>
+     *
+     * <code>
+     * string pubsub_topic = 24 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return The bytes for pubsubTopic.
+     */
+    public com.google.protobuf.ByteString getPubsubTopicBytes() {
+      java.lang.Object ref = pubsubTopic_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        pubsubTopic_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Option to specify the Pub/Sub topic to receive build status
+     * updates.
+     * </pre>
+     *
+     * <code>
+     * string pubsub_topic = 24 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param value The pubsubTopic to set.
+     * @return This builder for chaining.
+     */
+    public Builder setPubsubTopic(java.lang.String value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      pubsubTopic_ = value;
+      bitField0_ |= 0x00010000;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Option to specify the Pub/Sub topic to receive build status
+     * updates.
+     * </pre>
+     *
+     * <code>
+     * string pubsub_topic = 24 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearPubsubTopic() {
+      pubsubTopic_ = getDefaultInstance().getPubsubTopic();
+      bitField0_ = (bitField0_ & ~0x00010000);
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Option to specify the Pub/Sub topic to receive build status
+     * updates.
+     * </pre>
+     *
+     * <code>
+     * string pubsub_topic = 24 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param value The bytes for pubsubTopic to set.
+     * @return This builder for chaining.
+     */
+    public Builder setPubsubTopicBytes(com.google.protobuf.ByteString value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      checkByteStringIsUtf8(value);
+      pubsubTopic_ = value;
+      bitField0_ |= 0x00010000;
+      onChanged();
+      return this;
+    }
+
     private java.lang.Object workerRelease_ = "";
 
     /**
@@ -6748,7 +7156,7 @@ public final class BuildOptions extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       workerRelease_ = value;
-      bitField0_ |= 0x00010000;
+      bitField0_ |= 0x00020000;
       onChanged();
       return this;
     }
@@ -6767,7 +7175,7 @@ public final class BuildOptions extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearWorkerRelease() {
       workerRelease_ = getDefaultInstance().getWorkerRelease();
-      bitField0_ = (bitField0_ & ~0x00010000);
+      bitField0_ = (bitField0_ & ~0x00020000);
       onChanged();
       return this;
     }
@@ -6791,7 +7199,7 @@ public final class BuildOptions extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       workerRelease_ = value;
-      bitField0_ |= 0x00010000;
+      bitField0_ |= 0x00020000;
       onChanged();
       return this;
     }
@@ -6864,7 +7272,7 @@ public final class BuildOptions extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       resolvedWorkerRelease_ = value;
-      bitField0_ |= 0x00020000;
+      bitField0_ |= 0x00040000;
       onChanged();
       return this;
     }
@@ -6883,7 +7291,7 @@ public final class BuildOptions extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearResolvedWorkerRelease() {
       resolvedWorkerRelease_ = getDefaultInstance().getResolvedWorkerRelease();
-      bitField0_ = (bitField0_ & ~0x00020000);
+      bitField0_ = (bitField0_ & ~0x00040000);
       onChanged();
       return this;
     }
@@ -6907,7 +7315,325 @@ public final class BuildOptions extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       resolvedWorkerRelease_ = value;
-      bitField0_ |= 0x00020000;
+      bitField0_ |= 0x00040000;
+      onChanged();
+      return this;
+    }
+
+    private com.google.protobuf.Internal.IntList rankedMachineSeries_ = emptyIntList();
+
+    private void ensureRankedMachineSeriesIsMutable() {
+      if (!rankedMachineSeries_.isModifiable()) {
+        rankedMachineSeries_ = makeMutableCopy(rankedMachineSeries_);
+      }
+      bitField0_ |= 0x00080000;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Deprecated: Use
+     * [PrivatePoolV1Config.WorkerConfig.ranked_machine_series][google.devtools.cloudbuild.v1.PrivatePoolV1Config.WorkerConfig.ranked_machine_series]
+     * instead. This field has no effect.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 30 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @deprecated google.devtools.cloudbuild.v1.BuildOptions.ranked_machine_series is deprecated.
+     *     See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3375
+     * @return A list containing the rankedMachineSeries.
+     */
+    @java.lang.Deprecated
+    public java.util.List<com.google.cloudbuild.v1.MachineSeries> getRankedMachineSeriesList() {
+      return new com.google.protobuf.Internal.IntListAdapter<
+          com.google.cloudbuild.v1.MachineSeries>(
+          rankedMachineSeries_, rankedMachineSeries_converter_);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Deprecated: Use
+     * [PrivatePoolV1Config.WorkerConfig.ranked_machine_series][google.devtools.cloudbuild.v1.PrivatePoolV1Config.WorkerConfig.ranked_machine_series]
+     * instead. This field has no effect.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 30 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @deprecated google.devtools.cloudbuild.v1.BuildOptions.ranked_machine_series is deprecated.
+     *     See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3375
+     * @return The count of rankedMachineSeries.
+     */
+    @java.lang.Deprecated
+    public int getRankedMachineSeriesCount() {
+      return rankedMachineSeries_.size();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Deprecated: Use
+     * [PrivatePoolV1Config.WorkerConfig.ranked_machine_series][google.devtools.cloudbuild.v1.PrivatePoolV1Config.WorkerConfig.ranked_machine_series]
+     * instead. This field has no effect.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 30 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @deprecated google.devtools.cloudbuild.v1.BuildOptions.ranked_machine_series is deprecated.
+     *     See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3375
+     * @param index The index of the element to return.
+     * @return The rankedMachineSeries at the given index.
+     */
+    @java.lang.Deprecated
+    public com.google.cloudbuild.v1.MachineSeries getRankedMachineSeries(int index) {
+      return rankedMachineSeries_converter_.convert(rankedMachineSeries_.getInt(index));
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Deprecated: Use
+     * [PrivatePoolV1Config.WorkerConfig.ranked_machine_series][google.devtools.cloudbuild.v1.PrivatePoolV1Config.WorkerConfig.ranked_machine_series]
+     * instead. This field has no effect.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 30 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @deprecated google.devtools.cloudbuild.v1.BuildOptions.ranked_machine_series is deprecated.
+     *     See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3375
+     * @param index The index to set the value at.
+     * @param value The rankedMachineSeries to set.
+     * @return This builder for chaining.
+     */
+    @java.lang.Deprecated
+    public Builder setRankedMachineSeries(int index, com.google.cloudbuild.v1.MachineSeries value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      ensureRankedMachineSeriesIsMutable();
+      rankedMachineSeries_.setInt(index, value.getNumber());
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Deprecated: Use
+     * [PrivatePoolV1Config.WorkerConfig.ranked_machine_series][google.devtools.cloudbuild.v1.PrivatePoolV1Config.WorkerConfig.ranked_machine_series]
+     * instead. This field has no effect.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 30 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @deprecated google.devtools.cloudbuild.v1.BuildOptions.ranked_machine_series is deprecated.
+     *     See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3375
+     * @param value The rankedMachineSeries to add.
+     * @return This builder for chaining.
+     */
+    @java.lang.Deprecated
+    public Builder addRankedMachineSeries(com.google.cloudbuild.v1.MachineSeries value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      ensureRankedMachineSeriesIsMutable();
+      rankedMachineSeries_.addInt(value.getNumber());
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Deprecated: Use
+     * [PrivatePoolV1Config.WorkerConfig.ranked_machine_series][google.devtools.cloudbuild.v1.PrivatePoolV1Config.WorkerConfig.ranked_machine_series]
+     * instead. This field has no effect.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 30 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @deprecated google.devtools.cloudbuild.v1.BuildOptions.ranked_machine_series is deprecated.
+     *     See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3375
+     * @param values The rankedMachineSeries to add.
+     * @return This builder for chaining.
+     */
+    @java.lang.Deprecated
+    public Builder addAllRankedMachineSeries(
+        java.lang.Iterable<? extends com.google.cloudbuild.v1.MachineSeries> values) {
+      ensureRankedMachineSeriesIsMutable();
+      for (com.google.cloudbuild.v1.MachineSeries value : values) {
+        rankedMachineSeries_.addInt(value.getNumber());
+      }
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Deprecated: Use
+     * [PrivatePoolV1Config.WorkerConfig.ranked_machine_series][google.devtools.cloudbuild.v1.PrivatePoolV1Config.WorkerConfig.ranked_machine_series]
+     * instead. This field has no effect.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 30 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @deprecated google.devtools.cloudbuild.v1.BuildOptions.ranked_machine_series is deprecated.
+     *     See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3375
+     * @return This builder for chaining.
+     */
+    @java.lang.Deprecated
+    public Builder clearRankedMachineSeries() {
+      rankedMachineSeries_ = emptyIntList();
+      bitField0_ = (bitField0_ & ~0x00080000);
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Deprecated: Use
+     * [PrivatePoolV1Config.WorkerConfig.ranked_machine_series][google.devtools.cloudbuild.v1.PrivatePoolV1Config.WorkerConfig.ranked_machine_series]
+     * instead. This field has no effect.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 30 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @deprecated google.devtools.cloudbuild.v1.BuildOptions.ranked_machine_series is deprecated.
+     *     See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3375
+     * @return A list containing the enum numeric values on the wire for rankedMachineSeries.
+     */
+    @java.lang.Deprecated
+    public java.util.List<java.lang.Integer> getRankedMachineSeriesValueList() {
+      rankedMachineSeries_.makeImmutable();
+      return rankedMachineSeries_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Deprecated: Use
+     * [PrivatePoolV1Config.WorkerConfig.ranked_machine_series][google.devtools.cloudbuild.v1.PrivatePoolV1Config.WorkerConfig.ranked_machine_series]
+     * instead. This field has no effect.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 30 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @deprecated google.devtools.cloudbuild.v1.BuildOptions.ranked_machine_series is deprecated.
+     *     See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3375
+     * @param index The index of the value to return.
+     * @return The enum numeric value on the wire of rankedMachineSeries at the given index.
+     */
+    @java.lang.Deprecated
+    public int getRankedMachineSeriesValue(int index) {
+      return rankedMachineSeries_.getInt(index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Deprecated: Use
+     * [PrivatePoolV1Config.WorkerConfig.ranked_machine_series][google.devtools.cloudbuild.v1.PrivatePoolV1Config.WorkerConfig.ranked_machine_series]
+     * instead. This field has no effect.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 30 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @deprecated google.devtools.cloudbuild.v1.BuildOptions.ranked_machine_series is deprecated.
+     *     See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3375
+     * @param index The index to set the value at.
+     * @param value The enum numeric value on the wire for rankedMachineSeries to set.
+     * @return This builder for chaining.
+     */
+    @java.lang.Deprecated
+    public Builder setRankedMachineSeriesValue(int index, int value) {
+      ensureRankedMachineSeriesIsMutable();
+      rankedMachineSeries_.setInt(index, value);
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Deprecated: Use
+     * [PrivatePoolV1Config.WorkerConfig.ranked_machine_series][google.devtools.cloudbuild.v1.PrivatePoolV1Config.WorkerConfig.ranked_machine_series]
+     * instead. This field has no effect.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 30 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @deprecated google.devtools.cloudbuild.v1.BuildOptions.ranked_machine_series is deprecated.
+     *     See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3375
+     * @param value The enum numeric value on the wire for rankedMachineSeries to add.
+     * @return This builder for chaining.
+     */
+    @java.lang.Deprecated
+    public Builder addRankedMachineSeriesValue(int value) {
+      ensureRankedMachineSeriesIsMutable();
+      rankedMachineSeries_.addInt(value);
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Deprecated: Use
+     * [PrivatePoolV1Config.WorkerConfig.ranked_machine_series][google.devtools.cloudbuild.v1.PrivatePoolV1Config.WorkerConfig.ranked_machine_series]
+     * instead. This field has no effect.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 30 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @deprecated google.devtools.cloudbuild.v1.BuildOptions.ranked_machine_series is deprecated.
+     *     See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3375
+     * @param values The enum numeric values on the wire for rankedMachineSeries to add.
+     * @return This builder for chaining.
+     */
+    @java.lang.Deprecated
+    public Builder addAllRankedMachineSeriesValue(java.lang.Iterable<java.lang.Integer> values) {
+      ensureRankedMachineSeriesIsMutable();
+      for (int value : values) {
+        rankedMachineSeries_.addInt(value);
+      }
       onChanged();
       return this;
     }

@@ -49,7 +49,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (IcebergCatalogServiceClient icebergCatalogServiceClient =
  *     IcebergCatalogServiceClient.create()) {
  *   CatalogName name = CatalogName.of("[PROJECT]", "[CATALOG]");
@@ -170,8 +170,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of IcebergCatalogServiceSettings
  * to create(). For example:
@@ -183,13 +184,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * IcebergCatalogServiceSettings icebergCatalogServiceSettings =
  *     IcebergCatalogServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * IcebergCatalogServiceClient icebergCatalogServiceClient =
  *     IcebergCatalogServiceClient.create(icebergCatalogServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * icebergCatalogServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -199,11 +203,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * IcebergCatalogServiceSettings icebergCatalogServiceSettings =
  *     IcebergCatalogServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * IcebergCatalogServiceClient icebergCatalogServiceClient =
  *     IcebergCatalogServiceClient.create(icebergCatalogServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * icebergCatalogServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -214,11 +221,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * IcebergCatalogServiceSettings icebergCatalogServiceSettings =
  *     IcebergCatalogServiceSettings.newHttpJsonBuilder().build();
  * IcebergCatalogServiceClient icebergCatalogServiceClient =
  *     IcebergCatalogServiceClient.create(icebergCatalogServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * icebergCatalogServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -285,7 +294,7 @@ public class IcebergCatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IcebergCatalogServiceClient icebergCatalogServiceClient =
    *     IcebergCatalogServiceClient.create()) {
    *   CatalogName name = CatalogName.of("[PROJECT]", "[CATALOG]");
@@ -315,7 +324,7 @@ public class IcebergCatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IcebergCatalogServiceClient icebergCatalogServiceClient =
    *     IcebergCatalogServiceClient.create()) {
    *   String name = CatalogName.of("[PROJECT]", "[CATALOG]").toString();
@@ -342,7 +351,7 @@ public class IcebergCatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IcebergCatalogServiceClient icebergCatalogServiceClient =
    *     IcebergCatalogServiceClient.create()) {
    *   GetIcebergCatalogRequest request =
@@ -362,7 +371,14 @@ public class IcebergCatalogServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the Iceberg REST Catalog configuration options.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIcebergCatalog(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IcebergCatalogServiceSettings}.
+   *
+   * <p>Returns the Iceberg REST Catalog configuration options.
    *
    * <p>Sample code:
    *
@@ -371,7 +387,7 @@ public class IcebergCatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IcebergCatalogServiceClient icebergCatalogServiceClient =
    *     IcebergCatalogServiceClient.create()) {
    *   GetIcebergCatalogRequest request =
@@ -400,7 +416,7 @@ public class IcebergCatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IcebergCatalogServiceClient icebergCatalogServiceClient =
    *     IcebergCatalogServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
@@ -434,7 +450,7 @@ public class IcebergCatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IcebergCatalogServiceClient icebergCatalogServiceClient =
    *     IcebergCatalogServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
@@ -466,7 +482,7 @@ public class IcebergCatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IcebergCatalogServiceClient icebergCatalogServiceClient =
    *     IcebergCatalogServiceClient.create()) {
    *   ListIcebergCatalogsRequest request =
@@ -502,7 +518,7 @@ public class IcebergCatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IcebergCatalogServiceClient icebergCatalogServiceClient =
    *     IcebergCatalogServiceClient.create()) {
    *   ListIcebergCatalogsRequest request =
@@ -528,7 +544,14 @@ public class IcebergCatalogServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the Iceberg REST Catalogs.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listIcebergCatalogs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IcebergCatalogServiceSettings}.
+   *
+   * <p>Lists the Iceberg REST Catalogs.
    *
    * <p>Sample code:
    *
@@ -537,7 +560,7 @@ public class IcebergCatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IcebergCatalogServiceClient icebergCatalogServiceClient =
    *     IcebergCatalogServiceClient.create()) {
    *   ListIcebergCatalogsRequest request =
@@ -579,7 +602,7 @@ public class IcebergCatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IcebergCatalogServiceClient icebergCatalogServiceClient =
    *     IcebergCatalogServiceClient.create()) {
    *   IcebergCatalog icebergCatalog = IcebergCatalog.newBuilder().build();
@@ -614,7 +637,7 @@ public class IcebergCatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IcebergCatalogServiceClient icebergCatalogServiceClient =
    *     IcebergCatalogServiceClient.create()) {
    *   UpdateIcebergCatalogRequest request =
@@ -635,7 +658,14 @@ public class IcebergCatalogServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update the Iceberg REST Catalog configuration options.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateIcebergCatalog(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IcebergCatalogServiceSettings}.
+   *
+   * <p>Update the Iceberg REST Catalog configuration options.
    *
    * <p>Sample code:
    *
@@ -644,7 +674,7 @@ public class IcebergCatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IcebergCatalogServiceClient icebergCatalogServiceClient =
    *     IcebergCatalogServiceClient.create()) {
    *   UpdateIcebergCatalogRequest request =
@@ -679,7 +709,7 @@ public class IcebergCatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IcebergCatalogServiceClient icebergCatalogServiceClient =
    *     IcebergCatalogServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
@@ -725,7 +755,7 @@ public class IcebergCatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IcebergCatalogServiceClient icebergCatalogServiceClient =
    *     IcebergCatalogServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
@@ -771,7 +801,7 @@ public class IcebergCatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IcebergCatalogServiceClient icebergCatalogServiceClient =
    *     IcebergCatalogServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
@@ -831,7 +861,7 @@ public class IcebergCatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IcebergCatalogServiceClient icebergCatalogServiceClient =
    *     IcebergCatalogServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
@@ -891,7 +921,7 @@ public class IcebergCatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IcebergCatalogServiceClient icebergCatalogServiceClient =
    *     IcebergCatalogServiceClient.create()) {
    *   CreateIcebergCatalogRequest request =
@@ -914,7 +944,14 @@ public class IcebergCatalogServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates the Iceberg REST Catalog. Google Cloud Storage Bucket catalog id is the bucket for
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createIcebergCatalog(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IcebergCatalogServiceSettings}.
+   *
+   * <p>Creates the Iceberg REST Catalog. Google Cloud Storage Bucket catalog id is the bucket for
    * which the catalog is created (e.g. `my-catalog` for `gs://my-catalog`).
    *
    * <p>If the bucket does not exist, of the caller does not have bucket metadata permissions, the
@@ -927,7 +964,7 @@ public class IcebergCatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IcebergCatalogServiceClient icebergCatalogServiceClient =
    *     IcebergCatalogServiceClient.create()) {
    *   CreateIcebergCatalogRequest request =
@@ -960,7 +997,7 @@ public class IcebergCatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IcebergCatalogServiceClient icebergCatalogServiceClient =
    *     IcebergCatalogServiceClient.create()) {
    *   String name = "name3373707";
@@ -998,7 +1035,7 @@ public class IcebergCatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IcebergCatalogServiceClient icebergCatalogServiceClient =
    *     IcebergCatalogServiceClient.create()) {
    *   FailoverIcebergCatalogRequest request =
@@ -1023,7 +1060,14 @@ public class IcebergCatalogServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Failover the catalog to a new primary replica region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code failoverIcebergCatalog(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IcebergCatalogServiceSettings}.
+   *
+   * <p>Failover the catalog to a new primary replica region.
    *
    * <p>Sample code:
    *
@@ -1032,7 +1076,7 @@ public class IcebergCatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IcebergCatalogServiceClient icebergCatalogServiceClient =
    *     IcebergCatalogServiceClient.create()) {
    *   FailoverIcebergCatalogRequest request =

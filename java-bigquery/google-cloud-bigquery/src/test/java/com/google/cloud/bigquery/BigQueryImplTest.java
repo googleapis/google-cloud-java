@@ -752,6 +752,24 @@ public class BigQueryImplTest {
   }
 
   @Test
+  void testGetDatasetWithIsCaseInsensitiveField() throws IOException {
+    DatasetInfo expectedInfo =
+        DATASET_INFO_WITH_PROJECT.toBuilder().setIsCaseInsensitive(true).build();
+    BigQuery.DatasetOption option =
+        BigQuery.DatasetOption.fields(BigQuery.DatasetField.IS_CASE_INSENSITIVE);
+    when(bigqueryRpcMock.getDatasetSkipExceptionTranslation(
+            eq(PROJECT), eq(DATASET), capturedOptions.capture()))
+        .thenReturn(expectedInfo.toPb());
+    bigquery = options.getService();
+    Dataset dataset = bigquery.getDataset(DATASET, option);
+    String selector = (String) capturedOptions.getValue().get(option.getRpcOption());
+    assertThat(selector.split(",", -1))
+        .asList()
+        .containsExactly("datasetReference", "isCaseInsensitive");
+    assertEquals(Boolean.TRUE, dataset.getIsCaseInsensitive());
+  }
+
+  @Test
   void testListDatasets() throws IOException {
     bigquery = options.getService();
     ImmutableList<Dataset> datasetList =

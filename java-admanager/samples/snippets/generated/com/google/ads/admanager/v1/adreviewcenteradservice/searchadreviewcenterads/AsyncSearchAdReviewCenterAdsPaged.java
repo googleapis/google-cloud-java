@@ -38,7 +38,7 @@ public class AsyncSearchAdReviewCenterAdsPaged {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
         AdReviewCenterAdServiceClient.create()) {
       SearchAdReviewCenterAdsRequest request =
@@ -47,9 +47,11 @@ public class AsyncSearchAdReviewCenterAdsPaged {
               .setPageSize(883849137)
               .setPageToken("pageToken873572522")
               .addAllAdReviewCenterAdId(new ArrayList<String>())
+              .addAllAdReviewCenterAds(new ArrayList<String>())
               .setDateTimeRange(Interval.newBuilder().build())
               .addAllSearchText(new ArrayList<String>())
               .addAllBuyerAccountId(new ArrayList<Long>())
+              .addAllProgrammaticBuyers(new ArrayList<String>())
               .addAllAdResponseId(new ArrayList<String>())
               .addAllAdvertiserDisplayNames(new ArrayList<String>())
               .addAllLanguageCodes(new ArrayList<String>())

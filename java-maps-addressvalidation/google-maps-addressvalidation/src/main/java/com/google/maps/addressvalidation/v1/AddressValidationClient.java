@@ -38,7 +38,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AddressValidationClient addressValidationClient = AddressValidationClient.create()) {
  *   ValidateAddressRequest request =
  *       ValidateAddressRequest.newBuilder()
@@ -95,8 +95,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AddressValidationSettings to
  * create(). For example:
@@ -108,13 +109,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AddressValidationSettings addressValidationSettings =
  *     AddressValidationSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AddressValidationClient addressValidationClient =
  *     AddressValidationClient.create(addressValidationSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * addressValidationClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -124,11 +128,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AddressValidationSettings addressValidationSettings =
  *     AddressValidationSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AddressValidationClient addressValidationClient =
  *     AddressValidationClient.create(addressValidationSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * addressValidationClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -139,11 +146,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AddressValidationSettings addressValidationSettings =
  *     AddressValidationSettings.newHttpJsonBuilder().build();
  * AddressValidationClient addressValidationClient =
  *     AddressValidationClient.create(addressValidationSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * addressValidationClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -210,7 +219,7 @@ public class AddressValidationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressValidationClient addressValidationClient = AddressValidationClient.create()) {
    *   ValidateAddressRequest request =
    *       ValidateAddressRequest.newBuilder()
@@ -232,7 +241,13 @@ public class AddressValidationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Validates an address.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code validateAddress(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AddressValidationSettings}.
+   *
+   * <p>Validates an address.
    *
    * <p>Sample code:
    *
@@ -241,7 +256,7 @@ public class AddressValidationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressValidationClient addressValidationClient = AddressValidationClient.create()) {
    *   ValidateAddressRequest request =
    *       ValidateAddressRequest.newBuilder()
@@ -276,7 +291,7 @@ public class AddressValidationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressValidationClient addressValidationClient = AddressValidationClient.create()) {
    *   ProvideValidationFeedbackRequest request =
    *       ProvideValidationFeedbackRequest.newBuilder()
@@ -297,10 +312,17 @@ public class AddressValidationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Feedback about the outcome of the sequence of validation attempts. This should be the last call
-   * made after a sequence of validation calls for the same address, and should be called once the
-   * transaction is concluded. This should only be sent once for the sequence of `ValidateAddress`
-   * requests needed to validate an address fully.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * provideValidationFeedback(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AddressValidationSettings}.
+   *
+   * <p>Feedback about the outcome of the sequence of validation attempts. This should be the last
+   * call made after a sequence of validation calls for the same address, and should be called once
+   * the transaction is concluded. This should only be sent once for the sequence of
+   * `ValidateAddress` requests needed to validate an address fully.
    *
    * <p>Sample code:
    *
@@ -309,7 +331,7 @@ public class AddressValidationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AddressValidationClient addressValidationClient = AddressValidationClient.create()) {
    *   ProvideValidationFeedbackRequest request =
    *       ProvideValidationFeedbackRequest.newBuilder()

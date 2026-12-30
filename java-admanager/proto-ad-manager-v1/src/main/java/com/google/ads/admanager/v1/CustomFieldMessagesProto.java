@@ -61,26 +61,23 @@ public final class CustomFieldMessagesProto extends com.google.protobuf.Generate
           + "3google/ads/admanager/v1/custom_field_m"
           + "essages.proto\022\027google.ads.admanager.v1\0320"
           + "google/ads/admanager/v1/custom_field_enu"
-          + "ms.proto\032\037google/api/field_behavior.proto\032\031google/api/resource.proto\"\307\006\n"
+          + "ms.proto\032\037google/api/field_behavior.proto\032\031google/api/resource.proto\"\215\006\n"
           + "\013CustomField\022\022\n"
-          + "\004name\030\001 \001(\tB\004\342A\001\010\022$\n"
-          + "\017custom_field_id\030\002"
-          + " \001(\003B\006\030\001\342A\001\003H\000\210\001\001\022\037\n"
-          + "\014display_name\030\003 \001(\tB\004\342A\001\002H\001\210\001\001\022\036\n"
-          + "\013description\030\004 \001(\tB\004\342A\001\001H\002\210\001\001\022[\n"
-          + "\006status\030\005 \001(\0162@.google.ads.adm"
-          + "anager.v1.CustomFieldStatusEnum.CustomFieldStatusB\004\342A\001\003H\003\210\001\001\022h\n"
-          + "\013entity_type\030\007 \001(\0162H.google.ads.admanager.v1.CustomFieldE"
-          + "ntityTypeEnum.CustomFieldEntityTypeB\004\342A\001\002H\004\210\001\001\022b\n"
-          + "\tdata_type\030\010 \001(\0162D.google.ads.a"
-          + "dmanager.v1.CustomFieldDataTypeEnum.CustomFieldDataTypeB\004\342A\001\002H\005\210\001\001\022g\n\n"
-          + "visibility\030\t \001(\0162H.google.ads.admanager.v1.CustomF"
-          + "ieldVisibilityEnum.CustomFieldVisibilityB\004\342A\001\002H\006\210\001\001\022A\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\022\037\n"
+          + "\014display_name\030\003 \001(\tB\004\342A\001\002H\000\210\001\001\022\036\n"
+          + "\013description\030\004 \001(\tB\004\342A\001\001H\001\210\001\001\022[\n"
+          + "\006status\030\005 \001(\0162@.google.ads.a"
+          + "dmanager.v1.CustomFieldStatusEnum.CustomFieldStatusB\004\342A\001\003H\002\210\001\001\022h\n"
+          + "\013entity_type\030\007 \001(\0162H.google.ads.admanager.v1.CustomFiel"
+          + "dEntityTypeEnum.CustomFieldEntityTypeB\004\342A\001\002H\003\210\001\001\022b\n"
+          + "\tdata_type\030\010 \001(\0162D.google.ads"
+          + ".admanager.v1.CustomFieldDataTypeEnum.CustomFieldDataTypeB\004\342A\001\002H\004\210\001\001\022g\n\n"
+          + "visibility\030\t \001(\0162H.google.ads.admanager.v1.Custo"
+          + "mFieldVisibilityEnum.CustomFieldVisibilityB\004\342A\001\002H\005\210\001\001\022A\n"
           + "\007options\030\n"
           + " \003(\0132*.google.ads.admanager.v1.CustomFieldOptionB\004\342A\001\001:y\352Av\n"
-          + "$admanager.googleapis.com/CustomField\0223networks/{network_code}/customFields/"
-          + "{custom_field}*\014customFields2\013customFieldB\022\n"
-          + "\020_custom_field_idB\017\n\r"
+          + "$admanager.googleapis.com/CustomField\0223networks/{network_code}/customField"
+          + "s/{custom_field}*\014customFields2\013customFieldB\017\n\r"
           + "_display_nameB\016\n"
           + "\014_descriptionB\t\n"
           + "\007_statusB\016\n"
@@ -90,10 +87,11 @@ public final class CustomFieldMessagesProto extends com.google.protobuf.Generate
           + "\021CustomFieldOption\022%\n"
           + "\026custom_field_option_id\030\001 \001(\003B\005\342A\002\001\007\022\032\n"
           + "\014display_name\030\002 \001(\tB\004\342A\001\002B\314\001\n"
-          + "\033com.google.ads.admanager.v1B\030CustomFi"
-          + "eldMessagesProtoP\001Z@google.golang.org/genproto/googleapis/ads/admanager/v1;adman"
-          + "ager\252\002\027Google.Ads.AdManager.V1\312\002\027Google\\"
-          + "Ads\\AdManager\\V1\352\002\032Google::Ads::AdManager::V1b\006proto3"
+          + "\033com.google.ads.admanager.v1B\030CustomFieldMessagesProtoP\001"
+          + "Z@google.golang.org/genproto/googleapis/"
+          + "ads/admanager/v1;admanager\252\002\027Google.Ads."
+          + "AdManager.V1\312\002\027Google\\Ads\\AdManager\\V1\352\002"
+          + "\032Google::Ads::AdManager::V1b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -110,7 +108,6 @@ public final class CustomFieldMessagesProto extends com.google.protobuf.Generate
             internal_static_google_ads_admanager_v1_CustomField_descriptor,
             new java.lang.String[] {
               "Name",
-              "CustomFieldId",
               "DisplayName",
               "Description",
               "Status",

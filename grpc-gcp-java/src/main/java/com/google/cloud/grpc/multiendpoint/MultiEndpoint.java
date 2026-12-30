@@ -43,8 +43,9 @@ import java.util.stream.Collectors;
  *
  * <p>Sometimes switching between endpoints can be costly, and it is worth waiting for some time
  * after current endpoint becomes unavailable. For this case, use {@link
- * Builder#withRecoveryTimeout} to set the recovery timeout. MultiEndpoint will keep the current
- * endpoint for up to recovery timeout after it became unavailable to give it some time to recover.
+ * MultiEndpoint.Builder#withRecoveryTimeout(Duration)} to set the recovery timeout. MultiEndpoint
+ * will keep the current endpoint for up to recovery timeout after it became unavailable to give it
+ * some time to recover.
  *
  * <p>The list of endpoints can be changed at any time with {@link #setEndpoints} method.
  * MultiEndpoint will preserve endpoints' state and update their priority according to their new
@@ -53,8 +54,9 @@ import java.util.stream.Collectors;
  * <p>After updating the list of endpoints, MultiEndpoint will switch the current endpoint to the
  * top-priority available endpoint. If you have many processes using MultiEndpoint, this may lead to
  * immediate shift of all traffic which may be undesired. To smooth this transfer, use {@link
- * Builder#withSwitchingDelay} with randomized value to introduce a jitter. MultiEndpoint will delay
- * switching from an available endpoint to another endpoint for this amount of time.
+ * MultiEndpoint.Builder#withSwitchingDelay(Duration)} with randomized value to introduce a jitter.
+ * MultiEndpoint will delay switching from an available endpoint to another endpoint for this amount
+ * of time.
  *
  * <p>The initial state of endpoint is "unavailable" or "recovering" if using recovery timeout.
  */

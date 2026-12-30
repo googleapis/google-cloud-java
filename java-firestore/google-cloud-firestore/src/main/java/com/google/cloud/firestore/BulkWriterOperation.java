@@ -22,6 +22,7 @@ import com.google.api.core.ApiFutureCallback;
 import com.google.api.core.ApiFutures;
 import com.google.api.core.SettableApiFuture;
 import com.google.common.util.concurrent.MoreExecutors;
+import com.google.firestore.v1.Write;
 import io.grpc.Status;
 
 /**
@@ -31,6 +32,8 @@ class BulkWriterOperation {
   private final SettableApiFuture<WriteResult> operationFuture = SettableApiFuture.create();
   private final DocumentReference documentReference;
   private final BulkWriter.OperationType operationType;
+  private final Write write;
+  private final int wireByteSize;
   private final ApiFunction<BulkWriterOperation, Void> scheduleWriteCallback;
   private final ApiFunction<WriteResult, ApiFuture<Void>> successListener;
   private final ApiFunction<BulkWriterException, ApiFuture<Boolean>> errorListener;
@@ -55,6 +58,8 @@ class BulkWriterOperation {
   /**
    * @param documentReference The document reference being written to.
    * @param operationType The type of operation that created this write.
+   * @param write The pre-built immutable protobuf Write for this operation.
+   * @param wireByteSize The protobuf wire size of this write inside BatchWriteRequest.writes.
    * @param scheduleWriteCallback The callback used to schedule a new write.
    * @param successListener The user-provided success handler.
    * @param errorListener The user-provided error handler.
@@ -62,11 +67,15 @@ class BulkWriterOperation {
   BulkWriterOperation(
       DocumentReference documentReference,
       BulkWriter.OperationType operationType,
+      Write write,
+      int wireByteSize,
       ApiFunction<BulkWriterOperation, Void> scheduleWriteCallback,
       ApiFunction<WriteResult, ApiFuture<Void>> successListener,
       ApiFunction<BulkWriterException, ApiFuture<Boolean>> errorListener) {
     this.documentReference = documentReference;
     this.operationType = operationType;
+    this.write = write;
+    this.wireByteSize = wireByteSize;
     this.scheduleWriteCallback = scheduleWriteCallback;
     this.successListener = successListener;
     this.errorListener = errorListener;
@@ -82,6 +91,14 @@ class BulkWriterOperation {
 
   public DocumentReference getDocumentReference() {
     return documentReference;
+  }
+
+  public Write getWrite() {
+    return write;
+  }
+
+  public int getWireByteSize() {
+    return wireByteSize;
   }
 
   public int getBackoffDuration() {

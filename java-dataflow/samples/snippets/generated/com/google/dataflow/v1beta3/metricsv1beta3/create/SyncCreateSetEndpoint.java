@@ -19,7 +19,6 @@ package com.google.dataflow.v1beta3.samples;
 // [START dataflow_v1beta3_generated_MetricsV1Beta3_Create_SetEndpoint_sync]
 import com.google.dataflow.v1beta3.MetricsV1Beta3Client;
 import com.google.dataflow.v1beta3.MetricsV1Beta3Settings;
-import com.google.dataflow.v1beta3.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     MetricsV1Beta3Settings metricsV1Beta3Settings =
         MetricsV1Beta3Settings.newBuilder().setEndpoint(myEndpoint).build();
     MetricsV1Beta3Client metricsV1Beta3Client = MetricsV1Beta3Client.create(metricsV1Beta3Settings);
+    // Reuse the client across requests, and close it on application shutdown.
+    metricsV1Beta3Client.close();
   }
 }
 // [END dataflow_v1beta3_generated_MetricsV1Beta3_Create_SetEndpoint_sync]

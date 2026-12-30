@@ -272,7 +272,7 @@ public interface BuildOptionsOrBuilder
    * <code>string worker_pool = 7 [deprecated = true];</code>
    *
    * @deprecated google.devtools.cloudbuild.v1.BuildOptions.worker_pool is deprecated. See
-   *     google/devtools/cloudbuild/v1/cloudbuild.proto;l=2599
+   *     google/devtools/cloudbuild/v1/cloudbuild.proto;l=3310
    * @return The workerPool.
    */
   @java.lang.Deprecated
@@ -288,7 +288,7 @@ public interface BuildOptionsOrBuilder
    * <code>string worker_pool = 7 [deprecated = true];</code>
    *
    * @deprecated google.devtools.cloudbuild.v1.BuildOptions.worker_pool is deprecated. See
-   *     google/devtools/cloudbuild/v1/cloudbuild.proto;l=2599
+   *     google/devtools/cloudbuild/v1/cloudbuild.proto;l=3310
    * @return The bytes for workerPool.
    */
   @java.lang.Deprecated
@@ -661,6 +661,38 @@ public interface BuildOptionsOrBuilder
    *
    *
    * <pre>
+   * Optional. Option to specify the Pub/Sub topic to receive build status
+   * updates.
+   * </pre>
+   *
+   * <code>
+   * string pubsub_topic = 24 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The pubsubTopic.
+   */
+  java.lang.String getPubsubTopic();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Option to specify the Pub/Sub topic to receive build status
+   * updates.
+   * </pre>
+   *
+   * <code>
+   * string pubsub_topic = 24 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The bytes for pubsubTopic.
+   */
+  com.google.protobuf.ByteString getPubsubTopicBytes();
+
+  /**
+   *
+   *
+   * <pre>
    * Optional. Option to specify which release or release channel
    * (rapid|regular|stable) to use to run this build.
    * </pre>
@@ -710,4 +742,106 @@ public interface BuildOptionsOrBuilder
    * @return The bytes for resolvedWorkerRelease.
    */
   com.google.protobuf.ByteString getResolvedWorkerReleaseBytes();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Deprecated: Use
+   * [PrivatePoolV1Config.WorkerConfig.ranked_machine_series][google.devtools.cloudbuild.v1.PrivatePoolV1Config.WorkerConfig.ranked_machine_series]
+   * instead. This field has no effect.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 30 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @deprecated google.devtools.cloudbuild.v1.BuildOptions.ranked_machine_series is deprecated. See
+   *     google/devtools/cloudbuild/v1/cloudbuild.proto;l=3375
+   * @return A list containing the rankedMachineSeries.
+   */
+  @java.lang.Deprecated
+  java.util.List<com.google.cloudbuild.v1.MachineSeries> getRankedMachineSeriesList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Deprecated: Use
+   * [PrivatePoolV1Config.WorkerConfig.ranked_machine_series][google.devtools.cloudbuild.v1.PrivatePoolV1Config.WorkerConfig.ranked_machine_series]
+   * instead. This field has no effect.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 30 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @deprecated google.devtools.cloudbuild.v1.BuildOptions.ranked_machine_series is deprecated. See
+   *     google/devtools/cloudbuild/v1/cloudbuild.proto;l=3375
+   * @return The count of rankedMachineSeries.
+   */
+  @java.lang.Deprecated
+  int getRankedMachineSeriesCount();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Deprecated: Use
+   * [PrivatePoolV1Config.WorkerConfig.ranked_machine_series][google.devtools.cloudbuild.v1.PrivatePoolV1Config.WorkerConfig.ranked_machine_series]
+   * instead. This field has no effect.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 30 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @deprecated google.devtools.cloudbuild.v1.BuildOptions.ranked_machine_series is deprecated. See
+   *     google/devtools/cloudbuild/v1/cloudbuild.proto;l=3375
+   * @param index The index of the element to return.
+   * @return The rankedMachineSeries at the given index.
+   */
+  @java.lang.Deprecated
+  com.google.cloudbuild.v1.MachineSeries getRankedMachineSeries(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Deprecated: Use
+   * [PrivatePoolV1Config.WorkerConfig.ranked_machine_series][google.devtools.cloudbuild.v1.PrivatePoolV1Config.WorkerConfig.ranked_machine_series]
+   * instead. This field has no effect.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 30 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @deprecated google.devtools.cloudbuild.v1.BuildOptions.ranked_machine_series is deprecated. See
+   *     google/devtools/cloudbuild/v1/cloudbuild.proto;l=3375
+   * @return A list containing the enum numeric values on the wire for rankedMachineSeries.
+   */
+  @java.lang.Deprecated
+  java.util.List<java.lang.Integer> getRankedMachineSeriesValueList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Deprecated: Use
+   * [PrivatePoolV1Config.WorkerConfig.ranked_machine_series][google.devtools.cloudbuild.v1.PrivatePoolV1Config.WorkerConfig.ranked_machine_series]
+   * instead. This field has no effect.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 30 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @deprecated google.devtools.cloudbuild.v1.BuildOptions.ranked_machine_series is deprecated. See
+   *     google/devtools/cloudbuild/v1/cloudbuild.proto;l=3375
+   * @param index The index of the value to return.
+   * @return The enum numeric value on the wire of rankedMachineSeries at the given index.
+   */
+  @java.lang.Deprecated
+  int getRankedMachineSeriesValue(int index);
 }

@@ -58,6 +58,8 @@ import com.google.cloud.auditmanager.v1.AuditSchedule;
 import com.google.cloud.auditmanager.v1.AuditScopeReport;
 import com.google.cloud.auditmanager.v1.Control;
 import com.google.cloud.auditmanager.v1.CreateAuditScheduleRequest;
+import com.google.cloud.auditmanager.v1.DownloadCertificationsRequest;
+import com.google.cloud.auditmanager.v1.DownloadCertificationsResponse;
 import com.google.cloud.auditmanager.v1.EnrollResourceRequest;
 import com.google.cloud.auditmanager.v1.Enrollment;
 import com.google.cloud.auditmanager.v1.GenerateAuditReportRequest;
@@ -107,8 +109,8 @@ import org.jspecify.annotations.Nullable;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of createAuditSchedule:
  *
  * <pre>{@code
@@ -116,7 +118,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AuditManagerStubSettings.Builder auditManagerSettingsBuilder =
  *     AuditManagerStubSettings.newBuilder();
  * auditManagerSettingsBuilder
@@ -138,20 +140,22 @@ import org.jspecify.annotations.Nullable;
  * AuditManagerStubSettings auditManagerSettings = auditManagerSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for generateAuditReport:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * generateAuditReport:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AuditManagerStubSettings.Builder auditManagerSettingsBuilder =
  *     AuditManagerStubSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
@@ -208,6 +212,8 @@ public class AuditManagerStubSettings extends StubSettings<AuditManagerStubSetti
   private final PagedCallSettings<
           ListControlsRequest, ListControlsResponse, ListControlsPagedResponse>
       listControlsSettings;
+  private final UnaryCallSettings<DownloadCertificationsRequest, DownloadCertificationsResponse>
+      downloadCertificationsSettings;
   private final PagedCallSettings<
           ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
       listLocationsSettings;
@@ -590,6 +596,12 @@ public class AuditManagerStubSettings extends StubSettings<AuditManagerStubSetti
     return listControlsSettings;
   }
 
+  /** Returns the object with the settings used for calls to downloadCertifications. */
+  public UnaryCallSettings<DownloadCertificationsRequest, DownloadCertificationsResponse>
+      downloadCertificationsSettings() {
+    return downloadCertificationsSettings;
+  }
+
   /** Returns the object with the settings used for calls to listLocations. */
   public PagedCallSettings<ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
       listLocationsSettings() {
@@ -728,6 +740,7 @@ public class AuditManagerStubSettings extends StubSettings<AuditManagerStubSetti
     listResourceEnrollmentStatusesSettings =
         settingsBuilder.listResourceEnrollmentStatusesSettings().build();
     listControlsSettings = settingsBuilder.listControlsSettings().build();
+    downloadCertificationsSettings = settingsBuilder.downloadCertificationsSettings().build();
     listLocationsSettings = settingsBuilder.listLocationsSettings().build();
     getLocationSettings = settingsBuilder.getLocationSettings().build();
   }
@@ -778,6 +791,9 @@ public class AuditManagerStubSettings extends StubSettings<AuditManagerStubSetti
     private final PagedCallSettings.Builder<
             ListControlsRequest, ListControlsResponse, ListControlsPagedResponse>
         listControlsSettings;
+    private final UnaryCallSettings.Builder<
+            DownloadCertificationsRequest, DownloadCertificationsResponse>
+        downloadCertificationsSettings;
     private final PagedCallSettings.Builder<
             ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
         listLocationsSettings;
@@ -847,6 +863,7 @@ public class AuditManagerStubSettings extends StubSettings<AuditManagerStubSetti
       listResourceEnrollmentStatusesSettings =
           PagedCallSettings.newBuilder(LIST_RESOURCE_ENROLLMENT_STATUSES_PAGE_STR_FACT);
       listControlsSettings = PagedCallSettings.newBuilder(LIST_CONTROLS_PAGE_STR_FACT);
+      downloadCertificationsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       listLocationsSettings = PagedCallSettings.newBuilder(LIST_LOCATIONS_PAGE_STR_FACT);
       getLocationSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
 
@@ -864,6 +881,7 @@ public class AuditManagerStubSettings extends StubSettings<AuditManagerStubSetti
               getResourceEnrollmentStatusSettings,
               listResourceEnrollmentStatusesSettings,
               listControlsSettings,
+              downloadCertificationsSettings,
               listLocationsSettings,
               getLocationSettings);
       initDefaults(this);
@@ -888,6 +906,7 @@ public class AuditManagerStubSettings extends StubSettings<AuditManagerStubSetti
       listResourceEnrollmentStatusesSettings =
           settings.listResourceEnrollmentStatusesSettings.toBuilder();
       listControlsSettings = settings.listControlsSettings.toBuilder();
+      downloadCertificationsSettings = settings.downloadCertificationsSettings.toBuilder();
       listLocationsSettings = settings.listLocationsSettings.toBuilder();
       getLocationSettings = settings.getLocationSettings.toBuilder();
 
@@ -905,6 +924,7 @@ public class AuditManagerStubSettings extends StubSettings<AuditManagerStubSetti
               getResourceEnrollmentStatusSettings,
               listResourceEnrollmentStatusesSettings,
               listControlsSettings,
+              downloadCertificationsSettings,
               listLocationsSettings,
               getLocationSettings);
     }
@@ -993,6 +1013,11 @@ public class AuditManagerStubSettings extends StubSettings<AuditManagerStubSetti
           .listControlsSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
+
+      builder
+          .downloadCertificationsSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
 
       builder
           .listLocationsSettings()
@@ -1126,6 +1151,12 @@ public class AuditManagerStubSettings extends StubSettings<AuditManagerStubSetti
             ListControlsRequest, ListControlsResponse, ListControlsPagedResponse>
         listControlsSettings() {
       return listControlsSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to downloadCertifications. */
+    public UnaryCallSettings.Builder<DownloadCertificationsRequest, DownloadCertificationsResponse>
+        downloadCertificationsSettings() {
+      return downloadCertificationsSettings;
     }
 
     /** Returns the builder for the settings used for calls to listLocations. */

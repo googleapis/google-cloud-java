@@ -16,7 +16,6 @@
 
 package com.google.cloud.spanner.jdbc;
 
-import static com.google.cloud.spanner.jdbc.JdbcConnection.NO_GENERATED_KEY_COLUMNS;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
@@ -150,7 +149,7 @@ public class JdbcPreparedStatementTest {
         }) {
 
       try (JdbcPreparedStatement ps =
-          new JdbcPreparedStatement(connection, sql, NO_GENERATED_KEY_COLUMNS)) {
+          new JdbcPreparedStatement(connection, sql, GeneratedKeysColumns.NONE)) {
         ps.setObject(1, value);
         Statement statement = ps.createStatement();
         assertEquals(statement.getParameters().get("p1"), value);
@@ -167,7 +166,7 @@ public class JdbcPreparedStatementTest {
     Connection spannerConnection = createMockConnectionWithAnalyzeResults(numberOfParams);
     JdbcConnection connection = createMockConnection(spannerConnection);
     try (JdbcPreparedStatement ps =
-        new JdbcPreparedStatement(connection, sql, NO_GENERATED_KEY_COLUMNS)) {
+        new JdbcPreparedStatement(connection, sql, GeneratedKeysColumns.NONE)) {
       ps.setArray(1, connection.createArrayOf("INT64", new Long[] {1L, 2L, 3L}));
       ps.setAsciiStream(2, new ByteArrayInputStream("TEST".getBytes()));
       ps.setAsciiStream(3, new ByteArrayInputStream("TEST".getBytes()), 4);
@@ -294,7 +293,7 @@ public class JdbcPreparedStatementTest {
     JdbcConnection connection =
         createMockConnection(createMockConnectionWithAnalyzeResults(numberOfParameters));
     try (JdbcPreparedStatement ps =
-        new JdbcPreparedStatement(connection, sql, NO_GENERATED_KEY_COLUMNS)) {
+        new JdbcPreparedStatement(connection, sql, GeneratedKeysColumns.NONE)) {
       int index = 0;
       ps.setNull(++index, Types.BLOB);
       ps.setNull(++index, Types.NVARCHAR);
@@ -369,7 +368,7 @@ public class JdbcPreparedStatementTest {
     when(connection.analyzeQuery(Statement.of(sql), QueryAnalyzeMode.PLAN)).thenReturn(rs);
     try (JdbcPreparedStatement ps =
         new JdbcPreparedStatement(
-            createMockConnection(connection), sql, NO_GENERATED_KEY_COLUMNS)) {
+            createMockConnection(connection), sql, GeneratedKeysColumns.NONE)) {
       ResultSetMetaData metadata = ps.getMetaData();
       assertEquals(4, metadata.getColumnCount());
       assertEquals("ID", metadata.getColumnLabel(1));
@@ -390,7 +389,7 @@ public class JdbcPreparedStatementTest {
         new JdbcPreparedStatement(
             createMockConnection(connection),
             "UPDATE FOO SET BAR=1 WHERE TRUE",
-            NO_GENERATED_KEY_COLUMNS)) {
+            GeneratedKeysColumns.NONE)) {
       ResultSetMetaData metadata = ps.getMetaData();
       assertEquals(0, metadata.getColumnCount());
     }
@@ -404,7 +403,7 @@ public class JdbcPreparedStatementTest {
             SQLException.class,
             () ->
                 new JdbcPreparedStatement(
-                    createMockConnection(mock(Connection.class)), sql, NO_GENERATED_KEY_COLUMNS));
+                    createMockConnection(mock(Connection.class)), sql, GeneratedKeysColumns.NONE));
     assertTrue(sqlException instanceof JdbcSqlException);
     JdbcSqlException jdbcSqlException = (JdbcSqlException) sqlException;
     assertEquals(

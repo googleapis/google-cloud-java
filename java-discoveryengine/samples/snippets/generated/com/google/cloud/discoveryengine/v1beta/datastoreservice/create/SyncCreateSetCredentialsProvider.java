@@ -18,9 +18,9 @@ package com.google.cloud.discoveryengine.v1beta.samples;
 
 // [START discoveryengine_v1beta_generated_DataStoreService_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.discoveryengine.v1beta.DataStoreServiceClient;
 import com.google.cloud.discoveryengine.v1beta.DataStoreServiceSettings;
-import com.google.cloud.discoveryengine.v1beta.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     DataStoreServiceSettings dataStoreServiceSettings =
         DataStoreServiceSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     DataStoreServiceClient dataStoreServiceClient =
         DataStoreServiceClient.create(dataStoreServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    dataStoreServiceClient.close();
   }
 }
 // [END discoveryengine_v1beta_generated_DataStoreService_Create_SetCredentialsProvider_sync]

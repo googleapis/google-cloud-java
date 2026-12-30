@@ -54,9 +54,11 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
   private TaxonomyCategory() {
     name_ = "";
     displayName_ = "";
+    parentTaxonomyCategory_ = "";
     taxonomyType_ = 0;
     ancestorNames_ = com.google.protobuf.LazyStringArrayList.emptyList();
     ancestorTaxonomyCategoryIds_ = emptyLongList();
+    ancestorTaxonomyCategories_ = com.google.protobuf.LazyStringArrayList.emptyList();
   }
 
   public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
@@ -130,51 +132,6 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
     }
   }
 
-  public static final int TAXONOMY_CATEGORY_ID_FIELD_NUMBER = 2;
-  private long taxonomyCategoryId_ = 0L;
-
-  /**
-   *
-   *
-   * <pre>
-   * Output only. Deprecated: `TaxonomyCategory` ID.
-   * </pre>
-   *
-   * <code>
-   * optional int64 taxonomy_category_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.TaxonomyCategory.taxonomy_category_id is deprecated. See
-   *     google/ads/admanager/v1/taxonomy_category_messages.proto;l=44
-   * @return Whether the taxonomyCategoryId field is set.
-   */
-  @java.lang.Override
-  @java.lang.Deprecated
-  public boolean hasTaxonomyCategoryId() {
-    return ((bitField0_ & 0x00000001) != 0);
-  }
-
-  /**
-   *
-   *
-   * <pre>
-   * Output only. Deprecated: `TaxonomyCategory` ID.
-   * </pre>
-   *
-   * <code>
-   * optional int64 taxonomy_category_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.TaxonomyCategory.taxonomy_category_id is deprecated. See
-   *     google/ads/admanager/v1/taxonomy_category_messages.proto;l=44
-   * @return The taxonomyCategoryId.
-   */
-  @java.lang.Override
-  @java.lang.Deprecated
-  public long getTaxonomyCategoryId() {
-    return taxonomyCategoryId_;
-  }
-
   public static final int DISPLAY_NAME_FIELD_NUMBER = 3;
 
   @SuppressWarnings("serial")
@@ -193,7 +150,7 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasDisplayName() {
-    return ((bitField0_ & 0x00000002) != 0);
+    return ((bitField0_ & 0x00000001) != 0);
   }
 
   /**
@@ -261,7 +218,7 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasGroupingOnly() {
-    return ((bitField0_ & 0x00000004) != 0);
+    return ((bitField0_ & 0x00000002) != 0);
   }
 
   /**
@@ -288,18 +245,68 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Output only. The ID of the parent category this `TaxonomyCategory` descends
-   * from.
+   * Output only. Deprecated: Use `parent_taxonomy_category` instead.
+   * The ID of the parent category this `TaxonomyCategory` descends from.
    * </pre>
    *
    * <code>
-   * optional int64 parent_taxonomy_category_id = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * optional int64 parent_taxonomy_category_id = 6 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
    * </code>
    *
+   * @deprecated google.ads.admanager.v1.TaxonomyCategory.parent_taxonomy_category_id is deprecated.
+   *     See google/ads/admanager/v1/taxonomy_category_messages.proto;l=52
    * @return Whether the parentTaxonomyCategoryId field is set.
    */
   @java.lang.Override
+  @java.lang.Deprecated
   public boolean hasParentTaxonomyCategoryId() {
+    return ((bitField0_ & 0x00000004) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Deprecated: Use `parent_taxonomy_category` instead.
+   * The ID of the parent category this `TaxonomyCategory` descends from.
+   * </pre>
+   *
+   * <code>
+   * optional int64 parent_taxonomy_category_id = 6 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @deprecated google.ads.admanager.v1.TaxonomyCategory.parent_taxonomy_category_id is deprecated.
+   *     See google/ads/admanager/v1/taxonomy_category_messages.proto;l=52
+   * @return The parentTaxonomyCategoryId.
+   */
+  @java.lang.Override
+  @java.lang.Deprecated
+  public long getParentTaxonomyCategoryId() {
+    return parentTaxonomyCategoryId_;
+  }
+
+  public static final int PARENT_TAXONOMY_CATEGORY_FIELD_NUMBER = 10;
+
+  @SuppressWarnings("serial")
+  private volatile java.lang.Object parentTaxonomyCategory_ = "";
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The resource name of the parent `TaxonomyCategory` this
+   * category descends from. Format:
+   * `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
+   * </pre>
+   *
+   * <code>
+   * optional string parent_taxonomy_category = 10 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return Whether the parentTaxonomyCategory field is set.
+   */
+  @java.lang.Override
+  public boolean hasParentTaxonomyCategory() {
     return ((bitField0_ & 0x00000008) != 0);
   }
 
@@ -307,19 +314,56 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Output only. The ID of the parent category this `TaxonomyCategory` descends
-   * from.
+   * Output only. The resource name of the parent `TaxonomyCategory` this
+   * category descends from. Format:
+   * `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
    * </pre>
    *
    * <code>
-   * optional int64 parent_taxonomy_category_id = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * optional string parent_taxonomy_category = 10 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
    * </code>
    *
-   * @return The parentTaxonomyCategoryId.
+   * @return The parentTaxonomyCategory.
    */
   @java.lang.Override
-  public long getParentTaxonomyCategoryId() {
-    return parentTaxonomyCategoryId_;
+  public java.lang.String getParentTaxonomyCategory() {
+    java.lang.Object ref = parentTaxonomyCategory_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      parentTaxonomyCategory_ = s;
+      return s;
+    }
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The resource name of the parent `TaxonomyCategory` this
+   * category descends from. Format:
+   * `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
+   * </pre>
+   *
+   * <code>
+   * optional string parent_taxonomy_category = 10 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The bytes for parentTaxonomyCategory.
+   */
+  @java.lang.Override
+  public com.google.protobuf.ByteString getParentTaxonomyCategoryBytes() {
+    java.lang.Object ref = parentTaxonomyCategory_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b =
+          com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+      parentTaxonomyCategory_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
   }
 
   public static final int TAXONOMY_TYPE_FIELD_NUMBER = 9;
@@ -460,16 +504,20 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Output only. The list of IDs of the ancestors of this `TaxonomyCategory`.
+   * Output only. Deprecated: Use `ancestor_taxonomy_categories` instead.
+   * The list of IDs of the ancestors of this `TaxonomyCategory`.
    * </pre>
    *
    * <code>
-   * repeated int64 ancestor_taxonomy_category_ids = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * repeated int64 ancestor_taxonomy_category_ids = 8 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
    * </code>
    *
+   * @deprecated google.ads.admanager.v1.TaxonomyCategory.ancestor_taxonomy_category_ids is
+   *     deprecated. See google/ads/admanager/v1/taxonomy_category_messages.proto;l=75
    * @return A list containing the ancestorTaxonomyCategoryIds.
    */
   @java.lang.Override
+  @java.lang.Deprecated
   public java.util.List<java.lang.Long> getAncestorTaxonomyCategoryIdsList() {
     return ancestorTaxonomyCategoryIds_;
   }
@@ -478,15 +526,19 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Output only. The list of IDs of the ancestors of this `TaxonomyCategory`.
+   * Output only. Deprecated: Use `ancestor_taxonomy_categories` instead.
+   * The list of IDs of the ancestors of this `TaxonomyCategory`.
    * </pre>
    *
    * <code>
-   * repeated int64 ancestor_taxonomy_category_ids = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * repeated int64 ancestor_taxonomy_category_ids = 8 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
    * </code>
    *
+   * @deprecated google.ads.admanager.v1.TaxonomyCategory.ancestor_taxonomy_category_ids is
+   *     deprecated. See google/ads/admanager/v1/taxonomy_category_messages.proto;l=75
    * @return The count of ancestorTaxonomyCategoryIds.
    */
+  @java.lang.Deprecated
   public int getAncestorTaxonomyCategoryIdsCount() {
     return ancestorTaxonomyCategoryIds_.size();
   }
@@ -495,21 +547,109 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Output only. The list of IDs of the ancestors of this `TaxonomyCategory`.
+   * Output only. Deprecated: Use `ancestor_taxonomy_categories` instead.
+   * The list of IDs of the ancestors of this `TaxonomyCategory`.
    * </pre>
    *
    * <code>
-   * repeated int64 ancestor_taxonomy_category_ids = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * repeated int64 ancestor_taxonomy_category_ids = 8 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
    * </code>
    *
+   * @deprecated google.ads.admanager.v1.TaxonomyCategory.ancestor_taxonomy_category_ids is
+   *     deprecated. See google/ads/admanager/v1/taxonomy_category_messages.proto;l=75
    * @param index The index of the element to return.
    * @return The ancestorTaxonomyCategoryIds at the given index.
    */
+  @java.lang.Deprecated
   public long getAncestorTaxonomyCategoryIds(int index) {
     return ancestorTaxonomyCategoryIds_.getLong(index);
   }
 
   private int ancestorTaxonomyCategoryIdsMemoizedSerializedSize = -1;
+
+  public static final int ANCESTOR_TAXONOMY_CATEGORIES_FIELD_NUMBER = 11;
+
+  @SuppressWarnings("serial")
+  private com.google.protobuf.LazyStringArrayList ancestorTaxonomyCategories_ =
+      com.google.protobuf.LazyStringArrayList.emptyList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The resource names of the ancestor `TaxonomyCategory`
+   * resources of this category. Format:
+   * `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string ancestor_taxonomy_categories = 11 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return A list containing the ancestorTaxonomyCategories.
+   */
+  public com.google.protobuf.ProtocolStringList getAncestorTaxonomyCategoriesList() {
+    return ancestorTaxonomyCategories_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The resource names of the ancestor `TaxonomyCategory`
+   * resources of this category. Format:
+   * `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string ancestor_taxonomy_categories = 11 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The count of ancestorTaxonomyCategories.
+   */
+  public int getAncestorTaxonomyCategoriesCount() {
+    return ancestorTaxonomyCategories_.size();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The resource names of the ancestor `TaxonomyCategory`
+   * resources of this category. Format:
+   * `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string ancestor_taxonomy_categories = 11 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @param index The index of the element to return.
+   * @return The ancestorTaxonomyCategories at the given index.
+   */
+  public java.lang.String getAncestorTaxonomyCategories(int index) {
+    return ancestorTaxonomyCategories_.get(index);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The resource names of the ancestor `TaxonomyCategory`
+   * resources of this category. Format:
+   * `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string ancestor_taxonomy_categories = 11 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @param index The index of the value to return.
+   * @return The bytes of the ancestorTaxonomyCategories at the given index.
+   */
+  public com.google.protobuf.ByteString getAncestorTaxonomyCategoriesBytes(int index) {
+    return ancestorTaxonomyCategories_.getByteString(index);
+  }
 
   private byte memoizedIsInitialized = -1;
 
@@ -530,15 +670,12 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
       com.google.protobuf.GeneratedMessage.writeString(output, 1, name_);
     }
     if (((bitField0_ & 0x00000001) != 0)) {
-      output.writeInt64(2, taxonomyCategoryId_);
-    }
-    if (((bitField0_ & 0x00000002) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 3, displayName_);
     }
-    if (((bitField0_ & 0x00000004) != 0)) {
+    if (((bitField0_ & 0x00000002) != 0)) {
       output.writeBool(5, groupingOnly_);
     }
-    if (((bitField0_ & 0x00000008) != 0)) {
+    if (((bitField0_ & 0x00000004) != 0)) {
       output.writeInt64(6, parentTaxonomyCategoryId_);
     }
     for (int i = 0; i < ancestorNames_.size(); i++) {
@@ -554,6 +691,13 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
     if (((bitField0_ & 0x00000010) != 0)) {
       output.writeEnum(9, taxonomyType_);
     }
+    if (((bitField0_ & 0x00000008) != 0)) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 10, parentTaxonomyCategory_);
+    }
+    for (int i = 0; i < ancestorTaxonomyCategories_.size(); i++) {
+      com.google.protobuf.GeneratedMessage.writeString(
+          output, 11, ancestorTaxonomyCategories_.getRaw(i));
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -567,15 +711,12 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
       size += com.google.protobuf.GeneratedMessage.computeStringSize(1, name_);
     }
     if (((bitField0_ & 0x00000001) != 0)) {
-      size += com.google.protobuf.CodedOutputStream.computeInt64Size(2, taxonomyCategoryId_);
-    }
-    if (((bitField0_ & 0x00000002) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(3, displayName_);
     }
-    if (((bitField0_ & 0x00000004) != 0)) {
+    if (((bitField0_ & 0x00000002) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeBoolSize(5, groupingOnly_);
     }
-    if (((bitField0_ & 0x00000008) != 0)) {
+    if (((bitField0_ & 0x00000004) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeInt64Size(6, parentTaxonomyCategoryId_);
     }
     {
@@ -603,6 +744,17 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
     if (((bitField0_ & 0x00000010) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeEnumSize(9, taxonomyType_);
     }
+    if (((bitField0_ & 0x00000008) != 0)) {
+      size += com.google.protobuf.GeneratedMessage.computeStringSize(10, parentTaxonomyCategory_);
+    }
+    {
+      int dataSize = 0;
+      for (int i = 0; i < ancestorTaxonomyCategories_.size(); i++) {
+        dataSize += computeStringSizeNoTag(ancestorTaxonomyCategories_.getRaw(i));
+      }
+      size += dataSize;
+      size += 1 * getAncestorTaxonomyCategoriesList().size();
+    }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
     return size;
@@ -620,10 +772,6 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
         (com.google.ads.admanager.v1.TaxonomyCategory) obj;
 
     if (!getName().equals(other.getName())) return false;
-    if (hasTaxonomyCategoryId() != other.hasTaxonomyCategoryId()) return false;
-    if (hasTaxonomyCategoryId()) {
-      if (getTaxonomyCategoryId() != other.getTaxonomyCategoryId()) return false;
-    }
     if (hasDisplayName() != other.hasDisplayName()) return false;
     if (hasDisplayName()) {
       if (!getDisplayName().equals(other.getDisplayName())) return false;
@@ -636,12 +784,18 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
     if (hasParentTaxonomyCategoryId()) {
       if (getParentTaxonomyCategoryId() != other.getParentTaxonomyCategoryId()) return false;
     }
+    if (hasParentTaxonomyCategory() != other.hasParentTaxonomyCategory()) return false;
+    if (hasParentTaxonomyCategory()) {
+      if (!getParentTaxonomyCategory().equals(other.getParentTaxonomyCategory())) return false;
+    }
     if (hasTaxonomyType() != other.hasTaxonomyType()) return false;
     if (hasTaxonomyType()) {
       if (taxonomyType_ != other.taxonomyType_) return false;
     }
     if (!getAncestorNamesList().equals(other.getAncestorNamesList())) return false;
     if (!getAncestorTaxonomyCategoryIdsList().equals(other.getAncestorTaxonomyCategoryIdsList()))
+      return false;
+    if (!getAncestorTaxonomyCategoriesList().equals(other.getAncestorTaxonomyCategoriesList()))
       return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
@@ -656,10 +810,6 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
     hash = (19 * hash) + getDescriptor().hashCode();
     hash = (37 * hash) + NAME_FIELD_NUMBER;
     hash = (53 * hash) + getName().hashCode();
-    if (hasTaxonomyCategoryId()) {
-      hash = (37 * hash) + TAXONOMY_CATEGORY_ID_FIELD_NUMBER;
-      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(getTaxonomyCategoryId());
-    }
     if (hasDisplayName()) {
       hash = (37 * hash) + DISPLAY_NAME_FIELD_NUMBER;
       hash = (53 * hash) + getDisplayName().hashCode();
@@ -672,6 +822,10 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
       hash = (37 * hash) + PARENT_TAXONOMY_CATEGORY_ID_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashLong(getParentTaxonomyCategoryId());
     }
+    if (hasParentTaxonomyCategory()) {
+      hash = (37 * hash) + PARENT_TAXONOMY_CATEGORY_FIELD_NUMBER;
+      hash = (53 * hash) + getParentTaxonomyCategory().hashCode();
+    }
     if (hasTaxonomyType()) {
       hash = (37 * hash) + TAXONOMY_TYPE_FIELD_NUMBER;
       hash = (53 * hash) + taxonomyType_;
@@ -683,6 +837,10 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
     if (getAncestorTaxonomyCategoryIdsCount() > 0) {
       hash = (37 * hash) + ANCESTOR_TAXONOMY_CATEGORY_IDS_FIELD_NUMBER;
       hash = (53 * hash) + getAncestorTaxonomyCategoryIdsList().hashCode();
+    }
+    if (getAncestorTaxonomyCategoriesCount() > 0) {
+      hash = (37 * hash) + ANCESTOR_TAXONOMY_CATEGORIES_FIELD_NUMBER;
+      hash = (53 * hash) + getAncestorTaxonomyCategoriesList().hashCode();
     }
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
@@ -825,13 +983,14 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
       super.clear();
       bitField0_ = 0;
       name_ = "";
-      taxonomyCategoryId_ = 0L;
       displayName_ = "";
       groupingOnly_ = false;
       parentTaxonomyCategoryId_ = 0L;
+      parentTaxonomyCategory_ = "";
       taxonomyType_ = 0;
       ancestorNames_ = com.google.protobuf.LazyStringArrayList.emptyList();
       ancestorTaxonomyCategoryIds_ = emptyLongList();
+      ancestorTaxonomyCategories_ = com.google.protobuf.LazyStringArrayList.emptyList();
       return this;
     }
 
@@ -873,19 +1032,19 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
       }
       int to_bitField0_ = 0;
       if (((from_bitField0_ & 0x00000002) != 0)) {
-        result.taxonomyCategoryId_ = taxonomyCategoryId_;
+        result.displayName_ = displayName_;
         to_bitField0_ |= 0x00000001;
       }
       if (((from_bitField0_ & 0x00000004) != 0)) {
-        result.displayName_ = displayName_;
+        result.groupingOnly_ = groupingOnly_;
         to_bitField0_ |= 0x00000002;
       }
       if (((from_bitField0_ & 0x00000008) != 0)) {
-        result.groupingOnly_ = groupingOnly_;
+        result.parentTaxonomyCategoryId_ = parentTaxonomyCategoryId_;
         to_bitField0_ |= 0x00000004;
       }
       if (((from_bitField0_ & 0x00000010) != 0)) {
-        result.parentTaxonomyCategoryId_ = parentTaxonomyCategoryId_;
+        result.parentTaxonomyCategory_ = parentTaxonomyCategory_;
         to_bitField0_ |= 0x00000008;
       }
       if (((from_bitField0_ & 0x00000020) != 0)) {
@@ -899,6 +1058,10 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
       if (((from_bitField0_ & 0x00000080) != 0)) {
         ancestorTaxonomyCategoryIds_.makeImmutable();
         result.ancestorTaxonomyCategoryIds_ = ancestorTaxonomyCategoryIds_;
+      }
+      if (((from_bitField0_ & 0x00000100) != 0)) {
+        ancestorTaxonomyCategories_.makeImmutable();
+        result.ancestorTaxonomyCategories_ = ancestorTaxonomyCategories_;
       }
       result.bitField0_ |= to_bitField0_;
     }
@@ -920,12 +1083,9 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
         bitField0_ |= 0x00000001;
         onChanged();
       }
-      if (other.hasTaxonomyCategoryId()) {
-        setTaxonomyCategoryId(other.getTaxonomyCategoryId());
-      }
       if (other.hasDisplayName()) {
         displayName_ = other.displayName_;
-        bitField0_ |= 0x00000004;
+        bitField0_ |= 0x00000002;
         onChanged();
       }
       if (other.hasGroupingOnly()) {
@@ -933,6 +1093,11 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
       }
       if (other.hasParentTaxonomyCategoryId()) {
         setParentTaxonomyCategoryId(other.getParentTaxonomyCategoryId());
+      }
+      if (other.hasParentTaxonomyCategory()) {
+        parentTaxonomyCategory_ = other.parentTaxonomyCategory_;
+        bitField0_ |= 0x00000010;
+        onChanged();
       }
       if (other.hasTaxonomyType()) {
         setTaxonomyTypeValue(other.getTaxonomyTypeValue());
@@ -955,6 +1120,16 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
         } else {
           ensureAncestorTaxonomyCategoryIdsIsMutable();
           ancestorTaxonomyCategoryIds_.addAll(other.ancestorTaxonomyCategoryIds_);
+        }
+        onChanged();
+      }
+      if (!other.ancestorTaxonomyCategories_.isEmpty()) {
+        if (ancestorTaxonomyCategories_.isEmpty()) {
+          ancestorTaxonomyCategories_ = other.ancestorTaxonomyCategories_;
+          bitField0_ |= 0x00000100;
+        } else {
+          ensureAncestorTaxonomyCategoriesIsMutable();
+          ancestorTaxonomyCategories_.addAll(other.ancestorTaxonomyCategories_);
         }
         onChanged();
       }
@@ -990,28 +1165,22 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
                 bitField0_ |= 0x00000001;
                 break;
               } // case 10
-            case 16:
-              {
-                taxonomyCategoryId_ = input.readInt64();
-                bitField0_ |= 0x00000002;
-                break;
-              } // case 16
             case 26:
               {
                 displayName_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000004;
+                bitField0_ |= 0x00000002;
                 break;
               } // case 26
             case 40:
               {
                 groupingOnly_ = input.readBool();
-                bitField0_ |= 0x00000008;
+                bitField0_ |= 0x00000004;
                 break;
               } // case 40
             case 48:
               {
                 parentTaxonomyCategoryId_ = input.readInt64();
-                bitField0_ |= 0x00000010;
+                bitField0_ |= 0x00000008;
                 break;
               } // case 48
             case 58:
@@ -1045,6 +1214,19 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
                 bitField0_ |= 0x00000020;
                 break;
               } // case 72
+            case 82:
+              {
+                parentTaxonomyCategory_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 82
+            case 90:
+              {
+                java.lang.String s = input.readStringRequireUtf8();
+                ensureAncestorTaxonomyCategoriesIsMutable();
+                ancestorTaxonomyCategories_.add(s);
+                break;
+              } // case 90
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -1180,98 +1362,6 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
       return this;
     }
 
-    private long taxonomyCategoryId_;
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: `TaxonomyCategory` ID.
-     * </pre>
-     *
-     * <code>
-     * optional int64 taxonomy_category_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.TaxonomyCategory.taxonomy_category_id is deprecated. See
-     *     google/ads/admanager/v1/taxonomy_category_messages.proto;l=44
-     * @return Whether the taxonomyCategoryId field is set.
-     */
-    @java.lang.Override
-    @java.lang.Deprecated
-    public boolean hasTaxonomyCategoryId() {
-      return ((bitField0_ & 0x00000002) != 0);
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: `TaxonomyCategory` ID.
-     * </pre>
-     *
-     * <code>
-     * optional int64 taxonomy_category_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.TaxonomyCategory.taxonomy_category_id is deprecated. See
-     *     google/ads/admanager/v1/taxonomy_category_messages.proto;l=44
-     * @return The taxonomyCategoryId.
-     */
-    @java.lang.Override
-    @java.lang.Deprecated
-    public long getTaxonomyCategoryId() {
-      return taxonomyCategoryId_;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: `TaxonomyCategory` ID.
-     * </pre>
-     *
-     * <code>
-     * optional int64 taxonomy_category_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.TaxonomyCategory.taxonomy_category_id is deprecated. See
-     *     google/ads/admanager/v1/taxonomy_category_messages.proto;l=44
-     * @param value The taxonomyCategoryId to set.
-     * @return This builder for chaining.
-     */
-    @java.lang.Deprecated
-    public Builder setTaxonomyCategoryId(long value) {
-
-      taxonomyCategoryId_ = value;
-      bitField0_ |= 0x00000002;
-      onChanged();
-      return this;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: `TaxonomyCategory` ID.
-     * </pre>
-     *
-     * <code>
-     * optional int64 taxonomy_category_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.TaxonomyCategory.taxonomy_category_id is deprecated. See
-     *     google/ads/admanager/v1/taxonomy_category_messages.proto;l=44
-     * @return This builder for chaining.
-     */
-    @java.lang.Deprecated
-    public Builder clearTaxonomyCategoryId() {
-      bitField0_ = (bitField0_ & ~0x00000002);
-      taxonomyCategoryId_ = 0L;
-      onChanged();
-      return this;
-    }
-
     private java.lang.Object displayName_ = "";
 
     /**
@@ -1286,7 +1376,7 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
      * @return Whether the displayName field is set.
      */
     public boolean hasDisplayName() {
-      return ((bitField0_ & 0x00000004) != 0);
+      return ((bitField0_ & 0x00000002) != 0);
     }
 
     /**
@@ -1352,7 +1442,7 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       displayName_ = value;
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000002;
       onChanged();
       return this;
     }
@@ -1370,7 +1460,7 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearDisplayName() {
       displayName_ = getDefaultInstance().getDisplayName();
-      bitField0_ = (bitField0_ & ~0x00000004);
+      bitField0_ = (bitField0_ & ~0x00000002);
       onChanged();
       return this;
     }
@@ -1393,7 +1483,7 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       displayName_ = value;
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000002;
       onChanged();
       return this;
     }
@@ -1414,7 +1504,7 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasGroupingOnly() {
-      return ((bitField0_ & 0x00000008) != 0);
+      return ((bitField0_ & 0x00000004) != 0);
     }
 
     /**
@@ -1450,7 +1540,7 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
     public Builder setGroupingOnly(boolean value) {
 
       groupingOnly_ = value;
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000004;
       onChanged();
       return this;
     }
@@ -1468,7 +1558,7 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearGroupingOnly() {
-      bitField0_ = (bitField0_ & ~0x00000008);
+      bitField0_ = (bitField0_ & ~0x00000004);
       groupingOnly_ = false;
       onChanged();
       return this;
@@ -1480,36 +1570,42 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. The ID of the parent category this `TaxonomyCategory` descends
-     * from.
+     * Output only. Deprecated: Use `parent_taxonomy_category` instead.
+     * The ID of the parent category this `TaxonomyCategory` descends from.
      * </pre>
      *
      * <code>
-     * optional int64 parent_taxonomy_category_id = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * optional int64 parent_taxonomy_category_id = 6 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
      * </code>
      *
+     * @deprecated google.ads.admanager.v1.TaxonomyCategory.parent_taxonomy_category_id is
+     *     deprecated. See google/ads/admanager/v1/taxonomy_category_messages.proto;l=52
      * @return Whether the parentTaxonomyCategoryId field is set.
      */
     @java.lang.Override
+    @java.lang.Deprecated
     public boolean hasParentTaxonomyCategoryId() {
-      return ((bitField0_ & 0x00000010) != 0);
+      return ((bitField0_ & 0x00000008) != 0);
     }
 
     /**
      *
      *
      * <pre>
-     * Output only. The ID of the parent category this `TaxonomyCategory` descends
-     * from.
+     * Output only. Deprecated: Use `parent_taxonomy_category` instead.
+     * The ID of the parent category this `TaxonomyCategory` descends from.
      * </pre>
      *
      * <code>
-     * optional int64 parent_taxonomy_category_id = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * optional int64 parent_taxonomy_category_id = 6 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
      * </code>
      *
+     * @deprecated google.ads.admanager.v1.TaxonomyCategory.parent_taxonomy_category_id is
+     *     deprecated. See google/ads/admanager/v1/taxonomy_category_messages.proto;l=52
      * @return The parentTaxonomyCategoryId.
      */
     @java.lang.Override
+    @java.lang.Deprecated
     public long getParentTaxonomyCategoryId() {
       return parentTaxonomyCategoryId_;
     }
@@ -1518,20 +1614,148 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. The ID of the parent category this `TaxonomyCategory` descends
-     * from.
+     * Output only. Deprecated: Use `parent_taxonomy_category` instead.
+     * The ID of the parent category this `TaxonomyCategory` descends from.
      * </pre>
      *
      * <code>
-     * optional int64 parent_taxonomy_category_id = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * optional int64 parent_taxonomy_category_id = 6 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
      * </code>
      *
+     * @deprecated google.ads.admanager.v1.TaxonomyCategory.parent_taxonomy_category_id is
+     *     deprecated. See google/ads/admanager/v1/taxonomy_category_messages.proto;l=52
      * @param value The parentTaxonomyCategoryId to set.
      * @return This builder for chaining.
      */
+    @java.lang.Deprecated
     public Builder setParentTaxonomyCategoryId(long value) {
 
       parentTaxonomyCategoryId_ = value;
+      bitField0_ |= 0x00000008;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Deprecated: Use `parent_taxonomy_category` instead.
+     * The ID of the parent category this `TaxonomyCategory` descends from.
+     * </pre>
+     *
+     * <code>
+     * optional int64 parent_taxonomy_category_id = 6 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @deprecated google.ads.admanager.v1.TaxonomyCategory.parent_taxonomy_category_id is
+     *     deprecated. See google/ads/admanager/v1/taxonomy_category_messages.proto;l=52
+     * @return This builder for chaining.
+     */
+    @java.lang.Deprecated
+    public Builder clearParentTaxonomyCategoryId() {
+      bitField0_ = (bitField0_ & ~0x00000008);
+      parentTaxonomyCategoryId_ = 0L;
+      onChanged();
+      return this;
+    }
+
+    private java.lang.Object parentTaxonomyCategory_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The resource name of the parent `TaxonomyCategory` this
+     * category descends from. Format:
+     * `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
+     * </pre>
+     *
+     * <code>
+     * optional string parent_taxonomy_category = 10 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return Whether the parentTaxonomyCategory field is set.
+     */
+    public boolean hasParentTaxonomyCategory() {
+      return ((bitField0_ & 0x00000010) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The resource name of the parent `TaxonomyCategory` this
+     * category descends from. Format:
+     * `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
+     * </pre>
+     *
+     * <code>
+     * optional string parent_taxonomy_category = 10 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return The parentTaxonomyCategory.
+     */
+    public java.lang.String getParentTaxonomyCategory() {
+      java.lang.Object ref = parentTaxonomyCategory_;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        parentTaxonomyCategory_ = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The resource name of the parent `TaxonomyCategory` this
+     * category descends from. Format:
+     * `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
+     * </pre>
+     *
+     * <code>
+     * optional string parent_taxonomy_category = 10 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return The bytes for parentTaxonomyCategory.
+     */
+    public com.google.protobuf.ByteString getParentTaxonomyCategoryBytes() {
+      java.lang.Object ref = parentTaxonomyCategory_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        parentTaxonomyCategory_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The resource name of the parent `TaxonomyCategory` this
+     * category descends from. Format:
+     * `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
+     * </pre>
+     *
+     * <code>
+     * optional string parent_taxonomy_category = 10 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param value The parentTaxonomyCategory to set.
+     * @return This builder for chaining.
+     */
+    public Builder setParentTaxonomyCategory(java.lang.String value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      parentTaxonomyCategory_ = value;
       bitField0_ |= 0x00000010;
       onChanged();
       return this;
@@ -1541,19 +1765,47 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. The ID of the parent category this `TaxonomyCategory` descends
-     * from.
+     * Output only. The resource name of the parent `TaxonomyCategory` this
+     * category descends from. Format:
+     * `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
      * </pre>
      *
      * <code>
-     * optional int64 parent_taxonomy_category_id = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * optional string parent_taxonomy_category = 10 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
      * </code>
      *
      * @return This builder for chaining.
      */
-    public Builder clearParentTaxonomyCategoryId() {
+    public Builder clearParentTaxonomyCategory() {
+      parentTaxonomyCategory_ = getDefaultInstance().getParentTaxonomyCategory();
       bitField0_ = (bitField0_ & ~0x00000010);
-      parentTaxonomyCategoryId_ = 0L;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The resource name of the parent `TaxonomyCategory` this
+     * category descends from. Format:
+     * `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
+     * </pre>
+     *
+     * <code>
+     * optional string parent_taxonomy_category = 10 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param value The bytes for parentTaxonomyCategory to set.
+     * @return This builder for chaining.
+     */
+    public Builder setParentTaxonomyCategoryBytes(com.google.protobuf.ByteString value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      checkByteStringIsUtf8(value);
+      parentTaxonomyCategory_ = value;
+      bitField0_ |= 0x00000010;
       onChanged();
       return this;
     }
@@ -1880,15 +2132,19 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. The list of IDs of the ancestors of this `TaxonomyCategory`.
+     * Output only. Deprecated: Use `ancestor_taxonomy_categories` instead.
+     * The list of IDs of the ancestors of this `TaxonomyCategory`.
      * </pre>
      *
      * <code>
-     * repeated int64 ancestor_taxonomy_category_ids = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * repeated int64 ancestor_taxonomy_category_ids = 8 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
      * </code>
      *
+     * @deprecated google.ads.admanager.v1.TaxonomyCategory.ancestor_taxonomy_category_ids is
+     *     deprecated. See google/ads/admanager/v1/taxonomy_category_messages.proto;l=75
      * @return A list containing the ancestorTaxonomyCategoryIds.
      */
+    @java.lang.Deprecated
     public java.util.List<java.lang.Long> getAncestorTaxonomyCategoryIdsList() {
       ancestorTaxonomyCategoryIds_.makeImmutable();
       return ancestorTaxonomyCategoryIds_;
@@ -1898,15 +2154,19 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. The list of IDs of the ancestors of this `TaxonomyCategory`.
+     * Output only. Deprecated: Use `ancestor_taxonomy_categories` instead.
+     * The list of IDs of the ancestors of this `TaxonomyCategory`.
      * </pre>
      *
      * <code>
-     * repeated int64 ancestor_taxonomy_category_ids = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * repeated int64 ancestor_taxonomy_category_ids = 8 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
      * </code>
      *
+     * @deprecated google.ads.admanager.v1.TaxonomyCategory.ancestor_taxonomy_category_ids is
+     *     deprecated. See google/ads/admanager/v1/taxonomy_category_messages.proto;l=75
      * @return The count of ancestorTaxonomyCategoryIds.
      */
+    @java.lang.Deprecated
     public int getAncestorTaxonomyCategoryIdsCount() {
       return ancestorTaxonomyCategoryIds_.size();
     }
@@ -1915,16 +2175,20 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. The list of IDs of the ancestors of this `TaxonomyCategory`.
+     * Output only. Deprecated: Use `ancestor_taxonomy_categories` instead.
+     * The list of IDs of the ancestors of this `TaxonomyCategory`.
      * </pre>
      *
      * <code>
-     * repeated int64 ancestor_taxonomy_category_ids = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * repeated int64 ancestor_taxonomy_category_ids = 8 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
      * </code>
      *
+     * @deprecated google.ads.admanager.v1.TaxonomyCategory.ancestor_taxonomy_category_ids is
+     *     deprecated. See google/ads/admanager/v1/taxonomy_category_messages.proto;l=75
      * @param index The index of the element to return.
      * @return The ancestorTaxonomyCategoryIds at the given index.
      */
+    @java.lang.Deprecated
     public long getAncestorTaxonomyCategoryIds(int index) {
       return ancestorTaxonomyCategoryIds_.getLong(index);
     }
@@ -1933,17 +2197,21 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. The list of IDs of the ancestors of this `TaxonomyCategory`.
+     * Output only. Deprecated: Use `ancestor_taxonomy_categories` instead.
+     * The list of IDs of the ancestors of this `TaxonomyCategory`.
      * </pre>
      *
      * <code>
-     * repeated int64 ancestor_taxonomy_category_ids = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * repeated int64 ancestor_taxonomy_category_ids = 8 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
      * </code>
      *
+     * @deprecated google.ads.admanager.v1.TaxonomyCategory.ancestor_taxonomy_category_ids is
+     *     deprecated. See google/ads/admanager/v1/taxonomy_category_messages.proto;l=75
      * @param index The index to set the value at.
      * @param value The ancestorTaxonomyCategoryIds to set.
      * @return This builder for chaining.
      */
+    @java.lang.Deprecated
     public Builder setAncestorTaxonomyCategoryIds(int index, long value) {
 
       ensureAncestorTaxonomyCategoryIdsIsMutable();
@@ -1957,16 +2225,20 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. The list of IDs of the ancestors of this `TaxonomyCategory`.
+     * Output only. Deprecated: Use `ancestor_taxonomy_categories` instead.
+     * The list of IDs of the ancestors of this `TaxonomyCategory`.
      * </pre>
      *
      * <code>
-     * repeated int64 ancestor_taxonomy_category_ids = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * repeated int64 ancestor_taxonomy_category_ids = 8 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
      * </code>
      *
+     * @deprecated google.ads.admanager.v1.TaxonomyCategory.ancestor_taxonomy_category_ids is
+     *     deprecated. See google/ads/admanager/v1/taxonomy_category_messages.proto;l=75
      * @param value The ancestorTaxonomyCategoryIds to add.
      * @return This builder for chaining.
      */
+    @java.lang.Deprecated
     public Builder addAncestorTaxonomyCategoryIds(long value) {
 
       ensureAncestorTaxonomyCategoryIdsIsMutable();
@@ -1980,16 +2252,20 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. The list of IDs of the ancestors of this `TaxonomyCategory`.
+     * Output only. Deprecated: Use `ancestor_taxonomy_categories` instead.
+     * The list of IDs of the ancestors of this `TaxonomyCategory`.
      * </pre>
      *
      * <code>
-     * repeated int64 ancestor_taxonomy_category_ids = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * repeated int64 ancestor_taxonomy_category_ids = 8 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
      * </code>
      *
+     * @deprecated google.ads.admanager.v1.TaxonomyCategory.ancestor_taxonomy_category_ids is
+     *     deprecated. See google/ads/admanager/v1/taxonomy_category_messages.proto;l=75
      * @param values The ancestorTaxonomyCategoryIds to add.
      * @return This builder for chaining.
      */
+    @java.lang.Deprecated
     public Builder addAllAncestorTaxonomyCategoryIds(
         java.lang.Iterable<? extends java.lang.Long> values) {
       ensureAncestorTaxonomyCategoryIdsIsMutable();
@@ -2003,18 +2279,242 @@ public final class TaxonomyCategory extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. The list of IDs of the ancestors of this `TaxonomyCategory`.
+     * Output only. Deprecated: Use `ancestor_taxonomy_categories` instead.
+     * The list of IDs of the ancestors of this `TaxonomyCategory`.
      * </pre>
      *
      * <code>
-     * repeated int64 ancestor_taxonomy_category_ids = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * repeated int64 ancestor_taxonomy_category_ids = 8 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @deprecated google.ads.admanager.v1.TaxonomyCategory.ancestor_taxonomy_category_ids is
+     *     deprecated. See google/ads/admanager/v1/taxonomy_category_messages.proto;l=75
+     * @return This builder for chaining.
+     */
+    @java.lang.Deprecated
+    public Builder clearAncestorTaxonomyCategoryIds() {
+      ancestorTaxonomyCategoryIds_ = emptyLongList();
+      bitField0_ = (bitField0_ & ~0x00000080);
+      onChanged();
+      return this;
+    }
+
+    private com.google.protobuf.LazyStringArrayList ancestorTaxonomyCategories_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
+
+    private void ensureAncestorTaxonomyCategoriesIsMutable() {
+      if (!ancestorTaxonomyCategories_.isModifiable()) {
+        ancestorTaxonomyCategories_ =
+            new com.google.protobuf.LazyStringArrayList(ancestorTaxonomyCategories_);
+      }
+      bitField0_ |= 0x00000100;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The resource names of the ancestor `TaxonomyCategory`
+     * resources of this category. Format:
+     * `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string ancestor_taxonomy_categories = 11 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return A list containing the ancestorTaxonomyCategories.
+     */
+    public com.google.protobuf.ProtocolStringList getAncestorTaxonomyCategoriesList() {
+      ancestorTaxonomyCategories_.makeImmutable();
+      return ancestorTaxonomyCategories_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The resource names of the ancestor `TaxonomyCategory`
+     * resources of this category. Format:
+     * `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string ancestor_taxonomy_categories = 11 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return The count of ancestorTaxonomyCategories.
+     */
+    public int getAncestorTaxonomyCategoriesCount() {
+      return ancestorTaxonomyCategories_.size();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The resource names of the ancestor `TaxonomyCategory`
+     * resources of this category. Format:
+     * `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string ancestor_taxonomy_categories = 11 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param index The index of the element to return.
+     * @return The ancestorTaxonomyCategories at the given index.
+     */
+    public java.lang.String getAncestorTaxonomyCategories(int index) {
+      return ancestorTaxonomyCategories_.get(index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The resource names of the ancestor `TaxonomyCategory`
+     * resources of this category. Format:
+     * `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string ancestor_taxonomy_categories = 11 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param index The index of the value to return.
+     * @return The bytes of the ancestorTaxonomyCategories at the given index.
+     */
+    public com.google.protobuf.ByteString getAncestorTaxonomyCategoriesBytes(int index) {
+      return ancestorTaxonomyCategories_.getByteString(index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The resource names of the ancestor `TaxonomyCategory`
+     * resources of this category. Format:
+     * `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string ancestor_taxonomy_categories = 11 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param index The index to set the value at.
+     * @param value The ancestorTaxonomyCategories to set.
+     * @return This builder for chaining.
+     */
+    public Builder setAncestorTaxonomyCategories(int index, java.lang.String value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      ensureAncestorTaxonomyCategoriesIsMutable();
+      ancestorTaxonomyCategories_.set(index, value);
+      bitField0_ |= 0x00000100;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The resource names of the ancestor `TaxonomyCategory`
+     * resources of this category. Format:
+     * `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string ancestor_taxonomy_categories = 11 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param value The ancestorTaxonomyCategories to add.
+     * @return This builder for chaining.
+     */
+    public Builder addAncestorTaxonomyCategories(java.lang.String value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      ensureAncestorTaxonomyCategoriesIsMutable();
+      ancestorTaxonomyCategories_.add(value);
+      bitField0_ |= 0x00000100;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The resource names of the ancestor `TaxonomyCategory`
+     * resources of this category. Format:
+     * `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string ancestor_taxonomy_categories = 11 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param values The ancestorTaxonomyCategories to add.
+     * @return This builder for chaining.
+     */
+    public Builder addAllAncestorTaxonomyCategories(java.lang.Iterable<java.lang.String> values) {
+      ensureAncestorTaxonomyCategoriesIsMutable();
+      com.google.protobuf.AbstractMessageLite.Builder.addAll(values, ancestorTaxonomyCategories_);
+      bitField0_ |= 0x00000100;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The resource names of the ancestor `TaxonomyCategory`
+     * resources of this category. Format:
+     * `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string ancestor_taxonomy_categories = 11 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
      * </code>
      *
      * @return This builder for chaining.
      */
-    public Builder clearAncestorTaxonomyCategoryIds() {
-      ancestorTaxonomyCategoryIds_ = emptyLongList();
-      bitField0_ = (bitField0_ & ~0x00000080);
+    public Builder clearAncestorTaxonomyCategories() {
+      ancestorTaxonomyCategories_ = com.google.protobuf.LazyStringArrayList.emptyList();
+      bitField0_ = (bitField0_ & ~0x00000100);
+      ;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The resource names of the ancestor `TaxonomyCategory`
+     * resources of this category. Format:
+     * `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string ancestor_taxonomy_categories = 11 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param value The bytes of the ancestorTaxonomyCategories to add.
+     * @return This builder for chaining.
+     */
+    public Builder addAncestorTaxonomyCategoriesBytes(com.google.protobuf.ByteString value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      checkByteStringIsUtf8(value);
+      ensureAncestorTaxonomyCategoriesIsMutable();
+      ancestorTaxonomyCategories_.add(value);
+      bitField0_ |= 0x00000100;
       onChanged();
       return this;
     }

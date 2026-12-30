@@ -160,7 +160,8 @@ public class X509Provider implements MtlsProvider {
    *   <li>The path pointed to by the "GOOGLE_API_CERTIFICATE_CONFIG" environment variable
    *   <li>The well known gcloud location for the certificate configuration file.
    *   <li>If none of the above is configured or present, and this provider was created with {@link
-   *       #createWithGkeCredentialBundleFallback()}, the GKE credential bundle at {@code
+   *       #createWithGkeCredentialBundleFallback() createWithGkeCredentialBundleFallback()}, the
+   *       GKE credential bundle at {@code
    *       /var/run/secrets/workload-spiffe-credentials/x509.credential-bundle.private-key.pem},
    *       which contains both the certificate chain and the private key.
    * </ul>

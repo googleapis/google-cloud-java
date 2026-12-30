@@ -12,5 +12,6 @@
   "distribution_name": "com.google.cloud:google-cloud-valkey",
   "api_id": "memorystore.googleapis.com",
   "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=1669139",
   "rest_documentation": "https://cloud.google.com/memorystore/docs/valkey/reference/rest"
 }

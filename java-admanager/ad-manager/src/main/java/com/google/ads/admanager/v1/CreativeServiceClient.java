@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
  *   CreativeName name = CreativeName.of("[NETWORK_CODE]", "[CREATIVE]");
  *   Creative response = creativeServiceClient.getCreative(name);
@@ -216,8 +216,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of CreativeServiceSettings to
  * create(). For example:
@@ -229,13 +230,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CreativeServiceSettings creativeServiceSettings =
  *     CreativeServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CreativeServiceClient creativeServiceClient =
  *     CreativeServiceClient.create(creativeServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * creativeServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -245,11 +249,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CreativeServiceSettings creativeServiceSettings =
  *     CreativeServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CreativeServiceClient creativeServiceClient =
  *     CreativeServiceClient.create(creativeServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * creativeServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -316,7 +323,7 @@ public class CreativeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
    *   CreativeName name = CreativeName.of("[NETWORK_CODE]", "[CREATIVE]");
    *   Creative response = creativeServiceClient.getCreative(name);
@@ -344,7 +351,7 @@ public class CreativeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
    *   String name = CreativeName.of("[NETWORK_CODE]", "[CREATIVE]").toString();
    *   Creative response = creativeServiceClient.getCreative(name);
@@ -371,7 +378,7 @@ public class CreativeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
    *   GetCreativeRequest request =
    *       GetCreativeRequest.newBuilder()
@@ -390,7 +397,13 @@ public class CreativeServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `Creative` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCreative(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CreativeServiceSettings}.
+   *
+   * <p>Retrieves a `Creative` object.
    *
    * <p>Sample code:
    *
@@ -399,7 +412,7 @@ public class CreativeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
    *   GetCreativeRequest request =
    *       GetCreativeRequest.newBuilder()
@@ -426,7 +439,7 @@ public class CreativeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   for (Creative element : creativeServiceClient.listCreatives(parent).iterateAll()) {
@@ -458,7 +471,7 @@ public class CreativeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   for (Creative element : creativeServiceClient.listCreatives(parent).iterateAll()) {
@@ -487,7 +500,7 @@ public class CreativeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
    *   ListCreativesRequest request =
    *       ListCreativesRequest.newBuilder()
@@ -522,7 +535,7 @@ public class CreativeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
    *   ListCreativesRequest request =
    *       ListCreativesRequest.newBuilder()
@@ -549,7 +562,14 @@ public class CreativeServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `Creative` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCreatives(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CreativeServiceSettings}.
+   *
+   * <p>Lists `Creative` objects.
    *
    * <p>Sample code:
    *
@@ -558,7 +578,7 @@ public class CreativeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
    *   ListCreativesRequest request =
    *       ListCreativesRequest.newBuilder()
@@ -600,7 +620,7 @@ public class CreativeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   Creative creative = Creative.newBuilder().build();
@@ -633,7 +653,7 @@ public class CreativeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   Creative creative = Creative.newBuilder().build();
@@ -663,7 +683,7 @@ public class CreativeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
    *   CreateCreativeRequest request =
    *       CreateCreativeRequest.newBuilder()
@@ -683,7 +703,13 @@ public class CreativeServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a `Creative` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createCreative(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CreativeServiceSettings}.
+   *
+   * <p>Creates a `Creative` object.
    *
    * <p>Sample code:
    *
@@ -692,7 +718,7 @@ public class CreativeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
    *   CreateCreativeRequest request =
    *       CreateCreativeRequest.newBuilder()
@@ -721,7 +747,7 @@ public class CreativeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
    *   Creative creative = Creative.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -752,7 +778,7 @@ public class CreativeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
    *   UpdateCreativeRequest request =
    *       UpdateCreativeRequest.newBuilder()
@@ -772,7 +798,13 @@ public class CreativeServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `Creative` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCreative(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CreativeServiceSettings}.
+   *
+   * <p>Updates a `Creative` object.
    *
    * <p>Sample code:
    *
@@ -781,7 +813,7 @@ public class CreativeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
    *   UpdateCreativeRequest request =
    *       UpdateCreativeRequest.newBuilder()
@@ -810,7 +842,7 @@ public class CreativeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<CreateCreativeRequest> requests = new ArrayList<>();
@@ -847,7 +879,7 @@ public class CreativeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<CreateCreativeRequest> requests = new ArrayList<>();
@@ -881,7 +913,7 @@ public class CreativeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
    *   BatchCreateCreativesRequest request =
    *       BatchCreateCreativesRequest.newBuilder()
@@ -902,7 +934,14 @@ public class CreativeServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates `Creative` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchCreateCreatives(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CreativeServiceSettings}.
+   *
+   * <p>Creates `Creative` objects.
    *
    * <p>Sample code:
    *
@@ -911,7 +950,7 @@ public class CreativeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
    *   BatchCreateCreativesRequest request =
    *       BatchCreateCreativesRequest.newBuilder()
@@ -941,7 +980,7 @@ public class CreativeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<UpdateCreativeRequest> requests = new ArrayList<>();
@@ -978,7 +1017,7 @@ public class CreativeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<UpdateCreativeRequest> requests = new ArrayList<>();
@@ -1012,7 +1051,7 @@ public class CreativeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
    *   BatchUpdateCreativesRequest request =
    *       BatchUpdateCreativesRequest.newBuilder()
@@ -1033,7 +1072,14 @@ public class CreativeServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch updates `Creative` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchUpdateCreatives(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CreativeServiceSettings}.
+   *
+   * <p>Batch updates `Creative` objects.
    *
    * <p>Sample code:
    *
@@ -1042,7 +1088,7 @@ public class CreativeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
    *   BatchUpdateCreativesRequest request =
    *       BatchUpdateCreativesRequest.newBuilder()
@@ -1072,7 +1118,7 @@ public class CreativeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1107,7 +1153,7 @@ public class CreativeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1139,7 +1185,7 @@ public class CreativeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
    *   BatchActivateCreativesRequest request =
    *       BatchActivateCreativesRequest.newBuilder()
@@ -1161,7 +1207,14 @@ public class CreativeServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch activates `Creative` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchActivateCreatives(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CreativeServiceSettings}.
+   *
+   * <p>Batch activates `Creative` objects.
    *
    * <p>Sample code:
    *
@@ -1170,7 +1223,7 @@ public class CreativeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
    *   BatchActivateCreativesRequest request =
    *       BatchActivateCreativesRequest.newBuilder()
@@ -1200,7 +1253,7 @@ public class CreativeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1235,7 +1288,7 @@ public class CreativeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1267,7 +1320,7 @@ public class CreativeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
    *   BatchDeactivateCreativesRequest request =
    *       BatchDeactivateCreativesRequest.newBuilder()
@@ -1289,7 +1342,14 @@ public class CreativeServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deactivates a list of `Creative` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchDeactivateCreatives(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CreativeServiceSettings}.
+   *
+   * <p>Deactivates a list of `Creative` objects.
    *
    * <p>Sample code:
    *
@@ -1298,7 +1358,7 @@ public class CreativeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
    *   BatchDeactivateCreativesRequest request =
    *       BatchDeactivateCreativesRequest.newBuilder()

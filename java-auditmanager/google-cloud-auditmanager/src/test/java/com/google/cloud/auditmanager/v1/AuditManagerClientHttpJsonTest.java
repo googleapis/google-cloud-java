@@ -109,6 +109,7 @@ public class AuditManagerClientHttpJsonTest {
             .setLastTriggerTime(Timestamp.newBuilder().build())
             .setErrorMessage("errorMessage1203236063")
             .putAllParameterOverrides(new HashMap<String, ParameterOverrides>())
+            .addAllReportExportFormats(new ArrayList<ReportExportFormat>())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -174,6 +175,7 @@ public class AuditManagerClientHttpJsonTest {
             .setLastTriggerTime(Timestamp.newBuilder().build())
             .setErrorMessage("errorMessage1203236063")
             .putAllParameterOverrides(new HashMap<String, ParameterOverrides>())
+            .addAllReportExportFormats(new ArrayList<ReportExportFormat>())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -237,6 +239,7 @@ public class AuditManagerClientHttpJsonTest {
             .setLastTriggerTime(Timestamp.newBuilder().build())
             .setErrorMessage("errorMessage1203236063")
             .putAllParameterOverrides(new HashMap<String, ParameterOverrides>())
+            .addAllReportExportFormats(new ArrayList<ReportExportFormat>())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -300,6 +303,7 @@ public class AuditManagerClientHttpJsonTest {
             .setLastTriggerTime(Timestamp.newBuilder().build())
             .setErrorMessage("errorMessage1203236063")
             .putAllParameterOverrides(new HashMap<String, ParameterOverrides>())
+            .addAllReportExportFormats(new ArrayList<ReportExportFormat>())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -320,6 +324,7 @@ public class AuditManagerClientHttpJsonTest {
             .setLastTriggerTime(Timestamp.newBuilder().build())
             .setErrorMessage("errorMessage1203236063")
             .putAllParameterOverrides(new HashMap<String, ParameterOverrides>())
+            .addAllReportExportFormats(new ArrayList<ReportExportFormat>())
             .build();
     FieldMask updateMask = FieldMask.newBuilder().build();
 
@@ -366,6 +371,7 @@ public class AuditManagerClientHttpJsonTest {
               .setLastTriggerTime(Timestamp.newBuilder().build())
               .setErrorMessage("errorMessage1203236063")
               .putAllParameterOverrides(new HashMap<String, ParameterOverrides>())
+              .addAllReportExportFormats(new ArrayList<ReportExportFormat>())
               .build();
       FieldMask updateMask = FieldMask.newBuilder().build();
       client.updateAuditSchedule(auditSchedule, updateMask);
@@ -394,6 +400,7 @@ public class AuditManagerClientHttpJsonTest {
             .setLastTriggerTime(Timestamp.newBuilder().build())
             .setErrorMessage("errorMessage1203236063")
             .putAllParameterOverrides(new HashMap<String, ParameterOverrides>())
+            .addAllReportExportFormats(new ArrayList<ReportExportFormat>())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -456,6 +463,7 @@ public class AuditManagerClientHttpJsonTest {
             .setLastTriggerTime(Timestamp.newBuilder().build())
             .setErrorMessage("errorMessage1203236063")
             .putAllParameterOverrides(new HashMap<String, ParameterOverrides>())
+            .addAllReportExportFormats(new ArrayList<ReportExportFormat>())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -762,6 +770,7 @@ public class AuditManagerClientHttpJsonTest {
             .setComplianceFramework("complianceFramework-1808314333")
             .setScopeId("scopeId1923941007")
             .putAllCloudControlParameterStates(new HashMap<String, CloudControlParameterStates>())
+            .addAllReportExportFormats(new ArrayList<ReportExportFormat>())
             .build();
     Operation resultOperation =
         Operation.newBuilder()
@@ -985,6 +994,7 @@ public class AuditManagerClientHttpJsonTest {
             .setComplianceFramework("complianceFramework-1808314333")
             .setScopeId("scopeId1923941007")
             .putAllCloudControlParameterStates(new HashMap<String, CloudControlParameterStates>())
+            .addAllReportExportFormats(new ArrayList<ReportExportFormat>())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -1045,6 +1055,7 @@ public class AuditManagerClientHttpJsonTest {
             .setComplianceFramework("complianceFramework-1808314333")
             .setScopeId("scopeId1923941007")
             .putAllCloudControlParameterStates(new HashMap<String, CloudControlParameterStates>())
+            .addAllReportExportFormats(new ArrayList<ReportExportFormat>())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -1396,6 +1407,51 @@ public class AuditManagerClientHttpJsonTest {
       String parent =
           "organizations/organization-4531/locations/location-4531/standards/standard-4531";
       client.listControls(parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void downloadCertificationsTest() throws Exception {
+    DownloadCertificationsResponse expectedResponse =
+        DownloadCertificationsResponse.newBuilder().setSignedUrl("signedUrl1076770995").build();
+    mockService.addResponse(expectedResponse);
+
+    String name = "organizations/organization-7066/locations/location-7066";
+    String certificationFramework = "certificationFramework1283812964";
+
+    DownloadCertificationsResponse actualResponse =
+        client.downloadCertifications(name, certificationFramework);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void downloadCertificationsExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name = "organizations/organization-7066/locations/location-7066";
+      String certificationFramework = "certificationFramework1283812964";
+      client.downloadCertifications(name, certificationFramework);
       Assert.fail("No exception raised");
     } catch (InvalidArgumentException e) {
       // Expected exception.

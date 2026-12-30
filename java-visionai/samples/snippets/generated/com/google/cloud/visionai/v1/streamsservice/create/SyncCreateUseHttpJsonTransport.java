@@ -31,10 +31,12 @@ public class SyncCreateUseHttpJsonTransport {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     StreamsServiceSettings streamsServiceSettings =
         StreamsServiceSettings.newHttpJsonBuilder().build();
     StreamsServiceClient streamsServiceClient = StreamsServiceClient.create(streamsServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    streamsServiceClient.close();
   }
 }
 // [END visionai_v1_generated_StreamsService_Create_UseHttpJsonTransport_sync]

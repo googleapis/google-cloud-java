@@ -82,7 +82,6 @@ public class UserServiceClientTest {
     User expectedResponse =
         User.newBuilder()
             .setName(UserName.of("[NETWORK_CODE]", "[USER]").toString())
-            .setUserId(-147132913)
             .setDisplayName("displayName1714148973")
             .setEmail("email96619420")
             .setRole(RoleName.of("[NETWORK_CODE]", "[ROLE]").toString())
@@ -90,6 +89,7 @@ public class UserServiceClientTest {
             .setExternalId("externalId-1699764666")
             .setServiceAccount(true)
             .setOrdersUiLocalTimeZone("ordersUiLocalTimeZone-1734777653")
+            .addAllTeamAssociations(new ArrayList<User.TeamAssociation>())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -134,7 +134,6 @@ public class UserServiceClientTest {
     User expectedResponse =
         User.newBuilder()
             .setName(UserName.of("[NETWORK_CODE]", "[USER]").toString())
-            .setUserId(-147132913)
             .setDisplayName("displayName1714148973")
             .setEmail("email96619420")
             .setRole(RoleName.of("[NETWORK_CODE]", "[ROLE]").toString())
@@ -142,6 +141,7 @@ public class UserServiceClientTest {
             .setExternalId("externalId-1699764666")
             .setServiceAccount(true)
             .setOrdersUiLocalTimeZone("ordersUiLocalTimeZone-1734777653")
+            .addAllTeamAssociations(new ArrayList<User.TeamAssociation>())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -286,7 +286,6 @@ public class UserServiceClientTest {
     User expectedResponse =
         User.newBuilder()
             .setName(UserName.of("[NETWORK_CODE]", "[USER]").toString())
-            .setUserId(-147132913)
             .setDisplayName("displayName1714148973")
             .setEmail("email96619420")
             .setRole(RoleName.of("[NETWORK_CODE]", "[ROLE]").toString())
@@ -294,6 +293,7 @@ public class UserServiceClientTest {
             .setExternalId("externalId-1699764666")
             .setServiceAccount(true)
             .setOrdersUiLocalTimeZone("ordersUiLocalTimeZone-1734777653")
+            .addAllTeamAssociations(new ArrayList<User.TeamAssociation>())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -340,7 +340,6 @@ public class UserServiceClientTest {
     User expectedResponse =
         User.newBuilder()
             .setName(UserName.of("[NETWORK_CODE]", "[USER]").toString())
-            .setUserId(-147132913)
             .setDisplayName("displayName1714148973")
             .setEmail("email96619420")
             .setRole(RoleName.of("[NETWORK_CODE]", "[ROLE]").toString())
@@ -348,6 +347,7 @@ public class UserServiceClientTest {
             .setExternalId("externalId-1699764666")
             .setServiceAccount(true)
             .setOrdersUiLocalTimeZone("ordersUiLocalTimeZone-1734777653")
+            .addAllTeamAssociations(new ArrayList<User.TeamAssociation>())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -656,7 +656,6 @@ public class UserServiceClientTest {
     User expectedResponse =
         User.newBuilder()
             .setName(UserName.of("[NETWORK_CODE]", "[USER]").toString())
-            .setUserId(-147132913)
             .setDisplayName("displayName1714148973")
             .setEmail("email96619420")
             .setRole(RoleName.of("[NETWORK_CODE]", "[ROLE]").toString())
@@ -664,13 +663,13 @@ public class UserServiceClientTest {
             .setExternalId("externalId-1699764666")
             .setServiceAccount(true)
             .setOrdersUiLocalTimeZone("ordersUiLocalTimeZone-1734777653")
+            .addAllTeamAssociations(new ArrayList<User.TeamAssociation>())
             .build();
     mockService.addResponse(expectedResponse);
 
     User user =
         User.newBuilder()
             .setName(UserName.of("[NETWORK_CODE]", "[USER]").toString())
-            .setUserId(-147132913)
             .setDisplayName("displayName1714148973")
             .setEmail("email96619420")
             .setRole(RoleName.of("[NETWORK_CODE]", "[ROLE]").toString())
@@ -678,6 +677,7 @@ public class UserServiceClientTest {
             .setExternalId("externalId-1699764666")
             .setServiceAccount(true)
             .setOrdersUiLocalTimeZone("ordersUiLocalTimeZone-1734777653")
+            .addAllTeamAssociations(new ArrayList<User.TeamAssociation>())
             .build();
     FieldMask updateMask = FieldMask.newBuilder().build();
 
@@ -710,7 +710,6 @@ public class UserServiceClientTest {
       User user =
           User.newBuilder()
               .setName(UserName.of("[NETWORK_CODE]", "[USER]").toString())
-              .setUserId(-147132913)
               .setDisplayName("displayName1714148973")
               .setEmail("email96619420")
               .setRole(RoleName.of("[NETWORK_CODE]", "[ROLE]").toString())
@@ -718,6 +717,7 @@ public class UserServiceClientTest {
               .setExternalId("externalId-1699764666")
               .setServiceAccount(true)
               .setOrdersUiLocalTimeZone("ordersUiLocalTimeZone-1734777653")
+              .addAllTeamAssociations(new ArrayList<User.TeamAssociation>())
               .build();
       FieldMask updateMask = FieldMask.newBuilder().build();
       client.updateUser(user, updateMask);

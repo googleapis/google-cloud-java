@@ -29,6 +29,7 @@
  */
 package com.google.api.gax.rpc;
 
+import com.google.common.base.Preconditions;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
@@ -137,6 +138,41 @@ public class ApiExceptionFactory {
       case UNKNOWN: // Fall through.
       default:
         return new UnknownException(message, cause, statusCode, retryable, errorDetails);
+    }
+  }
+
+  /**
+   * Creates an {@link ApiException} for a client-side failure without an underlying transport
+   * status code.
+   */
+  static ApiException createException(
+      @Nullable String message,
+      @Nullable Throwable cause,
+      StatusCode.Code code,
+      boolean retryable) {
+    return createException(message, cause, new LocalStatusCode(code), retryable);
+  }
+
+  /**
+   * A {@link StatusCode} for client-side failures that do not originate from a transport response,
+   * such as local timeouts or wrapped non-{@link ApiException} errors. {@link #getTransportCode()}
+   * always returns {@code null}.
+   */
+  private static final class LocalStatusCode implements StatusCode {
+    private final StatusCode.Code code;
+
+    private LocalStatusCode(StatusCode.Code code) {
+      this.code = Preconditions.checkNotNull(code, "code cannot be null");
+    }
+
+    @Override
+    public StatusCode.Code getCode() {
+      return code;
+    }
+
+    @Override
+    public @Nullable Object getTransportCode() {
+      return null;
     }
   }
 }

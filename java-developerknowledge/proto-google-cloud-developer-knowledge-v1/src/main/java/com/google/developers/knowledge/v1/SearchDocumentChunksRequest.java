@@ -239,13 +239,29 @@ public final class SearchDocumentChunksRequest extends com.google.protobuf.Gener
    * meaningfully updated. A meaningful update is one that changes document's
    * markdown content or metadata.
    * * `uri` (STRING): The document URI, e.g.
-   * `https://docs.cloud.google.com/bigquery/docs/tables`.
+   * `https://docs.cloud.google.com/bigquery/docs/tables` or
+   * `https://docs.cloud.google.com/bigquery/&#42;`.
    *
    * INTEGER fields support `=`, `&lt;`, `&lt;=`, `&gt;`, and `&gt;=` operators.
    *
    * STRING fields support `=` (equals) and `!=` (not equals) operators for
-   * **exact match** on the whole string. Partial match, prefix match, and
-   * regexp match are not supported.
+   * **exact match** on the whole string. The `uri` field also supports `*`
+   * wildcards, as described below:
+   *
+   * * Each dot-separated label in the hostname can be either a literal or a
+   * single `*` (e.g. `uri = "https://&#42;.google.com/bigquery/&#42;"` or
+   * `uri = "https://&#42;&#47;bigquery/&#42;"`), where `*` matches zero or more labels.
+   * Prefix wildcards are not supported for hostnames.
+   * * Each path segment can be either a literal, a single `*`, or a prefix
+   * followed by a `*`, to a limit of 12 prefix characters (e.g.
+   * `uri = "https://docs.cloud.google.com/bigquery/&#42;"` or
+   * `uri = "https://docs.cloud.google.com/&#42;&#47;&#42;&#47;reference/&#42;"` or
+   * `uri = "https://docs.cloud.google.com/&#42;&#47;docs/release-notes"` or
+   * `uri = "https://docs.cloud.google.com/big*&#47;&#42;"`), where `/&#42;&#47;` matches a
+   * single path segment at that position and a trailing `/&#42;` matches zero or
+   * more additional path segments.
+   * * Wildcard `uri` filters support up to five path segments before a trailing
+   * `/&#42;`, or four without a trailing `/&#42;`.
    *
    * TIMESTAMP fields support `=`, `&lt;`, `&lt;=`, `&gt;`, and `&gt;=` operators.
    * Timestamps must be in RFC-3339 format, e.g., `"2025-01-01T00:00:00Z"`.
@@ -269,6 +285,10 @@ public final class SearchDocumentChunksRequest extends com.google.protobuf.Gener
    * * `update_time &gt;= "2025-01-22T00:00:00Z" AND (data_source =
    * "developer.chrome.com" OR data_source = "web.dev")`
    * * `uri = "https://docs.cloud.google.com/release-notes"`
+   * * `uri = "https://docs.cloud.google.com/bigquery/&#42;"`
+   * * `uri != "https://docs.cloud.google.com/bigquery/&#42;"`
+   * * `uri = "https://docs.cloud.google.com/&#42;&#47;&#42;&#47;reference/&#42;"`
+   * * `uri = "https://&#42;.google.com/big*&#47;&#42;"`
    *
    * The `filter` string must not exceed 500 characters; values longer than 500
    * characters will result in an `INVALID_ARGUMENT` error.
@@ -314,13 +334,29 @@ public final class SearchDocumentChunksRequest extends com.google.protobuf.Gener
    * meaningfully updated. A meaningful update is one that changes document's
    * markdown content or metadata.
    * * `uri` (STRING): The document URI, e.g.
-   * `https://docs.cloud.google.com/bigquery/docs/tables`.
+   * `https://docs.cloud.google.com/bigquery/docs/tables` or
+   * `https://docs.cloud.google.com/bigquery/&#42;`.
    *
    * INTEGER fields support `=`, `&lt;`, `&lt;=`, `&gt;`, and `&gt;=` operators.
    *
    * STRING fields support `=` (equals) and `!=` (not equals) operators for
-   * **exact match** on the whole string. Partial match, prefix match, and
-   * regexp match are not supported.
+   * **exact match** on the whole string. The `uri` field also supports `*`
+   * wildcards, as described below:
+   *
+   * * Each dot-separated label in the hostname can be either a literal or a
+   * single `*` (e.g. `uri = "https://&#42;.google.com/bigquery/&#42;"` or
+   * `uri = "https://&#42;&#47;bigquery/&#42;"`), where `*` matches zero or more labels.
+   * Prefix wildcards are not supported for hostnames.
+   * * Each path segment can be either a literal, a single `*`, or a prefix
+   * followed by a `*`, to a limit of 12 prefix characters (e.g.
+   * `uri = "https://docs.cloud.google.com/bigquery/&#42;"` or
+   * `uri = "https://docs.cloud.google.com/&#42;&#47;&#42;&#47;reference/&#42;"` or
+   * `uri = "https://docs.cloud.google.com/&#42;&#47;docs/release-notes"` or
+   * `uri = "https://docs.cloud.google.com/big*&#47;&#42;"`), where `/&#42;&#47;` matches a
+   * single path segment at that position and a trailing `/&#42;` matches zero or
+   * more additional path segments.
+   * * Wildcard `uri` filters support up to five path segments before a trailing
+   * `/&#42;`, or four without a trailing `/&#42;`.
    *
    * TIMESTAMP fields support `=`, `&lt;`, `&lt;=`, `&gt;`, and `&gt;=` operators.
    * Timestamps must be in RFC-3339 format, e.g., `"2025-01-01T00:00:00Z"`.
@@ -344,6 +380,10 @@ public final class SearchDocumentChunksRequest extends com.google.protobuf.Gener
    * * `update_time &gt;= "2025-01-22T00:00:00Z" AND (data_source =
    * "developer.chrome.com" OR data_source = "web.dev")`
    * * `uri = "https://docs.cloud.google.com/release-notes"`
+   * * `uri = "https://docs.cloud.google.com/bigquery/&#42;"`
+   * * `uri != "https://docs.cloud.google.com/bigquery/&#42;"`
+   * * `uri = "https://docs.cloud.google.com/&#42;&#47;&#42;&#47;reference/&#42;"`
+   * * `uri = "https://&#42;.google.com/big*&#47;&#42;"`
    *
    * The `filter` string must not exceed 500 characters; values longer than 500
    * characters will result in an `INVALID_ARGUMENT` error.
@@ -1089,13 +1129,29 @@ public final class SearchDocumentChunksRequest extends com.google.protobuf.Gener
      * meaningfully updated. A meaningful update is one that changes document's
      * markdown content or metadata.
      * * `uri` (STRING): The document URI, e.g.
-     * `https://docs.cloud.google.com/bigquery/docs/tables`.
+     * `https://docs.cloud.google.com/bigquery/docs/tables` or
+     * `https://docs.cloud.google.com/bigquery/&#42;`.
      *
      * INTEGER fields support `=`, `&lt;`, `&lt;=`, `&gt;`, and `&gt;=` operators.
      *
      * STRING fields support `=` (equals) and `!=` (not equals) operators for
-     * **exact match** on the whole string. Partial match, prefix match, and
-     * regexp match are not supported.
+     * **exact match** on the whole string. The `uri` field also supports `*`
+     * wildcards, as described below:
+     *
+     * * Each dot-separated label in the hostname can be either a literal or a
+     * single `*` (e.g. `uri = "https://&#42;.google.com/bigquery/&#42;"` or
+     * `uri = "https://&#42;&#47;bigquery/&#42;"`), where `*` matches zero or more labels.
+     * Prefix wildcards are not supported for hostnames.
+     * * Each path segment can be either a literal, a single `*`, or a prefix
+     * followed by a `*`, to a limit of 12 prefix characters (e.g.
+     * `uri = "https://docs.cloud.google.com/bigquery/&#42;"` or
+     * `uri = "https://docs.cloud.google.com/&#42;&#47;&#42;&#47;reference/&#42;"` or
+     * `uri = "https://docs.cloud.google.com/&#42;&#47;docs/release-notes"` or
+     * `uri = "https://docs.cloud.google.com/big*&#47;&#42;"`), where `/&#42;&#47;` matches a
+     * single path segment at that position and a trailing `/&#42;` matches zero or
+     * more additional path segments.
+     * * Wildcard `uri` filters support up to five path segments before a trailing
+     * `/&#42;`, or four without a trailing `/&#42;`.
      *
      * TIMESTAMP fields support `=`, `&lt;`, `&lt;=`, `&gt;`, and `&gt;=` operators.
      * Timestamps must be in RFC-3339 format, e.g., `"2025-01-01T00:00:00Z"`.
@@ -1119,6 +1175,10 @@ public final class SearchDocumentChunksRequest extends com.google.protobuf.Gener
      * * `update_time &gt;= "2025-01-22T00:00:00Z" AND (data_source =
      * "developer.chrome.com" OR data_source = "web.dev")`
      * * `uri = "https://docs.cloud.google.com/release-notes"`
+     * * `uri = "https://docs.cloud.google.com/bigquery/&#42;"`
+     * * `uri != "https://docs.cloud.google.com/bigquery/&#42;"`
+     * * `uri = "https://docs.cloud.google.com/&#42;&#47;&#42;&#47;reference/&#42;"`
+     * * `uri = "https://&#42;.google.com/big*&#47;&#42;"`
      *
      * The `filter` string must not exceed 500 characters; values longer than 500
      * characters will result in an `INVALID_ARGUMENT` error.
@@ -1163,13 +1223,29 @@ public final class SearchDocumentChunksRequest extends com.google.protobuf.Gener
      * meaningfully updated. A meaningful update is one that changes document's
      * markdown content or metadata.
      * * `uri` (STRING): The document URI, e.g.
-     * `https://docs.cloud.google.com/bigquery/docs/tables`.
+     * `https://docs.cloud.google.com/bigquery/docs/tables` or
+     * `https://docs.cloud.google.com/bigquery/&#42;`.
      *
      * INTEGER fields support `=`, `&lt;`, `&lt;=`, `&gt;`, and `&gt;=` operators.
      *
      * STRING fields support `=` (equals) and `!=` (not equals) operators for
-     * **exact match** on the whole string. Partial match, prefix match, and
-     * regexp match are not supported.
+     * **exact match** on the whole string. The `uri` field also supports `*`
+     * wildcards, as described below:
+     *
+     * * Each dot-separated label in the hostname can be either a literal or a
+     * single `*` (e.g. `uri = "https://&#42;.google.com/bigquery/&#42;"` or
+     * `uri = "https://&#42;&#47;bigquery/&#42;"`), where `*` matches zero or more labels.
+     * Prefix wildcards are not supported for hostnames.
+     * * Each path segment can be either a literal, a single `*`, or a prefix
+     * followed by a `*`, to a limit of 12 prefix characters (e.g.
+     * `uri = "https://docs.cloud.google.com/bigquery/&#42;"` or
+     * `uri = "https://docs.cloud.google.com/&#42;&#47;&#42;&#47;reference/&#42;"` or
+     * `uri = "https://docs.cloud.google.com/&#42;&#47;docs/release-notes"` or
+     * `uri = "https://docs.cloud.google.com/big*&#47;&#42;"`), where `/&#42;&#47;` matches a
+     * single path segment at that position and a trailing `/&#42;` matches zero or
+     * more additional path segments.
+     * * Wildcard `uri` filters support up to five path segments before a trailing
+     * `/&#42;`, or four without a trailing `/&#42;`.
      *
      * TIMESTAMP fields support `=`, `&lt;`, `&lt;=`, `&gt;`, and `&gt;=` operators.
      * Timestamps must be in RFC-3339 format, e.g., `"2025-01-01T00:00:00Z"`.
@@ -1193,6 +1269,10 @@ public final class SearchDocumentChunksRequest extends com.google.protobuf.Gener
      * * `update_time &gt;= "2025-01-22T00:00:00Z" AND (data_source =
      * "developer.chrome.com" OR data_source = "web.dev")`
      * * `uri = "https://docs.cloud.google.com/release-notes"`
+     * * `uri = "https://docs.cloud.google.com/bigquery/&#42;"`
+     * * `uri != "https://docs.cloud.google.com/bigquery/&#42;"`
+     * * `uri = "https://docs.cloud.google.com/&#42;&#47;&#42;&#47;reference/&#42;"`
+     * * `uri = "https://&#42;.google.com/big*&#47;&#42;"`
      *
      * The `filter` string must not exceed 500 characters; values longer than 500
      * characters will result in an `INVALID_ARGUMENT` error.
@@ -1237,13 +1317,29 @@ public final class SearchDocumentChunksRequest extends com.google.protobuf.Gener
      * meaningfully updated. A meaningful update is one that changes document's
      * markdown content or metadata.
      * * `uri` (STRING): The document URI, e.g.
-     * `https://docs.cloud.google.com/bigquery/docs/tables`.
+     * `https://docs.cloud.google.com/bigquery/docs/tables` or
+     * `https://docs.cloud.google.com/bigquery/&#42;`.
      *
      * INTEGER fields support `=`, `&lt;`, `&lt;=`, `&gt;`, and `&gt;=` operators.
      *
      * STRING fields support `=` (equals) and `!=` (not equals) operators for
-     * **exact match** on the whole string. Partial match, prefix match, and
-     * regexp match are not supported.
+     * **exact match** on the whole string. The `uri` field also supports `*`
+     * wildcards, as described below:
+     *
+     * * Each dot-separated label in the hostname can be either a literal or a
+     * single `*` (e.g. `uri = "https://&#42;.google.com/bigquery/&#42;"` or
+     * `uri = "https://&#42;&#47;bigquery/&#42;"`), where `*` matches zero or more labels.
+     * Prefix wildcards are not supported for hostnames.
+     * * Each path segment can be either a literal, a single `*`, or a prefix
+     * followed by a `*`, to a limit of 12 prefix characters (e.g.
+     * `uri = "https://docs.cloud.google.com/bigquery/&#42;"` or
+     * `uri = "https://docs.cloud.google.com/&#42;&#47;&#42;&#47;reference/&#42;"` or
+     * `uri = "https://docs.cloud.google.com/&#42;&#47;docs/release-notes"` or
+     * `uri = "https://docs.cloud.google.com/big*&#47;&#42;"`), where `/&#42;&#47;` matches a
+     * single path segment at that position and a trailing `/&#42;` matches zero or
+     * more additional path segments.
+     * * Wildcard `uri` filters support up to five path segments before a trailing
+     * `/&#42;`, or four without a trailing `/&#42;`.
      *
      * TIMESTAMP fields support `=`, `&lt;`, `&lt;=`, `&gt;`, and `&gt;=` operators.
      * Timestamps must be in RFC-3339 format, e.g., `"2025-01-01T00:00:00Z"`.
@@ -1267,6 +1363,10 @@ public final class SearchDocumentChunksRequest extends com.google.protobuf.Gener
      * * `update_time &gt;= "2025-01-22T00:00:00Z" AND (data_source =
      * "developer.chrome.com" OR data_source = "web.dev")`
      * * `uri = "https://docs.cloud.google.com/release-notes"`
+     * * `uri = "https://docs.cloud.google.com/bigquery/&#42;"`
+     * * `uri != "https://docs.cloud.google.com/bigquery/&#42;"`
+     * * `uri = "https://docs.cloud.google.com/&#42;&#47;&#42;&#47;reference/&#42;"`
+     * * `uri = "https://&#42;.google.com/big*&#47;&#42;"`
      *
      * The `filter` string must not exceed 500 characters; values longer than 500
      * characters will result in an `INVALID_ARGUMENT` error.
@@ -1310,13 +1410,29 @@ public final class SearchDocumentChunksRequest extends com.google.protobuf.Gener
      * meaningfully updated. A meaningful update is one that changes document's
      * markdown content or metadata.
      * * `uri` (STRING): The document URI, e.g.
-     * `https://docs.cloud.google.com/bigquery/docs/tables`.
+     * `https://docs.cloud.google.com/bigquery/docs/tables` or
+     * `https://docs.cloud.google.com/bigquery/&#42;`.
      *
      * INTEGER fields support `=`, `&lt;`, `&lt;=`, `&gt;`, and `&gt;=` operators.
      *
      * STRING fields support `=` (equals) and `!=` (not equals) operators for
-     * **exact match** on the whole string. Partial match, prefix match, and
-     * regexp match are not supported.
+     * **exact match** on the whole string. The `uri` field also supports `*`
+     * wildcards, as described below:
+     *
+     * * Each dot-separated label in the hostname can be either a literal or a
+     * single `*` (e.g. `uri = "https://&#42;.google.com/bigquery/&#42;"` or
+     * `uri = "https://&#42;&#47;bigquery/&#42;"`), where `*` matches zero or more labels.
+     * Prefix wildcards are not supported for hostnames.
+     * * Each path segment can be either a literal, a single `*`, or a prefix
+     * followed by a `*`, to a limit of 12 prefix characters (e.g.
+     * `uri = "https://docs.cloud.google.com/bigquery/&#42;"` or
+     * `uri = "https://docs.cloud.google.com/&#42;&#47;&#42;&#47;reference/&#42;"` or
+     * `uri = "https://docs.cloud.google.com/&#42;&#47;docs/release-notes"` or
+     * `uri = "https://docs.cloud.google.com/big*&#47;&#42;"`), where `/&#42;&#47;` matches a
+     * single path segment at that position and a trailing `/&#42;` matches zero or
+     * more additional path segments.
+     * * Wildcard `uri` filters support up to five path segments before a trailing
+     * `/&#42;`, or four without a trailing `/&#42;`.
      *
      * TIMESTAMP fields support `=`, `&lt;`, `&lt;=`, `&gt;`, and `&gt;=` operators.
      * Timestamps must be in RFC-3339 format, e.g., `"2025-01-01T00:00:00Z"`.
@@ -1340,6 +1456,10 @@ public final class SearchDocumentChunksRequest extends com.google.protobuf.Gener
      * * `update_time &gt;= "2025-01-22T00:00:00Z" AND (data_source =
      * "developer.chrome.com" OR data_source = "web.dev")`
      * * `uri = "https://docs.cloud.google.com/release-notes"`
+     * * `uri = "https://docs.cloud.google.com/bigquery/&#42;"`
+     * * `uri != "https://docs.cloud.google.com/bigquery/&#42;"`
+     * * `uri = "https://docs.cloud.google.com/&#42;&#47;&#42;&#47;reference/&#42;"`
+     * * `uri = "https://&#42;.google.com/big*&#47;&#42;"`
      *
      * The `filter` string must not exceed 500 characters; values longer than 500
      * characters will result in an `INVALID_ARGUMENT` error.
@@ -1379,13 +1499,29 @@ public final class SearchDocumentChunksRequest extends com.google.protobuf.Gener
      * meaningfully updated. A meaningful update is one that changes document's
      * markdown content or metadata.
      * * `uri` (STRING): The document URI, e.g.
-     * `https://docs.cloud.google.com/bigquery/docs/tables`.
+     * `https://docs.cloud.google.com/bigquery/docs/tables` or
+     * `https://docs.cloud.google.com/bigquery/&#42;`.
      *
      * INTEGER fields support `=`, `&lt;`, `&lt;=`, `&gt;`, and `&gt;=` operators.
      *
      * STRING fields support `=` (equals) and `!=` (not equals) operators for
-     * **exact match** on the whole string. Partial match, prefix match, and
-     * regexp match are not supported.
+     * **exact match** on the whole string. The `uri` field also supports `*`
+     * wildcards, as described below:
+     *
+     * * Each dot-separated label in the hostname can be either a literal or a
+     * single `*` (e.g. `uri = "https://&#42;.google.com/bigquery/&#42;"` or
+     * `uri = "https://&#42;&#47;bigquery/&#42;"`), where `*` matches zero or more labels.
+     * Prefix wildcards are not supported for hostnames.
+     * * Each path segment can be either a literal, a single `*`, or a prefix
+     * followed by a `*`, to a limit of 12 prefix characters (e.g.
+     * `uri = "https://docs.cloud.google.com/bigquery/&#42;"` or
+     * `uri = "https://docs.cloud.google.com/&#42;&#47;&#42;&#47;reference/&#42;"` or
+     * `uri = "https://docs.cloud.google.com/&#42;&#47;docs/release-notes"` or
+     * `uri = "https://docs.cloud.google.com/big*&#47;&#42;"`), where `/&#42;&#47;` matches a
+     * single path segment at that position and a trailing `/&#42;` matches zero or
+     * more additional path segments.
+     * * Wildcard `uri` filters support up to five path segments before a trailing
+     * `/&#42;`, or four without a trailing `/&#42;`.
      *
      * TIMESTAMP fields support `=`, `&lt;`, `&lt;=`, `&gt;`, and `&gt;=` operators.
      * Timestamps must be in RFC-3339 format, e.g., `"2025-01-01T00:00:00Z"`.
@@ -1409,6 +1545,10 @@ public final class SearchDocumentChunksRequest extends com.google.protobuf.Gener
      * * `update_time &gt;= "2025-01-22T00:00:00Z" AND (data_source =
      * "developer.chrome.com" OR data_source = "web.dev")`
      * * `uri = "https://docs.cloud.google.com/release-notes"`
+     * * `uri = "https://docs.cloud.google.com/bigquery/&#42;"`
+     * * `uri != "https://docs.cloud.google.com/bigquery/&#42;"`
+     * * `uri = "https://docs.cloud.google.com/&#42;&#47;&#42;&#47;reference/&#42;"`
+     * * `uri = "https://&#42;.google.com/big*&#47;&#42;"`
      *
      * The `filter` string must not exceed 500 characters; values longer than 500
      * characters will result in an `INVALID_ARGUMENT` error.

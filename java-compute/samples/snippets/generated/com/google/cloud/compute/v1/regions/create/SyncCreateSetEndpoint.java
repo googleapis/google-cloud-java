@@ -19,7 +19,6 @@ package com.google.cloud.compute.v1.samples;
 // [START compute_v1_generated_Regions_Create_SetEndpoint_sync]
 import com.google.cloud.compute.v1.RegionsClient;
 import com.google.cloud.compute.v1.RegionsSettings;
-import com.google.cloud.compute.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,9 +31,12 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     RegionsSettings regionsSettings = RegionsSettings.newBuilder().setEndpoint(myEndpoint).build();
     RegionsClient regionsClient = RegionsClient.create(regionsSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    regionsClient.close();
   }
 }
 // [END compute_v1_generated_Regions_Create_SetEndpoint_sync]

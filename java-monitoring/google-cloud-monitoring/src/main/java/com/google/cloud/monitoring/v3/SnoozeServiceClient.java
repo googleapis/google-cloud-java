@@ -57,7 +57,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SnoozeServiceClient snoozeServiceClient = SnoozeServiceClient.create()) {
  *   ProjectName parent = ProjectName.of("[PROJECT]");
  *   Snooze snooze = Snooze.newBuilder().build();
@@ -156,8 +156,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of SnoozeServiceSettings to
  * create(). For example:
@@ -169,12 +170,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SnoozeServiceSettings snoozeServiceSettings =
  *     SnoozeServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SnoozeServiceClient snoozeServiceClient = SnoozeServiceClient.create(snoozeServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * snoozeServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -184,10 +188,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SnoozeServiceSettings snoozeServiceSettings =
  *     SnoozeServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SnoozeServiceClient snoozeServiceClient = SnoozeServiceClient.create(snoozeServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * snoozeServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -255,7 +262,7 @@ public class SnoozeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SnoozeServiceClient snoozeServiceClient = SnoozeServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   Snooze snooze = Snooze.newBuilder().build();
@@ -291,7 +298,7 @@ public class SnoozeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SnoozeServiceClient snoozeServiceClient = SnoozeServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   Snooze snooze = Snooze.newBuilder().build();
@@ -324,7 +331,7 @@ public class SnoozeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SnoozeServiceClient snoozeServiceClient = SnoozeServiceClient.create()) {
    *   CreateSnoozeRequest request =
    *       CreateSnoozeRequest.newBuilder()
@@ -344,7 +351,13 @@ public class SnoozeServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a `Snooze` that will prevent alerts, which match the provided criteria, from being
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createSnooze(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SnoozeServiceSettings}.
+   *
+   * <p>Creates a `Snooze` that will prevent alerts, which match the provided criteria, from being
    * opened. The `Snooze` applies for a specific time interval.
    *
    * <p>Sample code:
@@ -354,7 +367,7 @@ public class SnoozeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SnoozeServiceClient snoozeServiceClient = SnoozeServiceClient.create()) {
    *   CreateSnoozeRequest request =
    *       CreateSnoozeRequest.newBuilder()
@@ -383,7 +396,7 @@ public class SnoozeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SnoozeServiceClient snoozeServiceClient = SnoozeServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   for (Snooze element : snoozeServiceClient.listSnoozes(parent).iterateAll()) {
@@ -417,7 +430,7 @@ public class SnoozeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SnoozeServiceClient snoozeServiceClient = SnoozeServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   for (Snooze element : snoozeServiceClient.listSnoozes(parent).iterateAll()) {
@@ -448,7 +461,7 @@ public class SnoozeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SnoozeServiceClient snoozeServiceClient = SnoozeServiceClient.create()) {
    *   ListSnoozesRequest request =
    *       ListSnoozesRequest.newBuilder()
@@ -482,7 +495,7 @@ public class SnoozeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SnoozeServiceClient snoozeServiceClient = SnoozeServiceClient.create()) {
    *   ListSnoozesRequest request =
    *       ListSnoozesRequest.newBuilder()
@@ -506,8 +519,15 @@ public class SnoozeServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the `Snooze`s associated with a project. Can optionally pass in `filter`, which specifies
-   * predicates to match `Snooze`s.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSnoozes(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SnoozeServiceSettings}.
+   *
+   * <p>Lists the `Snooze`s associated with a project. Can optionally pass in `filter`, which
+   * specifies predicates to match `Snooze`s.
    *
    * <p>Sample code:
    *
@@ -516,7 +536,7 @@ public class SnoozeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SnoozeServiceClient snoozeServiceClient = SnoozeServiceClient.create()) {
    *   ListSnoozesRequest request =
    *       ListSnoozesRequest.newBuilder()
@@ -555,7 +575,7 @@ public class SnoozeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SnoozeServiceClient snoozeServiceClient = SnoozeServiceClient.create()) {
    *   SnoozeName name = SnoozeName.of("[PROJECT]", "[SNOOZE]");
    *   Snooze response = snoozeServiceClient.getSnooze(name);
@@ -583,7 +603,7 @@ public class SnoozeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SnoozeServiceClient snoozeServiceClient = SnoozeServiceClient.create()) {
    *   String name = SnoozeName.of("[PROJECT]", "[SNOOZE]").toString();
    *   Snooze response = snoozeServiceClient.getSnooze(name);
@@ -610,7 +630,7 @@ public class SnoozeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SnoozeServiceClient snoozeServiceClient = SnoozeServiceClient.create()) {
    *   GetSnoozeRequest request =
    *       GetSnoozeRequest.newBuilder()
@@ -629,7 +649,13 @@ public class SnoozeServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `Snooze` by `name`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSnooze(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SnoozeServiceSettings}.
+   *
+   * <p>Retrieves a `Snooze` by `name`.
    *
    * <p>Sample code:
    *
@@ -638,7 +664,7 @@ public class SnoozeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SnoozeServiceClient snoozeServiceClient = SnoozeServiceClient.create()) {
    *   GetSnoozeRequest request =
    *       GetSnoozeRequest.newBuilder()
@@ -665,7 +691,7 @@ public class SnoozeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SnoozeServiceClient snoozeServiceClient = SnoozeServiceClient.create()) {
    *   Snooze snooze = Snooze.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -705,7 +731,7 @@ public class SnoozeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SnoozeServiceClient snoozeServiceClient = SnoozeServiceClient.create()) {
    *   UpdateSnoozeRequest request =
    *       UpdateSnoozeRequest.newBuilder()
@@ -725,7 +751,14 @@ public class SnoozeServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `Snooze`, identified by its `name`, with the parameters in the given `Snooze` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSnooze(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SnoozeServiceSettings}.
+   *
+   * <p>Updates a `Snooze`, identified by its `name`, with the parameters in the given `Snooze`
+   * object.
    *
    * <p>Sample code:
    *
@@ -734,7 +767,7 @@ public class SnoozeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SnoozeServiceClient snoozeServiceClient = SnoozeServiceClient.create()) {
    *   UpdateSnoozeRequest request =
    *       UpdateSnoozeRequest.newBuilder()

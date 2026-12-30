@@ -11,5 +11,6 @@
   "repo_short": "java-shopping-merchant-loyaltycustomers",
   "distribution_name": "com.google.shopping:google-shopping-merchant-loyaltycustomers",
   "api_id": "merchantapi.googleapis.com",
-  "library_type": "GAPIC_AUTO"
+  "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=171084\u0026template=555201"
 }

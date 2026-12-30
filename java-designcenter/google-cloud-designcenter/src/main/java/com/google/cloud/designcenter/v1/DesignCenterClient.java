@@ -63,7 +63,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
  *   SpaceName name = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]");
  *   Space response = designCenterClient.getSpace(name);
@@ -318,7 +318,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> snapshotApplicationTemplateAsync(SnapshotApplicationTemplateRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> snapshotApplicationTemplateAsync(ApplicationTemplateName name)
  *           <li><p> snapshotApplicationTemplateAsync(String name)
@@ -357,7 +357,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> exportApplicationTemplateIaCAsync(ExportApplicationTemplateIaCRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> exportApplicationTemplateIaCAsync(ApplicationTemplateName name)
  *           <li><p> exportApplicationTemplateIaCAsync(String name)
@@ -396,7 +396,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> exportApplicationTemplateRevisionIaCAsync(ExportApplicationTemplateRevisionIaCRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> exportApplicationTemplateRevisionIaCAsync(ApplicationTemplateRevisionName name)
  *           <li><p> exportApplicationTemplateRevisionIaCAsync(String name)
@@ -740,7 +740,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteCatalogAsync(DeleteCatalogRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteCatalogAsync(CatalogName name)
  *           <li><p> deleteCatalogAsync(String name)
@@ -836,7 +836,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteCatalogTemplateAsync(DeleteCatalogTemplateRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteCatalogTemplateAsync(CatalogTemplateName name)
  *           <li><p> deleteCatalogTemplateAsync(String name)
@@ -856,7 +856,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createShareAsync(CreateShareRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createShareAsync(CatalogName parent, Share share, String shareId)
  *           <li><p> createShareAsync(String parent, Share share, String shareId)
@@ -915,7 +915,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteShareAsync(DeleteShareRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteShareAsync(ShareName name)
  *           <li><p> deleteShareAsync(String name)
@@ -935,7 +935,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> syncShareAsync(SyncShareRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> syncShareAsync(ShareName name)
  *           <li><p> syncShareAsync(String name)
@@ -1026,6 +1026,25 @@ import org.jspecify.annotations.Nullable;
  *       </td>
  *    </tr>
  *    <tr>
+ *      <td><p> FetchSharedTemplateRevisionAssessmentReport</td>
+ *      <td><p> Fetches the assessment report of a shared template revision if present.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> fetchSharedTemplateRevisionAssessmentReport(FetchSharedTemplateRevisionAssessmentReportRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> fetchSharedTemplateRevisionAssessmentReport(SharedTemplateRevisionName name)
+ *           <li><p> fetchSharedTemplateRevisionAssessmentReport(String name)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> fetchSharedTemplateRevisionAssessmentReportCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
  *      <td><p> CreateCatalogTemplateRevision</td>
  *      <td><p> Creates a template revision.</td>
  *      <td>
@@ -1033,7 +1052,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createCatalogTemplateRevisionAsync(CreateCatalogTemplateRevisionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createCatalogTemplateRevisionAsync(CatalogTemplateName parent, CatalogTemplateRevision catalogTemplateRevision, String catalogTemplateRevisionId)
  *           <li><p> createCatalogTemplateRevisionAsync(String parent, CatalogTemplateRevision catalogTemplateRevision, String catalogTemplateRevisionId)
@@ -1085,6 +1104,25 @@ import org.jspecify.annotations.Nullable;
  *       </td>
  *    </tr>
  *    <tr>
+ *      <td><p> FetchCatalogTemplateRevisionAssessmentReport</td>
+ *      <td><p> Fetches the assessment report of a catalog template revision if present.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> fetchCatalogTemplateRevisionAssessmentReport(FetchCatalogTemplateRevisionAssessmentReportRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> fetchCatalogTemplateRevisionAssessmentReport(CatalogTemplateRevisionName name)
+ *           <li><p> fetchCatalogTemplateRevisionAssessmentReport(String name)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> fetchCatalogTemplateRevisionAssessmentReportCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
  *      <td><p> DeleteCatalogTemplateRevision</td>
  *      <td><p> Deletes a template revision.</td>
  *      <td>
@@ -1092,7 +1130,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteCatalogTemplateRevisionAsync(DeleteCatalogTemplateRevisionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteCatalogTemplateRevisionAsync(CatalogTemplateRevisionName name)
  *           <li><p> deleteCatalogTemplateRevisionAsync(String name)
@@ -1188,7 +1226,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteApplicationAsync(DeleteApplicationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteApplicationAsync(ApplicationName name)
  *           <li><p> deleteApplicationAsync(String name)
@@ -1208,7 +1246,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deployApplicationAsync(DeployApplicationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deployApplicationAsync(ApplicationName name)
  *           <li><p> deployApplicationAsync(String name)
@@ -1228,7 +1266,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> previewApplicationAsync(PreviewApplicationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> previewApplicationAsync(ApplicationName name)
  *           <li><p> previewApplicationAsync(String name)
@@ -1267,7 +1305,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> generateApplicationAssessmentReportAsync(GenerateApplicationAssessmentReportRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> generateApplicationAssessmentReportAsync(ApplicationName name)
  *           <li><p> generateApplicationAssessmentReportAsync(String name)
@@ -1287,7 +1325,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> generateApplicationTemplateAssessmentReportAsync(GenerateApplicationTemplateAssessmentReportRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> generateApplicationTemplateAssessmentReportAsync(ApplicationTemplateName name)
  *           <li><p> generateApplicationTemplateAssessmentReportAsync(String name)
@@ -1308,7 +1346,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> generateAssessmentReportAsync(GenerateAssessmentReportRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> generateAssessmentReportAsync(SpaceName spaceName)
  *           <li><p> generateAssessmentReportAsync(String spaceName)
@@ -1328,7 +1366,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> generateTerraformPlanAssessmentReportAsync(GenerateTerraformPlanAssessmentReportRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> generateTerraformPlanAssessmentReportAsync(SpaceName name, ByteString terraformPlan)
  *           <li><p> generateTerraformPlanAssessmentReportAsync(String name, ByteString terraformPlan)
@@ -1481,7 +1519,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> exportApplicationIaCAsync(ExportApplicationIaCRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> exportApplicationIaCAsync(ApplicationName name)
  *           <li><p> exportApplicationIaCAsync(String name)
@@ -1520,7 +1558,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> ingestApplicationTemplateIaCAsync(IngestApplicationTemplateIaCRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> ingestApplicationTemplateIaCAsync(ApplicationTemplateName name)
  *           <li><p> ingestApplicationTemplateIaCAsync(String name)
@@ -1559,7 +1597,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> registerAppHubApplicationResourcesAsync(RegisterAppHubApplicationResourcesRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> registerAppHubApplicationResourcesAsync(LocationName parent, String apphubApplication, String tfstateContent)
  *           <li><p> registerAppHubApplicationResourcesAsync(String parent, String apphubApplication, String tfstateContent)
@@ -1620,7 +1658,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> recommendIAMRolesAsync(RecommendIAMRolesRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> recommendIAMRolesAsync(ApplicationName name)
  *           <li><p> recommendIAMRolesAsync(String name)
@@ -1712,8 +1750,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of DesignCenterSettings to
  * create(). For example:
@@ -1725,12 +1764,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DesignCenterSettings designCenterSettings =
  *     DesignCenterSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DesignCenterClient designCenterClient = DesignCenterClient.create(designCenterSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * designCenterClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -1740,10 +1782,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DesignCenterSettings designCenterSettings =
  *     DesignCenterSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DesignCenterClient designCenterClient = DesignCenterClient.create(designCenterSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * designCenterClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -1754,9 +1799,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DesignCenterSettings designCenterSettings = DesignCenterSettings.newHttpJsonBuilder().build();
  * DesignCenterClient designCenterClient = DesignCenterClient.create(designCenterSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * designCenterClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -1847,7 +1894,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SpaceName name = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]");
    *   Space response = designCenterClient.getSpace(name);
@@ -1874,7 +1921,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]").toString();
    *   Space response = designCenterClient.getSpace(name);
@@ -1900,7 +1947,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetSpaceRequest request =
    *       GetSpaceRequest.newBuilder()
@@ -1919,7 +1966,13 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details about a space.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSpace(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link DesignCenterSettings}.
+   *
+   * <p>Gets details about a space.
    *
    * <p>Sample code:
    *
@@ -1928,7 +1981,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetSpaceRequest request =
    *       GetSpaceRequest.newBuilder()
@@ -1955,7 +2008,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Space element : designCenterClient.listSpaces(parent).iterateAll()) {
@@ -1984,7 +2037,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Space element : designCenterClient.listSpaces(parent).iterateAll()) {
@@ -2012,7 +2065,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListSpacesRequest request =
    *       ListSpacesRequest.newBuilder()
@@ -2046,7 +2099,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListSpacesRequest request =
    *       ListSpacesRequest.newBuilder()
@@ -2070,7 +2123,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists spaces in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSpaces(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Lists spaces in a given project and location.
    *
    * <p>Sample code:
    *
@@ -2079,7 +2139,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListSpacesRequest request =
    *       ListSpacesRequest.newBuilder()
@@ -2119,7 +2179,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Space space = Space.newBuilder().build();
@@ -2154,7 +2214,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Space space = Space.newBuilder().build();
@@ -2189,7 +2249,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateSpaceRequest request =
    *       CreateSpaceRequest.newBuilder()
@@ -2210,7 +2270,13 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a space.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createSpace(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DesignCenterSettings}.
+   *
+   * <p>Creates a space.
    *
    * <p>Sample code:
    *
@@ -2219,7 +2285,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateSpaceRequest request =
    *       CreateSpaceRequest.newBuilder()
@@ -2248,7 +2314,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   Space space = Space.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2278,7 +2344,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   UpdateSpaceRequest request =
    *       UpdateSpaceRequest.newBuilder()
@@ -2298,7 +2364,13 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a space.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSpace(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DesignCenterSettings}.
+   *
+   * <p>Updates a space.
    *
    * <p>Sample code:
    *
@@ -2307,7 +2379,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   UpdateSpaceRequest request =
    *       UpdateSpaceRequest.newBuilder()
@@ -2335,7 +2407,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SpaceName name = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]");
    *   designCenterClient.deleteSpace(name);
@@ -2362,7 +2434,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]").toString();
    *   designCenterClient.deleteSpace(name);
@@ -2388,7 +2460,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteSpaceRequest request =
    *       DeleteSpaceRequest.newBuilder()
@@ -2408,7 +2480,13 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a space.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteSpace(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DesignCenterSettings}.
+   *
+   * <p>Deletes a space.
    *
    * <p>Sample code:
    *
@@ -2417,7 +2495,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteSpaceRequest request =
    *       DeleteSpaceRequest.newBuilder()
@@ -2445,7 +2523,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName name =
    *       ApplicationTemplateName.of(
@@ -2476,7 +2554,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -2505,7 +2583,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetApplicationTemplateRequest request =
    *       GetApplicationTemplateRequest.newBuilder()
@@ -2527,7 +2605,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details about an application template.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getApplicationTemplate(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Gets details about an application template.
    *
    * <p>Sample code:
    *
@@ -2536,7 +2621,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetApplicationTemplateRequest request =
    *       GetApplicationTemplateRequest.newBuilder()
@@ -2568,7 +2653,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SpaceName parent = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]");
    *   for (ApplicationTemplate element :
@@ -2601,7 +2686,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]").toString();
    *   for (ApplicationTemplate element :
@@ -2631,7 +2716,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListApplicationTemplatesRequest request =
    *       ListApplicationTemplatesRequest.newBuilder()
@@ -2667,7 +2752,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListApplicationTemplatesRequest request =
    *       ListApplicationTemplatesRequest.newBuilder()
@@ -2693,7 +2778,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists application templates in a given space.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listApplicationTemplates(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Lists application templates in a given space.
    *
    * <p>Sample code:
    *
@@ -2702,7 +2794,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListApplicationTemplatesRequest request =
    *       ListApplicationTemplatesRequest.newBuilder()
@@ -2744,7 +2836,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SpaceName parent = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]");
    *   ApplicationTemplate applicationTemplate = ApplicationTemplate.newBuilder().build();
@@ -2784,7 +2876,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]").toString();
    *   ApplicationTemplate applicationTemplate = ApplicationTemplate.newBuilder().build();
@@ -2822,7 +2914,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateApplicationTemplateRequest request =
    *       CreateApplicationTemplateRequest.newBuilder()
@@ -2844,7 +2936,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an application template.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createApplicationTemplate(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Creates an application template.
    *
    * <p>Sample code:
    *
@@ -2853,7 +2952,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateApplicationTemplateRequest request =
    *       CreateApplicationTemplateRequest.newBuilder()
@@ -2884,7 +2983,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplate applicationTemplate = ApplicationTemplate.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2921,7 +3020,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   UpdateApplicationTemplateRequest request =
    *       UpdateApplicationTemplateRequest.newBuilder()
@@ -2942,7 +3041,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an application template.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateApplicationTemplate(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Updates an application template.
    *
    * <p>Sample code:
    *
@@ -2951,7 +3057,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   UpdateApplicationTemplateRequest request =
    *       UpdateApplicationTemplateRequest.newBuilder()
@@ -2981,7 +3087,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName name =
    *       ApplicationTemplateName.of(
@@ -3024,7 +3130,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName name =
    *       ApplicationTemplateName.of(
@@ -3064,7 +3170,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -3106,7 +3212,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -3146,7 +3252,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ImportApplicationTemplateRequest request =
    *       ImportApplicationTemplateRequest.newBuilder()
@@ -3170,7 +3276,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Imports to an existing application template from a given shared template.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * importApplicationTemplate(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Imports to an existing application template from a given shared template.
    *
    * <p>Sample code:
    *
@@ -3179,7 +3292,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ImportApplicationTemplateRequest request =
    *       ImportApplicationTemplateRequest.newBuilder()
@@ -3212,7 +3325,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName name =
    *       ApplicationTemplateName.of(
@@ -3243,7 +3356,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -3272,7 +3385,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteApplicationTemplateRequest request =
    *       DeleteApplicationTemplateRequest.newBuilder()
@@ -3295,7 +3408,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an application template.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteApplicationTemplate(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Deletes an application template.
    *
    * <p>Sample code:
    *
@@ -3304,7 +3424,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteApplicationTemplateRequest request =
    *       DeleteApplicationTemplateRequest.newBuilder()
@@ -3337,7 +3457,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName name =
    *       ApplicationTemplateName.of(
@@ -3369,7 +3489,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -3398,7 +3518,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CommitApplicationTemplateRequest request =
    *       CommitApplicationTemplateRequest.newBuilder()
@@ -3421,7 +3541,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Commits an application template to create a new revision.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * commitApplicationTemplate(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Commits an application template to create a new revision.
    *
    * <p>Sample code:
    *
@@ -3430,7 +3557,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CommitApplicationTemplateRequest request =
    *       CommitApplicationTemplateRequest.newBuilder()
@@ -3455,6 +3582,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Snapshots an application template to create a new revision asynchronously.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3462,7 +3599,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName name =
    *       ApplicationTemplateName.of(
@@ -3473,7 +3610,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the application template.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<SnapshotApplicationTemplateResponse, OperationMetadata>
       snapshotApplicationTemplateAsync(@Nullable ApplicationTemplateName name) {
@@ -3488,6 +3624,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Snapshots an application template to create a new revision asynchronously.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3495,7 +3641,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -3506,7 +3652,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the application template.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<SnapshotApplicationTemplateResponse, OperationMetadata>
       snapshotApplicationTemplateAsync(String name) {
@@ -3519,6 +3664,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Snapshots an application template to create a new revision asynchronously.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3526,7 +3681,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SnapshotApplicationTemplateRequest request =
    *       SnapshotApplicationTemplateRequest.newBuilder()
@@ -3541,7 +3696,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<SnapshotApplicationTemplateResponse, OperationMetadata>
       snapshotApplicationTemplateAsync(SnapshotApplicationTemplateRequest request) {
@@ -3550,7 +3704,16 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Snapshots an application template to create a new revision asynchronously.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code snapshotApplicationTemplateAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Snapshots an application template to create a new revision asynchronously.
    *
    * <p>Sample code:
    *
@@ -3559,7 +3722,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SnapshotApplicationTemplateRequest request =
    *       SnapshotApplicationTemplateRequest.newBuilder()
@@ -3585,7 +3748,16 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Snapshots an application template to create a new revision asynchronously.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code snapshotApplicationTemplateAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}.
+   *
+   * <p>Snapshots an application template to create a new revision asynchronously.
    *
    * <p>Sample code:
    *
@@ -3594,7 +3766,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SnapshotApplicationTemplateRequest request =
    *       SnapshotApplicationTemplateRequest.newBuilder()
@@ -3628,7 +3800,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName name =
    *       ApplicationTemplateName.of(
@@ -3663,7 +3835,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -3695,7 +3867,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateApplicationTemplateIaCRequest request =
    *       GenerateApplicationTemplateIaCRequest.newBuilder()
@@ -3721,7 +3893,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generates Terraform files for an application template. This is a SYNCHRONOUS operation and
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * generateApplicationTemplateIaC(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Generates Terraform files for an application template. This is a SYNCHRONOUS operation and
    * returns the generated IaC directly in the response. It does NOT download external module
    * sources; it only uses remote sources.
    *
@@ -3732,7 +3911,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateApplicationTemplateIaCRequest request =
    *       GenerateApplicationTemplateIaCRequest.newBuilder()
@@ -3762,6 +3941,16 @@ public class DesignCenterClient implements BackgroundResource {
    * sources or local sources downloaded from remote. This is an ASYNCHRONOUS operation that returns
    * a Long Running Operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3769,7 +3958,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName name =
    *       ApplicationTemplateName.of(
@@ -3780,7 +3969,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the application template.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExportApplicationTemplateIaCResponse, OperationMetadata>
       exportApplicationTemplateIaCAsync(@Nullable ApplicationTemplateName name) {
@@ -3797,6 +3985,16 @@ public class DesignCenterClient implements BackgroundResource {
    * sources or local sources downloaded from remote. This is an ASYNCHRONOUS operation that returns
    * a Long Running Operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3804,7 +4002,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -3815,7 +4013,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the application template.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExportApplicationTemplateIaCResponse, OperationMetadata>
       exportApplicationTemplateIaCAsync(String name) {
@@ -3830,6 +4027,16 @@ public class DesignCenterClient implements BackgroundResource {
    * sources or local sources downloaded from remote. This is an ASYNCHRONOUS operation that returns
    * a Long Running Operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3837,7 +4044,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ExportApplicationTemplateIaCRequest request =
    *       ExportApplicationTemplateIaCRequest.newBuilder()
@@ -3854,7 +4061,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExportApplicationTemplateIaCResponse, OperationMetadata>
       exportApplicationTemplateIaCAsync(ExportApplicationTemplateIaCRequest request) {
@@ -3863,7 +4069,16 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Exports Terraform files for an application template. The generated modules can have remote
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code exportApplicationTemplateIaCAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Exports Terraform files for an application template. The generated modules can have remote
    * sources or local sources downloaded from remote. This is an ASYNCHRONOUS operation that returns
    * a Long Running Operation.
    *
@@ -3874,7 +4089,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ExportApplicationTemplateIaCRequest request =
    *       ExportApplicationTemplateIaCRequest.newBuilder()
@@ -3902,7 +4117,16 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Exports Terraform files for an application template. The generated modules can have remote
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code exportApplicationTemplateIaCAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}.
+   *
+   * <p>Exports Terraform files for an application template. The generated modules can have remote
    * sources or local sources downloaded from remote. This is an ASYNCHRONOUS operation that returns
    * a Long Running Operation.
    *
@@ -3913,7 +4137,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ExportApplicationTemplateIaCRequest request =
    *       ExportApplicationTemplateIaCRequest.newBuilder()
@@ -3949,7 +4173,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateRevisionName name =
    *       ApplicationTemplateRevisionName.of(
@@ -3984,7 +4208,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationTemplateRevisionName.of(
@@ -4018,7 +4242,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateApplicationTemplateRevisionIaCRequest request =
    *       GenerateApplicationTemplateRevisionIaCRequest.newBuilder()
@@ -4048,9 +4272,16 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generates Terraform files for an application template revision. This is a SYNCHRONOUS operation
-   * and returns the generated IaC directly in the response. It does NOT download external module
-   * sources; it only uses remote sources.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * generateApplicationTemplateRevisionIaC(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Generates Terraform files for an application template revision. This is a SYNCHRONOUS
+   * operation and returns the generated IaC directly in the response. It does NOT download external
+   * module sources; it only uses remote sources.
    *
    * <p>Sample code:
    *
@@ -4059,7 +4290,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateApplicationTemplateRevisionIaCRequest request =
    *       GenerateApplicationTemplateRevisionIaCRequest.newBuilder()
@@ -4093,6 +4324,16 @@ public class DesignCenterClient implements BackgroundResource {
    * remote sources or local sources downloaded from remote. This is an ASYNCHRONOUS operation that
    * returns a Long Running Operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4100,7 +4341,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateRevisionName name =
    *       ApplicationTemplateRevisionName.of(
@@ -4111,7 +4352,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the application template revision.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExportApplicationTemplateRevisionIaCResponse, OperationMetadata>
       exportApplicationTemplateRevisionIaCAsync(@Nullable ApplicationTemplateRevisionName name) {
@@ -4128,6 +4368,16 @@ public class DesignCenterClient implements BackgroundResource {
    * remote sources or local sources downloaded from remote. This is an ASYNCHRONOUS operation that
    * returns a Long Running Operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4135,7 +4385,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationTemplateRevisionName.of(
@@ -4147,7 +4397,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the application template revision.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExportApplicationTemplateRevisionIaCResponse, OperationMetadata>
       exportApplicationTemplateRevisionIaCAsync(String name) {
@@ -4162,6 +4411,16 @@ public class DesignCenterClient implements BackgroundResource {
    * remote sources or local sources downloaded from remote. This is an ASYNCHRONOUS operation that
    * returns a Long Running Operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4169,7 +4428,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ExportApplicationTemplateRevisionIaCRequest request =
    *       ExportApplicationTemplateRevisionIaCRequest.newBuilder()
@@ -4190,7 +4449,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExportApplicationTemplateRevisionIaCResponse, OperationMetadata>
       exportApplicationTemplateRevisionIaCAsync(
@@ -4200,7 +4458,17 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Exports Terraform files for an application template revision. The generated modules can have
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code exportApplicationTemplateRevisionIaCAsync(...)} on this
+   * client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Exports Terraform files for an application template revision. The generated modules can have
    * remote sources or local sources downloaded from remote. This is an ASYNCHRONOUS operation that
    * returns a Long Running Operation.
    *
@@ -4211,7 +4479,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ExportApplicationTemplateRevisionIaCRequest request =
    *       ExportApplicationTemplateRevisionIaCRequest.newBuilder()
@@ -4245,7 +4513,16 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Exports Terraform files for an application template revision. The generated modules can have
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code exportApplicationTemplateRevisionIaCAsync(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}.
+   *
+   * <p>Exports Terraform files for an application template revision. The generated modules can have
    * remote sources or local sources downloaded from remote. This is an ASYNCHRONOUS operation that
    * returns a Long Running Operation.
    *
@@ -4256,7 +4533,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ExportApplicationTemplateRevisionIaCRequest request =
    *       ExportApplicationTemplateRevisionIaCRequest.newBuilder()
@@ -4294,7 +4571,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ComponentName name =
    *       ComponentName.of(
@@ -4323,7 +4600,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ComponentName.of(
@@ -4352,7 +4629,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetComponentRequest request =
    *       GetComponentRequest.newBuilder()
@@ -4378,7 +4655,13 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details about a Component.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getComponent(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DesignCenterSettings}.
+   *
+   * <p>Gets details about a Component.
    *
    * <p>Sample code:
    *
@@ -4387,7 +4670,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetComponentRequest request =
    *       GetComponentRequest.newBuilder()
@@ -4421,7 +4704,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName parent =
    *       ApplicationTemplateName.of(
@@ -4455,7 +4738,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -4485,7 +4768,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListComponentsRequest request =
    *       ListComponentsRequest.newBuilder()
@@ -4522,7 +4805,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListComponentsRequest request =
    *       ListComponentsRequest.newBuilder()
@@ -4551,7 +4834,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists components in an application template.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listComponents(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Lists components in an application template.
    *
    * <p>Sample code:
    *
@@ -4560,7 +4850,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListComponentsRequest request =
    *       ListComponentsRequest.newBuilder()
@@ -4604,7 +4894,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName parent =
    *       ApplicationTemplateName.of(
@@ -4642,7 +4932,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -4679,7 +4969,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateComponentRequest request =
    *       CreateComponentRequest.newBuilder()
@@ -4703,7 +4993,13 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a component.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createComponent(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DesignCenterSettings}.
+   *
+   * <p>Creates a component.
    *
    * <p>Sample code:
    *
@@ -4712,7 +5008,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateComponentRequest request =
    *       CreateComponentRequest.newBuilder()
@@ -4745,7 +5041,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   Component component = Component.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4778,7 +5074,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   UpdateComponentRequest request =
    *       UpdateComponentRequest.newBuilder()
@@ -4798,7 +5094,13 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a component.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateComponent(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DesignCenterSettings}.
+   *
+   * <p>Updates a component.
    *
    * <p>Sample code:
    *
@@ -4807,7 +5109,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   UpdateComponentRequest request =
    *       UpdateComponentRequest.newBuilder()
@@ -4836,7 +5138,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ComponentName name =
    *       ComponentName.of(
@@ -4865,7 +5167,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ComponentName.of(
@@ -4894,7 +5196,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteComponentRequest request =
    *       DeleteComponentRequest.newBuilder()
@@ -4921,7 +5223,13 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a component.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteComponent(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DesignCenterSettings}.
+   *
+   * <p>Deletes a component.
    *
    * <p>Sample code:
    *
@@ -4930,7 +5238,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteComponentRequest request =
    *       DeleteComponentRequest.newBuilder()
@@ -4965,7 +5273,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ConnectionName name =
    *       ConnectionName.of(
@@ -4999,7 +5307,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ConnectionName.of(
@@ -5033,7 +5341,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetConnectionRequest request =
    *       GetConnectionRequest.newBuilder()
@@ -5060,7 +5368,13 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details about a connection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getConnection(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DesignCenterSettings}.
+   *
+   * <p>Gets details about a connection.
    *
    * <p>Sample code:
    *
@@ -5069,7 +5383,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetConnectionRequest request =
    *       GetConnectionRequest.newBuilder()
@@ -5104,7 +5418,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ComponentName parent =
    *       ComponentName.of(
@@ -5137,7 +5451,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent =
    *       ComponentName.of(
@@ -5168,7 +5482,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListConnectionsRequest request =
    *       ListConnectionsRequest.newBuilder()
@@ -5209,7 +5523,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListConnectionsRequest request =
    *       ListConnectionsRequest.newBuilder()
@@ -5242,7 +5556,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists connections in an application template.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listConnections(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Lists connections in an application template.
    *
    * <p>Sample code:
    *
@@ -5251,7 +5572,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListConnectionsRequest request =
    *       ListConnectionsRequest.newBuilder()
@@ -5300,7 +5621,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ComponentName parent =
    *       ComponentName.of(
@@ -5338,7 +5659,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent =
    *       ComponentName.of(
@@ -5377,7 +5698,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateConnectionRequest request =
    *       CreateConnectionRequest.newBuilder()
@@ -5405,7 +5726,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a connection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createConnection(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Creates a connection.
    *
    * <p>Sample code:
    *
@@ -5414,7 +5742,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateConnectionRequest request =
    *       CreateConnectionRequest.newBuilder()
@@ -5451,7 +5779,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   Connection connection = Connection.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5485,7 +5813,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   UpdateConnectionRequest request =
    *       UpdateConnectionRequest.newBuilder()
@@ -5505,7 +5833,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a connection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateConnection(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Updates a connection.
    *
    * <p>Sample code:
    *
@@ -5514,7 +5849,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   UpdateConnectionRequest request =
    *       UpdateConnectionRequest.newBuilder()
@@ -5543,7 +5878,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ConnectionName name =
    *       ConnectionName.of(
@@ -5577,7 +5912,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ConnectionName.of(
@@ -5611,7 +5946,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteConnectionRequest request =
    *       DeleteConnectionRequest.newBuilder()
@@ -5638,7 +5973,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a connection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteConnection(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Deletes a connection.
    *
    * <p>Sample code:
    *
@@ -5647,7 +5989,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteConnectionRequest request =
    *       DeleteConnectionRequest.newBuilder()
@@ -5682,7 +6024,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateRevisionName name =
    *       ApplicationTemplateRevisionName.of(
@@ -5715,7 +6057,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationTemplateRevisionName.of(
@@ -5746,7 +6088,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetApplicationTemplateRevisionRequest request =
    *       GetApplicationTemplateRevisionRequest.newBuilder()
@@ -5774,7 +6116,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details about an application template revision.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getApplicationTemplateRevision(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Gets details about an application template revision.
    *
    * <p>Sample code:
    *
@@ -5783,7 +6132,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetApplicationTemplateRevisionRequest request =
    *       GetApplicationTemplateRevisionRequest.newBuilder()
@@ -5819,7 +6168,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName parent =
    *       ApplicationTemplateName.of(
@@ -5854,7 +6203,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -5887,7 +6236,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListApplicationTemplateRevisionsRequest request =
    *       ListApplicationTemplateRevisionsRequest.newBuilder()
@@ -5926,7 +6275,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListApplicationTemplateRevisionsRequest request =
    *       ListApplicationTemplateRevisionsRequest.newBuilder()
@@ -5956,7 +6305,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists application template revisions in a given application template.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listApplicationTemplateRevisions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Lists application template revisions in a given application template.
    *
    * <p>Sample code:
    *
@@ -5965,7 +6321,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListApplicationTemplateRevisionsRequest request =
    *       ListApplicationTemplateRevisionsRequest.newBuilder()
@@ -6011,7 +6367,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateRevisionName name =
    *       ApplicationTemplateRevisionName.of(
@@ -6043,7 +6399,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationTemplateRevisionName.of(
@@ -6073,7 +6429,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteApplicationTemplateRevisionRequest request =
    *       DeleteApplicationTemplateRevisionRequest.newBuilder()
@@ -6100,7 +6456,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an application template revision.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteApplicationTemplateRevision(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Deletes an application template revision.
    *
    * <p>Sample code:
    *
@@ -6109,7 +6472,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteApplicationTemplateRevisionRequest request =
    *       DeleteApplicationTemplateRevisionRequest.newBuilder()
@@ -6145,7 +6508,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CatalogName name = CatalogName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]");
    *   Catalog response = designCenterClient.getCatalog(name);
@@ -6173,7 +6536,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name = CatalogName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]").toString();
    *   Catalog response = designCenterClient.getCatalog(name);
@@ -6200,7 +6563,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetCatalogRequest request =
    *       GetCatalogRequest.newBuilder()
@@ -6219,7 +6582,13 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details about a catalog.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCatalog(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DesignCenterSettings}.
+   *
+   * <p>Gets details about a catalog.
    *
    * <p>Sample code:
    *
@@ -6228,7 +6597,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetCatalogRequest request =
    *       GetCatalogRequest.newBuilder()
@@ -6255,7 +6624,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SpaceName parent = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]");
    *   for (Catalog element : designCenterClient.listCatalogs(parent).iterateAll()) {
@@ -6287,7 +6656,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]").toString();
    *   for (Catalog element : designCenterClient.listCatalogs(parent).iterateAll()) {
@@ -6316,7 +6685,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListCatalogsRequest request =
    *       ListCatalogsRequest.newBuilder()
@@ -6350,7 +6719,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListCatalogsRequest request =
    *       ListCatalogsRequest.newBuilder()
@@ -6376,7 +6745,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists catalogs in a given space.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCatalogs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Lists catalogs in a given space.
    *
    * <p>Sample code:
    *
@@ -6385,7 +6761,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListCatalogsRequest request =
    *       ListCatalogsRequest.newBuilder()
@@ -6425,7 +6801,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SpaceName parent = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]");
    *   Catalog catalog = Catalog.newBuilder().build();
@@ -6462,7 +6838,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]").toString();
    *   Catalog catalog = Catalog.newBuilder().build();
@@ -6498,7 +6874,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateCatalogRequest request =
    *       CreateCatalogRequest.newBuilder()
@@ -6519,7 +6895,13 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a catalog.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createCatalog(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DesignCenterSettings}.
+   *
+   * <p>Creates a catalog.
    *
    * <p>Sample code:
    *
@@ -6528,7 +6910,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateCatalogRequest request =
    *       CreateCatalogRequest.newBuilder()
@@ -6557,7 +6939,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   Catalog catalog = Catalog.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -6587,7 +6969,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   UpdateCatalogRequest request =
    *       UpdateCatalogRequest.newBuilder()
@@ -6607,7 +6989,13 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a catalog.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCatalog(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DesignCenterSettings}.
+   *
+   * <p>Updates a catalog.
    *
    * <p>Sample code:
    *
@@ -6616,7 +7004,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   UpdateCatalogRequest request =
    *       UpdateCatalogRequest.newBuilder()
@@ -6637,6 +7025,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Deletes a catalog.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6644,7 +7042,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CatalogName name = CatalogName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]");
    *   designCenterClient.deleteCatalogAsync(name).get();
@@ -6653,7 +7051,6 @@ public class DesignCenterClient implements BackgroundResource {
    *
    * @param name Required. The catalog name in the following format:
    *     `projects/$project/locations/$location/spaces/$space/catalogs/$catalog`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCatalogAsync(
       @Nullable CatalogName name) {
@@ -6666,6 +7063,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Deletes a catalog.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6673,7 +7080,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name = CatalogName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]").toString();
    *   designCenterClient.deleteCatalogAsync(name).get();
@@ -6682,7 +7089,6 @@ public class DesignCenterClient implements BackgroundResource {
    *
    * @param name Required. The catalog name in the following format:
    *     `projects/$project/locations/$location/spaces/$space/catalogs/$catalog`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCatalogAsync(String name) {
     DeleteCatalogRequest request = DeleteCatalogRequest.newBuilder().setName(name).build();
@@ -6693,6 +7099,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Deletes a catalog.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6700,7 +7116,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteCatalogRequest request =
    *       DeleteCatalogRequest.newBuilder()
@@ -6712,7 +7128,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCatalogAsync(
       DeleteCatalogRequest request) {
@@ -6721,7 +7136,16 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a catalog.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteCatalogAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a catalog.
    *
    * <p>Sample code:
    *
@@ -6730,7 +7154,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteCatalogRequest request =
    *       DeleteCatalogRequest.newBuilder()
@@ -6751,7 +7175,15 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a catalog.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteCatalogAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}.
+   *
+   * <p>Deletes a catalog.
    *
    * <p>Sample code:
    *
@@ -6760,7 +7192,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteCatalogRequest request =
    *       DeleteCatalogRequest.newBuilder()
@@ -6788,7 +7220,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CatalogName parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]");
    *   CatalogTemplate catalogTemplate = CatalogTemplate.newBuilder().build();
@@ -6826,7 +7258,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]").toString();
    *   CatalogTemplate catalogTemplate = CatalogTemplate.newBuilder().build();
@@ -6864,7 +7296,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateCatalogTemplateRequest request =
    *       CreateCatalogTemplateRequest.newBuilder()
@@ -6886,7 +7318,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Adds a template to a catalog.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createCatalogTemplate(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Adds a template to a catalog.
    *
    * <p>Sample code:
    *
@@ -6895,7 +7334,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateCatalogTemplateRequest request =
    *       CreateCatalogTemplateRequest.newBuilder()
@@ -6927,7 +7366,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CatalogTemplateName name =
    *       CatalogTemplateName.of(
@@ -6959,7 +7398,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       CatalogTemplateName.of(
@@ -6990,7 +7429,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetCatalogTemplateRequest request =
    *       GetCatalogTemplateRequest.newBuilder()
@@ -7012,7 +7451,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a catalog template.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCatalogTemplate(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Gets a catalog template.
    *
    * <p>Sample code:
    *
@@ -7021,7 +7467,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetCatalogTemplateRequest request =
    *       GetCatalogTemplateRequest.newBuilder()
@@ -7053,7 +7499,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CatalogName parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]");
    *   for (CatalogTemplate element : designCenterClient.listCatalogTemplates(parent).iterateAll()) {
@@ -7086,7 +7532,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]").toString();
    *   for (CatalogTemplate element : designCenterClient.listCatalogTemplates(parent).iterateAll()) {
@@ -7116,7 +7562,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListCatalogTemplatesRequest request =
    *       ListCatalogTemplatesRequest.newBuilder()
@@ -7153,7 +7599,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListCatalogTemplatesRequest request =
    *       ListCatalogTemplatesRequest.newBuilder()
@@ -7180,7 +7626,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists catalog templates.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCatalogTemplates(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Lists catalog templates.
    *
    * <p>Sample code:
    *
@@ -7189,7 +7642,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListCatalogTemplatesRequest request =
    *       ListCatalogTemplatesRequest.newBuilder()
@@ -7232,7 +7685,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CatalogTemplate catalogTemplate = CatalogTemplate.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -7270,7 +7723,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   UpdateCatalogTemplateRequest request =
    *       UpdateCatalogTemplateRequest.newBuilder()
@@ -7290,7 +7743,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a catalog template resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCatalogTemplate(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Updates a catalog template resource.
    *
    * <p>Sample code:
    *
@@ -7299,7 +7759,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   UpdateCatalogTemplateRequest request =
    *       UpdateCatalogTemplateRequest.newBuilder()
@@ -7322,6 +7782,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Deletes a catalog template.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7329,7 +7799,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CatalogTemplateName name =
    *       CatalogTemplateName.of(
@@ -7340,7 +7810,6 @@ public class DesignCenterClient implements BackgroundResource {
    *
    * @param name Required. The catalog template name. Format:
    *     `projects/$project/locations/$location/spaces/$space/catalogs/$catalog/templates/$template`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCatalogTemplateAsync(
       @Nullable CatalogTemplateName name) {
@@ -7355,6 +7824,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Deletes a catalog template.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7362,7 +7841,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       CatalogTemplateName.of(
@@ -7374,7 +7853,6 @@ public class DesignCenterClient implements BackgroundResource {
    *
    * @param name Required. The catalog template name. Format:
    *     `projects/$project/locations/$location/spaces/$space/catalogs/$catalog/templates/$template`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCatalogTemplateAsync(String name) {
     DeleteCatalogTemplateRequest request =
@@ -7386,6 +7864,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Deletes a catalog template.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7393,7 +7881,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteCatalogTemplateRequest request =
    *       DeleteCatalogTemplateRequest.newBuilder()
@@ -7408,7 +7896,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCatalogTemplateAsync(
       DeleteCatalogTemplateRequest request) {
@@ -7417,7 +7904,16 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a catalog template.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteCatalogTemplateAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a catalog template.
    *
    * <p>Sample code:
    *
@@ -7426,7 +7922,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteCatalogTemplateRequest request =
    *       DeleteCatalogTemplateRequest.newBuilder()
@@ -7450,7 +7946,15 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a catalog template.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteCatalogTemplateAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}.
+   *
+   * <p>Deletes a catalog template.
    *
    * <p>Sample code:
    *
@@ -7459,7 +7963,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteCatalogTemplateRequest request =
    *       DeleteCatalogTemplateRequest.newBuilder()
@@ -7485,6 +7989,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Shares a catalog from one space to another space.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7492,7 +8006,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CatalogName parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]");
    *   Share share = Share.newBuilder().build();
@@ -7504,7 +8018,6 @@ public class DesignCenterClient implements BackgroundResource {
    * @param parent Required. The parent resource in which shares are created.
    * @param share Required. The share to create.
    * @param shareId Required. The ID of the share to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Share, OperationMetadata> createShareAsync(
       @Nullable CatalogName parent, Share share, String shareId) {
@@ -7521,6 +8034,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Shares a catalog from one space to another space.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7528,7 +8051,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]").toString();
    *   Share share = Share.newBuilder().build();
@@ -7540,7 +8063,6 @@ public class DesignCenterClient implements BackgroundResource {
    * @param parent Required. The parent resource in which shares are created.
    * @param share Required. The share to create.
    * @param shareId Required. The ID of the share to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Share, OperationMetadata> createShareAsync(
       String parent, Share share, String shareId) {
@@ -7557,6 +8079,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Shares a catalog from one space to another space.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7564,7 +8096,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateShareRequest request =
    *       CreateShareRequest.newBuilder()
@@ -7578,7 +8110,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Share, OperationMetadata> createShareAsync(
       CreateShareRequest request) {
@@ -7587,7 +8118,16 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Shares a catalog from one space to another space.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createShareAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Shares a catalog from one space to another space.
    *
    * <p>Sample code:
    *
@@ -7596,7 +8136,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateShareRequest request =
    *       CreateShareRequest.newBuilder()
@@ -7619,7 +8159,15 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Shares a catalog from one space to another space.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createShareAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}.
+   *
+   * <p>Shares a catalog from one space to another space.
    *
    * <p>Sample code:
    *
@@ -7628,7 +8176,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateShareRequest request =
    *       CreateShareRequest.newBuilder()
@@ -7658,7 +8206,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CatalogName parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]");
    *   for (Share element : designCenterClient.listShares(parent).iterateAll()) {
@@ -7687,7 +8235,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]").toString();
    *   for (Share element : designCenterClient.listShares(parent).iterateAll()) {
@@ -7715,7 +8263,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListSharesRequest request =
    *       ListSharesRequest.newBuilder()
@@ -7749,7 +8297,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListSharesRequest request =
    *       ListSharesRequest.newBuilder()
@@ -7773,7 +8321,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists catalog share objects for the space.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listShares(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Lists catalog share objects for the space.
    *
    * <p>Sample code:
    *
@@ -7782,7 +8337,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListSharesRequest request =
    *       ListSharesRequest.newBuilder()
@@ -7822,7 +8377,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ShareName name = ShareName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]", "[SHARE]");
    *   Share response = designCenterClient.getShare(name);
@@ -7850,7 +8405,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ShareName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]", "[SHARE]").toString();
@@ -7878,7 +8433,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetShareRequest request =
    *       GetShareRequest.newBuilder()
@@ -7899,7 +8454,13 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get catalog share object for the space.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getShare(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link DesignCenterSettings}.
+   *
+   * <p>Get catalog share object for the space.
    *
    * <p>Sample code:
    *
@@ -7908,7 +8469,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetShareRequest request =
    *       GetShareRequest.newBuilder()
@@ -7930,6 +8491,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Deletes a catalog share.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7937,7 +8508,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ShareName name = ShareName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]", "[SHARE]");
    *   designCenterClient.deleteShareAsync(name).get();
@@ -7946,7 +8517,6 @@ public class DesignCenterClient implements BackgroundResource {
    *
    * @param name Required. The share name in the following format:
    *     `projects/$project/locations/$location/spaces/$space/catalogs/$catalog/shares/$share`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteShareAsync(
       @Nullable ShareName name) {
@@ -7959,6 +8529,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Deletes a catalog share.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7966,7 +8546,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ShareName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]", "[SHARE]").toString();
@@ -7976,7 +8556,6 @@ public class DesignCenterClient implements BackgroundResource {
    *
    * @param name Required. The share name in the following format:
    *     `projects/$project/locations/$location/spaces/$space/catalogs/$catalog/shares/$share`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteShareAsync(String name) {
     DeleteShareRequest request = DeleteShareRequest.newBuilder().setName(name).build();
@@ -7987,6 +8566,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Deletes a catalog share.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7994,7 +8583,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteShareRequest request =
    *       DeleteShareRequest.newBuilder()
@@ -8007,7 +8596,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteShareAsync(
       DeleteShareRequest request) {
@@ -8016,7 +8604,16 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a catalog share.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteShareAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a catalog share.
    *
    * <p>Sample code:
    *
@@ -8025,7 +8622,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteShareRequest request =
    *       DeleteShareRequest.newBuilder()
@@ -8047,7 +8644,15 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a catalog share.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteShareAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}.
+   *
+   * <p>Deletes a catalog share.
    *
    * <p>Sample code:
    *
@@ -8056,7 +8661,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteShareRequest request =
    *       DeleteShareRequest.newBuilder()
@@ -8079,6 +8684,16 @@ public class DesignCenterClient implements BackgroundResource {
    * Synchronizes a share and updates the destination workspace to reflect. reflect the most recent
    * changes to the catalog.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8086,7 +8701,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ShareName name = ShareName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]", "[SHARE]");
    *   Share response = designCenterClient.syncShareAsync(name).get();
@@ -8095,7 +8710,6 @@ public class DesignCenterClient implements BackgroundResource {
    *
    * @param name Required. The share name in the following format:
    *     `projects/$project/locations/$location/spaces/$space/catalogs/$catalog/shares/$share`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Share, OperationMetadata> syncShareAsync(@Nullable ShareName name) {
     SyncShareRequest request =
@@ -8108,6 +8722,16 @@ public class DesignCenterClient implements BackgroundResource {
    * Synchronizes a share and updates the destination workspace to reflect. reflect the most recent
    * changes to the catalog.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8115,7 +8739,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ShareName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]", "[SHARE]").toString();
@@ -8125,7 +8749,6 @@ public class DesignCenterClient implements BackgroundResource {
    *
    * @param name Required. The share name in the following format:
    *     `projects/$project/locations/$location/spaces/$space/catalogs/$catalog/shares/$share`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Share, OperationMetadata> syncShareAsync(String name) {
     SyncShareRequest request = SyncShareRequest.newBuilder().setName(name).build();
@@ -8137,6 +8760,16 @@ public class DesignCenterClient implements BackgroundResource {
    * Synchronizes a share and updates the destination workspace to reflect. reflect the most recent
    * changes to the catalog.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8144,7 +8777,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SyncShareRequest request =
    *       SyncShareRequest.newBuilder()
@@ -8157,7 +8790,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Share, OperationMetadata> syncShareAsync(SyncShareRequest request) {
     return syncShareOperationCallable().futureCall(request);
@@ -8165,8 +8797,17 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Synchronizes a share and updates the destination workspace to reflect. reflect the most recent
-   * changes to the catalog.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code syncShareAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Synchronizes a share and updates the destination workspace to reflect. reflect the most
+   * recent changes to the catalog.
    *
    * <p>Sample code:
    *
@@ -8175,7 +8816,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SyncShareRequest request =
    *       SyncShareRequest.newBuilder()
@@ -8197,8 +8838,16 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Synchronizes a share and updates the destination workspace to reflect. reflect the most recent
-   * changes to the catalog.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code syncShareAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}.
+   *
+   * <p>Synchronizes a share and updates the destination workspace to reflect. reflect the most
+   * recent changes to the catalog.
    *
    * <p>Sample code:
    *
@@ -8207,7 +8856,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SyncShareRequest request =
    *       SyncShareRequest.newBuilder()
@@ -8236,7 +8885,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SharedTemplateName name =
    *       SharedTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[SHARED_TEMPLATE]");
@@ -8267,7 +8916,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       SharedTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[SHARED_TEMPLATE]")
@@ -8296,7 +8945,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetSharedTemplateRequest request =
    *       GetSharedTemplateRequest.newBuilder()
@@ -8317,7 +8966,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details about a shared template.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSharedTemplate(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Gets details about a shared template.
    *
    * <p>Sample code:
    *
@@ -8326,7 +8982,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetSharedTemplateRequest request =
    *       GetSharedTemplateRequest.newBuilder()
@@ -8356,7 +9012,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SpaceName parent = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]");
    *   for (SharedTemplate element : designCenterClient.listSharedTemplates(parent).iterateAll()) {
@@ -8388,7 +9044,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]").toString();
    *   for (SharedTemplate element : designCenterClient.listSharedTemplates(parent).iterateAll()) {
@@ -8418,7 +9074,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListSharedTemplatesRequest request =
    *       ListSharedTemplatesRequest.newBuilder()
@@ -8453,7 +9109,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListSharedTemplatesRequest request =
    *       ListSharedTemplatesRequest.newBuilder()
@@ -8479,7 +9135,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists shared templates in a given space.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSharedTemplates(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Lists shared templates in a given space.
    *
    * <p>Sample code:
    *
@@ -8488,7 +9151,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListSharedTemplatesRequest request =
    *       ListSharedTemplatesRequest.newBuilder()
@@ -8530,7 +9193,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SharedTemplateRevisionName name =
    *       SharedTemplateRevisionName.of(
@@ -8563,7 +9226,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       SharedTemplateRevisionName.of(
@@ -8594,7 +9257,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetSharedTemplateRevisionRequest request =
    *       GetSharedTemplateRevisionRequest.newBuilder()
@@ -8617,7 +9280,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details about a shared template revision.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getSharedTemplateRevision(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Gets details about a shared template revision.
    *
    * <p>Sample code:
    *
@@ -8626,7 +9296,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetSharedTemplateRevisionRequest request =
    *       GetSharedTemplateRevisionRequest.newBuilder()
@@ -8658,7 +9328,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SharedTemplateName parent =
    *       SharedTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[SHARED_TEMPLATE]");
@@ -8694,7 +9364,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent =
    *       SharedTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[SHARED_TEMPLATE]")
@@ -8728,7 +9398,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListSharedTemplateRevisionsRequest request =
    *       ListSharedTemplateRevisionsRequest.newBuilder()
@@ -8766,7 +9436,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListSharedTemplateRevisionsRequest request =
    *       ListSharedTemplateRevisionsRequest.newBuilder()
@@ -8795,7 +9465,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists shared template revisions in a given space.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSharedTemplateRevisions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Lists shared template revisions in a given space.
    *
    * <p>Sample code:
    *
@@ -8804,7 +9481,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListSharedTemplateRevisionsRequest request =
    *       ListSharedTemplateRevisionsRequest.newBuilder()
@@ -8840,7 +9517,7 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a template revision.
+   * Fetches the assessment report of a shared template revision if present.
    *
    * <p>Sample code:
    *
@@ -8849,7 +9526,161 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
+   *   SharedTemplateRevisionName name =
+   *       SharedTemplateRevisionName.of(
+   *           "[PROJECT]", "[LOCATION]", "[SPACE]", "[SHARED_TEMPLATE]", "[REVISION]");
+   *   FetchSharedTemplateRevisionAssessmentReportResponse response =
+   *       designCenterClient.fetchSharedTemplateRevisionAssessmentReport(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The shared template revision name in the following format:
+   *     `projects/{project}/locations/{location}/spaces/{space}/sharedTemplates/{shared_template}/revisions/{revision}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchSharedTemplateRevisionAssessmentReportResponse
+      fetchSharedTemplateRevisionAssessmentReport(@Nullable SharedTemplateRevisionName name) {
+    FetchSharedTemplateRevisionAssessmentReportRequest request =
+        FetchSharedTemplateRevisionAssessmentReportRequest.newBuilder()
+            .setName(name == null ? null : name.toString())
+            .build();
+    return fetchSharedTemplateRevisionAssessmentReport(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetches the assessment report of a shared template revision if present.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
+   *   String name =
+   *       SharedTemplateRevisionName.of(
+   *               "[PROJECT]", "[LOCATION]", "[SPACE]", "[SHARED_TEMPLATE]", "[REVISION]")
+   *           .toString();
+   *   FetchSharedTemplateRevisionAssessmentReportResponse response =
+   *       designCenterClient.fetchSharedTemplateRevisionAssessmentReport(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The shared template revision name in the following format:
+   *     `projects/{project}/locations/{location}/spaces/{space}/sharedTemplates/{shared_template}/revisions/{revision}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchSharedTemplateRevisionAssessmentReportResponse
+      fetchSharedTemplateRevisionAssessmentReport(String name) {
+    FetchSharedTemplateRevisionAssessmentReportRequest request =
+        FetchSharedTemplateRevisionAssessmentReportRequest.newBuilder().setName(name).build();
+    return fetchSharedTemplateRevisionAssessmentReport(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetches the assessment report of a shared template revision if present.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
+   *   FetchSharedTemplateRevisionAssessmentReportRequest request =
+   *       FetchSharedTemplateRevisionAssessmentReportRequest.newBuilder()
+   *           .setName(
+   *               SharedTemplateRevisionName.of(
+   *                       "[PROJECT]", "[LOCATION]", "[SPACE]", "[SHARED_TEMPLATE]", "[REVISION]")
+   *                   .toString())
+   *           .build();
+   *   FetchSharedTemplateRevisionAssessmentReportResponse response =
+   *       designCenterClient.fetchSharedTemplateRevisionAssessmentReport(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchSharedTemplateRevisionAssessmentReportResponse
+      fetchSharedTemplateRevisionAssessmentReport(
+          FetchSharedTemplateRevisionAssessmentReportRequest request) {
+    return fetchSharedTemplateRevisionAssessmentReportCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * fetchSharedTemplateRevisionAssessmentReport(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Fetches the assessment report of a shared template revision if present.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
+   *   FetchSharedTemplateRevisionAssessmentReportRequest request =
+   *       FetchSharedTemplateRevisionAssessmentReportRequest.newBuilder()
+   *           .setName(
+   *               SharedTemplateRevisionName.of(
+   *                       "[PROJECT]", "[LOCATION]", "[SPACE]", "[SHARED_TEMPLATE]", "[REVISION]")
+   *                   .toString())
+   *           .build();
+   *   ApiFuture<FetchSharedTemplateRevisionAssessmentReportResponse> future =
+   *       designCenterClient
+   *           .fetchSharedTemplateRevisionAssessmentReportCallable()
+   *           .futureCall(request);
+   *   // Do something.
+   *   FetchSharedTemplateRevisionAssessmentReportResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<
+          FetchSharedTemplateRevisionAssessmentReportRequest,
+          FetchSharedTemplateRevisionAssessmentReportResponse>
+      fetchSharedTemplateRevisionAssessmentReportCallable() {
+    return stub.fetchSharedTemplateRevisionAssessmentReportCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Creates a template revision.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CatalogTemplateName parent =
    *       CatalogTemplateName.of(
@@ -8870,7 +9701,6 @@ public class DesignCenterClient implements BackgroundResource {
    *     `projects/$project/locations/$location/spaces/$space/templates/$template`
    * @param catalogTemplateRevision Required. The template revision to create.
    * @param catalogTemplateRevisionId Required. The ID of the template revision to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CatalogTemplateRevision, OperationMetadata>
       createCatalogTemplateRevisionAsync(
@@ -8890,6 +9720,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Creates a template revision.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8897,7 +9737,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent =
    *       CatalogTemplateName.of(
@@ -8919,7 +9759,6 @@ public class DesignCenterClient implements BackgroundResource {
    *     `projects/$project/locations/$location/spaces/$space/templates/$template`
    * @param catalogTemplateRevision Required. The template revision to create.
    * @param catalogTemplateRevisionId Required. The ID of the template revision to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CatalogTemplateRevision, OperationMetadata>
       createCatalogTemplateRevisionAsync(
@@ -8939,6 +9778,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Creates a template revision.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8946,7 +9795,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateCatalogTemplateRevisionRequest request =
    *       CreateCatalogTemplateRevisionRequest.newBuilder()
@@ -8963,7 +9812,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CatalogTemplateRevision, OperationMetadata>
       createCatalogTemplateRevisionAsync(CreateCatalogTemplateRevisionRequest request) {
@@ -8972,7 +9820,16 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a template revision.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createCatalogTemplateRevisionAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a template revision.
    *
    * <p>Sample code:
    *
@@ -8981,7 +9838,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateCatalogTemplateRevisionRequest request =
    *       CreateCatalogTemplateRevisionRequest.newBuilder()
@@ -9007,7 +9864,16 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a template revision.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createCatalogTemplateRevisionAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}.
+   *
+   * <p>Creates a template revision.
    *
    * <p>Sample code:
    *
@@ -9016,7 +9882,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateCatalogTemplateRevisionRequest request =
    *       CreateCatalogTemplateRevisionRequest.newBuilder()
@@ -9050,7 +9916,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CatalogTemplateRevisionName name =
    *       CatalogTemplateRevisionName.of(
@@ -9087,7 +9953,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       CatalogTemplateRevisionName.of(
@@ -9122,7 +9988,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetCatalogTemplateRevisionRequest request =
    *       GetCatalogTemplateRevisionRequest.newBuilder()
@@ -9150,7 +10016,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details about a template revision.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getCatalogTemplateRevision(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Gets details about a template revision.
    *
    * <p>Sample code:
    *
@@ -9159,7 +10032,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetCatalogTemplateRevisionRequest request =
    *       GetCatalogTemplateRevisionRequest.newBuilder()
@@ -9196,7 +10069,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CatalogTemplateName parent =
    *       CatalogTemplateName.of(
@@ -9232,7 +10105,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent =
    *       CatalogTemplateName.of(
@@ -9267,7 +10140,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListCatalogTemplateRevisionsRequest request =
    *       ListCatalogTemplateRevisionsRequest.newBuilder()
@@ -9306,7 +10179,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListCatalogTemplateRevisionsRequest request =
    *       ListCatalogTemplateRevisionsRequest.newBuilder()
@@ -9336,7 +10209,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists template revisions.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCatalogTemplateRevisions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Lists template revisions.
    *
    * <p>Sample code:
    *
@@ -9345,7 +10225,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListCatalogTemplateRevisionsRequest request =
    *       ListCatalogTemplateRevisionsRequest.newBuilder()
@@ -9382,7 +10262,7 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a template revision.
+   * Fetches the assessment report of a catalog template revision if present.
    *
    * <p>Sample code:
    *
@@ -9391,7 +10271,181 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
+   *   CatalogTemplateRevisionName name =
+   *       CatalogTemplateRevisionName.of(
+   *           "[PROJECT]",
+   *           "[LOCATION]",
+   *           "[SPACE]",
+   *           "[CATALOG]",
+   *           "[CATALOG_TEMPLATE]",
+   *           "[REVISION]");
+   *   FetchCatalogTemplateRevisionAssessmentReportResponse response =
+   *       designCenterClient.fetchCatalogTemplateRevisionAssessmentReport(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The catalog template revision name in the following format:
+   *     `projects/{project}/locations/{location}/spaces/{space}/catalogs/{catalog}/templates/{template}/revisions/{revision}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchCatalogTemplateRevisionAssessmentReportResponse
+      fetchCatalogTemplateRevisionAssessmentReport(@Nullable CatalogTemplateRevisionName name) {
+    FetchCatalogTemplateRevisionAssessmentReportRequest request =
+        FetchCatalogTemplateRevisionAssessmentReportRequest.newBuilder()
+            .setName(name == null ? null : name.toString())
+            .build();
+    return fetchCatalogTemplateRevisionAssessmentReport(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetches the assessment report of a catalog template revision if present.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
+   *   String name =
+   *       CatalogTemplateRevisionName.of(
+   *               "[PROJECT]",
+   *               "[LOCATION]",
+   *               "[SPACE]",
+   *               "[CATALOG]",
+   *               "[CATALOG_TEMPLATE]",
+   *               "[REVISION]")
+   *           .toString();
+   *   FetchCatalogTemplateRevisionAssessmentReportResponse response =
+   *       designCenterClient.fetchCatalogTemplateRevisionAssessmentReport(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The catalog template revision name in the following format:
+   *     `projects/{project}/locations/{location}/spaces/{space}/catalogs/{catalog}/templates/{template}/revisions/{revision}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchCatalogTemplateRevisionAssessmentReportResponse
+      fetchCatalogTemplateRevisionAssessmentReport(String name) {
+    FetchCatalogTemplateRevisionAssessmentReportRequest request =
+        FetchCatalogTemplateRevisionAssessmentReportRequest.newBuilder().setName(name).build();
+    return fetchCatalogTemplateRevisionAssessmentReport(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetches the assessment report of a catalog template revision if present.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
+   *   FetchCatalogTemplateRevisionAssessmentReportRequest request =
+   *       FetchCatalogTemplateRevisionAssessmentReportRequest.newBuilder()
+   *           .setName(
+   *               CatalogTemplateRevisionName.of(
+   *                       "[PROJECT]",
+   *                       "[LOCATION]",
+   *                       "[SPACE]",
+   *                       "[CATALOG]",
+   *                       "[CATALOG_TEMPLATE]",
+   *                       "[REVISION]")
+   *                   .toString())
+   *           .build();
+   *   FetchCatalogTemplateRevisionAssessmentReportResponse response =
+   *       designCenterClient.fetchCatalogTemplateRevisionAssessmentReport(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchCatalogTemplateRevisionAssessmentReportResponse
+      fetchCatalogTemplateRevisionAssessmentReport(
+          FetchCatalogTemplateRevisionAssessmentReportRequest request) {
+    return fetchCatalogTemplateRevisionAssessmentReportCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * fetchCatalogTemplateRevisionAssessmentReport(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Fetches the assessment report of a catalog template revision if present.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
+   *   FetchCatalogTemplateRevisionAssessmentReportRequest request =
+   *       FetchCatalogTemplateRevisionAssessmentReportRequest.newBuilder()
+   *           .setName(
+   *               CatalogTemplateRevisionName.of(
+   *                       "[PROJECT]",
+   *                       "[LOCATION]",
+   *                       "[SPACE]",
+   *                       "[CATALOG]",
+   *                       "[CATALOG_TEMPLATE]",
+   *                       "[REVISION]")
+   *                   .toString())
+   *           .build();
+   *   ApiFuture<FetchCatalogTemplateRevisionAssessmentReportResponse> future =
+   *       designCenterClient
+   *           .fetchCatalogTemplateRevisionAssessmentReportCallable()
+   *           .futureCall(request);
+   *   // Do something.
+   *   FetchCatalogTemplateRevisionAssessmentReportResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<
+          FetchCatalogTemplateRevisionAssessmentReportRequest,
+          FetchCatalogTemplateRevisionAssessmentReportResponse>
+      fetchCatalogTemplateRevisionAssessmentReportCallable() {
+    return stub.fetchCatalogTemplateRevisionAssessmentReportCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Deletes a template revision.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CatalogTemplateRevisionName name =
    *       CatalogTemplateRevisionName.of(
@@ -9406,7 +10460,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The template revision name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCatalogTemplateRevisionAsync(
       @Nullable CatalogTemplateRevisionName name) {
@@ -9421,6 +10474,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Deletes a template revision.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9428,7 +10491,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       CatalogTemplateRevisionName.of(
@@ -9444,7 +10507,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The template revision name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCatalogTemplateRevisionAsync(
       String name) {
@@ -9457,6 +10519,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Deletes a template revision.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9464,7 +10536,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteCatalogTemplateRevisionRequest request =
    *       DeleteCatalogTemplateRevisionRequest.newBuilder()
@@ -9483,7 +10555,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCatalogTemplateRevisionAsync(
       DeleteCatalogTemplateRevisionRequest request) {
@@ -9492,7 +10563,16 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a template revision.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteCatalogTemplateRevisionAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a template revision.
    *
    * <p>Sample code:
    *
@@ -9501,7 +10581,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteCatalogTemplateRevisionRequest request =
    *       DeleteCatalogTemplateRevisionRequest.newBuilder()
@@ -9529,7 +10609,16 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a template revision.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteCatalogTemplateRevisionAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}.
+   *
+   * <p>Deletes a template revision.
    *
    * <p>Sample code:
    *
@@ -9538,7 +10627,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteCatalogTemplateRevisionRequest request =
    *       DeleteCatalogTemplateRevisionRequest.newBuilder()
@@ -9575,7 +10664,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SpaceName parent = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]");
    *   Application application = Application.newBuilder().build();
@@ -9613,7 +10702,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]").toString();
    *   Application application = Application.newBuilder().build();
@@ -9651,7 +10740,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateApplicationRequest request =
    *       CreateApplicationRequest.newBuilder()
@@ -9672,7 +10761,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an application.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createApplication(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Creates an application.
    *
    * <p>Sample code:
    *
@@ -9681,7 +10777,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateApplicationRequest request =
    *       CreateApplicationRequest.newBuilder()
@@ -9711,7 +10807,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationName name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]");
@@ -9740,7 +10836,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]").toString();
@@ -9768,7 +10864,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetApplicationRequest request =
    *       GetApplicationRequest.newBuilder()
@@ -9789,7 +10885,13 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details about an application.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getApplication(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DesignCenterSettings}.
+   *
+   * <p>Gets details about an application.
    *
    * <p>Sample code:
    *
@@ -9798,7 +10900,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetApplicationRequest request =
    *       GetApplicationRequest.newBuilder()
@@ -9828,7 +10930,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SpaceName parent = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]");
    *   for (Application element : designCenterClient.listApplications(parent).iterateAll()) {
@@ -9859,7 +10961,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]").toString();
    *   for (Application element : designCenterClient.listApplications(parent).iterateAll()) {
@@ -9888,7 +10990,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListApplicationsRequest request =
    *       ListApplicationsRequest.newBuilder()
@@ -9922,7 +11024,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListApplicationsRequest request =
    *       ListApplicationsRequest.newBuilder()
@@ -9948,7 +11050,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists applications in a given space.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listApplications(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Lists applications in a given space.
    *
    * <p>Sample code:
    *
@@ -9957,7 +11066,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListApplicationsRequest request =
    *       ListApplicationsRequest.newBuilder()
@@ -9999,7 +11108,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   Application application = Application.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -10032,7 +11141,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   UpdateApplicationRequest request =
    *       UpdateApplicationRequest.newBuilder()
@@ -10052,7 +11161,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an application.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateApplication(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Updates an application.
    *
    * <p>Sample code:
    *
@@ -10061,7 +11177,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   UpdateApplicationRequest request =
    *       UpdateApplicationRequest.newBuilder()
@@ -10083,6 +11199,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Deletes an application.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10090,7 +11216,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationName name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]");
@@ -10100,7 +11226,6 @@ public class DesignCenterClient implements BackgroundResource {
    *
    * @param name Required. The application name. Format:
    *     `projects/$project/locations/$location/spaces/$space/applications/$application`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteApplicationAsync(
       @Nullable ApplicationName name) {
@@ -10115,6 +11240,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Deletes an application.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10122,7 +11257,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]").toString();
@@ -10132,7 +11267,6 @@ public class DesignCenterClient implements BackgroundResource {
    *
    * @param name Required. The application name. Format:
    *     `projects/$project/locations/$location/spaces/$space/applications/$application`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteApplicationAsync(String name) {
     DeleteApplicationRequest request = DeleteApplicationRequest.newBuilder().setName(name).build();
@@ -10143,6 +11277,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Deletes an application.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10150,7 +11294,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteApplicationRequest request =
    *       DeleteApplicationRequest.newBuilder()
@@ -10164,7 +11308,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteApplicationAsync(
       DeleteApplicationRequest request) {
@@ -10173,7 +11316,16 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an application.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteApplicationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes an application.
    *
    * <p>Sample code:
    *
@@ -10182,7 +11334,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteApplicationRequest request =
    *       DeleteApplicationRequest.newBuilder()
@@ -10205,7 +11357,15 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an application.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteApplicationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}.
+   *
+   * <p>Deletes an application.
    *
    * <p>Sample code:
    *
@@ -10214,7 +11374,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteApplicationRequest request =
    *       DeleteApplicationRequest.newBuilder()
@@ -10238,6 +11398,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Deploys an application.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10245,7 +11415,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationName name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]");
@@ -10255,7 +11425,6 @@ public class DesignCenterClient implements BackgroundResource {
    *
    * @param name Required. The application name. Format:
    *     `projects/$project/locations/$location/spaces/$space/applications/$application`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DeployApplicationResponse, OperationMetadata> deployApplicationAsync(
       @Nullable ApplicationName name) {
@@ -10270,6 +11439,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Deploys an application.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10277,7 +11456,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]").toString();
@@ -10287,7 +11466,6 @@ public class DesignCenterClient implements BackgroundResource {
    *
    * @param name Required. The application name. Format:
    *     `projects/$project/locations/$location/spaces/$space/applications/$application`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DeployApplicationResponse, OperationMetadata> deployApplicationAsync(
       String name) {
@@ -10299,6 +11477,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Deploys an application.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10306,7 +11494,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeployApplicationRequest request =
    *       DeployApplicationRequest.newBuilder()
@@ -10323,7 +11511,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DeployApplicationResponse, OperationMetadata> deployApplicationAsync(
       DeployApplicationRequest request) {
@@ -10332,7 +11519,16 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deploys an application.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deployApplicationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deploys an application.
    *
    * <p>Sample code:
    *
@@ -10341,7 +11537,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeployApplicationRequest request =
    *       DeployApplicationRequest.newBuilder()
@@ -10368,7 +11564,15 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deploys an application.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deployApplicationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}.
+   *
+   * <p>Deploys an application.
    *
    * <p>Sample code:
    *
@@ -10377,7 +11581,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeployApplicationRequest request =
    *       DeployApplicationRequest.newBuilder()
@@ -10404,6 +11608,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Previews deployment of an application.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10411,7 +11625,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationName name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]");
@@ -10421,7 +11635,6 @@ public class DesignCenterClient implements BackgroundResource {
    *
    * @param name Required. The application name in the following format:
    *     `projects/$project/locations/$location/spaces/$space/applications/$application`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PreviewApplicationResponse, OperationMetadata>
       previewApplicationAsync(@Nullable ApplicationName name) {
@@ -10436,6 +11649,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Previews deployment of an application.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10443,7 +11666,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]").toString();
@@ -10453,7 +11676,6 @@ public class DesignCenterClient implements BackgroundResource {
    *
    * @param name Required. The application name in the following format:
    *     `projects/$project/locations/$location/spaces/$space/applications/$application`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PreviewApplicationResponse, OperationMetadata>
       previewApplicationAsync(String name) {
@@ -10466,6 +11688,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Previews deployment of an application.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10473,7 +11705,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   PreviewApplicationRequest request =
    *       PreviewApplicationRequest.newBuilder()
@@ -10489,7 +11721,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PreviewApplicationResponse, OperationMetadata>
       previewApplicationAsync(PreviewApplicationRequest request) {
@@ -10498,7 +11729,16 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Previews deployment of an application.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code previewApplicationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Previews deployment of an application.
    *
    * <p>Sample code:
    *
@@ -10507,7 +11747,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   PreviewApplicationRequest request =
    *       PreviewApplicationRequest.newBuilder()
@@ -10532,7 +11772,15 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Previews deployment of an application.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code previewApplicationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}.
+   *
+   * <p>Previews deployment of an application.
    *
    * <p>Sample code:
    *
@@ -10541,7 +11789,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   PreviewApplicationRequest request =
    *       PreviewApplicationRequest.newBuilder()
@@ -10573,7 +11821,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationName name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]");
@@ -10606,7 +11854,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]").toString();
@@ -10637,7 +11885,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   FetchApplicationAssessmentReportRequest request =
    *       FetchApplicationAssessmentReportRequest.newBuilder()
@@ -10660,7 +11908,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetches the assessment report of a deployed application if present.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * fetchApplicationAssessmentReport(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Fetches the assessment report of a deployed application if present.
    *
    * <p>Sample code:
    *
@@ -10669,7 +11924,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   FetchApplicationAssessmentReportRequest request =
    *       FetchApplicationAssessmentReportRequest.newBuilder()
@@ -10694,6 +11949,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Generate Assessment Reports of an application.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10701,7 +11966,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationName name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]");
@@ -10712,7 +11977,6 @@ public class DesignCenterClient implements BackgroundResource {
    *
    * @param name Required. The application name in the following format:
    *     `projects/$project/locations/$location/spaces/$space/applications/$application`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GenerateApplicationAssessmentReportResponse, OperationMetadata>
       generateApplicationAssessmentReportAsync(@Nullable ApplicationName name) {
@@ -10727,6 +11991,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Generate Assessment Reports of an application.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10734,7 +12008,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]").toString();
@@ -10745,7 +12019,6 @@ public class DesignCenterClient implements BackgroundResource {
    *
    * @param name Required. The application name in the following format:
    *     `projects/$project/locations/$location/spaces/$space/applications/$application`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GenerateApplicationAssessmentReportResponse, OperationMetadata>
       generateApplicationAssessmentReportAsync(String name) {
@@ -10758,6 +12031,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Generate Assessment Reports of an application.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10765,7 +12048,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateApplicationAssessmentReportRequest request =
    *       GenerateApplicationAssessmentReportRequest.newBuilder()
@@ -10779,7 +12062,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GenerateApplicationAssessmentReportResponse, OperationMetadata>
       generateApplicationAssessmentReportAsync(GenerateApplicationAssessmentReportRequest request) {
@@ -10788,7 +12070,17 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generate Assessment Reports of an application.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code generateApplicationAssessmentReportAsync(...)} on this
+   * client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Generate Assessment Reports of an application.
    *
    * <p>Sample code:
    *
@@ -10797,7 +12089,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateApplicationAssessmentReportRequest request =
    *       GenerateApplicationAssessmentReportRequest.newBuilder()
@@ -10824,7 +12116,16 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generate Assessment Reports of an application.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code generateApplicationAssessmentReportAsync(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}.
+   *
+   * <p>Generate Assessment Reports of an application.
    *
    * <p>Sample code:
    *
@@ -10833,7 +12134,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateApplicationAssessmentReportRequest request =
    *       GenerateApplicationAssessmentReportRequest.newBuilder()
@@ -10857,6 +12158,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Generate Assessment Reports of an application template.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10864,7 +12175,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName name =
    *       ApplicationTemplateName.of(
@@ -10876,7 +12187,6 @@ public class DesignCenterClient implements BackgroundResource {
    *
    * @param name Required. The application template name in the following format:
    *     `projects/$project/locations/$location/spaces/$space/applicationTemplates/$applicationTemplate`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           GenerateApplicationTemplateAssessmentReportResponse, OperationMetadata>
@@ -10892,6 +12202,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Generate Assessment Reports of an application template.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10899,7 +12219,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -10911,7 +12231,6 @@ public class DesignCenterClient implements BackgroundResource {
    *
    * @param name Required. The application template name in the following format:
    *     `projects/$project/locations/$location/spaces/$space/applicationTemplates/$applicationTemplate`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           GenerateApplicationTemplateAssessmentReportResponse, OperationMetadata>
@@ -10925,6 +12244,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Generate Assessment Reports of an application template.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10932,7 +12261,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateApplicationTemplateAssessmentReportRequest request =
    *       GenerateApplicationTemplateAssessmentReportRequest.newBuilder()
@@ -10948,7 +12277,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           GenerateApplicationTemplateAssessmentReportResponse, OperationMetadata>
@@ -10959,7 +12287,17 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generate Assessment Reports of an application template.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code generateApplicationTemplateAssessmentReportAsync(...)} on
+   * this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Generate Assessment Reports of an application template.
    *
    * <p>Sample code:
    *
@@ -10968,7 +12306,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateApplicationTemplateAssessmentReportRequest request =
    *       GenerateApplicationTemplateAssessmentReportRequest.newBuilder()
@@ -10998,7 +12336,16 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generate Assessment Reports of an application template.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code
+   * generateApplicationTemplateAssessmentReportAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}.
+   *
+   * <p>Generate Assessment Reports of an application template.
    *
    * <p>Sample code:
    *
@@ -11007,7 +12354,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateApplicationTemplateAssessmentReportRequest request =
    *       GenerateApplicationTemplateAssessmentReportRequest.newBuilder()
@@ -11037,6 +12384,16 @@ public class DesignCenterClient implements BackgroundResource {
    *
    * <p>Generate a best practice report for a given Terraform plan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11044,7 +12401,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SpaceName spaceName = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]");
    *   GenerateAssessmentReportResponse response =
@@ -11054,7 +12411,6 @@ public class DesignCenterClient implements BackgroundResource {
    *
    * @param spaceName Required. The name of the space at which Generate Assessment Report is called.
    *     Format: `projects/$project/locations/$location/spaces/$space`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -11073,6 +12429,16 @@ public class DesignCenterClient implements BackgroundResource {
    *
    * <p>Generate a best practice report for a given Terraform plan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11080,7 +12446,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String spaceName = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]").toString();
    *   GenerateAssessmentReportResponse response =
@@ -11090,7 +12456,6 @@ public class DesignCenterClient implements BackgroundResource {
    *
    * @param spaceName Required. The name of the space at which Generate Assessment Report is called.
    *     Format: `projects/$project/locations/$location/spaces/$space`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -11107,6 +12472,16 @@ public class DesignCenterClient implements BackgroundResource {
    *
    * <p>Generate a best practice report for a given Terraform plan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11114,7 +12489,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateAssessmentReportRequest request =
    *       GenerateAssessmentReportRequest.newBuilder()
@@ -11128,7 +12503,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
@@ -11139,7 +12513,16 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deprecated: Use GenerateTerraformPlanAssessmentReport instead.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code generateAssessmentReportAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deprecated: Use GenerateTerraformPlanAssessmentReport instead.
    *
    * <p>Generate a best practice report for a given Terraform plan.
    *
@@ -11150,7 +12533,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateAssessmentReportRequest request =
    *       GenerateAssessmentReportRequest.newBuilder()
@@ -11176,7 +12559,16 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deprecated: Use GenerateTerraformPlanAssessmentReport instead.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code generateAssessmentReportAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}.
+   *
+   * <p>Deprecated: Use GenerateTerraformPlanAssessmentReport instead.
    *
    * <p>Generate a best practice report for a given Terraform plan.
    *
@@ -11187,7 +12579,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateAssessmentReportRequest request =
    *       GenerateAssessmentReportRequest.newBuilder()
@@ -11214,6 +12606,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Generate a Terraform plan assessment report for a given Terraform plan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11221,7 +12623,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SpaceName name = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]");
    *   ByteString terraformPlan = ByteString.EMPTY;
@@ -11234,7 +12636,6 @@ public class DesignCenterClient implements BackgroundResource {
    *     projects/$project/locations/$location/spaces/$space
    * @param terraformPlan Required. The raw JSON representation of the generated Terraform plan,
    *     provided as bytes.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GenerateTerraformPlanAssessmentReportResponse, OperationMetadata>
       generateTerraformPlanAssessmentReportAsync(
@@ -11251,6 +12652,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Generate a Terraform plan assessment report for a given Terraform plan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11258,7 +12669,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]").toString();
    *   ByteString terraformPlan = ByteString.EMPTY;
@@ -11271,7 +12682,6 @@ public class DesignCenterClient implements BackgroundResource {
    *     projects/$project/locations/$location/spaces/$space
    * @param terraformPlan Required. The raw JSON representation of the generated Terraform plan,
    *     provided as bytes.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GenerateTerraformPlanAssessmentReportResponse, OperationMetadata>
       generateTerraformPlanAssessmentReportAsync(String name, ByteString terraformPlan) {
@@ -11287,6 +12697,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Generate a Terraform plan assessment report for a given Terraform plan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11294,7 +12714,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateTerraformPlanAssessmentReportRequest request =
    *       GenerateTerraformPlanAssessmentReportRequest.newBuilder()
@@ -11308,7 +12728,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GenerateTerraformPlanAssessmentReportResponse, OperationMetadata>
       generateTerraformPlanAssessmentReportAsync(
@@ -11318,7 +12737,17 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generate a Terraform plan assessment report for a given Terraform plan.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code generateTerraformPlanAssessmentReportAsync(...)} on this
+   * client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Generate a Terraform plan assessment report for a given Terraform plan.
    *
    * <p>Sample code:
    *
@@ -11327,7 +12756,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateTerraformPlanAssessmentReportRequest request =
    *       GenerateTerraformPlanAssessmentReportRequest.newBuilder()
@@ -11354,7 +12783,16 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generate a Terraform plan assessment report for a given Terraform plan.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code generateTerraformPlanAssessmentReportAsync(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}.
+   *
+   * <p>Generate a Terraform plan assessment report for a given Terraform plan.
    *
    * <p>Sample code:
    *
@@ -11363,7 +12801,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateTerraformPlanAssessmentReportRequest request =
    *       GenerateTerraformPlanAssessmentReportRequest.newBuilder()
@@ -11394,7 +12832,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   PolicyName name =
    *       PolicyName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]", "[POLICY]");
@@ -11423,7 +12861,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       PolicyName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]", "[POLICY]")
@@ -11452,7 +12890,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetPolicyRequest request =
    *       GetPolicyRequest.newBuilder()
@@ -11478,7 +12916,13 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Policy related APIs. Get a policy for an application template.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DesignCenterSettings}.
+   *
+   * <p>Policy related APIs. Get a policy for an application template.
    *
    * <p>Sample code:
    *
@@ -11487,7 +12931,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetPolicyRequest request =
    *       GetPolicyRequest.newBuilder()
@@ -11522,7 +12966,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName parent =
    *       ApplicationTemplateName.of(
@@ -11557,7 +13001,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -11589,7 +13033,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListPoliciesRequest request =
    *       ListPoliciesRequest.newBuilder()
@@ -11626,7 +13070,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListPoliciesRequest request =
    *       ListPoliciesRequest.newBuilder()
@@ -11654,7 +13098,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists policies for an application template.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPolicies(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Lists policies for an application template.
    *
    * <p>Sample code:
    *
@@ -11663,7 +13114,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListPoliciesRequest request =
    *       ListPoliciesRequest.newBuilder()
@@ -11706,7 +13157,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName parent =
    *       ApplicationTemplateName.of(
@@ -11748,7 +13199,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -11788,7 +13239,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreatePolicyRequest request =
    *       CreatePolicyRequest.newBuilder()
@@ -11812,7 +13263,13 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a policy for an application template.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DesignCenterSettings}.
+   *
+   * <p>Creates a policy for an application template.
    *
    * <p>Sample code:
    *
@@ -11821,7 +13278,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreatePolicyRequest request =
    *       CreatePolicyRequest.newBuilder()
@@ -11854,7 +13311,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   Policy policy = Policy.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -11886,7 +13343,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   UpdatePolicyRequest request =
    *       UpdatePolicyRequest.newBuilder()
@@ -11906,7 +13363,13 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updatePolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DesignCenterSettings}.
+   *
+   * <p>Updates a policy.
    *
    * <p>Sample code:
    *
@@ -11915,7 +13378,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   UpdatePolicyRequest request =
    *       UpdatePolicyRequest.newBuilder()
@@ -11944,7 +13407,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   PolicyName name =
    *       PolicyName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]", "[POLICY]");
@@ -11973,7 +13436,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       PolicyName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]", "[POLICY]")
@@ -12002,7 +13465,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeletePolicyRequest request =
    *       DeletePolicyRequest.newBuilder()
@@ -12028,7 +13491,13 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deletePolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DesignCenterSettings}.
+   *
+   * <p>Deletes a policy.
    *
    * <p>Sample code:
    *
@@ -12037,7 +13506,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeletePolicyRequest request =
    *       DeletePolicyRequest.newBuilder()
@@ -12071,7 +13540,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent = "parent-995424086";
    *   for (Framework element : designCenterClient.fetchFrameworks(parent).iterateAll()) {
@@ -12100,7 +13569,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   FetchFrameworksRequest request =
    *       FetchFrameworksRequest.newBuilder()
@@ -12134,7 +13603,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   FetchFrameworksRequest request =
    *       FetchFrameworksRequest.newBuilder()
@@ -12160,7 +13629,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetches all frameworks for assessment report.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code fetchFrameworks(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Fetches all frameworks for assessment report.
    *
    * <p>Sample code:
    *
@@ -12169,7 +13645,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   FetchFrameworksRequest request =
    *       FetchFrameworksRequest.newBuilder()
@@ -12211,7 +13687,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationName name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]");
@@ -12242,7 +13718,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]").toString();
@@ -12270,7 +13746,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateApplicationIaCRequest request =
    *       GenerateApplicationIaCRequest.newBuilder()
@@ -12295,7 +13771,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generates Terraform files for an application.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code generateApplicationIaC(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Generates Terraform files for an application.
    *
    * <p>Sample code:
    *
@@ -12304,7 +13787,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateApplicationIaCRequest request =
    *       GenerateApplicationIaCRequest.newBuilder()
@@ -12331,6 +13814,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Exports Terraform files for an application asynchronously.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -12338,7 +13831,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationName name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]");
@@ -12348,7 +13841,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the application.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExportApplicationIaCResponse, OperationMetadata>
       exportApplicationIaCAsync(@Nullable ApplicationName name) {
@@ -12363,6 +13855,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Exports Terraform files for an application asynchronously.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -12370,7 +13872,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]").toString();
@@ -12380,7 +13882,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the application.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExportApplicationIaCResponse, OperationMetadata>
       exportApplicationIaCAsync(String name) {
@@ -12393,6 +13894,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Exports Terraform files for an application asynchronously.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -12400,7 +13911,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ExportApplicationIaCRequest request =
    *       ExportApplicationIaCRequest.newBuilder()
@@ -12417,7 +13928,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExportApplicationIaCResponse, OperationMetadata>
       exportApplicationIaCAsync(ExportApplicationIaCRequest request) {
@@ -12426,7 +13936,16 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Exports Terraform files for an application asynchronously.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code exportApplicationIaCAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Exports Terraform files for an application asynchronously.
    *
    * <p>Sample code:
    *
@@ -12435,7 +13954,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ExportApplicationIaCRequest request =
    *       ExportApplicationIaCRequest.newBuilder()
@@ -12461,7 +13980,15 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Exports Terraform files for an application asynchronously.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code exportApplicationIaCAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}.
+   *
+   * <p>Exports Terraform files for an application asynchronously.
    *
    * <p>Sample code:
    *
@@ -12470,7 +13997,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ExportApplicationIaCRequest request =
    *       ExportApplicationIaCRequest.newBuilder()
@@ -12504,7 +14031,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName name =
    *       ApplicationTemplateName.of(
@@ -12537,7 +14064,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -12567,7 +14094,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ImportApplicationTemplateIaCRequest request =
    *       ImportApplicationTemplateIaCRequest.newBuilder()
@@ -12593,7 +14120,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Imports IaC for an application template.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * importApplicationTemplateIaC(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Imports IaC for an application template.
    *
    * <p>Sample code:
    *
@@ -12602,7 +14136,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ImportApplicationTemplateIaCRequest request =
    *       ImportApplicationTemplateIaCRequest.newBuilder()
@@ -12630,6 +14164,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Ingests IaC for an application template asynchronously.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -12637,7 +14181,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName name =
    *       ApplicationTemplateName.of(
@@ -12648,7 +14192,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the application template.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<IngestApplicationTemplateIaCResponse, OperationMetadata>
       ingestApplicationTemplateIaCAsync(@Nullable ApplicationTemplateName name) {
@@ -12663,6 +14206,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Ingests IaC for an application template asynchronously.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -12670,7 +14223,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -12681,7 +14234,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the application template.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<IngestApplicationTemplateIaCResponse, OperationMetadata>
       ingestApplicationTemplateIaCAsync(String name) {
@@ -12694,6 +14246,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Ingests IaC for an application template asynchronously.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -12701,7 +14263,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   IngestApplicationTemplateIaCRequest request =
    *       IngestApplicationTemplateIaCRequest.newBuilder()
@@ -12718,7 +14280,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<IngestApplicationTemplateIaCResponse, OperationMetadata>
       ingestApplicationTemplateIaCAsync(IngestApplicationTemplateIaCRequest request) {
@@ -12727,7 +14288,16 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Ingests IaC for an application template asynchronously.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code ingestApplicationTemplateIaCAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Ingests IaC for an application template asynchronously.
    *
    * <p>Sample code:
    *
@@ -12736,7 +14306,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   IngestApplicationTemplateIaCRequest request =
    *       IngestApplicationTemplateIaCRequest.newBuilder()
@@ -12764,7 +14334,16 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Ingests IaC for an application template asynchronously.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code ingestApplicationTemplateIaCAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}.
+   *
+   * <p>Ingests IaC for an application template asynchronously.
    *
    * <p>Sample code:
    *
@@ -12773,7 +14352,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   IngestApplicationTemplateIaCRequest request =
    *       IngestApplicationTemplateIaCRequest.newBuilder()
@@ -12807,7 +14386,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationName name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]");
@@ -12837,7 +14416,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]").toString();
@@ -12865,7 +14444,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ImportApplicationIaCRequest request =
    *       ImportApplicationIaCRequest.newBuilder()
@@ -12889,7 +14468,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Imports IaC for an application resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code importApplicationIaC(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Imports IaC for an application resource.
    *
    * <p>Sample code:
    *
@@ -12898,7 +14484,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ImportApplicationIaCRequest request =
    *       ImportApplicationIaCRequest.newBuilder()
@@ -12924,6 +14510,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Register deployed resources from terraform state file with App Hub without needing a space.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -12931,7 +14527,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   String apphubApplication = "apphubApplication104302972";
@@ -12948,7 +14544,6 @@ public class DesignCenterClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/applications/{application}
    * @param tfstateContent Optional. The Terraform state (tfstate) content as a raw string. For
    *     large state files exceeding 10MB, use the 'tfstate_signed_gcs_uri' field instead.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RegisterAppHubApplicationResourcesResponse, OperationMetadata>
       registerAppHubApplicationResourcesAsync(
@@ -12966,6 +14561,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Register deployed resources from terraform state file with App Hub without needing a space.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -12973,7 +14578,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   String apphubApplication = "apphubApplication104302972";
@@ -12990,7 +14595,6 @@ public class DesignCenterClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/applications/{application}
    * @param tfstateContent Optional. The Terraform state (tfstate) content as a raw string. For
    *     large state files exceeding 10MB, use the 'tfstate_signed_gcs_uri' field instead.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RegisterAppHubApplicationResourcesResponse, OperationMetadata>
       registerAppHubApplicationResourcesAsync(
@@ -13008,6 +14612,16 @@ public class DesignCenterClient implements BackgroundResource {
   /**
    * Register deployed resources from terraform state file with App Hub without needing a space.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -13015,7 +14629,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   RegisterAppHubApplicationResourcesRequest request =
    *       RegisterAppHubApplicationResourcesRequest.newBuilder()
@@ -13028,7 +14642,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RegisterAppHubApplicationResourcesResponse, OperationMetadata>
       registerAppHubApplicationResourcesAsync(RegisterAppHubApplicationResourcesRequest request) {
@@ -13037,7 +14650,16 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Register deployed resources from terraform state file with App Hub without needing a space.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code registerAppHubApplicationResourcesAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Register deployed resources from terraform state file with App Hub without needing a space.
    *
    * <p>Sample code:
    *
@@ -13046,7 +14668,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   RegisterAppHubApplicationResourcesRequest request =
    *       RegisterAppHubApplicationResourcesRequest.newBuilder()
@@ -13072,7 +14694,16 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Register deployed resources from terraform state file with App Hub without needing a space.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code registerAppHubApplicationResourcesAsync(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}.
+   *
+   * <p>Register deployed resources from terraform state file with App Hub without needing a space.
    *
    * <p>Sample code:
    *
@@ -13081,7 +14712,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   RegisterAppHubApplicationResourcesRequest request =
    *       RegisterAppHubApplicationResourcesRequest.newBuilder()
@@ -13111,7 +14742,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName parent =
    *       ApplicationTemplateName.of(
@@ -13148,7 +14779,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -13183,7 +14814,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListApplicationTemplateSystemRevisionsRequest request =
    *       ListApplicationTemplateSystemRevisionsRequest.newBuilder()
@@ -13222,7 +14853,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListApplicationTemplateSystemRevisionsRequest request =
    *       ListApplicationTemplateSystemRevisionsRequest.newBuilder()
@@ -13254,7 +14885,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists application template system revisions in a given application template.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listApplicationTemplateSystemRevisions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Lists application template system revisions in a given application template.
    *
    * <p>Sample code:
    *
@@ -13263,7 +14901,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListApplicationTemplateSystemRevisionsRequest request =
    *       ListApplicationTemplateSystemRevisionsRequest.newBuilder()
@@ -13310,7 +14948,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateSystemRevisionName name =
    *       ApplicationTemplateSystemRevisionName.of(
@@ -13344,7 +14982,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationTemplateSystemRevisionName.of(
@@ -13380,7 +15018,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetApplicationTemplateSystemRevisionRequest request =
    *       GetApplicationTemplateSystemRevisionRequest.newBuilder()
@@ -13408,7 +15046,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the given application template system revision.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getApplicationTemplateSystemRevision(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Gets the given application template system revision.
    *
    * <p>Sample code:
    *
@@ -13417,7 +15062,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetApplicationTemplateSystemRevisionRequest request =
    *       GetApplicationTemplateSystemRevisionRequest.newBuilder()
@@ -13455,6 +15100,16 @@ public class DesignCenterClient implements BackgroundResource {
    * the operation result contains a `RecommendIAMRolesResponse` with project-level IAM role and API
    * recommendations.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -13462,7 +15117,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationName name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]");
@@ -13472,7 +15127,6 @@ public class DesignCenterClient implements BackgroundResource {
    *
    * @param name Required. The name of the application resource for which to recommend IAM roles.
    *     Format: projects/$project/locations/$location/spaces/$space/applications/$application
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RecommendIAMRolesResponse, OperationMetadata> recommendIAMRolesAsync(
       @Nullable ApplicationName name) {
@@ -13495,6 +15149,16 @@ public class DesignCenterClient implements BackgroundResource {
    * the operation result contains a `RecommendIAMRolesResponse` with project-level IAM role and API
    * recommendations.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -13502,7 +15166,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]").toString();
@@ -13512,7 +15176,6 @@ public class DesignCenterClient implements BackgroundResource {
    *
    * @param name Required. The name of the application resource for which to recommend IAM roles.
    *     Format: projects/$project/locations/$location/spaces/$space/applications/$application
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RecommendIAMRolesResponse, OperationMetadata> recommendIAMRolesAsync(
       String name) {
@@ -13532,6 +15195,16 @@ public class DesignCenterClient implements BackgroundResource {
    * the operation result contains a `RecommendIAMRolesResponse` with project-level IAM role and API
    * recommendations.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -13539,7 +15212,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   RecommendIAMRolesRequest request =
    *       RecommendIAMRolesRequest.newBuilder()
@@ -13552,7 +15225,6 @@ public class DesignCenterClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RecommendIAMRolesResponse, OperationMetadata> recommendIAMRolesAsync(
       RecommendIAMRolesRequest request) {
@@ -13561,7 +15233,16 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets recommended IAM roles for an application.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code recommendIAMRolesAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Gets recommended IAM roles for an application.
    *
    * <p>Evaluates the infrastructure resources defined by an application (including its template
    * configuration and parameters) to determine the set of IAM roles and Google Cloud APIs that you
@@ -13578,7 +15259,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   RecommendIAMRolesRequest request =
    *       RecommendIAMRolesRequest.newBuilder()
@@ -13601,7 +15282,15 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets recommended IAM roles for an application.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code recommendIAMRolesAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DesignCenterSettings}.
+   *
+   * <p>Gets recommended IAM roles for an application.
    *
    * <p>Evaluates the infrastructure resources defined by an application (including its template
    * configuration and parameters) to determine the set of IAM roles and Google Cloud APIs that you
@@ -13618,7 +15307,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   RecommendIAMRolesRequest request =
    *       RecommendIAMRolesRequest.newBuilder()
@@ -13660,7 +15349,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -13705,7 +15394,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -13730,7 +15419,14 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -13751,7 +15447,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -13790,7 +15486,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = designCenterClient.getLocation(request);
@@ -13806,7 +15502,13 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DesignCenterSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -13815,7 +15517,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = designCenterClient.getLocationCallable().futureCall(request);
@@ -13841,7 +15543,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -13862,7 +15564,13 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DesignCenterSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -13873,7 +15581,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -13903,7 +15611,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -13923,7 +15631,13 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DesignCenterSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -13933,7 +15647,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -13966,7 +15680,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -13986,8 +15700,15 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DesignCenterSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
@@ -14000,7 +15721,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()

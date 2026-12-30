@@ -53,7 +53,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (PhoneNumbersClient phoneNumbersClient = PhoneNumbersClient.create()) {
  *   PhoneNumber phoneNumber = PhoneNumber.newBuilder().build();
  *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -184,8 +184,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of PhoneNumbersSettings to
  * create(). For example:
@@ -197,12 +198,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * PhoneNumbersSettings phoneNumbersSettings =
  *     PhoneNumbersSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * PhoneNumbersClient phoneNumbersClient = PhoneNumbersClient.create(phoneNumbersSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * phoneNumbersClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -212,10 +216,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * PhoneNumbersSettings phoneNumbersSettings =
  *     PhoneNumbersSettings.newBuilder().setEndpoint(myEndpoint).build();
  * PhoneNumbersClient phoneNumbersClient = PhoneNumbersClient.create(phoneNumbersSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * phoneNumbersClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -226,9 +233,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * PhoneNumbersSettings phoneNumbersSettings = PhoneNumbersSettings.newHttpJsonBuilder().build();
  * PhoneNumbersClient phoneNumbersClient = PhoneNumbersClient.create(phoneNumbersSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * phoneNumbersClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -295,7 +304,7 @@ public class PhoneNumbersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PhoneNumbersClient phoneNumbersClient = PhoneNumbersClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (PhoneNumber element : phoneNumbersClient.listPhoneNumbers(parent).iterateAll()) {
@@ -328,7 +337,7 @@ public class PhoneNumbersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PhoneNumbersClient phoneNumbersClient = PhoneNumbersClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   for (PhoneNumber element : phoneNumbersClient.listPhoneNumbers(parent).iterateAll()) {
@@ -361,7 +370,7 @@ public class PhoneNumbersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PhoneNumbersClient phoneNumbersClient = PhoneNumbersClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   for (PhoneNumber element : phoneNumbersClient.listPhoneNumbers(parent).iterateAll()) {
@@ -392,7 +401,7 @@ public class PhoneNumbersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PhoneNumbersClient phoneNumbersClient = PhoneNumbersClient.create()) {
    *   ListPhoneNumbersRequest request =
    *       ListPhoneNumbersRequest.newBuilder()
@@ -425,7 +434,7 @@ public class PhoneNumbersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PhoneNumbersClient phoneNumbersClient = PhoneNumbersClient.create()) {
    *   ListPhoneNumbersRequest request =
    *       ListPhoneNumbersRequest.newBuilder()
@@ -450,7 +459,14 @@ public class PhoneNumbersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the list of all phone numbers in the specified project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPhoneNumbers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PhoneNumbersSettings}.
+   *
+   * <p>Returns the list of all phone numbers in the specified project.
    *
    * <p>Sample code:
    *
@@ -459,7 +475,7 @@ public class PhoneNumbersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PhoneNumbersClient phoneNumbersClient = PhoneNumbersClient.create()) {
    *   ListPhoneNumbersRequest request =
    *       ListPhoneNumbersRequest.newBuilder()
@@ -500,7 +516,7 @@ public class PhoneNumbersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PhoneNumbersClient phoneNumbersClient = PhoneNumbersClient.create()) {
    *   PhoneNumber phoneNumber = PhoneNumber.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -532,7 +548,7 @@ public class PhoneNumbersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PhoneNumbersClient phoneNumbersClient = PhoneNumbersClient.create()) {
    *   UpdatePhoneNumberRequest request =
    *       UpdatePhoneNumberRequest.newBuilder()
@@ -552,7 +568,14 @@ public class PhoneNumbersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified `PhoneNumber`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updatePhoneNumber(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PhoneNumbersSettings}.
+   *
+   * <p>Updates the specified `PhoneNumber`.
    *
    * <p>Sample code:
    *
@@ -561,7 +584,7 @@ public class PhoneNumbersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PhoneNumbersClient phoneNumbersClient = PhoneNumbersClient.create()) {
    *   UpdatePhoneNumberRequest request =
    *       UpdatePhoneNumberRequest.newBuilder()
@@ -594,7 +617,7 @@ public class PhoneNumbersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PhoneNumbersClient phoneNumbersClient = PhoneNumbersClient.create()) {
    *   PhoneNumberName name =
    *       PhoneNumberName.ofProjectPhoneNumberName("[PROJECT]", "[PHONE_NUMBER]");
@@ -631,7 +654,7 @@ public class PhoneNumbersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PhoneNumbersClient phoneNumbersClient = PhoneNumbersClient.create()) {
    *   String name =
    *       PhoneNumberName.ofProjectPhoneNumberName("[PROJECT]", "[PHONE_NUMBER]").toString();
@@ -665,7 +688,7 @@ public class PhoneNumbersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PhoneNumbersClient phoneNumbersClient = PhoneNumbersClient.create()) {
    *   DeletePhoneNumberRequest request =
    *       DeletePhoneNumberRequest.newBuilder()
@@ -686,7 +709,14 @@ public class PhoneNumbersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Requests deletion of a `PhoneNumber`. The `PhoneNumber` is moved into the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deletePhoneNumber(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PhoneNumbersSettings}.
+   *
+   * <p>Requests deletion of a `PhoneNumber`. The `PhoneNumber` is moved into the
    * [DELETE_REQUESTED][google.cloud.dialogflow.v2beta1.PhoneNumber.LifecycleState.DELETE_REQUESTED]
    * state immediately, and is deleted approximately 30 days later. This method may only be called
    * on a `PhoneNumber` in the
@@ -699,7 +729,7 @@ public class PhoneNumbersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PhoneNumbersClient phoneNumbersClient = PhoneNumbersClient.create()) {
    *   DeletePhoneNumberRequest request =
    *       DeletePhoneNumberRequest.newBuilder()
@@ -732,7 +762,7 @@ public class PhoneNumbersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PhoneNumbersClient phoneNumbersClient = PhoneNumbersClient.create()) {
    *   PhoneNumberName name =
    *       PhoneNumberName.ofProjectPhoneNumberName("[PROJECT]", "[PHONE_NUMBER]");
@@ -768,7 +798,7 @@ public class PhoneNumbersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PhoneNumbersClient phoneNumbersClient = PhoneNumbersClient.create()) {
    *   String name =
    *       PhoneNumberName.ofProjectPhoneNumberName("[PROJECT]", "[PHONE_NUMBER]").toString();
@@ -802,7 +832,7 @@ public class PhoneNumbersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PhoneNumbersClient phoneNumbersClient = PhoneNumbersClient.create()) {
    *   UndeletePhoneNumberRequest request =
    *       UndeletePhoneNumberRequest.newBuilder()
@@ -823,7 +853,14 @@ public class PhoneNumbersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Cancels the deletion request for a `PhoneNumber`. This method may only be called on a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code undeletePhoneNumber(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PhoneNumbersSettings}.
+   *
+   * <p>Cancels the deletion request for a `PhoneNumber`. This method may only be called on a
    * `PhoneNumber` in the
    * [DELETE_REQUESTED][google.cloud.dialogflow.v2beta1.PhoneNumber.LifecycleState.DELETE_REQUESTED]
    * state.
@@ -835,7 +872,7 @@ public class PhoneNumbersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PhoneNumbersClient phoneNumbersClient = PhoneNumbersClient.create()) {
    *   UndeletePhoneNumberRequest request =
    *       UndeletePhoneNumberRequest.newBuilder()
@@ -878,7 +915,7 @@ public class PhoneNumbersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PhoneNumbersClient phoneNumbersClient = PhoneNumbersClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -923,7 +960,7 @@ public class PhoneNumbersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PhoneNumbersClient phoneNumbersClient = PhoneNumbersClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -948,7 +985,14 @@ public class PhoneNumbersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PhoneNumbersSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -969,7 +1013,7 @@ public class PhoneNumbersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PhoneNumbersClient phoneNumbersClient = PhoneNumbersClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1008,7 +1052,7 @@ public class PhoneNumbersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PhoneNumbersClient phoneNumbersClient = PhoneNumbersClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = phoneNumbersClient.getLocation(request);
@@ -1024,7 +1068,13 @@ public class PhoneNumbersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PhoneNumbersSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -1033,7 +1083,7 @@ public class PhoneNumbersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PhoneNumbersClient phoneNumbersClient = PhoneNumbersClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = phoneNumbersClient.getLocationCallable().futureCall(request);

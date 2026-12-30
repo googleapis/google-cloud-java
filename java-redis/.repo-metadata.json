@@ -12,5 +12,5 @@
   "distribution_name": "com.google.cloud:google-cloud-redis",
   "api_id": "redis.googleapis.com",
   "library_type": "GAPIC_AUTO",
-  "issue_tracker": "https://issuetracker.google.com/savedsearches/5169231"
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=1288776\u0026template=1161103"
 }

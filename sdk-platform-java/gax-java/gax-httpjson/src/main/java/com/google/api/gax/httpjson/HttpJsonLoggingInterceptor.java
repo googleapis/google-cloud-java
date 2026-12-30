@@ -30,6 +30,7 @@
 
 package com.google.api.gax.httpjson;
 
+import static com.google.api.gax.logging.LoggingUtils.isLoggingEnabled;
 import static com.google.api.gax.logging.LoggingUtils.logRequest;
 import static com.google.api.gax.logging.LoggingUtils.logResponse;
 import static com.google.api.gax.logging.LoggingUtils.recordResponseHeaders;
@@ -67,21 +68,29 @@ public class HttpJsonLoggingInterceptor implements HttpJsonClientInterceptor {
       @Override
       public void start(
           HttpJsonClientCall.Listener<RespT> responseListener, HttpJsonMetadata headers) {
-        recordServiceRpcAndRequestHeaders(
-            null, // service name is not available for http requests
-            method.getFullMethodName(),
-            endpoint,
-            httpJsonMetadataToMap(headers),
-            logDataBuilder,
-            LOGGER_PROVIDER);
+        // LoggingUtils checks isLoggingEnabled() internally, but guarding the call site avoids
+        // evaluating httpJsonMetadataToMap(headers) when logging is disabled.
+        if (isLoggingEnabled()) {
+          recordServiceRpcAndRequestHeaders(
+              null, // service name is not available for http requests
+              method.getFullMethodName(),
+              endpoint,
+              httpJsonMetadataToMap(headers),
+              logDataBuilder,
+              LOGGER_PROVIDER);
+        }
 
         Listener<RespT> forwardingResponseListener =
             new SimpleForwardingHttpJsonClientCallListener<RespT>(responseListener) {
 
               @Override
               public void onHeaders(HttpJsonMetadata responseHeaders) {
-                recordResponseHeaders(
-                    httpJsonMetadataToMap(responseHeaders), logDataBuilder, LOGGER_PROVIDER);
+                // Guard the call site so httpJsonMetadataToMap(responseHeaders) is not evaluated
+                // before LoggingUtils checks isLoggingEnabled().
+                if (isLoggingEnabled()) {
+                  recordResponseHeaders(
+                      httpJsonMetadataToMap(responseHeaders), logDataBuilder, LOGGER_PROVIDER);
+                }
                 super.onHeaders(responseHeaders);
               }
 
@@ -93,7 +102,11 @@ public class HttpJsonLoggingInterceptor implements HttpJsonClientInterceptor {
 
               @Override
               public void onClose(int statusCode, HttpJsonMetadata trailers) {
-                logResponse(String.valueOf(statusCode), logDataBuilder, LOGGER_PROVIDER);
+                // Guard the call site so String.valueOf(statusCode) is not evaluated before
+                // LoggingUtils checks isLoggingEnabled().
+                if (isLoggingEnabled()) {
+                  logResponse(String.valueOf(statusCode), logDataBuilder, LOGGER_PROVIDER);
+                }
                 super.onClose(statusCode, trailers);
               }
             };

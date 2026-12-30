@@ -98,15 +98,28 @@ class ReadWriteTransaction extends AbstractMultiUseTransaction {
   private static final AttributeKey<Boolean> TRANSACTION_RETRIED =
       AttributeKey.booleanKey("transaction.retried");
   private static final Logger logger = Logger.getLogger(ReadWriteTransaction.class.getName());
+  private static final long KEEP_ALIVE_THREAD_TIMEOUT_SECONDS = 60L;
   private static final ThreadFactory KEEP_ALIVE_THREAD_FACTORY =
       ThreadFactoryUtil.createVirtualOrPlatformDaemonThreadFactory(
           "read-write-transaction-keep-alive", true);
-  private static final ScheduledThreadPoolExecutor KEEP_ALIVE_SERVICE = createKeepAliveService();
+  private static final ScheduledThreadPoolExecutor KEEP_ALIVE_SERVICE =
+      createKeepAliveService(KEEP_ALIVE_THREAD_TIMEOUT_SECONDS, TimeUnit.SECONDS);
 
-  private static ScheduledThreadPoolExecutor createKeepAliveService() {
+  /**
+   * Creates the single-threaded keep-alive executor with immediate task removal on cancel and idle
+   * core-thread expiration so finished transactions do not keep a worker thread alive.
+   */
+  @VisibleForTesting
+  static ScheduledThreadPoolExecutor createKeepAliveService(long keepAliveTime, TimeUnit timeUnit) {
+    Preconditions.checkArgument(keepAliveTime > 0, "keepAliveTime must be > 0");
+    Preconditions.checkNotNull(timeUnit, "timeUnit must not be null");
     ScheduledThreadPoolExecutor executor =
         new ScheduledThreadPoolExecutor(1, KEEP_ALIVE_THREAD_FACTORY);
     executor.setRemoveOnCancelPolicy(true);
+    // Keep-alive time must be set before enabling core-thread timeout on Java 8, where the default
+    // keep-alive is 0 and allowCoreThreadTimeOut(true) otherwise throws IllegalArgumentException.
+    executor.setKeepAliveTime(keepAliveTime, timeUnit);
+    executor.allowCoreThreadTimeOut(true);
     return executor;
   }
 

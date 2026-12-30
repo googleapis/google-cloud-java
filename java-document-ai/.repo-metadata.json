@@ -12,5 +12,5 @@
   "distribution_name": "com.google.cloud:google-cloud-document-ai",
   "api_id": "documentai.googleapis.com",
   "library_type": "GAPIC_AUTO",
-  "issue_tracker": "https://issuetracker.google.com/savedsearches/559755"
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=1132231\u0026template=1639002"
 }

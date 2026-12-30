@@ -48,7 +48,20 @@ import java.util.List;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
-/** This class contains a list of standard error messages that returns from server. */
+/**
+ * Structured error details returned by a Google Cloud API server following <a
+ * href="https://google.aip.dev/193#statusdetails">AIP-193: Errors</a>.
+ *
+ * <p>Obtain an instance from {@link ApiException#getErrorDetails()}. Start with {@link
+ * #getErrorInfo()} for stable, machine-readable error identifiers ({@code reason}, {@code domain},
+ * and {@code metadata}). Each typed accessor returns the matching standard {@code com.google.rpc}
+ * detail message, or {@code null} if that detail type is not present.
+ *
+ * <p>Over gRPC, both standard {@code com.google.rpc} details and custom protobuf details (unpacked
+ * via {@link #getMessage(java.lang.Class) getMessage(Class)}) are available. Over HTTP/JSON, only
+ * the standard {@code com.google.rpc} detail types exposed by the typed accessors below are parsed
+ * from error responses, and unrecognized custom detail types are dropped.
+ */
 @NullMarked
 @AutoValue
 public abstract class ErrorDetails {
@@ -62,8 +75,14 @@ public abstract class ErrorDetails {
   }
 
   /**
-   * Describes when the clients can retry a failed request. Clients could ignore the recommendation
-   * here or retry when this information is missing from error responses.
+   * Returns the <a
+   * href="https://docs.cloud.google.com/java/docs/reference/proto-google-common-protos/latest/com.google.rpc.RetryInfo">RetryInfo</a>
+   * detail specifying how long the server suggests waiting before retrying a failed request, or
+   * {@code null} if absent.
+   *
+   * <p>For details on GAX automatic retries, see <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">Configure client-side
+   * retries</a>.
    */
   public @Nullable RetryInfo getRetryInfo() {
     return unpack(RetryInfo.class);
@@ -119,8 +138,16 @@ public abstract class ErrorDetails {
   }
 
   /**
-   * Attempt to unpack a non-default error message type {@code T}. The first occurrence of a {@code
-   * T} is returned, null otherwise.
+   * Unpacks an error detail matching {@code messageClass}, or returns {@code null} if no matching
+   * detail is present.
+   *
+   * <p>Over gRPC, this can unpack both standard {@code com.google.rpc} messages and custom protobuf
+   * detail types defined by a service. Over HTTP/JSON, custom detail types (types outside the
+   * standard {@code com.google.rpc} error details) are dropped during error parsing, so this
+   * returns {@code null} for them.
+   *
+   * @throws ProtocolBufferParsingException if a matching detail is found but its protobuf payload
+   *     cannot be unpacked
    */
   public <T extends Message> @Nullable T getMessage(Class<T> messageClass) {
     return unpack(messageClass);

@@ -23,7 +23,9 @@ import static com.google.common.base.Preconditions.checkState;
 
 import com.google.api.core.ApiFuture;
 import com.google.api.core.ApiFutureCallback;
+import com.google.api.core.ApiFutureToListenableFuture;
 import com.google.api.core.ApiFutures;
+import com.google.api.core.ListenableFutureToApiFuture;
 import com.google.api.core.SettableApiFuture;
 import com.google.api.gax.core.ExecutorProvider;
 import com.google.cloud.grpc.GcpManagedChannel.ChannelAffinityRef;
@@ -37,6 +39,9 @@ import com.google.cloud.spanner.SessionClient.SessionOption;
 import com.google.cloud.spanner.SessionImpl.SessionTransaction;
 import com.google.cloud.spanner.spi.v1.SpannerRpc;
 import com.google.common.annotations.VisibleForTesting;
+import com.google.common.base.Throwables;
+import com.google.common.util.concurrent.Futures;
+import com.google.common.util.concurrent.ListenableFuture;
 import com.google.common.util.concurrent.MoreExecutors;
 import com.google.protobuf.ByteString;
 import com.google.spanner.v1.DirectedReadOptions;
@@ -48,11 +53,23 @@ import com.google.spanner.v1.MultiplexedSessionPrecommitToken;
 import com.google.spanner.v1.PartialResultSet;
 import com.google.spanner.v1.ReadRequest;
 import com.google.spanner.v1.RequestOptions;
+import com.google.spanner.v1.RequestOptions.ClientContext;
 import com.google.spanner.v1.Transaction;
 import com.google.spanner.v1.TransactionSelector;
+import io.grpc.Context;
 import io.opentelemetry.api.common.Attributes;
 import java.util.Map;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Executor;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.function.Consumer;
+import java.util.function.Function;
 import java.util.logging.Logger;
 import javax.annotation.concurrent.GuardedBy;
 import org.jspecify.annotations.Nullable;
@@ -191,6 +208,12 @@ abstract class AbstractReadContext
 
   protected static final String RESULT_SET_CLOSED_BEFORE_ID_RETURNED_MESSAGE =
       "ResultSet was closed before a transaction id was returned";
+
+  /**
+   * Default maximum time a concurrent statement waits for the first statement carrying an inlined
+   * {@code BeginTransaction} option to return a transaction ID.
+   */
+  static final long DEFAULT_WAIT_FOR_TRANSACTION_TIMEOUT_MILLIS = 60_000L;
 
   AbstractReadContext(Builder<?, ?> builder) {
     this.session = builder.session;
@@ -360,11 +383,23 @@ abstract class AbstractReadContext
   }
 
   RequestOptions buildRequestOptions(Options options) {
+    return buildRequestOptions(options, false, null);
+  }
+
+  RequestOptions buildRequestOptions(
+      Options options,
+      boolean hasPreexistingRequestTag,
+      @Nullable ClientContext preexistingClientContext) {
     RequestOptions.Builder builder = options.toRequestOptionsProto(false).toBuilder();
-    RequestOptions.ClientContext defaultClientContext =
-        session.getSpanner().getOptions().getClientContext();
-    if (defaultClientContext != null) {
-      RequestOptions.ClientContext.Builder clientContextBuilder = defaultClientContext.toBuilder();
+    ClientContext defaultClientContext = session.getSpanner().getOptions().getClientContext();
+    if (defaultClientContext != null || preexistingClientContext != null) {
+      ClientContext.Builder clientContextBuilder =
+          defaultClientContext == null
+              ? RequestOptions.ClientContext.newBuilder()
+              : defaultClientContext.toBuilder();
+      if (preexistingClientContext != null) {
+        clientContextBuilder.mergeFrom(preexistingClientContext);
+      }
       if (builder.hasClientContext()) {
         clientContextBuilder.mergeFrom(builder.getClientContext());
       }
@@ -376,7 +411,8 @@ abstract class AbstractReadContext
       if (!getTransactionTag().isEmpty()) {
         builder.setTransactionTag(getTransactionTag());
       }
-    } else if (session.getSpanner().getOptions().isAutoTaggingEnabled()
+    } else if (!hasPreexistingRequestTag
+        && session.getSpanner().getOptions().isAutoTaggingEnabled()
         && builder.getRequestTag().isEmpty()) {
       // Read-only contexts (both single-use and multi-use) do not support transaction-level tags.
       // We lazily resolve and populate the request tag instead.
@@ -392,9 +428,8 @@ abstract class AbstractReadContext
   }
 
   ExecuteSqlRequest.Builder getExecuteSqlRequestBuilder(
-      Statement statement, QueryMode queryMode, Options options, boolean withTransactionSelector) {
-    return getExecuteSqlRequest(
-            statement, queryMode, options, /* partitionToken= */ null, withTransactionSelector)
+      Statement statement, QueryMode queryMode, Options options) {
+    return getExecuteSqlRequest(statement, queryMode, options, /* partitionToken= */ null)
         .getBuilder();
   }
 
@@ -402,20 +437,9 @@ abstract class AbstractReadContext
       Statement statement,
       QueryMode queryMode,
       Options options,
-      @Nullable ByteString partitionToken,
-      boolean withTransactionSelector) {
+      @Nullable ByteString partitionToken) {
     ExecuteSqlRequest.Builder builder =
-        ExecuteSqlRequest.newBuilder().setSql(statement.getSql()).setQueryMode(queryMode);
-    addParameters(builder, statement.getParameters());
-    if (withTransactionSelector) {
-      TransactionSelector selector = getTransactionSelector();
-      if (selector != null) {
-        builder.setTransaction(selector);
-      }
-    }
-    if (!isReadOnly()) {
-      builder.setSeqno(getSeqNo());
-    }
+        statement.toExecuteSqlRequestBuilder().setQueryMode(queryMode);
     if (options.hasLastStatement()) {
       builder.setLastStatement(options.isLastStatement());
     }
@@ -459,14 +483,9 @@ abstract class AbstractReadContext
       idx++;
     }
 
-    TransactionSelector selector = getTransactionSelector();
-    if (selector != null) {
-      builder.setTransaction(selector);
-    }
     if (options.hasLastStatement()) {
       builder.setLastStatements(options.isLastStatement());
     }
-    builder.setSeqno(getSeqNo());
     builder.setRequestOptions(buildRequestOptions(options));
     return builder;
   }
@@ -483,11 +502,28 @@ abstract class AbstractReadContext
             this.span,
             this.tracer,
             attributes,
-            this.session.getErrorHandler(),
             request.getRetrySettings(this.rpc),
             request.getRetryableCodes(this.rpc),
             this.session.getRequestIdCreator()) {
           private volatile boolean closed;
+          private boolean transactionSelectorResolved;
+
+          @Override
+          @Nullable ApiFuture<@Nullable TransactionSelector> resolveTransactionSelectorAsync(
+              ScheduledExecutorService scheduler) {
+            if (request.hasTransaction() || transactionSelectorResolved) {
+              return null;
+            }
+            return getTransactionSelectorAsync(scheduler);
+          }
+
+          @Override
+          void applyResolvedTransactionSelector(@Nullable TransactionSelector selector) {
+            transactionSelectorResolved = true;
+            if (selector != null) {
+              request.setTransaction(selector);
+            }
+          }
 
           @Override
           CloseableIterator<PartialResultSet> startStream(
@@ -511,9 +547,10 @@ abstract class AbstractReadContext
             //    resumeToken means the first response chunk (and its Transaction metadata) has
             //    already been processed, so we replace the BeginTransaction selector with the
             //    transaction ID selector for the resumed stream.
-            if ((resumeToken == null && !request.hasTransaction())
+            if ((resumeToken == null && !request.hasTransaction() && !transactionSelectorResolved)
                 || (resumeToken != null && request.isWithBeginTransaction())) {
               TransactionSelector selector = getTransactionSelector();
+              transactionSelectorResolved = true;
               if (selector != null) {
                 request.setTransaction(selector);
               }
@@ -541,6 +578,9 @@ abstract class AbstractReadContext
               onClosedBeforeStreamStarted(withBeginTransaction);
               return stream;
             }
+            if (!isReadOnly()) {
+              request.setSeqnoIfUnset(AbstractReadContext.this::getSeqNo);
+            }
             SpannerRpc.StreamingCall call;
             try {
               call =
@@ -557,11 +597,6 @@ abstract class AbstractReadContext
             session.markUsed(clock.instant());
             stream.setCall(call);
             return stream;
-          }
-
-          @Override
-          boolean prepareIteratorForRetryOnDifferentGrpcChannel() {
-            return AbstractReadContext.this.prepareRetryOnDifferentGrpcChannel();
           }
 
           @Override
@@ -594,10 +629,29 @@ abstract class AbstractReadContext
       final ByteString partitionToken) {
     beforeReadOrQuery();
     return createStreamingResultSet(
-        getExecuteSqlRequest(
-            statement, queryMode, options, partitionToken, /* withTransactionSelector= */ false),
+        getExecuteSqlRequest(statement, queryMode, options, partitionToken),
         this.tracer.createStatementAttributes(statement, options),
         options);
+  }
+
+  ResultSet executeQueryInternalWithOptions(
+      final ExecuteSqlRequest executeSqlRequest,
+      final @Nullable Options options,
+      final ByteString partitionToken) {
+    beforeReadOrQuery();
+    // Parameters are already serialized in executeSqlRequest for RPC execution. This Statement is
+    // created with only the SQL text to provide context for tracing and error logs.
+    Statement statement = Statement.of(executeSqlRequest.getSql());
+    ExecuteSqlRequest.Builder builder = executeSqlRequest.toBuilder();
+    builder.setQueryMode(QueryMode.NORMAL);
+    builder.setQueryOptions(buildQueryOptions(executeSqlRequest.getQueryOptions()));
+    Options effectiveOptions = options == null ? Options.fromQueryOptions() : options;
+    ReadOrQueryRequest.Query request =
+        ReadOrQueryRequest.forQuery(this, builder, statement, effectiveOptions, partitionToken);
+    return createStreamingResultSet(
+        request,
+        this.tracer.createStatementAttributes(statement, effectiveOptions),
+        effectiveOptions);
   }
 
   static Map<SpannerRpc.Option, ?> getChannelHintOptions(
@@ -670,14 +724,149 @@ abstract class AbstractReadContext
   abstract TransactionSelector getTransactionSelector();
 
   /**
+   * Returns a future resolving to the {@link TransactionSelector} for a statement on this context
+   * without blocking the calling thread when another statement's inlined {@code BeginTransaction}
+   * is still in flight.
+   *
+   * <p><b>Claimant contract:</b> if the returned selector has {@link
+   * TransactionSelector#hasBegin()}, the caller claimed the inlined {@code BeginTransaction} and
+   * must settle the transaction ID future via {@link #onTransactionMetadata}, {@link #onError},
+   * {@link #onDone}, {@link #onStartFailed}, or {@link #onClosedBeforeStreamStarted}. Failing to do
+   * so leaves waiting sibling statements stalled until the timeout expires.
+   *
+   * <p><b>Completion thread:</b> when awaiting another statement's inlined {@code
+   * BeginTransaction}, the returned future completes on whichever thread settles the claimant (for
+   * example, a gRPC callback thread or a consumer thread inside {@code next()}), or on {@code
+   * scheduler} if the wait times out. Callers chaining expensive or blocking work should provide an
+   * explicit executor rather than {@code MoreExecutors.directExecutor()}.
+   */
+  ApiFuture<@Nullable TransactionSelector> getTransactionSelectorAsync(
+      ScheduledExecutorService scheduler) {
+    checkNotNull(scheduler);
+    return ApiFutures.immediateFuture(getTransactionSelector());
+  }
+
+  static TransactionSelector transactionSelectorForId(ByteString transactionId) {
+    return TransactionSelector.newBuilder().setId(transactionId).build();
+  }
+
+  /**
+   * Awaits {@code transactionIdFuture} synchronously with a timeout, translating failures and
+   * timeouts consistently with {@link #awaitTransactionSelectorAsync}.
+   */
+  static TransactionSelector awaitTransactionSelector(
+      ApiFuture<ByteString> transactionIdFuture,
+      long timeoutMillis,
+      Function<Throwable, SpannerException> errorTranslator,
+      Function<TimeoutException, SpannerException> timeoutTranslator) {
+    try {
+      return transactionSelectorForId(
+          transactionIdFuture.get(timeoutMillis, TimeUnit.MILLISECONDS));
+    } catch (ExecutionException executionException) {
+      throw errorTranslator.apply(executionException.getCause());
+    } catch (TimeoutException timeoutException) {
+      throw timeoutTranslator.apply(timeoutException);
+    } catch (InterruptedException interruptedException) {
+      Thread.currentThread().interrupt();
+      throw SpannerExceptionFactory.newSpannerExceptionForCancellation(null, interruptedException);
+    } catch (CancellationException cancellationException) {
+      throw errorTranslator.apply(cancellationException);
+    }
+  }
+
+  /**
+   * Awaits {@code transactionIdFuture} non-blockingly with a timeout scheduled on {@code
+   * scheduler}, without cancelling {@code transactionIdFuture} if this wait times out or is
+   * cancelled.
+   */
+  static ApiFuture<ByteString> awaitTransactionIdAsync(
+      ApiFuture<ByteString> transactionIdFuture,
+      long timeoutMillis,
+      ScheduledExecutorService scheduler,
+      Function<Throwable, SpannerException> errorTranslator,
+      Function<TimeoutException, SpannerException> timeoutTranslator) {
+    checkNotNull(transactionIdFuture);
+    checkNotNull(scheduler);
+    checkNotNull(errorTranslator);
+    checkNotNull(timeoutTranslator);
+    ListenableFuture<ByteString> nonCancellableSource =
+        Futures.nonCancellationPropagating(new ApiFutureToListenableFuture<>(transactionIdFuture));
+    ListenableFuture<ByteString> withTimeout;
+    try {
+      withTimeout =
+          Futures.withTimeout(
+              nonCancellableSource, timeoutMillis, TimeUnit.MILLISECONDS, scheduler);
+    } catch (RejectedExecutionException rejectedExecutionException) {
+      return ApiFutures.immediateFailedFuture(
+          SpannerExceptionFactory.asSpannerException(rejectedExecutionException));
+    }
+    return new ListenableFutureToApiFuture<>(
+        Futures.catching(
+            withTimeout,
+            Throwable.class,
+            throwable -> {
+              throw throwable instanceof TimeoutException
+                  ? timeoutTranslator.apply((TimeoutException) throwable)
+                  : errorTranslator.apply(throwable);
+            },
+            MoreExecutors.directExecutor()));
+  }
+
+  /**
+   * Awaits {@code transactionIdFuture} non-blockingly with a timeout scheduled on {@code
+   * scheduler}, wrapping the resolved transaction ID in a {@link TransactionSelector}.
+   */
+  static ApiFuture<TransactionSelector> awaitTransactionSelectorAsync(
+      ApiFuture<ByteString> transactionIdFuture,
+      long timeoutMillis,
+      ScheduledExecutorService scheduler,
+      Function<Throwable, SpannerException> errorTranslator,
+      Function<TimeoutException, SpannerException> timeoutTranslator) {
+    return ApiFutures.transform(
+        awaitTransactionIdAsync(
+            transactionIdFuture, timeoutMillis, scheduler, errorTranslator, timeoutTranslator),
+        AbstractReadContext::transactionSelectorForId,
+        MoreExecutors.directExecutor());
+  }
+
+  /**
+   * Runs {@code task} on {@code executor} with {@code callerContext} active during both submission
+   * and execution.
+   *
+   * <p>Callers use this instead of passing {@code executor} directly to {@link
+   * ApiFuture#addListener(Runnable, Executor)}: {@code addListener} catches and logs {@link
+   * RejectedExecutionException}, which would leave waiting futures unresolved if {@code executor}
+   * shuts down. Any throwable raised after {@code task} has started running (for example, on an
+   * inline executor) is rethrown instead of passed to {@code onRejected}.
+   */
+  static void executeOnScheduler(
+      Executor executor, Context callerContext, Runnable task, Consumer<Throwable> onRejected) {
+    AtomicBoolean started = new AtomicBoolean(false);
+    Runnable trackedTask =
+        callerContext.wrap(
+            () -> {
+              started.set(true);
+              task.run();
+            });
+    callerContext.run(
+        () -> {
+          try {
+            executor.execute(trackedTask);
+          } catch (Throwable throwable) {
+            if (started.get()) {
+              Throwables.throwIfUnchecked(throwable);
+              throw new AssertionError(throwable);
+            }
+            onRejected.accept(throwable);
+          }
+        });
+  }
+
+  /**
    * Channel hint to be used for a transaction. This enables soft-stickiness per transaction by
    * ensuring all RPCs within a transaction land up on the same channel.
    */
   abstract Map<SpannerRpc.Option, ?> getTransactionChannelHint();
-
-  boolean prepareRetryOnDifferentGrpcChannel() {
-    return false;
-  }
 
   /**
    * Returns the transaction tag for this {@link AbstractReadContext} or <code>null</code> if this

@@ -83,6 +83,15 @@ public final class RegisterGcpRequest extends com.google.protobuf.GeneratedMessa
    * Required. The name of the developer registration to be created for the
    * merchant account that the GCP will be registered with. Format:
    * `accounts/{account}/developerRegistration`
+   * The {account} used must be the same account where user calling this API
+   * method is directly added to.
+   *
+   * Note: The account used must be a production account (can't be a
+   * [test
+   * account](https://developers.google.com/merchant/api/guides/accounts/test-accounts))
+   * and must have a [verified
+   * website](https://support.google.com/merchants/answer/11586344) in Merchant
+   * Center.
    * </pre>
    *
    * <code>
@@ -111,6 +120,15 @@ public final class RegisterGcpRequest extends com.google.protobuf.GeneratedMessa
    * Required. The name of the developer registration to be created for the
    * merchant account that the GCP will be registered with. Format:
    * `accounts/{account}/developerRegistration`
+   * The {account} used must be the same account where user calling this API
+   * method is directly added to.
+   *
+   * Note: The account used must be a production account (can't be a
+   * [test
+   * account](https://developers.google.com/merchant/api/guides/accounts/test-accounts))
+   * and must have a [verified
+   * website](https://support.google.com/merchants/answer/11586344) in Merchant
+   * Center.
    * </pre>
    *
    * <code>
@@ -547,6 +565,15 @@ public final class RegisterGcpRequest extends com.google.protobuf.GeneratedMessa
      * Required. The name of the developer registration to be created for the
      * merchant account that the GCP will be registered with. Format:
      * `accounts/{account}/developerRegistration`
+     * The {account} used must be the same account where user calling this API
+     * method is directly added to.
+     *
+     * Note: The account used must be a production account (can't be a
+     * [test
+     * account](https://developers.google.com/merchant/api/guides/accounts/test-accounts))
+     * and must have a [verified
+     * website](https://support.google.com/merchants/answer/11586344) in Merchant
+     * Center.
      * </pre>
      *
      * <code>
@@ -574,6 +601,15 @@ public final class RegisterGcpRequest extends com.google.protobuf.GeneratedMessa
      * Required. The name of the developer registration to be created for the
      * merchant account that the GCP will be registered with. Format:
      * `accounts/{account}/developerRegistration`
+     * The {account} used must be the same account where user calling this API
+     * method is directly added to.
+     *
+     * Note: The account used must be a production account (can't be a
+     * [test
+     * account](https://developers.google.com/merchant/api/guides/accounts/test-accounts))
+     * and must have a [verified
+     * website](https://support.google.com/merchants/answer/11586344) in Merchant
+     * Center.
      * </pre>
      *
      * <code>
@@ -601,6 +637,15 @@ public final class RegisterGcpRequest extends com.google.protobuf.GeneratedMessa
      * Required. The name of the developer registration to be created for the
      * merchant account that the GCP will be registered with. Format:
      * `accounts/{account}/developerRegistration`
+     * The {account} used must be the same account where user calling this API
+     * method is directly added to.
+     *
+     * Note: The account used must be a production account (can't be a
+     * [test
+     * account](https://developers.google.com/merchant/api/guides/accounts/test-accounts))
+     * and must have a [verified
+     * website](https://support.google.com/merchants/answer/11586344) in Merchant
+     * Center.
      * </pre>
      *
      * <code>
@@ -627,6 +672,15 @@ public final class RegisterGcpRequest extends com.google.protobuf.GeneratedMessa
      * Required. The name of the developer registration to be created for the
      * merchant account that the GCP will be registered with. Format:
      * `accounts/{account}/developerRegistration`
+     * The {account} used must be the same account where user calling this API
+     * method is directly added to.
+     *
+     * Note: The account used must be a production account (can't be a
+     * [test
+     * account](https://developers.google.com/merchant/api/guides/accounts/test-accounts))
+     * and must have a [verified
+     * website](https://support.google.com/merchants/answer/11586344) in Merchant
+     * Center.
      * </pre>
      *
      * <code>
@@ -649,6 +703,15 @@ public final class RegisterGcpRequest extends com.google.protobuf.GeneratedMessa
      * Required. The name of the developer registration to be created for the
      * merchant account that the GCP will be registered with. Format:
      * `accounts/{account}/developerRegistration`
+     * The {account} used must be the same account where user calling this API
+     * method is directly added to.
+     *
+     * Note: The account used must be a production account (can't be a
+     * [test
+     * account](https://developers.google.com/merchant/api/guides/accounts/test-accounts))
+     * and must have a [verified
+     * website](https://support.google.com/merchants/answer/11586344) in Merchant
+     * Center.
      * </pre>
      *
      * <code>

@@ -16,11 +16,21 @@
 package com.google.cloud.bigtable.data.v2.stub.metrics;
 
 /**
- * Set {@link
- * com.google.cloud.bigtable.data.v2.BigtableDataSettings.Builder#setMetricsProvider(MetricsProvider)},
- * to {@link DefaultMetricsProvider#INSTANCE} to enable collecting and export client side metrics
- * https://cloud.google.com/bigtable/docs/client-side-metrics. This is the default setting in {@link
- * com.google.cloud.bigtable.data.v2.BigtableDataSettings}.
+ * The default {@link MetricsProvider}: no caller-owned OpenTelemetry destination is configured.
+ *
+ * <p>This is the default setting for {@link
+ * com.google.cloud.bigtable.data.v2.BigtableDataSettings.Builder#setMetricsProvider(MetricsProvider)}
+ * and {@link
+ * com.google.cloud.bigtable.data.v2.stub.EnhancedBigtableStubSettings.Builder#setMetricsProvider(MetricsProvider)}.
+ * To export client-side metrics to a caller-owned OpenTelemetry instance, configure {@link
+ * CustomOpenTelemetryMetricsProvider}.
+ *
+ * <p>Built-in Cloud Monitoring export ({@code bigtable.googleapis.com/internal/client/*}) is
+ * enabled by default and controlled separately by {@link
+ * com.google.cloud.bigtable.data.v2.BigtableDataSettings.Builder#disableInternalMetrics()} and
+ * {@link
+ * com.google.cloud.bigtable.data.v2.stub.EnhancedBigtableStubSettings.Builder#disableInternalMetrics()};
+ * this provider does not control built-in Cloud Monitoring export.
  */
 public final class DefaultMetricsProvider implements MetricsProvider {
 

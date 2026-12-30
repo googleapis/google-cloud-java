@@ -30,12 +30,12 @@ public interface GitHubEnterpriseConfigOrBuilder
    *
    *
    * <pre>
-   * The full resource name for the GitHubEnterpriseConfig
+   * Identifier. The full resource name for the GitHubEnterpriseConfig
    * For example:
    * "projects/{$project_id}/locations/{$location_id}/githubEnterpriseConfigs/{$config_id}"
    * </pre>
    *
-   * <code>string name = 7;</code>
+   * <code>string name = 7 [(.google.api.field_behavior) = IDENTIFIER];</code>
    *
    * @return The name.
    */
@@ -45,12 +45,12 @@ public interface GitHubEnterpriseConfigOrBuilder
    *
    *
    * <pre>
-   * The full resource name for the GitHubEnterpriseConfig
+   * Identifier. The full resource name for the GitHubEnterpriseConfig
    * For example:
    * "projects/{$project_id}/locations/{$location_id}/githubEnterpriseConfigs/{$config_id}"
    * </pre>
    *
-   * <code>string name = 7;</code>
+   * <code>string name = 7 [(.google.api.field_behavior) = IDENTIFIER];</code>
    *
    * @return The bytes for name.
    */

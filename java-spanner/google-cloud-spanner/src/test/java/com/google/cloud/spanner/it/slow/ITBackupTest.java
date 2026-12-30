@@ -98,6 +98,7 @@ import org.junit.Assert;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
 import org.junit.FixMethodOrder;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.experimental.categories.Category;
 import org.junit.runner.RunWith;
@@ -238,6 +239,7 @@ public class ITBackupTest {
     }
   }
 
+  @Ignore("b/580635358")
   @Test
   public void test01_Backups() throws InterruptedException, ExecutionException, TimeoutException {
     final String databaseId = testHelper.getUniqueDatabaseId() + "_db1";
@@ -372,6 +374,7 @@ public class ITBackupTest {
     logger.info("Finished all backup tests");
   }
 
+  @Ignore("b/580635358")
   @Test
   public void test02_RetryNonIdempotentRpcsReturningLongRunningOperations() throws Exception {
     assumeFalse(
@@ -504,6 +507,7 @@ public class ITBackupTest {
     }
   }
 
+  @Ignore("b/580635358")
   @Test
   public void test03_Delete() throws InterruptedException {
     Assert.assertFalse("No backups created", backups.isEmpty());

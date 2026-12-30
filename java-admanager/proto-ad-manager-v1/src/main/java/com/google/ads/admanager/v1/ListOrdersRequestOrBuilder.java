@@ -136,7 +136,6 @@ public interface ListOrdersRequestOrBuilder
    * * `externalOrderId`
    * * `impressionsDelivered`
    * * `name`
-   * * `orderId`
    * * `poNumber`
    * * `programmatic`
    * * `salesperson`
@@ -184,7 +183,6 @@ public interface ListOrdersRequestOrBuilder
    * * `externalOrderId`
    * * `impressionsDelivered`
    * * `name`
-   * * `orderId`
    * * `poNumber`
    * * `programmatic`
    * * `salesperson`

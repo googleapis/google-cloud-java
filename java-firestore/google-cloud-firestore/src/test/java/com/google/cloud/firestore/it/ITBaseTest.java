@@ -42,9 +42,10 @@ public abstract class ITBaseTest {
    * Firestore databases can be subject to a ~30s "cold start" delay if they have not been used
    * recently, so before any tests run we "prime" the backend.
    */
-  private static final long PRIMING_TIMEOUT_MS = 45000;
+  private static final long PRIMING_TIMEOUT_MS = 70_000;
 
-  protected static final long WRITE_TIMEOUT_SECONDS = 30;
+  // Exceeds GAX's 60s totalTimeoutDuration so RPC retries complete and real ApiExceptions surface.
+  protected static final long WRITE_TIMEOUT_SECONDS = 70;
 
   private static final Logger logger = Logger.getLogger(ITBaseTest.class.getName());
 
@@ -84,7 +85,21 @@ public abstract class ITBaseTest {
   public static FirestoreOptions.Builder getOptionsBuilder() {
     FirestoreOptions.Builder optionsBuilder = FirestoreOptions.newBuilder();
 
-    optionsBuilder = optionsBuilder.setProjectId("java-review");
+    String projectPropertyName = "FIRESTORE_PROJECT_ID";
+    String projectId = System.getProperty(projectPropertyName);
+    if (projectId == null) {
+      projectId = System.getenv(projectPropertyName);
+    }
+    if (projectId == null) {
+      projectId = System.getProperty("GCLOUD_PROJECT");
+    }
+    if (projectId == null) {
+      projectId = System.getenv("GCLOUD_PROJECT");
+    }
+    if (projectId == null) {
+      projectId = "java-review";
+    }
+    optionsBuilder = optionsBuilder.setProjectId(projectId);
     String dbPropertyName = "FIRESTORE_DATABASE_ID";
     String namedDb = System.getProperty(dbPropertyName);
     if (namedDb == null) {

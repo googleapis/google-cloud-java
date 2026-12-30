@@ -21,6 +21,7 @@ import com.google.bigtable.v2.TableName;
 import com.google.cloud.bigtable.data.v2.internal.middleware.VRpc;
 import com.google.cloud.bigtable.data.v2.internal.session.SessionPoolInfo;
 import com.google.cloud.bigtable.data.v2.internal.session.VRpcDescriptor;
+import com.google.common.base.Preconditions;
 import java.time.Duration;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -35,7 +36,7 @@ public class UserApiVRpcTracer implements VRpcTracer {
 
   public UserApiVRpcTracer(
       ApiTracer apiTracer, SessionPoolInfo poolInfo, VRpcDescriptor descriptor) {
-    this.delegate = apiTracer;
+    this.delegate = Preconditions.checkNotNull(apiTracer, "apiTracer cannot be null");
     this.tableName =
         TableName.newBuilder()
             .setProject(poolInfo.getClientInfo().getInstanceName().getProjectId())

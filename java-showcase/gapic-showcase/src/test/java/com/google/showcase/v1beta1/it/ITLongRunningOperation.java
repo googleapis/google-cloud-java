@@ -31,6 +31,7 @@ import com.google.showcase.v1beta1.WaitMetadata;
 import com.google.showcase.v1beta1.WaitRequest;
 import com.google.showcase.v1beta1.WaitResponse;
 import com.google.showcase.v1beta1.it.util.TestClientInitializer;
+import java.util.Base64;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
@@ -106,11 +107,7 @@ class ITLongRunningOperation {
     try {
       long epochSecondsInFuture = Instant.now().plus(5, ChronoUnit.SECONDS).getEpochSecond();
       WaitRequest waitRequest =
-          WaitRequest.newBuilder()
-              .setSuccess(
-                  WaitResponse.newBuilder().setContent("httpjsonWaitContent_5sDelay_noRetry"))
-              .setEndTime(Timestamp.newBuilder().setSeconds(epochSecondsInFuture).build())
-              .build();
+          buildHttpJsonWaitRequest(epochSecondsInFuture, "httpjsonWaitContent_5sDelay_noRetry", 2);
       OperationFuture<WaitResponse, WaitMetadata> operationFuture =
           httpjsonClient.waitOperationCallable().futureCall(waitRequest);
       WaitResponse waitResponse = operationFuture.get();
@@ -183,11 +180,13 @@ class ITLongRunningOperation {
         TestClientInitializer.createHttpJsonEchoClientCustomWaitSettings(
             initialUnaryRetrySettings, pollingRetrySettings);
     try {
+      // Use a fixed far-future endTime (2099-01-01T00:00:00Z) instead of relative TTL so the
+      // gapic-showcase server does not stamp wall-clock nanoseconds into the standard-Base64
+      // operation name (which can produce "//" and cause HTTP/JSON URL path normalization to
+      // return 404 Not Found).
+      long farFutureEpochSeconds = 4_070_908_800L;
       WaitRequest waitRequest =
-          WaitRequest.newBuilder()
-              .setSuccess(WaitResponse.newBuilder().setContent("httpjsonWaitContent_10sDelay"))
-              .setTtl(com.google.protobuf.Duration.newBuilder().setSeconds(10))
-              .build();
+          buildHttpJsonWaitRequest(farFutureEpochSeconds, "httpjsonWaitContent_10sDelay", 0);
       OperationFuture<WaitResponse, WaitMetadata> operationFuture =
           httpjsonClient.waitOperationCallable().futureCall(waitRequest);
       assertThrows(CancellationException.class, operationFuture::get);
@@ -227,5 +226,26 @@ class ITLongRunningOperation {
       grpcClient.awaitTermination(
           TestClientInitializer.AWAIT_TERMINATION_SECONDS, TimeUnit.SECONDS);
     }
+  }
+
+  /**
+   * Builds a {@link WaitRequest} with a zero-nanosecond {@code endTime}, advancing by up to {@code
+   * maxOffsetSeconds} seconds if needed to avoid {@code "//"} in the standard Base64 encoding used
+   * by gapic-showcase for LRO operation names.
+   */
+  private static WaitRequest buildHttpJsonWaitRequest(
+      long baseEpochSeconds, String content, int maxOffsetSeconds) {
+    WaitRequest request = null;
+    for (int offset = 0; offset <= maxOffsetSeconds; offset++) {
+      request =
+          WaitRequest.newBuilder()
+              .setSuccess(WaitResponse.newBuilder().setContent(content))
+              .setEndTime(Timestamp.newBuilder().setSeconds(baseEpochSeconds + offset).build())
+              .build();
+      if (!Base64.getEncoder().encodeToString(request.toByteArray()).contains("//")) {
+        return request;
+      }
+    }
+    return request;
   }
 }

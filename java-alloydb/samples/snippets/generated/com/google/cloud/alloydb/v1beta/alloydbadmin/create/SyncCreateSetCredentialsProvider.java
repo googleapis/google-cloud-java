@@ -18,9 +18,9 @@ package com.google.cloud.alloydb.v1beta.samples;
 
 // [START alloydb_v1beta_generated_AlloyDBAdmin_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.alloydb.v1beta.AlloyDBAdminClient;
 import com.google.cloud.alloydb.v1beta.AlloyDBAdminSettings;
-import com.google.cloud.alloydb.v1beta.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,12 +33,15 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     AlloyDBAdminSettings alloyDBAdminSettings =
         AlloyDBAdminSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     AlloyDBAdminClient alloyDBAdminClient = AlloyDBAdminClient.create(alloyDBAdminSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    alloyDBAdminClient.close();
   }
 }
 // [END alloydb_v1beta_generated_AlloyDBAdmin_Create_SetCredentialsProvider_sync]

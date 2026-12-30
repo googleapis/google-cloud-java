@@ -11,5 +11,6 @@
   "repo_short": "java-infra-manager",
   "distribution_name": "com.google.cloud:google-cloud-infra-manager",
   "api_id": "config.googleapis.com",
-  "library_type": "GAPIC_AUTO"
+  "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=536700"
 }

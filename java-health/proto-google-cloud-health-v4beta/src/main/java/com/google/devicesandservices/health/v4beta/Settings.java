@@ -96,7 +96,7 @@ public final class Settings extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Distance unit is not specified.
+     * Distance unit is not specified. Not supported when updating settings.
      * </pre>
      *
      * <code>DISTANCE_UNIT_UNSPECIFIED = 0;</code>
@@ -139,7 +139,7 @@ public final class Settings extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Distance unit is not specified.
+     * Distance unit is not specified. Not supported when updating settings.
      * </pre>
      *
      * <code>DISTANCE_UNIT_UNSPECIFIED = 0;</code>
@@ -267,7 +267,7 @@ public final class Settings extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Glucose unit is not specified.
+     * Glucose unit is not specified. Not supported when updating settings.
      * </pre>
      *
      * <code>GLUCOSE_UNIT_UNSPECIFIED = 0;</code>
@@ -310,7 +310,7 @@ public final class Settings extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Glucose unit is not specified.
+     * Glucose unit is not specified. Not supported when updating settings.
      * </pre>
      *
      * <code>GLUCOSE_UNIT_UNSPECIFIED = 0;</code>
@@ -438,7 +438,7 @@ public final class Settings extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Height unit is not specified.
+     * Height unit is not specified. Not supported when updating settings.
      * </pre>
      *
      * <code>HEIGHT_UNIT_UNSPECIFIED = 0;</code>
@@ -481,7 +481,7 @@ public final class Settings extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Height unit is not specified.
+     * Height unit is not specified. Not supported when updating settings.
      * </pre>
      *
      * <code>HEIGHT_UNIT_UNSPECIFIED = 0;</code>
@@ -807,7 +807,7 @@ public final class Settings extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Swim unit is not specified.
+     * Swim unit is not specified. Not supported when updating settings.
      * </pre>
      *
      * <code>SWIM_UNIT_UNSPECIFIED = 0;</code>
@@ -850,7 +850,7 @@ public final class Settings extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Swim unit is not specified.
+     * Swim unit is not specified. Not supported when updating settings.
      * </pre>
      *
      * <code>SWIM_UNIT_UNSPECIFIED = 0;</code>
@@ -978,7 +978,7 @@ public final class Settings extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Temperature unit is not specified.
+     * Temperature unit is not specified. Not supported when updating settings.
      * </pre>
      *
      * <code>TEMPERATURE_UNIT_UNSPECIFIED = 0;</code>
@@ -1021,7 +1021,7 @@ public final class Settings extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Temperature unit is not specified.
+     * Temperature unit is not specified. Not supported when updating settings.
      * </pre>
      *
      * <code>TEMPERATURE_UNIT_UNSPECIFIED = 0;</code>
@@ -1151,7 +1151,7 @@ public final class Settings extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Weight unit is not specified.
+     * Weight unit is not specified. Not supported when updating settings.
      * </pre>
      *
      * <code>WEIGHT_UNIT_UNSPECIFIED = 0;</code>
@@ -1204,7 +1204,7 @@ public final class Settings extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Weight unit is not specified.
+     * Weight unit is not specified. Not supported when updating settings.
      * </pre>
      *
      * <code>WEIGHT_UNIT_UNSPECIFIED = 0;</code>
@@ -1345,7 +1345,7 @@ public final class Settings extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Water unit is not specified.
+     * Water unit is not specified. Not supported when updating settings.
      * </pre>
      *
      * <code>WATER_UNIT_UNSPECIFIED = 0;</code>
@@ -1398,7 +1398,7 @@ public final class Settings extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Water unit is not specified.
+     * Water unit is not specified. Not supported when updating settings.
      * </pre>
      *
      * <code>WATER_UNIT_UNSPECIFIED = 0;</code>

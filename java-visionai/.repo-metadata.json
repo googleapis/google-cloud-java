@@ -12,5 +12,6 @@
   "distribution_name": "com.google.cloud:google-cloud-visionai",
   "api_id": "visionai.googleapis.com",
   "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=187174\u0026template=1161261",
   "rpc_documentation": "https://cloud.google.com/vision-ai/docs/reference/rpc"
 }

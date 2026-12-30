@@ -173,7 +173,7 @@ public final class ListValue extends Value<List<? extends Value<?>>> {
      * Sets the list of values of this {@code ListValue} builder to {@code values}. The provided
      * list is copied.
      *
-     * @see com.google.cloud.datastore.Value.BaseBuilder#set(java.lang.Object)
+     * @see ValueBuilder#set(Object)
      */
     @Override
     public Builder set(List<? extends Value<?>> values) {

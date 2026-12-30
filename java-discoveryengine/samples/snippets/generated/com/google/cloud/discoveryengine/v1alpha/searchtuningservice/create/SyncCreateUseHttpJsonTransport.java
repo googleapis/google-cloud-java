@@ -31,11 +31,13 @@ public class SyncCreateUseHttpJsonTransport {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     SearchTuningServiceSettings searchTuningServiceSettings =
         SearchTuningServiceSettings.newHttpJsonBuilder().build();
     SearchTuningServiceClient searchTuningServiceClient =
         SearchTuningServiceClient.create(searchTuningServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    searchTuningServiceClient.close();
   }
 }
 // [END discoveryengine_v1alpha_generated_SearchTuningService_Create_UseHttpJsonTransport_sync]

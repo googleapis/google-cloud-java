@@ -82,7 +82,7 @@ public interface SpaceOrBuilder
    * .google.chat.v1.Space.Type type = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
    * </code>
    *
-   * @deprecated google.chat.v1.Space.type is deprecated. See google/chat/v1/space.proto;l=331
+   * @deprecated google.chat.v1.Space.type is deprecated. See google/chat/v1/space.proto;l=343
    * @return The enum numeric value on the wire for type.
    */
   @java.lang.Deprecated
@@ -100,7 +100,7 @@ public interface SpaceOrBuilder
    * .google.chat.v1.Space.Type type = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
    * </code>
    *
-   * @deprecated google.chat.v1.Space.type is deprecated. See google/chat/v1/space.proto;l=331
+   * @deprecated google.chat.v1.Space.type is deprecated. See google/chat/v1/space.proto;l=343
    * @return The type.
    */
   @java.lang.Deprecated
@@ -162,7 +162,7 @@ public interface SpaceOrBuilder
    *
    * <code>bool threaded = 5 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];</code>
    *
-   * @deprecated google.chat.v1.Space.threaded is deprecated. See google/chat/v1/space.proto;l=343
+   * @deprecated google.chat.v1.Space.threaded is deprecated. See google/chat/v1/space.proto;l=355
    * @return The threaded.
    */
   @java.lang.Deprecated
@@ -857,6 +857,82 @@ public interface SpaceOrBuilder
    * </code>
    */
   com.google.chat.v1.Space.PermissionSettingsOrBuilder getPermissionSettingsOrBuilder();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Session state of the space.
+   * </pre>
+   *
+   * <code>
+   * .google.chat.v1.Space.SpaceSessionState session_state = 29 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The enum numeric value on the wire for sessionState.
+   */
+  int getSessionStateValue();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Session state of the space.
+   * </pre>
+   *
+   * <code>
+   * .google.chat.v1.Space.SpaceSessionState session_state = 29 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The sessionState.
+   */
+  com.google.chat.v1.Space.SpaceSessionState getSessionState();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Timestamp at which the space's session support status becomes
+   * supported. Unset if the space does not have session support enabled.
+   * </pre>
+   *
+   * <code>
+   * .google.protobuf.Timestamp session_enable_time = 30 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return Whether the sessionEnableTime field is set.
+   */
+  boolean hasSessionEnableTime();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Timestamp at which the space's session support status becomes
+   * supported. Unset if the space does not have session support enabled.
+   * </pre>
+   *
+   * <code>
+   * .google.protobuf.Timestamp session_enable_time = 30 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The sessionEnableTime.
+   */
+  com.google.protobuf.Timestamp getSessionEnableTime();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Timestamp at which the space's session support status becomes
+   * supported. Unset if the space does not have session support enabled.
+   * </pre>
+   *
+   * <code>
+   * .google.protobuf.Timestamp session_enable_time = 30 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  com.google.protobuf.TimestampOrBuilder getSessionEnableTimeOrBuilder();
 
   /**
    *

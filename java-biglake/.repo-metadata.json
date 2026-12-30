@@ -11,5 +11,6 @@
   "repo_short": "java-biglake",
   "distribution_name": "com.google.cloud:google-cloud-biglake",
   "api_id": "biglake.googleapis.com",
-  "library_type": "GAPIC_AUTO"
+  "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=187149\u0026template=1019829"
 }

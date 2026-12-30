@@ -19,6 +19,7 @@ package com.example.spanner.jdbc;
 import static com.example.spanner.jdbc.IsolationLevel.isolationLevel;
 import static org.junit.Assume.assumeTrue;
 
+import com.google.cloud.spanner.connection.SpannerPool;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -26,7 +27,6 @@ import java.sql.Statement;
 import java.util.Properties;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
@@ -54,7 +54,7 @@ public class IsolationLevelTest {
         new GenericContainer<>(DockerImageName.parse("gcr.io/cloud-spanner-emulator/emulator"));
     emulator.withImagePullPolicy(PullPolicy.alwaysPull());
     emulator.addExposedPort(9010);
-    emulator.setWaitStrategy(Wait.forListeningPorts(9010));
+    emulator.setWaitStrategy(Wait.forLogMessage(".*gRPC server listening at.*\\n", 1));
     emulator.start();
 
     PROPERTIES.setProperty("endpoint",
@@ -85,12 +85,15 @@ public class IsolationLevelTest {
 
   @AfterClass
   public static void stopEmulator() {
-    if (emulator != null) {
-      emulator.stop();
+    try {
+      SpannerPool.closeSpannerPool();
+    } finally {
+      if (emulator != null) {
+        emulator.stop();
+      }
     }
   }
 
-  @Ignore("Flaky test: b/579438023")
   @Test
   public void testIsolationLevel() throws SQLException {
     isolationLevel("emulator-project", "my-instance", "my-database", PROPERTIES);

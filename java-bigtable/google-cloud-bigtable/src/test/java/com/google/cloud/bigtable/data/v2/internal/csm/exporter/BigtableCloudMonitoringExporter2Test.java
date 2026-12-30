@@ -23,6 +23,7 @@ import com.google.api.core.ApiFuture;
 import com.google.api.core.ApiFutures;
 import com.google.api.gax.rpc.ApiCallContext;
 import com.google.api.gax.rpc.UnaryCallable;
+import com.google.auth.Credentials;
 import com.google.cloud.bigtable.data.v2.internal.api.TableName;
 import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClientInfo;
@@ -51,6 +52,7 @@ import io.opentelemetry.sdk.metrics.internal.data.ImmutableLongPointData;
 import io.opentelemetry.sdk.metrics.internal.data.ImmutableMetricData;
 import io.opentelemetry.sdk.metrics.internal.data.ImmutableSumData;
 import io.opentelemetry.sdk.resources.Resource;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -503,6 +505,28 @@ class BigtableCloudMonitoringExporter2Test {
                 TableSchema.ZONE_ID_KEY.getKey(),
                 zone));
     assertThat(counts).containsExactly(3l, 15l);
+  }
+
+  @Test
+  public void testGetMonitoringEndpointOverrideUnsetReturnsNull() {
+    assertThat(BigtableCloudMonitoringExporter.getMonitoringEndpointOverride()).isNull();
+  }
+
+  @Test
+  public void testCreateIgnoresBlankEndpoint() throws IOException {
+    BigtableCloudMonitoringExporter created =
+        BigtableCloudMonitoringExporter.create(
+            new MetricRegistry(),
+            Suppliers.ofInstance(envInfo),
+            clientInfo,
+            null,
+            "   ",
+            Credentials.GOOGLE_DEFAULT_UNIVERSE);
+    try {
+      assertThat(created).isNotNull();
+    } finally {
+      created.close();
+    }
   }
 
   private static class FakeMetricServiceClient extends MetricServiceClient {

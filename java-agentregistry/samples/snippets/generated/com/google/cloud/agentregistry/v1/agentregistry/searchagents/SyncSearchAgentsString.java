@@ -32,7 +32,7 @@ public class SyncSearchAgentsString {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (AgentRegistryClient agentRegistryClient = AgentRegistryClient.create()) {
       String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
       for (Agent element : agentRegistryClient.searchAgents(parent).iterateAll()) {

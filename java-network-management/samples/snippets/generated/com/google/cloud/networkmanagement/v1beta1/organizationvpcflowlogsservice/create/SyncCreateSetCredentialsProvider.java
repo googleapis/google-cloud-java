@@ -18,9 +18,9 @@ package com.google.cloud.networkmanagement.v1beta1.samples;
 
 // [START networkmanagement_v1beta1_generated_OrganizationVpcFlowLogsService_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.networkmanagement.v1beta1.OrganizationVpcFlowLogsServiceClient;
 import com.google.cloud.networkmanagement.v1beta1.OrganizationVpcFlowLogsServiceSettings;
-import com.google.cloud.networkmanagement.v1beta1.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     OrganizationVpcFlowLogsServiceSettings organizationVpcFlowLogsServiceSettings =
         OrganizationVpcFlowLogsServiceSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     OrganizationVpcFlowLogsServiceClient organizationVpcFlowLogsServiceClient =
         OrganizationVpcFlowLogsServiceClient.create(organizationVpcFlowLogsServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    organizationVpcFlowLogsServiceClient.close();
   }
 }
 // [END networkmanagement_v1beta1_generated_OrganizationVpcFlowLogsService_Create_SetCredentialsProvider_sync]

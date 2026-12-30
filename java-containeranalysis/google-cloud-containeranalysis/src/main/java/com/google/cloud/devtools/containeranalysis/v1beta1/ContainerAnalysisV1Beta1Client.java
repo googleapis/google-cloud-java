@@ -60,7 +60,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ContainerAnalysisV1Beta1Client containerAnalysisV1Beta1Client =
  *     ContainerAnalysisV1Beta1Client.create()) {
  *   ResourceName resource =
@@ -191,8 +191,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * ContainerAnalysisV1Beta1Settings to create(). For example:
@@ -204,13 +205,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ContainerAnalysisV1Beta1Settings containerAnalysisV1Beta1Settings =
  *     ContainerAnalysisV1Beta1Settings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ContainerAnalysisV1Beta1Client containerAnalysisV1Beta1Client =
  *     ContainerAnalysisV1Beta1Client.create(containerAnalysisV1Beta1Settings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * containerAnalysisV1Beta1Client.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -220,11 +224,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ContainerAnalysisV1Beta1Settings containerAnalysisV1Beta1Settings =
  *     ContainerAnalysisV1Beta1Settings.newBuilder().setEndpoint(myEndpoint).build();
  * ContainerAnalysisV1Beta1Client containerAnalysisV1Beta1Client =
  *     ContainerAnalysisV1Beta1Client.create(containerAnalysisV1Beta1Settings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * containerAnalysisV1Beta1Client.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -235,11 +242,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ContainerAnalysisV1Beta1Settings containerAnalysisV1Beta1Settings =
  *     ContainerAnalysisV1Beta1Settings.newHttpJsonBuilder().build();
  * ContainerAnalysisV1Beta1Client containerAnalysisV1Beta1Client =
  *     ContainerAnalysisV1Beta1Client.create(containerAnalysisV1Beta1Settings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * containerAnalysisV1Beta1Client.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -314,7 +323,7 @@ public class ContainerAnalysisV1Beta1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContainerAnalysisV1Beta1Client containerAnalysisV1Beta1Client =
    *     ContainerAnalysisV1Beta1Client.create()) {
    *   ResourceName resource =
@@ -373,7 +382,7 @@ public class ContainerAnalysisV1Beta1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContainerAnalysisV1Beta1Client containerAnalysisV1Beta1Client =
    *     ContainerAnalysisV1Beta1Client.create()) {
    *   String resource =
@@ -429,7 +438,7 @@ public class ContainerAnalysisV1Beta1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContainerAnalysisV1Beta1Client containerAnalysisV1Beta1Client =
    *     ContainerAnalysisV1Beta1Client.create()) {
    *   SetIamPolicyRequest request =
@@ -451,7 +460,13 @@ public class ContainerAnalysisV1Beta1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified note or occurrence. Requires
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ContainerAnalysisV1Beta1Settings}.
+   *
+   * <p>Sets the access control policy on the specified note or occurrence. Requires
    * `containeranalysis.notes.setIamPolicy` or `containeranalysis.occurrences.setIamPolicy`
    * permission if the resource is a note or an occurrence, respectively.
    *
@@ -465,7 +480,7 @@ public class ContainerAnalysisV1Beta1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContainerAnalysisV1Beta1Client containerAnalysisV1Beta1Client =
    *     ContainerAnalysisV1Beta1Client.create()) {
    *   SetIamPolicyRequest request =
@@ -501,7 +516,7 @@ public class ContainerAnalysisV1Beta1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContainerAnalysisV1Beta1Client containerAnalysisV1Beta1Client =
    *     ContainerAnalysisV1Beta1Client.create()) {
    *   ResourceName resource =
@@ -555,7 +570,7 @@ public class ContainerAnalysisV1Beta1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContainerAnalysisV1Beta1Client containerAnalysisV1Beta1Client =
    *     ContainerAnalysisV1Beta1Client.create()) {
    *   String resource =
@@ -606,7 +621,7 @@ public class ContainerAnalysisV1Beta1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContainerAnalysisV1Beta1Client containerAnalysisV1Beta1Client =
    *     ContainerAnalysisV1Beta1Client.create()) {
    *   GetIamPolicyRequest request =
@@ -627,7 +642,13 @@ public class ContainerAnalysisV1Beta1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a note or an occurrence resource. Requires
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ContainerAnalysisV1Beta1Settings}.
+   *
+   * <p>Gets the access control policy for a note or an occurrence resource. Requires
    * `containeranalysis.notes.setIamPolicy` or `containeranalysis.occurrences.setIamPolicy`
    * permission if the resource is a note or occurrence, respectively.
    *
@@ -641,7 +662,7 @@ public class ContainerAnalysisV1Beta1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContainerAnalysisV1Beta1Client containerAnalysisV1Beta1Client =
    *     ContainerAnalysisV1Beta1Client.create()) {
    *   GetIamPolicyRequest request =
@@ -675,7 +696,7 @@ public class ContainerAnalysisV1Beta1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContainerAnalysisV1Beta1Client containerAnalysisV1Beta1Client =
    *     ContainerAnalysisV1Beta1Client.create()) {
    *   ResourceName resource =
@@ -735,7 +756,7 @@ public class ContainerAnalysisV1Beta1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContainerAnalysisV1Beta1Client containerAnalysisV1Beta1Client =
    *     ContainerAnalysisV1Beta1Client.create()) {
    *   String resource =
@@ -795,7 +816,7 @@ public class ContainerAnalysisV1Beta1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContainerAnalysisV1Beta1Client containerAnalysisV1Beta1Client =
    *     ContainerAnalysisV1Beta1Client.create()) {
    *   TestIamPermissionsRequest request =
@@ -817,7 +838,14 @@ public class ContainerAnalysisV1Beta1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the permissions that a caller has on the specified note or occurrence. Requires list
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContainerAnalysisV1Beta1Settings}.
+   *
+   * <p>Returns the permissions that a caller has on the specified note or occurrence. Requires list
    * permission on the project (for example, `containeranalysis.notes.list`).
    *
    * <p>The resource takes the format `projects/[PROJECT_ID]/notes/[NOTE_ID]` for notes and
@@ -830,7 +858,7 @@ public class ContainerAnalysisV1Beta1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContainerAnalysisV1Beta1Client containerAnalysisV1Beta1Client =
    *     ContainerAnalysisV1Beta1Client.create()) {
    *   TestIamPermissionsRequest request =
@@ -861,7 +889,7 @@ public class ContainerAnalysisV1Beta1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContainerAnalysisV1Beta1Client containerAnalysisV1Beta1Client =
    *     ContainerAnalysisV1Beta1Client.create()) {
    *   GeneratePackagesSummaryRequest request =
@@ -881,7 +909,14 @@ public class ContainerAnalysisV1Beta1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a summary of the packages within a given resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code generatePackagesSummary(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContainerAnalysisV1Beta1Settings}.
+   *
+   * <p>Gets a summary of the packages within a given resource.
    *
    * <p>Sample code:
    *
@@ -890,7 +925,7 @@ public class ContainerAnalysisV1Beta1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContainerAnalysisV1Beta1Client containerAnalysisV1Beta1Client =
    *     ContainerAnalysisV1Beta1Client.create()) {
    *   GeneratePackagesSummaryRequest request =
@@ -918,7 +953,7 @@ public class ContainerAnalysisV1Beta1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContainerAnalysisV1Beta1Client containerAnalysisV1Beta1Client =
    *     ContainerAnalysisV1Beta1Client.create()) {
    *   ExportSBOMRequest request = ExportSBOMRequest.newBuilder().setName("name3373707").build();
@@ -935,7 +970,13 @@ public class ContainerAnalysisV1Beta1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generates an SBOM and other dependency information for the given resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code exportSBOM(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ContainerAnalysisV1Beta1Settings}.
+   *
+   * <p>Generates an SBOM and other dependency information for the given resource.
    *
    * <p>Sample code:
    *
@@ -944,7 +985,7 @@ public class ContainerAnalysisV1Beta1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContainerAnalysisV1Beta1Client containerAnalysisV1Beta1Client =
    *     ContainerAnalysisV1Beta1Client.create()) {
    *   ExportSBOMRequest request = ExportSBOMRequest.newBuilder().setName("name3373707").build();

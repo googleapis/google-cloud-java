@@ -1,0 +1,131 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# Deterministically adds [java-<library>] title prefixes, matching GitHub labels,
+# and library owner assignees for unambiguous vertical-library issues.
+name: Deterministic Issue Triage
+
+# Enforce least-privilege job-level permissions across all jobs.
+permissions: {}
+
+on:
+  issues:
+    types: [opened, labeled]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: 'GitHub issue number to triage'
+        required: true
+        type: string
+      dry_run:
+        description: 'Log planned triage updates without modifying GitHub'
+        required: false
+        default: true
+        type: boolean
+
+jobs:
+  triage:
+    # Serialize concurrent triggers for the same issue while allowing different
+    # issues to triage in parallel.
+    concurrency:
+      group: ${{ github.workflow }}-triage-${{ github.event.issue.number || inputs.issue_number || github.run_id }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      issues: write
+    # Skip bot-triggered events and unrelated label changes (such as priority or
+    # type edits) so the workflow only runs on opened issues, API/bigquery-jdbc
+    # label additions, or manual dispatch.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (
+        github.actor != 'github-actions[bot]' &&
+        (
+          github.event.action == 'opened' ||
+          startsWith(github.event.label.name, 'api: ') ||
+          github.event.label.name == 'bigquery-jdbc'
+        )
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github
+
+      - name: Set up Go
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: .github/scripts/go.mod
+          cache: false
+
+      - name: Run deterministic issue triage
+        working-directory: .github/scripts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_ISSUE_NUMBER: ${{ inputs.issue_number }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          args=("--config=../issue_triage_config.json")
+          if [ -n "${INPUT_ISSUE_NUMBER}" ]; then
+            args+=("--issue=${INPUT_ISSUE_NUMBER}")
+          fi
+          if [ "${INPUT_DRY_RUN}" = "true" ]; then
+            args+=("--dry-run")
+          fi
+          go run ./issue_triage "${args[@]}"
+
+  report-failure:
+    # Serialize failure reporting repo-wide so simultaneous triage failures
+    # across different issues do not race to create duplicate tracking issues.
+    needs: triage
+    if: ${{ failure() && inputs.dry_run != true }}
+    concurrency:
+      group: ${{ github.workflow }}-report-failure
+      cancel-in-progress: false
+    permissions:
+      issues: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Report workflow failure
+        # Query the strongly consistent REST Issues endpoint (avoiding Search
+        # index lag) to comment on an existing open tracking issue or open a
+        # new untriaged `type: bug` issue. Never reopens closed issues so each
+        # new outage is tracked separately.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FAILURE_TITLE: "Deterministic Issue Triage workflow failed"
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          existing=$(gh api --paginate \
+            "/repos/${GITHUB_REPOSITORY}/issues?state=open&labels=type:%20bug&creator=github-actions%5Bbot%5D&per_page=100" | \
+            jq -s -r --arg title "${FAILURE_TITLE}" \
+              '(add // []) | map(select(.pull_request == null and .title == $title)) | .[0].number // empty')
+
+          if [ -n "${existing}" ]; then
+            gh issue comment "${existing}" \
+              --repo "${GITHUB_REPOSITORY}" \
+              --body "Workflow failed again: ${RUN_URL}"
+          else
+            # Apply only `type: bug` so the issue surfaces in the untriaged
+            # bug queue until an operator assigns and prioritizes it.
+            gh issue create \
+              --repo "${GITHUB_REPOSITORY}" \
+              --title "${FAILURE_TITLE}" \
+              --label "type: bug" \
+              --body "The Deterministic Issue Triage workflow failed: ${RUN_URL}"
+          fi

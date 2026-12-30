@@ -217,8 +217,9 @@ public abstract class ChannelPoolSettings {
     /**
      * Sets the maximum number of channels that can be added or removed in a single resize cycle.
      * This acts as a rate limiter to prevent wild fluctuations. The pool resizes periodically
-     * according to {@link #RESIZE_INTERVAL} (default 1 minute). During resizing, this value is
-     * effectively capped by the bound configured via {@link #setMaxChannelCount}.
+     * according to <code>{@link #RESIZE_INTERVAL RESIZE_INTERVAL}</code> (default 1 minute). During
+     * resizing, this value is effectively capped by the bound configured via {@link
+     * #setMaxChannelCount}.
      *
      * <p><b>Warning:</b> Higher values for resize delta may still result in performance degradation
      * during spikes due to rapid scaling.

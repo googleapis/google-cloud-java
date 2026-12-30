@@ -16,6 +16,7 @@
 
 package com.google.cloud.networkconnectivity.v1;
 
+import static com.google.cloud.networkconnectivity.v1.HubServiceClient.ListGatewayAdvertisedRoutesPagedResponse;
 import static com.google.cloud.networkconnectivity.v1.HubServiceClient.ListGroupsPagedResponse;
 import static com.google.cloud.networkconnectivity.v1.HubServiceClient.ListHubSpokesPagedResponse;
 import static com.google.cloud.networkconnectivity.v1.HubServiceClient.ListHubsPagedResponse;
@@ -70,8 +71,8 @@ import org.jspecify.annotations.Nullable;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of getHub:
  *
  * <pre>{@code
@@ -79,7 +80,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * HubServiceSettings.Builder hubServiceSettingsBuilder = HubServiceSettings.newBuilder();
  * hubServiceSettingsBuilder
  *     .getHubSettings()
@@ -100,20 +101,22 @@ import org.jspecify.annotations.Nullable;
  * HubServiceSettings hubServiceSettings = hubServiceSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for createHub:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * createHub:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * HubServiceSettings.Builder hubServiceSettingsBuilder = HubServiceSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
  *     OperationalTimedPollAlgorithm.create(
@@ -323,6 +326,62 @@ public class HubServiceSettings extends ClientSettings<HubServiceSettings> {
   public OperationCallSettings<UpdateGroupRequest, Group, OperationMetadata>
       updateGroupOperationSettings() {
     return ((HubServiceStubSettings) getStubSettings()).updateGroupOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to createGatewayAdvertisedRoute. */
+  public UnaryCallSettings<CreateGatewayAdvertisedRouteRequest, Operation>
+      createGatewayAdvertisedRouteSettings() {
+    return ((HubServiceStubSettings) getStubSettings()).createGatewayAdvertisedRouteSettings();
+  }
+
+  /** Returns the object with the settings used for calls to createGatewayAdvertisedRoute. */
+  public OperationCallSettings<
+          CreateGatewayAdvertisedRouteRequest, GatewayAdvertisedRoute, OperationMetadata>
+      createGatewayAdvertisedRouteOperationSettings() {
+    return ((HubServiceStubSettings) getStubSettings())
+        .createGatewayAdvertisedRouteOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to getGatewayAdvertisedRoute. */
+  public UnaryCallSettings<GetGatewayAdvertisedRouteRequest, GatewayAdvertisedRoute>
+      getGatewayAdvertisedRouteSettings() {
+    return ((HubServiceStubSettings) getStubSettings()).getGatewayAdvertisedRouteSettings();
+  }
+
+  /** Returns the object with the settings used for calls to listGatewayAdvertisedRoutes. */
+  public PagedCallSettings<
+          ListGatewayAdvertisedRoutesRequest,
+          ListGatewayAdvertisedRoutesResponse,
+          ListGatewayAdvertisedRoutesPagedResponse>
+      listGatewayAdvertisedRoutesSettings() {
+    return ((HubServiceStubSettings) getStubSettings()).listGatewayAdvertisedRoutesSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateGatewayAdvertisedRoute. */
+  public UnaryCallSettings<UpdateGatewayAdvertisedRouteRequest, Operation>
+      updateGatewayAdvertisedRouteSettings() {
+    return ((HubServiceStubSettings) getStubSettings()).updateGatewayAdvertisedRouteSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateGatewayAdvertisedRoute. */
+  public OperationCallSettings<
+          UpdateGatewayAdvertisedRouteRequest, GatewayAdvertisedRoute, OperationMetadata>
+      updateGatewayAdvertisedRouteOperationSettings() {
+    return ((HubServiceStubSettings) getStubSettings())
+        .updateGatewayAdvertisedRouteOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteGatewayAdvertisedRoute. */
+  public UnaryCallSettings<DeleteGatewayAdvertisedRouteRequest, Operation>
+      deleteGatewayAdvertisedRouteSettings() {
+    return ((HubServiceStubSettings) getStubSettings()).deleteGatewayAdvertisedRouteSettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteGatewayAdvertisedRoute. */
+  public OperationCallSettings<DeleteGatewayAdvertisedRouteRequest, Empty, OperationMetadata>
+      deleteGatewayAdvertisedRouteOperationSettings() {
+    return ((HubServiceStubSettings) getStubSettings())
+        .deleteGatewayAdvertisedRouteOperationSettings();
   }
 
   /** Returns the object with the settings used for calls to listLocations. */
@@ -642,6 +701,60 @@ public class HubServiceSettings extends ClientSettings<HubServiceSettings> {
     public OperationCallSettings.Builder<UpdateGroupRequest, Group, OperationMetadata>
         updateGroupOperationSettings() {
       return getStubSettingsBuilder().updateGroupOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to createGatewayAdvertisedRoute. */
+    public UnaryCallSettings.Builder<CreateGatewayAdvertisedRouteRequest, Operation>
+        createGatewayAdvertisedRouteSettings() {
+      return getStubSettingsBuilder().createGatewayAdvertisedRouteSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to createGatewayAdvertisedRoute. */
+    public OperationCallSettings.Builder<
+            CreateGatewayAdvertisedRouteRequest, GatewayAdvertisedRoute, OperationMetadata>
+        createGatewayAdvertisedRouteOperationSettings() {
+      return getStubSettingsBuilder().createGatewayAdvertisedRouteOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to getGatewayAdvertisedRoute. */
+    public UnaryCallSettings.Builder<GetGatewayAdvertisedRouteRequest, GatewayAdvertisedRoute>
+        getGatewayAdvertisedRouteSettings() {
+      return getStubSettingsBuilder().getGatewayAdvertisedRouteSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to listGatewayAdvertisedRoutes. */
+    public PagedCallSettings.Builder<
+            ListGatewayAdvertisedRoutesRequest,
+            ListGatewayAdvertisedRoutesResponse,
+            ListGatewayAdvertisedRoutesPagedResponse>
+        listGatewayAdvertisedRoutesSettings() {
+      return getStubSettingsBuilder().listGatewayAdvertisedRoutesSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateGatewayAdvertisedRoute. */
+    public UnaryCallSettings.Builder<UpdateGatewayAdvertisedRouteRequest, Operation>
+        updateGatewayAdvertisedRouteSettings() {
+      return getStubSettingsBuilder().updateGatewayAdvertisedRouteSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateGatewayAdvertisedRoute. */
+    public OperationCallSettings.Builder<
+            UpdateGatewayAdvertisedRouteRequest, GatewayAdvertisedRoute, OperationMetadata>
+        updateGatewayAdvertisedRouteOperationSettings() {
+      return getStubSettingsBuilder().updateGatewayAdvertisedRouteOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteGatewayAdvertisedRoute. */
+    public UnaryCallSettings.Builder<DeleteGatewayAdvertisedRouteRequest, Operation>
+        deleteGatewayAdvertisedRouteSettings() {
+      return getStubSettingsBuilder().deleteGatewayAdvertisedRouteSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteGatewayAdvertisedRoute. */
+    public OperationCallSettings.Builder<
+            DeleteGatewayAdvertisedRouteRequest, Empty, OperationMetadata>
+        deleteGatewayAdvertisedRouteOperationSettings() {
+      return getStubSettingsBuilder().deleteGatewayAdvertisedRouteOperationSettings();
     }
 
     /** Returns the builder for the settings used for calls to listLocations. */

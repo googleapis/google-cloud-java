@@ -52,7 +52,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DomainMappingsClient domainMappingsClient = DomainMappingsClient.create()) {
  *   GetDomainMappingRequest request =
  *       GetDomainMappingRequest.newBuilder().setName("name3373707").build();
@@ -149,8 +149,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of DomainMappingsSettings to
  * create(). For example:
@@ -162,12 +163,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DomainMappingsSettings domainMappingsSettings =
  *     DomainMappingsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DomainMappingsClient domainMappingsClient = DomainMappingsClient.create(domainMappingsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * domainMappingsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -177,10 +181,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DomainMappingsSettings domainMappingsSettings =
  *     DomainMappingsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DomainMappingsClient domainMappingsClient = DomainMappingsClient.create(domainMappingsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * domainMappingsClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -191,10 +198,12 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DomainMappingsSettings domainMappingsSettings =
  *     DomainMappingsSettings.newHttpJsonBuilder().build();
  * DomainMappingsClient domainMappingsClient = DomainMappingsClient.create(domainMappingsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * domainMappingsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -286,7 +295,7 @@ public class DomainMappingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainMappingsClient domainMappingsClient = DomainMappingsClient.create()) {
    *   ListDomainMappingsRequest request =
    *       ListDomainMappingsRequest.newBuilder()
@@ -319,7 +328,7 @@ public class DomainMappingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainMappingsClient domainMappingsClient = DomainMappingsClient.create()) {
    *   ListDomainMappingsRequest request =
    *       ListDomainMappingsRequest.newBuilder()
@@ -343,7 +352,14 @@ public class DomainMappingsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the domain mappings on an application.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDomainMappings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DomainMappingsSettings}.
+   *
+   * <p>Lists the domain mappings on an application.
    *
    * <p>Sample code:
    *
@@ -352,7 +368,7 @@ public class DomainMappingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainMappingsClient domainMappingsClient = DomainMappingsClient.create()) {
    *   ListDomainMappingsRequest request =
    *       ListDomainMappingsRequest.newBuilder()
@@ -392,7 +408,7 @@ public class DomainMappingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainMappingsClient domainMappingsClient = DomainMappingsClient.create()) {
    *   GetDomainMappingRequest request =
    *       GetDomainMappingRequest.newBuilder().setName("name3373707").build();
@@ -409,7 +425,14 @@ public class DomainMappingsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the specified domain mapping.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDomainMapping(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DomainMappingsSettings}.
+   *
+   * <p>Gets the specified domain mapping.
    *
    * <p>Sample code:
    *
@@ -418,7 +441,7 @@ public class DomainMappingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainMappingsClient domainMappingsClient = DomainMappingsClient.create()) {
    *   GetDomainMappingRequest request =
    *       GetDomainMappingRequest.newBuilder().setName("name3373707").build();
@@ -439,6 +462,16 @@ public class DomainMappingsClient implements BackgroundResource {
    * map it to an application. For a list of available authorized domains, see
    * [`AuthorizedDomains.ListAuthorizedDomains`]().
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -446,7 +479,7 @@ public class DomainMappingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainMappingsClient domainMappingsClient = DomainMappingsClient.create()) {
    *   CreateDomainMappingRequest request =
    *       CreateDomainMappingRequest.newBuilder()
@@ -459,7 +492,6 @@ public class DomainMappingsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DomainMapping, OperationMetadataV1> createDomainMappingAsync(
       CreateDomainMappingRequest request) {
@@ -468,8 +500,17 @@ public class DomainMappingsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Maps a domain to an application. A user must be authorized to administer a domain in order to
-   * map it to an application. For a list of available authorized domains, see
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createDomainMappingAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DomainMappingsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Maps a domain to an application. A user must be authorized to administer a domain in order
+   * to map it to an application. For a list of available authorized domains, see
    * [`AuthorizedDomains.ListAuthorizedDomains`]().
    *
    * <p>Sample code:
@@ -479,7 +520,7 @@ public class DomainMappingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainMappingsClient domainMappingsClient = DomainMappingsClient.create()) {
    *   CreateDomainMappingRequest request =
    *       CreateDomainMappingRequest.newBuilder()
@@ -501,8 +542,16 @@ public class DomainMappingsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Maps a domain to an application. A user must be authorized to administer a domain in order to
-   * map it to an application. For a list of available authorized domains, see
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createDomainMappingAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DomainMappingsSettings}.
+   *
+   * <p>Maps a domain to an application. A user must be authorized to administer a domain in order
+   * to map it to an application. For a list of available authorized domains, see
    * [`AuthorizedDomains.ListAuthorizedDomains`]().
    *
    * <p>Sample code:
@@ -512,7 +561,7 @@ public class DomainMappingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainMappingsClient domainMappingsClient = DomainMappingsClient.create()) {
    *   CreateDomainMappingRequest request =
    *       CreateDomainMappingRequest.newBuilder()
@@ -537,6 +586,16 @@ public class DomainMappingsClient implements BackgroundResource {
    * `certificate_id` to point to an `AuthorizedCertificate` resource. A user must be authorized to
    * administer the associated domain in order to update a `DomainMapping` resource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -544,7 +603,7 @@ public class DomainMappingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainMappingsClient domainMappingsClient = DomainMappingsClient.create()) {
    *   UpdateDomainMappingRequest request =
    *       UpdateDomainMappingRequest.newBuilder()
@@ -557,7 +616,6 @@ public class DomainMappingsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DomainMapping, OperationMetadataV1> updateDomainMappingAsync(
       UpdateDomainMappingRequest request) {
@@ -566,7 +624,16 @@ public class DomainMappingsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified domain mapping. To map an SSL certificate to a domain mapping, update
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateDomainMappingAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DomainMappingsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the specified domain mapping. To map an SSL certificate to a domain mapping, update
    * `certificate_id` to point to an `AuthorizedCertificate` resource. A user must be authorized to
    * administer the associated domain in order to update a `DomainMapping` resource.
    *
@@ -577,7 +644,7 @@ public class DomainMappingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainMappingsClient domainMappingsClient = DomainMappingsClient.create()) {
    *   UpdateDomainMappingRequest request =
    *       UpdateDomainMappingRequest.newBuilder()
@@ -599,7 +666,15 @@ public class DomainMappingsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified domain mapping. To map an SSL certificate to a domain mapping, update
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateDomainMappingAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DomainMappingsSettings}.
+   *
+   * <p>Updates the specified domain mapping. To map an SSL certificate to a domain mapping, update
    * `certificate_id` to point to an `AuthorizedCertificate` resource. A user must be authorized to
    * administer the associated domain in order to update a `DomainMapping` resource.
    *
@@ -610,7 +685,7 @@ public class DomainMappingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainMappingsClient domainMappingsClient = DomainMappingsClient.create()) {
    *   UpdateDomainMappingRequest request =
    *       UpdateDomainMappingRequest.newBuilder()
@@ -634,6 +709,16 @@ public class DomainMappingsClient implements BackgroundResource {
    * Deletes the specified domain mapping. A user must be authorized to administer the associated
    * domain in order to delete a `DomainMapping` resource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -641,7 +726,7 @@ public class DomainMappingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainMappingsClient domainMappingsClient = DomainMappingsClient.create()) {
    *   DeleteDomainMappingRequest request =
    *       DeleteDomainMappingRequest.newBuilder().setName("name3373707").build();
@@ -650,7 +735,6 @@ public class DomainMappingsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadataV1> deleteDomainMappingAsync(
       DeleteDomainMappingRequest request) {
@@ -659,7 +743,16 @@ public class DomainMappingsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified domain mapping. A user must be authorized to administer the associated
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteDomainMappingAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DomainMappingsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the specified domain mapping. A user must be authorized to administer the associated
    * domain in order to delete a `DomainMapping` resource.
    *
    * <p>Sample code:
@@ -669,7 +762,7 @@ public class DomainMappingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainMappingsClient domainMappingsClient = DomainMappingsClient.create()) {
    *   DeleteDomainMappingRequest request =
    *       DeleteDomainMappingRequest.newBuilder().setName("name3373707").build();
@@ -687,7 +780,15 @@ public class DomainMappingsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified domain mapping. A user must be authorized to administer the associated
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteDomainMappingAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DomainMappingsSettings}.
+   *
+   * <p>Deletes the specified domain mapping. A user must be authorized to administer the associated
    * domain in order to delete a `DomainMapping` resource.
    *
    * <p>Sample code:
@@ -697,7 +798,7 @@ public class DomainMappingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DomainMappingsClient domainMappingsClient = DomainMappingsClient.create()) {
    *   DeleteDomainMappingRequest request =
    *       DeleteDomainMappingRequest.newBuilder().setName("name3373707").build();

@@ -161,7 +161,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
  *   InspectContentRequest request =
  *       InspectContentRequest.newBuilder()
@@ -1345,8 +1345,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of DlpServiceSettings to
  * create(). For example:
@@ -1358,12 +1359,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DlpServiceSettings dlpServiceSettings =
  *     DlpServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DlpServiceClient dlpServiceClient = DlpServiceClient.create(dlpServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dlpServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -1373,10 +1377,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DlpServiceSettings dlpServiceSettings =
  *     DlpServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DlpServiceClient dlpServiceClient = DlpServiceClient.create(dlpServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dlpServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -1387,9 +1394,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DlpServiceSettings dlpServiceSettings = DlpServiceSettings.newHttpJsonBuilder().build();
  * DlpServiceClient dlpServiceClient = DlpServiceClient.create(dlpServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dlpServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -1463,7 +1472,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   InspectContentRequest request =
    *       InspectContentRequest.newBuilder()
@@ -1486,8 +1495,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Finds potentially sensitive info in content. This method has limits on input size, processing
-   * time, and output size.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code inspectContent(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DlpServiceSettings}.
+   *
+   * <p>Finds potentially sensitive info in content. This method has limits on input size,
+   * processing time, and output size.
    *
    * <p>When no InfoTypes or CustomInfoTypes are specified in this request, the system will
    * automatically choose what detectors to run. By default this may be all types, but may change
@@ -1504,7 +1519,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   InspectContentRequest request =
    *       InspectContentRequest.newBuilder()
@@ -1547,7 +1562,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   RedactImageRequest request =
    *       RedactImageRequest.newBuilder()
@@ -1573,7 +1588,13 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Redacts potentially sensitive info from an image. This method has limits on input size,
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code redactImage(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DlpServiceSettings}.
+   *
+   * <p>Redacts potentially sensitive info from an image. This method has limits on input size,
    * processing time, and output size. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/redacting-sensitive-data-images to
    * learn more.
@@ -1592,7 +1613,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   RedactImageRequest request =
    *       RedactImageRequest.newBuilder()
@@ -1634,7 +1655,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   DeidentifyContentRequest request =
    *       DeidentifyContentRequest.newBuilder()
@@ -1659,7 +1680,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * De-identifies potentially sensitive info from a ContentItem. This method has limits on input
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deidentifyContent(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>De-identifies potentially sensitive info from a ContentItem. This method has limits on input
    * size and output size. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/deidentify-sensitive-data to learn
    * more.
@@ -1675,7 +1703,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   DeidentifyContentRequest request =
    *       DeidentifyContentRequest.newBuilder()
@@ -1712,7 +1740,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ReidentifyContentRequest request =
    *       ReidentifyContentRequest.newBuilder()
@@ -1737,7 +1765,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Re-identifies content that has been de-identified. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code reidentifyContent(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Re-identifies content that has been de-identified. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/pseudonymization#re-identification_in_free_text_code_example
    * to learn more.
    *
@@ -1748,7 +1783,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ReidentifyContentRequest request =
    *       ReidentifyContentRequest.newBuilder()
@@ -1784,7 +1819,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String parent = "parent-995424086";
    *   ListInfoTypesResponse response = dlpServiceClient.listInfoTypes(parent);
@@ -1813,7 +1848,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListInfoTypesRequest request =
    *       ListInfoTypesRequest.newBuilder()
@@ -1835,7 +1870,13 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of the sensitive information types that the DLP API supports. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listInfoTypes(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DlpServiceSettings}.
+   *
+   * <p>Returns a list of the sensitive information types that the DLP API supports. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/infotypes-reference to learn more.
    *
    * <p>Sample code:
@@ -1845,7 +1886,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListInfoTypesRequest request =
    *       ListInfoTypesRequest.newBuilder()
@@ -1878,7 +1919,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   InspectTemplate inspectTemplate = InspectTemplate.newBuilder().build();
@@ -1923,7 +1964,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   InspectTemplate inspectTemplate = InspectTemplate.newBuilder().build();
@@ -1968,7 +2009,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
    *   InspectTemplate inspectTemplate = InspectTemplate.newBuilder().build();
@@ -2013,7 +2054,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   InspectTemplate inspectTemplate = InspectTemplate.newBuilder().build();
@@ -2058,7 +2099,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]").toString();
    *   InspectTemplate inspectTemplate = InspectTemplate.newBuilder().build();
@@ -2103,7 +2144,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   CreateInspectTemplateRequest request =
    *       CreateInspectTemplateRequest.newBuilder()
@@ -2125,7 +2166,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an InspectTemplate for reusing frequently used configuration for inspecting content,
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createInspectTemplate(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Creates an InspectTemplate for reusing frequently used configuration for inspecting content,
    * images, and storage. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-templates to learn more.
    *
@@ -2136,7 +2184,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   CreateInspectTemplateRequest request =
    *       CreateInspectTemplateRequest.newBuilder()
@@ -2169,7 +2217,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   InspectTemplateName name =
    *       InspectTemplateName.ofProjectLocationInspectTemplateName(
@@ -2211,7 +2259,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String name =
    *       InspectTemplateName.ofOrganizationInspectTemplateName(
@@ -2254,7 +2302,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   UpdateInspectTemplateRequest request =
    *       UpdateInspectTemplateRequest.newBuilder()
@@ -2278,7 +2326,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the InspectTemplate. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateInspectTemplate(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Updates the InspectTemplate. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-templates to learn more.
    *
    * <p>Sample code:
@@ -2288,7 +2343,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   UpdateInspectTemplateRequest request =
    *       UpdateInspectTemplateRequest.newBuilder()
@@ -2323,7 +2378,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   InspectTemplateName name =
    *       InspectTemplateName.ofProjectLocationInspectTemplateName(
@@ -2357,7 +2412,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String name =
    *       InspectTemplateName.ofOrganizationInspectTemplateName(
@@ -2390,7 +2445,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   GetInspectTemplateRequest request =
    *       GetInspectTemplateRequest.newBuilder()
@@ -2412,7 +2467,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an InspectTemplate. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getInspectTemplate(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Gets an InspectTemplate. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-templates to learn more.
    *
    * <p>Sample code:
@@ -2422,7 +2484,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   GetInspectTemplateRequest request =
    *       GetInspectTemplateRequest.newBuilder()
@@ -2455,7 +2517,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (InspectTemplate element : dlpServiceClient.listInspectTemplates(parent).iterateAll()) {
@@ -2498,7 +2560,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   for (InspectTemplate element : dlpServiceClient.listInspectTemplates(parent).iterateAll()) {
@@ -2541,7 +2603,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
    *   for (InspectTemplate element : dlpServiceClient.listInspectTemplates(parent).iterateAll()) {
@@ -2584,7 +2646,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   for (InspectTemplate element : dlpServiceClient.listInspectTemplates(parent).iterateAll()) {
@@ -2627,7 +2689,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]").toString();
    *   for (InspectTemplate element : dlpServiceClient.listInspectTemplates(parent).iterateAll()) {
@@ -2667,7 +2729,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListInspectTemplatesRequest request =
    *       ListInspectTemplatesRequest.newBuilder()
@@ -2703,7 +2765,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListInspectTemplatesRequest request =
    *       ListInspectTemplatesRequest.newBuilder()
@@ -2729,7 +2791,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists InspectTemplates. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listInspectTemplates(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Lists InspectTemplates. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-templates to learn more.
    *
    * <p>Sample code:
@@ -2739,7 +2808,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListInspectTemplatesRequest request =
    *       ListInspectTemplatesRequest.newBuilder()
@@ -2782,7 +2851,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   InspectTemplateName name =
    *       InspectTemplateName.ofProjectLocationInspectTemplateName(
@@ -2816,7 +2885,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String name =
    *       InspectTemplateName.ofOrganizationInspectTemplateName(
@@ -2849,7 +2918,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   DeleteInspectTemplateRequest request =
    *       DeleteInspectTemplateRequest.newBuilder()
@@ -2871,7 +2940,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an InspectTemplate. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteInspectTemplate(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Deletes an InspectTemplate. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-templates to learn more.
    *
    * <p>Sample code:
@@ -2881,7 +2957,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   DeleteInspectTemplateRequest request =
    *       DeleteInspectTemplateRequest.newBuilder()
@@ -2915,7 +2991,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   DeidentifyTemplate deidentifyTemplate = DeidentifyTemplate.newBuilder().build();
@@ -2962,7 +3038,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   DeidentifyTemplate deidentifyTemplate = DeidentifyTemplate.newBuilder().build();
@@ -3009,7 +3085,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
    *   DeidentifyTemplate deidentifyTemplate = DeidentifyTemplate.newBuilder().build();
@@ -3056,7 +3132,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   DeidentifyTemplate deidentifyTemplate = DeidentifyTemplate.newBuilder().build();
@@ -3103,7 +3179,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]").toString();
    *   DeidentifyTemplate deidentifyTemplate = DeidentifyTemplate.newBuilder().build();
@@ -3150,7 +3226,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   CreateDeidentifyTemplateRequest request =
    *       CreateDeidentifyTemplateRequest.newBuilder()
@@ -3173,7 +3249,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a DeidentifyTemplate for reusing frequently used configuration for de-identifying
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createDeidentifyTemplate(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Creates a DeidentifyTemplate for reusing frequently used configuration for de-identifying
    * content, images, and storage. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-templates-deid to learn
    * more.
@@ -3185,7 +3268,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   CreateDeidentifyTemplateRequest request =
    *       CreateDeidentifyTemplateRequest.newBuilder()
@@ -3219,7 +3302,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   DeidentifyTemplateName name =
    *       DeidentifyTemplateName.ofOrganizationDeidentifyTemplateName(
@@ -3264,7 +3347,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String name =
    *       DeidentifyTemplateName.ofOrganizationDeidentifyTemplateName(
@@ -3308,7 +3391,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   UpdateDeidentifyTemplateRequest request =
    *       UpdateDeidentifyTemplateRequest.newBuilder()
@@ -3333,7 +3416,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the DeidentifyTemplate. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateDeidentifyTemplate(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Updates the DeidentifyTemplate. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-templates-deid to learn
    * more.
    *
@@ -3344,7 +3434,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   UpdateDeidentifyTemplateRequest request =
    *       UpdateDeidentifyTemplateRequest.newBuilder()
@@ -3380,7 +3470,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   DeidentifyTemplateName name =
    *       DeidentifyTemplateName.ofOrganizationDeidentifyTemplateName(
@@ -3415,7 +3505,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String name =
    *       DeidentifyTemplateName.ofOrganizationDeidentifyTemplateName(
@@ -3449,7 +3539,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   GetDeidentifyTemplateRequest request =
    *       GetDeidentifyTemplateRequest.newBuilder()
@@ -3471,7 +3561,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a DeidentifyTemplate. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDeidentifyTemplate(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Gets a DeidentifyTemplate. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-templates-deid to learn
    * more.
    *
@@ -3482,7 +3579,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   GetDeidentifyTemplateRequest request =
    *       GetDeidentifyTemplateRequest.newBuilder()
@@ -3516,7 +3613,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DeidentifyTemplate element :
@@ -3561,7 +3658,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   for (DeidentifyTemplate element :
@@ -3606,7 +3703,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
    *   for (DeidentifyTemplate element :
@@ -3651,7 +3748,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   for (DeidentifyTemplate element :
@@ -3696,7 +3793,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]").toString();
    *   for (DeidentifyTemplate element :
@@ -3738,7 +3835,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListDeidentifyTemplatesRequest request =
    *       ListDeidentifyTemplatesRequest.newBuilder()
@@ -3776,7 +3873,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListDeidentifyTemplatesRequest request =
    *       ListDeidentifyTemplatesRequest.newBuilder()
@@ -3802,7 +3899,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists DeidentifyTemplates. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDeidentifyTemplates(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Lists DeidentifyTemplates. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-templates-deid to learn
    * more.
    *
@@ -3813,7 +3917,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListDeidentifyTemplatesRequest request =
    *       ListDeidentifyTemplatesRequest.newBuilder()
@@ -3857,7 +3961,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   DeidentifyTemplateName name =
    *       DeidentifyTemplateName.ofOrganizationDeidentifyTemplateName(
@@ -3892,7 +3996,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String name =
    *       DeidentifyTemplateName.ofOrganizationDeidentifyTemplateName(
@@ -3926,7 +4030,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   DeleteDeidentifyTemplateRequest request =
    *       DeleteDeidentifyTemplateRequest.newBuilder()
@@ -3948,7 +4052,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a DeidentifyTemplate. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteDeidentifyTemplate(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Deletes a DeidentifyTemplate. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-templates-deid to learn
    * more.
    *
@@ -3959,7 +4070,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   DeleteDeidentifyTemplateRequest request =
    *       DeleteDeidentifyTemplateRequest.newBuilder()
@@ -3994,7 +4105,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   JobTrigger jobTrigger = JobTrigger.newBuilder().build();
@@ -4036,7 +4147,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   JobTrigger jobTrigger = JobTrigger.newBuilder().build();
@@ -4078,7 +4189,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   JobTrigger jobTrigger = JobTrigger.newBuilder().build();
@@ -4117,7 +4228,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   CreateJobTriggerRequest request =
    *       CreateJobTriggerRequest.newBuilder()
@@ -4139,8 +4250,15 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a job trigger to run DLP actions such as scanning storage for sensitive information on
-   * a set schedule. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createJobTrigger(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Creates a job trigger to run DLP actions such as scanning storage for sensitive information
+   * on a set schedule. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-job-triggers to learn
    * more.
    *
@@ -4151,7 +4269,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   CreateJobTriggerRequest request =
    *       CreateJobTriggerRequest.newBuilder()
@@ -4184,7 +4302,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   JobTriggerName name = JobTriggerName.ofProjectJobTriggerName("[PROJECT]", "[JOB_TRIGGER]");
    *   JobTrigger jobTrigger = JobTrigger.newBuilder().build();
@@ -4223,7 +4341,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String name = JobTriggerName.ofProjectJobTriggerName("[PROJECT]", "[JOB_TRIGGER]").toString();
    *   JobTrigger jobTrigger = JobTrigger.newBuilder().build();
@@ -4262,7 +4380,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   UpdateJobTriggerRequest request =
    *       UpdateJobTriggerRequest.newBuilder()
@@ -4284,7 +4402,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a job trigger. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateJobTrigger(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Updates a job trigger. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-job-triggers to learn
    * more.
    *
@@ -4295,7 +4420,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   UpdateJobTriggerRequest request =
    *       UpdateJobTriggerRequest.newBuilder()
@@ -4327,7 +4452,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   JobTriggerName name =
    *       JobTriggerName.ofProjectLocationJobTriggerName(
@@ -4360,7 +4485,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String name = JobTriggerName.ofProjectJobTriggerName("[PROJECT]", "[JOB_TRIGGER]").toString();
    *   HybridInspectResponse response = dlpServiceClient.hybridInspectJobTrigger(name);
@@ -4389,7 +4514,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   HybridInspectJobTriggerRequest request =
    *       HybridInspectJobTriggerRequest.newBuilder()
@@ -4413,7 +4538,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Inspect hybrid content and store findings to a trigger. The inspection will be processed
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code hybridInspectJobTrigger(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Inspect hybrid content and store findings to a trigger. The inspection will be processed
    * asynchronously. To review the findings monitor the jobs within the trigger.
    *
    * <p>Sample code:
@@ -4423,7 +4555,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   HybridInspectJobTriggerRequest request =
    *       HybridInspectJobTriggerRequest.newBuilder()
@@ -4458,7 +4590,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   JobTriggerName name = JobTriggerName.ofProjectJobTriggerName("[PROJECT]", "[JOB_TRIGGER]");
    *   JobTrigger response = dlpServiceClient.getJobTrigger(name);
@@ -4488,7 +4620,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String name = JobTriggerName.ofProjectJobTriggerName("[PROJECT]", "[JOB_TRIGGER]").toString();
    *   JobTrigger response = dlpServiceClient.getJobTrigger(name);
@@ -4517,7 +4649,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   GetJobTriggerRequest request =
    *       GetJobTriggerRequest.newBuilder()
@@ -4537,7 +4669,13 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a job trigger. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getJobTrigger(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DlpServiceSettings}.
+   *
+   * <p>Gets a job trigger. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-job-triggers to learn
    * more.
    *
@@ -4548,7 +4686,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   GetJobTriggerRequest request =
    *       GetJobTriggerRequest.newBuilder()
@@ -4578,7 +4716,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (JobTrigger element : dlpServiceClient.listJobTriggers(parent).iterateAll()) {
@@ -4618,7 +4756,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   for (JobTrigger element : dlpServiceClient.listJobTriggers(parent).iterateAll()) {
@@ -4658,7 +4796,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   for (JobTrigger element : dlpServiceClient.listJobTriggers(parent).iterateAll()) {
@@ -4695,7 +4833,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListJobTriggersRequest request =
    *       ListJobTriggersRequest.newBuilder()
@@ -4733,7 +4871,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListJobTriggersRequest request =
    *       ListJobTriggersRequest.newBuilder()
@@ -4761,7 +4899,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists job triggers. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listJobTriggers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Lists job triggers. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-job-triggers to learn
    * more.
    *
@@ -4772,7 +4917,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListJobTriggersRequest request =
    *       ListJobTriggersRequest.newBuilder()
@@ -4817,7 +4962,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   JobTriggerName name = JobTriggerName.ofProjectJobTriggerName("[PROJECT]", "[JOB_TRIGGER]");
    *   dlpServiceClient.deleteJobTrigger(name);
@@ -4847,7 +4992,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String name = JobTriggerName.ofProjectJobTriggerName("[PROJECT]", "[JOB_TRIGGER]").toString();
    *   dlpServiceClient.deleteJobTrigger(name);
@@ -4876,7 +5021,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   DeleteJobTriggerRequest request =
    *       DeleteJobTriggerRequest.newBuilder()
@@ -4896,7 +5041,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a job trigger. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteJobTrigger(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Deletes a job trigger. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-job-triggers to learn
    * more.
    *
@@ -4907,7 +5059,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   DeleteJobTriggerRequest request =
    *       DeleteJobTriggerRequest.newBuilder()
@@ -4936,7 +5088,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ActivateJobTriggerRequest request =
    *       ActivateJobTriggerRequest.newBuilder()
@@ -4956,7 +5108,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Activate a job trigger. Causes the immediate execute of a trigger instead of waiting on the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code activateJobTrigger(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Activate a job trigger. Causes the immediate execute of a trigger instead of waiting on the
    * trigger event to occur.
    *
    * <p>Sample code:
@@ -4966,7 +5125,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ActivateJobTriggerRequest request =
    *       ActivateJobTriggerRequest.newBuilder()
@@ -4994,7 +5153,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   DiscoveryConfig discoveryConfig = DiscoveryConfig.newBuilder().build();
@@ -5034,7 +5193,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   DiscoveryConfig discoveryConfig = DiscoveryConfig.newBuilder().build();
@@ -5074,7 +5233,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   CreateDiscoveryConfigRequest request =
    *       CreateDiscoveryConfigRequest.newBuilder()
@@ -5095,7 +5254,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a config for discovery to scan and profile storage.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDiscoveryConfig(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Creates a config for discovery to scan and profile storage.
    *
    * <p>Sample code:
    *
@@ -5104,7 +5270,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   CreateDiscoveryConfigRequest request =
    *       CreateDiscoveryConfigRequest.newBuilder()
@@ -5135,7 +5301,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   DiscoveryConfigName name =
    *       DiscoveryConfigName.of("[PROJECT]", "[LOCATION]", "[DISCOVERY_CONFIG]");
@@ -5174,7 +5340,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String name =
    *       DiscoveryConfigName.of("[PROJECT]", "[LOCATION]", "[DISCOVERY_CONFIG]").toString();
@@ -5213,7 +5379,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   UpdateDiscoveryConfigRequest request =
    *       UpdateDiscoveryConfigRequest.newBuilder()
@@ -5236,7 +5402,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a discovery configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateDiscoveryConfig(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Updates a discovery configuration.
    *
    * <p>Sample code:
    *
@@ -5245,7 +5418,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   UpdateDiscoveryConfigRequest request =
    *       UpdateDiscoveryConfigRequest.newBuilder()
@@ -5278,7 +5451,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   DiscoveryConfigName name =
    *       DiscoveryConfigName.of("[PROJECT]", "[LOCATION]", "[DISCOVERY_CONFIG]");
@@ -5309,7 +5482,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String name =
    *       DiscoveryConfigName.of("[PROJECT]", "[LOCATION]", "[DISCOVERY_CONFIG]").toString();
@@ -5338,7 +5511,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   GetDiscoveryConfigRequest request =
    *       GetDiscoveryConfigRequest.newBuilder()
@@ -5359,7 +5532,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a discovery configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDiscoveryConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Gets a discovery configuration.
    *
    * <p>Sample code:
    *
@@ -5368,7 +5548,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   GetDiscoveryConfigRequest request =
    *       GetDiscoveryConfigRequest.newBuilder()
@@ -5399,7 +5579,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DiscoveryConfig element : dlpServiceClient.listDiscoveryConfigs(parent).iterateAll()) {
@@ -5435,7 +5615,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (DiscoveryConfig element : dlpServiceClient.listDiscoveryConfigs(parent).iterateAll()) {
@@ -5468,7 +5648,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListDiscoveryConfigsRequest request =
    *       ListDiscoveryConfigsRequest.newBuilder()
@@ -5502,7 +5682,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListDiscoveryConfigsRequest request =
    *       ListDiscoveryConfigsRequest.newBuilder()
@@ -5527,7 +5707,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists discovery configurations.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDiscoveryConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Lists discovery configurations.
    *
    * <p>Sample code:
    *
@@ -5536,7 +5723,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListDiscoveryConfigsRequest request =
    *       ListDiscoveryConfigsRequest.newBuilder()
@@ -5577,7 +5764,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   DiscoveryConfigName name =
    *       DiscoveryConfigName.of("[PROJECT]", "[LOCATION]", "[DISCOVERY_CONFIG]");
@@ -5608,7 +5795,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String name =
    *       DiscoveryConfigName.of("[PROJECT]", "[LOCATION]", "[DISCOVERY_CONFIG]").toString();
@@ -5637,7 +5824,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   DeleteDiscoveryConfigRequest request =
    *       DeleteDiscoveryConfigRequest.newBuilder()
@@ -5658,7 +5845,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a discovery configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteDiscoveryConfig(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Deletes a discovery configuration.
    *
    * <p>Sample code:
    *
@@ -5667,7 +5861,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   DeleteDiscoveryConfigRequest request =
    *       DeleteDiscoveryConfigRequest.newBuilder()
@@ -5704,7 +5898,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   InspectJobConfig inspectJob = InspectJobConfig.newBuilder().build();
@@ -5750,7 +5944,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   RiskAnalysisJobConfig riskJob = RiskAnalysisJobConfig.newBuilder().build();
@@ -5797,7 +5991,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   InspectJobConfig inspectJob = InspectJobConfig.newBuilder().build();
@@ -5843,7 +6037,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   RiskAnalysisJobConfig riskJob = RiskAnalysisJobConfig.newBuilder().build();
@@ -5890,7 +6084,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   InspectJobConfig inspectJob = InspectJobConfig.newBuilder().build();
@@ -5933,7 +6127,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   RiskAnalysisJobConfig riskJob = RiskAnalysisJobConfig.newBuilder().build();
@@ -5977,7 +6171,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   CreateDlpJobRequest request =
    *       CreateDlpJobRequest.newBuilder()
@@ -5998,7 +6192,13 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new job to inspect storage or calculate risk metrics. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDlpJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DlpServiceSettings}.
+   *
+   * <p>Creates a new job to inspect storage or calculate risk metrics. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/inspecting-storage and
    * https://docs.cloud.google.com/sensitive-data-protection/docs/compute-risk-analysis to learn
    * more.
@@ -6014,7 +6214,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   CreateDlpJobRequest request =
    *       CreateDlpJobRequest.newBuilder()
@@ -6046,7 +6246,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DlpJob element : dlpServiceClient.listDlpJobs(parent).iterateAll()) {
@@ -6087,7 +6287,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   for (DlpJob element : dlpServiceClient.listDlpJobs(parent).iterateAll()) {
@@ -6128,7 +6328,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   for (DlpJob element : dlpServiceClient.listDlpJobs(parent).iterateAll()) {
@@ -6166,7 +6366,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListDlpJobsRequest request =
    *       ListDlpJobsRequest.newBuilder()
@@ -6205,7 +6405,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListDlpJobsRequest request =
    *       ListDlpJobsRequest.newBuilder()
@@ -6232,7 +6432,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists DlpJobs that match the specified filter in the request. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDlpJobs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Lists DlpJobs that match the specified filter in the request. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/inspecting-storage and
    * https://docs.cloud.google.com/sensitive-data-protection/docs/compute-risk-analysis to learn
    * more.
@@ -6244,7 +6451,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListDlpJobsRequest request =
    *       ListDlpJobsRequest.newBuilder()
@@ -6289,7 +6496,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   DlpJobName name = DlpJobName.ofProjectDlpJobName("[PROJECT]", "[DLP_JOB]");
    *   DlpJob response = dlpServiceClient.getDlpJob(name);
@@ -6319,7 +6526,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String name = DlpJobName.ofProjectDlpJobName("[PROJECT]", "[DLP_JOB]").toString();
    *   DlpJob response = dlpServiceClient.getDlpJob(name);
@@ -6348,7 +6555,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   GetDlpJobRequest request =
    *       GetDlpJobRequest.newBuilder()
@@ -6367,7 +6574,13 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the latest state of a long-running DlpJob. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDlpJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DlpServiceSettings}.
+   *
+   * <p>Gets the latest state of a long-running DlpJob. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/inspecting-storage and
    * https://docs.cloud.google.com/sensitive-data-protection/docs/compute-risk-analysis to learn
    * more.
@@ -6379,7 +6592,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   GetDlpJobRequest request =
    *       GetDlpJobRequest.newBuilder()
@@ -6410,7 +6623,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   DlpJobName name = DlpJobName.ofProjectDlpJobName("[PROJECT]", "[DLP_JOB]");
    *   dlpServiceClient.deleteDlpJob(name);
@@ -6441,7 +6654,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String name = DlpJobName.ofProjectDlpJobName("[PROJECT]", "[DLP_JOB]").toString();
    *   dlpServiceClient.deleteDlpJob(name);
@@ -6471,7 +6684,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   DeleteDlpJobRequest request =
    *       DeleteDlpJobRequest.newBuilder()
@@ -6490,8 +6703,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a long-running DlpJob. This method indicates that the client is no longer interested in
-   * the DlpJob result. The job will be canceled if possible. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteDlpJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DlpServiceSettings}.
+   *
+   * <p>Deletes a long-running DlpJob. This method indicates that the client is no longer interested
+   * in the DlpJob result. The job will be canceled if possible. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/inspecting-storage and
    * https://docs.cloud.google.com/sensitive-data-protection/docs/compute-risk-analysis to learn
    * more.
@@ -6503,7 +6722,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   DeleteDlpJobRequest request =
    *       DeleteDlpJobRequest.newBuilder()
@@ -6534,7 +6753,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   CancelDlpJobRequest request =
    *       CancelDlpJobRequest.newBuilder()
@@ -6553,7 +6772,13 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Starts asynchronous cancellation on a long-running DlpJob. The server makes a best effort to
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code cancelDlpJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DlpServiceSettings}.
+   *
+   * <p>Starts asynchronous cancellation on a long-running DlpJob. The server makes a best effort to
    * cancel the DlpJob, but success is not guaranteed. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/inspecting-storage and
    * https://docs.cloud.google.com/sensitive-data-protection/docs/compute-risk-analysis to learn
@@ -6566,7 +6791,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   CancelDlpJobRequest request =
    *       CancelDlpJobRequest.newBuilder()
@@ -6595,7 +6820,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   StoredInfoTypeConfig config = StoredInfoTypeConfig.newBuilder().build();
@@ -6640,7 +6865,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   StoredInfoTypeConfig config = StoredInfoTypeConfig.newBuilder().build();
@@ -6685,7 +6910,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
    *   StoredInfoTypeConfig config = StoredInfoTypeConfig.newBuilder().build();
@@ -6730,7 +6955,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   StoredInfoTypeConfig config = StoredInfoTypeConfig.newBuilder().build();
@@ -6775,7 +7000,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]").toString();
    *   StoredInfoTypeConfig config = StoredInfoTypeConfig.newBuilder().build();
@@ -6816,7 +7041,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   CreateStoredInfoTypeRequest request =
    *       CreateStoredInfoTypeRequest.newBuilder()
@@ -6838,7 +7063,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a pre-built stored infoType to be used for inspection. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createStoredInfoType(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Creates a pre-built stored infoType to be used for inspection. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-stored-infotypes to learn
    * more.
    *
@@ -6849,7 +7081,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   CreateStoredInfoTypeRequest request =
    *       CreateStoredInfoTypeRequest.newBuilder()
@@ -6884,7 +7116,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   StoredInfoTypeName name =
    *       StoredInfoTypeName.ofOrganizationStoredInfoTypeName(
@@ -6928,7 +7160,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String name =
    *       StoredInfoTypeName.ofOrganizationStoredInfoTypeName(
@@ -6973,7 +7205,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   UpdateStoredInfoTypeRequest request =
    *       UpdateStoredInfoTypeRequest.newBuilder()
@@ -6997,8 +7229,15 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the stored infoType by creating a new version. The existing version will continue to be
-   * used until the new version is ready. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateStoredInfoType(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Updates the stored infoType by creating a new version. The existing version will continue to
+   * be used until the new version is ready. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-stored-infotypes to learn
    * more.
    *
@@ -7009,7 +7248,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   UpdateStoredInfoTypeRequest request =
    *       UpdateStoredInfoTypeRequest.newBuilder()
@@ -7045,7 +7284,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   StoredInfoTypeName name =
    *       StoredInfoTypeName.ofOrganizationStoredInfoTypeName(
@@ -7080,7 +7319,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String name =
    *       StoredInfoTypeName.ofOrganizationStoredInfoTypeName(
@@ -7113,7 +7352,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   GetStoredInfoTypeRequest request =
    *       GetStoredInfoTypeRequest.newBuilder()
@@ -7135,7 +7374,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a stored infoType. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getStoredInfoType(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Gets a stored infoType. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-stored-infotypes to learn
    * more.
    *
@@ -7146,7 +7392,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   GetStoredInfoTypeRequest request =
    *       GetStoredInfoTypeRequest.newBuilder()
@@ -7179,7 +7425,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (StoredInfoType element : dlpServiceClient.listStoredInfoTypes(parent).iterateAll()) {
@@ -7220,7 +7466,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   for (StoredInfoType element : dlpServiceClient.listStoredInfoTypes(parent).iterateAll()) {
@@ -7262,7 +7508,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
    *   for (StoredInfoType element : dlpServiceClient.listStoredInfoTypes(parent).iterateAll()) {
@@ -7304,7 +7550,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   for (StoredInfoType element : dlpServiceClient.listStoredInfoTypes(parent).iterateAll()) {
@@ -7345,7 +7591,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]").toString();
    *   for (StoredInfoType element : dlpServiceClient.listStoredInfoTypes(parent).iterateAll()) {
@@ -7384,7 +7630,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListStoredInfoTypesRequest request =
    *       ListStoredInfoTypesRequest.newBuilder()
@@ -7421,7 +7667,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListStoredInfoTypesRequest request =
    *       ListStoredInfoTypesRequest.newBuilder()
@@ -7447,7 +7693,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists stored infoTypes. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listStoredInfoTypes(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Lists stored infoTypes. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-stored-infotypes to learn
    * more.
    *
@@ -7458,7 +7711,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListStoredInfoTypesRequest request =
    *       ListStoredInfoTypesRequest.newBuilder()
@@ -7502,7 +7755,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   StoredInfoTypeName name =
    *       StoredInfoTypeName.ofOrganizationStoredInfoTypeName(
@@ -7537,7 +7790,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String name =
    *       StoredInfoTypeName.ofOrganizationStoredInfoTypeName(
@@ -7571,7 +7824,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   DeleteStoredInfoTypeRequest request =
    *       DeleteStoredInfoTypeRequest.newBuilder()
@@ -7593,7 +7846,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a stored infoType. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteStoredInfoType(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Deletes a stored infoType. See
    * https://docs.cloud.google.com/sensitive-data-protection/docs/creating-stored-infotypes to learn
    * more.
    *
@@ -7604,7 +7864,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   DeleteStoredInfoTypeRequest request =
    *       DeleteStoredInfoTypeRequest.newBuilder()
@@ -7634,7 +7894,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (ProjectDataProfile element :
@@ -7667,7 +7927,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   for (ProjectDataProfile element :
@@ -7700,7 +7960,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   for (ProjectDataProfile element :
@@ -7730,7 +7990,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListProjectDataProfilesRequest request =
    *       ListProjectDataProfilesRequest.newBuilder()
@@ -7766,7 +8026,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListProjectDataProfilesRequest request =
    *       ListProjectDataProfilesRequest.newBuilder()
@@ -7792,7 +8052,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists project data profiles for an organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listProjectDataProfiles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Lists project data profiles for an organization.
    *
    * <p>Sample code:
    *
@@ -7801,7 +8068,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListProjectDataProfilesRequest request =
    *       ListProjectDataProfilesRequest.newBuilder()
@@ -7843,7 +8110,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (TableDataProfile element : dlpServiceClient.listTableDataProfiles(parent).iterateAll()) {
@@ -7876,7 +8143,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   for (TableDataProfile element : dlpServiceClient.listTableDataProfiles(parent).iterateAll()) {
@@ -7909,7 +8176,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   for (TableDataProfile element : dlpServiceClient.listTableDataProfiles(parent).iterateAll()) {
@@ -7939,7 +8206,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListTableDataProfilesRequest request =
    *       ListTableDataProfilesRequest.newBuilder()
@@ -7975,7 +8242,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListTableDataProfilesRequest request =
    *       ListTableDataProfilesRequest.newBuilder()
@@ -8001,7 +8268,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists table data profiles for an organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTableDataProfiles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Lists table data profiles for an organization.
    *
    * <p>Sample code:
    *
@@ -8010,7 +8284,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListTableDataProfilesRequest request =
    *       ListTableDataProfilesRequest.newBuilder()
@@ -8052,7 +8326,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (ColumnDataProfile element :
@@ -8086,7 +8360,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   for (ColumnDataProfile element :
@@ -8120,7 +8394,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   for (ColumnDataProfile element :
@@ -8151,7 +8425,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListColumnDataProfilesRequest request =
    *       ListColumnDataProfilesRequest.newBuilder()
@@ -8187,7 +8461,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListColumnDataProfilesRequest request =
    *       ListColumnDataProfilesRequest.newBuilder()
@@ -8213,7 +8487,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists column data profiles for an organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listColumnDataProfiles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Lists column data profiles for an organization.
    *
    * <p>Sample code:
    *
@@ -8222,7 +8503,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListColumnDataProfilesRequest request =
    *       ListColumnDataProfilesRequest.newBuilder()
@@ -8264,7 +8545,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ProjectDataProfileName name =
    *       ProjectDataProfileName.ofOrganizationLocationProjectDataProfileName(
@@ -8296,7 +8577,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String name =
    *       ProjectDataProfileName.ofOrganizationLocationProjectDataProfileName(
@@ -8327,7 +8608,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   GetProjectDataProfileRequest request =
    *       GetProjectDataProfileRequest.newBuilder()
@@ -8349,7 +8630,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a project data profile.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getProjectDataProfile(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Gets a project data profile.
    *
    * <p>Sample code:
    *
@@ -8358,7 +8646,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   GetProjectDataProfileRequest request =
    *       GetProjectDataProfileRequest.newBuilder()
@@ -8390,7 +8678,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (FileStoreDataProfile element :
@@ -8424,7 +8712,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   for (FileStoreDataProfile element :
@@ -8458,7 +8746,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   for (FileStoreDataProfile element :
@@ -8489,7 +8777,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListFileStoreDataProfilesRequest request =
    *       ListFileStoreDataProfilesRequest.newBuilder()
@@ -8525,7 +8813,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListFileStoreDataProfilesRequest request =
    *       ListFileStoreDataProfilesRequest.newBuilder()
@@ -8552,7 +8840,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists file store data profiles for an organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFileStoreDataProfiles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Lists file store data profiles for an organization.
    *
    * <p>Sample code:
    *
@@ -8561,7 +8856,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListFileStoreDataProfilesRequest request =
    *       ListFileStoreDataProfilesRequest.newBuilder()
@@ -8603,7 +8898,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ProjectDataProfileName name =
    *       ProjectDataProfileName.ofOrganizationLocationProjectDataProfileName(
@@ -8635,7 +8930,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String name =
    *       ProjectDataProfileName.ofOrganizationLocationProjectDataProfileName(
@@ -8666,7 +8961,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   GetFileStoreDataProfileRequest request =
    *       GetFileStoreDataProfileRequest.newBuilder()
@@ -8689,7 +8984,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a file store data profile.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getFileStoreDataProfile(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Gets a file store data profile.
    *
    * <p>Sample code:
    *
@@ -8698,7 +9000,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   GetFileStoreDataProfileRequest request =
    *       GetFileStoreDataProfileRequest.newBuilder()
@@ -8731,7 +9033,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   FileStoreDataProfileName name =
    *       FileStoreDataProfileName.ofOrganizationLocationFileStoreDataProfileName(
@@ -8763,7 +9065,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String name =
    *       FileStoreDataProfileName.ofOrganizationLocationFileStoreDataProfileName(
@@ -8794,7 +9096,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   DeleteFileStoreDataProfileRequest request =
    *       DeleteFileStoreDataProfileRequest.newBuilder()
@@ -8816,7 +9118,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a FileStoreDataProfile. Will not prevent the profile from being regenerated if the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteFileStoreDataProfile(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Delete a FileStoreDataProfile. Will not prevent the profile from being regenerated if the
    * resource is still included in a discovery configuration.
    *
    * <p>Sample code:
@@ -8826,7 +9135,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   DeleteFileStoreDataProfileRequest request =
    *       DeleteFileStoreDataProfileRequest.newBuilder()
@@ -8858,7 +9167,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   TableDataProfileName name =
    *       TableDataProfileName.ofOrganizationLocationTableDataProfileName(
@@ -8890,7 +9199,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String name =
    *       TableDataProfileName.ofOrganizationLocationTableDataProfileName(
@@ -8921,7 +9230,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   GetTableDataProfileRequest request =
    *       GetTableDataProfileRequest.newBuilder()
@@ -8943,7 +9252,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a table data profile.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTableDataProfile(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Gets a table data profile.
    *
    * <p>Sample code:
    *
@@ -8952,7 +9268,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   GetTableDataProfileRequest request =
    *       GetTableDataProfileRequest.newBuilder()
@@ -8984,7 +9300,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ColumnDataProfileName name =
    *       ColumnDataProfileName.ofOrganizationLocationColumnDataProfileName(
@@ -9016,7 +9332,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String name =
    *       ColumnDataProfileName.ofOrganizationLocationColumnDataProfileName(
@@ -9047,7 +9363,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   GetColumnDataProfileRequest request =
    *       GetColumnDataProfileRequest.newBuilder()
@@ -9069,7 +9385,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a column data profile.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getColumnDataProfile(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Gets a column data profile.
    *
    * <p>Sample code:
    *
@@ -9078,7 +9401,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   GetColumnDataProfileRequest request =
    *       GetColumnDataProfileRequest.newBuilder()
@@ -9111,7 +9434,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   TableDataProfileName name =
    *       TableDataProfileName.ofOrganizationLocationTableDataProfileName(
@@ -9143,7 +9466,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String name =
    *       TableDataProfileName.ofOrganizationLocationTableDataProfileName(
@@ -9174,7 +9497,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   DeleteTableDataProfileRequest request =
    *       DeleteTableDataProfileRequest.newBuilder()
@@ -9196,8 +9519,15 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a TableDataProfile. Will not prevent the profile from being regenerated if the table is
-   * still included in a discovery configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteTableDataProfile(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Delete a TableDataProfile. Will not prevent the profile from being regenerated if the table
+   * is still included in a discovery configuration.
    *
    * <p>Sample code:
    *
@@ -9206,7 +9536,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   DeleteTableDataProfileRequest request =
    *       DeleteTableDataProfileRequest.newBuilder()
@@ -9239,7 +9569,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   DlpJobName name =
    *       DlpJobName.ofProjectLocationDlpJobName("[PROJECT]", "[LOCATION]", "[DLP_JOB]");
@@ -9271,7 +9601,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String name = DlpJobName.ofProjectDlpJobName("[PROJECT]", "[DLP_JOB]").toString();
    *   HybridInspectResponse response = dlpServiceClient.hybridInspectDlpJob(name);
@@ -9300,7 +9630,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   HybridInspectDlpJobRequest request =
    *       HybridInspectDlpJobRequest.newBuilder()
@@ -9322,7 +9652,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Inspect hybrid content and store findings to a job. To review the findings, inspect the job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code hybridInspectDlpJob(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Inspect hybrid content and store findings to a job. To review the findings, inspect the job.
    * Inspection will occur asynchronously.
    *
    * <p>Sample code:
@@ -9332,7 +9669,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   HybridInspectDlpJobRequest request =
    *       HybridInspectDlpJobRequest.newBuilder()
@@ -9365,7 +9702,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   FinishDlpJobRequest request =
    *       FinishDlpJobRequest.newBuilder()
@@ -9386,7 +9723,13 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Finish a running hybrid DlpJob. Triggers the finalization steps and running of any enabled
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code finishDlpJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DlpServiceSettings}.
+   *
+   * <p>Finish a running hybrid DlpJob. Triggers the finalization steps and running of any enabled
    * actions that have not yet run.
    *
    * <p>Sample code:
@@ -9396,7 +9739,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   FinishDlpJobRequest request =
    *       FinishDlpJobRequest.newBuilder()
@@ -9425,7 +9768,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Connection connection = Connection.newBuilder().build();
@@ -9461,7 +9804,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   Connection connection = Connection.newBuilder().build();
@@ -9498,7 +9841,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Connection connection = Connection.newBuilder().build();
@@ -9531,7 +9874,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   CreateConnectionRequest request =
    *       CreateConnectionRequest.newBuilder()
@@ -9551,7 +9894,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a Connection to an external data source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createConnection(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Create a Connection to an external data source.
    *
    * <p>Sample code:
    *
@@ -9560,7 +9910,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   CreateConnectionRequest request =
    *       CreateConnectionRequest.newBuilder()
@@ -9589,7 +9939,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ConnectionName name =
    *       ConnectionName.ofProjectLocationConnectionName("[PROJECT]", "[LOCATION]", "[CONNECTION]");
@@ -9618,7 +9968,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String name =
    *       ConnectionName.ofProjectLocationConnectionName("[PROJECT]", "[LOCATION]", "[CONNECTION]")
@@ -9647,7 +9997,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   GetConnectionRequest request =
    *       GetConnectionRequest.newBuilder()
@@ -9669,7 +10019,13 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a Connection by name.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getConnection(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DlpServiceSettings}.
+   *
+   * <p>Get a Connection by name.
    *
    * <p>Sample code:
    *
@@ -9678,7 +10034,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   GetConnectionRequest request =
    *       GetConnectionRequest.newBuilder()
@@ -9709,7 +10065,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Connection element : dlpServiceClient.listConnections(parent).iterateAll()) {
@@ -9742,7 +10098,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   for (Connection element : dlpServiceClient.listConnections(parent).iterateAll()) {
@@ -9776,7 +10132,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Connection element : dlpServiceClient.listConnections(parent).iterateAll()) {
@@ -9806,7 +10162,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListConnectionsRequest request =
    *       ListConnectionsRequest.newBuilder()
@@ -9840,7 +10196,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListConnectionsRequest request =
    *       ListConnectionsRequest.newBuilder()
@@ -9865,7 +10221,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Connections in a parent. Use SearchConnections to see all connections within an
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listConnections(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Lists Connections in a parent. Use SearchConnections to see all connections within an
    * organization.
    *
    * <p>Sample code:
@@ -9875,7 +10238,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListConnectionsRequest request =
    *       ListConnectionsRequest.newBuilder()
@@ -9915,7 +10278,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Connection element : dlpServiceClient.searchConnections(parent).iterateAll()) {
@@ -9947,7 +10310,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   for (Connection element : dlpServiceClient.searchConnections(parent).iterateAll()) {
@@ -9980,7 +10343,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Connection element : dlpServiceClient.searchConnections(parent).iterateAll()) {
@@ -10010,7 +10373,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   SearchConnectionsRequest request =
    *       SearchConnectionsRequest.newBuilder()
@@ -10043,7 +10406,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   SearchConnectionsRequest request =
    *       SearchConnectionsRequest.newBuilder()
@@ -10068,7 +10431,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Searches for Connections in a parent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchConnections(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Searches for Connections in a parent.
    *
    * <p>Sample code:
    *
@@ -10077,7 +10447,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   SearchConnectionsRequest request =
    *       SearchConnectionsRequest.newBuilder()
@@ -10118,7 +10488,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ConnectionName name =
    *       ConnectionName.ofProjectLocationConnectionName("[PROJECT]", "[LOCATION]", "[CONNECTION]");
@@ -10147,7 +10517,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String name =
    *       ConnectionName.ofProjectLocationConnectionName("[PROJECT]", "[LOCATION]", "[CONNECTION]")
@@ -10176,7 +10546,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   DeleteConnectionRequest request =
    *       DeleteConnectionRequest.newBuilder()
@@ -10198,7 +10568,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a Connection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteConnection(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Delete a Connection.
    *
    * <p>Sample code:
    *
@@ -10207,7 +10584,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   DeleteConnectionRequest request =
    *       DeleteConnectionRequest.newBuilder()
@@ -10237,7 +10614,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ConnectionName name =
    *       ConnectionName.ofProjectLocationConnectionName("[PROJECT]", "[LOCATION]", "[CONNECTION]");
@@ -10266,7 +10643,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String name =
    *       ConnectionName.ofProjectLocationConnectionName("[PROJECT]", "[LOCATION]", "[CONNECTION]")
@@ -10295,7 +10672,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   UpdateConnectionRequest request =
    *       UpdateConnectionRequest.newBuilder()
@@ -10319,7 +10696,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a Connection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateConnection(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Update a Connection.
    *
    * <p>Sample code:
    *
@@ -10328,7 +10712,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   UpdateConnectionRequest request =
    *       UpdateConnectionRequest.newBuilder()
@@ -10361,7 +10745,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ContentPolicy contentPolicy = ContentPolicy.newBuilder().build();
@@ -10396,7 +10780,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ContentPolicy contentPolicy = ContentPolicy.newBuilder().build();
@@ -10430,7 +10814,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   CreateContentPolicyRequest request =
    *       CreateContentPolicyRequest.newBuilder()
@@ -10451,7 +10835,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a ContentPolicy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createContentPolicy(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Create a ContentPolicy.
    *
    * <p>Sample code:
    *
@@ -10460,7 +10851,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   CreateContentPolicyRequest request =
    *       CreateContentPolicyRequest.newBuilder()
@@ -10491,7 +10882,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ContentPolicyName name = ContentPolicyName.of("[PROJECT]", "[LOCATION]", "[CONTENT_POLICY]");
    *   ContentPolicy contentPolicy = ContentPolicy.newBuilder().build();
@@ -10529,7 +10920,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String name = ContentPolicyName.of("[PROJECT]", "[LOCATION]", "[CONTENT_POLICY]").toString();
    *   ContentPolicy contentPolicy = ContentPolicy.newBuilder().build();
@@ -10567,7 +10958,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   UpdateContentPolicyRequest request =
    *       UpdateContentPolicyRequest.newBuilder()
@@ -10589,7 +10980,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a ContentPolicy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateContentPolicy(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Update a ContentPolicy.
    *
    * <p>Sample code:
    *
@@ -10598,7 +10996,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   UpdateContentPolicyRequest request =
    *       UpdateContentPolicyRequest.newBuilder()
@@ -10630,7 +11028,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ContentPolicyName name = ContentPolicyName.of("[PROJECT]", "[LOCATION]", "[CONTENT_POLICY]");
    *   ContentPolicy response = dlpServiceClient.getContentPolicy(name);
@@ -10658,7 +11056,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String name = ContentPolicyName.of("[PROJECT]", "[LOCATION]", "[CONTENT_POLICY]").toString();
    *   ContentPolicy response = dlpServiceClient.getContentPolicy(name);
@@ -10685,7 +11083,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   GetContentPolicyRequest request =
    *       GetContentPolicyRequest.newBuilder()
@@ -10705,7 +11103,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a ContentPolicy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getContentPolicy(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Get a ContentPolicy.
    *
    * <p>Sample code:
    *
@@ -10714,7 +11119,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   GetContentPolicyRequest request =
    *       GetContentPolicyRequest.newBuilder()
@@ -10743,7 +11148,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (ContentPolicy element : dlpServiceClient.listContentPolicies(parent).iterateAll()) {
@@ -10775,7 +11180,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (ContentPolicy element : dlpServiceClient.listContentPolicies(parent).iterateAll()) {
@@ -10805,7 +11210,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListContentPoliciesRequest request =
    *       ListContentPoliciesRequest.newBuilder()
@@ -10838,7 +11243,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListContentPoliciesRequest request =
    *       ListContentPoliciesRequest.newBuilder()
@@ -10862,7 +11267,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists ContentPolicies in a parent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listContentPolicies(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Lists ContentPolicies in a parent.
    *
    * <p>Sample code:
    *
@@ -10871,7 +11283,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ListContentPoliciesRequest request =
    *       ListContentPoliciesRequest.newBuilder()
@@ -10911,7 +11323,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   ContentPolicyName name = ContentPolicyName.of("[PROJECT]", "[LOCATION]", "[CONTENT_POLICY]");
    *   dlpServiceClient.deleteContentPolicy(name);
@@ -10941,7 +11353,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   String name = ContentPolicyName.of("[PROJECT]", "[LOCATION]", "[CONTENT_POLICY]").toString();
    *   dlpServiceClient.deleteContentPolicy(name);
@@ -10969,7 +11381,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   DeleteContentPolicyRequest request =
    *       DeleteContentPolicyRequest.newBuilder()
@@ -10989,7 +11401,14 @@ public class DlpServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a ContentPolicy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteContentPolicy(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DlpServiceSettings}.
+   *
+   * <p>Delete a ContentPolicy.
    *
    * <p>Sample code:
    *
@@ -10998,7 +11417,7 @@ public class DlpServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
    *   DeleteContentPolicyRequest request =
    *       DeleteContentPolicyRequest.newBuilder()

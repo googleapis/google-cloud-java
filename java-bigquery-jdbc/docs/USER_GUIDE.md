@@ -16,6 +16,7 @@ This guide provides comprehensive instructions for configuring, developing with,
 6. [JDBC Driver Architecture & Core Features](#6-jdbc-driver-architecture--core-features)
    - [Multi-Statement Sessions & Transaction Management](#multi-statement-sessions--transaction-management)
    - [High-Throughput Storage Read & Write APIs](#high-throughput-storage-read--write-apis)
+   - [DatabaseMetaData Case Sensitivity and Search Patterns](#databasemetadata-case-sensitivity-and-search-patterns)
 7. [Feature Examples & Code Snippets](#7-feature-examples--code-snippets)
    - [Transactions (Manual Commit & Rollback)](#transactions-manual-commit--rollback)
    - [Connecting to a Pre-Existing Session](#connecting-to-a-pre-existing-session)
@@ -109,7 +110,7 @@ The driver supports multiple OAuth 2.0 and identity workflows specified via the 
 | **`0`** | **Service Account Key File (P12)** | `OAuthPvtKeyPath`, `OAuthServiceAcctEmail` | `OAuthP12Password` | Path to `.p12` key file. Requires explicit `OAuthServiceAcctEmail` as `.p12` files do not contain email metadata. `OAuthP12Password` defaults to `notasecret`. |
 | **`0`** | **Service Account Key String (JSON)** | `OAuthPvtKey` | `OAuthServiceAcctEmail` | Raw JSON key file string content in URL. Service account email and private key are automatically extracted from the JSON string. |
 | **`0`** | **Service Account Key String (PKCS#8 / P12 Bytes)** | `OAuthPvtKey`, `OAuthServiceAcctEmail` | `OAuthP12Password` | Raw PKCS#8 or P12 bytes key string content in URL. Requires explicit `OAuthServiceAcctEmail`. |
-| **`1`** | **User Account (Interactive 3-Legged OAuth)** | None (for built-in client app) | `OAuthClientId`, `OAuthClientSecret` | Launches local browser tab for interactive user login on desktop. Built-in client ID/secret used if omitted. |
+| **`1`** | **User Account (Interactive 3-Legged OAuth)** | None (for built-in client app) | `OAuthClientId`, `OAuthClientSecret` | Launches local browser tab for interactive user login on desktop. Built-in client ID/secret used if omitted. Custom `OAuthClientId` values must be configured as a **Desktop app** OAuth 2.0 client. |
 | **`2`** | **Pre-generated Access Token** | `OAuthAccessToken` | `OAuthAccessTokenReadonly` | Uses short-lived bearer token directly. `OAuthAccessTokenReadonly` defaults to `false`. |
 | **`2`** | **Pre-generated Refresh Token** | `OAuthRefreshToken`, `OAuthClientId`, `OAuthClientSecret` | None | Uses refresh token with client credentials to automatically mint access tokens. |
 | **`3`** | **Application Default Credentials (ADC)** | None | None | Uses GCP standard credential resolution (`GOOGLE_APPLICATION_CREDENTIALS` env var or `gcloud` CLI context). |
@@ -160,7 +161,7 @@ String url = "jdbc:bigquery://https://bigquery.googleapis.com:443"
 | `OAuthAccessToken` | `null` | Pre-generated OAuth 2.0 access token string. |
 | `OAuthAccessTokenReadonly` | `false` | Indicates whether the pre-generated access token has read-only scope. |
 | `OAuthRefreshToken` | `null` | Pre-generated refresh token to automatically mint access tokens. |
-| `OAuthClientId` | *Google Client ID* | OAuth 2.0 Client ID for user authentication or refresh token flows. |
+| `OAuthClientId` | *Google Client ID* | OAuth 2.0 Client ID for user authentication or refresh token flows. For `OAuthType=1`, custom client IDs must be configured as a **Desktop app** OAuth 2.0 client so dynamic loopback redirect URIs (`http://127.0.0.1:<port>` or `http://[::1]:<port>`) are accepted. |
 | `OAuthClientSecret` | *Google Secret* | OAuth 2.0 Client Secret for user authentication or refresh token flows. |
 | `ServiceAccountImpersonationEmail` | `null` | Target Service Account email to impersonate for query job execution. |
 | `ServiceAccountImpersonationChain` | `null` | Comma-separated list of service account emails representing the impersonation chain. |
@@ -177,7 +178,7 @@ String url = "jdbc:bigquery://https://bigquery.googleapis.com:443"
 | `BYOID_PoolUserProject` | `null` | Google Cloud project number associated with the workforce pool. |
 | `BYOID_SA_Impersonation_Uri` | `null` | Service Account impersonation URL for Workload Identity Federation. |
 | `BYOID_SubjectTokenType` | `urn:ietf:params:oauth:tokentype:id_token` | Type of subject token provided (e.g., `urn:ietf:params:oauth:tokentype:jwt`). |
-| `BYOID_TokenUri` | `https://sts.<universeDomain>/v1/token` (`https://sts.googleapis.com/v1/token`) | Security Token Service (STS) token exchange endpoint URI. Derived from explicit `universeDomain` when omitted (defaults to `https://sts.googleapis.com/v1/token`). |
+| `BYOID_TokenUri` | `https://sts.<universeDomain>/v1/token` (`https://sts.googleapis.com/v1/token`) | Security Token Service (STS) token exchange endpoint URI for inline `BYOID_*` properties only (ignored for External Account JSON files or `OAuthPvtKey` payloads). Derived from explicit `universeDomain` when omitted (defaults to `https://sts.googleapis.com/v1/token`). |
 
 ### Core Query & Catalog Properties
 
@@ -187,19 +188,18 @@ String url = "jdbc:bigquery://https://bigquery.googleapis.com:443"
 | `DefaultDataset` | `null` | Default dataset scope for unqualified table references in SQL queries and metadata catalog filtering (when `FilterTablesOnDefaultDataset=true`). |
 | `AdditionalProjects` | `null` | Comma-separated list of additional project IDs accessible for catalog discovery and querying. |
 | `EnableProjectDiscovery` | `false` | Automatically discovers all accessible Google Cloud projects as catalog entries when `true`. |
-| `FilterTablesOnDefaultDataset` | `false` | When `true`, restricts `DatabaseMetaData` catalog calls (such as `getTables()` and `getColumns()`) to `DefaultDataset` whenever catalog/schema parameters are omitted or set to wildcard (`%`), preventing full project scans. |
+| `FilterTablesOnDefaultDataset` | `false` | When `true`, restricts `DatabaseMetaData.getTables()` and `getColumns()` to `DefaultDataset` whenever catalog/schema parameters are omitted or set to wildcard (`%`), preventing full project scans. The substituted `DefaultDataset` is treated as a literal dataset name so underscores are not `LIKE` wildcards. |
 | `Location` | *Auto-detected* | GCP location/region for dataset and job execution (e.g., `US`, `EU`, `asia-east1`). |
 | `QueryDialect` | `SQL` | Query dialect: `SQL` (Standard SQL) or `LEGACY_SQL`. |
 | `UseQueryCache` | `true` | Enables or disables BigQuery query result caching. |
 | `MaximumBytesBilled` | `0` (unlimited) | Limits bytes billed per query; query fails without cost if estimated bytes exceed this limit. |
-| `Labels` | `null` | Comma-separated `key=value` pairs attached to query jobs (e.g., `env=prod,dept=analytics`). |
-| `QueryProperties` | `null` | Connection-level query configuration properties passed to BigQuery job execution. |
+| `Labels` | `null` | Comma-separated `key=value` pairs attached to query jobs (e.g., `env=prod,dept=analytics`). Duplicate or empty keys in URL/`Properties` strings are rejected; see [Configuration precedence and credential handling](#configuration-precedence-and-credential-handling). |
 | `JobCreationMode` | `2` | Job creation strategy: `1` (`JOB_CREATION_REQUIRED` - forces explicit query job creation for every query) or `2` (`JOB_CREATION_OPTIONAL` - default, allows queries to execute directly without creating explicit jobs when possible). |
 | `MaxResults` | `10000` | Maximum number of rows returned per page during standard REST result set iteration. |
 | `AllowLargeResults` | `true` | Allows large query results (required when using legacy SQL destination tables). |
-| `LargeResultTable` | `null` | Destination table name for query result sets. If omitted when `LargeResultDataset` is set, the driver automatically generates a temporary table name (`_jdbc_tmp_<timestamp>`). |
+| `LargeResultTable` | `null` | Destination table name for query result sets. If omitted when `LargeResultDataset` is set, the driver automatically generates a unique temporary table name (`temp_table_<epochMs>_<uuid>`). |
 | `LargeResultDataset` | `null` | Destination dataset name for query result sets. If the specified dataset does not exist, the driver automatically creates it. Under Legacy SQL mode, defaults to creating/using `_jdbc_tmp`. |
-| `LargeResultsDatasetExpirationTime` | `3600000` (1 hour) | Expiration time (in milliseconds) for temporary destination tables in user-specified datasets. |
+| `LargeResultsDatasetExpirationTime` | `3600000` (1 hour) | Non-negative expiration time (in milliseconds) for temporary destination tables in auto-created destination datasets (`0` sets unlimited expiration; positive values under 1 hour are clamped to `3600000` ms with a warning). |
 | `KMSKeyName` | `null` | Cloud KMS key resource name used for encrypting query results and destination tables. |
 
 ### Session & Transaction Properties
@@ -207,7 +207,7 @@ String url = "jdbc:bigquery://https://bigquery.googleapis.com:443"
 | Property Name | Default Value | Description |
 | :--- | :---: | :--- |
 | `EnableSession` | `false` | Enables BigQuery multi-statement session creation and transaction support (`BEGIN`, `COMMIT`, `ROLLBACK`). |
-| `QueryProperties` | `null` | Comma- or semicolon-separated key-value pairs passed as connection-level job properties (e.g., `QueryProperties=session_id=<session_id>` to connect to a pre-existing session). |
+| `QueryProperties` | `null` | Comma-separated `key=value` pairs passed as connection-level job properties (e.g., `QueryProperties=session_id=<session_id>` to connect to a pre-existing session). Duplicate or empty keys in URL/`Properties` strings (and case-variant `session_id` duplicates across all sources) are rejected; see [Configuration precedence and credential handling](#configuration-precedence-and-credential-handling). |
 
 ### Data Types & Extended Precision Properties
 
@@ -251,9 +251,9 @@ String url = "jdbc:bigquery://https://bigquery.googleapis.com:443"
 | `ProxyPort` | `null` | Port number of the proxy server. |
 | `ProxyUid` | `null` | Username for proxy server authentication. |
 | `ProxyPwd` | `null` | Password for proxy server authentication. |
-| `EndpointOverrides` | `null` | Semicolon or comma-separated list of custom service endpoint overrides. Supported keys: `BIGQUERY`, `READ_API`, `OAUTH2`, `STS`, `ACCOUNTS`. |
+| `EndpointOverrides` | `null` | Comma-separated (or semicolon-separated via `Properties`/`DataSource` or `%3B` in URLs) list of custom service endpoint overrides. Supported keys: `BIGQUERY`, `READ_API`, `OAUTH2`. |
 | `PrivateServiceConnectUris` | `null` | Alias for `EndpointOverrides`. Accepts the same custom service endpoint override format and supported keys. |
-| `universeDomain` | `null` (falls back to `GOOGLE_CLOUD_UNIVERSE_DOMAIN`, then `googleapis.com`) | Domain name for Google Cloud Dedicated (GCD) or custom universe domain instances. Configures BigQuery, Storage Read/Write, and Cloud Logging client endpoints. Explicit `universeDomain` also applies to non-JSON credentials (PKCS#8/P12 keys, pre-generated tokens, and inline `BYOID_*` properties), while `GOOGLE_CLOUD_UNIVERSE_DOMAIN` applies to client endpoints only and JSON credentials always preserve their own `universe_domain`. |
+| `universeDomain` | `null` (falls back to `GOOGLE_CLOUD_UNIVERSE_DOMAIN`, then `googleapis.com`) | Domain name for Google Cloud Dedicated (GCD) or custom universe domain instances. Configures BigQuery, Storage Read/Write, Cloud Logging, and Cloud Trace client endpoints. Explicit `universeDomain` also applies to non-JSON credentials (PKCS#8/P12 keys, pre-generated access tokens `OAuthType=2`, and inline `BYOID_*` properties; `UserCredentials` token refreshes for `OAuthType=1` and `OAuthType=2` refresh tokens are rejected outside `googleapis.com`), while `GOOGLE_CLOUD_UNIVERSE_DOMAIN` applies to client endpoints only and JSON credentials always preserve their own `universe_domain`. |
 | `SSLTrustStore` | `null` | Path to custom Java TrustStore file containing trusted server certificates for SSL. |
 | `SSLTrustStorePwd` | `null` | Password for accessing the custom Java TrustStore file. |
 | `SSLTrustStoreType` | *System Default* (`JKS`/`PKCS12`) | Type of the custom Java TrustStore file. |
@@ -272,8 +272,8 @@ String url = "jdbc:bigquery://https://bigquery.googleapis.com:443"
 | `RetryInitialDelay` | `0` | Initial delay (in seconds) before executing the first retry attempt. |
 | `RetryMaxDelay` | `0` | Maximum delay limit (in seconds) between retry attempts. |
 | `MetaDataFetchThreadCount` | `32` | Thread pool size used to parallelize `DatabaseMetaData` catalog RPC calls. |
-| `ConnectionPoolSize` | `10` | Maximum size of the internal connection pool when connection pooling is enabled. |
-| `ListenerPoolSize` | `10` | Maximum size of the listener thread pool when connection pooling is enabled. |
+| `ConnectionPoolSize` | `10` | Maximum number of idle physical connections retained in `PooledConnectionDataSource`'s built-in pool (`0` = unbounded). Latched from the first physical connection checkout; changing it on the same `PooledConnectionDataSource` afterward has no effect. |
+| `ListenerPoolSize` | `10` | Maximum number of `ConnectionEventListener` instances that can be registered on a single `PooledConnection` (`0` = unbounded). **Note:** Attaching any external `ConnectionEventListener` (including a passive metrics or audit observer) permanently detaches that `PooledConnection` from `PooledConnectionDataSource`'s built-in pool; removing the listener later does not re-attach it, and the caller or external pool manager becomes responsible for closing the `PooledConnection`. |
 | `RequestReason` | `null` | Reason string passed in the `x-goog-request-reason` HTTP header for auditing. |
 
 ### OpenTelemetry & Cloud Observability Exporters
@@ -285,6 +285,44 @@ String url = "jdbc:bigquery://https://bigquery.googleapis.com:443"
 | `gcpTelemetryProjectId` | `null` | GCP Project ID target for OpenTelemetry log and trace telemetry export. Defaults to query `ProjectId` if omitted. |
 | `gcpTelemetryCredentials` | `null` | File path or raw JSON credentials string for OpenTelemetry GCP exporters. |
 | `useGlobalOpenTelemetry` | `false` | Instructs the driver to register with the global OpenTelemetry instance (`GlobalOpenTelemetry`) in the JVM environment. |
+
+### Configuration precedence and credential handling
+
+- When a property is set in more than one place, `DataSource` setters win over
+  `Properties`, which win over the JDBC URL. Overridden URL property values are
+  not parsed or validated (so template placeholders in the URL can be overridden
+  by setters or `Properties`), although structural URL errors such as missing
+  `=` or invalid percent-encoding are still rejected. An explicit
+  `EnableDiagnosticTelemetry` opt-out (`0` or `false`) in any source always wins.
+- `DatabaseMetaData.getURL()` returns only the connection endpoint, without any
+  connection properties, so it cannot be used to open a second connection. Use
+  `Connection.getCatalog()` for `ProjectId`, and
+  `conn.unwrap(BigQueryConnection.class)` (`getDefaultDataset()`, which returns
+  `DatasetId`, and `getLocation()`) for dataset and location metadata.
+- `Driver.getPropertyInfo()` returns `null` as the value of credentials and of any
+  other property that is not on the driver's safe-to-log list.
+- `Labels` and `QueryProperties` values from the URL or from `Properties` reject
+  duplicate or empty keys with `SQLException` (an overridden URL value is not
+  checked, and `DataSource.setLabels`/`setQueryProperties` maps do not reject
+  empty keys). Case-variant `session_id` duplicates in `QueryProperties` are
+  rejected with `SQLException` across all sources.
+- `Properties` keys that contain `;`, `=`, control characters, or leading or
+  trailing spaces are ignored with a warning.
+- Empty strings (`""`) from `Properties` or `DataSource` setters, and empty maps
+  passed to `DataSource.setQueryProperties` or `DataSource.setLabels`, are
+  treated as unset.
+- `DatabaseMetaData` schema, table, procedure, and function search patterns
+  containing only escaped wildcards (such as `my\_dataset`, `my\_table`,
+  `my\_proc`) use direct lookups matching plain literals (case-sensitive by
+  default), and patterns with unescaped `%` or `_` match case-sensitively
+  against stored names; `columnNamePattern` values match US-ASCII
+  case-insensitively. Patterns longer than 8,192 characters or ending in an
+  unescaped `\` throw `BigQueryJdbcException` (use `\\` for a literal `\`).
+  When `EnableGraphMetadata=true`, graph metadata queries use server-side
+  `LOWER(...) LIKE LOWER(?)` matching and reject `\` in `%`-free
+  `schemaPattern` values when graph rows are requested. See
+  [DatabaseMetaData Case Sensitivity and Search Patterns](#databasemetadata-case-sensitivity-and-search-patterns)
+  for details, including `is_case_insensitive = TRUE` datasets.
 
 ---
 
@@ -346,6 +384,38 @@ For enterprise data ingestion and analytics extraction, the driver integrates wi
   Performs high-speed result extraction over gRPC streams using Apache Arrow instead of REST JSON pagination for large ResultSets.
 - **Storage Write API (`EnableWriteAPI=true`)**:
   Enables high-throughput streaming appends for batch operations executed via `PreparedStatement.executeBatch()`.
+
+---
+
+### DatabaseMetaData Case Sensitivity and Search Patterns
+
+- **Identifier case flags:** `DatabaseMetaData.supportsMixedCaseIdentifiers()` and
+  `supportsMixedCaseQuotedIdentifiers()` return `true`; all six `stores*Case*Identifiers()`
+  methods return `false`. Unquoted and backtick-quoted identifiers behave identically: datasets,
+  tables, views, and persistent routines are case-sensitive by default and stored in mixed case.
+- **Schemas, tables, procedures, and functions:** In the 7 supported search-pattern methods
+  (`getSchemas`, `getTables`, `getColumns`, `getProcedures`, `getProcedureColumns`, `getFunctions`,
+  `getFunctionColumns`), schema, table, procedure, and function patterns (including unescaped `%`
+  and `_`) match **case-sensitively** against stored names. Pass stored casing; callers or tools
+  that uppercase or lowercase names receive zero rows.
+- **Columns and routine arguments:** `columnNamePattern` in `getColumns`, `getProcedureColumns`,
+  and `getFunctionColumns` matches **US-ASCII case-insensitively** (`A`–`Z` / `a`–`z`). Non-ASCII
+  characters require exact case, matching GoogleSQL query resolution.
+- **Case-insensitive datasets (`is_case_insensitive = TRUE`):** Patterns without unescaped `%` or
+  `_` (including `\_`-escaped literals) and substituted `DefaultDataset` values use direct lookups
+  that resolve case-insensitively on BigQuery for **datasets and tables/views** (persistent
+  procedures and functions remain case-sensitive). In `getTables()` and `getColumns()`, a
+  `tableNamePattern` with unescaped `%` or `_` also ignores case when the schema is such a literal
+  dataset name or the substituted `DefaultDataset`: the pattern and table name are compared in
+  uppercase, matching BigQuery (`STRASSE%` matches `Straße_1`). The driver reads the dataset's
+  setting only when a listed table of a requested type differs from the pattern by case
+  alone—including on case-sensitive datasets and across projects in multi-project calls. That read
+  requires `bigquery.datasets.get`; without it the call fails. With a wildcard or `null`
+  `schemaPattern` (when `DefaultDataset` is not substituted), table patterns stay case-sensitive.
+- **Graph metadata (`EnableGraphMetadata=true`):** Graph rows match case-insensitively alongside
+  REST rows; when `schemaPattern` has no `%` and contains `\` (such as `my\_dataset`),
+  `getTables()` and `getColumns()` reject it with `BigQueryJdbcException` when graph rows are
+  requested.
 
 ---
 
@@ -597,7 +667,7 @@ The `EndpointOverrides` property allows redirecting traffic for individual Googl
 
 **Format**:
 ```
-EndpointOverrides=BIGQUERY=https://bigquery.googleapis.com,OAUTH2=https://oauth2.googleapis.com/token;
+EndpointOverrides=BIGQUERY=https://bigquery.googleapis.com,OAUTH2=https://oauth2.googleapis.com/token
 ```
 
 **Supported Service Keys**:
@@ -607,11 +677,14 @@ EndpointOverrides=BIGQUERY=https://bigquery.googleapis.com,OAUTH2=https://oauth2
 | **`BIGQUERY`** | BigQuery Core REST API | `https://bigquery.googleapis.com` | Overrides BigQuery REST query execution endpoints for regional gateways or PSC VIPs (**Applies to all `OAuthType` modes**). |
 | **`READ_API`** | Storage API (Read & Write) | `https://bigquerystorage.googleapis.com` | Overrides gRPC stream endpoints for Storage Read (HTAPI) and Storage Write (SWA) (**Applies to all `OAuthType` modes**). |
 | **`OAUTH2`** | Google OAuth 2.0 Token Server | `https://oauth2.googleapis.com/token` | Overrides OAuth token exchange endpoints for **Service Account (`OAuthType=0`)**, **User Account (`OAuthType=1`)**, and **Refresh Token (`OAuthType=2`)**. |
-| **`STS`** | Security Token Service | `https://sts.googleapis.com` | Overrides Security Token Service (`token_url`) endpoints for **Workload Identity / BYOID (`OAuthType=4`)**. |
 
 > [!NOTE]
-> **Credentials File Endpoint Resolution**:
-> Workload credentials files (such as Workload Identity / External Account JSON files or Application Default Credentials) may define their own endpoint URLs (`token_url`, `credential_source`, or `universe_domain`). Connection parameters (such as `EndpointOverrides`, `BYOIDTokenUri`, or `universeDomain`) take precedence when explicitly specified in the JDBC URL, allowing applications to override values configured inside credential files for private routing or custom proxies.
+> **Credentials File Endpoint & Universe Domain Resolution**:
+> Self-describing credentials (Service Account JSON keys, External Account / Workload Identity JSON files or `OAuthPvtKey` payloads, and Application Default Credentials—which on Compute Engine read `universe_domain` from the metadata server) always preserve their own `universe_domain` (defaulting to `googleapis.com` when omitted; `authorized_user` JSON with a non-default `universe_domain` is rejected by `google-auth-library-java`) and are never overridden by `universeDomain` or `GOOGLE_CLOUD_UNIVERSE_DOMAIN` (AIP-4115 cross-universe isolation).
+> - `universeDomain` in the JDBC URL, connection `Properties`, or `DataSource.setUniverseDomain(...)` configures client endpoints and applies only to non-JSON credentials (PKCS#8/P12 keys, pre-generated access tokens `OAuthType=2`, and inline `BYOID_*` properties; `UserCredentials` token refreshes for `OAuthType=1` and `OAuthType=2` refresh tokens are rejected outside `googleapis.com`); `GOOGLE_CLOUD_UNIVERSE_DOMAIN` configures client endpoints only.
+> - To configure a custom STS endpoint for Workload Identity / BYOID (`OAuthType=4`), set `BYOID_TokenUri` (for inline `BYOID_*` properties) or set `token_url` directly inside the External Account JSON file or `OAuthPvtKey` payload. `BYOID_TokenUri` does not override `token_url` inside External Account JSON files, `OAuthPvtKey` payloads, or ADC.
+> - `EndpointOverrides=OAUTH2=...` overrides the OAuth token server URI for `OAuthType=0` (Service Account, including `token_uri` inside Service Account JSON keys), `OAuthType=1` (token server URI only, not the browser authorization URI), and `OAuthType=2` (refresh token), but does not override External Account / BYOID (`OAuthType=4`) or ADC (`OAuthType=3`).
+> - For Service Account JSON keys (files or inline `OAuthPvtKey` payloads) targeting a custom universe domain, ensure `"universe_domain"` is set inside the JSON so it matches the target client universe; if omitted, the credential defaults to `googleapis.com` and requests fail on universe mismatch (re-download the key or add `"universe_domain"`).
 
 ---
 
@@ -699,7 +772,12 @@ Logging can also be configured globally across all driver connections using envi
 
 #### Log File Naming & Format
 
-Log files are generated inside the specified `LogPath` directory with per-connection log isolation.
+Log files are generated inside the specified `LogPath` directory with per-connection log isolation:
+- **Global log file**: `BQ-JDBC-GLOBAL.log` (or `BQ-JDBC-GLOBAL-<timestamp>-<rand>.log` on lock/ownership contention), used for pre-connection driver events (such as URL parsing warnings and connection-setup failures before a connection ID exists) and fallback records when a per-connection file cannot be opened; all connection-scoped logs go to the per-connection file.
+- **Per-connection log file**: `BQ-JDBC-<yyyyMMddHHmmss>-<shortId>.log` (with a numeric collision suffix if needed).
+- **File permissions**: Created directories and log files enforce owner-only permissions (`0700` on directories, `0600` on files) on POSIX filesystems and reject symbolic links.
+- **Size cap & rotation**: Each active log file is capped at `1 GiB` by default (configurable via `-Dcom.google.cloud.bigquery.jdbc.maxLogFileBytes=<bytes>`) and rotates onto a single `.1.log` backup file (falling back to in-place truncation if rotation is blocked).
+- **URL `LogPath` restriction**: Set `-Dcom.google.cloud.bigquery.jdbc.allowUrlLogPath=false` to ignore `LogPath` values supplied via JDBC URLs or connection `Properties` and restrict file logging to `BIGQUERY_JDBC_LOG_PATH`.
 
 **Standard Log Record Format**:
 ```text

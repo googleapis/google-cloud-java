@@ -68,4 +68,46 @@ public interface VideoCreativeDetailsOrBuilder
    * </code>
    */
   com.google.ads.admanager.v1.VastInfoOrBuilder getVastInfoOrBuilder();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. A URL that points to the source media that will be used for
+   * transcoding.
+   * </pre>
+   *
+   * <code>optional string source_url = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return Whether the sourceUrl field is set.
+   */
+  boolean hasSourceUrl();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. A URL that points to the source media that will be used for
+   * transcoding.
+   * </pre>
+   *
+   * <code>optional string source_url = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return The sourceUrl.
+   */
+  java.lang.String getSourceUrl();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. A URL that points to the source media that will be used for
+   * transcoding.
+   * </pre>
+   *
+   * <code>optional string source_url = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return The bytes for sourceUrl.
+   */
+  com.google.protobuf.ByteString getSourceUrlBytes();
 }

@@ -27,8 +27,9 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * The result of an {@link AggregationQuery} query submission. Contains a List&lt;{@link
- * AggregationResult}&gt; and readTime {@link Timestamp} in it.
+ * The result of an {@link com.google.cloud.datastore.AggregationQuery AggregationQuery} query
+ * submission. Contains a List&lt;{@link AggregationResult}&gt; and readTime {@link Timestamp} in
+ * it.
  *
  * <p>This can be used to iterate over an underlying List&lt;{@link AggregationResult}&gt; directly.
  */

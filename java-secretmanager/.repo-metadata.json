@@ -11,5 +11,6 @@
   "repo_short": "java-secretmanager",
   "distribution_name": "com.google.cloud:google-cloud-secretmanager",
   "api_id": "secretmanager.googleapis.com",
-  "library_type": "GAPIC_AUTO"
+  "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=784854\u0026template=1380926"
 }

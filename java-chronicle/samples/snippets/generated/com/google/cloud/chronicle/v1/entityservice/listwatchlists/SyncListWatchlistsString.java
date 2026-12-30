@@ -32,7 +32,7 @@ public class SyncListWatchlistsString {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (EntityServiceClient entityServiceClient = EntityServiceClient.create()) {
       String parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
       for (Watchlist element : entityServiceClient.listWatchlists(parent).iterateAll()) {

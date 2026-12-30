@@ -59,7 +59,8 @@ service AuditManager {
       "https://www.googleapis.com/auth/cloud-auditmanager,"
       "https://www.googleapis.com/auth/cloud-platform";
 
-  // Creates a new audit schedule in a given project and location.
+  // Creates a new audit schedule in a given location for an organization,
+  // folder, or project.
   rpc CreateAuditSchedule(CreateAuditScheduleRequest) returns (AuditSchedule) {
     option (google.api.http) = {
       post: "/v1/{parent=projects/*/locations/*}/auditSchedules"
@@ -108,7 +109,8 @@ service AuditManager {
     option (google.api.method_signature) = "name";
   }
 
-  // Lists audit schedules in a given project and location.
+  // Lists audit schedules in a given location for an organization, folder, or
+  // project.
   rpc ListAuditSchedules(ListAuditSchedulesRequest)
       returns (ListAuditSchedulesResponse) {
     option (google.api.http) = {
@@ -267,6 +269,24 @@ service AuditManager {
     };
     option (google.api.method_signature) = "parent";
   }
+
+  // Download multiple compliance documents in a single zip file.
+  rpc DownloadCertifications(DownloadCertificationsRequest)
+      returns (DownloadCertificationsResponse) {
+    option (google.api.http) = {
+      post: "/v1/{name=organizations/*/locations/*}:downloadCertifications"
+      body: "*"
+      additional_bindings {
+        post: "/v1/{name=folders/*/locations/*}:downloadCertifications"
+        body: "*"
+      }
+      additional_bindings {
+        post: "/v1/{name=projects/*/locations/*}:downloadCertifications"
+        body: "*"
+      }
+    };
+    option (google.api.method_signature) = "name,certification_framework";
+  }
 }
 
 // Different execution states of the Audit Manager service.
@@ -344,6 +364,15 @@ enum ScheduleState {
 
   // Schedule has been marked for deletion by the user.
   SCHEDULE_STATE_DELETED = 6;
+}
+
+// Additional formats in which the audit report can be exported.
+enum ReportExportFormat {
+  // Default value. This value is unused.
+  REPORT_EXPORT_FORMAT_UNSPECIFIED = 0;
+
+  // Portable Document Format (PDF).
+  REPORT_EXPORT_FORMAT_PDF = 1;
 }
 
 // Request message for
@@ -515,6 +544,11 @@ message GenerateAuditReportRequest {
   //   safely without triggering expensive Long-Running Operations (LROs) or
   //   consuming resource quotas.
   bool validate_only = 8 [(google.api.field_behavior) = OPTIONAL];
+
+  // Optional. Formats in which to export the audit report, in addition to the
+  // ODF report. Each format can be listed only once.
+  repeated ReportExportFormat report_export_formats = 9
+      [(google.api.field_behavior) = OPTIONAL];
 }
 
 // Request message for
@@ -867,6 +901,11 @@ message AuditReport {
     // The process completed, but the report summary's status is unknown. This
     // state isn't used for new reports.
     SUMMARY_UNKNOWN = 4;
+
+    // The process completed and the mandatory report was generated, but an
+    // optional additional report export (for example, PDF) failed. The
+    // operation state is `OPERATION_STATE_DONE`.
+    DONE_WITH_ERRORS = 5;
   }
 
   // Identifier. Name of the audit report, in one of the following formats:
@@ -924,6 +963,11 @@ message AuditReport {
   // Output only. Parameter values provided by the user and values for
   // tunable parameters, stored in the DB, keyed by control name.
   map<string, CloudControlParameterStates> cloud_control_parameter_states = 16
+      [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // Output only. Additional formats in which the audit report was requested to
+  // be exported.
+  repeated ReportExportFormat report_export_formats = 17
       [(google.api.field_behavior) = OUTPUT_ONLY];
 }
 
@@ -1086,11 +1130,12 @@ message ControlDetails {
 // Request message for
 // [CreateAuditSchedule][google.cloud.auditmanager.v1.AuditManager.CreateAuditSchedule].
 message CreateAuditScheduleRequest {
-  // Required. Project or folder that this audit schedule is for, in one of the
-  // following formats:
+  // Required. Project, folder, or organization that this audit schedule is for,
+  // in one of the following formats:
   //
   // * `projects/{project}/locations/{location}`
   // * `folders/{folder}/locations/{location}`
+  // * `organizations/{organization}/locations/{location}`
   string parent = 1 [
     (google.api.field_behavior) = REQUIRED,
     (google.api.resource_reference) = {
@@ -1208,6 +1253,7 @@ message ListAuditSchedulesResponse {
 //
 // * `projects/{project}/locations/{location}/auditSchedules/{audit_schedule}`
 // * `folders/{folder}/locations/{location}/auditSchedules/{audit_schedule}`
+// * `organizations/{organization}/locations/{location}/auditSchedules/{audit_schedule}`
 message AuditSchedule {
   option (google.api.resource) = {
     type: "auditmanager.googleapis.com/AuditSchedule"
@@ -1283,6 +1329,11 @@ message AuditSchedule {
   // {parameters: [...]}}`
   map<string, ParameterOverrides> parameter_overrides = 14
       [(google.api.field_behavior) = OPTIONAL];
+
+  // Optional. Formats in which to export each scheduled audit report, in
+  // addition to the ODF report. Each format can be listed only once.
+  repeated ReportExportFormat report_export_formats = 15
+      [(google.api.field_behavior) = OPTIONAL];
 }
 
 // Timing and frequency parameters for recurring audit runs.
@@ -1327,4 +1378,30 @@ message ScheduleConfig {
   // and the `end_time`, and to calculate subsequent run dates.
   // If not specified, the time zone default is UTC.
   string time_zone = 4 [(google.api.field_behavior) = OPTIONAL];
+}
+
+// The request message for
+// [DownloadCertifications][google.cloud.auditmanager.v1.AuditManager.DownloadCertifications].
+message DownloadCertificationsRequest {
+  // Required. The name of the organization, folder, or project that you want to
+  // download compliance documents for. Supported formats include:
+  // `organizations/{organization}/locations/global`
+  // `folders/{folder}/locations/global`
+  // `projects/{project}/locations/global`
+  string name = 1 [(google.api.field_behavior) = REQUIRED];
+
+  // Required. The certification framework to download. Supported values:
+  // `fedramp-20x-class-b`. Values are case-insensitive. Unsupported values
+  // return an `INVALID_ARGUMENT` error.
+  string certification_framework = 3 [(google.api.field_behavior) = REQUIRED];
+}
+
+// The response message for
+// [DownloadCertifications][google.cloud.auditmanager.v1.AuditManager.DownloadCertifications].
+// The message includes the signed URI for the Cloud Storage bucket that the
+// compliance documents are stored in.
+message DownloadCertificationsResponse {
+  // The URL for the ZIP file that includes the compliance documents of the
+  // selected frameworks.
+  string signed_url = 1;
 }

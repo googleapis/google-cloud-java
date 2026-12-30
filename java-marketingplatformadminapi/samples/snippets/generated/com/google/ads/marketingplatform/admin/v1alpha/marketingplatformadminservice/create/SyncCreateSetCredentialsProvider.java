@@ -19,8 +19,8 @@ package com.google.ads.marketingplatform.admin.v1alpha.samples;
 // [START marketingplatformadmin_v1alpha_generated_MarketingplatformAdminService_Create_SetCredentialsProvider_sync]
 import com.google.ads.marketingplatform.admin.v1alpha.MarketingplatformAdminServiceClient;
 import com.google.ads.marketingplatform.admin.v1alpha.MarketingplatformAdminServiceSettings;
-import com.google.ads.marketingplatform.admin.v1alpha.myCredentials;
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     MarketingplatformAdminServiceSettings marketingplatformAdminServiceSettings =
         MarketingplatformAdminServiceSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     MarketingplatformAdminServiceClient marketingplatformAdminServiceClient =
         MarketingplatformAdminServiceClient.create(marketingplatformAdminServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    marketingplatformAdminServiceClient.close();
   }
 }
 // [END marketingplatformadmin_v1alpha_generated_MarketingplatformAdminService_Create_SetCredentialsProvider_sync]

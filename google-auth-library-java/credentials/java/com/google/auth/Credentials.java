@@ -66,8 +66,8 @@ public abstract class Credentials implements Serializable {
    * @return a universe domain value in the format some-domain.xyz. By default, returns the Google
    *     universe domain googleapis.com.
    * @throws IOException extending classes might have to do remote calls to determine the universe
-   *     domain. The exception must implement {@link Retryable} and {@code isRetryable()} will
-   *     return true if the operation may be retried.
+   *     domain. The exception must implement {@link com.google.auth.Retryable Retryable} and {@code
+   *     isRetryable()} will return true if the operation may be retried.
    */
   public String getUniverseDomain() throws IOException {
     return GOOGLE_DEFAULT_UNIVERSE;
@@ -161,8 +161,8 @@ public abstract class Credentials implements Serializable {
    * @param uri URI of the entry point for the request.
    * @return The request metadata used for populating headers or other context.
    * @throws IOException if there was an error getting up-to-date access. The exception should
-   *     implement {@link Retryable} and {@code isRetryable()} will return true if the operation may
-   *     be retried.
+   *     implement {@link com.google.auth.Retryable Retryable} and {@code isRetryable()} will return
+   *     true if the operation may be retried.
    */
   public abstract Map<String, List<String>> getRequestMetadata(@Nullable URI uri)
       throws IOException;

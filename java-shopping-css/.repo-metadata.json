@@ -11,5 +11,6 @@
   "repo_short": "java-shopping-css",
   "distribution_name": "com.google.shopping:google-shopping-css",
   "api_id": "css.googleapis.com",
-  "library_type": "GAPIC_AUTO"
+  "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=826068\u0026template=1564577"
 }

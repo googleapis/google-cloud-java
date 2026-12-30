@@ -58,42 +58,6 @@ public interface TaxonomyCategoryOrBuilder
    *
    *
    * <pre>
-   * Output only. Deprecated: `TaxonomyCategory` ID.
-   * </pre>
-   *
-   * <code>
-   * optional int64 taxonomy_category_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.TaxonomyCategory.taxonomy_category_id is deprecated. See
-   *     google/ads/admanager/v1/taxonomy_category_messages.proto;l=44
-   * @return Whether the taxonomyCategoryId field is set.
-   */
-  @java.lang.Deprecated
-  boolean hasTaxonomyCategoryId();
-
-  /**
-   *
-   *
-   * <pre>
-   * Output only. Deprecated: `TaxonomyCategory` ID.
-   * </pre>
-   *
-   * <code>
-   * optional int64 taxonomy_category_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.TaxonomyCategory.taxonomy_category_id is deprecated. See
-   *     google/ads/admanager/v1/taxonomy_category_messages.proto;l=44
-   * @return The taxonomyCategoryId.
-   */
-  @java.lang.Deprecated
-  long getTaxonomyCategoryId();
-
-  /**
-   *
-   *
-   * <pre>
    * Output only. Display name of the `TaxonomyCategory`.
    * </pre>
    *
@@ -161,33 +125,90 @@ public interface TaxonomyCategoryOrBuilder
    *
    *
    * <pre>
-   * Output only. The ID of the parent category this `TaxonomyCategory` descends
-   * from.
+   * Output only. Deprecated: Use `parent_taxonomy_category` instead.
+   * The ID of the parent category this `TaxonomyCategory` descends from.
    * </pre>
    *
    * <code>
-   * optional int64 parent_taxonomy_category_id = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * optional int64 parent_taxonomy_category_id = 6 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
    * </code>
    *
+   * @deprecated google.ads.admanager.v1.TaxonomyCategory.parent_taxonomy_category_id is deprecated.
+   *     See google/ads/admanager/v1/taxonomy_category_messages.proto;l=52
    * @return Whether the parentTaxonomyCategoryId field is set.
    */
+  @java.lang.Deprecated
   boolean hasParentTaxonomyCategoryId();
 
   /**
    *
    *
    * <pre>
-   * Output only. The ID of the parent category this `TaxonomyCategory` descends
-   * from.
+   * Output only. Deprecated: Use `parent_taxonomy_category` instead.
+   * The ID of the parent category this `TaxonomyCategory` descends from.
    * </pre>
    *
    * <code>
-   * optional int64 parent_taxonomy_category_id = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * optional int64 parent_taxonomy_category_id = 6 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
    * </code>
    *
+   * @deprecated google.ads.admanager.v1.TaxonomyCategory.parent_taxonomy_category_id is deprecated.
+   *     See google/ads/admanager/v1/taxonomy_category_messages.proto;l=52
    * @return The parentTaxonomyCategoryId.
    */
+  @java.lang.Deprecated
   long getParentTaxonomyCategoryId();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The resource name of the parent `TaxonomyCategory` this
+   * category descends from. Format:
+   * `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
+   * </pre>
+   *
+   * <code>
+   * optional string parent_taxonomy_category = 10 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return Whether the parentTaxonomyCategory field is set.
+   */
+  boolean hasParentTaxonomyCategory();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The resource name of the parent `TaxonomyCategory` this
+   * category descends from. Format:
+   * `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
+   * </pre>
+   *
+   * <code>
+   * optional string parent_taxonomy_category = 10 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The parentTaxonomyCategory.
+   */
+  java.lang.String getParentTaxonomyCategory();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The resource name of the parent `TaxonomyCategory` this
+   * category descends from. Format:
+   * `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
+   * </pre>
+   *
+   * <code>
+   * optional string parent_taxonomy_category = 10 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The bytes for parentTaxonomyCategory.
+   */
+  com.google.protobuf.ByteString getParentTaxonomyCategoryBytes();
 
   /**
    *
@@ -292,45 +313,127 @@ public interface TaxonomyCategoryOrBuilder
    *
    *
    * <pre>
-   * Output only. The list of IDs of the ancestors of this `TaxonomyCategory`.
+   * Output only. Deprecated: Use `ancestor_taxonomy_categories` instead.
+   * The list of IDs of the ancestors of this `TaxonomyCategory`.
    * </pre>
    *
    * <code>
-   * repeated int64 ancestor_taxonomy_category_ids = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * repeated int64 ancestor_taxonomy_category_ids = 8 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
    * </code>
    *
+   * @deprecated google.ads.admanager.v1.TaxonomyCategory.ancestor_taxonomy_category_ids is
+   *     deprecated. See google/ads/admanager/v1/taxonomy_category_messages.proto;l=75
    * @return A list containing the ancestorTaxonomyCategoryIds.
    */
+  @java.lang.Deprecated
   java.util.List<java.lang.Long> getAncestorTaxonomyCategoryIdsList();
 
   /**
    *
    *
    * <pre>
-   * Output only. The list of IDs of the ancestors of this `TaxonomyCategory`.
+   * Output only. Deprecated: Use `ancestor_taxonomy_categories` instead.
+   * The list of IDs of the ancestors of this `TaxonomyCategory`.
    * </pre>
    *
    * <code>
-   * repeated int64 ancestor_taxonomy_category_ids = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * repeated int64 ancestor_taxonomy_category_ids = 8 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
    * </code>
    *
+   * @deprecated google.ads.admanager.v1.TaxonomyCategory.ancestor_taxonomy_category_ids is
+   *     deprecated. See google/ads/admanager/v1/taxonomy_category_messages.proto;l=75
    * @return The count of ancestorTaxonomyCategoryIds.
    */
+  @java.lang.Deprecated
   int getAncestorTaxonomyCategoryIdsCount();
 
   /**
    *
    *
    * <pre>
-   * Output only. The list of IDs of the ancestors of this `TaxonomyCategory`.
+   * Output only. Deprecated: Use `ancestor_taxonomy_categories` instead.
+   * The list of IDs of the ancestors of this `TaxonomyCategory`.
    * </pre>
    *
    * <code>
-   * repeated int64 ancestor_taxonomy_category_ids = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * repeated int64 ancestor_taxonomy_category_ids = 8 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
    * </code>
    *
+   * @deprecated google.ads.admanager.v1.TaxonomyCategory.ancestor_taxonomy_category_ids is
+   *     deprecated. See google/ads/admanager/v1/taxonomy_category_messages.proto;l=75
    * @param index The index of the element to return.
    * @return The ancestorTaxonomyCategoryIds at the given index.
    */
+  @java.lang.Deprecated
   long getAncestorTaxonomyCategoryIds(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The resource names of the ancestor `TaxonomyCategory`
+   * resources of this category. Format:
+   * `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string ancestor_taxonomy_categories = 11 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return A list containing the ancestorTaxonomyCategories.
+   */
+  java.util.List<java.lang.String> getAncestorTaxonomyCategoriesList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The resource names of the ancestor `TaxonomyCategory`
+   * resources of this category. Format:
+   * `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string ancestor_taxonomy_categories = 11 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The count of ancestorTaxonomyCategories.
+   */
+  int getAncestorTaxonomyCategoriesCount();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The resource names of the ancestor `TaxonomyCategory`
+   * resources of this category. Format:
+   * `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string ancestor_taxonomy_categories = 11 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @param index The index of the element to return.
+   * @return The ancestorTaxonomyCategories at the given index.
+   */
+  java.lang.String getAncestorTaxonomyCategories(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The resource names of the ancestor `TaxonomyCategory`
+   * resources of this category. Format:
+   * `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string ancestor_taxonomy_categories = 11 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @param index The index of the value to return.
+   * @return The bytes of the ancestorTaxonomyCategories at the given index.
+   */
+  com.google.protobuf.ByteString getAncestorTaxonomyCategoriesBytes(int index);
 }

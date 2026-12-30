@@ -168,7 +168,7 @@ public class LogEntry implements Serializable {
      * Logging service will set the time at which the log entry is received.
      *
      * @deprecated This method is no longer recommended to setup the receive time timestamp.
-     *     <p>Use {@link setReceiveTimestamp(Instant)} instead.
+     *     <p>Use {@link #setReceiveTimestamp(Instant)} instead.
      */
     @CanIgnoreReturnValue
     @Deprecated
@@ -365,7 +365,7 @@ public class LogEntry implements Serializable {
    * Returns the time at which the event described by the log entry occurred, in milliseconds.
    *
    * @deprecated This method is no longer recommended to get the entry timestamp.
-   *     <p>Use {@link getInstantTimestamp()} instead.
+   *     <p>Use {@link #getInstantTimestamp()} instead.
    * @return timestamp in milliseconds
    */
   @Deprecated
@@ -386,7 +386,7 @@ public class LogEntry implements Serializable {
    * Returns the time the log entry was received by Cloud Logging, in milliseconds.
    *
    * @deprecated This method is no longer recommended to get the received time timestamp.
-   *     <p>Use {@link getInstantReceiveTimestamp()} instead.
+   *     <p>Use {@link #getInstantReceiveTimestamp()} instead.
    * @return timestamp in milliseconds
    */
   @Deprecated

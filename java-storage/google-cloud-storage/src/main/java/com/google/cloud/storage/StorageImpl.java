@@ -25,13 +25,20 @@ import static java.util.concurrent.Executors.callable;
 
 import com.google.api.client.util.Data;
 import com.google.api.core.ApiFuture;
+import com.google.api.gax.httpjson.HttpJsonStatusCode;
 import com.google.api.gax.paging.Page;
 import com.google.api.gax.retrying.BasicResultRetryAlgorithm;
 import com.google.api.gax.retrying.ResultRetryAlgorithm;
+import com.google.api.gax.rpc.EndpointContext;
+import com.google.api.gax.rpc.StatusCode;
+import com.google.api.gax.rpc.UnauthenticatedException;
 import com.google.api.services.storage.model.BucketAccessControl;
 import com.google.api.services.storage.model.ObjectAccessControl;
 import com.google.api.services.storage.model.StorageObject;
+import com.google.auth.Credentials;
 import com.google.auth.ServiceAccountSigner;
+import com.google.auth.oauth2.ComputeEngineCredentials;
+import com.google.auth.oauth2.GdchCredentials;
 import com.google.cloud.BaseService;
 import com.google.cloud.BatchResult;
 import com.google.cloud.PageImpl;
@@ -65,6 +72,7 @@ import com.google.common.collect.Iterables;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.google.common.io.BaseEncoding;
+import com.google.common.io.CountingInputStream;
 import com.google.common.io.CountingOutputStream;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -87,6 +95,7 @@ import java.util.Collections;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -204,12 +213,24 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
     StorageObject blobPb = codecs.blobInfo().encode(updated);
     InputStream inputStreamParam =
         firstNonNull(content, new ByteArrayInputStream(EMPTY_BYTE_ARRAY));
+    StorageMetricsContext metricsContext =
+        StorageClientMetrics.createContext(getOptions().getStorageClientMetrics(), "WriteObject");
     // retries are not safe when the input is an InputStream, so we can't retry.
-    return run(
-        "WriteObject",
+    return retrier.run(
         Retrying.neverRetry(),
-        () -> storageRpc.create(blobPb, inputStreamParam, optionsMap),
-        (x) -> Conversions.json().blobInfo().decode(x).asBlob(this));
+        () -> {
+          if (metricsContext == null) {
+            return storageRpc.create(blobPb, inputStreamParam, optionsMap);
+          }
+          CountingInputStream countingStream = new CountingInputStream(inputStreamParam);
+          try {
+            return storageRpc.create(blobPb, countingStream, optionsMap);
+          } finally {
+            metricsContext.setRequestBytes(countingStream.getCount());
+          }
+        },
+        (x) -> Conversions.json().blobInfo().decode(x).asBlob(this),
+        metricsContext);
   }
 
   @Override
@@ -744,11 +765,19 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
     ImmutableMap<StorageRpc.Option, ?> optionsMap = resolve.getRpcOptions();
     ResultRetryAlgorithm<?> algorithm =
         retryAlgorithmManager.getForObjectsGet(storageObject, optionsMap);
-    return run(
-        "ReadObject",
+    StorageMetricsContext metricsContext =
+        StorageClientMetrics.createContext(getOptions().getStorageClientMetrics(), "ReadObject");
+    return retrier.run(
         algorithm,
-        () -> storageRpc.load(storageObject, optionsMap),
-        Decoder.identity());
+        () -> {
+          byte[] bytes = storageRpc.load(storageObject, optionsMap);
+          if (metricsContext != null) {
+            metricsContext.setResponseBytes(bytes.length);
+          }
+          return bytes;
+        },
+        Decoder.identity(),
+        metricsContext);
   }
 
   @Override
@@ -789,15 +818,23 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
     ImmutableMap<StorageRpc.Option, ?> optionsMap =
         Opts.unwrap(options).resolveFrom(blob).getRpcOptions();
     ResultRetryAlgorithm<?> algorithm = retryAlgorithmManager.getForObjectsGet(pb, optionsMap);
-    run(
-        "ReadObject",
+    StorageMetricsContext metricsContext =
+        StorageClientMetrics.createContext(getOptions().getStorageClientMetrics(), "ReadObject");
+    retrier.run(
         algorithm,
         callable(
             () -> {
-              storageRpc.read(
-                  pb, optionsMap, countingOutputStream.getCount(), countingOutputStream);
+              try {
+                storageRpc.read(
+                    pb, optionsMap, countingOutputStream.getCount(), countingOutputStream);
+              } finally {
+                if (metricsContext != null) {
+                  metricsContext.setResponseBytes(countingOutputStream.getCount());
+                }
+              }
             }),
-        Decoder.identity());
+        Decoder.identity(),
+        metricsContext);
   }
 
   @Override
@@ -890,6 +927,7 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
           "Signing key was not provided and could not be derived");
       credentials = (ServiceAccountSigner) this.getOptions().getCredentials();
     }
+    validateSigningCredentialsUniverseDomain(credentials);
 
     long expiration =
         isV4
@@ -997,6 +1035,7 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
           "Signing key was not provided and could not be derived");
       credentials = (ServiceAccountSigner) this.getOptions().getCredentials();
     }
+    validateSigningCredentialsUniverseDomain(credentials);
 
     checkArgument(
         !(optionMap.containsKey(SignUrlOption.Option.VIRTUAL_HOSTED_STYLE)
@@ -1106,6 +1145,39 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
         blobInfo, duration, unit, PostFieldsV4.newBuilder().build(), options);
   }
 
+  private void validateSigningCredentialsUniverseDomain(ServiceAccountSigner signer) {
+    if (!(signer instanceof Credentials)
+        || signer instanceof GdchCredentials
+        || signer instanceof ComputeEngineCredentials) {
+      return;
+    }
+    Credentials credentialsToValidate = (Credentials) signer;
+    String credentialsUniverseDomain;
+    try {
+      credentialsUniverseDomain =
+          firstNonNull(
+              credentialsToValidate.getUniverseDomain(), Credentials.GOOGLE_DEFAULT_UNIVERSE);
+    } catch (IOException e) {
+      throw unauthenticated(EndpointContext.UNABLE_TO_RETRIEVE_CREDENTIALS_ERROR_MESSAGE, e);
+    }
+    String configuredUniverseDomain = getOptions().getResolvedUniverseDomain();
+    if (!configuredUniverseDomain.equals(credentialsUniverseDomain)) {
+      String errorMessage =
+          String.format(
+              EndpointContext.INVALID_UNIVERSE_DOMAIN_ERROR_TEMPLATE,
+              configuredUniverseDomain,
+              credentialsUniverseDomain);
+      throw unauthenticated(errorMessage, new Throwable(errorMessage));
+    }
+  }
+
+  private static StorageException unauthenticated(String message, Throwable cause) {
+    UnauthenticatedException unauthenticatedException =
+        new UnauthenticatedException(
+            message, cause, HttpJsonStatusCode.of(StatusCode.Code.UNAUTHENTICATED), false);
+    return new StorageException(401, message, unauthenticatedException);
+  }
+
   private String constructResourceUriPath(
       String slashlessBucketName,
       String escapedBlobName,
@@ -1202,7 +1274,7 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
 
     signatureInfoBuilder.setTimestamp(getOptions().getClock().millisTime());
 
-    ImmutableMap.Builder<String, String> extHeadersBuilder = new ImmutableMap.Builder<>();
+    Map<String, String> extHeaders = new LinkedHashMap<>();
 
     boolean isV4 =
         SignUrlOption.SignatureVersion.V4.equals(
@@ -1210,19 +1282,18 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
     if (isV4) { // We don't sign the host header for V2 signed URLs; only do this for V4.
       // Add the host here first, allowing it to be overridden in the EXT_HEADERS option below.
       if (optionMap.containsKey(SignUrlOption.Option.VIRTUAL_HOSTED_STYLE)) {
-        extHeadersBuilder.put(
+        extHeaders.put(
             "host",
             slashlessBucketNameFromBlobInfo(blobInfo) + "." + getBaseStorageHostName(optionMap));
       } else if (optionMap.containsKey(SignUrlOption.Option.HOST_NAME)
           || optionMap.containsKey(SignUrlOption.Option.BUCKET_BOUND_HOST_NAME)
-          || getOptions().getUniverseDomain() != null) {
-        extHeadersBuilder.put("host", getBaseStorageHostName(optionMap));
+          || getOptions().getConfiguredUniverseDomain() != null) {
+        extHeaders.put("host", getBaseStorageHostName(optionMap));
       }
     }
 
     if (optionMap.containsKey(SignUrlOption.Option.EXT_HEADERS)) {
-      extHeadersBuilder.putAll(
-          (Map<String, String>) optionMap.get(SignUrlOption.Option.EXT_HEADERS));
+      extHeaders.putAll((Map<String, String>) optionMap.get(SignUrlOption.Option.EXT_HEADERS));
     }
 
     ImmutableMap.Builder<String, String> queryParamsBuilder = new ImmutableMap.Builder<>();
@@ -1232,7 +1303,7 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
     }
 
     return signatureInfoBuilder
-        .setCanonicalizedExtensionHeaders(extHeadersBuilder.build())
+        .setCanonicalizedExtensionHeaders(ImmutableMap.copyOf(extHeaders))
         .setCanonicalizedQueryParams(queryParamsBuilder.build())
         .build();
   }
@@ -1944,6 +2015,9 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
             getOptions().getStorageClientMetrics(), "WriteObject");
     Throwable error = null;
     try {
+      if (multiContext != null) {
+        multiContext.setRequestBytes(size);
+      }
       final Map<StorageRpc.Option, ?> optionsMap = opts.getRpcOptions();
       BlobInfo.Builder builder = info.toBuilder().setMd5(null).setCrc32c(null);
       BlobInfo updated = opts.blobInfoMapper().apply(builder).build();
@@ -2002,6 +2076,9 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
       Opts<ObjectTargetOpt> opts,
       ByteBuffer buf,
       @Nullable StorageMetricsContext metricsContext) {
+    if (metricsContext != null) {
+      metricsContext.setRequestBytes(buf.remaining());
+    }
     BlobInfo.Builder builder =
         opts.blobInfoMapper().apply(info.toBuilder().clearMd5().clearCrc32c());
     @Nullable Crc32cLengthKnown hash = opts.getHasher().hash(buf.duplicate());

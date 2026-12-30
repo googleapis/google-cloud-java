@@ -11,5 +11,6 @@
   "repo_short": "java-marketingplatformadminapi",
   "distribution_name": "com.google.ads-marketingplatform:admin",
   "api_id": "marketingplatformadminapi.googleapis.com",
-  "library_type": "GAPIC_AUTO"
+  "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=1603054"
 }

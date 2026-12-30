@@ -13,6 +13,7 @@
   "api_id": "cloudfunctions.googleapis.com",
   "library_type": "GAPIC_AUTO",
   "codeowner_team": "@googleapis/aap-dpes",
+  "issue_tracker": "https://issuetracker.google.com/savedsearches/559729",
   "rest_documentation": "https://cloud.google.com/functions/docs/reference/rest",
   "rpc_documentation": "https://cloud.google.com/functions/docs/reference/rpc"
 }

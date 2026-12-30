@@ -91,7 +91,7 @@ public final class RenegotiateChildPublisherAgreementRequest
    * Required. Resource name of the
    * [ChildPublisher][google.ads.admanager.v1.ChildPublisher] whose agreement is
    * being renegotiated. Format:
-   * `networks/{network_code}/childPublisher/{child_publisher_id}`
+   * `networks/{network_code}/childPublishers/{child_publisher_id}`
    * </pre>
    *
    * <code>
@@ -120,7 +120,7 @@ public final class RenegotiateChildPublisherAgreementRequest
    * Required. Resource name of the
    * [ChildPublisher][google.ads.admanager.v1.ChildPublisher] whose agreement is
    * being renegotiated. Format:
-   * `networks/{network_code}/childPublisher/{child_publisher_id}`
+   * `networks/{network_code}/childPublishers/{child_publisher_id}`
    * </pre>
    *
    * <code>
@@ -943,7 +943,7 @@ public final class RenegotiateChildPublisherAgreementRequest
      * Required. Resource name of the
      * [ChildPublisher][google.ads.admanager.v1.ChildPublisher] whose agreement is
      * being renegotiated. Format:
-     * `networks/{network_code}/childPublisher/{child_publisher_id}`
+     * `networks/{network_code}/childPublishers/{child_publisher_id}`
      * </pre>
      *
      * <code>
@@ -971,7 +971,7 @@ public final class RenegotiateChildPublisherAgreementRequest
      * Required. Resource name of the
      * [ChildPublisher][google.ads.admanager.v1.ChildPublisher] whose agreement is
      * being renegotiated. Format:
-     * `networks/{network_code}/childPublisher/{child_publisher_id}`
+     * `networks/{network_code}/childPublishers/{child_publisher_id}`
      * </pre>
      *
      * <code>
@@ -999,7 +999,7 @@ public final class RenegotiateChildPublisherAgreementRequest
      * Required. Resource name of the
      * [ChildPublisher][google.ads.admanager.v1.ChildPublisher] whose agreement is
      * being renegotiated. Format:
-     * `networks/{network_code}/childPublisher/{child_publisher_id}`
+     * `networks/{network_code}/childPublishers/{child_publisher_id}`
      * </pre>
      *
      * <code>
@@ -1026,7 +1026,7 @@ public final class RenegotiateChildPublisherAgreementRequest
      * Required. Resource name of the
      * [ChildPublisher][google.ads.admanager.v1.ChildPublisher] whose agreement is
      * being renegotiated. Format:
-     * `networks/{network_code}/childPublisher/{child_publisher_id}`
+     * `networks/{network_code}/childPublishers/{child_publisher_id}`
      * </pre>
      *
      * <code>
@@ -1049,7 +1049,7 @@ public final class RenegotiateChildPublisherAgreementRequest
      * Required. Resource name of the
      * [ChildPublisher][google.ads.admanager.v1.ChildPublisher] whose agreement is
      * being renegotiated. Format:
-     * `networks/{network_code}/childPublisher/{child_publisher_id}`
+     * `networks/{network_code}/childPublishers/{child_publisher_id}`
      * </pre>
      *
      * <code>

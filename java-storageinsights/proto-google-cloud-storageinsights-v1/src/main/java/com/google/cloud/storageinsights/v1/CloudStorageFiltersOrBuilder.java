@@ -30,10 +30,10 @@ public interface CloudStorageFiltersOrBuilder
    *
    *
    * <pre>
-   * Bucket for which the report will be generated.
+   * Optional. Bucket for which the inventory report is generated.
    * </pre>
    *
-   * <code>string bucket = 1;</code>
+   * <code>string bucket = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return The bucket.
    */
@@ -43,10 +43,10 @@ public interface CloudStorageFiltersOrBuilder
    *
    *
    * <pre>
-   * Bucket for which the report will be generated.
+   * Optional. Bucket for which the inventory report is generated.
    * </pre>
    *
-   * <code>string bucket = 1;</code>
+   * <code>string bucket = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return The bytes for bucket.
    */

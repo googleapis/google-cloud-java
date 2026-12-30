@@ -22,19 +22,19 @@ import com.google.protobuf.Value;
 import com.google.protobuf.util.JsonFormat;
 
 /**
- * Exposes utility methods for converting AI Platform messages to and from
- * {@com.google.protobuf.Value} objects.
+ * Exposes utility methods for converting AI Platform messages to and from {@link
+ * com.google.protobuf.Value} objects.
  */
 public class ValueConverter {
 
-  /** An empty {@com.google.protobuf.Value} message. */
+  /** An empty {@link com.google.protobuf.Value} message. */
   public static final Value EMPTY_VALUE = Value.newBuilder().build();
 
   /**
-   * Converts a message type to a {@com.google.protobuf.Value}.
+   * Converts a message type to a {@link com.google.protobuf.Value}.
    *
    * @param message the message to convert
-   * @return the message as a {@com.google.protobuf.Value}
+   * @return the message as a {@link com.google.protobuf.Value}
    * @throws InvalidProtocolBufferException
    */
   public static Value toValue(Message message) throws InvalidProtocolBufferException {
@@ -45,8 +45,8 @@ public class ValueConverter {
   }
 
   /**
-   * Converts a {@com.google.protobuf.Value} to a {@com.google.protobuf.Message} of the provided
-   * {@com.google.protobuf.Message.Builder}.
+   * Converts a {@link com.google.protobuf.Value} to a {@link com.google.protobuf.Message} of the
+   * provided {@link com.google.protobuf.Message.Builder}.
    *
    * @param messageBuilder a builder for the message type
    * @param value the Value to convert to a message

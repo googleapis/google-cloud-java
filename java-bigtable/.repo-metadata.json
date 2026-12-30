@@ -13,6 +13,6 @@
   "api_id": "bigtable.googleapis.com",
   "library_type": "GAPIC_COMBO",
   "codeowner_team": "@googleapis/bigtable-team",
-  "issue_tracker": "https://issuetracker.google.com/savedsearches/559777",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=187206\u0026template=0",
   "recommended_package": "com.google.cloud.bigtable"
 }

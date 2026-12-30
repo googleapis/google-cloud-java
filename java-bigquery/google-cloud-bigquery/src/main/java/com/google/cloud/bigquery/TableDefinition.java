@@ -132,9 +132,10 @@ public abstract class TableDefinition implements Serializable {
   }
 
   /**
-   * Returns the table's type. If this table is simple table the method returns {@link Type#TABLE}.
-   * If this table is an external table this method returns {@link Type#EXTERNAL}. If this table is
-   * a view table this method returns {@link Type#VIEW}.
+   * Returns the table's type. If this table is simple table the method returns {@link
+   * TableDefinition.Type#TABLE}. If this table is an external table this method returns {@link
+   * TableDefinition.Type#EXTERNAL}. If this table is a view table this method returns {@link
+   * TableDefinition.Type#VIEW}.
    */
   public abstract Type getType();
 

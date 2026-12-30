@@ -84,6 +84,15 @@ public class ErrorTypeUtil {
           NoRouteToHostException.class,
           BindException.class);
 
+  // Union of client transport exception categories for single-pass checks in
+  // isClientTransportError.
+  private static final Set<Class<? extends Throwable>> CLIENT_TRANSPORT_EXCEPTION_CLASSES =
+      ImmutableSet.<Class<? extends Throwable>>builder()
+          .addAll(AUTHENTICATION_EXCEPTION_CLASSES)
+          .addAll(CLIENT_TIMEOUT_EXCEPTION_CLASSES)
+          .addAll(CLIENT_CONNECTION_EXCEPTIONS)
+          .build();
+
   /**
    * Extracts a low-cardinality string representing the specific classification of the error to be
    * used in the {@link ObservabilityAttributes#ERROR_TYPE_ATTRIBUTE} attribute.
@@ -173,18 +182,20 @@ public class ErrorTypeUtil {
       }
     }
 
-    // 2. Extract server status code (swapped order)
+    // 2. Attempt client side error before server status code so client-side exceptions that carry
+    // a synthetic transport status code (such as DeadlineExceededException) classify as client
+    // errors (e.g., CLIENT_TIMEOUT).
+    String clientError = getClientSideError(error);
+    if (clientError != null) {
+      return clientError;
+    }
+
+    // 3. Extract server status code
     if (error instanceof ApiException) {
       String errorCode = extractServerErrorCode((ApiException) error);
       if (errorCode != null) {
         return errorCode;
       }
-    }
-
-    // 3. Attempt client side error
-    String clientError = getClientSideError(error);
-    if (clientError != null) {
-      return clientError;
     }
 
     return null;
@@ -231,8 +242,20 @@ public class ErrorTypeUtil {
   }
 
   /**
+   * Checks whether the given Throwable represents a client-side transport failure (timeout,
+   * connection, or authentication error) where no HTTP response was received from the server.
+   *
+   * @param e The Throwable to check.
+   * @return true if the error is a client-side transport error, false otherwise.
+   */
+  static boolean isClientTransportError(Throwable e) {
+    // Unwrap standard execution wrappers before checking client transport error categories.
+    return hasErrorClass(getRealCause(e), CLIENT_TRANSPORT_EXCEPTION_CLASSES);
+  }
+
+  /**
    * Checks if the given Throwable represents a client-side timeout error. This includes socket
-   * timeouts and GAX-specific watchdog timeouts.
+   * timeouts, GAX-specific watchdog timeouts, and deadline exceeded exceptions.
    *
    * @param e The Throwable to check.
    * @return true if the error is a client timeout, false otherwise.
@@ -252,22 +275,46 @@ public class ErrorTypeUtil {
     return hasErrorClass(e, CLIENT_CONNECTION_EXCEPTIONS);
   }
 
+  /**
+   * Checks if the given Throwable represents a client-side authentication error.
+   *
+   * @param e The Throwable to check.
+   * @return true if the error is a client authentication error, false otherwise.
+   */
   private static boolean isClientAuthenticationError(Throwable e) {
     return hasErrorClass(e, AUTHENTICATION_EXCEPTION_CLASSES);
   }
 
   /**
-   * Checks if the throwable is an instance of any of the specified error classes.
+   * Checks if the throwable is an instance of any of the specified error classes. When {@code t} is
+   * an {@link ApiException}, also walks up to 3 cause hops because GAX transport exception
+   * factories wrap client-side network and security failures in {@link ApiException}. Non-{@link
+   * ApiException} throwables are checked directly without cause-chain traversal.
    *
    * @param t The Throwable to check.
    * @param errorClasses A set of class objects to check against.
-   * @return true if the error is an instance of a class from the set, false otherwise.
+   * @return true if a matching error class is found, false otherwise.
    */
   private static boolean hasErrorClass(Throwable t, Set<Class<? extends Throwable>> errorClasses) {
-    for (Class<? extends Throwable> errorClass : errorClasses) {
-      if (errorClass.isInstance(t)) {
-        return true;
+    // Walk up to 3 cause hops for ApiException (e.g. UnknownException -> UnknownHostException in
+    // HTTP/JSON, or UnavailableException -> StatusRuntimeException -> UnknownHostException in gRPC)
+    // to bound inspection depth and guard against cyclic cause chains.
+    int maxCauseHops = t instanceof ApiException ? 3 : 0;
+    Throwable current = t;
+    for (int depth = 0; current != null && depth <= maxCauseHops; depth++) {
+      for (Class<? extends Throwable> errorClass : errorClasses) {
+        if (errorClass.isInstance(current)) {
+          return true;
+        }
       }
+      if (depth == maxCauseHops) {
+        break;
+      }
+      Throwable cause = current.getCause();
+      if (cause == current) {
+        break;
+      }
+      current = cause;
     }
     return false;
   }

@@ -137,7 +137,7 @@ public interface LoggingRpc extends AutoCloseable, ServiceRpc {
    */
   ApiFuture<ListLogEntriesResponse> list(ListLogEntriesRequest request);
 
-  /** This method returns a {code BidiStream} object to consume the stream of log entries. */
+  /** This method returns a {@link BidiStream} object to consume the stream of log entries. */
   default BidiStream<TailLogEntriesRequest, TailLogEntriesResponse> getTailLogEntriesStream() {
     throw new UnsupportedOperationException(
         "method tailLogEntries() does not have default implementation");

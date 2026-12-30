@@ -27,7 +27,7 @@ import org.junit.jupiter.api.BeforeEach;
 public abstract class BigQueryJdbcLoggingBaseTest extends BigQueryJdbcBaseTest {
 
   protected List<LogRecord> capturedLogs = new ArrayList<>();
-  private Handler handler;
+  protected Handler handler;
   private Logger logger;
   private long threadId;
   private java.util.logging.Level originalLevel;
@@ -61,12 +61,10 @@ public abstract class BigQueryJdbcLoggingBaseTest extends BigQueryJdbcBaseTest {
   public void tearDownLogValidator() {
     if (logger != null && handler != null) {
       logger.removeHandler(handler);
-      logger.setLevel(originalLevel);
     }
-    try {
-      BigQueryJdbcRootLogger.setLevel(java.util.logging.Level.OFF, null);
-    } catch (Exception e) {
-      // Ignore
+    BigQueryJdbcRootLogger.resetForTest();
+    if (logger != null) {
+      logger.setLevel(originalLevel);
     }
   }
 

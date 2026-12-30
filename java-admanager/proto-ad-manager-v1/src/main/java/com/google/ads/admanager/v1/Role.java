@@ -128,51 +128,6 @@ public final class Role extends com.google.protobuf.GeneratedMessage
     }
   }
 
-  public static final int ROLE_ID_FIELD_NUMBER = 2;
-  private long roleId_ = 0L;
-
-  /**
-   *
-   *
-   * <pre>
-   * Output only. Deprecated: `Role` ID.
-   * </pre>
-   *
-   * <code>
-   * optional int64 role_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.Role.role_id is deprecated. See
-   *     google/ads/admanager/v1/role_messages.proto;l=44
-   * @return Whether the roleId field is set.
-   */
-  @java.lang.Override
-  @java.lang.Deprecated
-  public boolean hasRoleId() {
-    return ((bitField0_ & 0x00000001) != 0);
-  }
-
-  /**
-   *
-   *
-   * <pre>
-   * Output only. Deprecated: `Role` ID.
-   * </pre>
-   *
-   * <code>
-   * optional int64 role_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.Role.role_id is deprecated. See
-   *     google/ads/admanager/v1/role_messages.proto;l=44
-   * @return The roleId.
-   */
-  @java.lang.Override
-  @java.lang.Deprecated
-  public long getRoleId() {
-    return roleId_;
-  }
-
   public static final int DISPLAY_NAME_FIELD_NUMBER = 3;
 
   @SuppressWarnings("serial")
@@ -191,7 +146,7 @@ public final class Role extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasDisplayName() {
-    return ((bitField0_ & 0x00000002) != 0);
+    return ((bitField0_ & 0x00000001) != 0);
   }
 
   /**
@@ -260,7 +215,7 @@ public final class Role extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasDescription() {
-    return ((bitField0_ & 0x00000004) != 0);
+    return ((bitField0_ & 0x00000002) != 0);
   }
 
   /**
@@ -327,7 +282,7 @@ public final class Role extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasBuiltIn() {
-    return ((bitField0_ & 0x00000008) != 0);
+    return ((bitField0_ & 0x00000004) != 0);
   }
 
   /**
@@ -364,7 +319,7 @@ public final class Role extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasStatus() {
-    return ((bitField0_ & 0x00000010) != 0);
+    return ((bitField0_ & 0x00000008) != 0);
   }
 
   /**
@@ -425,18 +380,15 @@ public final class Role extends com.google.protobuf.GeneratedMessage
       com.google.protobuf.GeneratedMessage.writeString(output, 1, name_);
     }
     if (((bitField0_ & 0x00000001) != 0)) {
-      output.writeInt64(2, roleId_);
-    }
-    if (((bitField0_ & 0x00000002) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 3, displayName_);
     }
-    if (((bitField0_ & 0x00000004) != 0)) {
+    if (((bitField0_ & 0x00000002) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 4, description_);
     }
-    if (((bitField0_ & 0x00000008) != 0)) {
+    if (((bitField0_ & 0x00000004) != 0)) {
       output.writeBool(5, builtIn_);
     }
-    if (((bitField0_ & 0x00000010) != 0)) {
+    if (((bitField0_ & 0x00000008) != 0)) {
       output.writeEnum(6, status_);
     }
     getUnknownFields().writeTo(output);
@@ -452,18 +404,15 @@ public final class Role extends com.google.protobuf.GeneratedMessage
       size += com.google.protobuf.GeneratedMessage.computeStringSize(1, name_);
     }
     if (((bitField0_ & 0x00000001) != 0)) {
-      size += com.google.protobuf.CodedOutputStream.computeInt64Size(2, roleId_);
-    }
-    if (((bitField0_ & 0x00000002) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(3, displayName_);
     }
-    if (((bitField0_ & 0x00000004) != 0)) {
+    if (((bitField0_ & 0x00000002) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(4, description_);
     }
-    if (((bitField0_ & 0x00000008) != 0)) {
+    if (((bitField0_ & 0x00000004) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeBoolSize(5, builtIn_);
     }
-    if (((bitField0_ & 0x00000010) != 0)) {
+    if (((bitField0_ & 0x00000008) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeEnumSize(6, status_);
     }
     size += getUnknownFields().getSerializedSize();
@@ -482,10 +431,6 @@ public final class Role extends com.google.protobuf.GeneratedMessage
     com.google.ads.admanager.v1.Role other = (com.google.ads.admanager.v1.Role) obj;
 
     if (!getName().equals(other.getName())) return false;
-    if (hasRoleId() != other.hasRoleId()) return false;
-    if (hasRoleId()) {
-      if (getRoleId() != other.getRoleId()) return false;
-    }
     if (hasDisplayName() != other.hasDisplayName()) return false;
     if (hasDisplayName()) {
       if (!getDisplayName().equals(other.getDisplayName())) return false;
@@ -515,10 +460,6 @@ public final class Role extends com.google.protobuf.GeneratedMessage
     hash = (19 * hash) + getDescriptor().hashCode();
     hash = (37 * hash) + NAME_FIELD_NUMBER;
     hash = (53 * hash) + getName().hashCode();
-    if (hasRoleId()) {
-      hash = (37 * hash) + ROLE_ID_FIELD_NUMBER;
-      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(getRoleId());
-    }
     if (hasDisplayName()) {
       hash = (37 * hash) + DISPLAY_NAME_FIELD_NUMBER;
       hash = (53 * hash) + getDisplayName().hashCode();
@@ -675,7 +616,6 @@ public final class Role extends com.google.protobuf.GeneratedMessage
       super.clear();
       bitField0_ = 0;
       name_ = "";
-      roleId_ = 0L;
       displayName_ = "";
       description_ = "";
       builtIn_ = false;
@@ -720,24 +660,20 @@ public final class Role extends com.google.protobuf.GeneratedMessage
       }
       int to_bitField0_ = 0;
       if (((from_bitField0_ & 0x00000002) != 0)) {
-        result.roleId_ = roleId_;
+        result.displayName_ = displayName_;
         to_bitField0_ |= 0x00000001;
       }
       if (((from_bitField0_ & 0x00000004) != 0)) {
-        result.displayName_ = displayName_;
+        result.description_ = description_;
         to_bitField0_ |= 0x00000002;
       }
       if (((from_bitField0_ & 0x00000008) != 0)) {
-        result.description_ = description_;
+        result.builtIn_ = builtIn_;
         to_bitField0_ |= 0x00000004;
       }
       if (((from_bitField0_ & 0x00000010) != 0)) {
-        result.builtIn_ = builtIn_;
-        to_bitField0_ |= 0x00000008;
-      }
-      if (((from_bitField0_ & 0x00000020) != 0)) {
         result.status_ = status_;
-        to_bitField0_ |= 0x00000010;
+        to_bitField0_ |= 0x00000008;
       }
       result.bitField0_ |= to_bitField0_;
     }
@@ -759,17 +695,14 @@ public final class Role extends com.google.protobuf.GeneratedMessage
         bitField0_ |= 0x00000001;
         onChanged();
       }
-      if (other.hasRoleId()) {
-        setRoleId(other.getRoleId());
-      }
       if (other.hasDisplayName()) {
         displayName_ = other.displayName_;
-        bitField0_ |= 0x00000004;
+        bitField0_ |= 0x00000002;
         onChanged();
       }
       if (other.hasDescription()) {
         description_ = other.description_;
-        bitField0_ |= 0x00000008;
+        bitField0_ |= 0x00000004;
         onChanged();
       }
       if (other.hasBuiltIn()) {
@@ -810,34 +743,28 @@ public final class Role extends com.google.protobuf.GeneratedMessage
                 bitField0_ |= 0x00000001;
                 break;
               } // case 10
-            case 16:
-              {
-                roleId_ = input.readInt64();
-                bitField0_ |= 0x00000002;
-                break;
-              } // case 16
             case 26:
               {
                 displayName_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000004;
+                bitField0_ |= 0x00000002;
                 break;
               } // case 26
             case 34:
               {
                 description_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000008;
+                bitField0_ |= 0x00000004;
                 break;
               } // case 34
             case 40:
               {
                 builtIn_ = input.readBool();
-                bitField0_ |= 0x00000010;
+                bitField0_ |= 0x00000008;
                 break;
               } // case 40
             case 48:
               {
                 status_ = input.readEnum();
-                bitField0_ |= 0x00000020;
+                bitField0_ |= 0x00000010;
                 break;
               } // case 48
             default:
@@ -975,98 +902,6 @@ public final class Role extends com.google.protobuf.GeneratedMessage
       return this;
     }
 
-    private long roleId_;
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: `Role` ID.
-     * </pre>
-     *
-     * <code>
-     * optional int64 role_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.Role.role_id is deprecated. See
-     *     google/ads/admanager/v1/role_messages.proto;l=44
-     * @return Whether the roleId field is set.
-     */
-    @java.lang.Override
-    @java.lang.Deprecated
-    public boolean hasRoleId() {
-      return ((bitField0_ & 0x00000002) != 0);
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: `Role` ID.
-     * </pre>
-     *
-     * <code>
-     * optional int64 role_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.Role.role_id is deprecated. See
-     *     google/ads/admanager/v1/role_messages.proto;l=44
-     * @return The roleId.
-     */
-    @java.lang.Override
-    @java.lang.Deprecated
-    public long getRoleId() {
-      return roleId_;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: `Role` ID.
-     * </pre>
-     *
-     * <code>
-     * optional int64 role_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.Role.role_id is deprecated. See
-     *     google/ads/admanager/v1/role_messages.proto;l=44
-     * @param value The roleId to set.
-     * @return This builder for chaining.
-     */
-    @java.lang.Deprecated
-    public Builder setRoleId(long value) {
-
-      roleId_ = value;
-      bitField0_ |= 0x00000002;
-      onChanged();
-      return this;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: `Role` ID.
-     * </pre>
-     *
-     * <code>
-     * optional int64 role_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.Role.role_id is deprecated. See
-     *     google/ads/admanager/v1/role_messages.proto;l=44
-     * @return This builder for chaining.
-     */
-    @java.lang.Deprecated
-    public Builder clearRoleId() {
-      bitField0_ = (bitField0_ & ~0x00000002);
-      roleId_ = 0L;
-      onChanged();
-      return this;
-    }
-
     private java.lang.Object displayName_ = "";
 
     /**
@@ -1081,7 +916,7 @@ public final class Role extends com.google.protobuf.GeneratedMessage
      * @return Whether the displayName field is set.
      */
     public boolean hasDisplayName() {
-      return ((bitField0_ & 0x00000004) != 0);
+      return ((bitField0_ & 0x00000002) != 0);
     }
 
     /**
@@ -1147,7 +982,7 @@ public final class Role extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       displayName_ = value;
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000002;
       onChanged();
       return this;
     }
@@ -1165,7 +1000,7 @@ public final class Role extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearDisplayName() {
       displayName_ = getDefaultInstance().getDisplayName();
-      bitField0_ = (bitField0_ & ~0x00000004);
+      bitField0_ = (bitField0_ & ~0x00000002);
       onChanged();
       return this;
     }
@@ -1188,7 +1023,7 @@ public final class Role extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       displayName_ = value;
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000002;
       onChanged();
       return this;
     }
@@ -1207,7 +1042,7 @@ public final class Role extends com.google.protobuf.GeneratedMessage
      * @return Whether the description field is set.
      */
     public boolean hasDescription() {
-      return ((bitField0_ & 0x00000008) != 0);
+      return ((bitField0_ & 0x00000004) != 0);
     }
 
     /**
@@ -1273,7 +1108,7 @@ public final class Role extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       description_ = value;
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000004;
       onChanged();
       return this;
     }
@@ -1291,7 +1126,7 @@ public final class Role extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearDescription() {
       description_ = getDefaultInstance().getDescription();
-      bitField0_ = (bitField0_ & ~0x00000008);
+      bitField0_ = (bitField0_ & ~0x00000004);
       onChanged();
       return this;
     }
@@ -1314,7 +1149,7 @@ public final class Role extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       description_ = value;
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000004;
       onChanged();
       return this;
     }
@@ -1334,7 +1169,7 @@ public final class Role extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasBuiltIn() {
-      return ((bitField0_ & 0x00000010) != 0);
+      return ((bitField0_ & 0x00000008) != 0);
     }
 
     /**
@@ -1368,7 +1203,7 @@ public final class Role extends com.google.protobuf.GeneratedMessage
     public Builder setBuiltIn(boolean value) {
 
       builtIn_ = value;
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000008;
       onChanged();
       return this;
     }
@@ -1385,7 +1220,7 @@ public final class Role extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearBuiltIn() {
-      bitField0_ = (bitField0_ & ~0x00000010);
+      bitField0_ = (bitField0_ & ~0x00000008);
       builtIn_ = false;
       onChanged();
       return this;
@@ -1408,7 +1243,7 @@ public final class Role extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasStatus() {
-      return ((bitField0_ & 0x00000020) != 0);
+      return ((bitField0_ & 0x00000010) != 0);
     }
 
     /**
@@ -1445,7 +1280,7 @@ public final class Role extends com.google.protobuf.GeneratedMessage
      */
     public Builder setStatusValue(int value) {
       status_ = value;
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000010;
       onChanged();
       return this;
     }
@@ -1490,7 +1325,7 @@ public final class Role extends com.google.protobuf.GeneratedMessage
       if (value == null) {
         throw new NullPointerException();
       }
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000010;
       status_ = value.getNumber();
       onChanged();
       return this;
@@ -1510,7 +1345,7 @@ public final class Role extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearStatus() {
-      bitField0_ = (bitField0_ & ~0x00000020);
+      bitField0_ = (bitField0_ & ~0x00000010);
       status_ = 0;
       onChanged();
       return this;

@@ -31,11 +31,13 @@ public class SyncCreateUseHttpJsonTransport {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     AnalyticsAdminServiceSettings analyticsAdminServiceSettings =
         AnalyticsAdminServiceSettings.newHttpJsonBuilder().build();
     AnalyticsAdminServiceClient analyticsAdminServiceClient =
         AnalyticsAdminServiceClient.create(analyticsAdminServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    analyticsAdminServiceClient.close();
   }
 }
 // [END analyticsadmin_v1beta_generated_AnalyticsAdminService_Create_UseHttpJsonTransport_sync]

@@ -60,11 +60,24 @@ public final class Results extends com.google.protobuf.GeneratedMessage
     mavenArtifacts_ = java.util.Collections.emptyList();
     goModules_ = java.util.Collections.emptyList();
     npmPackages_ = java.util.Collections.emptyList();
+    genericArtifacts_ = java.util.Collections.emptyList();
   }
 
   public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
     return com.google.cloudbuild.v1.Cloudbuild
         .internal_static_google_devtools_cloudbuild_v1_Results_descriptor;
+  }
+
+  @SuppressWarnings({"rawtypes"})
+  @java.lang.Override
+  protected com.google.protobuf.MapFieldReflectionAccessor internalGetMapFieldReflection(
+      int number) {
+    switch (number) {
+      case 15:
+        return internalGetBuildStepResults();
+      default:
+        throw new RuntimeException("Invalid map field number: " + number);
+    }
   }
 
   @java.lang.Override
@@ -369,6 +382,136 @@ public final class Results extends com.google.protobuf.GeneratedMessage
    */
   public com.google.protobuf.ByteString getBuildStepOutputs(int index) {
     return buildStepOutputs_.get(index);
+  }
+
+  public static final int BUILD_STEP_RESULTS_FIELD_NUMBER = 15;
+
+  private static final class BuildStepResultsDefaultEntryHolder {
+    static final com.google.protobuf.MapEntry<
+            java.lang.String, com.google.cloudbuild.v1.BuildStepResults>
+        defaultEntry =
+            com.google.protobuf.MapEntry
+                .<java.lang.String, com.google.cloudbuild.v1.BuildStepResults>newDefaultInstance(
+                    com.google.cloudbuild.v1.Cloudbuild
+                        .internal_static_google_devtools_cloudbuild_v1_Results_BuildStepResultsEntry_descriptor,
+                    com.google.protobuf.WireFormat.FieldType.STRING,
+                    "",
+                    com.google.protobuf.WireFormat.FieldType.MESSAGE,
+                    com.google.cloudbuild.v1.BuildStepResults.getDefaultInstance());
+  }
+
+  @SuppressWarnings("serial")
+  private com.google.protobuf.MapField<java.lang.String, com.google.cloudbuild.v1.BuildStepResults>
+      buildStepResults_;
+
+  private com.google.protobuf.MapField<java.lang.String, com.google.cloudbuild.v1.BuildStepResults>
+      internalGetBuildStepResults() {
+    if (buildStepResults_ == null) {
+      return com.google.protobuf.MapField.emptyMapField(
+          BuildStepResultsDefaultEntryHolder.defaultEntry);
+    }
+    return buildStepResults_;
+  }
+
+  public int getBuildStepResultsCount() {
+    return internalGetBuildStepResults().getMap().size();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Results for build steps.
+   * step_id -&gt; &lt;key, value&gt;
+   * </pre>
+   *
+   * <code>
+   * map&lt;string, .google.devtools.cloudbuild.v1.BuildStepResults&gt; build_step_results = 15;
+   * </code>
+   */
+  @java.lang.Override
+  public boolean containsBuildStepResults(java.lang.String key) {
+    if (key == null) {
+      throw new NullPointerException("map key");
+    }
+    return internalGetBuildStepResults().getMap().containsKey(key);
+  }
+
+  /** Use {@link #getBuildStepResultsMap()} instead. */
+  @java.lang.Override
+  @java.lang.Deprecated
+  public java.util.Map<java.lang.String, com.google.cloudbuild.v1.BuildStepResults>
+      getBuildStepResults() {
+    return getBuildStepResultsMap();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Results for build steps.
+   * step_id -&gt; &lt;key, value&gt;
+   * </pre>
+   *
+   * <code>
+   * map&lt;string, .google.devtools.cloudbuild.v1.BuildStepResults&gt; build_step_results = 15;
+   * </code>
+   */
+  @java.lang.Override
+  public java.util.Map<java.lang.String, com.google.cloudbuild.v1.BuildStepResults>
+      getBuildStepResultsMap() {
+    return internalGetBuildStepResults().getMap();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Results for build steps.
+   * step_id -&gt; &lt;key, value&gt;
+   * </pre>
+   *
+   * <code>
+   * map&lt;string, .google.devtools.cloudbuild.v1.BuildStepResults&gt; build_step_results = 15;
+   * </code>
+   */
+  @java.lang.Override
+  public /* nullable */ com.google.cloudbuild.v1.BuildStepResults getBuildStepResultsOrDefault(
+      java.lang.String key,
+      /* nullable */
+      com.google.cloudbuild.v1.BuildStepResults defaultValue) {
+    if (key == null) {
+      throw new NullPointerException("map key");
+    }
+    java.util.Map<java.lang.String, com.google.cloudbuild.v1.BuildStepResults> map =
+        internalGetBuildStepResults().getMap();
+    return map.containsKey(key) ? map.get(key) : defaultValue;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Results for build steps.
+   * step_id -&gt; &lt;key, value&gt;
+   * </pre>
+   *
+   * <code>
+   * map&lt;string, .google.devtools.cloudbuild.v1.BuildStepResults&gt; build_step_results = 15;
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.cloudbuild.v1.BuildStepResults getBuildStepResultsOrThrow(
+      java.lang.String key) {
+    if (key == null) {
+      throw new NullPointerException("map key");
+    }
+    java.util.Map<java.lang.String, com.google.cloudbuild.v1.BuildStepResults> map =
+        internalGetBuildStepResults().getMap();
+    if (!map.containsKey(key)) {
+      throw new java.lang.IllegalArgumentException();
+    }
+    return map.get(key);
   }
 
   public static final int ARTIFACT_TIMING_FIELD_NUMBER = 7;
@@ -745,6 +888,158 @@ public final class Results extends com.google.protobuf.GeneratedMessage
     return npmPackages_.get(index);
   }
 
+  public static final int GENERIC_ARTIFACTS_FIELD_NUMBER = 17;
+
+  @SuppressWarnings("serial")
+  private java.util.List<com.google.cloudbuild.v1.UploadedGenericArtifact> genericArtifacts_;
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Generic artifacts uploaded to Artifact Registry at the end of
+   * the build.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.UploadedGenericArtifact generic_artifacts = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  @java.lang.Override
+  public java.util.List<com.google.cloudbuild.v1.UploadedGenericArtifact>
+      getGenericArtifactsList() {
+    return genericArtifacts_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Generic artifacts uploaded to Artifact Registry at the end of
+   * the build.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.UploadedGenericArtifact generic_artifacts = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  @java.lang.Override
+  public java.util.List<? extends com.google.cloudbuild.v1.UploadedGenericArtifactOrBuilder>
+      getGenericArtifactsOrBuilderList() {
+    return genericArtifacts_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Generic artifacts uploaded to Artifact Registry at the end of
+   * the build.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.UploadedGenericArtifact generic_artifacts = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  @java.lang.Override
+  public int getGenericArtifactsCount() {
+    return genericArtifacts_.size();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Generic artifacts uploaded to Artifact Registry at the end of
+   * the build.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.UploadedGenericArtifact generic_artifacts = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.cloudbuild.v1.UploadedGenericArtifact getGenericArtifacts(int index) {
+    return genericArtifacts_.get(index);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Generic artifacts uploaded to Artifact Registry at the end of
+   * the build.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.UploadedGenericArtifact generic_artifacts = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.cloudbuild.v1.UploadedGenericArtifactOrBuilder getGenericArtifactsOrBuilder(
+      int index) {
+    return genericArtifacts_.get(index);
+  }
+
+  public static final int RESOURCE_USAGE_FIELD_NUMBER = 18;
+  private com.google.cloudbuild.v1.BuildResourceUsage resourceUsage_;
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Aggregated metrics for the build.
+   * </pre>
+   *
+   * <code>
+   * .google.devtools.cloudbuild.v1.BuildResourceUsage resource_usage = 18 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return Whether the resourceUsage field is set.
+   */
+  @java.lang.Override
+  public boolean hasResourceUsage() {
+    return ((bitField0_ & 0x00000002) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Aggregated metrics for the build.
+   * </pre>
+   *
+   * <code>
+   * .google.devtools.cloudbuild.v1.BuildResourceUsage resource_usage = 18 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The resourceUsage.
+   */
+  @java.lang.Override
+  public com.google.cloudbuild.v1.BuildResourceUsage getResourceUsage() {
+    return resourceUsage_ == null
+        ? com.google.cloudbuild.v1.BuildResourceUsage.getDefaultInstance()
+        : resourceUsage_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Aggregated metrics for the build.
+   * </pre>
+   *
+   * <code>
+   * .google.devtools.cloudbuild.v1.BuildResourceUsage resource_usage = 18 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.cloudbuild.v1.BuildResourceUsageOrBuilder getResourceUsageOrBuilder() {
+    return resourceUsage_ == null
+        ? com.google.cloudbuild.v1.BuildResourceUsage.getDefaultInstance()
+        : resourceUsage_;
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -788,6 +1083,14 @@ public final class Results extends com.google.protobuf.GeneratedMessage
     }
     for (int i = 0; i < npmPackages_.size(); i++) {
       output.writeMessage(12, npmPackages_.get(i));
+    }
+    com.google.protobuf.GeneratedMessage.serializeStringMapTo(
+        output, internalGetBuildStepResults(), BuildStepResultsDefaultEntryHolder.defaultEntry, 15);
+    for (int i = 0; i < genericArtifacts_.size(); i++) {
+      output.writeMessage(17, genericArtifacts_.get(i));
+    }
+    if (((bitField0_ & 0x00000002) != 0)) {
+      output.writeMessage(18, getResourceUsage());
     }
     getUnknownFields().writeTo(output);
   }
@@ -839,6 +1142,24 @@ public final class Results extends com.google.protobuf.GeneratedMessage
     for (int i = 0; i < npmPackages_.size(); i++) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(12, npmPackages_.get(i));
     }
+    for (java.util.Map.Entry<java.lang.String, com.google.cloudbuild.v1.BuildStepResults> entry :
+        internalGetBuildStepResults().getMap().entrySet()) {
+      com.google.protobuf.MapEntry<java.lang.String, com.google.cloudbuild.v1.BuildStepResults>
+          buildStepResults__ =
+              BuildStepResultsDefaultEntryHolder.defaultEntry
+                  .newBuilderForType()
+                  .setKey(entry.getKey())
+                  .setValue(entry.getValue())
+                  .build();
+      size += com.google.protobuf.CodedOutputStream.computeMessageSize(15, buildStepResults__);
+    }
+    for (int i = 0; i < genericArtifacts_.size(); i++) {
+      size +=
+          com.google.protobuf.CodedOutputStream.computeMessageSize(17, genericArtifacts_.get(i));
+    }
+    if (((bitField0_ & 0x00000002) != 0)) {
+      size += com.google.protobuf.CodedOutputStream.computeMessageSize(18, getResourceUsage());
+    }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
     return size;
@@ -859,6 +1180,7 @@ public final class Results extends com.google.protobuf.GeneratedMessage
     if (!getArtifactManifest().equals(other.getArtifactManifest())) return false;
     if (getNumArtifacts() != other.getNumArtifacts()) return false;
     if (!getBuildStepOutputsList().equals(other.getBuildStepOutputsList())) return false;
+    if (!internalGetBuildStepResults().equals(other.internalGetBuildStepResults())) return false;
     if (hasArtifactTiming() != other.hasArtifactTiming()) return false;
     if (hasArtifactTiming()) {
       if (!getArtifactTiming().equals(other.getArtifactTiming())) return false;
@@ -867,6 +1189,11 @@ public final class Results extends com.google.protobuf.GeneratedMessage
     if (!getMavenArtifactsList().equals(other.getMavenArtifactsList())) return false;
     if (!getGoModulesList().equals(other.getGoModulesList())) return false;
     if (!getNpmPackagesList().equals(other.getNpmPackagesList())) return false;
+    if (!getGenericArtifactsList().equals(other.getGenericArtifactsList())) return false;
+    if (hasResourceUsage() != other.hasResourceUsage()) return false;
+    if (hasResourceUsage()) {
+      if (!getResourceUsage().equals(other.getResourceUsage())) return false;
+    }
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -894,6 +1221,10 @@ public final class Results extends com.google.protobuf.GeneratedMessage
       hash = (37 * hash) + BUILD_STEP_OUTPUTS_FIELD_NUMBER;
       hash = (53 * hash) + getBuildStepOutputsList().hashCode();
     }
+    if (!internalGetBuildStepResults().getMap().isEmpty()) {
+      hash = (37 * hash) + BUILD_STEP_RESULTS_FIELD_NUMBER;
+      hash = (53 * hash) + internalGetBuildStepResults().hashCode();
+    }
     if (hasArtifactTiming()) {
       hash = (37 * hash) + ARTIFACT_TIMING_FIELD_NUMBER;
       hash = (53 * hash) + getArtifactTiming().hashCode();
@@ -913,6 +1244,14 @@ public final class Results extends com.google.protobuf.GeneratedMessage
     if (getNpmPackagesCount() > 0) {
       hash = (37 * hash) + NPM_PACKAGES_FIELD_NUMBER;
       hash = (53 * hash) + getNpmPackagesList().hashCode();
+    }
+    if (getGenericArtifactsCount() > 0) {
+      hash = (37 * hash) + GENERIC_ARTIFACTS_FIELD_NUMBER;
+      hash = (53 * hash) + getGenericArtifactsList().hashCode();
+    }
+    if (hasResourceUsage()) {
+      hash = (37 * hash) + RESOURCE_USAGE_FIELD_NUMBER;
+      hash = (53 * hash) + getResourceUsage().hashCode();
     }
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
@@ -1032,6 +1371,28 @@ public final class Results extends com.google.protobuf.GeneratedMessage
           .internal_static_google_devtools_cloudbuild_v1_Results_descriptor;
     }
 
+    @SuppressWarnings({"rawtypes"})
+    protected com.google.protobuf.MapFieldReflectionAccessor internalGetMapFieldReflection(
+        int number) {
+      switch (number) {
+        case 15:
+          return internalGetBuildStepResults();
+        default:
+          throw new RuntimeException("Invalid map field number: " + number);
+      }
+    }
+
+    @SuppressWarnings({"rawtypes"})
+    protected com.google.protobuf.MapFieldReflectionAccessor internalGetMutableMapFieldReflection(
+        int number) {
+      switch (number) {
+        case 15:
+          return internalGetMutableBuildStepResults();
+        default:
+          throw new RuntimeException("Invalid map field number: " + number);
+      }
+    }
+
     @java.lang.Override
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
@@ -1060,6 +1421,8 @@ public final class Results extends com.google.protobuf.GeneratedMessage
         internalGetMavenArtifactsFieldBuilder();
         internalGetGoModulesFieldBuilder();
         internalGetNpmPackagesFieldBuilder();
+        internalGetGenericArtifactsFieldBuilder();
+        internalGetResourceUsageFieldBuilder();
       }
     }
 
@@ -1078,6 +1441,7 @@ public final class Results extends com.google.protobuf.GeneratedMessage
       artifactManifest_ = "";
       numArtifacts_ = 0L;
       buildStepOutputs_ = emptyList(com.google.protobuf.ByteString.class);
+      internalGetMutableBuildStepResults().clear();
       artifactTiming_ = null;
       if (artifactTimingBuilder_ != null) {
         artifactTimingBuilder_.dispose();
@@ -1089,28 +1453,40 @@ public final class Results extends com.google.protobuf.GeneratedMessage
         pythonPackages_ = null;
         pythonPackagesBuilder_.clear();
       }
-      bitField0_ = (bitField0_ & ~0x00000040);
+      bitField0_ = (bitField0_ & ~0x00000080);
       if (mavenArtifactsBuilder_ == null) {
         mavenArtifacts_ = java.util.Collections.emptyList();
       } else {
         mavenArtifacts_ = null;
         mavenArtifactsBuilder_.clear();
       }
-      bitField0_ = (bitField0_ & ~0x00000080);
+      bitField0_ = (bitField0_ & ~0x00000100);
       if (goModulesBuilder_ == null) {
         goModules_ = java.util.Collections.emptyList();
       } else {
         goModules_ = null;
         goModulesBuilder_.clear();
       }
-      bitField0_ = (bitField0_ & ~0x00000100);
+      bitField0_ = (bitField0_ & ~0x00000200);
       if (npmPackagesBuilder_ == null) {
         npmPackages_ = java.util.Collections.emptyList();
       } else {
         npmPackages_ = null;
         npmPackagesBuilder_.clear();
       }
-      bitField0_ = (bitField0_ & ~0x00000200);
+      bitField0_ = (bitField0_ & ~0x00000400);
+      if (genericArtifactsBuilder_ == null) {
+        genericArtifacts_ = java.util.Collections.emptyList();
+      } else {
+        genericArtifacts_ = null;
+        genericArtifactsBuilder_.clear();
+      }
+      bitField0_ = (bitField0_ & ~0x00000800);
+      resourceUsage_ = null;
+      if (resourceUsageBuilder_ != null) {
+        resourceUsageBuilder_.dispose();
+        resourceUsageBuilder_ = null;
+      }
       return this;
     }
 
@@ -1156,40 +1532,49 @@ public final class Results extends com.google.protobuf.GeneratedMessage
         result.images_ = imagesBuilder_.build();
       }
       if (pythonPackagesBuilder_ == null) {
-        if (((bitField0_ & 0x00000040) != 0)) {
+        if (((bitField0_ & 0x00000080) != 0)) {
           pythonPackages_ = java.util.Collections.unmodifiableList(pythonPackages_);
-          bitField0_ = (bitField0_ & ~0x00000040);
+          bitField0_ = (bitField0_ & ~0x00000080);
         }
         result.pythonPackages_ = pythonPackages_;
       } else {
         result.pythonPackages_ = pythonPackagesBuilder_.build();
       }
       if (mavenArtifactsBuilder_ == null) {
-        if (((bitField0_ & 0x00000080) != 0)) {
+        if (((bitField0_ & 0x00000100) != 0)) {
           mavenArtifacts_ = java.util.Collections.unmodifiableList(mavenArtifacts_);
-          bitField0_ = (bitField0_ & ~0x00000080);
+          bitField0_ = (bitField0_ & ~0x00000100);
         }
         result.mavenArtifacts_ = mavenArtifacts_;
       } else {
         result.mavenArtifacts_ = mavenArtifactsBuilder_.build();
       }
       if (goModulesBuilder_ == null) {
-        if (((bitField0_ & 0x00000100) != 0)) {
+        if (((bitField0_ & 0x00000200) != 0)) {
           goModules_ = java.util.Collections.unmodifiableList(goModules_);
-          bitField0_ = (bitField0_ & ~0x00000100);
+          bitField0_ = (bitField0_ & ~0x00000200);
         }
         result.goModules_ = goModules_;
       } else {
         result.goModules_ = goModulesBuilder_.build();
       }
       if (npmPackagesBuilder_ == null) {
-        if (((bitField0_ & 0x00000200) != 0)) {
+        if (((bitField0_ & 0x00000400) != 0)) {
           npmPackages_ = java.util.Collections.unmodifiableList(npmPackages_);
-          bitField0_ = (bitField0_ & ~0x00000200);
+          bitField0_ = (bitField0_ & ~0x00000400);
         }
         result.npmPackages_ = npmPackages_;
       } else {
         result.npmPackages_ = npmPackagesBuilder_.build();
+      }
+      if (genericArtifactsBuilder_ == null) {
+        if (((bitField0_ & 0x00000800) != 0)) {
+          genericArtifacts_ = java.util.Collections.unmodifiableList(genericArtifacts_);
+          bitField0_ = (bitField0_ & ~0x00000800);
+        }
+        result.genericArtifacts_ = genericArtifacts_;
+      } else {
+        result.genericArtifacts_ = genericArtifactsBuilder_.build();
       }
     }
 
@@ -1209,11 +1594,20 @@ public final class Results extends com.google.protobuf.GeneratedMessage
         buildStepOutputs_.makeImmutable();
         result.buildStepOutputs_ = buildStepOutputs_;
       }
-      int to_bitField0_ = 0;
       if (((from_bitField0_ & 0x00000020) != 0)) {
+        result.buildStepResults_ =
+            internalGetBuildStepResults().build(BuildStepResultsDefaultEntryHolder.defaultEntry);
+      }
+      int to_bitField0_ = 0;
+      if (((from_bitField0_ & 0x00000040) != 0)) {
         result.artifactTiming_ =
             artifactTimingBuilder_ == null ? artifactTiming_ : artifactTimingBuilder_.build();
         to_bitField0_ |= 0x00000001;
+      }
+      if (((from_bitField0_ & 0x00001000) != 0)) {
+        result.resourceUsage_ =
+            resourceUsageBuilder_ == null ? resourceUsage_ : resourceUsageBuilder_.build();
+        to_bitField0_ |= 0x00000002;
       }
       result.bitField0_ |= to_bitField0_;
     }
@@ -1286,6 +1680,8 @@ public final class Results extends com.google.protobuf.GeneratedMessage
         }
         onChanged();
       }
+      internalGetMutableBuildStepResults().mergeFrom(other.internalGetBuildStepResults());
+      bitField0_ |= 0x00000020;
       if (other.hasArtifactTiming()) {
         mergeArtifactTiming(other.getArtifactTiming());
       }
@@ -1293,7 +1689,7 @@ public final class Results extends com.google.protobuf.GeneratedMessage
         if (!other.pythonPackages_.isEmpty()) {
           if (pythonPackages_.isEmpty()) {
             pythonPackages_ = other.pythonPackages_;
-            bitField0_ = (bitField0_ & ~0x00000040);
+            bitField0_ = (bitField0_ & ~0x00000080);
           } else {
             ensurePythonPackagesIsMutable();
             pythonPackages_.addAll(other.pythonPackages_);
@@ -1306,7 +1702,7 @@ public final class Results extends com.google.protobuf.GeneratedMessage
             pythonPackagesBuilder_.dispose();
             pythonPackagesBuilder_ = null;
             pythonPackages_ = other.pythonPackages_;
-            bitField0_ = (bitField0_ & ~0x00000040);
+            bitField0_ = (bitField0_ & ~0x00000080);
             pythonPackagesBuilder_ =
                 com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders
                     ? internalGetPythonPackagesFieldBuilder()
@@ -1320,7 +1716,7 @@ public final class Results extends com.google.protobuf.GeneratedMessage
         if (!other.mavenArtifacts_.isEmpty()) {
           if (mavenArtifacts_.isEmpty()) {
             mavenArtifacts_ = other.mavenArtifacts_;
-            bitField0_ = (bitField0_ & ~0x00000080);
+            bitField0_ = (bitField0_ & ~0x00000100);
           } else {
             ensureMavenArtifactsIsMutable();
             mavenArtifacts_.addAll(other.mavenArtifacts_);
@@ -1333,7 +1729,7 @@ public final class Results extends com.google.protobuf.GeneratedMessage
             mavenArtifactsBuilder_.dispose();
             mavenArtifactsBuilder_ = null;
             mavenArtifacts_ = other.mavenArtifacts_;
-            bitField0_ = (bitField0_ & ~0x00000080);
+            bitField0_ = (bitField0_ & ~0x00000100);
             mavenArtifactsBuilder_ =
                 com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders
                     ? internalGetMavenArtifactsFieldBuilder()
@@ -1347,7 +1743,7 @@ public final class Results extends com.google.protobuf.GeneratedMessage
         if (!other.goModules_.isEmpty()) {
           if (goModules_.isEmpty()) {
             goModules_ = other.goModules_;
-            bitField0_ = (bitField0_ & ~0x00000100);
+            bitField0_ = (bitField0_ & ~0x00000200);
           } else {
             ensureGoModulesIsMutable();
             goModules_.addAll(other.goModules_);
@@ -1360,7 +1756,7 @@ public final class Results extends com.google.protobuf.GeneratedMessage
             goModulesBuilder_.dispose();
             goModulesBuilder_ = null;
             goModules_ = other.goModules_;
-            bitField0_ = (bitField0_ & ~0x00000100);
+            bitField0_ = (bitField0_ & ~0x00000200);
             goModulesBuilder_ =
                 com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders
                     ? internalGetGoModulesFieldBuilder()
@@ -1374,7 +1770,7 @@ public final class Results extends com.google.protobuf.GeneratedMessage
         if (!other.npmPackages_.isEmpty()) {
           if (npmPackages_.isEmpty()) {
             npmPackages_ = other.npmPackages_;
-            bitField0_ = (bitField0_ & ~0x00000200);
+            bitField0_ = (bitField0_ & ~0x00000400);
           } else {
             ensureNpmPackagesIsMutable();
             npmPackages_.addAll(other.npmPackages_);
@@ -1387,7 +1783,7 @@ public final class Results extends com.google.protobuf.GeneratedMessage
             npmPackagesBuilder_.dispose();
             npmPackagesBuilder_ = null;
             npmPackages_ = other.npmPackages_;
-            bitField0_ = (bitField0_ & ~0x00000200);
+            bitField0_ = (bitField0_ & ~0x00000400);
             npmPackagesBuilder_ =
                 com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders
                     ? internalGetNpmPackagesFieldBuilder()
@@ -1396,6 +1792,36 @@ public final class Results extends com.google.protobuf.GeneratedMessage
             npmPackagesBuilder_.addAllMessages(other.npmPackages_);
           }
         }
+      }
+      if (genericArtifactsBuilder_ == null) {
+        if (!other.genericArtifacts_.isEmpty()) {
+          if (genericArtifacts_.isEmpty()) {
+            genericArtifacts_ = other.genericArtifacts_;
+            bitField0_ = (bitField0_ & ~0x00000800);
+          } else {
+            ensureGenericArtifactsIsMutable();
+            genericArtifacts_.addAll(other.genericArtifacts_);
+          }
+          onChanged();
+        }
+      } else {
+        if (!other.genericArtifacts_.isEmpty()) {
+          if (genericArtifactsBuilder_.isEmpty()) {
+            genericArtifactsBuilder_.dispose();
+            genericArtifactsBuilder_ = null;
+            genericArtifacts_ = other.genericArtifacts_;
+            bitField0_ = (bitField0_ & ~0x00000800);
+            genericArtifactsBuilder_ =
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders
+                    ? internalGetGenericArtifactsFieldBuilder()
+                    : null;
+          } else {
+            genericArtifactsBuilder_.addAllMessages(other.genericArtifacts_);
+          }
+        }
+      }
+      if (other.hasResourceUsage()) {
+        mergeResourceUsage(other.getResourceUsage());
       }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
@@ -1466,7 +1892,7 @@ public final class Results extends com.google.protobuf.GeneratedMessage
               {
                 input.readMessage(
                     internalGetArtifactTimingFieldBuilder().getBuilder(), extensionRegistry);
-                bitField0_ |= 0x00000020;
+                bitField0_ |= 0x00000040;
                 break;
               } // case 58
             case 66:
@@ -1521,6 +1947,41 @@ public final class Results extends com.google.protobuf.GeneratedMessage
                 }
                 break;
               } // case 98
+            case 122:
+              {
+                com.google.protobuf.MapEntry<
+                        java.lang.String, com.google.cloudbuild.v1.BuildStepResults>
+                    buildStepResults__ =
+                        input.readMessage(
+                            BuildStepResultsDefaultEntryHolder.defaultEntry.getParserForType(),
+                            extensionRegistry);
+                internalGetMutableBuildStepResults()
+                    .ensureBuilderMap()
+                    .put(buildStepResults__.getKey(), buildStepResults__.getValue());
+                bitField0_ |= 0x00000020;
+                break;
+              } // case 122
+            case 138:
+              {
+                com.google.cloudbuild.v1.UploadedGenericArtifact m =
+                    input.readMessage(
+                        com.google.cloudbuild.v1.UploadedGenericArtifact.parser(),
+                        extensionRegistry);
+                if (genericArtifactsBuilder_ == null) {
+                  ensureGenericArtifactsIsMutable();
+                  genericArtifacts_.add(m);
+                } else {
+                  genericArtifactsBuilder_.addMessage(m);
+                }
+                break;
+              } // case 138
+            case 146:
+              {
+                input.readMessage(
+                    internalGetResourceUsageFieldBuilder().getBuilder(), extensionRegistry);
+                bitField0_ |= 0x00001000;
+                break;
+              } // case 146
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -2457,6 +2918,278 @@ public final class Results extends com.google.protobuf.GeneratedMessage
       return this;
     }
 
+    private static final class BuildStepResultsConverter
+        implements com.google.protobuf.MapFieldBuilder.Converter<
+            java.lang.String,
+            com.google.cloudbuild.v1.BuildStepResultsOrBuilder,
+            com.google.cloudbuild.v1.BuildStepResults> {
+      @java.lang.Override
+      public com.google.cloudbuild.v1.BuildStepResults build(
+          com.google.cloudbuild.v1.BuildStepResultsOrBuilder val) {
+        if (val instanceof com.google.cloudbuild.v1.BuildStepResults) {
+          return (com.google.cloudbuild.v1.BuildStepResults) val;
+        }
+        return ((com.google.cloudbuild.v1.BuildStepResults.Builder) val).build();
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.MapEntry<
+              java.lang.String, com.google.cloudbuild.v1.BuildStepResults>
+          defaultEntry() {
+        return BuildStepResultsDefaultEntryHolder.defaultEntry;
+      }
+    }
+    ;
+
+    private static final BuildStepResultsConverter buildStepResultsConverter =
+        new BuildStepResultsConverter();
+
+    private com.google.protobuf.MapFieldBuilder<
+            java.lang.String,
+            com.google.cloudbuild.v1.BuildStepResultsOrBuilder,
+            com.google.cloudbuild.v1.BuildStepResults,
+            com.google.cloudbuild.v1.BuildStepResults.Builder>
+        buildStepResults_;
+
+    private com.google.protobuf.MapFieldBuilder<
+            java.lang.String,
+            com.google.cloudbuild.v1.BuildStepResultsOrBuilder,
+            com.google.cloudbuild.v1.BuildStepResults,
+            com.google.cloudbuild.v1.BuildStepResults.Builder>
+        internalGetBuildStepResults() {
+      if (buildStepResults_ == null) {
+        return new com.google.protobuf.MapFieldBuilder<>(buildStepResultsConverter);
+      }
+      return buildStepResults_;
+    }
+
+    private com.google.protobuf.MapFieldBuilder<
+            java.lang.String,
+            com.google.cloudbuild.v1.BuildStepResultsOrBuilder,
+            com.google.cloudbuild.v1.BuildStepResults,
+            com.google.cloudbuild.v1.BuildStepResults.Builder>
+        internalGetMutableBuildStepResults() {
+      if (buildStepResults_ == null) {
+        buildStepResults_ = new com.google.protobuf.MapFieldBuilder<>(buildStepResultsConverter);
+      }
+      bitField0_ |= 0x00000020;
+      onChanged();
+      return buildStepResults_;
+    }
+
+    public int getBuildStepResultsCount() {
+      return internalGetBuildStepResults().ensureBuilderMap().size();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Results for build steps.
+     * step_id -&gt; &lt;key, value&gt;
+     * </pre>
+     *
+     * <code>
+     * map&lt;string, .google.devtools.cloudbuild.v1.BuildStepResults&gt; build_step_results = 15;
+     * </code>
+     */
+    @java.lang.Override
+    public boolean containsBuildStepResults(java.lang.String key) {
+      if (key == null) {
+        throw new NullPointerException("map key");
+      }
+      return internalGetBuildStepResults().ensureBuilderMap().containsKey(key);
+    }
+
+    /** Use {@link #getBuildStepResultsMap()} instead. */
+    @java.lang.Override
+    @java.lang.Deprecated
+    public java.util.Map<java.lang.String, com.google.cloudbuild.v1.BuildStepResults>
+        getBuildStepResults() {
+      return getBuildStepResultsMap();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Results for build steps.
+     * step_id -&gt; &lt;key, value&gt;
+     * </pre>
+     *
+     * <code>
+     * map&lt;string, .google.devtools.cloudbuild.v1.BuildStepResults&gt; build_step_results = 15;
+     * </code>
+     */
+    @java.lang.Override
+    public java.util.Map<java.lang.String, com.google.cloudbuild.v1.BuildStepResults>
+        getBuildStepResultsMap() {
+      return internalGetBuildStepResults().getImmutableMap();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Results for build steps.
+     * step_id -&gt; &lt;key, value&gt;
+     * </pre>
+     *
+     * <code>
+     * map&lt;string, .google.devtools.cloudbuild.v1.BuildStepResults&gt; build_step_results = 15;
+     * </code>
+     */
+    @java.lang.Override
+    public /* nullable */ com.google.cloudbuild.v1.BuildStepResults getBuildStepResultsOrDefault(
+        java.lang.String key,
+        /* nullable */
+        com.google.cloudbuild.v1.BuildStepResults defaultValue) {
+      if (key == null) {
+        throw new NullPointerException("map key");
+      }
+      java.util.Map<java.lang.String, com.google.cloudbuild.v1.BuildStepResultsOrBuilder> map =
+          internalGetMutableBuildStepResults().ensureBuilderMap();
+      return map.containsKey(key) ? buildStepResultsConverter.build(map.get(key)) : defaultValue;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Results for build steps.
+     * step_id -&gt; &lt;key, value&gt;
+     * </pre>
+     *
+     * <code>
+     * map&lt;string, .google.devtools.cloudbuild.v1.BuildStepResults&gt; build_step_results = 15;
+     * </code>
+     */
+    @java.lang.Override
+    public com.google.cloudbuild.v1.BuildStepResults getBuildStepResultsOrThrow(
+        java.lang.String key) {
+      if (key == null) {
+        throw new NullPointerException("map key");
+      }
+      java.util.Map<java.lang.String, com.google.cloudbuild.v1.BuildStepResultsOrBuilder> map =
+          internalGetMutableBuildStepResults().ensureBuilderMap();
+      if (!map.containsKey(key)) {
+        throw new java.lang.IllegalArgumentException();
+      }
+      return buildStepResultsConverter.build(map.get(key));
+    }
+
+    public Builder clearBuildStepResults() {
+      bitField0_ = (bitField0_ & ~0x00000020);
+      internalGetMutableBuildStepResults().clear();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Results for build steps.
+     * step_id -&gt; &lt;key, value&gt;
+     * </pre>
+     *
+     * <code>
+     * map&lt;string, .google.devtools.cloudbuild.v1.BuildStepResults&gt; build_step_results = 15;
+     * </code>
+     */
+    public Builder removeBuildStepResults(java.lang.String key) {
+      if (key == null) {
+        throw new NullPointerException("map key");
+      }
+      internalGetMutableBuildStepResults().ensureBuilderMap().remove(key);
+      return this;
+    }
+
+    /** Use alternate mutation accessors instead. */
+    @java.lang.Deprecated
+    public java.util.Map<java.lang.String, com.google.cloudbuild.v1.BuildStepResults>
+        getMutableBuildStepResults() {
+      bitField0_ |= 0x00000020;
+      return internalGetMutableBuildStepResults().ensureMessageMap();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Results for build steps.
+     * step_id -&gt; &lt;key, value&gt;
+     * </pre>
+     *
+     * <code>
+     * map&lt;string, .google.devtools.cloudbuild.v1.BuildStepResults&gt; build_step_results = 15;
+     * </code>
+     */
+    public Builder putBuildStepResults(
+        java.lang.String key, com.google.cloudbuild.v1.BuildStepResults value) {
+      if (key == null) {
+        throw new NullPointerException("map key");
+      }
+      if (value == null) {
+        throw new NullPointerException("map value");
+      }
+      internalGetMutableBuildStepResults().ensureBuilderMap().put(key, value);
+      bitField0_ |= 0x00000020;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Results for build steps.
+     * step_id -&gt; &lt;key, value&gt;
+     * </pre>
+     *
+     * <code>
+     * map&lt;string, .google.devtools.cloudbuild.v1.BuildStepResults&gt; build_step_results = 15;
+     * </code>
+     */
+    public Builder putAllBuildStepResults(
+        java.util.Map<java.lang.String, com.google.cloudbuild.v1.BuildStepResults> values) {
+      for (java.util.Map.Entry<java.lang.String, com.google.cloudbuild.v1.BuildStepResults> e :
+          values.entrySet()) {
+        if (e.getKey() == null || e.getValue() == null) {
+          throw new NullPointerException();
+        }
+      }
+      internalGetMutableBuildStepResults().ensureBuilderMap().putAll(values);
+      bitField0_ |= 0x00000020;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Results for build steps.
+     * step_id -&gt; &lt;key, value&gt;
+     * </pre>
+     *
+     * <code>
+     * map&lt;string, .google.devtools.cloudbuild.v1.BuildStepResults&gt; build_step_results = 15;
+     * </code>
+     */
+    public com.google.cloudbuild.v1.BuildStepResults.Builder putBuildStepResultsBuilderIfAbsent(
+        java.lang.String key) {
+      java.util.Map<java.lang.String, com.google.cloudbuild.v1.BuildStepResultsOrBuilder>
+          builderMap = internalGetMutableBuildStepResults().ensureBuilderMap();
+      com.google.cloudbuild.v1.BuildStepResultsOrBuilder entry = builderMap.get(key);
+      if (entry == null) {
+        entry = com.google.cloudbuild.v1.BuildStepResults.newBuilder();
+        builderMap.put(key, entry);
+      }
+      if (entry instanceof com.google.cloudbuild.v1.BuildStepResults) {
+        entry = ((com.google.cloudbuild.v1.BuildStepResults) entry).toBuilder();
+        builderMap.put(key, entry);
+      }
+      return (com.google.cloudbuild.v1.BuildStepResults.Builder) entry;
+    }
+
     private com.google.cloudbuild.v1.TimeSpan artifactTiming_;
     private com.google.protobuf.SingleFieldBuilder<
             com.google.cloudbuild.v1.TimeSpan,
@@ -2476,7 +3209,7 @@ public final class Results extends com.google.protobuf.GeneratedMessage
      * @return Whether the artifactTiming field is set.
      */
     public boolean hasArtifactTiming() {
-      return ((bitField0_ & 0x00000020) != 0);
+      return ((bitField0_ & 0x00000040) != 0);
     }
 
     /**
@@ -2518,7 +3251,7 @@ public final class Results extends com.google.protobuf.GeneratedMessage
       } else {
         artifactTimingBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000040;
       onChanged();
       return this;
     }
@@ -2538,7 +3271,7 @@ public final class Results extends com.google.protobuf.GeneratedMessage
       } else {
         artifactTimingBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000040;
       onChanged();
       return this;
     }
@@ -2554,7 +3287,7 @@ public final class Results extends com.google.protobuf.GeneratedMessage
      */
     public Builder mergeArtifactTiming(com.google.cloudbuild.v1.TimeSpan value) {
       if (artifactTimingBuilder_ == null) {
-        if (((bitField0_ & 0x00000020) != 0)
+        if (((bitField0_ & 0x00000040) != 0)
             && artifactTiming_ != null
             && artifactTiming_ != com.google.cloudbuild.v1.TimeSpan.getDefaultInstance()) {
           getArtifactTimingBuilder().mergeFrom(value);
@@ -2565,7 +3298,7 @@ public final class Results extends com.google.protobuf.GeneratedMessage
         artifactTimingBuilder_.mergeFrom(value);
       }
       if (artifactTiming_ != null) {
-        bitField0_ |= 0x00000020;
+        bitField0_ |= 0x00000040;
         onChanged();
       }
       return this;
@@ -2581,7 +3314,7 @@ public final class Results extends com.google.protobuf.GeneratedMessage
      * <code>.google.devtools.cloudbuild.v1.TimeSpan artifact_timing = 7;</code>
      */
     public Builder clearArtifactTiming() {
-      bitField0_ = (bitField0_ & ~0x00000020);
+      bitField0_ = (bitField0_ & ~0x00000040);
       artifactTiming_ = null;
       if (artifactTimingBuilder_ != null) {
         artifactTimingBuilder_.dispose();
@@ -2601,7 +3334,7 @@ public final class Results extends com.google.protobuf.GeneratedMessage
      * <code>.google.devtools.cloudbuild.v1.TimeSpan artifact_timing = 7;</code>
      */
     public com.google.cloudbuild.v1.TimeSpan.Builder getArtifactTimingBuilder() {
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000040;
       onChanged();
       return internalGetArtifactTimingFieldBuilder().getBuilder();
     }
@@ -2655,11 +3388,11 @@ public final class Results extends com.google.protobuf.GeneratedMessage
         java.util.Collections.emptyList();
 
     private void ensurePythonPackagesIsMutable() {
-      if (!((bitField0_ & 0x00000040) != 0)) {
+      if (!((bitField0_ & 0x00000080) != 0)) {
         pythonPackages_ =
             new java.util.ArrayList<com.google.cloudbuild.v1.UploadedPythonPackage>(
                 pythonPackages_);
-        bitField0_ |= 0x00000040;
+        bitField0_ |= 0x00000080;
       }
     }
 
@@ -2898,7 +3631,7 @@ public final class Results extends com.google.protobuf.GeneratedMessage
     public Builder clearPythonPackages() {
       if (pythonPackagesBuilder_ == null) {
         pythonPackages_ = java.util.Collections.emptyList();
-        bitField0_ = (bitField0_ & ~0x00000040);
+        bitField0_ = (bitField0_ & ~0x00000080);
         onChanged();
       } else {
         pythonPackagesBuilder_.clear();
@@ -3038,7 +3771,7 @@ public final class Results extends com.google.protobuf.GeneratedMessage
                 com.google.cloudbuild.v1.UploadedPythonPackage.Builder,
                 com.google.cloudbuild.v1.UploadedPythonPackageOrBuilder>(
                 pythonPackages_,
-                ((bitField0_ & 0x00000040) != 0),
+                ((bitField0_ & 0x00000080) != 0),
                 getParentForChildren(),
                 isClean());
         pythonPackages_ = null;
@@ -3050,11 +3783,11 @@ public final class Results extends com.google.protobuf.GeneratedMessage
         java.util.Collections.emptyList();
 
     private void ensureMavenArtifactsIsMutable() {
-      if (!((bitField0_ & 0x00000080) != 0)) {
+      if (!((bitField0_ & 0x00000100) != 0)) {
         mavenArtifacts_ =
             new java.util.ArrayList<com.google.cloudbuild.v1.UploadedMavenArtifact>(
                 mavenArtifacts_);
-        bitField0_ |= 0x00000080;
+        bitField0_ |= 0x00000100;
       }
     }
 
@@ -3293,7 +4026,7 @@ public final class Results extends com.google.protobuf.GeneratedMessage
     public Builder clearMavenArtifacts() {
       if (mavenArtifactsBuilder_ == null) {
         mavenArtifacts_ = java.util.Collections.emptyList();
-        bitField0_ = (bitField0_ & ~0x00000080);
+        bitField0_ = (bitField0_ & ~0x00000100);
         onChanged();
       } else {
         mavenArtifactsBuilder_.clear();
@@ -3433,7 +4166,7 @@ public final class Results extends com.google.protobuf.GeneratedMessage
                 com.google.cloudbuild.v1.UploadedMavenArtifact.Builder,
                 com.google.cloudbuild.v1.UploadedMavenArtifactOrBuilder>(
                 mavenArtifacts_,
-                ((bitField0_ & 0x00000080) != 0),
+                ((bitField0_ & 0x00000100) != 0),
                 getParentForChildren(),
                 isClean());
         mavenArtifacts_ = null;
@@ -3445,9 +4178,9 @@ public final class Results extends com.google.protobuf.GeneratedMessage
         java.util.Collections.emptyList();
 
     private void ensureGoModulesIsMutable() {
-      if (!((bitField0_ & 0x00000100) != 0)) {
+      if (!((bitField0_ & 0x00000200) != 0)) {
         goModules_ = new java.util.ArrayList<com.google.cloudbuild.v1.UploadedGoModule>(goModules_);
-        bitField0_ |= 0x00000100;
+        bitField0_ |= 0x00000200;
       }
     }
 
@@ -3705,7 +4438,7 @@ public final class Results extends com.google.protobuf.GeneratedMessage
     public Builder clearGoModules() {
       if (goModulesBuilder_ == null) {
         goModules_ = java.util.Collections.emptyList();
-        bitField0_ = (bitField0_ & ~0x00000100);
+        bitField0_ = (bitField0_ & ~0x00000200);
         onChanged();
       } else {
         goModulesBuilder_.clear();
@@ -3855,7 +4588,7 @@ public final class Results extends com.google.protobuf.GeneratedMessage
                 com.google.cloudbuild.v1.UploadedGoModule,
                 com.google.cloudbuild.v1.UploadedGoModule.Builder,
                 com.google.cloudbuild.v1.UploadedGoModuleOrBuilder>(
-                goModules_, ((bitField0_ & 0x00000100) != 0), getParentForChildren(), isClean());
+                goModules_, ((bitField0_ & 0x00000200) != 0), getParentForChildren(), isClean());
         goModules_ = null;
       }
       return goModulesBuilder_;
@@ -3865,10 +4598,10 @@ public final class Results extends com.google.protobuf.GeneratedMessage
         java.util.Collections.emptyList();
 
     private void ensureNpmPackagesIsMutable() {
-      if (!((bitField0_ & 0x00000200) != 0)) {
+      if (!((bitField0_ & 0x00000400) != 0)) {
         npmPackages_ =
             new java.util.ArrayList<com.google.cloudbuild.v1.UploadedNpmPackage>(npmPackages_);
-        bitField0_ |= 0x00000200;
+        bitField0_ |= 0x00000400;
       }
     }
 
@@ -4094,7 +4827,7 @@ public final class Results extends com.google.protobuf.GeneratedMessage
     public Builder clearNpmPackages() {
       if (npmPackagesBuilder_ == null) {
         npmPackages_ = java.util.Collections.emptyList();
-        bitField0_ = (bitField0_ & ~0x00000200);
+        bitField0_ = (bitField0_ & ~0x00000400);
         onChanged();
       } else {
         npmPackagesBuilder_.clear();
@@ -4223,10 +4956,655 @@ public final class Results extends com.google.protobuf.GeneratedMessage
                 com.google.cloudbuild.v1.UploadedNpmPackage,
                 com.google.cloudbuild.v1.UploadedNpmPackage.Builder,
                 com.google.cloudbuild.v1.UploadedNpmPackageOrBuilder>(
-                npmPackages_, ((bitField0_ & 0x00000200) != 0), getParentForChildren(), isClean());
+                npmPackages_, ((bitField0_ & 0x00000400) != 0), getParentForChildren(), isClean());
         npmPackages_ = null;
       }
       return npmPackagesBuilder_;
+    }
+
+    private java.util.List<com.google.cloudbuild.v1.UploadedGenericArtifact> genericArtifacts_ =
+        java.util.Collections.emptyList();
+
+    private void ensureGenericArtifactsIsMutable() {
+      if (!((bitField0_ & 0x00000800) != 0)) {
+        genericArtifacts_ =
+            new java.util.ArrayList<com.google.cloudbuild.v1.UploadedGenericArtifact>(
+                genericArtifacts_);
+        bitField0_ |= 0x00000800;
+      }
+    }
+
+    private com.google.protobuf.RepeatedFieldBuilder<
+            com.google.cloudbuild.v1.UploadedGenericArtifact,
+            com.google.cloudbuild.v1.UploadedGenericArtifact.Builder,
+            com.google.cloudbuild.v1.UploadedGenericArtifactOrBuilder>
+        genericArtifactsBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Generic artifacts uploaded to Artifact Registry at the end of
+     * the build.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.UploadedGenericArtifact generic_artifacts = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public java.util.List<com.google.cloudbuild.v1.UploadedGenericArtifact>
+        getGenericArtifactsList() {
+      if (genericArtifactsBuilder_ == null) {
+        return java.util.Collections.unmodifiableList(genericArtifacts_);
+      } else {
+        return genericArtifactsBuilder_.getMessageList();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Generic artifacts uploaded to Artifact Registry at the end of
+     * the build.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.UploadedGenericArtifact generic_artifacts = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public int getGenericArtifactsCount() {
+      if (genericArtifactsBuilder_ == null) {
+        return genericArtifacts_.size();
+      } else {
+        return genericArtifactsBuilder_.getCount();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Generic artifacts uploaded to Artifact Registry at the end of
+     * the build.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.UploadedGenericArtifact generic_artifacts = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public com.google.cloudbuild.v1.UploadedGenericArtifact getGenericArtifacts(int index) {
+      if (genericArtifactsBuilder_ == null) {
+        return genericArtifacts_.get(index);
+      } else {
+        return genericArtifactsBuilder_.getMessage(index);
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Generic artifacts uploaded to Artifact Registry at the end of
+     * the build.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.UploadedGenericArtifact generic_artifacts = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder setGenericArtifacts(
+        int index, com.google.cloudbuild.v1.UploadedGenericArtifact value) {
+      if (genericArtifactsBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureGenericArtifactsIsMutable();
+        genericArtifacts_.set(index, value);
+        onChanged();
+      } else {
+        genericArtifactsBuilder_.setMessage(index, value);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Generic artifacts uploaded to Artifact Registry at the end of
+     * the build.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.UploadedGenericArtifact generic_artifacts = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder setGenericArtifacts(
+        int index, com.google.cloudbuild.v1.UploadedGenericArtifact.Builder builderForValue) {
+      if (genericArtifactsBuilder_ == null) {
+        ensureGenericArtifactsIsMutable();
+        genericArtifacts_.set(index, builderForValue.build());
+        onChanged();
+      } else {
+        genericArtifactsBuilder_.setMessage(index, builderForValue.build());
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Generic artifacts uploaded to Artifact Registry at the end of
+     * the build.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.UploadedGenericArtifact generic_artifacts = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder addGenericArtifacts(com.google.cloudbuild.v1.UploadedGenericArtifact value) {
+      if (genericArtifactsBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureGenericArtifactsIsMutable();
+        genericArtifacts_.add(value);
+        onChanged();
+      } else {
+        genericArtifactsBuilder_.addMessage(value);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Generic artifacts uploaded to Artifact Registry at the end of
+     * the build.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.UploadedGenericArtifact generic_artifacts = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder addGenericArtifacts(
+        int index, com.google.cloudbuild.v1.UploadedGenericArtifact value) {
+      if (genericArtifactsBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureGenericArtifactsIsMutable();
+        genericArtifacts_.add(index, value);
+        onChanged();
+      } else {
+        genericArtifactsBuilder_.addMessage(index, value);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Generic artifacts uploaded to Artifact Registry at the end of
+     * the build.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.UploadedGenericArtifact generic_artifacts = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder addGenericArtifacts(
+        com.google.cloudbuild.v1.UploadedGenericArtifact.Builder builderForValue) {
+      if (genericArtifactsBuilder_ == null) {
+        ensureGenericArtifactsIsMutable();
+        genericArtifacts_.add(builderForValue.build());
+        onChanged();
+      } else {
+        genericArtifactsBuilder_.addMessage(builderForValue.build());
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Generic artifacts uploaded to Artifact Registry at the end of
+     * the build.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.UploadedGenericArtifact generic_artifacts = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder addGenericArtifacts(
+        int index, com.google.cloudbuild.v1.UploadedGenericArtifact.Builder builderForValue) {
+      if (genericArtifactsBuilder_ == null) {
+        ensureGenericArtifactsIsMutable();
+        genericArtifacts_.add(index, builderForValue.build());
+        onChanged();
+      } else {
+        genericArtifactsBuilder_.addMessage(index, builderForValue.build());
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Generic artifacts uploaded to Artifact Registry at the end of
+     * the build.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.UploadedGenericArtifact generic_artifacts = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder addAllGenericArtifacts(
+        java.lang.Iterable<? extends com.google.cloudbuild.v1.UploadedGenericArtifact> values) {
+      if (genericArtifactsBuilder_ == null) {
+        ensureGenericArtifactsIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(values, genericArtifacts_);
+        onChanged();
+      } else {
+        genericArtifactsBuilder_.addAllMessages(values);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Generic artifacts uploaded to Artifact Registry at the end of
+     * the build.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.UploadedGenericArtifact generic_artifacts = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder clearGenericArtifacts() {
+      if (genericArtifactsBuilder_ == null) {
+        genericArtifacts_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000800);
+        onChanged();
+      } else {
+        genericArtifactsBuilder_.clear();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Generic artifacts uploaded to Artifact Registry at the end of
+     * the build.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.UploadedGenericArtifact generic_artifacts = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder removeGenericArtifacts(int index) {
+      if (genericArtifactsBuilder_ == null) {
+        ensureGenericArtifactsIsMutable();
+        genericArtifacts_.remove(index);
+        onChanged();
+      } else {
+        genericArtifactsBuilder_.remove(index);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Generic artifacts uploaded to Artifact Registry at the end of
+     * the build.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.UploadedGenericArtifact generic_artifacts = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public com.google.cloudbuild.v1.UploadedGenericArtifact.Builder getGenericArtifactsBuilder(
+        int index) {
+      return internalGetGenericArtifactsFieldBuilder().getBuilder(index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Generic artifacts uploaded to Artifact Registry at the end of
+     * the build.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.UploadedGenericArtifact generic_artifacts = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public com.google.cloudbuild.v1.UploadedGenericArtifactOrBuilder getGenericArtifactsOrBuilder(
+        int index) {
+      if (genericArtifactsBuilder_ == null) {
+        return genericArtifacts_.get(index);
+      } else {
+        return genericArtifactsBuilder_.getMessageOrBuilder(index);
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Generic artifacts uploaded to Artifact Registry at the end of
+     * the build.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.UploadedGenericArtifact generic_artifacts = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public java.util.List<? extends com.google.cloudbuild.v1.UploadedGenericArtifactOrBuilder>
+        getGenericArtifactsOrBuilderList() {
+      if (genericArtifactsBuilder_ != null) {
+        return genericArtifactsBuilder_.getMessageOrBuilderList();
+      } else {
+        return java.util.Collections.unmodifiableList(genericArtifacts_);
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Generic artifacts uploaded to Artifact Registry at the end of
+     * the build.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.UploadedGenericArtifact generic_artifacts = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public com.google.cloudbuild.v1.UploadedGenericArtifact.Builder addGenericArtifactsBuilder() {
+      return internalGetGenericArtifactsFieldBuilder()
+          .addBuilder(com.google.cloudbuild.v1.UploadedGenericArtifact.getDefaultInstance());
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Generic artifacts uploaded to Artifact Registry at the end of
+     * the build.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.UploadedGenericArtifact generic_artifacts = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public com.google.cloudbuild.v1.UploadedGenericArtifact.Builder addGenericArtifactsBuilder(
+        int index) {
+      return internalGetGenericArtifactsFieldBuilder()
+          .addBuilder(index, com.google.cloudbuild.v1.UploadedGenericArtifact.getDefaultInstance());
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Generic artifacts uploaded to Artifact Registry at the end of
+     * the build.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.UploadedGenericArtifact generic_artifacts = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public java.util.List<com.google.cloudbuild.v1.UploadedGenericArtifact.Builder>
+        getGenericArtifactsBuilderList() {
+      return internalGetGenericArtifactsFieldBuilder().getBuilderList();
+    }
+
+    private com.google.protobuf.RepeatedFieldBuilder<
+            com.google.cloudbuild.v1.UploadedGenericArtifact,
+            com.google.cloudbuild.v1.UploadedGenericArtifact.Builder,
+            com.google.cloudbuild.v1.UploadedGenericArtifactOrBuilder>
+        internalGetGenericArtifactsFieldBuilder() {
+      if (genericArtifactsBuilder_ == null) {
+        genericArtifactsBuilder_ =
+            new com.google.protobuf.RepeatedFieldBuilder<
+                com.google.cloudbuild.v1.UploadedGenericArtifact,
+                com.google.cloudbuild.v1.UploadedGenericArtifact.Builder,
+                com.google.cloudbuild.v1.UploadedGenericArtifactOrBuilder>(
+                genericArtifacts_,
+                ((bitField0_ & 0x00000800) != 0),
+                getParentForChildren(),
+                isClean());
+        genericArtifacts_ = null;
+      }
+      return genericArtifactsBuilder_;
+    }
+
+    private com.google.cloudbuild.v1.BuildResourceUsage resourceUsage_;
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.cloudbuild.v1.BuildResourceUsage,
+            com.google.cloudbuild.v1.BuildResourceUsage.Builder,
+            com.google.cloudbuild.v1.BuildResourceUsageOrBuilder>
+        resourceUsageBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Aggregated metrics for the build.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.BuildResourceUsage resource_usage = 18 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return Whether the resourceUsage field is set.
+     */
+    public boolean hasResourceUsage() {
+      return ((bitField0_ & 0x00001000) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Aggregated metrics for the build.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.BuildResourceUsage resource_usage = 18 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return The resourceUsage.
+     */
+    public com.google.cloudbuild.v1.BuildResourceUsage getResourceUsage() {
+      if (resourceUsageBuilder_ == null) {
+        return resourceUsage_ == null
+            ? com.google.cloudbuild.v1.BuildResourceUsage.getDefaultInstance()
+            : resourceUsage_;
+      } else {
+        return resourceUsageBuilder_.getMessage();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Aggregated metrics for the build.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.BuildResourceUsage resource_usage = 18 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder setResourceUsage(com.google.cloudbuild.v1.BuildResourceUsage value) {
+      if (resourceUsageBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        resourceUsage_ = value;
+      } else {
+        resourceUsageBuilder_.setMessage(value);
+      }
+      bitField0_ |= 0x00001000;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Aggregated metrics for the build.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.BuildResourceUsage resource_usage = 18 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder setResourceUsage(
+        com.google.cloudbuild.v1.BuildResourceUsage.Builder builderForValue) {
+      if (resourceUsageBuilder_ == null) {
+        resourceUsage_ = builderForValue.build();
+      } else {
+        resourceUsageBuilder_.setMessage(builderForValue.build());
+      }
+      bitField0_ |= 0x00001000;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Aggregated metrics for the build.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.BuildResourceUsage resource_usage = 18 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder mergeResourceUsage(com.google.cloudbuild.v1.BuildResourceUsage value) {
+      if (resourceUsageBuilder_ == null) {
+        if (((bitField0_ & 0x00001000) != 0)
+            && resourceUsage_ != null
+            && resourceUsage_ != com.google.cloudbuild.v1.BuildResourceUsage.getDefaultInstance()) {
+          getResourceUsageBuilder().mergeFrom(value);
+        } else {
+          resourceUsage_ = value;
+        }
+      } else {
+        resourceUsageBuilder_.mergeFrom(value);
+      }
+      if (resourceUsage_ != null) {
+        bitField0_ |= 0x00001000;
+        onChanged();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Aggregated metrics for the build.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.BuildResourceUsage resource_usage = 18 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder clearResourceUsage() {
+      bitField0_ = (bitField0_ & ~0x00001000);
+      resourceUsage_ = null;
+      if (resourceUsageBuilder_ != null) {
+        resourceUsageBuilder_.dispose();
+        resourceUsageBuilder_ = null;
+      }
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Aggregated metrics for the build.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.BuildResourceUsage resource_usage = 18 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public com.google.cloudbuild.v1.BuildResourceUsage.Builder getResourceUsageBuilder() {
+      bitField0_ |= 0x00001000;
+      onChanged();
+      return internalGetResourceUsageFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Aggregated metrics for the build.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.BuildResourceUsage resource_usage = 18 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public com.google.cloudbuild.v1.BuildResourceUsageOrBuilder getResourceUsageOrBuilder() {
+      if (resourceUsageBuilder_ != null) {
+        return resourceUsageBuilder_.getMessageOrBuilder();
+      } else {
+        return resourceUsage_ == null
+            ? com.google.cloudbuild.v1.BuildResourceUsage.getDefaultInstance()
+            : resourceUsage_;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Aggregated metrics for the build.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.BuildResourceUsage resource_usage = 18 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.cloudbuild.v1.BuildResourceUsage,
+            com.google.cloudbuild.v1.BuildResourceUsage.Builder,
+            com.google.cloudbuild.v1.BuildResourceUsageOrBuilder>
+        internalGetResourceUsageFieldBuilder() {
+      if (resourceUsageBuilder_ == null) {
+        resourceUsageBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.cloudbuild.v1.BuildResourceUsage,
+                com.google.cloudbuild.v1.BuildResourceUsage.Builder,
+                com.google.cloudbuild.v1.BuildResourceUsageOrBuilder>(
+                getResourceUsage(), getParentForChildren(), isClean());
+        resourceUsage_ = null;
+      }
+      return resourceUsageBuilder_;
     }
 
     // @@protoc_insertion_point(builder_scope:google.devtools.cloudbuild.v1.Results)

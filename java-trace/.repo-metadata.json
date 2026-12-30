@@ -11,5 +11,6 @@
   "repo_short": "java-trace",
   "distribution_name": "com.google.cloud:google-cloud-trace",
   "api_id": "cloudtrace.googleapis.com",
-  "library_type": "GAPIC_AUTO"
+  "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/savedsearches/559776"
 }

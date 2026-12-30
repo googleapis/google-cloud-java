@@ -32,7 +32,7 @@ public class SyncRunPipelineLocationname {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (PipelineServiceClient pipelineServiceClient = PipelineServiceClient.create()) {
       LocationName name = LocationName.of("[PROJECT]", "[LOCATION]");
       RunPipelineResponse response = pipelineServiceClient.runPipelineAsync(name).get();

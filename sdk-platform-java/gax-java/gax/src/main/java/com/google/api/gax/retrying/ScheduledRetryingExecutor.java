@@ -107,8 +107,7 @@ public class ScheduledRetryingExecutor<ResponseT>
   /**
    * Submits an attempt for execution in a different thread.
    *
-   * @param retryingFuture the future previously returned by {@link #createFuture(Callable,
-   *     RetryingContext)}
+   * @param retryingFuture the future returned by {@link #createFuture(Callable, RetryingContext)}
    * @return submitted attempt future
    */
   @Override

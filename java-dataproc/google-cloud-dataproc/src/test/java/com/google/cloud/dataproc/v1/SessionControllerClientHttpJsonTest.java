@@ -17,6 +17,15 @@
 package com.google.cloud.dataproc.v1;
 
 import static com.google.cloud.dataproc.v1.SessionControllerClient.ListSessionsPagedResponse;
+import static com.google.cloud.dataproc.v1.SessionControllerClient.SearchSessionSparkApplicationExecutorStageSummaryPagedResponse;
+import static com.google.cloud.dataproc.v1.SessionControllerClient.SearchSessionSparkApplicationExecutorsPagedResponse;
+import static com.google.cloud.dataproc.v1.SessionControllerClient.SearchSessionSparkApplicationJobsPagedResponse;
+import static com.google.cloud.dataproc.v1.SessionControllerClient.SearchSessionSparkApplicationNativeSqlQueriesPagedResponse;
+import static com.google.cloud.dataproc.v1.SessionControllerClient.SearchSessionSparkApplicationSqlQueriesPagedResponse;
+import static com.google.cloud.dataproc.v1.SessionControllerClient.SearchSessionSparkApplicationStageAttemptTasksPagedResponse;
+import static com.google.cloud.dataproc.v1.SessionControllerClient.SearchSessionSparkApplicationStageAttemptsPagedResponse;
+import static com.google.cloud.dataproc.v1.SessionControllerClient.SearchSessionSparkApplicationStagesPagedResponse;
+import static com.google.cloud.dataproc.v1.SessionControllerClient.SearchSessionSparkApplicationsPagedResponse;
 
 import com.google.api.gax.core.NoCredentialsProvider;
 import com.google.api.gax.httpjson.GaxHttpJsonProperties;
@@ -682,6 +691,4668 @@ public class SessionControllerClientHttpJsonTest {
       client.deleteSessionAsync(name).get();
       Assert.fail("No exception raised");
     } catch (ExecutionException e) {
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationsTest() throws Exception {
+    SparkApplication responsesElement = SparkApplication.newBuilder().build();
+    SearchSessionSparkApplicationsResponse expectedResponse =
+        SearchSessionSparkApplicationsResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplications(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+
+    SearchSessionSparkApplicationsPagedResponse pagedListResponse =
+        client.searchSessionSparkApplications(parent);
+
+    List<SparkApplication> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(expectedResponse.getSparkApplicationsList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationsExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      client.searchSessionSparkApplications(parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationsTest2() throws Exception {
+    SparkApplication responsesElement = SparkApplication.newBuilder().build();
+    SearchSessionSparkApplicationsResponse expectedResponse =
+        SearchSessionSparkApplicationsResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplications(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String parent = "projects/project-2046/locations/location-2046/sessions/session-2046";
+
+    SearchSessionSparkApplicationsPagedResponse pagedListResponse =
+        client.searchSessionSparkApplications(parent);
+
+    List<SparkApplication> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(expectedResponse.getSparkApplicationsList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationsExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String parent = "projects/project-2046/locations/location-2046/sessions/session-2046";
+      client.searchSessionSparkApplications(parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationTest() throws Exception {
+    AccessSessionSparkApplicationResponse expectedResponse =
+        AccessSessionSparkApplicationResponse.newBuilder()
+            .setApplication(ApplicationInfo.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+
+    AccessSessionSparkApplicationResponse actualResponse =
+        client.accessSessionSparkApplication(name, parent);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      client.accessSessionSparkApplication(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationTest2() throws Exception {
+    AccessSessionSparkApplicationResponse expectedResponse =
+        AccessSessionSparkApplicationResponse.newBuilder()
+            .setApplication(ApplicationInfo.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    String parent = "parent-995424086";
+
+    AccessSessionSparkApplicationResponse actualResponse =
+        client.accessSessionSparkApplication(name, parent);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      String parent = "parent-995424086";
+      client.accessSessionSparkApplication(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationTest3() throws Exception {
+    AccessSessionSparkApplicationResponse expectedResponse =
+        AccessSessionSparkApplicationResponse.newBuilder()
+            .setApplication(ApplicationInfo.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+
+    AccessSessionSparkApplicationResponse actualResponse =
+        client.accessSessionSparkApplication(name, parent);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationExceptionTest3() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      client.accessSessionSparkApplication(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationTest4() throws Exception {
+    AccessSessionSparkApplicationResponse expectedResponse =
+        AccessSessionSparkApplicationResponse.newBuilder()
+            .setApplication(ApplicationInfo.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    String parent = "parent-995424086";
+
+    AccessSessionSparkApplicationResponse actualResponse =
+        client.accessSessionSparkApplication(name, parent);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationExceptionTest4() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      String parent = "parent-995424086";
+      client.accessSessionSparkApplication(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationJobsTest() throws Exception {
+    JobData responsesElement = JobData.newBuilder().build();
+    SearchSessionSparkApplicationJobsResponse expectedResponse =
+        SearchSessionSparkApplicationJobsResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplicationJobs(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+
+    SearchSessionSparkApplicationJobsPagedResponse pagedListResponse =
+        client.searchSessionSparkApplicationJobs(name, parent);
+
+    List<JobData> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(expectedResponse.getSparkApplicationJobsList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationJobsExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      client.searchSessionSparkApplicationJobs(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationJobsTest2() throws Exception {
+    JobData responsesElement = JobData.newBuilder().build();
+    SearchSessionSparkApplicationJobsResponse expectedResponse =
+        SearchSessionSparkApplicationJobsResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplicationJobs(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    String parent = "parent-995424086";
+
+    SearchSessionSparkApplicationJobsPagedResponse pagedListResponse =
+        client.searchSessionSparkApplicationJobs(name, parent);
+
+    List<JobData> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(expectedResponse.getSparkApplicationJobsList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationJobsExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      String parent = "parent-995424086";
+      client.searchSessionSparkApplicationJobs(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationJobsTest3() throws Exception {
+    JobData responsesElement = JobData.newBuilder().build();
+    SearchSessionSparkApplicationJobsResponse expectedResponse =
+        SearchSessionSparkApplicationJobsResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplicationJobs(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+
+    SearchSessionSparkApplicationJobsPagedResponse pagedListResponse =
+        client.searchSessionSparkApplicationJobs(name, parent);
+
+    List<JobData> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(expectedResponse.getSparkApplicationJobsList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationJobsExceptionTest3() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      client.searchSessionSparkApplicationJobs(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationJobsTest4() throws Exception {
+    JobData responsesElement = JobData.newBuilder().build();
+    SearchSessionSparkApplicationJobsResponse expectedResponse =
+        SearchSessionSparkApplicationJobsResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplicationJobs(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    String parent = "parent-995424086";
+
+    SearchSessionSparkApplicationJobsPagedResponse pagedListResponse =
+        client.searchSessionSparkApplicationJobs(name, parent);
+
+    List<JobData> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(expectedResponse.getSparkApplicationJobsList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationJobsExceptionTest4() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      String parent = "parent-995424086";
+      client.searchSessionSparkApplicationJobs(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationJobTest() throws Exception {
+    AccessSessionSparkApplicationJobResponse expectedResponse =
+        AccessSessionSparkApplicationJobResponse.newBuilder()
+            .setJobData(JobData.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+    long jobId = -1154752291;
+
+    AccessSessionSparkApplicationJobResponse actualResponse =
+        client.accessSessionSparkApplicationJob(name, parent, jobId);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationJobExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      long jobId = -1154752291;
+      client.accessSessionSparkApplicationJob(name, parent, jobId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationJobTest2() throws Exception {
+    AccessSessionSparkApplicationJobResponse expectedResponse =
+        AccessSessionSparkApplicationJobResponse.newBuilder()
+            .setJobData(JobData.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    String parent = "parent-995424086";
+    long jobId = -1154752291;
+
+    AccessSessionSparkApplicationJobResponse actualResponse =
+        client.accessSessionSparkApplicationJob(name, parent, jobId);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationJobExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      String parent = "parent-995424086";
+      long jobId = -1154752291;
+      client.accessSessionSparkApplicationJob(name, parent, jobId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationJobTest3() throws Exception {
+    AccessSessionSparkApplicationJobResponse expectedResponse =
+        AccessSessionSparkApplicationJobResponse.newBuilder()
+            .setJobData(JobData.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+    long jobId = -1154752291;
+
+    AccessSessionSparkApplicationJobResponse actualResponse =
+        client.accessSessionSparkApplicationJob(name, parent, jobId);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationJobExceptionTest3() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      long jobId = -1154752291;
+      client.accessSessionSparkApplicationJob(name, parent, jobId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationJobTest4() throws Exception {
+    AccessSessionSparkApplicationJobResponse expectedResponse =
+        AccessSessionSparkApplicationJobResponse.newBuilder()
+            .setJobData(JobData.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    String parent = "parent-995424086";
+    long jobId = -1154752291;
+
+    AccessSessionSparkApplicationJobResponse actualResponse =
+        client.accessSessionSparkApplicationJob(name, parent, jobId);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationJobExceptionTest4() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      String parent = "parent-995424086";
+      long jobId = -1154752291;
+      client.accessSessionSparkApplicationJob(name, parent, jobId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationStagesTest() throws Exception {
+    StageData responsesElement = StageData.newBuilder().build();
+    SearchSessionSparkApplicationStagesResponse expectedResponse =
+        SearchSessionSparkApplicationStagesResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplicationStages(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+
+    SearchSessionSparkApplicationStagesPagedResponse pagedListResponse =
+        client.searchSessionSparkApplicationStages(name, parent);
+
+    List<StageData> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(expectedResponse.getSparkApplicationStagesList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationStagesExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      client.searchSessionSparkApplicationStages(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationStagesTest2() throws Exception {
+    StageData responsesElement = StageData.newBuilder().build();
+    SearchSessionSparkApplicationStagesResponse expectedResponse =
+        SearchSessionSparkApplicationStagesResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplicationStages(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    String parent = "parent-995424086";
+
+    SearchSessionSparkApplicationStagesPagedResponse pagedListResponse =
+        client.searchSessionSparkApplicationStages(name, parent);
+
+    List<StageData> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(expectedResponse.getSparkApplicationStagesList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationStagesExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      String parent = "parent-995424086";
+      client.searchSessionSparkApplicationStages(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationStagesTest3() throws Exception {
+    StageData responsesElement = StageData.newBuilder().build();
+    SearchSessionSparkApplicationStagesResponse expectedResponse =
+        SearchSessionSparkApplicationStagesResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplicationStages(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+
+    SearchSessionSparkApplicationStagesPagedResponse pagedListResponse =
+        client.searchSessionSparkApplicationStages(name, parent);
+
+    List<StageData> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(expectedResponse.getSparkApplicationStagesList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationStagesExceptionTest3() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      client.searchSessionSparkApplicationStages(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationStagesTest4() throws Exception {
+    StageData responsesElement = StageData.newBuilder().build();
+    SearchSessionSparkApplicationStagesResponse expectedResponse =
+        SearchSessionSparkApplicationStagesResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplicationStages(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    String parent = "parent-995424086";
+
+    SearchSessionSparkApplicationStagesPagedResponse pagedListResponse =
+        client.searchSessionSparkApplicationStages(name, parent);
+
+    List<StageData> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(expectedResponse.getSparkApplicationStagesList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationStagesExceptionTest4() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      String parent = "parent-995424086";
+      client.searchSessionSparkApplicationStages(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationStageAttemptsTest() throws Exception {
+    StageData responsesElement = StageData.newBuilder().build();
+    SearchSessionSparkApplicationStageAttemptsResponse expectedResponse =
+        SearchSessionSparkApplicationStageAttemptsResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplicationStageAttempts(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+    long stageId = 1306191356;
+
+    SearchSessionSparkApplicationStageAttemptsPagedResponse pagedListResponse =
+        client.searchSessionSparkApplicationStageAttempts(name, parent, stageId);
+
+    List<StageData> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(
+        expectedResponse.getSparkApplicationStageAttemptsList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationStageAttemptsExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      long stageId = 1306191356;
+      client.searchSessionSparkApplicationStageAttempts(name, parent, stageId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationStageAttemptsTest2() throws Exception {
+    StageData responsesElement = StageData.newBuilder().build();
+    SearchSessionSparkApplicationStageAttemptsResponse expectedResponse =
+        SearchSessionSparkApplicationStageAttemptsResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplicationStageAttempts(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    String parent = "parent-995424086";
+    long stageId = 1306191356;
+
+    SearchSessionSparkApplicationStageAttemptsPagedResponse pagedListResponse =
+        client.searchSessionSparkApplicationStageAttempts(name, parent, stageId);
+
+    List<StageData> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(
+        expectedResponse.getSparkApplicationStageAttemptsList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationStageAttemptsExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      String parent = "parent-995424086";
+      long stageId = 1306191356;
+      client.searchSessionSparkApplicationStageAttempts(name, parent, stageId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationStageAttemptsTest3() throws Exception {
+    StageData responsesElement = StageData.newBuilder().build();
+    SearchSessionSparkApplicationStageAttemptsResponse expectedResponse =
+        SearchSessionSparkApplicationStageAttemptsResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplicationStageAttempts(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+    long stageId = 1306191356;
+
+    SearchSessionSparkApplicationStageAttemptsPagedResponse pagedListResponse =
+        client.searchSessionSparkApplicationStageAttempts(name, parent, stageId);
+
+    List<StageData> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(
+        expectedResponse.getSparkApplicationStageAttemptsList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationStageAttemptsExceptionTest3() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      long stageId = 1306191356;
+      client.searchSessionSparkApplicationStageAttempts(name, parent, stageId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationStageAttemptsTest4() throws Exception {
+    StageData responsesElement = StageData.newBuilder().build();
+    SearchSessionSparkApplicationStageAttemptsResponse expectedResponse =
+        SearchSessionSparkApplicationStageAttemptsResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplicationStageAttempts(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    String parent = "parent-995424086";
+    long stageId = 1306191356;
+
+    SearchSessionSparkApplicationStageAttemptsPagedResponse pagedListResponse =
+        client.searchSessionSparkApplicationStageAttempts(name, parent, stageId);
+
+    List<StageData> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(
+        expectedResponse.getSparkApplicationStageAttemptsList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationStageAttemptsExceptionTest4() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      String parent = "parent-995424086";
+      long stageId = 1306191356;
+      client.searchSessionSparkApplicationStageAttempts(name, parent, stageId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationStageAttemptTest() throws Exception {
+    AccessSessionSparkApplicationStageAttemptResponse expectedResponse =
+        AccessSessionSparkApplicationStageAttemptResponse.newBuilder()
+            .setStageData(StageData.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+    long stageId = 1306191356;
+    int stageAttemptId = 1371338670;
+
+    AccessSessionSparkApplicationStageAttemptResponse actualResponse =
+        client.accessSessionSparkApplicationStageAttempt(name, parent, stageId, stageAttemptId);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationStageAttemptExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      long stageId = 1306191356;
+      int stageAttemptId = 1371338670;
+      client.accessSessionSparkApplicationStageAttempt(name, parent, stageId, stageAttemptId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationStageAttemptTest2() throws Exception {
+    AccessSessionSparkApplicationStageAttemptResponse expectedResponse =
+        AccessSessionSparkApplicationStageAttemptResponse.newBuilder()
+            .setStageData(StageData.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    String parent = "parent-995424086";
+    long stageId = 1306191356;
+    int stageAttemptId = 1371338670;
+
+    AccessSessionSparkApplicationStageAttemptResponse actualResponse =
+        client.accessSessionSparkApplicationStageAttempt(name, parent, stageId, stageAttemptId);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationStageAttemptExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      String parent = "parent-995424086";
+      long stageId = 1306191356;
+      int stageAttemptId = 1371338670;
+      client.accessSessionSparkApplicationStageAttempt(name, parent, stageId, stageAttemptId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationStageAttemptTest3() throws Exception {
+    AccessSessionSparkApplicationStageAttemptResponse expectedResponse =
+        AccessSessionSparkApplicationStageAttemptResponse.newBuilder()
+            .setStageData(StageData.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+    long stageId = 1306191356;
+    int stageAttemptId = 1371338670;
+
+    AccessSessionSparkApplicationStageAttemptResponse actualResponse =
+        client.accessSessionSparkApplicationStageAttempt(name, parent, stageId, stageAttemptId);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationStageAttemptExceptionTest3() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      long stageId = 1306191356;
+      int stageAttemptId = 1371338670;
+      client.accessSessionSparkApplicationStageAttempt(name, parent, stageId, stageAttemptId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationStageAttemptTest4() throws Exception {
+    AccessSessionSparkApplicationStageAttemptResponse expectedResponse =
+        AccessSessionSparkApplicationStageAttemptResponse.newBuilder()
+            .setStageData(StageData.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    String parent = "parent-995424086";
+    long stageId = 1306191356;
+    int stageAttemptId = 1371338670;
+
+    AccessSessionSparkApplicationStageAttemptResponse actualResponse =
+        client.accessSessionSparkApplicationStageAttempt(name, parent, stageId, stageAttemptId);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationStageAttemptExceptionTest4() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      String parent = "parent-995424086";
+      long stageId = 1306191356;
+      int stageAttemptId = 1371338670;
+      client.accessSessionSparkApplicationStageAttempt(name, parent, stageId, stageAttemptId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationStageAttemptTasksTest() throws Exception {
+    TaskData responsesElement = TaskData.newBuilder().build();
+    SearchSessionSparkApplicationStageAttemptTasksResponse expectedResponse =
+        SearchSessionSparkApplicationStageAttemptTasksResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplicationStageAttemptTasks(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+    long stageId = 1306191356;
+    int stageAttemptId = 1371338670;
+
+    SearchSessionSparkApplicationStageAttemptTasksPagedResponse pagedListResponse =
+        client.searchSessionSparkApplicationStageAttemptTasks(
+            name, parent, stageId, stageAttemptId);
+
+    List<TaskData> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(
+        expectedResponse.getSparkApplicationStageAttemptTasksList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationStageAttemptTasksExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      long stageId = 1306191356;
+      int stageAttemptId = 1371338670;
+      client.searchSessionSparkApplicationStageAttemptTasks(name, parent, stageId, stageAttemptId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationStageAttemptTasksTest2() throws Exception {
+    TaskData responsesElement = TaskData.newBuilder().build();
+    SearchSessionSparkApplicationStageAttemptTasksResponse expectedResponse =
+        SearchSessionSparkApplicationStageAttemptTasksResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplicationStageAttemptTasks(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    String parent = "parent-995424086";
+    long stageId = 1306191356;
+    int stageAttemptId = 1371338670;
+
+    SearchSessionSparkApplicationStageAttemptTasksPagedResponse pagedListResponse =
+        client.searchSessionSparkApplicationStageAttemptTasks(
+            name, parent, stageId, stageAttemptId);
+
+    List<TaskData> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(
+        expectedResponse.getSparkApplicationStageAttemptTasksList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationStageAttemptTasksExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      String parent = "parent-995424086";
+      long stageId = 1306191356;
+      int stageAttemptId = 1371338670;
+      client.searchSessionSparkApplicationStageAttemptTasks(name, parent, stageId, stageAttemptId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationStageAttemptTasksTest3() throws Exception {
+    TaskData responsesElement = TaskData.newBuilder().build();
+    SearchSessionSparkApplicationStageAttemptTasksResponse expectedResponse =
+        SearchSessionSparkApplicationStageAttemptTasksResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplicationStageAttemptTasks(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+    long stageId = 1306191356;
+    int stageAttemptId = 1371338670;
+
+    SearchSessionSparkApplicationStageAttemptTasksPagedResponse pagedListResponse =
+        client.searchSessionSparkApplicationStageAttemptTasks(
+            name, parent, stageId, stageAttemptId);
+
+    List<TaskData> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(
+        expectedResponse.getSparkApplicationStageAttemptTasksList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationStageAttemptTasksExceptionTest3() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      long stageId = 1306191356;
+      int stageAttemptId = 1371338670;
+      client.searchSessionSparkApplicationStageAttemptTasks(name, parent, stageId, stageAttemptId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationStageAttemptTasksTest4() throws Exception {
+    TaskData responsesElement = TaskData.newBuilder().build();
+    SearchSessionSparkApplicationStageAttemptTasksResponse expectedResponse =
+        SearchSessionSparkApplicationStageAttemptTasksResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplicationStageAttemptTasks(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    String parent = "parent-995424086";
+    long stageId = 1306191356;
+    int stageAttemptId = 1371338670;
+
+    SearchSessionSparkApplicationStageAttemptTasksPagedResponse pagedListResponse =
+        client.searchSessionSparkApplicationStageAttemptTasks(
+            name, parent, stageId, stageAttemptId);
+
+    List<TaskData> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(
+        expectedResponse.getSparkApplicationStageAttemptTasksList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationStageAttemptTasksExceptionTest4() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      String parent = "parent-995424086";
+      long stageId = 1306191356;
+      int stageAttemptId = 1371338670;
+      client.searchSessionSparkApplicationStageAttemptTasks(name, parent, stageId, stageAttemptId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationExecutorsTest() throws Exception {
+    ExecutorSummary responsesElement = ExecutorSummary.newBuilder().build();
+    SearchSessionSparkApplicationExecutorsResponse expectedResponse =
+        SearchSessionSparkApplicationExecutorsResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplicationExecutors(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+
+    SearchSessionSparkApplicationExecutorsPagedResponse pagedListResponse =
+        client.searchSessionSparkApplicationExecutors(name, parent);
+
+    List<ExecutorSummary> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(
+        expectedResponse.getSparkApplicationExecutorsList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationExecutorsExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      client.searchSessionSparkApplicationExecutors(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationExecutorsTest2() throws Exception {
+    ExecutorSummary responsesElement = ExecutorSummary.newBuilder().build();
+    SearchSessionSparkApplicationExecutorsResponse expectedResponse =
+        SearchSessionSparkApplicationExecutorsResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplicationExecutors(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    String parent = "parent-995424086";
+
+    SearchSessionSparkApplicationExecutorsPagedResponse pagedListResponse =
+        client.searchSessionSparkApplicationExecutors(name, parent);
+
+    List<ExecutorSummary> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(
+        expectedResponse.getSparkApplicationExecutorsList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationExecutorsExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      String parent = "parent-995424086";
+      client.searchSessionSparkApplicationExecutors(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationExecutorsTest3() throws Exception {
+    ExecutorSummary responsesElement = ExecutorSummary.newBuilder().build();
+    SearchSessionSparkApplicationExecutorsResponse expectedResponse =
+        SearchSessionSparkApplicationExecutorsResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplicationExecutors(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+
+    SearchSessionSparkApplicationExecutorsPagedResponse pagedListResponse =
+        client.searchSessionSparkApplicationExecutors(name, parent);
+
+    List<ExecutorSummary> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(
+        expectedResponse.getSparkApplicationExecutorsList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationExecutorsExceptionTest3() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      client.searchSessionSparkApplicationExecutors(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationExecutorsTest4() throws Exception {
+    ExecutorSummary responsesElement = ExecutorSummary.newBuilder().build();
+    SearchSessionSparkApplicationExecutorsResponse expectedResponse =
+        SearchSessionSparkApplicationExecutorsResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplicationExecutors(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    String parent = "parent-995424086";
+
+    SearchSessionSparkApplicationExecutorsPagedResponse pagedListResponse =
+        client.searchSessionSparkApplicationExecutors(name, parent);
+
+    List<ExecutorSummary> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(
+        expectedResponse.getSparkApplicationExecutorsList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationExecutorsExceptionTest4() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      String parent = "parent-995424086";
+      client.searchSessionSparkApplicationExecutors(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationExecutorStageSummaryTest() throws Exception {
+    ExecutorStageSummary responsesElement = ExecutorStageSummary.newBuilder().build();
+    SearchSessionSparkApplicationExecutorStageSummaryResponse expectedResponse =
+        SearchSessionSparkApplicationExecutorStageSummaryResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplicationStageExecutors(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+    long stageId = 1306191356;
+    int stageAttemptId = 1371338670;
+
+    SearchSessionSparkApplicationExecutorStageSummaryPagedResponse pagedListResponse =
+        client.searchSessionSparkApplicationExecutorStageSummary(
+            name, parent, stageId, stageAttemptId);
+
+    List<ExecutorStageSummary> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(
+        expectedResponse.getSparkApplicationStageExecutorsList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationExecutorStageSummaryExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      long stageId = 1306191356;
+      int stageAttemptId = 1371338670;
+      client.searchSessionSparkApplicationExecutorStageSummary(
+          name, parent, stageId, stageAttemptId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationExecutorStageSummaryTest2() throws Exception {
+    ExecutorStageSummary responsesElement = ExecutorStageSummary.newBuilder().build();
+    SearchSessionSparkApplicationExecutorStageSummaryResponse expectedResponse =
+        SearchSessionSparkApplicationExecutorStageSummaryResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplicationStageExecutors(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    String parent = "parent-995424086";
+    long stageId = 1306191356;
+    int stageAttemptId = 1371338670;
+
+    SearchSessionSparkApplicationExecutorStageSummaryPagedResponse pagedListResponse =
+        client.searchSessionSparkApplicationExecutorStageSummary(
+            name, parent, stageId, stageAttemptId);
+
+    List<ExecutorStageSummary> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(
+        expectedResponse.getSparkApplicationStageExecutorsList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationExecutorStageSummaryExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      String parent = "parent-995424086";
+      long stageId = 1306191356;
+      int stageAttemptId = 1371338670;
+      client.searchSessionSparkApplicationExecutorStageSummary(
+          name, parent, stageId, stageAttemptId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationExecutorStageSummaryTest3() throws Exception {
+    ExecutorStageSummary responsesElement = ExecutorStageSummary.newBuilder().build();
+    SearchSessionSparkApplicationExecutorStageSummaryResponse expectedResponse =
+        SearchSessionSparkApplicationExecutorStageSummaryResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplicationStageExecutors(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+    long stageId = 1306191356;
+    int stageAttemptId = 1371338670;
+
+    SearchSessionSparkApplicationExecutorStageSummaryPagedResponse pagedListResponse =
+        client.searchSessionSparkApplicationExecutorStageSummary(
+            name, parent, stageId, stageAttemptId);
+
+    List<ExecutorStageSummary> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(
+        expectedResponse.getSparkApplicationStageExecutorsList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationExecutorStageSummaryExceptionTest3() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      long stageId = 1306191356;
+      int stageAttemptId = 1371338670;
+      client.searchSessionSparkApplicationExecutorStageSummary(
+          name, parent, stageId, stageAttemptId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationExecutorStageSummaryTest4() throws Exception {
+    ExecutorStageSummary responsesElement = ExecutorStageSummary.newBuilder().build();
+    SearchSessionSparkApplicationExecutorStageSummaryResponse expectedResponse =
+        SearchSessionSparkApplicationExecutorStageSummaryResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplicationStageExecutors(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    String parent = "parent-995424086";
+    long stageId = 1306191356;
+    int stageAttemptId = 1371338670;
+
+    SearchSessionSparkApplicationExecutorStageSummaryPagedResponse pagedListResponse =
+        client.searchSessionSparkApplicationExecutorStageSummary(
+            name, parent, stageId, stageAttemptId);
+
+    List<ExecutorStageSummary> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(
+        expectedResponse.getSparkApplicationStageExecutorsList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationExecutorStageSummaryExceptionTest4() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      String parent = "parent-995424086";
+      long stageId = 1306191356;
+      int stageAttemptId = 1371338670;
+      client.searchSessionSparkApplicationExecutorStageSummary(
+          name, parent, stageId, stageAttemptId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationSqlQueriesTest() throws Exception {
+    SqlExecutionUiData responsesElement = SqlExecutionUiData.newBuilder().build();
+    SearchSessionSparkApplicationSqlQueriesResponse expectedResponse =
+        SearchSessionSparkApplicationSqlQueriesResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplicationSqlQueries(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+
+    SearchSessionSparkApplicationSqlQueriesPagedResponse pagedListResponse =
+        client.searchSessionSparkApplicationSqlQueries(name, parent);
+
+    List<SqlExecutionUiData> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(
+        expectedResponse.getSparkApplicationSqlQueriesList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationSqlQueriesExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      client.searchSessionSparkApplicationSqlQueries(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationSqlQueriesTest2() throws Exception {
+    SqlExecutionUiData responsesElement = SqlExecutionUiData.newBuilder().build();
+    SearchSessionSparkApplicationSqlQueriesResponse expectedResponse =
+        SearchSessionSparkApplicationSqlQueriesResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplicationSqlQueries(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    String parent = "parent-995424086";
+
+    SearchSessionSparkApplicationSqlQueriesPagedResponse pagedListResponse =
+        client.searchSessionSparkApplicationSqlQueries(name, parent);
+
+    List<SqlExecutionUiData> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(
+        expectedResponse.getSparkApplicationSqlQueriesList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationSqlQueriesExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      String parent = "parent-995424086";
+      client.searchSessionSparkApplicationSqlQueries(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationSqlQueriesTest3() throws Exception {
+    SqlExecutionUiData responsesElement = SqlExecutionUiData.newBuilder().build();
+    SearchSessionSparkApplicationSqlQueriesResponse expectedResponse =
+        SearchSessionSparkApplicationSqlQueriesResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplicationSqlQueries(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+
+    SearchSessionSparkApplicationSqlQueriesPagedResponse pagedListResponse =
+        client.searchSessionSparkApplicationSqlQueries(name, parent);
+
+    List<SqlExecutionUiData> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(
+        expectedResponse.getSparkApplicationSqlQueriesList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationSqlQueriesExceptionTest3() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      client.searchSessionSparkApplicationSqlQueries(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationSqlQueriesTest4() throws Exception {
+    SqlExecutionUiData responsesElement = SqlExecutionUiData.newBuilder().build();
+    SearchSessionSparkApplicationSqlQueriesResponse expectedResponse =
+        SearchSessionSparkApplicationSqlQueriesResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplicationSqlQueries(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    String parent = "parent-995424086";
+
+    SearchSessionSparkApplicationSqlQueriesPagedResponse pagedListResponse =
+        client.searchSessionSparkApplicationSqlQueries(name, parent);
+
+    List<SqlExecutionUiData> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(
+        expectedResponse.getSparkApplicationSqlQueriesList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationSqlQueriesExceptionTest4() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      String parent = "parent-995424086";
+      client.searchSessionSparkApplicationSqlQueries(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationSqlQueryTest() throws Exception {
+    AccessSessionSparkApplicationSqlQueryResponse expectedResponse =
+        AccessSessionSparkApplicationSqlQueryResponse.newBuilder()
+            .setExecutionData(SqlExecutionUiData.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+    long executionId = -1217171550;
+
+    AccessSessionSparkApplicationSqlQueryResponse actualResponse =
+        client.accessSessionSparkApplicationSqlQuery(name, parent, executionId);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationSqlQueryExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      long executionId = -1217171550;
+      client.accessSessionSparkApplicationSqlQuery(name, parent, executionId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationSqlQueryTest2() throws Exception {
+    AccessSessionSparkApplicationSqlQueryResponse expectedResponse =
+        AccessSessionSparkApplicationSqlQueryResponse.newBuilder()
+            .setExecutionData(SqlExecutionUiData.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    String parent = "parent-995424086";
+    long executionId = -1217171550;
+
+    AccessSessionSparkApplicationSqlQueryResponse actualResponse =
+        client.accessSessionSparkApplicationSqlQuery(name, parent, executionId);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationSqlQueryExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      String parent = "parent-995424086";
+      long executionId = -1217171550;
+      client.accessSessionSparkApplicationSqlQuery(name, parent, executionId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationSqlQueryTest3() throws Exception {
+    AccessSessionSparkApplicationSqlQueryResponse expectedResponse =
+        AccessSessionSparkApplicationSqlQueryResponse.newBuilder()
+            .setExecutionData(SqlExecutionUiData.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+    long executionId = -1217171550;
+
+    AccessSessionSparkApplicationSqlQueryResponse actualResponse =
+        client.accessSessionSparkApplicationSqlQuery(name, parent, executionId);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationSqlQueryExceptionTest3() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      long executionId = -1217171550;
+      client.accessSessionSparkApplicationSqlQuery(name, parent, executionId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationSqlQueryTest4() throws Exception {
+    AccessSessionSparkApplicationSqlQueryResponse expectedResponse =
+        AccessSessionSparkApplicationSqlQueryResponse.newBuilder()
+            .setExecutionData(SqlExecutionUiData.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    String parent = "parent-995424086";
+    long executionId = -1217171550;
+
+    AccessSessionSparkApplicationSqlQueryResponse actualResponse =
+        client.accessSessionSparkApplicationSqlQuery(name, parent, executionId);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationSqlQueryExceptionTest4() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      String parent = "parent-995424086";
+      long executionId = -1217171550;
+      client.accessSessionSparkApplicationSqlQuery(name, parent, executionId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationSqlSparkPlanGraphTest() throws Exception {
+    AccessSessionSparkApplicationSqlSparkPlanGraphResponse expectedResponse =
+        AccessSessionSparkApplicationSqlSparkPlanGraphResponse.newBuilder()
+            .setSparkPlanGraph(SparkPlanGraph.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+    long executionId = -1217171550;
+
+    AccessSessionSparkApplicationSqlSparkPlanGraphResponse actualResponse =
+        client.accessSessionSparkApplicationSqlSparkPlanGraph(name, parent, executionId);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationSqlSparkPlanGraphExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      long executionId = -1217171550;
+      client.accessSessionSparkApplicationSqlSparkPlanGraph(name, parent, executionId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationSqlSparkPlanGraphTest2() throws Exception {
+    AccessSessionSparkApplicationSqlSparkPlanGraphResponse expectedResponse =
+        AccessSessionSparkApplicationSqlSparkPlanGraphResponse.newBuilder()
+            .setSparkPlanGraph(SparkPlanGraph.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    String parent = "parent-995424086";
+    long executionId = -1217171550;
+
+    AccessSessionSparkApplicationSqlSparkPlanGraphResponse actualResponse =
+        client.accessSessionSparkApplicationSqlSparkPlanGraph(name, parent, executionId);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationSqlSparkPlanGraphExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      String parent = "parent-995424086";
+      long executionId = -1217171550;
+      client.accessSessionSparkApplicationSqlSparkPlanGraph(name, parent, executionId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationSqlSparkPlanGraphTest3() throws Exception {
+    AccessSessionSparkApplicationSqlSparkPlanGraphResponse expectedResponse =
+        AccessSessionSparkApplicationSqlSparkPlanGraphResponse.newBuilder()
+            .setSparkPlanGraph(SparkPlanGraph.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+    long executionId = -1217171550;
+
+    AccessSessionSparkApplicationSqlSparkPlanGraphResponse actualResponse =
+        client.accessSessionSparkApplicationSqlSparkPlanGraph(name, parent, executionId);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationSqlSparkPlanGraphExceptionTest3() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      long executionId = -1217171550;
+      client.accessSessionSparkApplicationSqlSparkPlanGraph(name, parent, executionId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationSqlSparkPlanGraphTest4() throws Exception {
+    AccessSessionSparkApplicationSqlSparkPlanGraphResponse expectedResponse =
+        AccessSessionSparkApplicationSqlSparkPlanGraphResponse.newBuilder()
+            .setSparkPlanGraph(SparkPlanGraph.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    String parent = "parent-995424086";
+    long executionId = -1217171550;
+
+    AccessSessionSparkApplicationSqlSparkPlanGraphResponse actualResponse =
+        client.accessSessionSparkApplicationSqlSparkPlanGraph(name, parent, executionId);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationSqlSparkPlanGraphExceptionTest4() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      String parent = "parent-995424086";
+      long executionId = -1217171550;
+      client.accessSessionSparkApplicationSqlSparkPlanGraph(name, parent, executionId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationStageRddOperationGraphTest() throws Exception {
+    AccessSessionSparkApplicationStageRddOperationGraphResponse expectedResponse =
+        AccessSessionSparkApplicationStageRddOperationGraphResponse.newBuilder()
+            .setRddOperationGraph(RddOperationGraph.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+    long stageId = 1306191356;
+
+    AccessSessionSparkApplicationStageRddOperationGraphResponse actualResponse =
+        client.accessSessionSparkApplicationStageRddOperationGraph(name, parent, stageId);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationStageRddOperationGraphExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      long stageId = 1306191356;
+      client.accessSessionSparkApplicationStageRddOperationGraph(name, parent, stageId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationStageRddOperationGraphTest2() throws Exception {
+    AccessSessionSparkApplicationStageRddOperationGraphResponse expectedResponse =
+        AccessSessionSparkApplicationStageRddOperationGraphResponse.newBuilder()
+            .setRddOperationGraph(RddOperationGraph.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    String parent = "parent-995424086";
+    long stageId = 1306191356;
+
+    AccessSessionSparkApplicationStageRddOperationGraphResponse actualResponse =
+        client.accessSessionSparkApplicationStageRddOperationGraph(name, parent, stageId);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationStageRddOperationGraphExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      String parent = "parent-995424086";
+      long stageId = 1306191356;
+      client.accessSessionSparkApplicationStageRddOperationGraph(name, parent, stageId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationStageRddOperationGraphTest3() throws Exception {
+    AccessSessionSparkApplicationStageRddOperationGraphResponse expectedResponse =
+        AccessSessionSparkApplicationStageRddOperationGraphResponse.newBuilder()
+            .setRddOperationGraph(RddOperationGraph.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+    long stageId = 1306191356;
+
+    AccessSessionSparkApplicationStageRddOperationGraphResponse actualResponse =
+        client.accessSessionSparkApplicationStageRddOperationGraph(name, parent, stageId);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationStageRddOperationGraphExceptionTest3() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      long stageId = 1306191356;
+      client.accessSessionSparkApplicationStageRddOperationGraph(name, parent, stageId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationStageRddOperationGraphTest4() throws Exception {
+    AccessSessionSparkApplicationStageRddOperationGraphResponse expectedResponse =
+        AccessSessionSparkApplicationStageRddOperationGraphResponse.newBuilder()
+            .setRddOperationGraph(RddOperationGraph.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    String parent = "parent-995424086";
+    long stageId = 1306191356;
+
+    AccessSessionSparkApplicationStageRddOperationGraphResponse actualResponse =
+        client.accessSessionSparkApplicationStageRddOperationGraph(name, parent, stageId);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationStageRddOperationGraphExceptionTest4() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      String parent = "parent-995424086";
+      long stageId = 1306191356;
+      client.accessSessionSparkApplicationStageRddOperationGraph(name, parent, stageId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationEnvironmentInfoTest() throws Exception {
+    AccessSessionSparkApplicationEnvironmentInfoResponse expectedResponse =
+        AccessSessionSparkApplicationEnvironmentInfoResponse.newBuilder()
+            .setApplicationEnvironmentInfo(ApplicationEnvironmentInfo.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+
+    AccessSessionSparkApplicationEnvironmentInfoResponse actualResponse =
+        client.accessSessionSparkApplicationEnvironmentInfo(name, parent);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationEnvironmentInfoExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      client.accessSessionSparkApplicationEnvironmentInfo(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationEnvironmentInfoTest2() throws Exception {
+    AccessSessionSparkApplicationEnvironmentInfoResponse expectedResponse =
+        AccessSessionSparkApplicationEnvironmentInfoResponse.newBuilder()
+            .setApplicationEnvironmentInfo(ApplicationEnvironmentInfo.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    String parent = "parent-995424086";
+
+    AccessSessionSparkApplicationEnvironmentInfoResponse actualResponse =
+        client.accessSessionSparkApplicationEnvironmentInfo(name, parent);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationEnvironmentInfoExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      String parent = "parent-995424086";
+      client.accessSessionSparkApplicationEnvironmentInfo(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationEnvironmentInfoTest3() throws Exception {
+    AccessSessionSparkApplicationEnvironmentInfoResponse expectedResponse =
+        AccessSessionSparkApplicationEnvironmentInfoResponse.newBuilder()
+            .setApplicationEnvironmentInfo(ApplicationEnvironmentInfo.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+
+    AccessSessionSparkApplicationEnvironmentInfoResponse actualResponse =
+        client.accessSessionSparkApplicationEnvironmentInfo(name, parent);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationEnvironmentInfoExceptionTest3() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      client.accessSessionSparkApplicationEnvironmentInfo(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationEnvironmentInfoTest4() throws Exception {
+    AccessSessionSparkApplicationEnvironmentInfoResponse expectedResponse =
+        AccessSessionSparkApplicationEnvironmentInfoResponse.newBuilder()
+            .setApplicationEnvironmentInfo(ApplicationEnvironmentInfo.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    String parent = "parent-995424086";
+
+    AccessSessionSparkApplicationEnvironmentInfoResponse actualResponse =
+        client.accessSessionSparkApplicationEnvironmentInfo(name, parent);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationEnvironmentInfoExceptionTest4() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      String parent = "parent-995424086";
+      client.accessSessionSparkApplicationEnvironmentInfo(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void summarizeSessionSparkApplicationJobsTest() throws Exception {
+    SummarizeSessionSparkApplicationJobsResponse expectedResponse =
+        SummarizeSessionSparkApplicationJobsResponse.newBuilder()
+            .setJobsSummary(JobsSummary.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+
+    SummarizeSessionSparkApplicationJobsResponse actualResponse =
+        client.summarizeSessionSparkApplicationJobs(name, parent);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void summarizeSessionSparkApplicationJobsExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      client.summarizeSessionSparkApplicationJobs(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void summarizeSessionSparkApplicationJobsTest2() throws Exception {
+    SummarizeSessionSparkApplicationJobsResponse expectedResponse =
+        SummarizeSessionSparkApplicationJobsResponse.newBuilder()
+            .setJobsSummary(JobsSummary.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    String parent = "parent-995424086";
+
+    SummarizeSessionSparkApplicationJobsResponse actualResponse =
+        client.summarizeSessionSparkApplicationJobs(name, parent);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void summarizeSessionSparkApplicationJobsExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      String parent = "parent-995424086";
+      client.summarizeSessionSparkApplicationJobs(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void summarizeSessionSparkApplicationJobsTest3() throws Exception {
+    SummarizeSessionSparkApplicationJobsResponse expectedResponse =
+        SummarizeSessionSparkApplicationJobsResponse.newBuilder()
+            .setJobsSummary(JobsSummary.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+
+    SummarizeSessionSparkApplicationJobsResponse actualResponse =
+        client.summarizeSessionSparkApplicationJobs(name, parent);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void summarizeSessionSparkApplicationJobsExceptionTest3() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      client.summarizeSessionSparkApplicationJobs(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void summarizeSessionSparkApplicationJobsTest4() throws Exception {
+    SummarizeSessionSparkApplicationJobsResponse expectedResponse =
+        SummarizeSessionSparkApplicationJobsResponse.newBuilder()
+            .setJobsSummary(JobsSummary.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    String parent = "parent-995424086";
+
+    SummarizeSessionSparkApplicationJobsResponse actualResponse =
+        client.summarizeSessionSparkApplicationJobs(name, parent);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void summarizeSessionSparkApplicationJobsExceptionTest4() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      String parent = "parent-995424086";
+      client.summarizeSessionSparkApplicationJobs(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void summarizeSessionSparkApplicationStagesTest() throws Exception {
+    SummarizeSessionSparkApplicationStagesResponse expectedResponse =
+        SummarizeSessionSparkApplicationStagesResponse.newBuilder()
+            .setStagesSummary(StagesSummary.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+
+    SummarizeSessionSparkApplicationStagesResponse actualResponse =
+        client.summarizeSessionSparkApplicationStages(name, parent);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void summarizeSessionSparkApplicationStagesExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      client.summarizeSessionSparkApplicationStages(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void summarizeSessionSparkApplicationStagesTest2() throws Exception {
+    SummarizeSessionSparkApplicationStagesResponse expectedResponse =
+        SummarizeSessionSparkApplicationStagesResponse.newBuilder()
+            .setStagesSummary(StagesSummary.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    String parent = "parent-995424086";
+
+    SummarizeSessionSparkApplicationStagesResponse actualResponse =
+        client.summarizeSessionSparkApplicationStages(name, parent);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void summarizeSessionSparkApplicationStagesExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      String parent = "parent-995424086";
+      client.summarizeSessionSparkApplicationStages(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void summarizeSessionSparkApplicationStagesTest3() throws Exception {
+    SummarizeSessionSparkApplicationStagesResponse expectedResponse =
+        SummarizeSessionSparkApplicationStagesResponse.newBuilder()
+            .setStagesSummary(StagesSummary.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+
+    SummarizeSessionSparkApplicationStagesResponse actualResponse =
+        client.summarizeSessionSparkApplicationStages(name, parent);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void summarizeSessionSparkApplicationStagesExceptionTest3() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      client.summarizeSessionSparkApplicationStages(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void summarizeSessionSparkApplicationStagesTest4() throws Exception {
+    SummarizeSessionSparkApplicationStagesResponse expectedResponse =
+        SummarizeSessionSparkApplicationStagesResponse.newBuilder()
+            .setStagesSummary(StagesSummary.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    String parent = "parent-995424086";
+
+    SummarizeSessionSparkApplicationStagesResponse actualResponse =
+        client.summarizeSessionSparkApplicationStages(name, parent);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void summarizeSessionSparkApplicationStagesExceptionTest4() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      String parent = "parent-995424086";
+      client.summarizeSessionSparkApplicationStages(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void summarizeSessionSparkApplicationStageAttemptTasksTest() throws Exception {
+    SummarizeSessionSparkApplicationStageAttemptTasksResponse expectedResponse =
+        SummarizeSessionSparkApplicationStageAttemptTasksResponse.newBuilder()
+            .setStageAttemptTasksSummary(StageAttemptTasksSummary.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+    long stageId = 1306191356;
+    int stageAttemptId = 1371338670;
+
+    SummarizeSessionSparkApplicationStageAttemptTasksResponse actualResponse =
+        client.summarizeSessionSparkApplicationStageAttemptTasks(
+            name, parent, stageId, stageAttemptId);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void summarizeSessionSparkApplicationStageAttemptTasksExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      long stageId = 1306191356;
+      int stageAttemptId = 1371338670;
+      client.summarizeSessionSparkApplicationStageAttemptTasks(
+          name, parent, stageId, stageAttemptId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void summarizeSessionSparkApplicationStageAttemptTasksTest2() throws Exception {
+    SummarizeSessionSparkApplicationStageAttemptTasksResponse expectedResponse =
+        SummarizeSessionSparkApplicationStageAttemptTasksResponse.newBuilder()
+            .setStageAttemptTasksSummary(StageAttemptTasksSummary.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    String parent = "parent-995424086";
+    long stageId = 1306191356;
+    int stageAttemptId = 1371338670;
+
+    SummarizeSessionSparkApplicationStageAttemptTasksResponse actualResponse =
+        client.summarizeSessionSparkApplicationStageAttemptTasks(
+            name, parent, stageId, stageAttemptId);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void summarizeSessionSparkApplicationStageAttemptTasksExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      String parent = "parent-995424086";
+      long stageId = 1306191356;
+      int stageAttemptId = 1371338670;
+      client.summarizeSessionSparkApplicationStageAttemptTasks(
+          name, parent, stageId, stageAttemptId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void summarizeSessionSparkApplicationStageAttemptTasksTest3() throws Exception {
+    SummarizeSessionSparkApplicationStageAttemptTasksResponse expectedResponse =
+        SummarizeSessionSparkApplicationStageAttemptTasksResponse.newBuilder()
+            .setStageAttemptTasksSummary(StageAttemptTasksSummary.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+    long stageId = 1306191356;
+    int stageAttemptId = 1371338670;
+
+    SummarizeSessionSparkApplicationStageAttemptTasksResponse actualResponse =
+        client.summarizeSessionSparkApplicationStageAttemptTasks(
+            name, parent, stageId, stageAttemptId);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void summarizeSessionSparkApplicationStageAttemptTasksExceptionTest3() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      long stageId = 1306191356;
+      int stageAttemptId = 1371338670;
+      client.summarizeSessionSparkApplicationStageAttemptTasks(
+          name, parent, stageId, stageAttemptId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void summarizeSessionSparkApplicationStageAttemptTasksTest4() throws Exception {
+    SummarizeSessionSparkApplicationStageAttemptTasksResponse expectedResponse =
+        SummarizeSessionSparkApplicationStageAttemptTasksResponse.newBuilder()
+            .setStageAttemptTasksSummary(StageAttemptTasksSummary.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    String parent = "parent-995424086";
+    long stageId = 1306191356;
+    int stageAttemptId = 1371338670;
+
+    SummarizeSessionSparkApplicationStageAttemptTasksResponse actualResponse =
+        client.summarizeSessionSparkApplicationStageAttemptTasks(
+            name, parent, stageId, stageAttemptId);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void summarizeSessionSparkApplicationStageAttemptTasksExceptionTest4() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      String parent = "parent-995424086";
+      long stageId = 1306191356;
+      int stageAttemptId = 1371338670;
+      client.summarizeSessionSparkApplicationStageAttemptTasks(
+          name, parent, stageId, stageAttemptId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void summarizeSessionSparkApplicationExecutorsTest() throws Exception {
+    SummarizeSessionSparkApplicationExecutorsResponse expectedResponse =
+        SummarizeSessionSparkApplicationExecutorsResponse.newBuilder()
+            .setApplicationId("applicationId-1011352949")
+            .setActiveExecutorSummary(ConsolidatedExecutorSummary.newBuilder().build())
+            .setDeadExecutorSummary(ConsolidatedExecutorSummary.newBuilder().build())
+            .setTotalExecutorSummary(ConsolidatedExecutorSummary.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+
+    SummarizeSessionSparkApplicationExecutorsResponse actualResponse =
+        client.summarizeSessionSparkApplicationExecutors(name, parent);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void summarizeSessionSparkApplicationExecutorsExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      client.summarizeSessionSparkApplicationExecutors(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void summarizeSessionSparkApplicationExecutorsTest2() throws Exception {
+    SummarizeSessionSparkApplicationExecutorsResponse expectedResponse =
+        SummarizeSessionSparkApplicationExecutorsResponse.newBuilder()
+            .setApplicationId("applicationId-1011352949")
+            .setActiveExecutorSummary(ConsolidatedExecutorSummary.newBuilder().build())
+            .setDeadExecutorSummary(ConsolidatedExecutorSummary.newBuilder().build())
+            .setTotalExecutorSummary(ConsolidatedExecutorSummary.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    String parent = "parent-995424086";
+
+    SummarizeSessionSparkApplicationExecutorsResponse actualResponse =
+        client.summarizeSessionSparkApplicationExecutors(name, parent);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void summarizeSessionSparkApplicationExecutorsExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      String parent = "parent-995424086";
+      client.summarizeSessionSparkApplicationExecutors(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void summarizeSessionSparkApplicationExecutorsTest3() throws Exception {
+    SummarizeSessionSparkApplicationExecutorsResponse expectedResponse =
+        SummarizeSessionSparkApplicationExecutorsResponse.newBuilder()
+            .setApplicationId("applicationId-1011352949")
+            .setActiveExecutorSummary(ConsolidatedExecutorSummary.newBuilder().build())
+            .setDeadExecutorSummary(ConsolidatedExecutorSummary.newBuilder().build())
+            .setTotalExecutorSummary(ConsolidatedExecutorSummary.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+
+    SummarizeSessionSparkApplicationExecutorsResponse actualResponse =
+        client.summarizeSessionSparkApplicationExecutors(name, parent);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void summarizeSessionSparkApplicationExecutorsExceptionTest3() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      client.summarizeSessionSparkApplicationExecutors(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void summarizeSessionSparkApplicationExecutorsTest4() throws Exception {
+    SummarizeSessionSparkApplicationExecutorsResponse expectedResponse =
+        SummarizeSessionSparkApplicationExecutorsResponse.newBuilder()
+            .setApplicationId("applicationId-1011352949")
+            .setActiveExecutorSummary(ConsolidatedExecutorSummary.newBuilder().build())
+            .setDeadExecutorSummary(ConsolidatedExecutorSummary.newBuilder().build())
+            .setTotalExecutorSummary(ConsolidatedExecutorSummary.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    String parent = "parent-995424086";
+
+    SummarizeSessionSparkApplicationExecutorsResponse actualResponse =
+        client.summarizeSessionSparkApplicationExecutors(name, parent);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void summarizeSessionSparkApplicationExecutorsExceptionTest4() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      String parent = "parent-995424086";
+      client.summarizeSessionSparkApplicationExecutors(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationNativeSqlQueriesTest() throws Exception {
+    NativeSqlExecutionUiData responsesElement = NativeSqlExecutionUiData.newBuilder().build();
+    SearchSessionSparkApplicationNativeSqlQueriesResponse expectedResponse =
+        SearchSessionSparkApplicationNativeSqlQueriesResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplicationNativeSqlQueries(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+
+    SearchSessionSparkApplicationNativeSqlQueriesPagedResponse pagedListResponse =
+        client.searchSessionSparkApplicationNativeSqlQueries(name, parent);
+
+    List<NativeSqlExecutionUiData> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(
+        expectedResponse.getSparkApplicationNativeSqlQueriesList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationNativeSqlQueriesExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      client.searchSessionSparkApplicationNativeSqlQueries(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationNativeSqlQueriesTest2() throws Exception {
+    NativeSqlExecutionUiData responsesElement = NativeSqlExecutionUiData.newBuilder().build();
+    SearchSessionSparkApplicationNativeSqlQueriesResponse expectedResponse =
+        SearchSessionSparkApplicationNativeSqlQueriesResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplicationNativeSqlQueries(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    String parent = "parent-995424086";
+
+    SearchSessionSparkApplicationNativeSqlQueriesPagedResponse pagedListResponse =
+        client.searchSessionSparkApplicationNativeSqlQueries(name, parent);
+
+    List<NativeSqlExecutionUiData> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(
+        expectedResponse.getSparkApplicationNativeSqlQueriesList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationNativeSqlQueriesExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      String parent = "parent-995424086";
+      client.searchSessionSparkApplicationNativeSqlQueries(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationNativeSqlQueriesTest3() throws Exception {
+    NativeSqlExecutionUiData responsesElement = NativeSqlExecutionUiData.newBuilder().build();
+    SearchSessionSparkApplicationNativeSqlQueriesResponse expectedResponse =
+        SearchSessionSparkApplicationNativeSqlQueriesResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplicationNativeSqlQueries(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+
+    SearchSessionSparkApplicationNativeSqlQueriesPagedResponse pagedListResponse =
+        client.searchSessionSparkApplicationNativeSqlQueries(name, parent);
+
+    List<NativeSqlExecutionUiData> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(
+        expectedResponse.getSparkApplicationNativeSqlQueriesList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationNativeSqlQueriesExceptionTest3() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      client.searchSessionSparkApplicationNativeSqlQueries(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchSessionSparkApplicationNativeSqlQueriesTest4() throws Exception {
+    NativeSqlExecutionUiData responsesElement = NativeSqlExecutionUiData.newBuilder().build();
+    SearchSessionSparkApplicationNativeSqlQueriesResponse expectedResponse =
+        SearchSessionSparkApplicationNativeSqlQueriesResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllSparkApplicationNativeSqlQueries(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    String parent = "parent-995424086";
+
+    SearchSessionSparkApplicationNativeSqlQueriesPagedResponse pagedListResponse =
+        client.searchSessionSparkApplicationNativeSqlQueries(name, parent);
+
+    List<NativeSqlExecutionUiData> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(
+        expectedResponse.getSparkApplicationNativeSqlQueriesList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchSessionSparkApplicationNativeSqlQueriesExceptionTest4() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      String parent = "parent-995424086";
+      client.searchSessionSparkApplicationNativeSqlQueries(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationNativeSqlQueryTest() throws Exception {
+    AccessSessionSparkApplicationNativeSqlQueryResponse expectedResponse =
+        AccessSessionSparkApplicationNativeSqlQueryResponse.newBuilder()
+            .setExecutionData(NativeSqlExecutionUiData.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+    long executionId = -1217171550;
+
+    AccessSessionSparkApplicationNativeSqlQueryResponse actualResponse =
+        client.accessSessionSparkApplicationNativeSqlQuery(name, parent, executionId);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationNativeSqlQueryExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      long executionId = -1217171550;
+      client.accessSessionSparkApplicationNativeSqlQuery(name, parent, executionId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationNativeSqlQueryTest2() throws Exception {
+    AccessSessionSparkApplicationNativeSqlQueryResponse expectedResponse =
+        AccessSessionSparkApplicationNativeSqlQueryResponse.newBuilder()
+            .setExecutionData(NativeSqlExecutionUiData.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    String parent = "parent-995424086";
+    long executionId = -1217171550;
+
+    AccessSessionSparkApplicationNativeSqlQueryResponse actualResponse =
+        client.accessSessionSparkApplicationNativeSqlQuery(name, parent, executionId);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationNativeSqlQueryExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      String parent = "parent-995424086";
+      long executionId = -1217171550;
+      client.accessSessionSparkApplicationNativeSqlQuery(name, parent, executionId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationNativeSqlQueryTest3() throws Exception {
+    AccessSessionSparkApplicationNativeSqlQueryResponse expectedResponse =
+        AccessSessionSparkApplicationNativeSqlQueryResponse.newBuilder()
+            .setExecutionData(NativeSqlExecutionUiData.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+    long executionId = -1217171550;
+
+    AccessSessionSparkApplicationNativeSqlQueryResponse actualResponse =
+        client.accessSessionSparkApplicationNativeSqlQuery(name, parent, executionId);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationNativeSqlQueryExceptionTest3() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      long executionId = -1217171550;
+      client.accessSessionSparkApplicationNativeSqlQuery(name, parent, executionId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationNativeSqlQueryTest4() throws Exception {
+    AccessSessionSparkApplicationNativeSqlQueryResponse expectedResponse =
+        AccessSessionSparkApplicationNativeSqlQueryResponse.newBuilder()
+            .setExecutionData(NativeSqlExecutionUiData.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    String parent = "parent-995424086";
+    long executionId = -1217171550;
+
+    AccessSessionSparkApplicationNativeSqlQueryResponse actualResponse =
+        client.accessSessionSparkApplicationNativeSqlQuery(name, parent, executionId);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationNativeSqlQueryExceptionTest4() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      String parent = "parent-995424086";
+      long executionId = -1217171550;
+      client.accessSessionSparkApplicationNativeSqlQuery(name, parent, executionId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationNativeBuildInfoTest() throws Exception {
+    AccessSessionSparkApplicationNativeBuildInfoResponse expectedResponse =
+        AccessSessionSparkApplicationNativeBuildInfoResponse.newBuilder()
+            .setExecutionData(NativeBuildInfoUiData.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+
+    AccessSessionSparkApplicationNativeBuildInfoResponse actualResponse =
+        client.accessSessionSparkApplicationNativeBuildInfo(name, parent);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationNativeBuildInfoExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      client.accessSessionSparkApplicationNativeBuildInfo(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationNativeBuildInfoTest2() throws Exception {
+    AccessSessionSparkApplicationNativeBuildInfoResponse expectedResponse =
+        AccessSessionSparkApplicationNativeBuildInfoResponse.newBuilder()
+            .setExecutionData(NativeBuildInfoUiData.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SparkApplicationName name =
+        SparkApplicationName.ofProjectLocationSessionApplicationName(
+            "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+    String parent = "parent-995424086";
+
+    AccessSessionSparkApplicationNativeBuildInfoResponse actualResponse =
+        client.accessSessionSparkApplicationNativeBuildInfo(name, parent);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationNativeBuildInfoExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SparkApplicationName name =
+          SparkApplicationName.ofProjectLocationSessionApplicationName(
+              "[PROJECT]", "[LOCATION]", "[SESSION]", "[APPLICATION]");
+      String parent = "parent-995424086";
+      client.accessSessionSparkApplicationNativeBuildInfo(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationNativeBuildInfoTest3() throws Exception {
+    AccessSessionSparkApplicationNativeBuildInfoResponse expectedResponse =
+        AccessSessionSparkApplicationNativeBuildInfoResponse.newBuilder()
+            .setExecutionData(NativeBuildInfoUiData.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+
+    AccessSessionSparkApplicationNativeBuildInfoResponse actualResponse =
+        client.accessSessionSparkApplicationNativeBuildInfo(name, parent);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationNativeBuildInfoExceptionTest3() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      SessionName parent = SessionName.of("[PROJECT]", "[LOCATION]", "[SESSION]");
+      client.accessSessionSparkApplicationNativeBuildInfo(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void accessSessionSparkApplicationNativeBuildInfoTest4() throws Exception {
+    AccessSessionSparkApplicationNativeBuildInfoResponse expectedResponse =
+        AccessSessionSparkApplicationNativeBuildInfoResponse.newBuilder()
+            .setExecutionData(NativeBuildInfoUiData.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+    String parent = "parent-995424086";
+
+    AccessSessionSparkApplicationNativeBuildInfoResponse actualResponse =
+        client.accessSessionSparkApplicationNativeBuildInfo(name, parent);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void accessSessionSparkApplicationNativeBuildInfoExceptionTest4() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8071/locations/location-8071/sessions/session-8071/sparkApplications/sparkApplication-8071";
+      String parent = "parent-995424086";
+      client.accessSessionSparkApplicationNativeBuildInfo(name, parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
     }
   }
 

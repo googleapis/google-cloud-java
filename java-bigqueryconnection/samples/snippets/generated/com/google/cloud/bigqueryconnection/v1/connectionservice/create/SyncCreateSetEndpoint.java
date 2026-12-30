@@ -19,7 +19,6 @@ package com.google.cloud.bigqueryconnection.v1.samples;
 // [START bigqueryconnection_v1_generated_ConnectionService_Create_SetEndpoint_sync]
 import com.google.cloud.bigqueryconnection.v1.ConnectionServiceClient;
 import com.google.cloud.bigqueryconnection.v1.ConnectionServiceSettings;
-import com.google.cloud.bigqueryconnection.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     ConnectionServiceSettings connectionServiceSettings =
         ConnectionServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     ConnectionServiceClient connectionServiceClient =
         ConnectionServiceClient.create(connectionServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    connectionServiceClient.close();
   }
 }
 // [END bigqueryconnection_v1_generated_ConnectionService_Create_SetEndpoint_sync]

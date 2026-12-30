@@ -22,6 +22,9 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
  *
  * <pre>
  * Service to support `TermsOfService` API.
+ * For more information, see
+ * [Manage Terms of
+ * Service](https://developers.google.com/merchant/api/guides/accounts/manage-tos-agreements).
  * </pre>
  */
 @io.grpc.stub.annotations.GrpcGenerated
@@ -247,6 +250,9 @@ public final class TermsOfServiceServiceGrpc {
    *
    * <pre>
    * Service to support `TermsOfService` API.
+   * For more information, see
+   * [Manage Terms of
+   * Service](https://developers.google.com/merchant/api/guides/accounts/manage-tos-agreements).
    * </pre>
    */
   public interface AsyncService {
@@ -304,6 +310,9 @@ public final class TermsOfServiceServiceGrpc {
    *
    * <pre>
    * Service to support `TermsOfService` API.
+   * For more information, see
+   * [Manage Terms of
+   * Service](https://developers.google.com/merchant/api/guides/accounts/manage-tos-agreements).
    * </pre>
    */
   public abstract static class TermsOfServiceServiceImplBase
@@ -320,6 +329,9 @@ public final class TermsOfServiceServiceGrpc {
    *
    * <pre>
    * Service to support `TermsOfService` API.
+   * For more information, see
+   * [Manage Terms of
+   * Service](https://developers.google.com/merchant/api/guides/accounts/manage-tos-agreements).
    * </pre>
    */
   public static final class TermsOfServiceServiceStub
@@ -393,6 +405,9 @@ public final class TermsOfServiceServiceGrpc {
    *
    * <pre>
    * Service to support `TermsOfService` API.
+   * For more information, see
+   * [Manage Terms of
+   * Service](https://developers.google.com/merchant/api/guides/accounts/manage-tos-agreements).
    * </pre>
    */
   public static final class TermsOfServiceServiceBlockingV2Stub
@@ -458,6 +473,9 @@ public final class TermsOfServiceServiceGrpc {
    *
    * <pre>
    * Service to support `TermsOfService` API.
+   * For more information, see
+   * [Manage Terms of
+   * Service](https://developers.google.com/merchant/api/guides/accounts/manage-tos-agreements).
    * </pre>
    */
   public static final class TermsOfServiceServiceBlockingStub
@@ -521,6 +539,9 @@ public final class TermsOfServiceServiceGrpc {
    *
    * <pre>
    * Service to support `TermsOfService` API.
+   * For more information, see
+   * [Manage Terms of
+   * Service](https://developers.google.com/merchant/api/guides/accounts/manage-tos-agreements).
    * </pre>
    */
   public static final class TermsOfServiceServiceFutureStub

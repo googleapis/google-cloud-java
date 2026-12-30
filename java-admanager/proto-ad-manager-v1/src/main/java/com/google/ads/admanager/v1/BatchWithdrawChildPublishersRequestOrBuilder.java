@@ -62,7 +62,7 @@ public interface BatchWithdrawChildPublishersRequestOrBuilder
    * <pre>
    * Required. Resource names of the
    * [ChildPublishers][google.ads.admanager.v1.ChildPublisher] to withdraw.
-   * Format: `networks/{network_code}/childPublisher/{child_publisher_id}`
+   * Format: `networks/{network_code}/childPublishers/{child_publisher_id}`
    * </pre>
    *
    * <code>
@@ -79,7 +79,7 @@ public interface BatchWithdrawChildPublishersRequestOrBuilder
    * <pre>
    * Required. Resource names of the
    * [ChildPublishers][google.ads.admanager.v1.ChildPublisher] to withdraw.
-   * Format: `networks/{network_code}/childPublisher/{child_publisher_id}`
+   * Format: `networks/{network_code}/childPublishers/{child_publisher_id}`
    * </pre>
    *
    * <code>
@@ -96,7 +96,7 @@ public interface BatchWithdrawChildPublishersRequestOrBuilder
    * <pre>
    * Required. Resource names of the
    * [ChildPublishers][google.ads.admanager.v1.ChildPublisher] to withdraw.
-   * Format: `networks/{network_code}/childPublisher/{child_publisher_id}`
+   * Format: `networks/{network_code}/childPublishers/{child_publisher_id}`
    * </pre>
    *
    * <code>
@@ -114,7 +114,7 @@ public interface BatchWithdrawChildPublishersRequestOrBuilder
    * <pre>
    * Required. Resource names of the
    * [ChildPublishers][google.ads.admanager.v1.ChildPublisher] to withdraw.
-   * Format: `networks/{network_code}/childPublisher/{child_publisher_id}`
+   * Format: `networks/{network_code}/childPublishers/{child_publisher_id}`
    * </pre>
    *
    * <code>

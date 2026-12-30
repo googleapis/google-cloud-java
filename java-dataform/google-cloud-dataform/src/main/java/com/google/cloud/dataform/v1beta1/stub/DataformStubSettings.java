@@ -89,6 +89,7 @@ import com.google.cloud.dataform.v1beta1.CreateRepositoryRequest;
 import com.google.cloud.dataform.v1beta1.CreateTeamFolderRequest;
 import com.google.cloud.dataform.v1beta1.CreateWorkflowConfigRequest;
 import com.google.cloud.dataform.v1beta1.CreateWorkflowInvocationRequest;
+import com.google.cloud.dataform.v1beta1.CreateWorkspaceMetadata;
 import com.google.cloud.dataform.v1beta1.CreateWorkspaceRequest;
 import com.google.cloud.dataform.v1beta1.DeleteBranchRequest;
 import com.google.cloud.dataform.v1beta1.DeleteBranchResponse;
@@ -243,8 +244,8 @@ import org.jspecify.annotations.Nullable;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of getTeamFolder:
  *
  * <pre>{@code
@@ -252,7 +253,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DataformStubSettings.Builder dataformSettingsBuilder = DataformStubSettings.newBuilder();
  * dataformSettingsBuilder
  *     .getTeamFolderSettings()
@@ -273,20 +274,22 @@ import org.jspecify.annotations.Nullable;
  * DataformStubSettings dataformSettings = dataformSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for deleteTeamFolderTree:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * deleteTeamFolderTree:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DataformStubSettings.Builder dataformSettingsBuilder = DataformStubSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
  *     OperationalTimedPollAlgorithm.create(
@@ -389,6 +392,10 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
       listWorkspacesSettings;
   private final UnaryCallSettings<GetWorkspaceRequest, Workspace> getWorkspaceSettings;
   private final UnaryCallSettings<CreateWorkspaceRequest, Workspace> createWorkspaceSettings;
+  private final UnaryCallSettings<CreateWorkspaceRequest, Operation>
+      createWorkspaceLongRunningSettings;
+  private final OperationCallSettings<CreateWorkspaceRequest, Workspace, CreateWorkspaceMetadata>
+      createWorkspaceLongRunningOperationSettings;
   private final UnaryCallSettings<DeleteWorkspaceRequest, Empty> deleteWorkspaceSettings;
   private final UnaryCallSettings<InstallNpmPackagesRequest, InstallNpmPackagesResponse>
       installNpmPackagesSettings;
@@ -1967,6 +1974,17 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
     return createWorkspaceSettings;
   }
 
+  /** Returns the object with the settings used for calls to createWorkspaceLongRunning. */
+  public UnaryCallSettings<CreateWorkspaceRequest, Operation> createWorkspaceLongRunningSettings() {
+    return createWorkspaceLongRunningSettings;
+  }
+
+  /** Returns the object with the settings used for calls to createWorkspaceLongRunning. */
+  public OperationCallSettings<CreateWorkspaceRequest, Workspace, CreateWorkspaceMetadata>
+      createWorkspaceLongRunningOperationSettings() {
+    return createWorkspaceLongRunningOperationSettings;
+  }
+
   /** Returns the object with the settings used for calls to deleteWorkspace. */
   public UnaryCallSettings<DeleteWorkspaceRequest, Empty> deleteWorkspaceSettings() {
     return deleteWorkspaceSettings;
@@ -2439,6 +2457,10 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
     listWorkspacesSettings = settingsBuilder.listWorkspacesSettings().build();
     getWorkspaceSettings = settingsBuilder.getWorkspaceSettings().build();
     createWorkspaceSettings = settingsBuilder.createWorkspaceSettings().build();
+    createWorkspaceLongRunningSettings =
+        settingsBuilder.createWorkspaceLongRunningSettings().build();
+    createWorkspaceLongRunningOperationSettings =
+        settingsBuilder.createWorkspaceLongRunningOperationSettings().build();
     deleteWorkspaceSettings = settingsBuilder.deleteWorkspaceSettings().build();
     installNpmPackagesSettings = settingsBuilder.installNpmPackagesSettings().build();
     pullGitCommitsSettings = settingsBuilder.pullGitCommitsSettings().build();
@@ -2601,6 +2623,11 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
     private final UnaryCallSettings.Builder<GetWorkspaceRequest, Workspace> getWorkspaceSettings;
     private final UnaryCallSettings.Builder<CreateWorkspaceRequest, Workspace>
         createWorkspaceSettings;
+    private final UnaryCallSettings.Builder<CreateWorkspaceRequest, Operation>
+        createWorkspaceLongRunningSettings;
+    private final OperationCallSettings.Builder<
+            CreateWorkspaceRequest, Workspace, CreateWorkspaceMetadata>
+        createWorkspaceLongRunningOperationSettings;
     private final UnaryCallSettings.Builder<DeleteWorkspaceRequest, Empty> deleteWorkspaceSettings;
     private final UnaryCallSettings.Builder<InstallNpmPackagesRequest, InstallNpmPackagesResponse>
         installNpmPackagesSettings;
@@ -2799,6 +2826,8 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
       listWorkspacesSettings = PagedCallSettings.newBuilder(LIST_WORKSPACES_PAGE_STR_FACT);
       getWorkspaceSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       createWorkspaceSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      createWorkspaceLongRunningSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      createWorkspaceLongRunningOperationSettings = OperationCallSettings.newBuilder();
       deleteWorkspaceSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       installNpmPackagesSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       pullGitCommitsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
@@ -2894,6 +2923,7 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
               listWorkspacesSettings,
               getWorkspaceSettings,
               createWorkspaceSettings,
+              createWorkspaceLongRunningSettings,
               deleteWorkspaceSettings,
               installNpmPackagesSettings,
               pullGitCommitsSettings,
@@ -2993,6 +3023,9 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
       listWorkspacesSettings = settings.listWorkspacesSettings.toBuilder();
       getWorkspaceSettings = settings.getWorkspaceSettings.toBuilder();
       createWorkspaceSettings = settings.createWorkspaceSettings.toBuilder();
+      createWorkspaceLongRunningSettings = settings.createWorkspaceLongRunningSettings.toBuilder();
+      createWorkspaceLongRunningOperationSettings =
+          settings.createWorkspaceLongRunningOperationSettings.toBuilder();
       deleteWorkspaceSettings = settings.deleteWorkspaceSettings.toBuilder();
       installNpmPackagesSettings = settings.installNpmPackagesSettings.toBuilder();
       pullGitCommitsSettings = settings.pullGitCommitsSettings.toBuilder();
@@ -3085,6 +3118,7 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
               listWorkspacesSettings,
               getWorkspaceSettings,
               createWorkspaceSettings,
+              createWorkspaceLongRunningSettings,
               deleteWorkspaceSettings,
               installNpmPackagesSettings,
               pullGitCommitsSettings,
@@ -3316,6 +3350,11 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
 
       builder
           .createWorkspaceSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .createWorkspaceLongRunningSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
 
@@ -3702,6 +3741,30 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
                       .build()));
 
       builder
+          .createWorkspaceLongRunningOperationSettings()
+          .setInitialCallSettings(
+              UnaryCallSettings
+                  .<CreateWorkspaceRequest, OperationSnapshot>newUnaryCallSettingsBuilder()
+                  .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+                  .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"))
+                  .build())
+          .setResponseTransformer(
+              ProtoOperationTransformers.ResponseTransformer.create(Workspace.class))
+          .setMetadataTransformer(
+              ProtoOperationTransformers.MetadataTransformer.create(CreateWorkspaceMetadata.class))
+          .setPollingAlgorithm(
+              OperationTimedPollAlgorithm.create(
+                  RetrySettings.newBuilder()
+                      .setInitialRetryDelayDuration(Duration.ofMillis(5000L))
+                      .setRetryDelayMultiplier(1.5)
+                      .setMaxRetryDelayDuration(Duration.ofMillis(45000L))
+                      .setInitialRpcTimeoutDuration(Duration.ZERO)
+                      .setRpcTimeoutMultiplier(1.0)
+                      .setMaxRpcTimeoutDuration(Duration.ZERO)
+                      .setTotalTimeoutDuration(Duration.ofMillis(300000L))
+                      .build()));
+
+      builder
           .createCompilationResultLongRunningOperationSettings()
           .setInitialCallSettings(
               UnaryCallSettings
@@ -3972,6 +4035,18 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
     /** Returns the builder for the settings used for calls to createWorkspace. */
     public UnaryCallSettings.Builder<CreateWorkspaceRequest, Workspace> createWorkspaceSettings() {
       return createWorkspaceSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to createWorkspaceLongRunning. */
+    public UnaryCallSettings.Builder<CreateWorkspaceRequest, Operation>
+        createWorkspaceLongRunningSettings() {
+      return createWorkspaceLongRunningSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to createWorkspaceLongRunning. */
+    public OperationCallSettings.Builder<CreateWorkspaceRequest, Workspace, CreateWorkspaceMetadata>
+        createWorkspaceLongRunningOperationSettings() {
+      return createWorkspaceLongRunningOperationSettings;
     }
 
     /** Returns the builder for the settings used for calls to deleteWorkspace. */

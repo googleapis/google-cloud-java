@@ -284,7 +284,8 @@ class ServiceClientHeaderSampleComposerTest {
         LineFormatter.lines(
             "try (EchoClient echoClient = EchoClient.create()) {\n",
             "  ExpandRequest request =\n",
-            "      ExpandRequest.newBuilder().setContent(\"content951530617\").setInfo(\"info3237038\").build();\n",
+            "     "
+                + " ExpandRequest.newBuilder().setContent(\"content951530617\").setInfo(\"info3237038\").build();\n",
             "  ServerStream<EchoResponse> stream = echoClient.expandCallable().call(request);\n",
             "  for (EchoResponse response : stream) {\n",
             "    // Do something when a response is received.\n",
@@ -355,10 +356,12 @@ class ServiceClientHeaderSampleComposerTest {
                 + "      EchoRequest.newBuilder()\n"
                 + "          .setName(FoobarName.of(\"[PROJECT]\", \"[FOOBAR]\").toString())\n"
                 + "          .setParent(\n"
-                + "              FoobarbazName.ofProjectFoobarbazName(\"[PROJECT]\", \"[FOOBARBAZ]\").toString())\n"
+                + "              FoobarbazName.ofProjectFoobarbazName(\"[PROJECT]\","
+                + " \"[FOOBARBAZ]\").toString())\n"
                 + "          .setFoobar(Foobar.newBuilder().build())\n"
                 + "          .build();\n"
-                + "  EchoResponse response = echoServiceSelectiveApiClient.chatShouldGenerateAsUsual(request);\n"
+                + "  EchoResponse response ="
+                + " echoServiceSelectiveApiClient.chatShouldGenerateAsUsual(request);\n"
                 + "}");
     Assert.assertEquals(results, expected);
   }
@@ -445,11 +448,14 @@ class ServiceClientHeaderSampleComposerTest {
                 clientType, settingsType, TEST_SERVICE));
     String expected =
         LineFormatter.lines(
+            "GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();\n",
             "EchoSettings echoSettings =\n",
             "    EchoSettings.newBuilder()\n",
             "        .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))\n",
             "        .build();\n",
-            "EchoClient echoClient = EchoClient.create(echoSettings);");
+            "EchoClient echoClient = EchoClient.create(echoSettings);\n",
+            "// Reuse the client across requests, and close it on application shutdown.\n",
+            "echoClient.close();");
     Assert.assertEquals(expected, results);
   }
 
@@ -474,10 +480,47 @@ class ServiceClientHeaderSampleComposerTest {
                 clientType, settingsType, TEST_SERVICE));
     String expected =
         LineFormatter.lines(
+            "String myEndpoint = \"my-endpoint:443\";\n",
             "EchoSettings echoSettings ="
                 + " EchoSettings.newBuilder().setEndpoint(myEndpoint).build();\n",
-            "EchoClient echoClient = EchoClient.create(echoSettings);");
+            "EchoClient echoClient = EchoClient.create(echoSettings);\n",
+            "// Reuse the client across requests, and close it on application shutdown.\n",
+            "echoClient.close();");
     Assert.assertEquals(expected, results);
+  }
+
+  /*Testing composeTransportSample*/
+  @Test
+  void composeTransportSample() {
+    TypeNode clientType =
+        TypeNode.withReference(
+            VaporReference.builder()
+                .setName("EchoClient")
+                .setPakkage(SHOWCASE_PACKAGE_NAME)
+                .build());
+    TypeNode settingsType =
+        TypeNode.withReference(
+            VaporReference.builder()
+                .setName("EchoSettings")
+                .setPakkage(SHOWCASE_PACKAGE_NAME)
+                .build());
+    Sample httpJsonSample =
+        ServiceClientHeaderSampleComposer.composeTransportSample(
+            clientType, settingsType, "newHttpJsonBuilder", TEST_SERVICE);
+    Assert.assertEquals(
+        "UseHttpJsonTransport", httpJsonSample.regionTag().overloadDisambiguation());
+    String expectedHttpJson =
+        LineFormatter.lines(
+            "EchoSettings echoSettings = EchoSettings.newHttpJsonBuilder().build();\n",
+            "EchoClient echoClient = EchoClient.create(echoSettings);\n",
+            "// Reuse the client across requests, and close it on application shutdown.\n",
+            "echoClient.close();");
+    Assert.assertEquals(expectedHttpJson, writeStatements(httpJsonSample));
+
+    Sample grpcSample =
+        ServiceClientHeaderSampleComposer.composeTransportSample(
+            clientType, settingsType, "newGrpcBuilder", TEST_SERVICE);
+    Assert.assertEquals("UseGrpcTransport", grpcSample.regionTag().overloadDisambiguation());
   }
 
   /*Testing composeShowcaseMethodSample*/

@@ -11,5 +11,6 @@
   "repo_short": "java-maps-places",
   "distribution_name": "com.google.maps:google-maps-places",
   "api_id": "places.googleapis.com",
-  "library_type": "GAPIC_AUTO"
+  "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=188872\u0026template=1815671"
 }

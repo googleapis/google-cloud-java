@@ -163,8 +163,8 @@ public abstract class Payload<T> implements Serializable {
   }
 
   /**
-   * Returns the payload type. Payload can be an UTF-8 string ({@link Type#STRING}), a JSON object
-   * ({@link Type#JSON}) or a protobuf object ({@link Type#PROTO}).
+   * Returns the payload type. Payload can be an UTF-8 string ({@link Payload.Type#STRING}), a JSON
+   * object ({@link Payload.Type#JSON}) or a protobuf object ({@link Payload.Type#PROTO}).
    */
   public Type getType() {
     return type;

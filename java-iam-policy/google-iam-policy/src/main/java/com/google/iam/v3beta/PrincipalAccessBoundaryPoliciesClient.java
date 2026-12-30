@@ -54,7 +54,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (PrincipalAccessBoundaryPoliciesClient principalAccessBoundaryPoliciesClient =
  *     PrincipalAccessBoundaryPoliciesClient.create()) {
  *   PrincipalAccessBoundaryPolicyName name =
@@ -84,7 +84,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createPrincipalAccessBoundaryPolicyAsync(CreatePrincipalAccessBoundaryPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createPrincipalAccessBoundaryPolicyAsync(OrganizationLocationName parent, PrincipalAccessBoundaryPolicy principalAccessBoundaryPolicy, String principalAccessBoundaryPolicyId)
  *           <li><p> createPrincipalAccessBoundaryPolicyAsync(String parent, PrincipalAccessBoundaryPolicy principalAccessBoundaryPolicy, String principalAccessBoundaryPolicyId)
@@ -123,7 +123,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updatePrincipalAccessBoundaryPolicyAsync(UpdatePrincipalAccessBoundaryPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updatePrincipalAccessBoundaryPolicyAsync(PrincipalAccessBoundaryPolicy principalAccessBoundaryPolicy, FieldMask updateMask)
  *      </ul>
@@ -142,7 +142,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deletePrincipalAccessBoundaryPolicyAsync(DeletePrincipalAccessBoundaryPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deletePrincipalAccessBoundaryPolicyAsync(PrincipalAccessBoundaryPolicyName name)
  *           <li><p> deletePrincipalAccessBoundaryPolicyAsync(String name)
@@ -199,8 +199,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * PrincipalAccessBoundaryPoliciesSettings to create(). For example:
@@ -212,13 +213,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * PrincipalAccessBoundaryPoliciesSettings principalAccessBoundaryPoliciesSettings =
  *     PrincipalAccessBoundaryPoliciesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * PrincipalAccessBoundaryPoliciesClient principalAccessBoundaryPoliciesClient =
  *     PrincipalAccessBoundaryPoliciesClient.create(principalAccessBoundaryPoliciesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * principalAccessBoundaryPoliciesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -228,11 +232,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * PrincipalAccessBoundaryPoliciesSettings principalAccessBoundaryPoliciesSettings =
  *     PrincipalAccessBoundaryPoliciesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * PrincipalAccessBoundaryPoliciesClient principalAccessBoundaryPoliciesClient =
  *     PrincipalAccessBoundaryPoliciesClient.create(principalAccessBoundaryPoliciesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * principalAccessBoundaryPoliciesClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -243,11 +250,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * PrincipalAccessBoundaryPoliciesSettings principalAccessBoundaryPoliciesSettings =
  *     PrincipalAccessBoundaryPoliciesSettings.newHttpJsonBuilder().build();
  * PrincipalAccessBoundaryPoliciesClient principalAccessBoundaryPoliciesClient =
  *     PrincipalAccessBoundaryPoliciesClient.create(principalAccessBoundaryPoliciesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * principalAccessBoundaryPoliciesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -338,6 +347,16 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
   /**
    * Creates a principal access boundary policy, and returns a long running operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -345,7 +364,7 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrincipalAccessBoundaryPoliciesClient principalAccessBoundaryPoliciesClient =
    *     PrincipalAccessBoundaryPoliciesClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -369,7 +388,6 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    *     policy's resource name.
    *     <p>This value must start with a lowercase letter followed by up to 62 lowercase letters,
    *     numbers, hyphens, or dots. Pattern, /[a-z][a-z0-9-\\.]{2,62}/.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PrincipalAccessBoundaryPolicy, OperationMetadata>
       createPrincipalAccessBoundaryPolicyAsync(
@@ -389,6 +407,16 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
   /**
    * Creates a principal access boundary policy, and returns a long running operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -396,7 +424,7 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrincipalAccessBoundaryPoliciesClient principalAccessBoundaryPoliciesClient =
    *     PrincipalAccessBoundaryPoliciesClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
@@ -420,7 +448,6 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    *     policy's resource name.
    *     <p>This value must start with a lowercase letter followed by up to 62 lowercase letters,
    *     numbers, hyphens, or dots. Pattern, /[a-z][a-z0-9-\\.]{2,62}/.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PrincipalAccessBoundaryPolicy, OperationMetadata>
       createPrincipalAccessBoundaryPolicyAsync(
@@ -440,6 +467,16 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
   /**
    * Creates a principal access boundary policy, and returns a long running operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -447,7 +484,7 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrincipalAccessBoundaryPoliciesClient principalAccessBoundaryPoliciesClient =
    *     PrincipalAccessBoundaryPoliciesClient.create()) {
    *   CreatePrincipalAccessBoundaryPolicyRequest request =
@@ -465,7 +502,6 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PrincipalAccessBoundaryPolicy, OperationMetadata>
       createPrincipalAccessBoundaryPolicyAsync(CreatePrincipalAccessBoundaryPolicyRequest request) {
@@ -474,7 +510,18 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a principal access boundary policy, and returns a long running operation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createPrincipalAccessBoundaryPolicyAsync(...)} on this
+   * client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PrincipalAccessBoundaryPoliciesSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Creates a principal access boundary policy, and returns a long running operation.
    *
    * <p>Sample code:
    *
@@ -483,7 +530,7 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrincipalAccessBoundaryPoliciesClient principalAccessBoundaryPoliciesClient =
    *     PrincipalAccessBoundaryPoliciesClient.create()) {
    *   CreatePrincipalAccessBoundaryPolicyRequest request =
@@ -512,7 +559,16 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a principal access boundary policy, and returns a long running operation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createPrincipalAccessBoundaryPolicyAsync(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PrincipalAccessBoundaryPoliciesSettings}.
+   *
+   * <p>Creates a principal access boundary policy, and returns a long running operation.
    *
    * <p>Sample code:
    *
@@ -521,7 +577,7 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrincipalAccessBoundaryPoliciesClient principalAccessBoundaryPoliciesClient =
    *     PrincipalAccessBoundaryPoliciesClient.create()) {
    *   CreatePrincipalAccessBoundaryPolicyRequest request =
@@ -556,7 +612,7 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrincipalAccessBoundaryPoliciesClient principalAccessBoundaryPoliciesClient =
    *     PrincipalAccessBoundaryPoliciesClient.create()) {
    *   PrincipalAccessBoundaryPolicyName name =
@@ -592,7 +648,7 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrincipalAccessBoundaryPoliciesClient principalAccessBoundaryPoliciesClient =
    *     PrincipalAccessBoundaryPoliciesClient.create()) {
    *   String name =
@@ -626,7 +682,7 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrincipalAccessBoundaryPoliciesClient principalAccessBoundaryPoliciesClient =
    *     PrincipalAccessBoundaryPoliciesClient.create()) {
    *   GetPrincipalAccessBoundaryPolicyRequest request =
@@ -651,7 +707,14 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a principal access boundary policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getPrincipalAccessBoundaryPolicy(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PrincipalAccessBoundaryPoliciesSettings}.
+   *
+   * <p>Gets a principal access boundary policy.
    *
    * <p>Sample code:
    *
@@ -660,7 +723,7 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrincipalAccessBoundaryPoliciesClient principalAccessBoundaryPoliciesClient =
    *     PrincipalAccessBoundaryPoliciesClient.create()) {
    *   GetPrincipalAccessBoundaryPolicyRequest request =
@@ -688,6 +751,16 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
   /**
    * Updates a principal access boundary policy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -695,7 +768,7 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrincipalAccessBoundaryPoliciesClient principalAccessBoundaryPoliciesClient =
    *     PrincipalAccessBoundaryPoliciesClient.create()) {
    *   PrincipalAccessBoundaryPolicy principalAccessBoundaryPolicy =
@@ -712,7 +785,6 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    *     <p>The principal access boundary policy's `name` field is used to identify the policy to
    *     update.
    * @param updateMask Optional. The list of fields to update
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PrincipalAccessBoundaryPolicy, OperationMetadata>
       updatePrincipalAccessBoundaryPolicyAsync(
@@ -729,6 +801,16 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
   /**
    * Updates a principal access boundary policy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -736,7 +818,7 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrincipalAccessBoundaryPoliciesClient principalAccessBoundaryPoliciesClient =
    *     PrincipalAccessBoundaryPoliciesClient.create()) {
    *   UpdatePrincipalAccessBoundaryPolicyRequest request =
@@ -753,7 +835,6 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PrincipalAccessBoundaryPolicy, OperationMetadata>
       updatePrincipalAccessBoundaryPolicyAsync(UpdatePrincipalAccessBoundaryPolicyRequest request) {
@@ -762,7 +843,18 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a principal access boundary policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updatePrincipalAccessBoundaryPolicyAsync(...)} on this
+   * client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PrincipalAccessBoundaryPoliciesSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Updates a principal access boundary policy.
    *
    * <p>Sample code:
    *
@@ -771,7 +863,7 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrincipalAccessBoundaryPoliciesClient principalAccessBoundaryPoliciesClient =
    *     PrincipalAccessBoundaryPoliciesClient.create()) {
    *   UpdatePrincipalAccessBoundaryPolicyRequest request =
@@ -799,7 +891,16 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a principal access boundary policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updatePrincipalAccessBoundaryPolicyAsync(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PrincipalAccessBoundaryPoliciesSettings}.
+   *
+   * <p>Updates a principal access boundary policy.
    *
    * <p>Sample code:
    *
@@ -808,7 +909,7 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrincipalAccessBoundaryPoliciesClient principalAccessBoundaryPoliciesClient =
    *     PrincipalAccessBoundaryPoliciesClient.create()) {
    *   UpdatePrincipalAccessBoundaryPolicyRequest request =
@@ -835,6 +936,16 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
   /**
    * Deletes a principal access boundary policy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -842,7 +953,7 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrincipalAccessBoundaryPoliciesClient principalAccessBoundaryPoliciesClient =
    *     PrincipalAccessBoundaryPoliciesClient.create()) {
    *   PrincipalAccessBoundaryPolicyName name =
@@ -855,7 +966,6 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * @param name Required. The name of the principal access boundary policy to delete.
    *     <p>Format:
    *     `organizations/{organization_id}/locations/{location}/principalAccessBoundaryPolicies/{principal_access_boundary_policy_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePrincipalAccessBoundaryPolicyAsync(
       @Nullable PrincipalAccessBoundaryPolicyName name) {
@@ -870,6 +980,16 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
   /**
    * Deletes a principal access boundary policy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -877,7 +997,7 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrincipalAccessBoundaryPoliciesClient principalAccessBoundaryPoliciesClient =
    *     PrincipalAccessBoundaryPoliciesClient.create()) {
    *   String name =
@@ -891,7 +1011,6 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * @param name Required. The name of the principal access boundary policy to delete.
    *     <p>Format:
    *     `organizations/{organization_id}/locations/{location}/principalAccessBoundaryPolicies/{principal_access_boundary_policy_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePrincipalAccessBoundaryPolicyAsync(
       String name) {
@@ -904,6 +1023,16 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
   /**
    * Deletes a principal access boundary policy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -911,7 +1040,7 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrincipalAccessBoundaryPoliciesClient principalAccessBoundaryPoliciesClient =
    *     PrincipalAccessBoundaryPoliciesClient.create()) {
    *   DeletePrincipalAccessBoundaryPolicyRequest request =
@@ -929,7 +1058,6 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePrincipalAccessBoundaryPolicyAsync(
       DeletePrincipalAccessBoundaryPolicyRequest request) {
@@ -938,7 +1066,18 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a principal access boundary policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deletePrincipalAccessBoundaryPolicyAsync(...)} on this
+   * client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PrincipalAccessBoundaryPoliciesSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Deletes a principal access boundary policy.
    *
    * <p>Sample code:
    *
@@ -947,7 +1086,7 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrincipalAccessBoundaryPoliciesClient principalAccessBoundaryPoliciesClient =
    *     PrincipalAccessBoundaryPoliciesClient.create()) {
    *   DeletePrincipalAccessBoundaryPolicyRequest request =
@@ -977,7 +1116,16 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a principal access boundary policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deletePrincipalAccessBoundaryPolicyAsync(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PrincipalAccessBoundaryPoliciesSettings}.
+   *
+   * <p>Deletes a principal access boundary policy.
    *
    * <p>Sample code:
    *
@@ -986,7 +1134,7 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrincipalAccessBoundaryPoliciesClient principalAccessBoundaryPoliciesClient =
    *     PrincipalAccessBoundaryPoliciesClient.create()) {
    *   DeletePrincipalAccessBoundaryPolicyRequest request =
@@ -1024,7 +1172,7 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrincipalAccessBoundaryPoliciesClient principalAccessBoundaryPoliciesClient =
    *     PrincipalAccessBoundaryPoliciesClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -1062,7 +1210,7 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrincipalAccessBoundaryPoliciesClient principalAccessBoundaryPoliciesClient =
    *     PrincipalAccessBoundaryPoliciesClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
@@ -1098,7 +1246,7 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrincipalAccessBoundaryPoliciesClient principalAccessBoundaryPoliciesClient =
    *     PrincipalAccessBoundaryPoliciesClient.create()) {
    *   ListPrincipalAccessBoundaryPoliciesRequest request =
@@ -1135,7 +1283,7 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrincipalAccessBoundaryPoliciesClient principalAccessBoundaryPoliciesClient =
    *     PrincipalAccessBoundaryPoliciesClient.create()) {
    *   ListPrincipalAccessBoundaryPoliciesRequest request =
@@ -1164,7 +1312,14 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists principal access boundary policies.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPrincipalAccessBoundaryPolicies(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PrincipalAccessBoundaryPoliciesSettings}.
+   *
+   * <p>Lists principal access boundary policies.
    *
    * <p>Sample code:
    *
@@ -1173,7 +1328,7 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrincipalAccessBoundaryPoliciesClient principalAccessBoundaryPoliciesClient =
    *     PrincipalAccessBoundaryPoliciesClient.create()) {
    *   ListPrincipalAccessBoundaryPoliciesRequest request =
@@ -1219,7 +1374,7 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrincipalAccessBoundaryPoliciesClient principalAccessBoundaryPoliciesClient =
    *     PrincipalAccessBoundaryPoliciesClient.create()) {
    *   PrincipalAccessBoundaryPolicyName name =
@@ -1260,7 +1415,7 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrincipalAccessBoundaryPoliciesClient principalAccessBoundaryPoliciesClient =
    *     PrincipalAccessBoundaryPoliciesClient.create()) {
    *   String name =
@@ -1299,7 +1454,7 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrincipalAccessBoundaryPoliciesClient principalAccessBoundaryPoliciesClient =
    *     PrincipalAccessBoundaryPoliciesClient.create()) {
    *   SearchPrincipalAccessBoundaryPolicyBindingsRequest request =
@@ -1341,7 +1496,7 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrincipalAccessBoundaryPoliciesClient principalAccessBoundaryPoliciesClient =
    *     PrincipalAccessBoundaryPoliciesClient.create()) {
    *   SearchPrincipalAccessBoundaryPolicyBindingsRequest request =
@@ -1373,7 +1528,14 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns all policy bindings that bind a specific policy if a user has searchPolicyBindings
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchPrincipalAccessBoundaryPolicyBindings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PrincipalAccessBoundaryPoliciesSettings}.
+   *
+   * <p>Returns all policy bindings that bind a specific policy if a user has searchPolicyBindings
    * permission on that policy.
    *
    * <p>Sample code:
@@ -1383,7 +1545,7 @@ public class PrincipalAccessBoundaryPoliciesClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrincipalAccessBoundaryPoliciesClient principalAccessBoundaryPoliciesClient =
    *     PrincipalAccessBoundaryPoliciesClient.create()) {
    *   SearchPrincipalAccessBoundaryPolicyBindingsRequest request =

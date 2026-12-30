@@ -239,6 +239,7 @@ public final class ListAdUnitsRequest extends com.google.protobuf.GeneratedMessa
    * **Filterable fields:**
    *
    * * `adUnitCode`
+   * * `ctvApplication`
    * * `displayName`
    * * `effectiveAdsenseEnabled`
    * * `explicitlyTargeted`
@@ -287,6 +288,7 @@ public final class ListAdUnitsRequest extends com.google.protobuf.GeneratedMessa
    * **Filterable fields:**
    *
    * * `adUnitCode`
+   * * `ctvApplication`
    * * `displayName`
    * * `effectiveAdsenseEnabled`
    * * `explicitlyTargeted`
@@ -1160,6 +1162,7 @@ public final class ListAdUnitsRequest extends com.google.protobuf.GeneratedMessa
      * **Filterable fields:**
      *
      * * `adUnitCode`
+     * * `ctvApplication`
      * * `displayName`
      * * `effectiveAdsenseEnabled`
      * * `explicitlyTargeted`
@@ -1207,6 +1210,7 @@ public final class ListAdUnitsRequest extends com.google.protobuf.GeneratedMessa
      * **Filterable fields:**
      *
      * * `adUnitCode`
+     * * `ctvApplication`
      * * `displayName`
      * * `effectiveAdsenseEnabled`
      * * `explicitlyTargeted`
@@ -1254,6 +1258,7 @@ public final class ListAdUnitsRequest extends com.google.protobuf.GeneratedMessa
      * **Filterable fields:**
      *
      * * `adUnitCode`
+     * * `ctvApplication`
      * * `displayName`
      * * `effectiveAdsenseEnabled`
      * * `explicitlyTargeted`
@@ -1300,6 +1305,7 @@ public final class ListAdUnitsRequest extends com.google.protobuf.GeneratedMessa
      * **Filterable fields:**
      *
      * * `adUnitCode`
+     * * `ctvApplication`
      * * `displayName`
      * * `effectiveAdsenseEnabled`
      * * `explicitlyTargeted`
@@ -1342,6 +1348,7 @@ public final class ListAdUnitsRequest extends com.google.protobuf.GeneratedMessa
      * **Filterable fields:**
      *
      * * `adUnitCode`
+     * * `ctvApplication`
      * * `displayName`
      * * `effectiveAdsenseEnabled`
      * * `explicitlyTargeted`

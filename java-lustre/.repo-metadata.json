@@ -11,5 +11,6 @@
   "repo_short": "java-lustre",
   "distribution_name": "com.google.cloud:google-cloud-lustre",
   "api_id": "lustre.googleapis.com",
-  "library_type": "GAPIC_AUTO"
+  "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=1625664"
 }

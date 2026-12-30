@@ -19,7 +19,6 @@ package com.google.cloud.gkeconnect.gateway.v1.samples;
 // [START connectgateway_v1_generated_GatewayControl_Create_SetEndpoint_sync]
 import com.google.cloud.gkeconnect.gateway.v1.GatewayControlClient;
 import com.google.cloud.gkeconnect.gateway.v1.GatewayControlSettings;
-import com.google.cloud.gkeconnect.gateway.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     GatewayControlSettings gatewayControlSettings =
         GatewayControlSettings.newBuilder().setEndpoint(myEndpoint).build();
     GatewayControlClient gatewayControlClient = GatewayControlClient.create(gatewayControlSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    gatewayControlClient.close();
   }
 }
 // [END connectgateway_v1_generated_GatewayControl_Create_SetEndpoint_sync]

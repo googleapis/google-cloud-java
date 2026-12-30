@@ -59,28 +59,31 @@ public final class SlateMessagesProto extends com.google.protobuf.GeneratedFile 
           + "ads/admanager/v1/live_stream_event_enums.proto\0329google/ads/admanager/v1/video_tr"
           + "anscode_status_enum.proto\032\037google/api/fi"
           + "eld_behavior.proto\032\031google/api/resource."
-          + "proto\032\037google/protobuf/timestamp.proto\"\370\003\n"
+          + "proto\032\037google/protobuf/timestamp.proto\"\204\005\n"
           + "\005Slate\022\022\n"
           + "\004name\030\001 \001(\tB\004\342A\001\010\022\037\n"
           + "\014display_name\030\002 \001(\tB\004\342A\001\002H\000\210\001\001\022O\n"
           + "\006status\030\003 \001(\01624."
           + "google.ads.admanager.v1.SlateStatusEnum.SlateStatusB\004\342A\001\003H\001\210\001\001\022k\n"
           + "\020transcode_status\030\004 \001(\0162F.google.ads.admanager.v1.Video"
-          + "TranscodeStatusEnum.VideoTranscodeStatusB\004\342A\001\003H\002\210\001\001\022#\n"
-          + "\020video_source_url\030\005 \001(\tB\004\342A\001\001H\003\210\001\001\0225\n"
+          + "TranscodeStatusEnum.VideoTranscodeStatusB\004\342A\001\003H\002\210\001\001\022p\n"
+          + "\025hevc_transcode_status\030\r"
+          + " \001(\0162F.google.ads.admanager.v1.VideoTransc"
+          + "odeStatusEnum.VideoTranscodeStatusB\004\342A\001\003H\003\210\001\001\022#\n"
+          + "\020video_source_url\030\005 \001(\tB\004\342A\001\001H\004\210\001\001\0225\n"
           + "\013update_time\030\006"
           + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003:Z\352AW\n"
-          + "\036admanager."
-          + "googleapis.com/Slate\022&networks/{network_code}/slates/{slate}*\006slates2\005slateB\017\n\r"
+          + "\036admanager.google"
+          + "apis.com/Slate\022&networks/{network_code}/slates/{slate}*\006slates2\005slateB\017\n\r"
           + "_display_nameB\t\n"
           + "\007_statusB\023\n"
-          + "\021_transcode_statusB\023\n"
+          + "\021_transcode_statusB\030\n"
+          + "\026_hevc_transcode_statusB\023\n"
           + "\021_video_source_urlB\306\001\n"
-          + "\033com.google.ads.admanager.v1B\022SlateMessagesProtoP\001Z"
-          + "@google.golang.org/genproto/googleapis/a"
-          + "ds/admanager/v1;admanager\252\002\027Google.Ads.A"
-          + "dManager.V1\312\002\027Google\\Ads\\AdManager\\V1\352\002\032"
-          + "Google::Ads::AdManager::V1b\006proto3"
+          + "\033com.google.ads.admanager.v1B\022SlateMessagesProtoP\001Z@google.golang.org/g"
+          + "enproto/googleapis/ads/admanager/v1;adma"
+          + "nager\252\002\027Google.Ads.AdManager.V1\312\002\027Google"
+          + "\\Ads\\AdManager\\V1\352\002\032Google::Ads::AdManager::V1b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -97,7 +100,13 @@ public final class SlateMessagesProto extends com.google.protobuf.GeneratedFile 
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_Slate_descriptor,
             new java.lang.String[] {
-              "Name", "DisplayName", "Status", "TranscodeStatus", "VideoSourceUrl", "UpdateTime",
+              "Name",
+              "DisplayName",
+              "Status",
+              "TranscodeStatus",
+              "HevcTranscodeStatus",
+              "VideoSourceUrl",
+              "UpdateTime",
             });
     descriptor.resolveAllFeaturesImmutable();
     com.google.ads.admanager.v1.LiveStreamEventEnumsProto.getDescriptor();

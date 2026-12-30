@@ -16,6 +16,9 @@
 
 package com.google.cloud.translate;
 
+import static org.junit.Assert.assertEquals;
+
+import com.google.cloud.NoCredentials;
 import com.google.cloud.TransportOptions;
 import org.easymock.EasyMock;
 import org.junit.Assert;
@@ -32,5 +35,34 @@ public class TranslateOptionsTest {
     } catch (IllegalArgumentException ex) {
       Assert.assertNotNull(ex.getMessage());
     }
+  }
+
+  @Test
+  public void build_defaultConfiguration_usesDefaultGoogleapisHost() {
+    TranslateOptions options =
+        TranslateOptions.newBuilder().setCredentials(NoCredentials.getInstance()).build();
+
+    assertEquals("https://translation.googleapis.com", options.getHost());
+  }
+
+  @Test
+  public void build_explicitUniverseDomain_resolvesHostFromUniverseDomain() {
+    TranslateOptions options =
+        TranslateOptions.newBuilder()
+            .setCredentials(NoCredentials.getInstance())
+            .setUniverseDomain("custom.example.com")
+            .build();
+
+    assertEquals("https://translation.custom.example.com", options.getHost());
+  }
+
+  @Test
+  public void toBuilder_defaultHost_recomputesHostForNewUniverseDomain() {
+    TranslateOptions original =
+        TranslateOptions.newBuilder().setCredentials(NoCredentials.getInstance()).build();
+
+    TranslateOptions rebuilt = original.toBuilder().setUniverseDomain("custom.example.com").build();
+
+    assertEquals("https://translation.custom.example.com", rebuilt.getHost());
   }
 }

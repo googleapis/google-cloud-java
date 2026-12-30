@@ -43,7 +43,8 @@ abstract class AbstractJdbcConnection extends AbstractJdbcWrapper
   private static final String CALLABLE_STATEMENTS_UNSUPPORTED =
       "Callable statements are not supported";
   private static final String ONLY_SERIALIZABLE_OR_REPEATABLE_READ =
-      "Only isolation levels TRANSACTION_SERIALIZABLE and TRANSACTION_REPEATABLE_READ are supported";
+      "Only isolation levels TRANSACTION_SERIALIZABLE and TRANSACTION_REPEATABLE_READ are"
+          + " supported";
   private static final String ONLY_CLOSE_ALLOWED =
       "Only holdability CLOSE_CURSORS_AT_COMMIT is supported";
   private static final String SQLXML_UNSUPPORTED = "SQLXML is not supported";

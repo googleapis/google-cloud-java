@@ -36,7 +36,8 @@ import java.util.List;
  * DatastoreFactory.get().create(options);
  * </pre>
  *
- * <p>The options should be passed to {@link DatastoreFactory#create}.
+ * <p>The options should be passed to {@link
+ * com.google.datastore.utils.DatastoreFactory#create(DatastoreOptions) DatastoreFactory#create}.
  */
 public class DatastoreOptions {
   private final String projectId;

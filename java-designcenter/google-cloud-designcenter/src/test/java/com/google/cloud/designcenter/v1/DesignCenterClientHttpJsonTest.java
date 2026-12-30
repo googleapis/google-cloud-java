@@ -5606,6 +5606,102 @@ public class DesignCenterClientHttpJsonTest {
   }
 
   @Test
+  public void fetchSharedTemplateRevisionAssessmentReportTest() throws Exception {
+    FetchSharedTemplateRevisionAssessmentReportResponse expectedResponse =
+        FetchSharedTemplateRevisionAssessmentReportResponse.newBuilder()
+            .setAssessmentReport(AssessmentReport.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SharedTemplateRevisionName name =
+        SharedTemplateRevisionName.of(
+            "[PROJECT]", "[LOCATION]", "[SPACE]", "[SHARED_TEMPLATE]", "[REVISION]");
+
+    FetchSharedTemplateRevisionAssessmentReportResponse actualResponse =
+        client.fetchSharedTemplateRevisionAssessmentReport(name);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void fetchSharedTemplateRevisionAssessmentReportExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SharedTemplateRevisionName name =
+          SharedTemplateRevisionName.of(
+              "[PROJECT]", "[LOCATION]", "[SPACE]", "[SHARED_TEMPLATE]", "[REVISION]");
+      client.fetchSharedTemplateRevisionAssessmentReport(name);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void fetchSharedTemplateRevisionAssessmentReportTest2() throws Exception {
+    FetchSharedTemplateRevisionAssessmentReportResponse expectedResponse =
+        FetchSharedTemplateRevisionAssessmentReportResponse.newBuilder()
+            .setAssessmentReport(AssessmentReport.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-8735/locations/location-8735/spaces/space-8735/sharedTemplates/sharedTemplate-8735/revisions/revision-8735";
+
+    FetchSharedTemplateRevisionAssessmentReportResponse actualResponse =
+        client.fetchSharedTemplateRevisionAssessmentReport(name);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void fetchSharedTemplateRevisionAssessmentReportExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-8735/locations/location-8735/spaces/space-8735/sharedTemplates/sharedTemplate-8735/revisions/revision-8735";
+      client.fetchSharedTemplateRevisionAssessmentReport(name);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
   public void createCatalogTemplateRevisionTest() throws Exception {
     CatalogTemplateRevision expectedResponse =
         CatalogTemplateRevision.newBuilder()
@@ -6032,6 +6128,107 @@ public class DesignCenterClientHttpJsonTest {
       String parent =
           "projects/project-7179/locations/location-7179/spaces/space-7179/catalogs/catalog-7179/templates/template-7179";
       client.listCatalogTemplateRevisions(parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void fetchCatalogTemplateRevisionAssessmentReportTest() throws Exception {
+    FetchCatalogTemplateRevisionAssessmentReportResponse expectedResponse =
+        FetchCatalogTemplateRevisionAssessmentReportResponse.newBuilder()
+            .setAssessmentReport(AssessmentReport.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    CatalogTemplateRevisionName name =
+        CatalogTemplateRevisionName.of(
+            "[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]", "[CATALOG_TEMPLATE]", "[REVISION]");
+
+    FetchCatalogTemplateRevisionAssessmentReportResponse actualResponse =
+        client.fetchCatalogTemplateRevisionAssessmentReport(name);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void fetchCatalogTemplateRevisionAssessmentReportExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      CatalogTemplateRevisionName name =
+          CatalogTemplateRevisionName.of(
+              "[PROJECT]",
+              "[LOCATION]",
+              "[SPACE]",
+              "[CATALOG]",
+              "[CATALOG_TEMPLATE]",
+              "[REVISION]");
+      client.fetchCatalogTemplateRevisionAssessmentReport(name);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void fetchCatalogTemplateRevisionAssessmentReportTest2() throws Exception {
+    FetchCatalogTemplateRevisionAssessmentReportResponse expectedResponse =
+        FetchCatalogTemplateRevisionAssessmentReportResponse.newBuilder()
+            .setAssessmentReport(AssessmentReport.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name =
+        "projects/project-336/locations/location-336/spaces/space-336/catalogs/catalog-336/templates/template-336/revisions/revision-336";
+
+    FetchCatalogTemplateRevisionAssessmentReportResponse actualResponse =
+        client.fetchCatalogTemplateRevisionAssessmentReport(name);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void fetchCatalogTemplateRevisionAssessmentReportExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name =
+          "projects/project-336/locations/location-336/spaces/space-336/catalogs/catalog-336/templates/template-336/revisions/revision-336";
+      client.fetchCatalogTemplateRevisionAssessmentReport(name);
       Assert.fail("No exception raised");
     } catch (InvalidArgumentException e) {
       // Expected exception.

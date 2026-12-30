@@ -46,7 +46,7 @@ public interface DatastoreReader {
 
   /**
    * Returns a list with a value for each given key (ordered by input). {@code null} values are
-   * returned for nonexistent keys. When possible prefer using {@link #get(Key...)} to avoid eagerly
+   * returned for nonexistent keys. When possible prefer using {@link #get(Key[])} to avoid eagerly
    * loading the results.
    */
   List<Entity> fetch(Key... keys);

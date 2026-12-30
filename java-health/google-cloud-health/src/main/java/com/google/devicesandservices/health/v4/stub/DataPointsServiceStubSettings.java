@@ -16,6 +16,7 @@
 
 package com.google.devicesandservices.health.v4.stub;
 
+import static com.google.devicesandservices.health.v4.DataPointsServiceClient.DailyRollUpDataPointsPagedResponse;
 import static com.google.devicesandservices.health.v4.DataPointsServiceClient.ListDataPointsPagedResponse;
 import static com.google.devicesandservices.health.v4.DataPointsServiceClient.ReconcileDataPointsPagedResponse;
 import static com.google.devicesandservices.health.v4.DataPointsServiceClient.RollUpDataPointsPagedResponse;
@@ -62,6 +63,7 @@ import com.google.devicesandservices.health.v4.CreateDataPointOperationMetadata;
 import com.google.devicesandservices.health.v4.CreateDataPointRequest;
 import com.google.devicesandservices.health.v4.DailyRollUpDataPointsRequest;
 import com.google.devicesandservices.health.v4.DailyRollUpDataPointsResponse;
+import com.google.devicesandservices.health.v4.DailyRollupDataPoint;
 import com.google.devicesandservices.health.v4.DataPoint;
 import com.google.devicesandservices.health.v4.ExportExerciseTcxRequest;
 import com.google.devicesandservices.health.v4.ExportExerciseTcxResponse;
@@ -99,8 +101,8 @@ import org.jspecify.annotations.Nullable;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of getDataPoint:
  *
  * <pre>{@code
@@ -108,7 +110,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DataPointsServiceStubSettings.Builder dataPointsServiceSettingsBuilder =
  *     DataPointsServiceStubSettings.newBuilder();
  * dataPointsServiceSettingsBuilder
@@ -131,20 +133,22 @@ import org.jspecify.annotations.Nullable;
  *     dataPointsServiceSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for createDataPoint:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * createDataPoint:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DataPointsServiceStubSettings.Builder dataPointsServiceSettingsBuilder =
  *     DataPointsServiceStubSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
@@ -170,10 +174,12 @@ public class DataPointsServiceStubSettings extends StubSettings<DataPointsServic
       ImmutableList.<String>builder()
           .add("https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly")
           .add("https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly")
+          .add("https://www.googleapis.com/auth/googlehealth.ecg.readonly")
           .add(
               "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.readonly")
           .add(
               "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.writeonly")
+          .add("https://www.googleapis.com/auth/googlehealth.irn.readonly")
           .add("https://www.googleapis.com/auth/googlehealth.location.readonly")
           .add("https://www.googleapis.com/auth/googlehealth.logged_symptoms.readonly")
           .add("https://www.googleapis.com/auth/googlehealth.logged_symptoms.writeonly")
@@ -211,7 +217,10 @@ public class DataPointsServiceStubSettings extends StubSettings<DataPointsServic
   private final PagedCallSettings<
           RollUpDataPointsRequest, RollUpDataPointsResponse, RollUpDataPointsPagedResponse>
       rollUpDataPointsSettings;
-  private final UnaryCallSettings<DailyRollUpDataPointsRequest, DailyRollUpDataPointsResponse>
+  private final PagedCallSettings<
+          DailyRollUpDataPointsRequest,
+          DailyRollUpDataPointsResponse,
+          DailyRollUpDataPointsPagedResponse>
       dailyRollUpDataPointsSettings;
   private final UnaryCallSettings<ExportExerciseTcxRequest, ExportExerciseTcxResponse>
       exportExerciseTcxSettings;
@@ -328,6 +337,45 @@ public class DataPointsServiceStubSettings extends StubSettings<DataPointsServic
             }
           };
 
+  private static final PagedListDescriptor<
+          DailyRollUpDataPointsRequest, DailyRollUpDataPointsResponse, DailyRollupDataPoint>
+      DAILY_ROLL_UP_DATA_POINTS_PAGE_STR_DESC =
+          new PagedListDescriptor<
+              DailyRollUpDataPointsRequest, DailyRollUpDataPointsResponse, DailyRollupDataPoint>() {
+            @Override
+            public String emptyToken() {
+              return "";
+            }
+
+            @Override
+            public DailyRollUpDataPointsRequest injectToken(
+                DailyRollUpDataPointsRequest payload, String token) {
+              return DailyRollUpDataPointsRequest.newBuilder(payload).setPageToken(token).build();
+            }
+
+            @Override
+            public DailyRollUpDataPointsRequest injectPageSize(
+                DailyRollUpDataPointsRequest payload, int pageSize) {
+              return DailyRollUpDataPointsRequest.newBuilder(payload).setPageSize(pageSize).build();
+            }
+
+            @Override
+            public Integer extractPageSize(DailyRollUpDataPointsRequest payload) {
+              return payload.getPageSize();
+            }
+
+            @Override
+            public String extractNextToken(DailyRollUpDataPointsResponse payload) {
+              return payload.getNextPageToken();
+            }
+
+            @Override
+            public Iterable<DailyRollupDataPoint> extractResources(
+                DailyRollUpDataPointsResponse payload) {
+              return payload.getRollupDataPointsList();
+            }
+          };
+
   private static final PagedListResponseFactory<
           ListDataPointsRequest, ListDataPointsResponse, ListDataPointsPagedResponse>
       LIST_DATA_POINTS_PAGE_STR_FACT =
@@ -383,6 +431,32 @@ public class DataPointsServiceStubSettings extends StubSettings<DataPointsServic
                       PageContext.create(
                           callable, ROLL_UP_DATA_POINTS_PAGE_STR_DESC, request, context);
               return RollUpDataPointsPagedResponse.createAsync(pageContext, futureResponse);
+            }
+          };
+
+  private static final PagedListResponseFactory<
+          DailyRollUpDataPointsRequest,
+          DailyRollUpDataPointsResponse,
+          DailyRollUpDataPointsPagedResponse>
+      DAILY_ROLL_UP_DATA_POINTS_PAGE_STR_FACT =
+          new PagedListResponseFactory<
+              DailyRollUpDataPointsRequest,
+              DailyRollUpDataPointsResponse,
+              DailyRollUpDataPointsPagedResponse>() {
+            @Override
+            public ApiFuture<DailyRollUpDataPointsPagedResponse> getFuturePagedResponse(
+                UnaryCallable<DailyRollUpDataPointsRequest, DailyRollUpDataPointsResponse> callable,
+                DailyRollUpDataPointsRequest request,
+                ApiCallContext context,
+                ApiFuture<DailyRollUpDataPointsResponse> futureResponse) {
+              PageContext<
+                      DailyRollUpDataPointsRequest,
+                      DailyRollUpDataPointsResponse,
+                      DailyRollupDataPoint>
+                  pageContext =
+                      PageContext.create(
+                          callable, DAILY_ROLL_UP_DATA_POINTS_PAGE_STR_DESC, request, context);
+              return DailyRollUpDataPointsPagedResponse.createAsync(pageContext, futureResponse);
             }
           };
 
@@ -450,7 +524,10 @@ public class DataPointsServiceStubSettings extends StubSettings<DataPointsServic
   }
 
   /** Returns the object with the settings used for calls to dailyRollUpDataPoints. */
-  public UnaryCallSettings<DailyRollUpDataPointsRequest, DailyRollUpDataPointsResponse>
+  public PagedCallSettings<
+          DailyRollUpDataPointsRequest,
+          DailyRollUpDataPointsResponse,
+          DailyRollUpDataPointsPagedResponse>
       dailyRollUpDataPointsSettings() {
     return dailyRollUpDataPointsSettings;
   }
@@ -628,8 +705,10 @@ public class DataPointsServiceStubSettings extends StubSettings<DataPointsServic
     private final PagedCallSettings.Builder<
             RollUpDataPointsRequest, RollUpDataPointsResponse, RollUpDataPointsPagedResponse>
         rollUpDataPointsSettings;
-    private final UnaryCallSettings.Builder<
-            DailyRollUpDataPointsRequest, DailyRollUpDataPointsResponse>
+    private final PagedCallSettings.Builder<
+            DailyRollUpDataPointsRequest,
+            DailyRollUpDataPointsResponse,
+            DailyRollUpDataPointsPagedResponse>
         dailyRollUpDataPointsSettings;
     private final UnaryCallSettings.Builder<ExportExerciseTcxRequest, ExportExerciseTcxResponse>
         exportExerciseTcxSettings;
@@ -692,7 +771,8 @@ public class DataPointsServiceStubSettings extends StubSettings<DataPointsServic
       reconcileDataPointsSettings =
           PagedCallSettings.newBuilder(RECONCILE_DATA_POINTS_PAGE_STR_FACT);
       rollUpDataPointsSettings = PagedCallSettings.newBuilder(ROLL_UP_DATA_POINTS_PAGE_STR_FACT);
-      dailyRollUpDataPointsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      dailyRollUpDataPointsSettings =
+          PagedCallSettings.newBuilder(DAILY_ROLL_UP_DATA_POINTS_PAGE_STR_FACT);
       exportExerciseTcxSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
 
       unaryMethodSettingsBuilders =
@@ -971,7 +1051,10 @@ public class DataPointsServiceStubSettings extends StubSettings<DataPointsServic
     }
 
     /** Returns the builder for the settings used for calls to dailyRollUpDataPoints. */
-    public UnaryCallSettings.Builder<DailyRollUpDataPointsRequest, DailyRollUpDataPointsResponse>
+    public PagedCallSettings.Builder<
+            DailyRollUpDataPointsRequest,
+            DailyRollUpDataPointsResponse,
+            DailyRollUpDataPointsPagedResponse>
         dailyRollUpDataPointsSettings() {
       return dailyRollUpDataPointsSettings;
     }

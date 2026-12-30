@@ -182,7 +182,7 @@ public interface MutationApi<T extends MutationApi<T>> {
         familyName,
         Value.RawValue.create(qualifier),
         Value.RawTimestamp.create(timestamp),
-        Value.RawValue.create(input));
+        Value.BytesValue.create(input));
   }
 
   /**

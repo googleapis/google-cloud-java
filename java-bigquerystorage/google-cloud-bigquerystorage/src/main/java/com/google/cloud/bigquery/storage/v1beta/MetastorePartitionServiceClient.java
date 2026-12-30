@@ -42,7 +42,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (MetastorePartitionServiceClient metastorePartitionServiceClient =
  *     MetastorePartitionServiceClient.create()) {
  *   BatchCreateMetastorePartitionsRequest request =
@@ -144,8 +144,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * MetastorePartitionServiceSettings to create(). For example:
@@ -157,13 +158,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * MetastorePartitionServiceSettings metastorePartitionServiceSettings =
  *     MetastorePartitionServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * MetastorePartitionServiceClient metastorePartitionServiceClient =
  *     MetastorePartitionServiceClient.create(metastorePartitionServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * metastorePartitionServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -173,11 +177,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * MetastorePartitionServiceSettings metastorePartitionServiceSettings =
  *     MetastorePartitionServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * MetastorePartitionServiceClient metastorePartitionServiceClient =
  *     MetastorePartitionServiceClient.create(metastorePartitionServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * metastorePartitionServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -247,7 +254,7 @@ public class MetastorePartitionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastorePartitionServiceClient metastorePartitionServiceClient =
    *     MetastorePartitionServiceClient.create()) {
    *   BatchCreateMetastorePartitionsRequest request =
@@ -272,7 +279,14 @@ public class MetastorePartitionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Adds metastore partitions to a table.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchCreateMetastorePartitions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MetastorePartitionServiceSettings}.
+   *
+   * <p>Adds metastore partitions to a table.
    *
    * <p>Sample code:
    *
@@ -281,7 +295,7 @@ public class MetastorePartitionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastorePartitionServiceClient metastorePartitionServiceClient =
    *     MetastorePartitionServiceClient.create()) {
    *   BatchCreateMetastorePartitionsRequest request =
@@ -317,7 +331,7 @@ public class MetastorePartitionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastorePartitionServiceClient metastorePartitionServiceClient =
    *     MetastorePartitionServiceClient.create()) {
    *   BatchDeleteMetastorePartitionsRequest request =
@@ -339,7 +353,14 @@ public class MetastorePartitionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes metastore partitions from a table.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchDeleteMetastorePartitions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MetastorePartitionServiceSettings}.
+   *
+   * <p>Deletes metastore partitions from a table.
    *
    * <p>Sample code:
    *
@@ -348,7 +369,7 @@ public class MetastorePartitionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastorePartitionServiceClient metastorePartitionServiceClient =
    *     MetastorePartitionServiceClient.create()) {
    *   BatchDeleteMetastorePartitionsRequest request =
@@ -382,7 +403,7 @@ public class MetastorePartitionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastorePartitionServiceClient metastorePartitionServiceClient =
    *     MetastorePartitionServiceClient.create()) {
    *   BatchUpdateMetastorePartitionsRequest request =
@@ -406,7 +427,14 @@ public class MetastorePartitionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates metastore partitions in a table.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchUpdateMetastorePartitions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MetastorePartitionServiceSettings}.
+   *
+   * <p>Updates metastore partitions in a table.
    *
    * <p>Sample code:
    *
@@ -415,7 +443,7 @@ public class MetastorePartitionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastorePartitionServiceClient metastorePartitionServiceClient =
    *     MetastorePartitionServiceClient.create()) {
    *   BatchUpdateMetastorePartitionsRequest request =
@@ -450,7 +478,7 @@ public class MetastorePartitionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastorePartitionServiceClient metastorePartitionServiceClient =
    *     MetastorePartitionServiceClient.create()) {
    *   TableName parent = TableName.of("[PROJECT]", "[DATASET]", "[TABLE]");
@@ -482,7 +510,7 @@ public class MetastorePartitionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastorePartitionServiceClient metastorePartitionServiceClient =
    *     MetastorePartitionServiceClient.create()) {
    *   String parent = TableName.of("[PROJECT]", "[DATASET]", "[TABLE]").toString();
@@ -512,7 +540,7 @@ public class MetastorePartitionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastorePartitionServiceClient metastorePartitionServiceClient =
    *     MetastorePartitionServiceClient.create()) {
    *   ListMetastorePartitionsRequest request =
@@ -536,7 +564,14 @@ public class MetastorePartitionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets metastore partitions from a table.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listMetastorePartitions(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MetastorePartitionServiceSettings}.
+   *
+   * <p>Gets metastore partitions from a table.
    *
    * <p>Sample code:
    *
@@ -545,7 +580,7 @@ public class MetastorePartitionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastorePartitionServiceClient metastorePartitionServiceClient =
    *     MetastorePartitionServiceClient.create()) {
    *   ListMetastorePartitionsRequest request =
@@ -581,7 +616,7 @@ public class MetastorePartitionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastorePartitionServiceClient metastorePartitionServiceClient =
    *     MetastorePartitionServiceClient.create()) {
    *   BidiStream<StreamMetastorePartitionsRequest, StreamMetastorePartitionsResponse> bidiStream =

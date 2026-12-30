@@ -50,6 +50,7 @@ import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -88,7 +89,8 @@ public class ITJdbcTimestampPicosTest extends ITBase {
           + ");\n";
 
   private static final String DML_INSERT_PICOS_ROWS =
-      "INSERT INTO `%1$s.%2$s.%3$s` (id, description, ts_standard, ts_picos, ts_array, ts_struct) VALUES\n"
+      "INSERT INTO `%1$s.%2$s.%3$s` (id, description, ts_standard, ts_picos, ts_array, ts_struct)"
+          + " VALUES\n"
           + "(1, 'Modern timestamp', TIMESTAMP '"
           + TIMESTAMP_MODERN_STANDARD
           + "', TIMESTAMP '"
@@ -439,6 +441,9 @@ public class ITJdbcTimestampPicosTest extends ITBase {
    * <p>Runs under several JVM default zones and over both result-set implementations to prove the
    * stored moment and the UTC rendering depend on neither where the client runs nor how it reads.
    */
+  @Disabled(
+      "b/372483791: BigQuery rejects TYPE_TIMESTAMP query parameters with >6 fractional digits"
+          + " until TIMESTAMP(12) query parameter support is enabled")
   @ParameterizedTest(name = "JVM zone {0}")
   @MethodSource("jvmZones")
   @Tag("advanced") // Relies on this driver's TIMESTAMP parameter conversion.
@@ -504,6 +509,9 @@ public class ITJdbcTimestampPicosTest extends ITBase {
    * under every JVM default zone, and each batched row must be independently retrievable through
    * both result-set implementations.
    */
+  @Disabled(
+      "b/372483791: BigQuery rejects TYPE_TIMESTAMP query parameters with >6 fractional digits"
+          + " until TIMESTAMP(12) query parameter support is enabled")
   @ParameterizedTest(name = "JVM zone {0}, arrow={1}")
   @MethodSource("jvmZonesAndReadPaths")
   @Tag("advanced") // Relies on this driver's TIMESTAMP parameter conversion.

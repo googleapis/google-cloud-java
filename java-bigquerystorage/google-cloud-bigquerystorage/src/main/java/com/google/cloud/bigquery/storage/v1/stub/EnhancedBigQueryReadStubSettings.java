@@ -40,24 +40,36 @@ import java.time.Duration;
 import java.util.List;
 
 /**
- * Settings class to configure an instance of {@link EnhancedBigQueryReadStub}.
+ * Settings class to configure an instance of {@link
+ * com.google.cloud.bigquery.storage.v1.stub.EnhancedBigQueryReadStub EnhancedBigQueryReadStub}.
+ * Most applications should configure {@link
+ * com.google.cloud.bigquery.storage.v1.BigQueryReadSettings} instead of using this low-level stub
+ * settings class directly.
  *
  * <p>The default instance dynamically reads and applies the default values used by {@link
- * BigQueryReadStub}.
+ * com.google.cloud.bigquery.storage.v1.stub.BigQueryReadStubSettings BigQueryReadStubSettings}.
  *
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object. For
- * example, to set the total timeout of createReadSession to 30 seconds:
+ * example, to set a 30-second total timeout (with 10-second per-attempt RPC timeouts) for {@code
+ * createReadSession} (note that the default is 10 minutes because preparing a read session for
+ * large tables or views can take several minutes):
  *
- * <pre>
- * <code>
+ * <pre>{@code
  * EnhancedBigQueryReadStubSettings.Builder builder =
  *     EnhancedBigQueryReadStubSettings.newBuilder();
- * builder.createReadSessionSettings().getRetrySettings().toBuilder()
- *     .setTotalTimeout(Duration.ofSeconds(30));
+ * RetrySettings retrySettings =
+ *     builder
+ *         .createReadSessionSettings()
+ *         .getRetrySettings()
+ *         .toBuilder()
+ *         .setInitialRpcTimeoutDuration(java.time.Duration.ofSeconds(10))
+ *         .setMaxRpcTimeoutDuration(java.time.Duration.ofSeconds(10))
+ *         .setTotalTimeoutDuration(java.time.Duration.ofSeconds(30))
+ *         .build();
+ * builder.createReadSessionSettings().setRetrySettings(retrySettings);
  * EnhancedBigQueryReadStubSettings settings = builder.build();
- * </code>
- * </pre>
+ * }</pre>
  */
 public class EnhancedBigQueryReadStubSettings
     extends StubSettings<EnhancedBigQueryReadStubSettings> {

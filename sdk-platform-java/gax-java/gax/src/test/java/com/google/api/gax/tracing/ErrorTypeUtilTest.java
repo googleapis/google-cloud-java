@@ -33,7 +33,10 @@ import static com.google.common.truth.Truth.assertThat;
 
 import com.google.api.gax.rpc.ApiException;
 import com.google.api.gax.rpc.DeadlineExceededException;
+import com.google.api.gax.rpc.InternalException;
 import com.google.api.gax.rpc.StatusCode;
+import com.google.api.gax.rpc.UnavailableException;
+import com.google.api.gax.rpc.UnknownException;
 import com.google.api.gax.rpc.testing.FakeStatusCode;
 import com.google.common.util.concurrent.UncheckedExecutionException;
 import java.io.IOException;
@@ -134,7 +137,7 @@ class ErrorTypeUtilTest {
             ErrorTypeUtil.extractErrorType(
                 new DeadlineExceededException(
                     "timeout", null, new FakeStatusCode(StatusCode.Code.DEADLINE_EXCEEDED), false)))
-        .isEqualTo(StatusCode.Code.DEADLINE_EXCEEDED.toString());
+        .isEqualTo(ErrorTypeUtil.ErrorType.CLIENT_TIMEOUT.toString());
   }
 
   @Test
@@ -194,5 +197,126 @@ class ErrorTypeUtilTest {
     Exception wrapper = new UncheckedExecutionException(cause);
     assertThat(ErrorTypeUtil.extractErrorType(wrapper))
         .isEqualTo(ErrorTypeUtil.ErrorType.CLIENT_TIMEOUT.toString());
+  }
+
+  /**
+   * Verifies that an HTTP/JSON {@link UnknownException} wrapping {@link UnknownHostException} with
+   * a synthetic HTTP 500 transport code classifies as {@code CLIENT_CONNECTION_ERROR}.
+   */
+  @Test
+  void testExtractErrorType_unknownExceptionWrappingUnknownHostException() {
+    UnknownException exception =
+        new UnknownException(
+            new UnknownHostException("non-existent"),
+            httpStatusCode(StatusCode.Code.UNKNOWN, 500),
+            false);
+    assertThat(ErrorTypeUtil.extractErrorType(exception))
+        .isEqualTo(ErrorTypeUtil.ErrorType.CLIENT_CONNECTION_ERROR.toString());
+    assertThat(ErrorTypeUtil.isClientTransportError(exception)).isTrue();
+  }
+
+  /**
+   * Verifies that an HTTP/JSON {@link UnknownException} wrapping {@link SocketTimeoutException}
+   * classifies as {@code CLIENT_TIMEOUT}.
+   */
+  @Test
+  void testExtractErrorType_unknownExceptionWrappingSocketTimeoutException() {
+    UnknownException exception =
+        new UnknownException(
+            new SocketTimeoutException("read timed out"),
+            httpStatusCode(StatusCode.Code.UNKNOWN, 500),
+            false);
+    assertThat(ErrorTypeUtil.extractErrorType(exception))
+        .isEqualTo(ErrorTypeUtil.ErrorType.CLIENT_TIMEOUT.toString());
+    assertThat(ErrorTypeUtil.isClientTransportError(exception)).isTrue();
+  }
+
+  /**
+   * Verifies that an HTTP/JSON {@link UnknownException} wrapping {@link GeneralSecurityException}
+   * classifies as {@code CLIENT_AUTHENTICATION_ERROR}.
+   */
+  @Test
+  void testExtractErrorType_unknownExceptionWrappingGeneralSecurityException() {
+    UnknownException exception =
+        new UnknownException(
+            new GeneralSecurityException("tls trust store error"),
+            httpStatusCode(StatusCode.Code.UNKNOWN, 500),
+            false);
+    assertThat(ErrorTypeUtil.extractErrorType(exception))
+        .isEqualTo(ErrorTypeUtil.ErrorType.CLIENT_AUTHENTICATION_ERROR.toString());
+    assertThat(ErrorTypeUtil.isClientTransportError(exception)).isTrue();
+  }
+
+  /**
+   * Verifies that a gRPC-style {@link UnavailableException} wrapping a nested {@link
+   * UnknownHostException} classifies as {@code CLIENT_CONNECTION_ERROR}.
+   */
+  @Test
+  void testExtractErrorType_unavailableExceptionWrappingNestedUnknownHostException() {
+    RuntimeException transportError =
+        new RuntimeException("unable to resolve host", new UnknownHostException("non-existent"));
+    UnavailableException exception =
+        new UnavailableException(
+            transportError, new FakeStatusCode(StatusCode.Code.UNAVAILABLE), true);
+    assertThat(ErrorTypeUtil.extractErrorType(exception))
+        .isEqualTo(ErrorTypeUtil.ErrorType.CLIENT_CONNECTION_ERROR.toString());
+    assertThat(ErrorTypeUtil.isClientTransportError(exception)).isTrue();
+  }
+
+  /**
+   * Verifies that an {@link ApiException} representing a real server HTTP 500 response retains
+   * {@code "500"} as {@code error.type} and is not classified as a client transport error.
+   */
+  @Test
+  void testExtractErrorType_serverHttp500_retainsServerCode() {
+    InternalException exception =
+        new InternalException(
+            new IOException("HTTP 500 Internal Server Error"),
+            httpStatusCode(StatusCode.Code.INTERNAL, 500),
+            false);
+    assertThat(ErrorTypeUtil.extractErrorType(exception)).isEqualTo("500");
+    assertThat(ErrorTypeUtil.isClientTransportError(exception)).isFalse();
+  }
+
+  /**
+   * Verifies that an {@link UncheckedExecutionException} wrapping an {@link UnknownException} with
+   * a client connection cause classifies as {@code CLIENT_CONNECTION_ERROR}.
+   */
+  @Test
+  void testExtractErrorType_uncheckedExecutionWrappingUnknownExceptionConnectionError() {
+    UnknownException apiException =
+        new UnknownException(
+            new UnknownHostException("non-existent"),
+            httpStatusCode(StatusCode.Code.UNKNOWN, 500),
+            false);
+    UncheckedExecutionException wrapper = new UncheckedExecutionException(apiException);
+    assertThat(ErrorTypeUtil.extractErrorType(wrapper))
+        .isEqualTo(ErrorTypeUtil.ErrorType.CLIENT_CONNECTION_ERROR.toString());
+    assertThat(ErrorTypeUtil.isClientTransportError(wrapper)).isTrue();
+  }
+
+  /**
+   * Verifies that {@link ErrorTypeUtil#isClientTransportError(Throwable)} does not traverse causes
+   * for non-{@link ApiException} wrappers.
+   */
+  @Test
+  void testIsClientTransportError_nonApiExceptionDoesNotTraverseCause() {
+    IOException wrapped = new IOException("io fail", new ConnectException("refused"));
+    assertThat(ErrorTypeUtil.isClientTransportError(wrapped)).isFalse();
+  }
+
+  /** Creates a {@link StatusCode} backed by an integer HTTP transport code. */
+  private static StatusCode httpStatusCode(StatusCode.Code code, int httpStatus) {
+    return new StatusCode() {
+      @Override
+      public Code getCode() {
+        return code;
+      }
+
+      @Override
+      public Object getTransportCode() {
+        return httpStatus;
+      }
+    };
   }
 }

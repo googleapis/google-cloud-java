@@ -69,6 +69,854 @@ public final class Dependency extends com.google.protobuf.GeneratedMessage
             com.google.cloudbuild.v1.Dependency.Builder.class);
   }
 
+  public interface GenericArtifactDependencyOrBuilder
+      extends
+      // @@protoc_insertion_point(interface_extends:google.devtools.cloudbuild.v1.Dependency.GenericArtifactDependency)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. The location to download the artifact files from. Ex:
+     * projects/p1/locations/us/repositories/r1/packages/p1/versions/v1
+     * </pre>
+     *
+     * <code>string resource = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+     *
+     * @return The resource.
+     */
+    java.lang.String getResource();
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. The location to download the artifact files from. Ex:
+     * projects/p1/locations/us/repositories/r1/packages/p1/versions/v1
+     * </pre>
+     *
+     * <code>string resource = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+     *
+     * @return The bytes for resource.
+     */
+    com.google.protobuf.ByteString getResourceBytes();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Where the artifact files should be placed on the worker.
+     * Required when specified in `Build.dependencies`.
+     * </pre>
+     *
+     * <code>string dest_path = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The destPath.
+     */
+    java.lang.String getDestPath();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Where the artifact files should be placed on the worker.
+     * Required when specified in `Build.dependencies`.
+     * </pre>
+     *
+     * <code>string dest_path = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The bytes for destPath.
+     */
+    com.google.protobuf.ByteString getDestPathBytes();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Represents a generic artifact as a build dependency.
+   * </pre>
+   *
+   * Protobuf type {@code google.devtools.cloudbuild.v1.Dependency.GenericArtifactDependency}
+   */
+  public static final class GenericArtifactDependency extends com.google.protobuf.GeneratedMessage
+      implements
+      // @@protoc_insertion_point(message_implements:google.devtools.cloudbuild.v1.Dependency.GenericArtifactDependency)
+      GenericArtifactDependencyOrBuilder {
+    private static final long serialVersionUID = 0L;
+
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+          com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+          /* major= */ 4,
+          /* minor= */ 33,
+          /* patch= */ 6,
+          /* suffix= */ "",
+          "GenericArtifactDependency");
+    }
+
+    // Use GenericArtifactDependency.newBuilder() to construct.
+    private GenericArtifactDependency(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+
+    private GenericArtifactDependency() {
+      resource_ = "";
+      destPath_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+      return com.google.cloudbuild.v1.Cloudbuild
+          .internal_static_google_devtools_cloudbuild_v1_Dependency_GenericArtifactDependency_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.google.cloudbuild.v1.Cloudbuild
+          .internal_static_google_devtools_cloudbuild_v1_Dependency_GenericArtifactDependency_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.google.cloudbuild.v1.Dependency.GenericArtifactDependency.class,
+              com.google.cloudbuild.v1.Dependency.GenericArtifactDependency.Builder.class);
+    }
+
+    public static final int RESOURCE_FIELD_NUMBER = 1;
+
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object resource_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. The location to download the artifact files from. Ex:
+     * projects/p1/locations/us/repositories/r1/packages/p1/versions/v1
+     * </pre>
+     *
+     * <code>string resource = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+     *
+     * @return The resource.
+     */
+    @java.lang.Override
+    public java.lang.String getResource() {
+      java.lang.Object ref = resource_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        resource_ = s;
+        return s;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. The location to download the artifact files from. Ex:
+     * projects/p1/locations/us/repositories/r1/packages/p1/versions/v1
+     * </pre>
+     *
+     * <code>string resource = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+     *
+     * @return The bytes for resource.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getResourceBytes() {
+      java.lang.Object ref = resource_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        resource_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int DEST_PATH_FIELD_NUMBER = 2;
+
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object destPath_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Where the artifact files should be placed on the worker.
+     * Required when specified in `Build.dependencies`.
+     * </pre>
+     *
+     * <code>string dest_path = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The destPath.
+     */
+    @java.lang.Override
+    public java.lang.String getDestPath() {
+      java.lang.Object ref = destPath_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        destPath_ = s;
+        return s;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Where the artifact files should be placed on the worker.
+     * Required when specified in `Build.dependencies`.
+     * </pre>
+     *
+     * <code>string dest_path = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The bytes for destPath.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getDestPathBytes() {
+      java.lang.Object ref = destPath_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        destPath_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output) throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(resource_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 1, resource_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(destPath_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 2, destPath_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(resource_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(1, resource_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(destPath_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(2, destPath_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+        return true;
+      }
+      if (!(obj instanceof com.google.cloudbuild.v1.Dependency.GenericArtifactDependency)) {
+        return super.equals(obj);
+      }
+      com.google.cloudbuild.v1.Dependency.GenericArtifactDependency other =
+          (com.google.cloudbuild.v1.Dependency.GenericArtifactDependency) obj;
+
+      if (!getResource().equals(other.getResource())) return false;
+      if (!getDestPath().equals(other.getDestPath())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + RESOURCE_FIELD_NUMBER;
+      hash = (53 * hash) + getResource().hashCode();
+      hash = (37 * hash) + DEST_PATH_FIELD_NUMBER;
+      hash = (53 * hash) + getDestPath().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static com.google.cloudbuild.v1.Dependency.GenericArtifactDependency parseFrom(
+        java.nio.ByteBuffer data) throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.cloudbuild.v1.Dependency.GenericArtifactDependency parseFrom(
+        java.nio.ByteBuffer data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.cloudbuild.v1.Dependency.GenericArtifactDependency parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.cloudbuild.v1.Dependency.GenericArtifactDependency parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.cloudbuild.v1.Dependency.GenericArtifactDependency parseFrom(
+        byte[] data) throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.cloudbuild.v1.Dependency.GenericArtifactDependency parseFrom(
+        byte[] data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.cloudbuild.v1.Dependency.GenericArtifactDependency parseFrom(
+        java.io.InputStream input) throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+    }
+
+    public static com.google.cloudbuild.v1.Dependency.GenericArtifactDependency parseFrom(
+        java.io.InputStream input, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    public static com.google.cloudbuild.v1.Dependency.GenericArtifactDependency parseDelimitedFrom(
+        java.io.InputStream input) throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static com.google.cloudbuild.v1.Dependency.GenericArtifactDependency parseDelimitedFrom(
+        java.io.InputStream input, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    public static com.google.cloudbuild.v1.Dependency.GenericArtifactDependency parseFrom(
+        com.google.protobuf.CodedInputStream input) throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+    }
+
+    public static com.google.cloudbuild.v1.Dependency.GenericArtifactDependency parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() {
+      return newBuilder();
+    }
+
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+
+    public static Builder newBuilder(
+        com.google.cloudbuild.v1.Dependency.GenericArtifactDependency prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Represents a generic artifact as a build dependency.
+     * </pre>
+     *
+     * Protobuf type {@code google.devtools.cloudbuild.v1.Dependency.GenericArtifactDependency}
+     */
+    public static final class Builder extends com.google.protobuf.GeneratedMessage.Builder<Builder>
+        implements
+        // @@protoc_insertion_point(builder_implements:google.devtools.cloudbuild.v1.Dependency.GenericArtifactDependency)
+        com.google.cloudbuild.v1.Dependency.GenericArtifactDependencyOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+        return com.google.cloudbuild.v1.Cloudbuild
+            .internal_static_google_devtools_cloudbuild_v1_Dependency_GenericArtifactDependency_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.google.cloudbuild.v1.Cloudbuild
+            .internal_static_google_devtools_cloudbuild_v1_Dependency_GenericArtifactDependency_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.google.cloudbuild.v1.Dependency.GenericArtifactDependency.class,
+                com.google.cloudbuild.v1.Dependency.GenericArtifactDependency.Builder.class);
+      }
+
+      // Construct using com.google.cloudbuild.v1.Dependency.GenericArtifactDependency.newBuilder()
+      private Builder() {}
+
+      private Builder(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+      }
+
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        resource_ = "";
+        destPath_ = "";
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+        return com.google.cloudbuild.v1.Cloudbuild
+            .internal_static_google_devtools_cloudbuild_v1_Dependency_GenericArtifactDependency_descriptor;
+      }
+
+      @java.lang.Override
+      public com.google.cloudbuild.v1.Dependency.GenericArtifactDependency
+          getDefaultInstanceForType() {
+        return com.google.cloudbuild.v1.Dependency.GenericArtifactDependency.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public com.google.cloudbuild.v1.Dependency.GenericArtifactDependency build() {
+        com.google.cloudbuild.v1.Dependency.GenericArtifactDependency result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public com.google.cloudbuild.v1.Dependency.GenericArtifactDependency buildPartial() {
+        com.google.cloudbuild.v1.Dependency.GenericArtifactDependency result =
+            new com.google.cloudbuild.v1.Dependency.GenericArtifactDependency(this);
+        if (bitField0_ != 0) {
+          buildPartial0(result);
+        }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(
+          com.google.cloudbuild.v1.Dependency.GenericArtifactDependency result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.resource_ = resource_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.destPath_ = destPath_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.google.cloudbuild.v1.Dependency.GenericArtifactDependency) {
+          return mergeFrom((com.google.cloudbuild.v1.Dependency.GenericArtifactDependency) other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(
+          com.google.cloudbuild.v1.Dependency.GenericArtifactDependency other) {
+        if (other
+            == com.google.cloudbuild.v1.Dependency.GenericArtifactDependency.getDefaultInstance())
+          return this;
+        if (!other.getResource().isEmpty()) {
+          resource_ = other.resource_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        if (!other.getDestPath().isEmpty()) {
+          destPath_ = other.destPath_;
+          bitField0_ |= 0x00000002;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10:
+                {
+                  resource_ = input.readStringRequireUtf8();
+                  bitField0_ |= 0x00000001;
+                  break;
+                } // case 10
+              case 18:
+                {
+                  destPath_ = input.readStringRequireUtf8();
+                  bitField0_ |= 0x00000002;
+                  break;
+                } // case 18
+              default:
+                {
+                  if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                    done = true; // was an endgroup tag
+                  }
+                  break;
+                } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+
+      private int bitField0_;
+
+      private java.lang.Object resource_ = "";
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. The location to download the artifact files from. Ex:
+       * projects/p1/locations/us/repositories/r1/packages/p1/versions/v1
+       * </pre>
+       *
+       * <code>string resource = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+       *
+       * @return The resource.
+       */
+      public java.lang.String getResource() {
+        java.lang.Object ref = resource_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          resource_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. The location to download the artifact files from. Ex:
+       * projects/p1/locations/us/repositories/r1/packages/p1/versions/v1
+       * </pre>
+       *
+       * <code>string resource = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+       *
+       * @return The bytes for resource.
+       */
+      public com.google.protobuf.ByteString getResourceBytes() {
+        java.lang.Object ref = resource_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+          resource_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. The location to download the artifact files from. Ex:
+       * projects/p1/locations/us/repositories/r1/packages/p1/versions/v1
+       * </pre>
+       *
+       * <code>string resource = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+       *
+       * @param value The resource to set.
+       * @return This builder for chaining.
+       */
+      public Builder setResource(java.lang.String value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        resource_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. The location to download the artifact files from. Ex:
+       * projects/p1/locations/us/repositories/r1/packages/p1/versions/v1
+       * </pre>
+       *
+       * <code>string resource = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+       *
+       * @return This builder for chaining.
+       */
+      public Builder clearResource() {
+        resource_ = getDefaultInstance().getResource();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. The location to download the artifact files from. Ex:
+       * projects/p1/locations/us/repositories/r1/packages/p1/versions/v1
+       * </pre>
+       *
+       * <code>string resource = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+       *
+       * @param value The bytes for resource to set.
+       * @return This builder for chaining.
+       */
+      public Builder setResourceBytes(com.google.protobuf.ByteString value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        checkByteStringIsUtf8(value);
+        resource_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object destPath_ = "";
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Where the artifact files should be placed on the worker.
+       * Required when specified in `Build.dependencies`.
+       * </pre>
+       *
+       * <code>string dest_path = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @return The destPath.
+       */
+      public java.lang.String getDestPath() {
+        java.lang.Object ref = destPath_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          destPath_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Where the artifact files should be placed on the worker.
+       * Required when specified in `Build.dependencies`.
+       * </pre>
+       *
+       * <code>string dest_path = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @return The bytes for destPath.
+       */
+      public com.google.protobuf.ByteString getDestPathBytes() {
+        java.lang.Object ref = destPath_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+          destPath_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Where the artifact files should be placed on the worker.
+       * Required when specified in `Build.dependencies`.
+       * </pre>
+       *
+       * <code>string dest_path = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @param value The destPath to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDestPath(java.lang.String value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        destPath_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Where the artifact files should be placed on the worker.
+       * Required when specified in `Build.dependencies`.
+       * </pre>
+       *
+       * <code>string dest_path = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @return This builder for chaining.
+       */
+      public Builder clearDestPath() {
+        destPath_ = getDefaultInstance().getDestPath();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Where the artifact files should be placed on the worker.
+       * Required when specified in `Build.dependencies`.
+       * </pre>
+       *
+       * <code>string dest_path = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @param value The bytes for destPath to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDestPathBytes(com.google.protobuf.ByteString value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        checkByteStringIsUtf8(value);
+        destPath_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:google.devtools.cloudbuild.v1.Dependency.GenericArtifactDependency)
+    }
+
+    // @@protoc_insertion_point(class_scope:google.devtools.cloudbuild.v1.Dependency.GenericArtifactDependency)
+    private static final com.google.cloudbuild.v1.Dependency.GenericArtifactDependency
+        DEFAULT_INSTANCE;
+
+    static {
+      DEFAULT_INSTANCE = new com.google.cloudbuild.v1.Dependency.GenericArtifactDependency();
+    }
+
+    public static com.google.cloudbuild.v1.Dependency.GenericArtifactDependency
+        getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<GenericArtifactDependency> PARSER =
+        new com.google.protobuf.AbstractParser<GenericArtifactDependency>() {
+          @java.lang.Override
+          public GenericArtifactDependency parsePartialFrom(
+              com.google.protobuf.CodedInputStream input,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+            Builder builder = newBuilder();
+            try {
+              builder.mergeFrom(input, extensionRegistry);
+            } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+              throw e.setUnfinishedMessage(builder.buildPartial());
+            } catch (com.google.protobuf.UninitializedMessageException e) {
+              throw e.asInvalidProtocolBufferException()
+                  .setUnfinishedMessage(builder.buildPartial());
+            } catch (java.io.IOException e) {
+              throw new com.google.protobuf.InvalidProtocolBufferException(e)
+                  .setUnfinishedMessage(builder.buildPartial());
+            }
+            return builder.buildPartial();
+          }
+        };
+
+    public static com.google.protobuf.Parser<GenericArtifactDependency> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<GenericArtifactDependency> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.cloudbuild.v1.Dependency.GenericArtifactDependency
+        getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+  }
+
   public interface GitSourceDependencyOrBuilder
       extends
       // @@protoc_insertion_point(interface_extends:google.devtools.cloudbuild.v1.Dependency.GitSourceDependency)
@@ -2669,6 +3517,7 @@ public final class Dependency extends com.google.protobuf.GeneratedMessage
           com.google.protobuf.AbstractMessage.InternalOneOfEnum {
     EMPTY(1),
     GIT_SOURCE(2),
+    GENERIC_ARTIFACT(3),
     DEP_NOT_SET(0);
     private final int value;
 
@@ -2692,6 +3541,8 @@ public final class Dependency extends com.google.protobuf.GeneratedMessage
           return EMPTY;
         case 2:
           return GIT_SOURCE;
+        case 3:
+          return GENERIC_ARTIFACT;
         case 0:
           return DEP_NOT_SET;
         default:
@@ -2801,6 +3652,64 @@ public final class Dependency extends com.google.protobuf.GeneratedMessage
     return com.google.cloudbuild.v1.Dependency.GitSourceDependency.getDefaultInstance();
   }
 
+  public static final int GENERIC_ARTIFACT_FIELD_NUMBER = 3;
+
+  /**
+   *
+   *
+   * <pre>
+   * Represents a generic artifact as a build dependency.
+   * </pre>
+   *
+   * <code>.google.devtools.cloudbuild.v1.Dependency.GenericArtifactDependency generic_artifact = 3;
+   * </code>
+   *
+   * @return Whether the genericArtifact field is set.
+   */
+  @java.lang.Override
+  public boolean hasGenericArtifact() {
+    return depCase_ == 3;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Represents a generic artifact as a build dependency.
+   * </pre>
+   *
+   * <code>.google.devtools.cloudbuild.v1.Dependency.GenericArtifactDependency generic_artifact = 3;
+   * </code>
+   *
+   * @return The genericArtifact.
+   */
+  @java.lang.Override
+  public com.google.cloudbuild.v1.Dependency.GenericArtifactDependency getGenericArtifact() {
+    if (depCase_ == 3) {
+      return (com.google.cloudbuild.v1.Dependency.GenericArtifactDependency) dep_;
+    }
+    return com.google.cloudbuild.v1.Dependency.GenericArtifactDependency.getDefaultInstance();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Represents a generic artifact as a build dependency.
+   * </pre>
+   *
+   * <code>.google.devtools.cloudbuild.v1.Dependency.GenericArtifactDependency generic_artifact = 3;
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.cloudbuild.v1.Dependency.GenericArtifactDependencyOrBuilder
+      getGenericArtifactOrBuilder() {
+    if (depCase_ == 3) {
+      return (com.google.cloudbuild.v1.Dependency.GenericArtifactDependency) dep_;
+    }
+    return com.google.cloudbuild.v1.Dependency.GenericArtifactDependency.getDefaultInstance();
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -2821,6 +3730,9 @@ public final class Dependency extends com.google.protobuf.GeneratedMessage
     if (depCase_ == 2) {
       output.writeMessage(2, (com.google.cloudbuild.v1.Dependency.GitSourceDependency) dep_);
     }
+    if (depCase_ == 3) {
+      output.writeMessage(3, (com.google.cloudbuild.v1.Dependency.GenericArtifactDependency) dep_);
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -2839,6 +3751,11 @@ public final class Dependency extends com.google.protobuf.GeneratedMessage
       size +=
           com.google.protobuf.CodedOutputStream.computeMessageSize(
               2, (com.google.cloudbuild.v1.Dependency.GitSourceDependency) dep_);
+    }
+    if (depCase_ == 3) {
+      size +=
+          com.google.protobuf.CodedOutputStream.computeMessageSize(
+              3, (com.google.cloudbuild.v1.Dependency.GenericArtifactDependency) dep_);
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -2863,6 +3780,9 @@ public final class Dependency extends com.google.protobuf.GeneratedMessage
       case 2:
         if (!getGitSource().equals(other.getGitSource())) return false;
         break;
+      case 3:
+        if (!getGenericArtifact().equals(other.getGenericArtifact())) return false;
+        break;
       case 0:
       default:
     }
@@ -2885,6 +3805,10 @@ public final class Dependency extends com.google.protobuf.GeneratedMessage
       case 2:
         hash = (37 * hash) + GIT_SOURCE_FIELD_NUMBER;
         hash = (53 * hash) + getGitSource().hashCode();
+        break;
+      case 3:
+        hash = (37 * hash) + GENERIC_ARTIFACT_FIELD_NUMBER;
+        hash = (53 * hash) + getGenericArtifact().hashCode();
         break;
       case 0:
       default:
@@ -3032,6 +3956,9 @@ public final class Dependency extends com.google.protobuf.GeneratedMessage
       if (gitSourceBuilder_ != null) {
         gitSourceBuilder_.clear();
       }
+      if (genericArtifactBuilder_ != null) {
+        genericArtifactBuilder_.clear();
+      }
       depCase_ = 0;
       dep_ = null;
       return this;
@@ -3078,6 +4005,9 @@ public final class Dependency extends com.google.protobuf.GeneratedMessage
       if (depCase_ == 2 && gitSourceBuilder_ != null) {
         result.dep_ = gitSourceBuilder_.build();
       }
+      if (depCase_ == 3 && genericArtifactBuilder_ != null) {
+        result.dep_ = genericArtifactBuilder_.build();
+      }
     }
 
     @java.lang.Override
@@ -3101,6 +4031,11 @@ public final class Dependency extends com.google.protobuf.GeneratedMessage
         case GIT_SOURCE:
           {
             mergeGitSource(other.getGitSource());
+            break;
+          }
+        case GENERIC_ARTIFACT:
+          {
+            mergeGenericArtifact(other.getGenericArtifact());
             break;
           }
         case DEP_NOT_SET:
@@ -3147,6 +4082,13 @@ public final class Dependency extends com.google.protobuf.GeneratedMessage
                 depCase_ = 2;
                 break;
               } // case 18
+            case 26:
+              {
+                input.readMessage(
+                    internalGetGenericArtifactFieldBuilder().getBuilder(), extensionRegistry);
+                depCase_ = 3;
+                break;
+              } // case 26
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -3475,6 +4417,248 @@ public final class Dependency extends com.google.protobuf.GeneratedMessage
       depCase_ = 2;
       onChanged();
       return gitSourceBuilder_;
+    }
+
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.cloudbuild.v1.Dependency.GenericArtifactDependency,
+            com.google.cloudbuild.v1.Dependency.GenericArtifactDependency.Builder,
+            com.google.cloudbuild.v1.Dependency.GenericArtifactDependencyOrBuilder>
+        genericArtifactBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Represents a generic artifact as a build dependency.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.Dependency.GenericArtifactDependency generic_artifact = 3;
+     * </code>
+     *
+     * @return Whether the genericArtifact field is set.
+     */
+    @java.lang.Override
+    public boolean hasGenericArtifact() {
+      return depCase_ == 3;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Represents a generic artifact as a build dependency.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.Dependency.GenericArtifactDependency generic_artifact = 3;
+     * </code>
+     *
+     * @return The genericArtifact.
+     */
+    @java.lang.Override
+    public com.google.cloudbuild.v1.Dependency.GenericArtifactDependency getGenericArtifact() {
+      if (genericArtifactBuilder_ == null) {
+        if (depCase_ == 3) {
+          return (com.google.cloudbuild.v1.Dependency.GenericArtifactDependency) dep_;
+        }
+        return com.google.cloudbuild.v1.Dependency.GenericArtifactDependency.getDefaultInstance();
+      } else {
+        if (depCase_ == 3) {
+          return genericArtifactBuilder_.getMessage();
+        }
+        return com.google.cloudbuild.v1.Dependency.GenericArtifactDependency.getDefaultInstance();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Represents a generic artifact as a build dependency.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.Dependency.GenericArtifactDependency generic_artifact = 3;
+     * </code>
+     */
+    public Builder setGenericArtifact(
+        com.google.cloudbuild.v1.Dependency.GenericArtifactDependency value) {
+      if (genericArtifactBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        dep_ = value;
+        onChanged();
+      } else {
+        genericArtifactBuilder_.setMessage(value);
+      }
+      depCase_ = 3;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Represents a generic artifact as a build dependency.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.Dependency.GenericArtifactDependency generic_artifact = 3;
+     * </code>
+     */
+    public Builder setGenericArtifact(
+        com.google.cloudbuild.v1.Dependency.GenericArtifactDependency.Builder builderForValue) {
+      if (genericArtifactBuilder_ == null) {
+        dep_ = builderForValue.build();
+        onChanged();
+      } else {
+        genericArtifactBuilder_.setMessage(builderForValue.build());
+      }
+      depCase_ = 3;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Represents a generic artifact as a build dependency.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.Dependency.GenericArtifactDependency generic_artifact = 3;
+     * </code>
+     */
+    public Builder mergeGenericArtifact(
+        com.google.cloudbuild.v1.Dependency.GenericArtifactDependency value) {
+      if (genericArtifactBuilder_ == null) {
+        if (depCase_ == 3
+            && dep_
+                != com.google.cloudbuild.v1.Dependency.GenericArtifactDependency
+                    .getDefaultInstance()) {
+          dep_ =
+              com.google.cloudbuild.v1.Dependency.GenericArtifactDependency.newBuilder(
+                      (com.google.cloudbuild.v1.Dependency.GenericArtifactDependency) dep_)
+                  .mergeFrom(value)
+                  .buildPartial();
+        } else {
+          dep_ = value;
+        }
+        onChanged();
+      } else {
+        if (depCase_ == 3) {
+          genericArtifactBuilder_.mergeFrom(value);
+        } else {
+          genericArtifactBuilder_.setMessage(value);
+        }
+      }
+      depCase_ = 3;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Represents a generic artifact as a build dependency.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.Dependency.GenericArtifactDependency generic_artifact = 3;
+     * </code>
+     */
+    public Builder clearGenericArtifact() {
+      if (genericArtifactBuilder_ == null) {
+        if (depCase_ == 3) {
+          depCase_ = 0;
+          dep_ = null;
+          onChanged();
+        }
+      } else {
+        if (depCase_ == 3) {
+          depCase_ = 0;
+          dep_ = null;
+        }
+        genericArtifactBuilder_.clear();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Represents a generic artifact as a build dependency.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.Dependency.GenericArtifactDependency generic_artifact = 3;
+     * </code>
+     */
+    public com.google.cloudbuild.v1.Dependency.GenericArtifactDependency.Builder
+        getGenericArtifactBuilder() {
+      return internalGetGenericArtifactFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Represents a generic artifact as a build dependency.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.Dependency.GenericArtifactDependency generic_artifact = 3;
+     * </code>
+     */
+    @java.lang.Override
+    public com.google.cloudbuild.v1.Dependency.GenericArtifactDependencyOrBuilder
+        getGenericArtifactOrBuilder() {
+      if ((depCase_ == 3) && (genericArtifactBuilder_ != null)) {
+        return genericArtifactBuilder_.getMessageOrBuilder();
+      } else {
+        if (depCase_ == 3) {
+          return (com.google.cloudbuild.v1.Dependency.GenericArtifactDependency) dep_;
+        }
+        return com.google.cloudbuild.v1.Dependency.GenericArtifactDependency.getDefaultInstance();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Represents a generic artifact as a build dependency.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.Dependency.GenericArtifactDependency generic_artifact = 3;
+     * </code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.cloudbuild.v1.Dependency.GenericArtifactDependency,
+            com.google.cloudbuild.v1.Dependency.GenericArtifactDependency.Builder,
+            com.google.cloudbuild.v1.Dependency.GenericArtifactDependencyOrBuilder>
+        internalGetGenericArtifactFieldBuilder() {
+      if (genericArtifactBuilder_ == null) {
+        if (!(depCase_ == 3)) {
+          dep_ = com.google.cloudbuild.v1.Dependency.GenericArtifactDependency.getDefaultInstance();
+        }
+        genericArtifactBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.cloudbuild.v1.Dependency.GenericArtifactDependency,
+                com.google.cloudbuild.v1.Dependency.GenericArtifactDependency.Builder,
+                com.google.cloudbuild.v1.Dependency.GenericArtifactDependencyOrBuilder>(
+                (com.google.cloudbuild.v1.Dependency.GenericArtifactDependency) dep_,
+                getParentForChildren(),
+                isClean());
+        dep_ = null;
+      }
+      depCase_ = 3;
+      onChanged();
+      return genericArtifactBuilder_;
     }
 
     // @@protoc_insertion_point(builder_scope:google.devtools.cloudbuild.v1.Dependency)

@@ -42,6 +42,10 @@ import com.google.api.client.http.json.JsonHttpContent;
 import com.google.api.client.json.JsonFactory;
 import com.google.api.client.json.jackson2.JacksonFactory;
 import com.google.api.client.util.Data;
+import com.google.api.core.InternalApi;
+import com.google.api.gax.core.GaxProperties;
+import com.google.api.gax.rpc.ApiClientHeaderProvider;
+import com.google.api.gax.rpc.HeaderProvider;
 import com.google.api.services.storage.Storage;
 import com.google.api.services.storage.Storage.BucketAccessControls;
 import com.google.api.services.storage.Storage.Buckets;
@@ -77,9 +81,11 @@ import com.google.api.services.storage.model.Policy;
 import com.google.api.services.storage.model.ServiceAccount;
 import com.google.api.services.storage.model.StorageObject;
 import com.google.api.services.storage.model.TestIamPermissionsResponse;
+import com.google.cloud.ServiceOptions;
 import com.google.cloud.Tuple;
 import com.google.cloud.http.CensusHttpModule;
 import com.google.cloud.http.HttpTransportOptions;
+import com.google.cloud.storage.HttpStorageOptions;
 import com.google.cloud.storage.HttpStorageRpcHasherHelper;
 import com.google.cloud.storage.StorageException;
 import com.google.cloud.storage.StorageOptions;
@@ -132,6 +138,16 @@ public class HttpStorageRpc implements StorageRpc {
 
   private final StorageOptions options;
   private final Storage storage;
+
+  /**
+   * Eagerly constructed request factory for requests sent to a signed URL. Requests built from this
+   * factory carry no client credentials or quota project and intentionally do not run {@link
+   * HttpTransportOptions#getHttpRequestInitializer(ServiceOptions)}; customizations made by
+   * subclasses of {@code HttpTransportOptions} therefore do not apply. The timeout and header
+   * handling in the constructor mirrors that initializer and must be kept in sync with it.
+   */
+  private final HttpRequestFactory signedUrlRequestFactory;
+
   private final Tracer tracer = Tracing.getTracer();
   private final HttpRequestInitializer batchRequestInitializer;
 
@@ -145,6 +161,11 @@ public class HttpStorageRpc implements StorageRpc {
   public HttpStorageRpc(StorageOptions options, JsonFactory jsonFactory) {
     HttpTransportOptions transportOptions = (HttpTransportOptions) options.getTransportOptions();
     HttpTransport transport = transportOptions.getHttpTransportFactory().create();
+    HttpStorageOptions httpOptions =
+        options instanceof HttpStorageOptions ? (HttpStorageOptions) options : null;
+    if (httpOptions != null) {
+      transport = httpOptions.decorateTransportWithMetrics(transport);
+    }
     HttpRequestInitializer initializer = transportOptions.getHttpRequestInitializer(options);
     this.options = options;
 
@@ -159,7 +180,12 @@ public class HttpStorageRpc implements StorageRpc {
     CensusHttpModule censusHttpModule = new CensusHttpModule(tracer, IS_RECORD_EVENTS);
     initializer = censusHttpModule.getHttpRequestInitializer(initializer);
     initializer = new InvocationIdInitializer(initializer, applicationName, tm);
-    batchRequestInitializer = censusHttpModule.getHttpRequestInitializer(null);
+    HttpRequestInitializer batchInitializer = censusHttpModule.getHttpRequestInitializer(null);
+    if (httpOptions != null) {
+      initializer = httpOptions.decorateWithMetrics(initializer);
+      batchInitializer = httpOptions.decorateWithMetrics(batchInitializer);
+    }
+    batchRequestInitializer = batchInitializer;
     String host = options.getHost();
     Storage.Builder storageBuilder =
         new Storage.Builder(transport, jsonFactory, initializer)
@@ -184,10 +210,62 @@ public class HttpStorageRpc implements StorageRpc {
       storageBuilder.setRootUrl(host);
     }
     storage = storageBuilder.build();
+    Map<String, String> signedUrlHeaders = signedUrlHeaders(options);
+    HttpRequestInitializer signedUrlInitializer =
+        request -> {
+          if (transportOptions.getConnectTimeout() >= 0) {
+            request.setConnectTimeout(transportOptions.getConnectTimeout());
+          }
+          if (transportOptions.getReadTimeout() >= 0) {
+            request.setReadTimeout(transportOptions.getReadTimeout());
+          }
+          HttpHeaders headers = request.getHeaders();
+          for (Entry<String, String> e : signedUrlHeaders.entrySet()) {
+            // Mirrors com.google.api.gax.httpjson.HttpHeadersUtils#setHeader (without Long
+            // conversion for Age/Content-Length): fields declared on HttpHeaders are list valued.
+            boolean listValued = headers.getClassInfo().getFieldInfo(e.getKey()) != null;
+            headers.set(e.getKey(), listValued ? ImmutableList.of(e.getValue()) : e.getValue());
+          }
+        };
+    HttpRequestInitializer signedUrlFactoryInitializer =
+        new InvocationIdInitializer(
+            censusHttpModule.getHttpRequestInitializer(signedUrlInitializer), applicationName, tm);
+    if (httpOptions != null) {
+      signedUrlFactoryInitializer = httpOptions.decorateWithMetrics(signedUrlFactoryInitializer);
+    }
+    signedUrlRequestFactory = transport.createRequestFactory(signedUrlFactoryInitializer);
+  }
+
+  /**
+   * Headers for requests sent to a signed URL. These are the same headers sent on other requests,
+   * except {@code Authorization} and {@code x-goog-user-project}, which are stripped even if
+   * configured through a user {@link HeaderProvider}.
+   */
+  private static Map<String, String> signedUrlHeaders(StorageOptions options) {
+    HeaderProvider internalHeaderProvider =
+        ApiClientHeaderProvider.newBuilder()
+            .setClientLibToken(
+                ServiceOptions.getGoogApiClientLibName(),
+                GaxProperties.getLibraryVersion(options.getClass()))
+            .build();
+    ImmutableMap.Builder<String, String> headers = ImmutableMap.builder();
+    for (Entry<String, String> e :
+        options.getMergedHeaderProvider(internalHeaderProvider).getHeaders().entrySet()) {
+      String key = e.getKey();
+      if (!"authorization".equalsIgnoreCase(key) && !"x-goog-user-project".equalsIgnoreCase(key)) {
+        headers.put(e);
+      }
+    }
+    return headers.build();
   }
 
   public Storage getStorage() {
     return storage;
+  }
+
+  @InternalApi
+  public HttpRequestFactory getSignedUrlRequestFactory() {
+    return signedUrlRequestFactory;
   }
 
   private static final class InvocationIdInitializer implements HttpRequestInitializer {
@@ -283,7 +361,7 @@ public class HttpStorageRpc implements StorageRpc {
         StorageObject storageObject, RpcBatch.Callback<Void> callback, Map<Option, ?> options) {
       try {
         if (currentBatchSize == MAX_BATCH_SIZE) {
-          batches.add(storage.batch());
+          batches.add(storage.batch(batchRequestInitializer));
           currentBatchSize = 0;
         }
         Delete call = deleteCall(storageObject, options);
@@ -302,7 +380,7 @@ public class HttpStorageRpc implements StorageRpc {
         Map<Option, ?> options) {
       try {
         if (currentBatchSize == MAX_BATCH_SIZE) {
-          batches.add(storage.batch());
+          batches.add(storage.batch(batchRequestInitializer));
           currentBatchSize = 0;
         }
         Patch call = patchCall(storageObject, options);
@@ -321,7 +399,7 @@ public class HttpStorageRpc implements StorageRpc {
         Map<Option, ?> options) {
       try {
         if (currentBatchSize == MAX_BATCH_SIZE) {
-          batches.add(storage.batch());
+          batches.add(storage.batch(batchRequestInitializer));
           currentBatchSize = 0;
         }
         Get call = getCall(storageObject, options);
@@ -1073,11 +1151,15 @@ public class HttpStorageRpc implements StorageRpc {
       req.getHeaders().setContentRange(String.format(Locale.US, "bytes */%s", totalBytes));
       req.setParser(storage.getObjectParser());
       HttpResponse response = req.execute();
-      // If the response is 200
-      if (response.getStatusCode() == 200) {
-        return response.parseAs(StorageObject.class);
-      } else {
-        throw buildStorageException(response.getStatusCode(), response.getStatusMessage());
+      try {
+        // If the response is 200
+        if (response.getStatusCode() == 200) {
+          return response.parseAs(StorageObject.class);
+        } else {
+          throw buildStorageException(response.getStatusCode(), response.getStatusMessage());
+        }
+      } finally {
+        response.disconnect();
       }
     } catch (IOException ex) {
       throw translate(ex);
@@ -1200,12 +1282,14 @@ public class HttpStorageRpc implements StorageRpc {
       setEncryptionHeaders(requestHeaders, "x-goog-encryption-", options);
       setExtraHeaders(Option.EXTRA_HEADERS.get(options), requestHeaders);
       HttpResponse response = httpRequest.execute();
-      if (response.getStatusCode() != 200) {
-        throw buildStorageException(response.getStatusCode(), response.getStatusMessage());
+      try {
+        if (response.getStatusCode() != 200) {
+          throw buildStorageException(response.getStatusCode(), response.getStatusMessage());
+        }
+        return response.getHeaders().getLocation();
+      } finally {
+        response.disconnect();
       }
-      String location = response.getHeaders().getLocation();
-      response.disconnect();
-      return location;
     } catch (IOException ex) {
       span.setStatus(Status.UNKNOWN.withDescription(ex.getMessage()));
       throw translate(ex);
@@ -1224,9 +1308,8 @@ public class HttpStorageRpc implements StorageRpc {
       url.set("uploadType", "resumable");
       String bytesArrayParameters = "";
       byte[] bytesArray = new byte[bytesArrayParameters.length()];
-      HttpRequestFactory requestFactory = storage.getRequestFactory();
       HttpRequest httpRequest =
-          requestFactory.buildPostRequest(
+          signedUrlRequestFactory.buildPostRequest(
               url, new ByteArrayContent("", bytesArray, 0, bytesArray.length));
       HttpHeaders requestHeaders = httpRequest.getHeaders();
       requestHeaders.set("X-Upload-Content-Type", "");
@@ -1236,12 +1319,14 @@ public class HttpStorageRpc implements StorageRpc {
       requestHeaders.remove("x-goog-api-client");
 
       HttpResponse response = httpRequest.execute();
-      if (response.getStatusCode() != 201) {
-        throw buildStorageException(response.getStatusCode(), response.getStatusMessage());
+      try {
+        if (response.getStatusCode() != 201) {
+          throw buildStorageException(response.getStatusCode(), response.getStatusMessage());
+        }
+        return response.getHeaders().getLocation();
+      } finally {
+        response.disconnect();
       }
-      String location = response.getHeaders().getLocation();
-      response.disconnect();
-      return location;
     } catch (IOException ex) {
       span.setStatus(Status.UNKNOWN.withDescription(ex.getMessage()));
       throw translate(ex);

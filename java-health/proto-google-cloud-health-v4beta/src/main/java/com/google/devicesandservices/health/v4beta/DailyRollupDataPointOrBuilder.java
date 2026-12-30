@@ -1111,6 +1111,226 @@ public interface DailyRollupDataPointOrBuilder
    *
    *
    * <pre>
+   * Returned by default when rolling up data points from the
+   * `mindfulness-session` data type.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue mindfulness_session = 30;
+   * </code>
+   *
+   * @return Whether the mindfulnessSession field is set.
+   */
+  boolean hasMindfulnessSession();
+
+  /**
+   *
+   *
+   * <pre>
+   * Returned by default when rolling up data points from the
+   * `mindfulness-session` data type.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue mindfulness_session = 30;
+   * </code>
+   *
+   * @return The mindfulnessSession.
+   */
+  com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue getMindfulnessSession();
+
+  /**
+   *
+   *
+   * <pre>
+   * Returned by default when rolling up data points from the
+   * `mindfulness-session` data type.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue mindfulness_session = 30;
+   * </code>
+   */
+  com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValueOrBuilder
+      getMindfulnessSessionOrBuilder();
+
+  /**
+   *
+   *
+   * <pre>
+   * Returned by default when rolling up data points from the `speed` data
+   * type.
+   * </pre>
+   *
+   * <code>.google.devicesandservices.health.v4beta.SpeedRollupValue speed = 31;</code>
+   *
+   * @return Whether the speed field is set.
+   */
+  boolean hasSpeed();
+
+  /**
+   *
+   *
+   * <pre>
+   * Returned by default when rolling up data points from the `speed` data
+   * type.
+   * </pre>
+   *
+   * <code>.google.devicesandservices.health.v4beta.SpeedRollupValue speed = 31;</code>
+   *
+   * @return The speed.
+   */
+  com.google.devicesandservices.health.v4beta.SpeedRollupValue getSpeed();
+
+  /**
+   *
+   *
+   * <pre>
+   * Returned by default when rolling up data points from the `speed` data
+   * type.
+   * </pre>
+   *
+   * <code>.google.devicesandservices.health.v4beta.SpeedRollupValue speed = 31;</code>
+   */
+  com.google.devicesandservices.health.v4beta.SpeedRollupValueOrBuilder getSpeedOrBuilder();
+
+  /**
+   *
+   *
+   * <pre>
+   * Returned by default when rolling up data points from the `step-cadence`
+   * data type.
+   * </pre>
+   *
+   * <code>.google.devicesandservices.health.v4beta.StepCadenceRollupValue step_cadence = 32;</code>
+   *
+   * @return Whether the stepCadence field is set.
+   */
+  boolean hasStepCadence();
+
+  /**
+   *
+   *
+   * <pre>
+   * Returned by default when rolling up data points from the `step-cadence`
+   * data type.
+   * </pre>
+   *
+   * <code>.google.devicesandservices.health.v4beta.StepCadenceRollupValue step_cadence = 32;</code>
+   *
+   * @return The stepCadence.
+   */
+  com.google.devicesandservices.health.v4beta.StepCadenceRollupValue getStepCadence();
+
+  /**
+   *
+   *
+   * <pre>
+   * Returned by default when rolling up data points from the `step-cadence`
+   * data type.
+   * </pre>
+   *
+   * <code>.google.devicesandservices.health.v4beta.StepCadenceRollupValue step_cadence = 32;</code>
+   */
+  com.google.devicesandservices.health.v4beta.StepCadenceRollupValueOrBuilder
+      getStepCadenceOrBuilder();
+
+  /**
+   *
+   *
+   * <pre>
+   * Returned by default when rolling up data points from the `stride-length`
+   * data type.
+   * </pre>
+   *
+   * <code>.google.devicesandservices.health.v4beta.StrideLengthRollupValue stride_length = 33;
+   * </code>
+   *
+   * @return Whether the strideLength field is set.
+   */
+  boolean hasStrideLength();
+
+  /**
+   *
+   *
+   * <pre>
+   * Returned by default when rolling up data points from the `stride-length`
+   * data type.
+   * </pre>
+   *
+   * <code>.google.devicesandservices.health.v4beta.StrideLengthRollupValue stride_length = 33;
+   * </code>
+   *
+   * @return The strideLength.
+   */
+  com.google.devicesandservices.health.v4beta.StrideLengthRollupValue getStrideLength();
+
+  /**
+   *
+   *
+   * <pre>
+   * Returned by default when rolling up data points from the `stride-length`
+   * data type.
+   * </pre>
+   *
+   * <code>.google.devicesandservices.health.v4beta.StrideLengthRollupValue stride_length = 33;
+   * </code>
+   */
+  com.google.devicesandservices.health.v4beta.StrideLengthRollupValueOrBuilder
+      getStrideLengthOrBuilder();
+
+  /**
+   *
+   *
+   * <pre>
+   * Returned by default when rolling up data points from the
+   * `running-vertical-oscillation` data type.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue running_vertical_oscillation = 34;
+   * </code>
+   *
+   * @return Whether the runningVerticalOscillation field is set.
+   */
+  boolean hasRunningVerticalOscillation();
+
+  /**
+   *
+   *
+   * <pre>
+   * Returned by default when rolling up data points from the
+   * `running-vertical-oscillation` data type.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue running_vertical_oscillation = 34;
+   * </code>
+   *
+   * @return The runningVerticalOscillation.
+   */
+  com.google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue
+      getRunningVerticalOscillation();
+
+  /**
+   *
+   *
+   * <pre>
+   * Returned by default when rolling up data points from the
+   * `running-vertical-oscillation` data type.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue running_vertical_oscillation = 34;
+   * </code>
+   */
+  com.google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValueOrBuilder
+      getRunningVerticalOscillationOrBuilder();
+
+  /**
+   *
+   *
+   * <pre>
    * Start time of the window this value aggregates over
    * </pre>
    *

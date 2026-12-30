@@ -11,5 +11,6 @@
   "repo_short": "java-bigquerydatatransfer",
   "distribution_name": "com.google.cloud:google-cloud-bigquerydatatransfer",
   "api_id": "bigquerydatatransfer.googleapis.com",
-  "library_type": "GAPIC_AUTO"
+  "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/savedsearches/559654"
 }

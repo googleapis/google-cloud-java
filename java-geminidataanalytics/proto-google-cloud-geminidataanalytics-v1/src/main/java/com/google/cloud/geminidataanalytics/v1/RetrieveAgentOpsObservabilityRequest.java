@@ -82,8 +82,8 @@ public final class RetrieveAgentOpsObservabilityRequest extends com.google.proto
    *
    *
    * <pre>
-   * Required. Parent value for RetrieveAgentOpsObservabilityRequest.
-   * Format: projects/{project}/locations/{location}
+   * Required. The project and location for which to retrieve agent
+   * observability settings. Format: `projects/{project}/locations/{location}`
    * </pre>
    *
    * <code>
@@ -109,8 +109,8 @@ public final class RetrieveAgentOpsObservabilityRequest extends com.google.proto
    *
    *
    * <pre>
-   * Required. Parent value for RetrieveAgentOpsObservabilityRequest.
-   * Format: projects/{project}/locations/{location}
+   * Required. The project and location for which to retrieve agent
+   * observability settings. Format: `projects/{project}/locations/{location}`
    * </pre>
    *
    * <code>
@@ -142,7 +142,7 @@ public final class RetrieveAgentOpsObservabilityRequest extends com.google.proto
    *
    * <pre>
    * Required. The data source type for which to retrieve observability
-   * settings. Examples: "bigquery", "looker"
+   * settings. The only supported value is `bigquery`.
    * </pre>
    *
    * <code>string data_source_type = 2 [(.google.api.field_behavior) = REQUIRED];</code>
@@ -167,7 +167,7 @@ public final class RetrieveAgentOpsObservabilityRequest extends com.google.proto
    *
    * <pre>
    * Required. The data source type for which to retrieve observability
-   * settings. Examples: "bigquery", "looker"
+   * settings. The only supported value is `bigquery`.
    * </pre>
    *
    * <code>string data_source_type = 2 [(.google.api.field_behavior) = REQUIRED];</code>
@@ -546,8 +546,8 @@ public final class RetrieveAgentOpsObservabilityRequest extends com.google.proto
      *
      *
      * <pre>
-     * Required. Parent value for RetrieveAgentOpsObservabilityRequest.
-     * Format: projects/{project}/locations/{location}
+     * Required. The project and location for which to retrieve agent
+     * observability settings. Format: `projects/{project}/locations/{location}`
      * </pre>
      *
      * <code>
@@ -572,8 +572,8 @@ public final class RetrieveAgentOpsObservabilityRequest extends com.google.proto
      *
      *
      * <pre>
-     * Required. Parent value for RetrieveAgentOpsObservabilityRequest.
-     * Format: projects/{project}/locations/{location}
+     * Required. The project and location for which to retrieve agent
+     * observability settings. Format: `projects/{project}/locations/{location}`
      * </pre>
      *
      * <code>
@@ -598,8 +598,8 @@ public final class RetrieveAgentOpsObservabilityRequest extends com.google.proto
      *
      *
      * <pre>
-     * Required. Parent value for RetrieveAgentOpsObservabilityRequest.
-     * Format: projects/{project}/locations/{location}
+     * Required. The project and location for which to retrieve agent
+     * observability settings. Format: `projects/{project}/locations/{location}`
      * </pre>
      *
      * <code>
@@ -623,8 +623,8 @@ public final class RetrieveAgentOpsObservabilityRequest extends com.google.proto
      *
      *
      * <pre>
-     * Required. Parent value for RetrieveAgentOpsObservabilityRequest.
-     * Format: projects/{project}/locations/{location}
+     * Required. The project and location for which to retrieve agent
+     * observability settings. Format: `projects/{project}/locations/{location}`
      * </pre>
      *
      * <code>
@@ -644,8 +644,8 @@ public final class RetrieveAgentOpsObservabilityRequest extends com.google.proto
      *
      *
      * <pre>
-     * Required. Parent value for RetrieveAgentOpsObservabilityRequest.
-     * Format: projects/{project}/locations/{location}
+     * Required. The project and location for which to retrieve agent
+     * observability settings. Format: `projects/{project}/locations/{location}`
      * </pre>
      *
      * <code>
@@ -673,7 +673,7 @@ public final class RetrieveAgentOpsObservabilityRequest extends com.google.proto
      *
      * <pre>
      * Required. The data source type for which to retrieve observability
-     * settings. Examples: "bigquery", "looker"
+     * settings. The only supported value is `bigquery`.
      * </pre>
      *
      * <code>string data_source_type = 2 [(.google.api.field_behavior) = REQUIRED];</code>
@@ -697,7 +697,7 @@ public final class RetrieveAgentOpsObservabilityRequest extends com.google.proto
      *
      * <pre>
      * Required. The data source type for which to retrieve observability
-     * settings. Examples: "bigquery", "looker"
+     * settings. The only supported value is `bigquery`.
      * </pre>
      *
      * <code>string data_source_type = 2 [(.google.api.field_behavior) = REQUIRED];</code>
@@ -721,7 +721,7 @@ public final class RetrieveAgentOpsObservabilityRequest extends com.google.proto
      *
      * <pre>
      * Required. The data source type for which to retrieve observability
-     * settings. Examples: "bigquery", "looker"
+     * settings. The only supported value is `bigquery`.
      * </pre>
      *
      * <code>string data_source_type = 2 [(.google.api.field_behavior) = REQUIRED];</code>
@@ -744,7 +744,7 @@ public final class RetrieveAgentOpsObservabilityRequest extends com.google.proto
      *
      * <pre>
      * Required. The data source type for which to retrieve observability
-     * settings. Examples: "bigquery", "looker"
+     * settings. The only supported value is `bigquery`.
      * </pre>
      *
      * <code>string data_source_type = 2 [(.google.api.field_behavior) = REQUIRED];</code>
@@ -763,7 +763,7 @@ public final class RetrieveAgentOpsObservabilityRequest extends com.google.proto
      *
      * <pre>
      * Required. The data source type for which to retrieve observability
-     * settings. Examples: "bigquery", "looker"
+     * settings. The only supported value is `bigquery`.
      * </pre>
      *
      * <code>string data_source_type = 2 [(.google.api.field_behavior) = REQUIRED];</code>

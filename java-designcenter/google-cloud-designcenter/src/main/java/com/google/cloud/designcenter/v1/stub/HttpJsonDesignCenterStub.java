@@ -90,8 +90,12 @@ import com.google.cloud.designcenter.v1.ExportApplicationTemplateRevisionIaCRequ
 import com.google.cloud.designcenter.v1.ExportApplicationTemplateRevisionIaCResponse;
 import com.google.cloud.designcenter.v1.FetchApplicationAssessmentReportRequest;
 import com.google.cloud.designcenter.v1.FetchApplicationAssessmentReportResponse;
+import com.google.cloud.designcenter.v1.FetchCatalogTemplateRevisionAssessmentReportRequest;
+import com.google.cloud.designcenter.v1.FetchCatalogTemplateRevisionAssessmentReportResponse;
 import com.google.cloud.designcenter.v1.FetchFrameworksRequest;
 import com.google.cloud.designcenter.v1.FetchFrameworksResponse;
+import com.google.cloud.designcenter.v1.FetchSharedTemplateRevisionAssessmentReportRequest;
+import com.google.cloud.designcenter.v1.FetchSharedTemplateRevisionAssessmentReportResponse;
 import com.google.cloud.designcenter.v1.GenerateApplicationAssessmentReportRequest;
 import com.google.cloud.designcenter.v1.GenerateApplicationAssessmentReportResponse;
 import com.google.cloud.designcenter.v1.GenerateApplicationIaCRequest;
@@ -2095,6 +2099,49 @@ public class HttpJsonDesignCenterStub extends DesignCenterStub {
                       .build())
               .build();
 
+  private static final ApiMethodDescriptor<
+          FetchSharedTemplateRevisionAssessmentReportRequest,
+          FetchSharedTemplateRevisionAssessmentReportResponse>
+      fetchSharedTemplateRevisionAssessmentReportMethodDescriptor =
+          ApiMethodDescriptor
+              .<FetchSharedTemplateRevisionAssessmentReportRequest,
+                  FetchSharedTemplateRevisionAssessmentReportResponse>
+                  newBuilder()
+              .setFullMethodName(
+                  "google.cloud.designcenter.v1.DesignCenter/FetchSharedTemplateRevisionAssessmentReport")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter
+                      .<FetchSharedTemplateRevisionAssessmentReportRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=projects/*/locations/*/spaces/*/sharedTemplates/*/revisions/*}:fetchAssessmentReport",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<FetchSharedTemplateRevisionAssessmentReportRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<FetchSharedTemplateRevisionAssessmentReportRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser
+                      .<FetchSharedTemplateRevisionAssessmentReportResponse>newBuilder()
+                      .setDefaultInstance(
+                          FetchSharedTemplateRevisionAssessmentReportResponse.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
   private static final ApiMethodDescriptor<CreateCatalogTemplateRevisionRequest, Operation>
       createCatalogTemplateRevisionMethodDescriptor =
           ApiMethodDescriptor.<CreateCatalogTemplateRevisionRequest, Operation>newBuilder()
@@ -2218,6 +2265,49 @@ public class HttpJsonDesignCenterStub extends DesignCenterStub {
               .setResponseParser(
                   ProtoMessageResponseParser.<ListCatalogTemplateRevisionsResponse>newBuilder()
                       .setDefaultInstance(ListCatalogTemplateRevisionsResponse.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<
+          FetchCatalogTemplateRevisionAssessmentReportRequest,
+          FetchCatalogTemplateRevisionAssessmentReportResponse>
+      fetchCatalogTemplateRevisionAssessmentReportMethodDescriptor =
+          ApiMethodDescriptor
+              .<FetchCatalogTemplateRevisionAssessmentReportRequest,
+                  FetchCatalogTemplateRevisionAssessmentReportResponse>
+                  newBuilder()
+              .setFullMethodName(
+                  "google.cloud.designcenter.v1.DesignCenter/FetchCatalogTemplateRevisionAssessmentReport")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter
+                      .<FetchCatalogTemplateRevisionAssessmentReportRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=projects/*/locations/*/spaces/*/catalogs/*/templates/*/revisions/*}:fetchAssessmentReport",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<FetchCatalogTemplateRevisionAssessmentReportRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<FetchCatalogTemplateRevisionAssessmentReportRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser
+                      .<FetchCatalogTemplateRevisionAssessmentReportResponse>newBuilder()
+                      .setDefaultInstance(
+                          FetchCatalogTemplateRevisionAssessmentReportResponse.getDefaultInstance())
                       .setDefaultTypeRegistry(typeRegistry)
                       .build())
               .build();
@@ -3623,6 +3713,10 @@ public class HttpJsonDesignCenterStub extends DesignCenterStub {
   private final UnaryCallable<
           ListSharedTemplateRevisionsRequest, ListSharedTemplateRevisionsPagedResponse>
       listSharedTemplateRevisionsPagedCallable;
+  private final UnaryCallable<
+          FetchSharedTemplateRevisionAssessmentReportRequest,
+          FetchSharedTemplateRevisionAssessmentReportResponse>
+      fetchSharedTemplateRevisionAssessmentReportCallable;
   private final UnaryCallable<CreateCatalogTemplateRevisionRequest, Operation>
       createCatalogTemplateRevisionCallable;
   private final OperationCallable<
@@ -3636,6 +3730,10 @@ public class HttpJsonDesignCenterStub extends DesignCenterStub {
   private final UnaryCallable<
           ListCatalogTemplateRevisionsRequest, ListCatalogTemplateRevisionsPagedResponse>
       listCatalogTemplateRevisionsPagedCallable;
+  private final UnaryCallable<
+          FetchCatalogTemplateRevisionAssessmentReportRequest,
+          FetchCatalogTemplateRevisionAssessmentReportResponse>
+      fetchCatalogTemplateRevisionAssessmentReportCallable;
   private final UnaryCallable<DeleteCatalogTemplateRevisionRequest, Operation>
       deleteCatalogTemplateRevisionCallable;
   private final OperationCallable<DeleteCatalogTemplateRevisionRequest, Empty, OperationMetadata>
@@ -4449,6 +4547,24 @@ public class HttpJsonDesignCenterStub extends DesignCenterStub {
                     })
                 .setResourceNameExtractor(request -> request.getParent())
                 .build();
+    HttpJsonCallSettings<
+            FetchSharedTemplateRevisionAssessmentReportRequest,
+            FetchSharedTemplateRevisionAssessmentReportResponse>
+        fetchSharedTemplateRevisionAssessmentReportTransportSettings =
+            HttpJsonCallSettings
+                .<FetchSharedTemplateRevisionAssessmentReportRequest,
+                    FetchSharedTemplateRevisionAssessmentReportResponse>
+                    newBuilder()
+                .setMethodDescriptor(fetchSharedTemplateRevisionAssessmentReportMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
     HttpJsonCallSettings<CreateCatalogTemplateRevisionRequest, Operation>
         createCatalogTemplateRevisionTransportSettings =
             HttpJsonCallSettings.<CreateCatalogTemplateRevisionRequest, Operation>newBuilder()
@@ -4490,6 +4606,24 @@ public class HttpJsonDesignCenterStub extends DesignCenterStub {
                       return builder.build();
                     })
                 .setResourceNameExtractor(request -> request.getParent())
+                .build();
+    HttpJsonCallSettings<
+            FetchCatalogTemplateRevisionAssessmentReportRequest,
+            FetchCatalogTemplateRevisionAssessmentReportResponse>
+        fetchCatalogTemplateRevisionAssessmentReportTransportSettings =
+            HttpJsonCallSettings
+                .<FetchCatalogTemplateRevisionAssessmentReportRequest,
+                    FetchCatalogTemplateRevisionAssessmentReportResponse>
+                    newBuilder()
+                .setMethodDescriptor(fetchCatalogTemplateRevisionAssessmentReportMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
                 .build();
     HttpJsonCallSettings<DeleteCatalogTemplateRevisionRequest, Operation>
         deleteCatalogTemplateRevisionTransportSettings =
@@ -5204,6 +5338,11 @@ public class HttpJsonDesignCenterStub extends DesignCenterStub {
             listSharedTemplateRevisionsTransportSettings,
             settings.listSharedTemplateRevisionsSettings(),
             clientContext);
+    this.fetchSharedTemplateRevisionAssessmentReportCallable =
+        callableFactory.createUnaryCallable(
+            fetchSharedTemplateRevisionAssessmentReportTransportSettings,
+            settings.fetchSharedTemplateRevisionAssessmentReportSettings(),
+            clientContext);
     this.createCatalogTemplateRevisionCallable =
         callableFactory.createUnaryCallable(
             createCatalogTemplateRevisionTransportSettings,
@@ -5229,6 +5368,11 @@ public class HttpJsonDesignCenterStub extends DesignCenterStub {
         callableFactory.createPagedCallable(
             listCatalogTemplateRevisionsTransportSettings,
             settings.listCatalogTemplateRevisionsSettings(),
+            clientContext);
+    this.fetchCatalogTemplateRevisionAssessmentReportCallable =
+        callableFactory.createUnaryCallable(
+            fetchCatalogTemplateRevisionAssessmentReportTransportSettings,
+            settings.fetchCatalogTemplateRevisionAssessmentReportSettings(),
             clientContext);
     this.deleteCatalogTemplateRevisionCallable =
         callableFactory.createUnaryCallable(
@@ -5517,9 +5661,11 @@ public class HttpJsonDesignCenterStub extends DesignCenterStub {
     methodDescriptors.add(listSharedTemplatesMethodDescriptor);
     methodDescriptors.add(getSharedTemplateRevisionMethodDescriptor);
     methodDescriptors.add(listSharedTemplateRevisionsMethodDescriptor);
+    methodDescriptors.add(fetchSharedTemplateRevisionAssessmentReportMethodDescriptor);
     methodDescriptors.add(createCatalogTemplateRevisionMethodDescriptor);
     methodDescriptors.add(getCatalogTemplateRevisionMethodDescriptor);
     methodDescriptors.add(listCatalogTemplateRevisionsMethodDescriptor);
+    methodDescriptors.add(fetchCatalogTemplateRevisionAssessmentReportMethodDescriptor);
     methodDescriptors.add(deleteCatalogTemplateRevisionMethodDescriptor);
     methodDescriptors.add(createApplicationMethodDescriptor);
     methodDescriptors.add(getApplicationMethodDescriptor);
@@ -5946,6 +6092,14 @@ public class HttpJsonDesignCenterStub extends DesignCenterStub {
   }
 
   @Override
+  public UnaryCallable<
+          FetchSharedTemplateRevisionAssessmentReportRequest,
+          FetchSharedTemplateRevisionAssessmentReportResponse>
+      fetchSharedTemplateRevisionAssessmentReportCallable() {
+    return fetchSharedTemplateRevisionAssessmentReportCallable;
+  }
+
+  @Override
   public UnaryCallable<CreateCatalogTemplateRevisionRequest, Operation>
       createCatalogTemplateRevisionCallable() {
     return createCatalogTemplateRevisionCallable;
@@ -5975,6 +6129,14 @@ public class HttpJsonDesignCenterStub extends DesignCenterStub {
           ListCatalogTemplateRevisionsRequest, ListCatalogTemplateRevisionsPagedResponse>
       listCatalogTemplateRevisionsPagedCallable() {
     return listCatalogTemplateRevisionsPagedCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          FetchCatalogTemplateRevisionAssessmentReportRequest,
+          FetchCatalogTemplateRevisionAssessmentReportResponse>
+      fetchCatalogTemplateRevisionAssessmentReportCallable() {
+    return fetchCatalogTemplateRevisionAssessmentReportCallable;
   }
 
   @Override

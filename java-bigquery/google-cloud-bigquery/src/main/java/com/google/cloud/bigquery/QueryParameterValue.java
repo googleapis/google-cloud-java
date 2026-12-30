@@ -577,7 +577,8 @@ public abstract class QueryParameterValue implements Serializable {
       // matches the fraction section as long as they are digits.
       if (fraction.length() > 12) {
         throw new IllegalArgumentException(
-            "Fractional second portion of ISO8601 only supports up to picosecond (12 digits) in BigQuery");
+            "Fractional second portion of ISO8601 only supports up to picosecond (12 digits) in"
+                + " BigQuery");
       }
 
       // Replace the entire fractional second portion with just the nanosecond portion.

@@ -20,19 +20,28 @@ import static com.google.cloud.spanner.jdbc.JdbcDriver.SPANNER_OMNI_URL_PATTERN;
 import static com.google.common.truth.Truth.assertThat;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
+import com.google.auth.oauth2.GoogleCredentials;
+import com.google.cloud.NoCredentials;
 import com.google.cloud.ServiceOptions;
 import com.google.cloud.spanner.MockSpannerServiceImpl;
 import com.google.cloud.spanner.connection.ConnectionOptions;
 import com.google.cloud.spanner.connection.ConnectionOptionsHelper;
+import com.google.cloud.spanner.connection.ConnectionOptionsTest;
+import com.google.cloud.spanner.connection.ConnectionProperties;
+import com.google.cloud.spanner.connection.ConnectionPropertyValue;
 import com.google.cloud.spanner.connection.SpannerPool;
+import com.google.cloud.spanner.omni.SpannerOmniCredentials;
 import com.google.common.collect.Collections2;
 import com.google.common.collect.ImmutableList;
+import com.google.common.io.BaseEncoding;
 import com.google.rpc.Code;
 import io.grpc.Context;
 import io.grpc.Contexts;
@@ -44,8 +53,10 @@ import io.grpc.ServerCallHandler;
 import io.grpc.ServerInterceptor;
 import io.grpc.netty.shaded.io.grpc.netty.NettyServerBuilder;
 import io.opentelemetry.api.OpenTelemetry;
+import java.io.File;
 import java.io.IOException;
 import java.net.InetSocketAddress;
+import java.nio.file.Files;
 import java.sql.Connection;
 import java.sql.Driver;
 import java.sql.DriverManager;
@@ -174,7 +185,8 @@ public class JdbcDriverTest {
     } catch (SQLException e) {
       assertThat(e.getMessage())
           .contains(
-              "Specify only one of credentialsUrl, encodedCredentials, credentialsProvider and OAuth token");
+              "Specify only one of credentialsUrl, encodedCredentials, credentialsProvider and"
+                  + " OAuth token");
     }
   }
 
@@ -285,19 +297,49 @@ public class JdbcDriverTest {
 
   @Test
   public void testPasswordWithSemicolons() throws SQLException {
-    String url =
+    String omniUrl =
+        String.format(
+            "cloudspanner://localhost:%d/projects/p/instances/i/databases/d;usePlainText=true;type=omni;username=test-user",
+            server.getPort());
+    Properties properties = new Properties();
+    properties.setProperty("password", "secret;password=123;foo=bar");
+    ConnectionOptions options = JdbcDriver.buildConnectionOptions(omniUrl, properties);
+    ConnectionOptions expectedOptions =
+        ConnectionOptions.newBuilder()
+            .setUri(omniUrl)
+            .setConnectionPropertyValue(
+                ConnectionPropertyValue.of(
+                    ConnectionProperties.PASSWORD, "secret;password=123;foo=bar"))
+            .build();
+    ConnectionOptions truncatedPasswordOptions =
+        ConnectionOptions.newBuilder()
+            .setUri(omniUrl)
+            .setConnectionPropertyValue(
+                ConnectionPropertyValue.of(ConnectionProperties.PASSWORD, "secret"))
+            .build();
+    assertTrue(options.getCredentials() instanceof SpannerOmniCredentials);
+    assertEquals(expectedOptions.getCredentials(), options.getCredentials());
+    assertNotEquals(truncatedPasswordOptions.getCredentials(), options.getCredentials());
+    assertEquals("", ConnectionOptionsHelper.getInitialPropertyValue(options, "password"));
+    assertFalse(options.getUri(), options.getUri().contains("secret;password=123;foo=bar"));
+
+    String liveUrl =
         String.format(
             "jdbc:cloudspanner://localhost:%d/projects/p/instances/i/databases/d;usePlainText=true;credentials=%s",
             server.getPort(), TEST_KEY_PATH);
-    Properties properties = new Properties();
-    properties.setProperty("password", "secret;password=123;foo=bar");
-    try (Connection connection = DriverManager.getConnection(url, properties)) {
+    try (Connection connection = DriverManager.getConnection(liveUrl, properties)) {
       assertFalse(connection.isClosed());
       JdbcConnection jdbcConnection = connection.unwrap(JdbcConnection.class);
       assertEquals(
-          "secret;password=123;foo=bar",
+          "",
           ConnectionOptionsHelper.getInitialPropertyValue(
               jdbcConnection.getConnectionOptions(), "password"));
+      assertFalse(
+          jdbcConnection.getConnectionUrl(),
+          jdbcConnection.getConnectionUrl().contains("secret;password=123;foo=bar"));
+      assertFalse(
+          connection.getMetaData().getURL(),
+          connection.getMetaData().getURL().contains("secret;password=123;foo=bar"));
     }
   }
 
@@ -1153,5 +1195,414 @@ public class JdbcDriverTest {
     assertEquals(Code.INVALID_ARGUMENT_VALUE, sqlException.getErrorCode());
     assertTrue(
         sqlException.getMessage(), sqlException.getMessage().contains("Invalid universe domain"));
+  }
+
+  @Test
+  public void testDefaultSequenceKindPropertyValidation() throws SQLException {
+    String baseUrl =
+        String.format(
+            "jdbc:cloudspanner://localhost:%d/projects/p/instances/i/databases/d;usePlainText=true;credentials=%s",
+            server.getPort(), TEST_KEY_PATH);
+
+    for (String valid :
+        new String[] {
+          "bit_reversed_positive",
+          "BIT_REVERSED_POSITIVE",
+          "bit_reversed_positive_v2",
+          "_CUSTOM_KIND_2",
+          ""
+        }) {
+      Properties props = new Properties();
+      props.setProperty("defaultSequenceKind", valid);
+      try (Connection connection = DriverManager.getConnection(baseUrl, props)) {
+        assertEquals(
+            valid,
+            ConnectionOptionsHelper.getInitialPropertyValue(
+                connection.unwrap(JdbcConnection.class).getConnectionOptions(),
+                "defaultsequencekind"));
+      }
+    }
+
+    try (Connection connection =
+        DriverManager.getConnection(baseUrl + ";defaultSequenceKind=", null)) {
+      assertEquals(
+          "",
+          ConnectionOptionsHelper.getInitialPropertyValue(
+              connection.unwrap(JdbcConnection.class).getConnectionOptions(),
+              "defaultsequencekind"));
+    }
+
+    Properties invalidProps = new Properties();
+    invalidProps.setProperty(
+        "defaultSequenceKind",
+        "bit_reversed_positive', enable_drop_protection=false, version_retention_period='1h");
+    SQLException propsException =
+        assertThrows(SQLException.class, () -> DriverManager.getConnection(baseUrl, invalidProps));
+    assertEquals(Code.INVALID_ARGUMENT_VALUE, propsException.getErrorCode());
+    assertTrue(
+        propsException.getMessage(), propsException.getMessage().contains("defaultsequencekind"));
+
+    SQLException urlException =
+        assertThrows(
+            SQLException.class,
+            () ->
+                DriverManager.getConnection(
+                    baseUrl + ";defaultSequenceKind=bit_reversed_positive', drop=true", null));
+    assertEquals(Code.INVALID_ARGUMENT_VALUE, urlException.getErrorCode());
+    assertTrue(
+        urlException.getMessage(), urlException.getMessage().contains("defaultsequencekind"));
+  }
+
+  @Test
+  public void testConnectInvalidUrlDoesNotLeakSecrets() {
+    String[] invalidUrls =
+        new String[] {
+          "jdbc:cloudspanner://not-a-valid-path?oauthToken=driver-secret-token;password=driver-secret-pass",
+          "jdbc:cloudspanner://user:driver-userinfo-secret@localhost:9010/projects/p/instances/i/databases/d",
+          "jdbc:cloudspanner://invalid-path&oauthToken=driver-delimited-secret",
+        };
+    String[] secrets =
+        new String[] {
+          "driver-secret-token", "driver-userinfo-secret", "driver-delimited-secret",
+        };
+    for (int index = 0; index < invalidUrls.length; index++) {
+      String invalidUrl = invalidUrls[index];
+      String secret = secrets[index];
+      SQLException exception =
+          assertThrows(SQLException.class, () -> DriverManager.getConnection(invalidUrl));
+      assertEquals(Code.INVALID_ARGUMENT_VALUE, exception.getErrorCode());
+      assertTrue(
+          exception.getMessage(),
+          exception.getMessage().contains(ConnectionOptionsHelper.getJdbcUrlFormatDescription()));
+      assertFalse(exception.getMessage(), exception.getMessage().contains(secret));
+      assertFalse(exception.getMessage(), exception.getMessage().contains("driver-secret-pass"));
+    }
+  }
+
+  @Test
+  public void testConnectionUrlAndMetaDataRedactInlineSecrets() throws Throwable {
+    for (String scheme : new String[] {"jdbc:cloudspanner:", "jdbc:spanner:"}) {
+      String baseUrl =
+          String.format(
+              "%s//localhost:%d/projects/p/instances/i/databases/d?usePlainText=true",
+              scheme, server.getPort());
+      String oauthAndPasswordUrl =
+          baseUrl
+              + ";autocommit=false;oauthToken=jdbc-secret-oauth-token;password=jdbc-secret-password";
+      String expectedRedactedUrl =
+          baseUrl + ";autocommit=false;oauthToken=REDACTED;password=REDACTED";
+      try (Connection connection = DriverManager.getConnection(oauthAndPasswordUrl)) {
+        CloudSpannerJdbcConnection spannerConnection =
+            connection.unwrap(CloudSpannerJdbcConnection.class);
+        String metaDataUrl = connection.getMetaData().getURL();
+        assertEquals(expectedRedactedUrl, spannerConnection.getConnectionUrl());
+        assertEquals(expectedRedactedUrl, metaDataUrl);
+        assertFalse(metaDataUrl.contains("jdbc-secret-oauth-token"));
+        assertFalse(metaDataUrl.contains("jdbc-secret-password"));
+        assertFalse(connection.getAutoCommit());
+
+        // Reconnecting with the redacted URL retains oauthToken=REDACTED (does not silently fall
+        // back to Application Default Credentials).
+        assertTrue(JdbcDriver.getRegisteredDriver().acceptsURL(metaDataUrl));
+        try (Connection reconnected = DriverManager.getConnection(metaDataUrl)) {
+          JdbcConnection reconnectedJdbc = reconnected.unwrap(JdbcConnection.class);
+          assertEquals(
+              "REDACTED",
+              ((GoogleCredentials) reconnectedJdbc.getConnectionOptions().getCredentials())
+                  .getAccessToken()
+                  .getTokenValue());
+        }
+      }
+    }
+
+    // Inline OAuth token combined with Properties-supplied password.
+    String baseUrl =
+        String.format(
+            "jdbc:cloudspanner://localhost:%d/projects/p/instances/i/databases/d?usePlainText=true",
+            server.getPort());
+    Properties properties = new Properties();
+    properties.setProperty("password", "jdbc-props-secret-password");
+    try (Connection connection =
+        DriverManager.getConnection(baseUrl + ";oauthToken=jdbc-inline-secret", properties)) {
+      String expectedUrl = baseUrl + ";oauthToken=REDACTED";
+      CloudSpannerJdbcConnection spannerConnection =
+          connection.unwrap(CloudSpannerJdbcConnection.class);
+      assertEquals(expectedUrl, spannerConnection.getConnectionUrl());
+      assertEquals(expectedUrl, connection.getMetaData().getURL());
+      assertFalse(spannerConnection.getConnectionUrl().contains("jdbc-inline-secret"));
+      assertFalse(spannerConnection.getConnectionUrl().contains("jdbc-props-secret-password"));
+    }
+
+    // Encoded credentials are redacted and passing the redacted URL back fails closed instead of
+    // silently falling back to Application Default Credentials.
+    ConnectionOptionsTest.runWithSystemPropertyEnabled(
+        ConnectionOptions.ENABLE_ENCODED_CREDENTIALS_SYSTEM_PROPERTY,
+        () -> {
+          String encoded =
+              BaseEncoding.base64Url().encode(Files.readAllBytes(new File(TEST_KEY_PATH).toPath()));
+          String encodedUrl = baseUrl + ";encodedCredentials=" + encoded;
+          String expectedEncodedUrl = baseUrl + ";encodedCredentials=REDACTED";
+          try (Connection connection = DriverManager.getConnection(encodedUrl)) {
+            CloudSpannerJdbcConnection spannerConnection =
+                connection.unwrap(CloudSpannerJdbcConnection.class);
+            String metaDataUrl = connection.getMetaData().getURL();
+            assertEquals(expectedEncodedUrl, spannerConnection.getConnectionUrl());
+            assertEquals(expectedEncodedUrl, metaDataUrl);
+            assertFalse(metaDataUrl.contains(encoded));
+
+            SQLException failClosedException =
+                assertThrows(SQLException.class, () -> DriverManager.getConnection(metaDataUrl));
+            assertEquals(Code.INVALID_ARGUMENT_VALUE, failClosedException.getErrorCode());
+          }
+        });
+  }
+
+  @Test
+  public void testConnectionUrlAndMetaDataPreserveFilePaths() throws SQLException {
+    String baseUrl =
+        String.format(
+            "jdbc:cloudspanner://localhost:%d/projects/p/instances/i/databases/d?usePlainText=true",
+            server.getPort());
+
+    // Credentials file path stays intact so reconnecting with getURL() uses the same credentials.
+    String credentialsUrl = baseUrl + ";credentials=" + TEST_KEY_PATH;
+    try (Connection connection = DriverManager.getConnection(credentialsUrl)) {
+      CloudSpannerJdbcConnection spannerConnection =
+          connection.unwrap(CloudSpannerJdbcConnection.class);
+      String metaDataUrl = connection.getMetaData().getURL();
+      assertEquals(credentialsUrl, spannerConnection.getConnectionUrl());
+      assertEquals(credentialsUrl, metaDataUrl);
+
+      try (Connection reconnected = DriverManager.getConnection(metaDataUrl)) {
+        JdbcConnection reconnectedJdbc = reconnected.unwrap(JdbcConnection.class);
+        assertEquals(TEST_KEY_PATH, reconnectedJdbc.getConnectionOptions().getCredentialsUrl());
+      }
+    }
+  }
+
+  @Test
+  public void testMalformedUriAndPropertiesKeysDoNotLeakSecrets() throws SQLException {
+    String baseUrl =
+        String.format(
+            "jdbc:cloudspanner://localhost:%d/projects/p/instances/i/databases/d?usePlainText=true",
+            server.getPort());
+
+    // Lenient URI with malformed valueless and blank-key segments reports <malformed property>
+    // in SQLWarning and omits them from getConnectionUrl().
+    try (Connection connection =
+        DriverManager.getConnection(
+            baseUrl + ";lenient=true;password=ab;secret-tail;=secret-blank-key")) {
+      SQLWarning warning = connection.getWarnings();
+      assertNotNull(warning);
+      assertTrue(warning.getMessage(), warning.getMessage().contains("<malformed property>"));
+      assertFalse(warning.getMessage(), warning.getMessage().contains("secret-tail"));
+      assertFalse(warning.getMessage(), warning.getMessage().contains("secret-blank-key"));
+
+      CloudSpannerJdbcConnection spannerConnection =
+          connection.unwrap(CloudSpannerJdbcConnection.class);
+      assertEquals(
+          baseUrl + ";lenient=true;password=REDACTED", spannerConnection.getConnectionUrl());
+    }
+
+    // Delimiter-containing or blank unknown keys in Properties are also sanitized to
+    // <malformed property> in both strict errors and lenient warnings.
+    Properties strictProperties = new Properties();
+    strictProperties.setProperty("foo&oauthToken=secret-prop-key", "value");
+    strictProperties.setProperty("   ", "secret-blank-prop-value");
+    SQLException strictException =
+        assertThrows(
+            SQLException.class, () -> DriverManager.getConnection(baseUrl, strictProperties));
+    assertEquals(Code.INVALID_ARGUMENT_VALUE, strictException.getErrorCode());
+    assertTrue(
+        strictException.getMessage(),
+        strictException.getMessage().contains("<malformed property>"));
+    assertFalse(
+        strictException.getMessage(), strictException.getMessage().contains("secret-prop-key"));
+    assertFalse(
+        strictException.getMessage(),
+        strictException.getMessage().contains("secret-blank-prop-value"));
+
+    Properties lenientProperties = new Properties();
+    lenientProperties.setProperty("lenient", "true");
+    lenientProperties.setProperty("foo&oauthToken=secret-lenient-prop-key", "value");
+    try (Connection connection = DriverManager.getConnection(baseUrl, lenientProperties)) {
+      SQLWarning warning = connection.getWarnings();
+      assertNotNull(warning);
+      assertTrue(warning.getMessage(), warning.getMessage().contains("<malformed property>"));
+      assertFalse(warning.getMessage(), warning.getMessage().contains("secret-lenient-prop-key"));
+    }
+  }
+
+  @Test
+  public void testNonAsciiCaseFoldingInJdbcPropertiesIsRejected() throws SQLException {
+    String baseUrl =
+        String.format(
+            "jdbc:cloudspanner://localhost:%d/projects/p/instances/i/databases/d?usePlainText=true",
+            server.getPort());
+
+    // ASCII-only case folding prevents Unicode Kelvin sign (U+212A) from aliasing ASCII 'k' in
+    // JDBC Properties, matching URI property parsing.
+    Properties strictProperties = new Properties();
+    strictProperties.setProperty("oauthTo\u212Aen", "secret-kelvin");
+    SQLException exception =
+        assertThrows(
+            SQLException.class, () -> DriverManager.getConnection(baseUrl, strictProperties));
+    assertEquals(Code.INVALID_ARGUMENT_VALUE, exception.getErrorCode());
+    assertTrue(exception.getMessage(), exception.getMessage().contains("oauthTo\u212Aen"));
+    assertFalse(exception.getMessage(), exception.getMessage().contains("secret-kelvin"));
+
+    // Turkish dotless-i (U+0131) must not match 'lenient' and bypass strict property validation.
+    Properties dotlessILenientProperties = new Properties();
+    dotlessILenientProperties.setProperty("len\u0131ent", "true");
+    dotlessILenientProperties.setProperty("unknownProperty", "val");
+    SQLException dotlessIException =
+        assertThrows(
+            SQLException.class,
+            () -> DriverManager.getConnection(baseUrl, dotlessILenientProperties));
+    assertEquals(Code.INVALID_ARGUMENT_VALUE, dotlessIException.getErrorCode());
+    assertTrue(
+        dotlessIException.getMessage(), dotlessIException.getMessage().contains("len\u0131ent"));
+
+    // Under lenient=true (including via Properties defaults), Kelvin-sign (U+212A) and long-s
+    // (U+017F) keys warn as unknown rather than authenticating, enabling virtual threads, or
+    // aliasing user/username.
+    Properties defaults = new Properties();
+    defaults.setProperty("oauthTo\u212Aen", "secret-kelvin-default");
+    defaults.setProperty("u\u017FeVirtualThreads", "true");
+    defaults.setProperty("u\u017Fer", "non-ascii-user");
+    Properties lenientProperties = new Properties(defaults);
+    lenientProperties.setProperty("lenient", "true");
+    lenientProperties.setProperty("defaultSequenceKind", "bit_reversed_positive");
+    try (Connection connection = DriverManager.getConnection(baseUrl, lenientProperties)) {
+      SQLWarning warning = connection.getWarnings();
+      assertNotNull(warning);
+      assertTrue(warning.getMessage(), warning.getMessage().contains("oauthTo\u212Aen"));
+      assertTrue(warning.getMessage(), warning.getMessage().contains("u\u017FeVirtualThreads"));
+      assertTrue(warning.getMessage(), warning.getMessage().contains("u\u017Fer"));
+      assertFalse(warning.getMessage(), warning.getMessage().contains("secret-kelvin-default"));
+      ConnectionOptions options = connection.unwrap(JdbcConnection.class).getConnectionOptions();
+      assertSame(NoCredentials.getInstance(), options.getCredentials());
+      assertTrue(ConnectionOptionsHelper.usesDirectExecutor(options));
+      assertEquals("", ConnectionOptionsHelper.getInitialPropertyValue(options, "username"));
+      assertEquals(
+          "bit_reversed_positive",
+          ConnectionOptionsHelper.getInitialPropertyValue(options, "defaultSequenceKind"));
+      assertNull(
+          ConnectionOptionsHelper.getInitialPropertyValue(options, "defaultSequence\u212Aind"));
+    }
+
+    // Non-ASCII lookalike keys in main Properties must not shadow real ASCII keys (including
+    // 'user') in Properties defaults during copyProperties() or collide in collectProperties().
+    Properties realDefaults = new Properties();
+    realDefaults.setProperty("oauthToken", "real-default-token");
+    realDefaults.setProperty("user", "real-default-user");
+    Properties shadowingProperties = new Properties(realDefaults);
+    shadowingProperties.setProperty("lenient", "true");
+    shadowingProperties.setProperty("oauthTo\u212Aen", "kelvin-shadow-value");
+    shadowingProperties.setProperty("u\u017Fer", "long-s-shadow-user");
+    try (Connection connection = DriverManager.getConnection(baseUrl, shadowingProperties)) {
+      SQLWarning warning = connection.getWarnings();
+      assertNotNull(warning);
+      assertTrue(warning.getMessage(), warning.getMessage().contains("oauthTo\u212Aen"));
+      assertTrue(warning.getMessage(), warning.getMessage().contains("u\u017Fer"));
+      assertFalse(warning.getMessage(), warning.getMessage().contains("kelvin-shadow-value"));
+      ConnectionOptions options = connection.unwrap(JdbcConnection.class).getConnectionOptions();
+      assertEquals(
+          "real-default-token",
+          ((GoogleCredentials) options.getCredentials()).getAccessToken().getTokenValue());
+      assertEquals(
+          "real-default-user",
+          ConnectionOptionsHelper.getInitialPropertyValue(options, "username"));
+    }
+
+    // getPropertyInfo also uses ASCII-only matching so Kelvin-sign keys do not match ASCII options.
+    Properties kelvinInfoProperties = new Properties();
+    kelvinInfoProperties.setProperty("defaultSequence\u212Aind", "bit_reversed_positive");
+    DriverPropertyInfo[] propertyInfos =
+        JdbcDriver.getRegisteredDriver().getPropertyInfo(baseUrl, kelvinInfoProperties);
+    DriverPropertyInfo defaultSequenceKindInfo =
+        findPropertyInfo(propertyInfos, ConnectionProperties.DEFAULT_SEQUENCE_KIND.getName());
+    assertNotNull(defaultSequenceKindInfo);
+    assertNull(defaultSequenceKindInfo.value);
+  }
+
+  @Test
+  public void testConnectionOptionsHelperAsciiCaseInsensitiveOrderingAndParsing() {
+    Properties comparatorProperties = new Properties();
+    comparatorProperties.setProperty("AutoCommit", "false");
+    comparatorProperties.setProperty("oauthToken", "ascii-token");
+    comparatorProperties.setProperty("oauthTo\u212Aen", "kelvin-token");
+    comparatorProperties.setProperty("role", "short");
+    comparatorProperties.setProperty("roleExtra", "long");
+    Map<String, Object> collected = ConnectionOptionsHelper.collectProperties(comparatorProperties);
+    assertEquals(5, collected.size());
+    assertEquals("false", collected.get("autocommit"));
+    assertEquals("ascii-token", collected.get("oauthtoken"));
+    assertEquals("kelvin-token", collected.get("oauthTo\u212Aen"));
+    assertEquals("short", collected.get("ROLE"));
+    assertEquals("long", collected.get("roleextra"));
+
+    String uriWithUser = "cloudspanner:/projects/p/instances/i/databases/d?user=alice";
+    assertEquals("alice", ConnectionOptionsHelper.parseUriProperty(uriWithUser, "username"));
+    assertNull(ConnectionOptionsHelper.parseUriProperty(uriWithUser, "u\u017Fername"));
+  }
+
+  @Test
+  public void testJdbcPropertiesAllowLiteralDelimitersWhileUriRejectsMisDelimitedProperties()
+      throws SQLException {
+    String baseUrl =
+        String.format(
+            "jdbc:cloudspanner://localhost:%d/projects/p/instances/i/databases/d?usePlainText=true",
+            server.getPort());
+
+    Properties properties = new Properties();
+    properties.setProperty("tracing_prefix", "prefix&oauthToken=literal");
+    properties.setProperty("databaseRole", "role;readonly=true");
+    properties.setProperty("oauthToken", "tok;password=123&readonly=true");
+    try (Connection connection = DriverManager.getConnection(baseUrl, properties)) {
+      ConnectionOptions options = connection.unwrap(JdbcConnection.class).getConnectionOptions();
+      assertEquals(
+          "prefix&oauthToken=literal",
+          ConnectionOptionsHelper.getInitialPropertyValue(options, "tracing_prefix"));
+      assertEquals("role;readonly=true", options.getDatabaseRole());
+      assertFalse(connection.isReadOnly());
+      assertEquals(baseUrl, connection.getMetaData().getURL());
+      assertEquals(
+          "tok;password=123&readonly=true",
+          ((GoogleCredentials) options.getCredentials()).getAccessToken().getTokenValue());
+    }
+
+    SQLException nonSensitiveException =
+        assertThrows(
+            SQLException.class,
+            () -> DriverManager.getConnection(baseUrl + ";tracing_prefix=app&readonly=true"));
+    assertEquals(Code.INVALID_ARGUMENT_VALUE, nonSensitiveException.getErrorCode());
+    assertTrue(
+        nonSensitiveException.getMessage(), nonSensitiveException.getMessage().contains("';'"));
+    assertFalse(
+        nonSensitiveException.getMessage(),
+        nonSensitiveException.getMessage().contains("readonly"));
+
+    SQLException secretException =
+        assertThrows(
+            SQLException.class,
+            () ->
+                DriverManager.getConnection(baseUrl + ";userAgent=app&oauthToken=secret-jdbc-uri"));
+    assertEquals(Code.INVALID_ARGUMENT_VALUE, secretException.getErrorCode());
+    assertTrue(secretException.getMessage(), secretException.getMessage().contains("';'"));
+    assertFalse(
+        secretException.getMessage(), secretException.getMessage().contains("secret-jdbc-uri"));
+
+    SQLException lenientUriException =
+        assertThrows(
+            SQLException.class,
+            () ->
+                DriverManager.getConnection(
+                    baseUrl + ";lenient=true;unknownProp=val&oauthToken=secret-lenient-uri"));
+    assertEquals(Code.INVALID_ARGUMENT_VALUE, lenientUriException.getErrorCode());
+    assertTrue(lenientUriException.getMessage(), lenientUriException.getMessage().contains("';'"));
+    assertFalse(
+        lenientUriException.getMessage(),
+        lenientUriException.getMessage().contains("secret-lenient-uri"));
   }
 }

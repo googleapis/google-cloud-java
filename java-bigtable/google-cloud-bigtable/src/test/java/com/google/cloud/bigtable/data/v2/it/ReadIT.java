@@ -17,7 +17,6 @@ package com.google.cloud.bigtable.data.v2.it;
 
 import static com.google.cloud.bigtable.misc_utilities.AuthorizedViewTestHelper.AUTHORIZED_VIEW_COLUMN_QUALIFIER;
 import static com.google.cloud.bigtable.misc_utilities.AuthorizedViewTestHelper.AUTHORIZED_VIEW_ROW_PREFIX;
-import static com.google.cloud.bigtable.misc_utilities.AuthorizedViewTestHelper.createTestAuthorizedView;
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.TruthJUnit.assume;
 
@@ -30,11 +29,6 @@ import com.google.api.gax.batching.Batcher;
 import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
 import com.google.api.gax.rpc.ResponseObserver;
 import com.google.api.gax.rpc.StreamController;
-import com.google.cloud.bigtable.admin.v2.BigtableInstanceAdminClient;
-import com.google.cloud.bigtable.admin.v2.BigtableTableAdminClient;
-import com.google.cloud.bigtable.admin.v2.models.AuthorizedView;
-import com.google.cloud.bigtable.admin.v2.models.CreateMaterializedViewRequest;
-import com.google.cloud.bigtable.admin.v2.models.CreateTableRequest;
 import com.google.cloud.bigtable.data.v2.BigtableDataClient;
 import com.google.cloud.bigtable.data.v2.BigtableDataSettings;
 import com.google.cloud.bigtable.data.v2.models.AuthorizedViewId;
@@ -48,7 +42,6 @@ import com.google.cloud.bigtable.data.v2.models.RowMutation;
 import com.google.cloud.bigtable.data.v2.models.RowMutationEntry;
 import com.google.cloud.bigtable.data.v2.models.TableId;
 import com.google.cloud.bigtable.test_helpers.env.EmulatorEnv;
-import com.google.cloud.bigtable.test_helpers.env.PrefixGenerator;
 import com.google.cloud.bigtable.test_helpers.env.TestEnvRule;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Lists;
@@ -119,10 +112,9 @@ public class ReadIT {
 
     BigtableDataClient dataClient = testEnvRule.env().getDataClient();
     TableId tableId = testEnvRule.env().getTableId();
+    AuthorizedViewId authorizedViewId = testEnvRule.env().getAuthorizedViewId();
     String rowKey = AUTHORIZED_VIEW_ROW_PREFIX + prefix + "-isRowExistsOnAuthorizedView";
     String rowKeyOutsideAuthorizedView = prefix + "-isRowExistsOnAuthorizedView";
-
-    AuthorizedView testAuthorizedView = createTestAuthorizedView(testEnvRule);
 
     dataClient.mutateRow(
         RowMutation.create(tableId, rowKey)
@@ -131,32 +123,13 @@ public class ReadIT {
         RowMutation.create(tableId, rowKeyOutsideAuthorizedView)
             .setCell(testEnvRule.env().getFamilyId(), AUTHORIZED_VIEW_COLUMN_QUALIFIER, "value"));
 
-    assertThat(dataClient.exists(AuthorizedViewId.of(tableId, testAuthorizedView.getId()), rowKey))
-        .isTrue();
-    assertThat(
-            dataClient.exists(
-                AuthorizedViewId.of(tableId, testAuthorizedView.getId()),
-                rowKeyOutsideAuthorizedView))
-        .isFalse();
+    assertThat(dataClient.exists(authorizedViewId, rowKey)).isTrue();
+    assertThat(dataClient.exists(authorizedViewId, rowKeyOutsideAuthorizedView)).isFalse();
 
     // Async
-    assertThat(
-            dataClient
-                .existsAsync(AuthorizedViewId.of(tableId, testAuthorizedView.getId()), rowKey)
-                .get())
-        .isTrue();
-    assertThat(
-            dataClient
-                .existsAsync(
-                    AuthorizedViewId.of(tableId, testAuthorizedView.getId()),
-                    rowKeyOutsideAuthorizedView)
-                .get())
+    assertThat(dataClient.existsAsync(authorizedViewId, rowKey).get()).isTrue();
+    assertThat(dataClient.existsAsync(authorizedViewId, rowKeyOutsideAuthorizedView).get())
         .isFalse();
-
-    testEnvRule
-        .env()
-        .getTableAdminClient()
-        .deleteAuthorizedView(tableId.getTableId(), testAuthorizedView.getId());
   }
 
   @Test
@@ -184,17 +157,14 @@ public class ReadIT {
         .isNotInstanceOf(EmulatorEnv.class);
 
     TableId tableId = testEnvRule.env().getTableId();
+    AuthorizedViewId authorizedViewId = testEnvRule.env().getAuthorizedViewId();
     BigtableDataClient dataClient = testEnvRule.env().getDataClient();
     String uniqueKey = AUTHORIZED_VIEW_ROW_PREFIX + prefix + "-readEmptyOnAuthorizedView";
     String uniqueKeyOutsideAuthorizedView = prefix + "-readEmptyOnAuthorizedView";
 
-    AuthorizedView testAuthorizedView = createTestAuthorizedView(testEnvRule);
-
-    Query query =
-        Query.create(AuthorizedViewId.of(tableId, testAuthorizedView.getId())).rowKey(uniqueKey);
+    Query query = Query.create(authorizedViewId).rowKey(uniqueKey);
     Query queryOutsideAuthorizedView =
-        Query.create(AuthorizedViewId.of(tableId, testAuthorizedView.getId()))
-            .rowKey(uniqueKeyOutsideAuthorizedView);
+        Query.create(authorizedViewId).rowKey(uniqueKeyOutsideAuthorizedView);
 
     // Sync
     ArrayList<Row> rows = Lists.newArrayList(dataClient.readRows(query));
@@ -218,11 +188,6 @@ public class ReadIT {
     testEnvRule.env().getDataClient().readRowsAsync(queryOutsideAuthorizedView, observer);
     observer.awaitCompletion();
     assertThat(observer.responses).isEmpty();
-
-    testEnvRule
-        .env()
-        .getTableAdminClient()
-        .deleteAuthorizedView(tableId.getTableId(), testAuthorizedView.getId());
   }
 
   @Test
@@ -233,46 +198,33 @@ public class ReadIT {
         .isNotInstanceOf(EmulatorEnv.class);
 
     BigtableDataClient dataClient = testEnvRule.env().getDataClient();
-    BigtableTableAdminClient tableAdmin = testEnvRule.env().getTableAdminClient();
-    BigtableInstanceAdminClient instanceAdmin = testEnvRule.env().getInstanceAdminClient();
-    String instanceId = testEnvRule.env().getInstanceId();
-
-    String tableId = PrefixGenerator.newPrefix("ReadIT#readFromMaterializedView");
-    String materializedViewId = PrefixGenerator.newPrefix("ReadIT#readFromMaterializedView");
+    TableId tableId = testEnvRule.env().getTableId();
+    String familyId = testEnvRule.env().getFamilyId();
+    MaterializedViewId materializedViewId = testEnvRule.env().getMaterializedViewId();
     String rowKey = prefix + "-readFromMaterializedView";
 
-    tableAdmin.createTable(CreateTableRequest.of(tableId).addFamily("cf1"));
-    try {
-      dataClient.mutateRow(
-          RowMutation.create(TableId.of(tableId), rowKey).setCell("cf1", "column", "value"));
+    dataClient.mutateRow(RowMutation.create(tableId, rowKey).setCell(familyId, "column", "value"));
 
-      instanceAdmin.createMaterializedView(
-          CreateMaterializedViewRequest.of(instanceId, materializedViewId)
-              .setQuery(
-                  "SELECT _key, MAX(cf1['column']) as column FROM `" + tableId + "` GROUP BY _key")
-              .setDeletionProtection(false));
-      try {
-        Row row = null;
-        long[] backoffSeconds = {5, 10, 15, 30, 30, 30};
-        for (long backoff : backoffSeconds) {
-          List<Row> rows =
-              Lists.newArrayList(
-                  dataClient.readRows(Query.create(MaterializedViewId.of(materializedViewId))));
-          if (!rows.isEmpty()) {
-            row = rows.get(0);
-            break;
-          }
-          Thread.sleep(backoff * 1000);
-        }
-
-        assertThat(row).isNotNull();
-        assertThat(row.getKey()).isEqualTo(ByteString.copyFromUtf8(rowKey));
-      } finally {
-        instanceAdmin.deleteMaterializedView(instanceId, materializedViewId);
+    Row row = null;
+    long[] backoffSeconds = {1, 2, 5, 10, 15, 30, 30};
+    for (int i = 0; ; i++) {
+      List<Row> rows =
+          Lists.newArrayList(dataClient.readRows(Query.create(materializedViewId).rowKey(rowKey)));
+      if (!rows.isEmpty()) {
+        row = rows.get(0);
+        break;
       }
-    } finally {
-      tableAdmin.deleteTable(tableId);
+      if (i >= backoffSeconds.length) {
+        break;
+      }
+      Thread.sleep(backoffSeconds[i] * 1000);
     }
+
+    assertThat(row).isNotNull();
+    assertThat(row.getKey()).isEqualTo(ByteString.copyFromUtf8(rowKey));
+    List<RowCell> cells = row.getCells("default", "column");
+    assertThat(cells).hasSize(1);
+    assertThat(cells.get(0).getValue()).isEqualTo(ByteString.copyFromUtf8("value"));
   }
 
   @Test
@@ -342,9 +294,8 @@ public class ReadIT {
     String uniqueKey = AUTHORIZED_VIEW_ROW_PREFIX + prefix + "-readOnAuthorizedView";
     String uniqueKeyOutsideAuthorizedView = prefix + "-readOnAuthorizedView";
     TableId tableId = testEnvRule.env().getTableId();
+    AuthorizedViewId authorizedViewId = testEnvRule.env().getAuthorizedViewId();
     BigtableDataClient dataClient = testEnvRule.env().getDataClient();
-
-    AuthorizedView testAuthorizedView = createTestAuthorizedView(testEnvRule);
 
     long timestampMicros = System.currentTimeMillis() * 1_000;
 
@@ -384,11 +335,9 @@ public class ReadIT {
     }
 
     // Sync
-    Query query =
-        Query.create(AuthorizedViewId.of(tableId, testAuthorizedView.getId()))
-            .range(uniqueKey + "-0", uniqueKey + "-" + numRows);
+    Query query = Query.create(authorizedViewId).range(uniqueKey + "-0", uniqueKey + "-" + numRows);
     Query queryOutsideAuthorizedView =
-        Query.create(AuthorizedViewId.of(tableId, testAuthorizedView.getId()))
+        Query.create(authorizedViewId)
             .range(
                 uniqueKeyOutsideAuthorizedView + "-0",
                 uniqueKeyOutsideAuthorizedView + "-" + numRows);
@@ -413,37 +362,22 @@ public class ReadIT {
     assertThat(observer.responses).isEmpty();
 
     // Point Sync
-    Row actualRow =
-        dataClient.readRow(
-            AuthorizedViewId.of(tableId, testAuthorizedView.getId()), expectedRows.get(0).getKey());
+    Row actualRow = dataClient.readRow(authorizedViewId, expectedRows.get(0).getKey());
     assertThat(actualRow).isEqualTo(expectedRows.get(0));
 
     // Row exists but outside the authorized view
-    assertThat(
-            dataClient.readRow(
-                AuthorizedViewId.of(tableId, testAuthorizedView.getId()),
-                uniqueKeyOutsideAuthorizedView + "-0"))
+    assertThat(dataClient.readRow(authorizedViewId, uniqueKeyOutsideAuthorizedView + "-0"))
         .isNull();
 
     // Point Async
     ApiFuture<Row> actualRowFuture =
-        dataClient.readRowAsync(
-            AuthorizedViewId.of(tableId, testAuthorizedView.getId()), expectedRows.get(0).getKey());
+        dataClient.readRowAsync(authorizedViewId, expectedRows.get(0).getKey());
     assertThat(actualRowFuture.get()).isEqualTo(expectedRows.get(0));
 
     // Row exists but outside the authorized view
     assertThat(
-            dataClient
-                .readRowAsync(
-                    AuthorizedViewId.of(tableId, testAuthorizedView.getId()),
-                    uniqueKeyOutsideAuthorizedView + "-0")
-                .get())
+            dataClient.readRowAsync(authorizedViewId, uniqueKeyOutsideAuthorizedView + "-0").get())
         .isNull();
-
-    testEnvRule
-        .env()
-        .getTableAdminClient()
-        .deleteAuthorizedView(tableId.getTableId(), testAuthorizedView.getId());
   }
 
   @Test
@@ -518,7 +452,7 @@ public class ReadIT {
   }
 
   @Test
-  public void rangeQueriesOnAuthorizedView() throws InterruptedException {
+  public void rangeQueriesOnAuthorizedView() {
     assume()
         .withMessage("AuthorizedView is not supported on Emulator")
         .that(testEnvRule.env())
@@ -526,13 +460,12 @@ public class ReadIT {
 
     BigtableDataClient client = testEnvRule.env().getDataClient();
     TableId tableId = testEnvRule.env().getTableId();
+    AuthorizedViewId authorizedViewId = testEnvRule.env().getAuthorizedViewId();
     String familyId = testEnvRule.env().getFamilyId();
     String uniqueKey = AUTHORIZED_VIEW_ROW_PREFIX + prefix + "-rangeQueriesOnAuthorizedView";
     String keyA = uniqueKey + "-" + "a";
     String keyZ = uniqueKey + "-" + "z";
     String keyOutsideAuthorizedView = prefix;
-
-    AuthorizedView testAuthorizedView = createTestAuthorizedView(testEnvRule);
 
     long timestampMicros = System.currentTimeMillis() * 1_000;
 
@@ -578,7 +511,7 @@ public class ReadIT {
     assertThat(
             ImmutableList.copyOf(
                 client.readRows(
-                    Query.create(AuthorizedViewId.of(tableId, testAuthorizedView.getId()))
+                    Query.create(authorizedViewId)
                         .range(ByteStringRange.unbounded().startClosed(keyA).endOpen(keyZ)))))
         .containsExactly(expectedRowA);
 
@@ -586,7 +519,7 @@ public class ReadIT {
     assertThat(
             ImmutableList.copyOf(
                 client.readRows(
-                    Query.create(AuthorizedViewId.of(tableId, testAuthorizedView.getId()))
+                    Query.create(authorizedViewId)
                         .range(ByteStringRange.unbounded().startClosed(keyA).endClosed(keyZ)))))
         .containsExactly(expectedRowA, expectedRowZ);
 
@@ -594,7 +527,7 @@ public class ReadIT {
     assertThat(
             ImmutableList.copyOf(
                 client.readRows(
-                    Query.create(AuthorizedViewId.of(tableId, testAuthorizedView.getId()))
+                    Query.create(authorizedViewId)
                         .range(ByteStringRange.unbounded().startOpen(keyA).endClosed(keyZ)))))
         .containsExactly(expectedRowZ);
 
@@ -602,14 +535,9 @@ public class ReadIT {
     assertThat(
             ImmutableList.copyOf(
                 client.readRows(
-                    Query.create(AuthorizedViewId.of(tableId, testAuthorizedView.getId()))
+                    Query.create(authorizedViewId)
                         .range(ByteStringRange.unbounded().startOpen(keyA).endOpen(keyZ)))))
         .isEmpty();
-
-    testEnvRule
-        .env()
-        .getTableAdminClient()
-        .deleteAuthorizedView(tableId.getTableId(), testAuthorizedView.getId());
   }
 
   @Test

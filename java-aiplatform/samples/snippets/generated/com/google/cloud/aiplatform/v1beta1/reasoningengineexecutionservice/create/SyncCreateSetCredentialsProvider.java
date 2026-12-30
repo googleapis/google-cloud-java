@@ -18,9 +18,9 @@ package com.google.cloud.aiplatform.v1beta1.samples;
 
 // [START aiplatform_v1beta1_generated_ReasoningEngineExecutionService_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.aiplatform.v1beta1.ReasoningEngineExecutionServiceClient;
 import com.google.cloud.aiplatform.v1beta1.ReasoningEngineExecutionServiceSettings;
-import com.google.cloud.aiplatform.v1beta1.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     ReasoningEngineExecutionServiceSettings reasoningEngineExecutionServiceSettings =
         ReasoningEngineExecutionServiceSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     ReasoningEngineExecutionServiceClient reasoningEngineExecutionServiceClient =
         ReasoningEngineExecutionServiceClient.create(reasoningEngineExecutionServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    reasoningEngineExecutionServiceClient.close();
   }
 }
 // [END aiplatform_v1beta1_generated_ReasoningEngineExecutionService_Create_SetCredentialsProvider_sync]

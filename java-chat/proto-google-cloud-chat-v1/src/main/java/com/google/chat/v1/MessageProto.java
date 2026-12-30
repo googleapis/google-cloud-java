@@ -65,6 +65,10 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_chat_v1_Thread_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_chat_v1_ThreadMetadata_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_chat_v1_ThreadMetadata_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_chat_v1_ActionResponse_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_chat_v1_ActionResponse_fieldAccessorTable;
@@ -158,11 +162,12 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
           + "n.proto\032\037google/chat/v1/attachment.proto"
           + "\032%google/chat/v1/contextual_addon.proto\032"
           + "&google/chat/v1/deletion_metadata.proto\032"
-          + "\035google/chat/v1/elements.proto\032\"google/chat/v1/markup_syntax.proto\032"
-          + " google/chat/v1/matched_url.proto\032\035google/chat/v1/rea"
-          + "ction.proto\032\"google/chat/v1/slash_comman"
-          + "d.proto\032\032google/chat/v1/space.proto\032/goo"
-          + "gle/chat/v1/space_notification_setting.proto\032\031google/chat/v1/user.proto\032"
+          + "\035google/chat/v1/elements.proto\032\031google/c"
+          + "hat/v1/icon.proto\032\"google/chat/v1/markup_syntax.proto\032"
+          + " google/chat/v1/matched_url.proto\032\035google/chat/v1/reaction.proto\032\""
+          + "google/chat/v1/slash_command.proto\032\032goog"
+          + "le/chat/v1/space.proto\032/google/chat/v1/s"
+          + "pace_notification_setting.proto\032\031google/chat/v1/user.proto\032"
           + " google/protobuf/field_mask.proto\032\037google/protobuf/timestamp.proto\"\353\013\n"
           + "\007Message\022\022\n"
           + "\004name\030\001 \001(\tB\004\342A\001\010\022*\n"
@@ -175,8 +180,8 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
           + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022\022\n"
           + "\004text\030\004 \001(\tB\004\342A\001\001\022\034\n"
           + "\016formatted_text\030+ \001(\tB\004\342A\001\003\022=\n"
-          + "\005cards\030\005"
-          + " \003(\0132*.google.chat.v1.ContextualAddOnMarkup.CardB\002\030\001\0222\n"
+          + "\005cards\030\005 \003(\0132*."
+          + "google.chat.v1.ContextualAddOnMarkup.CardB\002\030\001\0222\n"
           + "\010cards_v2\030\026 \003(\0132\032.google.chat.v1.CardWithIdB\004\342A\001\001\0225\n"
           + "\013annotations\030\n"
           + " \003(\0132\032.google.chat.v1.AnnotationB\004\342A\001\003\022&\n"
@@ -186,7 +191,8 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
           + " \001(\tB\004\342A\001\001\022=\n"
           + "\017action_response\030\016"
           + " \001(\0132\036.google.chat.v1.ActionResponseB\004\342A\001\004\022\033\n\r"
-          + "argument_text\030\017 \001(\tB\004\342A\001\003\0229\n\r"
+          + "argument_text\030\017 \001(\tB\004\342A\001\003\0229\n"
+          + "\r"
           + "slash_command\030\021"
           + " \001(\0132\034.google.chat.v1.SlashCommandB\004\342A\001\003\0224\n\n"
           + "attachment\030\022 \003(\0132\032.google.chat.v1.AttachmentB\004\342A\001\001\0225\n"
@@ -204,8 +210,8 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
           + "\027quoted_message_metadata\030\'"
           + " \001(\0132%.google.chat.v1.QuotedMessageMetadataB\004\342A\001\001\0228\n\r"
           + "attached_gifs\030* \003(\0132\033.google.chat.v1.AttachedGifB\004\342A\001\003\022@\n"
-          + "\021accessory_widgets\030, \003(\0132"
-          + "\037.google.chat.v1.AccessoryWidgetB\004\342A\001\001\0220\n"
+          + "\021accessory_widgets\030,"
+          + " \003(\0132\037.google.chat.v1.AccessoryWidgetB\004\342A\001\001\0220\n"
           + "\010elements\030- \001(\0132\030.google.chat.v1.ElementsB\004\342A\001\001\0229\n\r"
           + "markup_syntax\030/"
           + " \001(\0162\034.google.chat.v1.MarkupSyntaxB\004\342A\001\001:C\352A@\n"
@@ -217,18 +223,18 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
           + "\033chat.googleapis.com/Message\022:\n"
           + "\020last_update_time\030\002"
           + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\002\022I\n\n"
-          + "quote_type\030\004"
-          + " \001(\0162/.google.chat.v1.QuotedMessageMetadata.QuoteTypeB\004\342A\001\001\022L\n"
-          + "\027quoted_message_snapshot\030\005"
-          + " \001(\0132%.google.chat.v1.QuotedMessageSnapshotB\004\342A\001\003\022C\n"
+          + "quote_type\030\004 \001(\0162/.go"
+          + "ogle.chat.v1.QuotedMessageMetadata.QuoteTypeB\004\342A\001\001\022L\n"
+          + "\027quoted_message_snapshot\030\005 "
+          + "\001(\0132%.google.chat.v1.QuotedMessageSnapshotB\004\342A\001\003\022C\n"
           + "\022forwarded_metadata\030\006"
           + " \001(\0132!.google.chat.v1.ForwardedMetadataB\004\342A\001\003\"?\n"
           + "\tQuoteType\022\032\n"
           + "\026QUOTE_TYPE_UNSPECIFIED\020\000\022\t\n"
           + "\005REPLY\020\001\022\013\n"
           + "\007FORWARD\020\002:\201\001\352A~\n"
-          + ")chat.googleapis.com/QuotedMessageMetadata\022Qspaces/{space}/messages/{message}/"
-          + "quotedMessageMetadata/{quoted_message_metadata}\"\315\001\n"
+          + ")chat.googleapis.com/QuotedMessageMetadata\022Qspaces/"
+          + "{space}/messages/{message}/quotedMessageMetadata/{quoted_message_metadata}\"\315\001\n"
           + "\025QuotedMessageSnapshot\022\024\n"
           + "\006sender\030\001 \001(\tB\004\342A\001\003\022\022\n"
           + "\004text\030\002 \001(\tB\004\342A\001\003\022\034\n"
@@ -240,12 +246,17 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
           + "\021ForwardedMetadata\0221\n"
           + "\005space\030\001 \001(\tB\"\342A\001\003\372A\033\n"
           + "\031chat.googleapis.com/Space\022 \n"
-          + "\022space_display_name\030\002 \001(\tB\004\342A\001\003\"\211\001\n"
+          + "\022space_display_name\030\002 \001(\tB\004\342A\001\003\"\310\001\n"
           + "\006Thread\022\022\n"
           + "\004name\030\001 \001(\tB\004\342A\001\010\022\030\n\n"
-          + "thread_key\030\003 \001(\tB\004\342A\001\001:Q\352AN\n"
-          + "\032chat.googleapis"
-          + ".com/Thread\022\037spaces/{space}/threads/{thread}*\007threads2\006thread\"\326\004\n"
+          + "thread_key\030\003 \001(\tB\004\342A\001\001\022=\n"
+          + "\017thread_metadata\030\005"
+          + " \001(\0132\036.google.chat.v1.ThreadMetadataB\004\342A\001\001:Q\352AN\n"
+          + "\032chat."
+          + "googleapis.com/Thread\022\037spaces/{space}/threads/{thread}*\007threads2\006thread\"O\n"
+          + "\016ThreadMetadata\022\023\n"
+          + "\005title\030\001 \001(\tB\004\342A\001\001\022(\n"
+          + "\004icon\030\002 \001(\0132\024.google.chat.v1.IconB\004\342A\001\001\"\326\004\n"
           + "\016ActionResponse\022?\n"
           + "\004type\030\001"
           + " \001(\0162+.google.chat.v1.ActionResponse.ResponseTypeB\004\342A\001\004\022\021\n"
@@ -258,8 +269,8 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
           + "\005items\030\001"
           + " \003(\01321.google.apps.card.v1.SelectionInput.SelectionItem\032w\n\r"
           + "UpdatedWidget\022D\n"
-          + "\013suggestions\030\001"
-          + " \001(\0132-.google.chat.v1.ActionResponse.SelectionItemsH\000\022\016\n"
+          + "\013suggestions\030\001 \001(\0132-.googl"
+          + "e.chat.v1.ActionResponse.SelectionItemsH\000\022\016\n"
           + "\006widget\030\002 \001(\tB\020\n"
           + "\016updated_widget\"\233\001\n"
           + "\014ResponseType\022\024\n"
@@ -294,8 +305,8 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
           + " \001(\0132\027.google.chat.v1.MessageB\004\342A\001\002\022\032\n\n"
           + "thread_key\030\006 \001(\tB\006\030\001\342A\001\001\022\030\n\n"
           + "request_id\030\007 \001(\tB\004\342A\001\001\022[\n"
-          + "\024message_reply_option\030\010 \001(\01627.google.chat."
-          + "v1.CreateMessageRequest.MessageReplyOptionB\004\342A\001\001\022\030\n\n"
+          + "\024message_reply_option\030\010 \001(\01627.g"
+          + "oogle.chat.v1.CreateMessageRequest.MessageReplyOptionB\004\342A\001\001\022\030\n\n"
           + "message_id\030\t \001(\tB\004\342A\001\001\022c\n"
           + "#create_message_notification_options\030\n"
           + " \001(\01320.google.chat.v1.CreateMessageNotificationOptionsB\004\342A\001\001\"\177\n"
@@ -304,15 +315,15 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
           + "$REPLY_MESSAGE_FALLBACK_TO_NEW_THREAD\020\001\022\031\n"
           + "\025REPLY_MESSAGE_OR_FAIL\020\002\"\362\001\n"
           + " CreateMessageNotificationOptions\022\\\n"
-          + "\021notification_type\030\001"
-          + " \001(\0162A.google.chat.v1.CreateMessageNotificationOptions.NotificationType\"p\n"
+          + "\021notification_type\030\001 \001(\0162A.google.chat.v1.Cre"
+          + "ateMessageNotificationOptions.NotificationType\"p\n"
           + "\020NotificationType\022\032\n"
           + "\026NOTIFICATION_TYPE_NONE\020\000\022\"\n"
           + "\036NOTIFICATION_TYPE_FORCE_NOTIFY\020\002\022\034\n"
           + "\030NOTIFICATION_TYPE_SILENT\020\003\"\203\002\n"
           + "\023ListMessagesRequest\0224\n"
-          + "\006parent\030\001 \001("
-          + "\tB$\342A\001\002\372A\035\022\033chat.googleapis.com/Message\022\027\n"
+          + "\006parent\030\001 \001(\t"
+          + "B$\342A\001\002\372A\035\022\033chat.googleapis.com/Message\022\027\n"
           + "\tpage_size\030\002 \001(\005B\004\342A\001\001\022\030\n\n"
           + "page_token\030\003 \001(\tB\004\342A\001\001\022\024\n"
           + "\006filter\030\004 \001(\tB\004\342A\001\001\022\026\n"
@@ -325,8 +336,8 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
           + "\014DialogAction\022.\n"
           + "\006dialog\030\001"
           + " \001(\0132\026.google.chat.v1.DialogB\004\342A\001\004H\000\0229\n\r"
-          + "action_status\030\002"
-          + " \001(\0132\034.google.chat.v1.ActionStatusB\004\342A\001\004B\010\n"
+          + "action_status\030\002 \001"
+          + "(\0132\034.google.chat.v1.ActionStatusB\004\342A\001\004B\010\n"
           + "\006action\"7\n"
           + "\006Dialog\022-\n"
           + "\004body\030\001 \001(\0132\031.google.apps.card.v1.CardB\004\342A\001\004\"v\n\n"
@@ -349,8 +360,8 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
           + "\010order_by\030\005 \001(\tB\004\342A\001\001\0229\n\r"
           + "markup_syntax\030\006"
           + " \001(\0162\034.google.chat.v1.MarkupSyntaxB\004\342A\001\001\022L\n"
-          + "\004view\030\007 \001(\01628.google.ch"
-          + "at.v1.SearchMessagesRequest.SearchMessagesViewB\004\342A\001\001\"y\n"
+          + "\004view\030\007 \001(\0162"
+          + "8.google.chat.v1.SearchMessagesRequest.SearchMessagesViewB\004\342A\001\001\"y\n"
           + "\022SearchMessagesView\022$\n"
           + " SEARCH_MESSAGES_VIEW_UNSPECIFIED\020\000\022\036\n"
           + "\032SEARCH_MESSAGES_VIEW_BASIC\020\001\022\035\n"
@@ -361,13 +372,13 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
           + "\023SearchMessageResult\022(\n"
           + "\007message\030\001 \001(\0132\027.google.chat.v1.Message\022\021\n"
           + "\004read\030\003 \001(\010H\000\210\001\001\022P\n"
-          + "\022space_mute_setting\030\004 \001(\01624.goog"
-          + "le.chat.v1.SpaceNotificationSetting.MuteSettingB\007\n"
+          + "\022space_mute_setting\030\004"
+          + " \001(\01624.google.chat.v1.SpaceNotificationSetting.MuteSettingB\007\n"
           + "\005_readB\245\001\n"
-          + "\022com.google.chat.v1B\014MessageProtoP\001Z,cloud.google.com/go/cha"
-          + "t/apiv1/chatpb;chatpb\242\002\013DYNAPIProto\252\002\023Go"
-          + "ogle.Apps.Chat.V1\312\002\023Google\\Apps\\Chat\\V1\352"
-          + "\002\026Google::Apps::Chat::V1b\006proto3"
+          + "\022com.google.chat.v1B\014MessageProtoP\001Z,cloud.google"
+          + ".com/go/chat/apiv1/chatpb;chatpb\242\002\013DYNAP"
+          + "IProto\252\002\023Google.Apps.Chat.V1\312\002\023Google\\Ap"
+          + "ps\\Chat\\V1\352\002\026Google::Apps::Chat::V1b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -382,6 +393,7 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
               com.google.chat.v1.ContextualAddOnProto.getDescriptor(),
               com.google.chat.v1.DeletionMetadataProto.getDescriptor(),
               com.google.chat.v1.ElementsProto.getDescriptor(),
+              com.google.chat.v1.IconProto.getDescriptor(),
               com.google.chat.v1.MarkupSyntaxProto.getDescriptor(),
               com.google.chat.v1.MatchedUrlProto.getDescriptor(),
               com.google.chat.v1.ReactionProto.getDescriptor(),
@@ -462,9 +474,16 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_chat_v1_Thread_descriptor,
             new java.lang.String[] {
-              "Name", "ThreadKey",
+              "Name", "ThreadKey", "ThreadMetadata",
             });
-    internal_static_google_chat_v1_ActionResponse_descriptor = getDescriptor().getMessageType(6);
+    internal_static_google_chat_v1_ThreadMetadata_descriptor = getDescriptor().getMessageType(6);
+    internal_static_google_chat_v1_ThreadMetadata_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_chat_v1_ThreadMetadata_descriptor,
+            new java.lang.String[] {
+              "Title", "Icon",
+            });
+    internal_static_google_chat_v1_ActionResponse_descriptor = getDescriptor().getMessageType(7);
     internal_static_google_chat_v1_ActionResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_chat_v1_ActionResponse_descriptor,
@@ -487,14 +506,14 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
             new java.lang.String[] {
               "Suggestions", "Widget", "UpdatedWidget",
             });
-    internal_static_google_chat_v1_AccessoryWidget_descriptor = getDescriptor().getMessageType(7);
+    internal_static_google_chat_v1_AccessoryWidget_descriptor = getDescriptor().getMessageType(8);
     internal_static_google_chat_v1_AccessoryWidget_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_chat_v1_AccessoryWidget_descriptor,
             new java.lang.String[] {
               "ButtonList", "Action",
             });
-    internal_static_google_chat_v1_GetMessageRequest_descriptor = getDescriptor().getMessageType(8);
+    internal_static_google_chat_v1_GetMessageRequest_descriptor = getDescriptor().getMessageType(9);
     internal_static_google_chat_v1_GetMessageRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_chat_v1_GetMessageRequest_descriptor,
@@ -502,7 +521,7 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
               "Name", "MarkupSyntax",
             });
     internal_static_google_chat_v1_DeleteMessageRequest_descriptor =
-        getDescriptor().getMessageType(9);
+        getDescriptor().getMessageType(10);
     internal_static_google_chat_v1_DeleteMessageRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_chat_v1_DeleteMessageRequest_descriptor,
@@ -510,7 +529,7 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
               "Name", "Force",
             });
     internal_static_google_chat_v1_UpdateMessageRequest_descriptor =
-        getDescriptor().getMessageType(10);
+        getDescriptor().getMessageType(11);
     internal_static_google_chat_v1_UpdateMessageRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_chat_v1_UpdateMessageRequest_descriptor,
@@ -518,7 +537,7 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
               "Message", "UpdateMask", "AllowMissing",
             });
     internal_static_google_chat_v1_CreateMessageRequest_descriptor =
-        getDescriptor().getMessageType(11);
+        getDescriptor().getMessageType(12);
     internal_static_google_chat_v1_CreateMessageRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_chat_v1_CreateMessageRequest_descriptor,
@@ -532,7 +551,7 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
               "CreateMessageNotificationOptions",
             });
     internal_static_google_chat_v1_CreateMessageNotificationOptions_descriptor =
-        getDescriptor().getMessageType(12);
+        getDescriptor().getMessageType(13);
     internal_static_google_chat_v1_CreateMessageNotificationOptions_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_chat_v1_CreateMessageNotificationOptions_descriptor,
@@ -540,7 +559,7 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
               "NotificationType",
             });
     internal_static_google_chat_v1_ListMessagesRequest_descriptor =
-        getDescriptor().getMessageType(13);
+        getDescriptor().getMessageType(14);
     internal_static_google_chat_v1_ListMessagesRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_chat_v1_ListMessagesRequest_descriptor,
@@ -548,28 +567,28 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
               "Parent", "PageSize", "PageToken", "Filter", "OrderBy", "ShowDeleted", "MarkupSyntax",
             });
     internal_static_google_chat_v1_ListMessagesResponse_descriptor =
-        getDescriptor().getMessageType(14);
+        getDescriptor().getMessageType(15);
     internal_static_google_chat_v1_ListMessagesResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_chat_v1_ListMessagesResponse_descriptor,
             new java.lang.String[] {
               "Messages", "NextPageToken",
             });
-    internal_static_google_chat_v1_DialogAction_descriptor = getDescriptor().getMessageType(15);
+    internal_static_google_chat_v1_DialogAction_descriptor = getDescriptor().getMessageType(16);
     internal_static_google_chat_v1_DialogAction_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_chat_v1_DialogAction_descriptor,
             new java.lang.String[] {
               "Dialog", "ActionStatus", "Action",
             });
-    internal_static_google_chat_v1_Dialog_descriptor = getDescriptor().getMessageType(16);
+    internal_static_google_chat_v1_Dialog_descriptor = getDescriptor().getMessageType(17);
     internal_static_google_chat_v1_Dialog_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_chat_v1_Dialog_descriptor,
             new java.lang.String[] {
               "Body",
             });
-    internal_static_google_chat_v1_CardWithId_descriptor = getDescriptor().getMessageType(17);
+    internal_static_google_chat_v1_CardWithId_descriptor = getDescriptor().getMessageType(18);
     internal_static_google_chat_v1_CardWithId_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_chat_v1_CardWithId_descriptor,
@@ -577,7 +596,7 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
               "CardId", "Card", "OwnerUser",
             });
     internal_static_google_chat_v1_ReplaceMessageCardsRequest_descriptor =
-        getDescriptor().getMessageType(18);
+        getDescriptor().getMessageType(19);
     internal_static_google_chat_v1_ReplaceMessageCardsRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_chat_v1_ReplaceMessageCardsRequest_descriptor,
@@ -585,13 +604,13 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
               "Name", "CardsV2",
             });
     internal_static_google_chat_v1_ReplaceMessageCardsResponse_descriptor =
-        getDescriptor().getMessageType(19);
+        getDescriptor().getMessageType(20);
     internal_static_google_chat_v1_ReplaceMessageCardsResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_chat_v1_ReplaceMessageCardsResponse_descriptor,
             new java.lang.String[] {});
     internal_static_google_chat_v1_SearchMessagesRequest_descriptor =
-        getDescriptor().getMessageType(20);
+        getDescriptor().getMessageType(21);
     internal_static_google_chat_v1_SearchMessagesRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_chat_v1_SearchMessagesRequest_descriptor,
@@ -599,7 +618,7 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
               "Parent", "Filter", "PageSize", "PageToken", "OrderBy", "MarkupSyntax", "View",
             });
     internal_static_google_chat_v1_SearchMessagesResponse_descriptor =
-        getDescriptor().getMessageType(21);
+        getDescriptor().getMessageType(22);
     internal_static_google_chat_v1_SearchMessagesResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_chat_v1_SearchMessagesResponse_descriptor,
@@ -607,7 +626,7 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
               "Results", "NextPageToken",
             });
     internal_static_google_chat_v1_SearchMessageResult_descriptor =
-        getDescriptor().getMessageType(22);
+        getDescriptor().getMessageType(23);
     internal_static_google_chat_v1_SearchMessageResult_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_chat_v1_SearchMessageResult_descriptor,
@@ -624,6 +643,7 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
     com.google.chat.v1.ContextualAddOnProto.getDescriptor();
     com.google.chat.v1.DeletionMetadataProto.getDescriptor();
     com.google.chat.v1.ElementsProto.getDescriptor();
+    com.google.chat.v1.IconProto.getDescriptor();
     com.google.chat.v1.MarkupSyntaxProto.getDescriptor();
     com.google.chat.v1.MatchedUrlProto.getDescriptor();
     com.google.chat.v1.ReactionProto.getDescriptor();

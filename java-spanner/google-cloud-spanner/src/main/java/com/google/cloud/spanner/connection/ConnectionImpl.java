@@ -324,7 +324,7 @@ class ConnectionImpl implements Connection {
     this.tracer =
         spanner
             .getOptions()
-            .getOpenTelemetry()
+            .getTracingOpenTelemetry()
             .getTracer(
                 INSTRUMENTATION_SCOPE,
                 GaxProperties.getLibraryVersion(spanner.getOptions().getClass()));
@@ -857,6 +857,9 @@ class ConnectionImpl implements Connection {
 
   @Override
   public void setDefaultSequenceKind(String defaultSequenceKind) {
+    if (!DEFAULT_SEQUENCE_KIND.isValidValue(defaultSequenceKind)) {
+      throw ConnectionState.invalidParamValueError(DEFAULT_SEQUENCE_KIND, defaultSequenceKind);
+    }
     setConnectionPropertyValue(DEFAULT_SEQUENCE_KIND, defaultSequenceKind);
   }
 

@@ -15,7 +15,6 @@
  */
 package com.google.cloud.jdbc.quickperf;
 
-import static java.nio.file.StandardOpenOption.TRUNCATE_EXISTING;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
@@ -39,7 +38,6 @@ import java.util.Properties;
 import javax.annotation.Nonnull;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.springframework.boot.SpringApplication;
 import org.testcontainers.containers.GenericContainer;
@@ -63,7 +61,7 @@ public class AppTest {
         new GenericContainer<>(
                 DockerImageName.parse("gcr.io/cloud-spanner-emulator/emulator:latest"))
             .withExposedPorts(9010)
-            .waitingFor(Wait.forListeningPort());
+            .waitingFor(Wait.forLogMessage(".*gRPC server listening at.*\\n", 1));
 
     emulator.start();
     System.out.println("Finished starting Emulator");
@@ -124,15 +122,19 @@ public class AppTest {
 
   @AfterClass
   public static void cleanup() throws IOException {
-    // Close all Spanner connections.
-    SpannerPool.closeSpannerPool();
+    try {
+      // Close all Spanner connections.
+      SpannerPool.closeSpannerPool();
 
-    // Write an empty test file
-    Path path = Paths.get(TEST_FILE);
-    Files.newBufferedWriter(path, TRUNCATE_EXISTING).close();
-
-    // Stop the emulator.
-    emulator.stop();
+      // Write an empty test file
+      Path path = Paths.get(TEST_FILE);
+      Files.write(path, new byte[0]);
+    } finally {
+      // Stop the emulator.
+      if (emulator != null) {
+        emulator.stop();
+      }
+    }
   }
 
   private static Connection createConnection() throws SQLException {
@@ -145,7 +147,6 @@ public class AppTest {
     return DriverManager.getConnection(url, properties);
   }
 
-  @Ignore("Flaky test: b/579436547")
   @Test
   public void testRunApplication() throws Exception {
 

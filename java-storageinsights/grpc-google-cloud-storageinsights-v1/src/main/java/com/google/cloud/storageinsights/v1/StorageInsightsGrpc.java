@@ -758,7 +758,8 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Lists ReportConfigs in a given project and location.
+     * Lists the inventory report configurations in a given project for a given
+     * location.
      * </pre>
      */
     default void listReportConfigs(
@@ -773,7 +774,8 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Gets details of a single ReportConfig.
+     * Gets the inventory report configuration in a given project for a given
+     * location.
      * </pre>
      */
     default void getReportConfig(
@@ -788,7 +790,8 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Creates a new ReportConfig in a given project and location.
+     * Creates a new inventory report configuration in a given project for a given
+     * location.
      * </pre>
      */
     default void createReportConfig(
@@ -803,7 +806,8 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Updates the parameters of a single ReportConfig.
+     * Updates an existing inventory report configuration in a given project for a
+     * given location.
      * </pre>
      */
     default void updateReportConfig(
@@ -818,7 +822,8 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Deletes a single ReportConfig.
+     * Deletes an existing inventory report configuration in a given project for a
+     * given location.
      * </pre>
      */
     default void deleteReportConfig(
@@ -832,7 +837,7 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Lists ReportDetails in a given project and location.
+     * Lists the inventory reports in a given project for a given location.
      * </pre>
      */
     default void listReportDetails(
@@ -847,7 +852,7 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Gets details of a single ReportDetail.
+     * Gets an existing inventory report in a given project for a given location.
      * </pre>
      */
     default void getReportDetail(
@@ -998,7 +1003,8 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Lists ReportConfigs in a given project and location.
+     * Lists the inventory report configurations in a given project for a given
+     * location.
      * </pre>
      */
     public void listReportConfigs(
@@ -1015,7 +1021,8 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Gets details of a single ReportConfig.
+     * Gets the inventory report configuration in a given project for a given
+     * location.
      * </pre>
      */
     public void getReportConfig(
@@ -1032,7 +1039,8 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Creates a new ReportConfig in a given project and location.
+     * Creates a new inventory report configuration in a given project for a given
+     * location.
      * </pre>
      */
     public void createReportConfig(
@@ -1049,7 +1057,8 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Updates the parameters of a single ReportConfig.
+     * Updates an existing inventory report configuration in a given project for a
+     * given location.
      * </pre>
      */
     public void updateReportConfig(
@@ -1066,7 +1075,8 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Deletes a single ReportConfig.
+     * Deletes an existing inventory report configuration in a given project for a
+     * given location.
      * </pre>
      */
     public void deleteReportConfig(
@@ -1082,7 +1092,7 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Lists ReportDetails in a given project and location.
+     * Lists the inventory reports in a given project for a given location.
      * </pre>
      */
     public void listReportDetails(
@@ -1099,7 +1109,7 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Gets details of a single ReportDetail.
+     * Gets an existing inventory report in a given project for a given location.
      * </pre>
      */
     public void getReportDetail(
@@ -1252,7 +1262,8 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Lists ReportConfigs in a given project and location.
+     * Lists the inventory report configurations in a given project for a given
+     * location.
      * </pre>
      */
     public com.google.cloud.storageinsights.v1.ListReportConfigsResponse listReportConfigs(
@@ -1266,7 +1277,8 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Gets details of a single ReportConfig.
+     * Gets the inventory report configuration in a given project for a given
+     * location.
      * </pre>
      */
     public com.google.cloud.storageinsights.v1.ReportConfig getReportConfig(
@@ -1280,7 +1292,8 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Creates a new ReportConfig in a given project and location.
+     * Creates a new inventory report configuration in a given project for a given
+     * location.
      * </pre>
      */
     public com.google.cloud.storageinsights.v1.ReportConfig createReportConfig(
@@ -1294,7 +1307,8 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Updates the parameters of a single ReportConfig.
+     * Updates an existing inventory report configuration in a given project for a
+     * given location.
      * </pre>
      */
     public com.google.cloud.storageinsights.v1.ReportConfig updateReportConfig(
@@ -1308,7 +1322,8 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Deletes a single ReportConfig.
+     * Deletes an existing inventory report configuration in a given project for a
+     * given location.
      * </pre>
      */
     public com.google.protobuf.Empty deleteReportConfig(
@@ -1322,7 +1337,7 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Lists ReportDetails in a given project and location.
+     * Lists the inventory reports in a given project for a given location.
      * </pre>
      */
     public com.google.cloud.storageinsights.v1.ListReportDetailsResponse listReportDetails(
@@ -1336,7 +1351,7 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Gets details of a single ReportDetail.
+     * Gets an existing inventory report in a given project for a given location.
      * </pre>
      */
     public com.google.cloud.storageinsights.v1.ReportDetail getReportDetail(
@@ -1469,7 +1484,8 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Lists ReportConfigs in a given project and location.
+     * Lists the inventory report configurations in a given project for a given
+     * location.
      * </pre>
      */
     public com.google.cloud.storageinsights.v1.ListReportConfigsResponse listReportConfigs(
@@ -1482,7 +1498,8 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Gets details of a single ReportConfig.
+     * Gets the inventory report configuration in a given project for a given
+     * location.
      * </pre>
      */
     public com.google.cloud.storageinsights.v1.ReportConfig getReportConfig(
@@ -1495,7 +1512,8 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Creates a new ReportConfig in a given project and location.
+     * Creates a new inventory report configuration in a given project for a given
+     * location.
      * </pre>
      */
     public com.google.cloud.storageinsights.v1.ReportConfig createReportConfig(
@@ -1508,7 +1526,8 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Updates the parameters of a single ReportConfig.
+     * Updates an existing inventory report configuration in a given project for a
+     * given location.
      * </pre>
      */
     public com.google.cloud.storageinsights.v1.ReportConfig updateReportConfig(
@@ -1521,7 +1540,8 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Deletes a single ReportConfig.
+     * Deletes an existing inventory report configuration in a given project for a
+     * given location.
      * </pre>
      */
     public com.google.protobuf.Empty deleteReportConfig(
@@ -1534,7 +1554,7 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Lists ReportDetails in a given project and location.
+     * Lists the inventory reports in a given project for a given location.
      * </pre>
      */
     public com.google.cloud.storageinsights.v1.ListReportDetailsResponse listReportDetails(
@@ -1547,7 +1567,7 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Gets details of a single ReportDetail.
+     * Gets an existing inventory report in a given project for a given location.
      * </pre>
      */
     public com.google.cloud.storageinsights.v1.ReportDetail getReportDetail(
@@ -1672,7 +1692,8 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Lists ReportConfigs in a given project and location.
+     * Lists the inventory report configurations in a given project for a given
+     * location.
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<
@@ -1686,7 +1707,8 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Gets details of a single ReportConfig.
+     * Gets the inventory report configuration in a given project for a given
+     * location.
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<
@@ -1700,7 +1722,8 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Creates a new ReportConfig in a given project and location.
+     * Creates a new inventory report configuration in a given project for a given
+     * location.
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<
@@ -1714,7 +1737,8 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Updates the parameters of a single ReportConfig.
+     * Updates an existing inventory report configuration in a given project for a
+     * given location.
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<
@@ -1728,7 +1752,8 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Deletes a single ReportConfig.
+     * Deletes an existing inventory report configuration in a given project for a
+     * given location.
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<com.google.protobuf.Empty>
@@ -1741,7 +1766,7 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Lists ReportDetails in a given project and location.
+     * Lists the inventory reports in a given project for a given location.
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<
@@ -1755,7 +1780,7 @@ public final class StorageInsightsGrpc {
      *
      *
      * <pre>
-     * Gets details of a single ReportDetail.
+     * Gets an existing inventory report in a given project for a given location.
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<

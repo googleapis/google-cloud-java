@@ -58,6 +58,8 @@ public final class InvocationConfig extends com.google.protobuf.GeneratedMessage
     includedTags_ = com.google.protobuf.LazyStringArrayList.emptyList();
     serviceAccount_ = "";
     queryPriority_ = 0;
+    lineageEmissionMode_ = 0;
+    effectiveLineageEmissionMode_ = 0;
     executionMode_ = 0;
   }
 
@@ -257,6 +259,179 @@ public final class InvocationConfig extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
+   * Override for OpenLineage emission. When unset,
+   * the `lineage.enabled` value from `workflow_settings.yaml` is used.
+   * </pre>
+   *
+   * Protobuf enum {@code google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode}
+   */
+  public enum LineageEmissionMode implements com.google.protobuf.ProtocolMessageEnum {
+    /**
+     *
+     *
+     * <pre>
+     * Default. Yaml value from `workflow_settings.yaml` is used.
+     * </pre>
+     *
+     * <code>LINEAGE_EMISSION_MODE_UNSPECIFIED = 0;</code>
+     */
+    LINEAGE_EMISSION_MODE_UNSPECIFIED(0),
+    /**
+     *
+     *
+     * <pre>
+     * Emit OpenLineage events for this invocation.
+     * </pre>
+     *
+     * <code>ENABLED = 1;</code>
+     */
+    ENABLED(1),
+    /**
+     *
+     *
+     * <pre>
+     * Suppress OpenLineage events for this invocation.
+     * </pre>
+     *
+     * <code>DISABLED = 2;</code>
+     */
+    DISABLED(2),
+    UNRECOGNIZED(-1),
+    ;
+
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+          com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+          /* major= */ 4,
+          /* minor= */ 33,
+          /* patch= */ 6,
+          /* suffix= */ "",
+          "LineageEmissionMode");
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Default. Yaml value from `workflow_settings.yaml` is used.
+     * </pre>
+     *
+     * <code>LINEAGE_EMISSION_MODE_UNSPECIFIED = 0;</code>
+     */
+    public static final int LINEAGE_EMISSION_MODE_UNSPECIFIED_VALUE = 0;
+
+    /**
+     *
+     *
+     * <pre>
+     * Emit OpenLineage events for this invocation.
+     * </pre>
+     *
+     * <code>ENABLED = 1;</code>
+     */
+    public static final int ENABLED_VALUE = 1;
+
+    /**
+     *
+     *
+     * <pre>
+     * Suppress OpenLineage events for this invocation.
+     * </pre>
+     *
+     * <code>DISABLED = 2;</code>
+     */
+    public static final int DISABLED_VALUE = 2;
+
+    public final int getNumber() {
+      if (this == UNRECOGNIZED) {
+        throw new java.lang.IllegalArgumentException(
+            "Can't get the number of an unknown enum value.");
+      }
+      return value;
+    }
+
+    /**
+     * @param value The numeric wire value of the corresponding enum entry.
+     * @return The enum associated with the given numeric wire value.
+     * @deprecated Use {@link #forNumber(int)} instead.
+     */
+    @java.lang.Deprecated
+    public static LineageEmissionMode valueOf(int value) {
+      return forNumber(value);
+    }
+
+    /**
+     * @param value The numeric wire value of the corresponding enum entry.
+     * @return The enum associated with the given numeric wire value.
+     */
+    public static LineageEmissionMode forNumber(int value) {
+      switch (value) {
+        case 0:
+          return LINEAGE_EMISSION_MODE_UNSPECIFIED;
+        case 1:
+          return ENABLED;
+        case 2:
+          return DISABLED;
+        default:
+          return null;
+      }
+    }
+
+    public static com.google.protobuf.Internal.EnumLiteMap<LineageEmissionMode>
+        internalGetValueMap() {
+      return internalValueMap;
+    }
+
+    private static final com.google.protobuf.Internal.EnumLiteMap<LineageEmissionMode>
+        internalValueMap =
+            new com.google.protobuf.Internal.EnumLiteMap<LineageEmissionMode>() {
+              public LineageEmissionMode findValueByNumber(int number) {
+                return LineageEmissionMode.forNumber(number);
+              }
+            };
+
+    public final com.google.protobuf.Descriptors.EnumValueDescriptor getValueDescriptor() {
+      if (this == UNRECOGNIZED) {
+        throw new java.lang.IllegalStateException(
+            "Can't get the descriptor of an unrecognized enum value.");
+      }
+      return getDescriptor().getValues().get(ordinal());
+    }
+
+    public final com.google.protobuf.Descriptors.EnumDescriptor getDescriptorForType() {
+      return getDescriptor();
+    }
+
+    public static com.google.protobuf.Descriptors.EnumDescriptor getDescriptor() {
+      return com.google.cloud.dataform.v1.InvocationConfig.getDescriptor().getEnumTypes().get(1);
+    }
+
+    private static final LineageEmissionMode[] VALUES = values();
+
+    public static LineageEmissionMode valueOf(
+        com.google.protobuf.Descriptors.EnumValueDescriptor desc) {
+      if (desc.getType() != getDescriptor()) {
+        throw new java.lang.IllegalArgumentException("EnumValueDescriptor is not for this type.");
+      }
+      if (desc.getIndex() == -1) {
+        return UNRECOGNIZED;
+      }
+      return VALUES[desc.getIndex()];
+    }
+
+    private final int value;
+
+    private LineageEmissionMode(int value) {
+      this.value = value;
+    }
+
+    // @@protoc_insertion_point(enum_scope:google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode)
+  }
+
+  /**
+   *
+   *
+   * <pre>
    * Execution mode for the workflow invocation.
    * Determines whether to run actions or unit tests.
    * </pre>
@@ -424,7 +599,7 @@ public final class InvocationConfig extends com.google.protobuf.GeneratedMessage
     }
 
     public static com.google.protobuf.Descriptors.EnumDescriptor getDescriptor() {
-      return com.google.cloud.dataform.v1.InvocationConfig.getDescriptor().getEnumTypes().get(1);
+      return com.google.cloud.dataform.v1.InvocationConfig.getDescriptor().getEnumTypes().get(2);
     }
 
     private static final ExecutionMode[] VALUES = values();
@@ -1881,6 +2056,121 @@ public final class InvocationConfig extends com.google.protobuf.GeneratedMessage
     return concurrentActionsLimit_;
   }
 
+  public static final int LINEAGE_EMISSION_MODE_FIELD_NUMBER = 11;
+  private int lineageEmissionMode_ = 0;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Override for OpenLineage emission (set on an invocation or a
+   * WorkflowConfig).
+   * </pre>
+   *
+   * <code>
+   * optional .google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode lineage_emission_mode = 11 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the lineageEmissionMode field is set.
+   */
+  @java.lang.Override
+  public boolean hasLineageEmissionMode() {
+    return ((bitField0_ & 0x00000008) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Override for OpenLineage emission (set on an invocation or a
+   * WorkflowConfig).
+   * </pre>
+   *
+   * <code>
+   * optional .google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode lineage_emission_mode = 11 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The enum numeric value on the wire for lineageEmissionMode.
+   */
+  @java.lang.Override
+  public int getLineageEmissionModeValue() {
+    return lineageEmissionMode_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Override for OpenLineage emission (set on an invocation or a
+   * WorkflowConfig).
+   * </pre>
+   *
+   * <code>
+   * optional .google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode lineage_emission_mode = 11 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The lineageEmissionMode.
+   */
+  @java.lang.Override
+  public com.google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode
+      getLineageEmissionMode() {
+    com.google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode result =
+        com.google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode.forNumber(
+            lineageEmissionMode_);
+    return result == null
+        ? com.google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode.UNRECOGNIZED
+        : result;
+  }
+
+  public static final int EFFECTIVE_LINEAGE_EMISSION_MODE_FIELD_NUMBER = 12;
+  private int effectiveLineageEmissionMode_ = 0;
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Indicates whether OpenLineage events are emitted for actions
+   * in this workflow invocation. Reflects the resolved emission state (from
+   * `workflow_settings.yaml` and `lineage_emission_mode`).
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode effective_lineage_emission_mode = 12 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The enum numeric value on the wire for effectiveLineageEmissionMode.
+   */
+  @java.lang.Override
+  public int getEffectiveLineageEmissionModeValue() {
+    return effectiveLineageEmissionMode_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Indicates whether OpenLineage events are emitted for actions
+   * in this workflow invocation. Reflects the resolved emission state (from
+   * `workflow_settings.yaml` and `lineage_emission_mode`).
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode effective_lineage_emission_mode = 12 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The effectiveLineageEmissionMode.
+   */
+  @java.lang.Override
+  public com.google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode
+      getEffectiveLineageEmissionMode() {
+    com.google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode result =
+        com.google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode.forNumber(
+            effectiveLineageEmissionMode_);
+    return result == null
+        ? com.google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode.UNRECOGNIZED
+        : result;
+  }
+
   public static final int EXECUTION_MODE_FIELD_NUMBER = 16;
   private int executionMode_ = 0;
 
@@ -1965,6 +2255,15 @@ public final class InvocationConfig extends com.google.protobuf.GeneratedMessage
     if (((bitField0_ & 0x00000004) != 0)) {
       output.writeInt32(10, concurrentActionsLimit_);
     }
+    if (((bitField0_ & 0x00000008) != 0)) {
+      output.writeEnum(11, lineageEmissionMode_);
+    }
+    if (effectiveLineageEmissionMode_
+        != com.google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode
+            .LINEAGE_EMISSION_MODE_UNSPECIFIED
+            .getNumber()) {
+      output.writeEnum(12, effectiveLineageEmissionMode_);
+    }
     if (executionMode_
         != com.google.cloud.dataform.v1.InvocationConfig.ExecutionMode.EXECUTION_MODE_UNSPECIFIED
             .getNumber()) {
@@ -2015,6 +2314,16 @@ public final class InvocationConfig extends com.google.protobuf.GeneratedMessage
     if (((bitField0_ & 0x00000004) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeInt32Size(10, concurrentActionsLimit_);
     }
+    if (((bitField0_ & 0x00000008) != 0)) {
+      size += com.google.protobuf.CodedOutputStream.computeEnumSize(11, lineageEmissionMode_);
+    }
+    if (effectiveLineageEmissionMode_
+        != com.google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode
+            .LINEAGE_EMISSION_MODE_UNSPECIFIED
+            .getNumber()) {
+      size +=
+          com.google.protobuf.CodedOutputStream.computeEnumSize(12, effectiveLineageEmissionMode_);
+    }
     if (executionMode_
         != com.google.cloud.dataform.v1.InvocationConfig.ExecutionMode.EXECUTION_MODE_UNSPECIFIED
             .getNumber()) {
@@ -2056,6 +2365,11 @@ public final class InvocationConfig extends com.google.protobuf.GeneratedMessage
     if (hasConcurrentActionsLimit()) {
       if (getConcurrentActionsLimit() != other.getConcurrentActionsLimit()) return false;
     }
+    if (hasLineageEmissionMode() != other.hasLineageEmissionMode()) return false;
+    if (hasLineageEmissionMode()) {
+      if (lineageEmissionMode_ != other.lineageEmissionMode_) return false;
+    }
+    if (effectiveLineageEmissionMode_ != other.effectiveLineageEmissionMode_) return false;
     if (executionMode_ != other.executionMode_) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
@@ -2100,6 +2414,12 @@ public final class InvocationConfig extends com.google.protobuf.GeneratedMessage
       hash = (37 * hash) + CONCURRENT_ACTIONS_LIMIT_FIELD_NUMBER;
       hash = (53 * hash) + getConcurrentActionsLimit();
     }
+    if (hasLineageEmissionMode()) {
+      hash = (37 * hash) + LINEAGE_EMISSION_MODE_FIELD_NUMBER;
+      hash = (53 * hash) + lineageEmissionMode_;
+    }
+    hash = (37 * hash) + EFFECTIVE_LINEAGE_EMISSION_MODE_FIELD_NUMBER;
+    hash = (53 * hash) + effectiveLineageEmissionMode_;
     hash = (37 * hash) + EXECUTION_MODE_FIELD_NUMBER;
     hash = (53 * hash) + executionMode_;
     hash = (29 * hash) + getUnknownFields().hashCode();
@@ -2273,6 +2593,8 @@ public final class InvocationConfig extends com.google.protobuf.GeneratedMessage
       }
       queryPriority_ = 0;
       concurrentActionsLimit_ = 0;
+      lineageEmissionMode_ = 0;
+      effectiveLineageEmissionMode_ = 0;
       executionMode_ = 0;
       return this;
     }
@@ -2356,6 +2678,13 @@ public final class InvocationConfig extends com.google.protobuf.GeneratedMessage
         to_bitField0_ |= 0x00000004;
       }
       if (((from_bitField0_ & 0x00000200) != 0)) {
+        result.lineageEmissionMode_ = lineageEmissionMode_;
+        to_bitField0_ |= 0x00000008;
+      }
+      if (((from_bitField0_ & 0x00000400) != 0)) {
+        result.effectiveLineageEmissionMode_ = effectiveLineageEmissionMode_;
+      }
+      if (((from_bitField0_ & 0x00000800) != 0)) {
         result.executionMode_ = executionMode_;
       }
       result.bitField0_ |= to_bitField0_;
@@ -2432,6 +2761,12 @@ public final class InvocationConfig extends com.google.protobuf.GeneratedMessage
       }
       if (other.hasConcurrentActionsLimit()) {
         setConcurrentActionsLimit(other.getConcurrentActionsLimit());
+      }
+      if (other.hasLineageEmissionMode()) {
+        setLineageEmissionModeValue(other.getLineageEmissionModeValue());
+      }
+      if (other.effectiveLineageEmissionMode_ != 0) {
+        setEffectiveLineageEmissionModeValue(other.getEffectiveLineageEmissionModeValue());
       }
       if (other.executionMode_ != 0) {
         setExecutionModeValue(other.getExecutionModeValue());
@@ -2525,10 +2860,22 @@ public final class InvocationConfig extends com.google.protobuf.GeneratedMessage
                 bitField0_ |= 0x00000100;
                 break;
               } // case 80
+            case 88:
+              {
+                lineageEmissionMode_ = input.readEnum();
+                bitField0_ |= 0x00000200;
+                break;
+              } // case 88
+            case 96:
+              {
+                effectiveLineageEmissionMode_ = input.readEnum();
+                bitField0_ |= 0x00000400;
+                break;
+              } // case 96
             case 128:
               {
                 executionMode_ = input.readEnum();
-                bitField0_ |= 0x00000200;
+                bitField0_ |= 0x00000800;
                 break;
               } // case 128
             default:
@@ -3883,6 +4230,260 @@ public final class InvocationConfig extends com.google.protobuf.GeneratedMessage
       return this;
     }
 
+    private int lineageEmissionMode_ = 0;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Override for OpenLineage emission (set on an invocation or a
+     * WorkflowConfig).
+     * </pre>
+     *
+     * <code>
+     * optional .google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode lineage_emission_mode = 11 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return Whether the lineageEmissionMode field is set.
+     */
+    @java.lang.Override
+    public boolean hasLineageEmissionMode() {
+      return ((bitField0_ & 0x00000200) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Override for OpenLineage emission (set on an invocation or a
+     * WorkflowConfig).
+     * </pre>
+     *
+     * <code>
+     * optional .google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode lineage_emission_mode = 11 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The enum numeric value on the wire for lineageEmissionMode.
+     */
+    @java.lang.Override
+    public int getLineageEmissionModeValue() {
+      return lineageEmissionMode_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Override for OpenLineage emission (set on an invocation or a
+     * WorkflowConfig).
+     * </pre>
+     *
+     * <code>
+     * optional .google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode lineage_emission_mode = 11 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @param value The enum numeric value on the wire for lineageEmissionMode to set.
+     * @return This builder for chaining.
+     */
+    public Builder setLineageEmissionModeValue(int value) {
+      lineageEmissionMode_ = value;
+      bitField0_ |= 0x00000200;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Override for OpenLineage emission (set on an invocation or a
+     * WorkflowConfig).
+     * </pre>
+     *
+     * <code>
+     * optional .google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode lineage_emission_mode = 11 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The lineageEmissionMode.
+     */
+    @java.lang.Override
+    public com.google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode
+        getLineageEmissionMode() {
+      com.google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode result =
+          com.google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode.forNumber(
+              lineageEmissionMode_);
+      return result == null
+          ? com.google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode.UNRECOGNIZED
+          : result;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Override for OpenLineage emission (set on an invocation or a
+     * WorkflowConfig).
+     * </pre>
+     *
+     * <code>
+     * optional .google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode lineage_emission_mode = 11 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @param value The lineageEmissionMode to set.
+     * @return This builder for chaining.
+     */
+    public Builder setLineageEmissionMode(
+        com.google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      bitField0_ |= 0x00000200;
+      lineageEmissionMode_ = value.getNumber();
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Override for OpenLineage emission (set on an invocation or a
+     * WorkflowConfig).
+     * </pre>
+     *
+     * <code>
+     * optional .google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode lineage_emission_mode = 11 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearLineageEmissionMode() {
+      bitField0_ = (bitField0_ & ~0x00000200);
+      lineageEmissionMode_ = 0;
+      onChanged();
+      return this;
+    }
+
+    private int effectiveLineageEmissionMode_ = 0;
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Indicates whether OpenLineage events are emitted for actions
+     * in this workflow invocation. Reflects the resolved emission state (from
+     * `workflow_settings.yaml` and `lineage_emission_mode`).
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode effective_lineage_emission_mode = 12 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return The enum numeric value on the wire for effectiveLineageEmissionMode.
+     */
+    @java.lang.Override
+    public int getEffectiveLineageEmissionModeValue() {
+      return effectiveLineageEmissionMode_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Indicates whether OpenLineage events are emitted for actions
+     * in this workflow invocation. Reflects the resolved emission state (from
+     * `workflow_settings.yaml` and `lineage_emission_mode`).
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode effective_lineage_emission_mode = 12 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @param value The enum numeric value on the wire for effectiveLineageEmissionMode to set.
+     * @return This builder for chaining.
+     */
+    public Builder setEffectiveLineageEmissionModeValue(int value) {
+      effectiveLineageEmissionMode_ = value;
+      bitField0_ |= 0x00000400;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Indicates whether OpenLineage events are emitted for actions
+     * in this workflow invocation. Reflects the resolved emission state (from
+     * `workflow_settings.yaml` and `lineage_emission_mode`).
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode effective_lineage_emission_mode = 12 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return The effectiveLineageEmissionMode.
+     */
+    @java.lang.Override
+    public com.google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode
+        getEffectiveLineageEmissionMode() {
+      com.google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode result =
+          com.google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode.forNumber(
+              effectiveLineageEmissionMode_);
+      return result == null
+          ? com.google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode.UNRECOGNIZED
+          : result;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Indicates whether OpenLineage events are emitted for actions
+     * in this workflow invocation. Reflects the resolved emission state (from
+     * `workflow_settings.yaml` and `lineage_emission_mode`).
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode effective_lineage_emission_mode = 12 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @param value The effectiveLineageEmissionMode to set.
+     * @return This builder for chaining.
+     */
+    public Builder setEffectiveLineageEmissionMode(
+        com.google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      bitField0_ |= 0x00000400;
+      effectiveLineageEmissionMode_ = value.getNumber();
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Indicates whether OpenLineage events are emitted for actions
+     * in this workflow invocation. Reflects the resolved emission state (from
+     * `workflow_settings.yaml` and `lineage_emission_mode`).
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1.InvocationConfig.LineageEmissionMode effective_lineage_emission_mode = 12 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearEffectiveLineageEmissionMode() {
+      bitField0_ = (bitField0_ & ~0x00000400);
+      effectiveLineageEmissionMode_ = 0;
+      onChanged();
+      return this;
+    }
+
     private int executionMode_ = 0;
 
     /**
@@ -3919,7 +4520,7 @@ public final class InvocationConfig extends com.google.protobuf.GeneratedMessage
      */
     public Builder setExecutionModeValue(int value) {
       executionMode_ = value;
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000800;
       onChanged();
       return this;
     }
@@ -3965,7 +4566,7 @@ public final class InvocationConfig extends com.google.protobuf.GeneratedMessage
       if (value == null) {
         throw new NullPointerException();
       }
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000800;
       executionMode_ = value.getNumber();
       onChanged();
       return this;
@@ -3985,7 +4586,7 @@ public final class InvocationConfig extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearExecutionMode() {
-      bitField0_ = (bitField0_ & ~0x00000200);
+      bitField0_ = (bitField0_ & ~0x00000800);
       executionMode_ = 0;
       onChanged();
       return this;

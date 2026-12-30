@@ -63,7 +63,8 @@ public final class BigQueryJdbcVersionUtility {
       }
     } catch (Exception e) {
       LOG.severe(
-          "Error reading dependencies.properties. Driver version information is unavailable. Error: "
+          "Error reading dependencies.properties. Driver version information is unavailable. Error:"
+              + " "
               + e.getMessage(),
           e);
     }

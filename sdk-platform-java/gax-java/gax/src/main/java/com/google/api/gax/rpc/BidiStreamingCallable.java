@@ -225,7 +225,8 @@ public abstract class BidiStreamingCallable<RequestT, ResponseT> {
    *
    * @param responseObserver {@link ApiStreamObserver} to observe the streaming responses
    * @return {@link ApiStreamObserver} which is used for making streaming requests.
-   * @deprecated Please use {@link #splitCall(ResponseObserver)} instead.
+   * @deprecated Please use {@link #splitCall(com.google.api.gax.rpc.ResponseObserver)
+   *     splitCall(ResponseObserver)} instead.
    */
   @Deprecated
   public ApiStreamObserver<RequestT> bidiStreamingCall(
