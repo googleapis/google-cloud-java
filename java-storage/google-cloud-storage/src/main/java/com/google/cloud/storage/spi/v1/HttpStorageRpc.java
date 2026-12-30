@@ -185,7 +185,12 @@ public class HttpStorageRpc implements StorageRpc {
       initializer = httpOptions.decorateWithMetrics(initializer);
       batchInitializer = httpOptions.decorateWithMetrics(batchInitializer);
     }
-    batchRequestInitializer = batchInitializer;
+    HttpRequestInitializer baseBatchInitializer = batchInitializer;
+    batchRequestInitializer =
+        request -> {
+          baseBatchInitializer.initialize(request);
+          request.setFollowRedirects(false);
+        };
     String host = options.getHost();
     Storage.Builder storageBuilder =
         new Storage.Builder(transport, jsonFactory, initializer)
@@ -286,6 +291,7 @@ public class HttpStorageRpc implements StorageRpc {
       if (this.initializer != null) {
         this.initializer.initialize(request);
       }
+      request.setFollowRedirects(false);
       request.setInterceptor(
           new InvocationIdInterceptor(request.getInterceptor(), applicationName, tm));
     }
@@ -1114,10 +1120,7 @@ public class HttpStorageRpc implements StorageRpc {
           // Upload completed successfully
           return -1;
         }
-        StringBuilder sb = new StringBuilder();
-        sb.append("Not sure what occurred. Here's debugging information:\n");
-        sb.append("Response:\n").append(response.toString()).append("\n\n");
-        throw new StorageException(0, sb.toString());
+        throw new StorageException(0, "Unexpected response status code: " + code);
       } catch (HttpResponseException ex) {
         int code = ex.getStatusCode();
         if (code == 308) {
@@ -1148,6 +1151,7 @@ public class HttpStorageRpc implements StorageRpc {
     try {
       GenericUrl url = new GenericUrl(uploadId);
       HttpRequest req = storage.getRequestFactory().buildPutRequest(url, new EmptyContent());
+      req.setFollowRedirects(false);
       req.getHeaders().setContentRange(String.format(Locale.US, "bytes */%s", totalBytes));
       req.setParser(storage.getObjectParser());
       HttpResponse response = req.execute();
@@ -1199,6 +1203,7 @@ public class HttpStorageRpc implements StorageRpc {
       } else {
         range.append('*');
       }
+      httpRequest.setFollowRedirects(false);
       httpRequest.getHeaders().setContentRange(range.toString());
       if (last) {
         httpRequest.setParser(storage.getObjectParser());
@@ -1273,6 +1278,7 @@ public class HttpStorageRpc implements StorageRpc {
       HttpRequestFactory requestFactory = storage.getRequestFactory();
       HttpRequest httpRequest =
           requestFactory.buildPostRequest(url, new JsonHttpContent(jsonFactory, object));
+      httpRequest.setFollowRedirects(false);
       HttpHeaders requestHeaders = httpRequest.getHeaders();
       requestHeaders.set("X-Upload-Content-Type", detectContentType(object, options));
       Long xUploadContentLength = Option.X_UPLOAD_CONTENT_LENGTH.getLong(options);
@@ -1311,6 +1317,7 @@ public class HttpStorageRpc implements StorageRpc {
       HttpRequest httpRequest =
           signedUrlRequestFactory.buildPostRequest(
               url, new ByteArrayContent("", bytesArray, 0, bytesArray.length));
+      httpRequest.setFollowRedirects(false);
       HttpHeaders requestHeaders = httpRequest.getHeaders();
       requestHeaders.set("X-Upload-Content-Type", "");
       requestHeaders.set("x-goog-resumable", "start");

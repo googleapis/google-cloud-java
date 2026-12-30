@@ -89,6 +89,7 @@ final class MultipartUploadHttpRequestManager {
     addHeadersForCreateMultipartUpload(request, httpRequest.getHeaders());
     httpRequest.setParser(objectParser);
     httpRequest.setThrowExceptionOnExecuteError(true);
+    httpRequest.setFollowRedirects(false);
     return httpRequest.execute().parseAs(CreateMultipartUploadResponse.class);
   }
 
@@ -119,6 +120,7 @@ final class MultipartUploadHttpRequestManager {
     }
     httpRequest.setParser(objectParser);
     httpRequest.setThrowExceptionOnExecuteError(true);
+    httpRequest.setFollowRedirects(false);
     return httpRequest.execute().parseAs(ListPartsResponse.class);
   }
 
@@ -158,6 +160,7 @@ final class MultipartUploadHttpRequestManager {
     }
     httpRequest.setParser(objectParser);
     httpRequest.setThrowExceptionOnExecuteError(true);
+    httpRequest.setFollowRedirects(false);
     return httpRequest.execute().parseAs(ListMultipartUploadsResponse.class);
   }
 
@@ -179,6 +182,7 @@ final class MultipartUploadHttpRequestManager {
     }
     httpRequest.setParser(objectParser);
     httpRequest.setThrowExceptionOnExecuteError(true);
+    httpRequest.setFollowRedirects(false);
     return httpRequest.execute().parseAs(AbortMultipartUploadResponse.class);
   }
 
@@ -202,6 +206,7 @@ final class MultipartUploadHttpRequestManager {
     addChecksumHeader(crc32cValue, httpRequest.getHeaders());
     httpRequest.setParser(objectParser);
     httpRequest.setThrowExceptionOnExecuteError(true);
+    httpRequest.setFollowRedirects(false);
     return ChecksumResponseParser.parseCompleteResponse(httpRequest.execute());
   }
 
@@ -232,6 +237,7 @@ final class MultipartUploadHttpRequestManager {
       addChecksumHeader(rewindableContent.getCrc32c(), httpRequest.getHeaders());
     }
     httpRequest.setThrowExceptionOnExecuteError(true);
+    httpRequest.setFollowRedirects(false);
     HttpResponse response = httpRequest.execute();
     try {
       return ChecksumResponseParser.parseUploadResponse(response);
