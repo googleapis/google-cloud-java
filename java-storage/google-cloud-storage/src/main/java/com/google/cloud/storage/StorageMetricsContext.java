@@ -60,6 +60,7 @@ final class StorageMetricsContext {
   private final Attributes baseAttributes;
   private final boolean recordOperationOnRetrierExit;
   private final AtomicBoolean operationRecorded = new AtomicBoolean(false);
+  private final AtomicBoolean httpResponseReceived = new AtomicBoolean(false);
   private final AtomicInteger attemptCount = new AtomicInteger(0);
   private final AtomicLong requestBytes = new AtomicLong(0L);
   private final AtomicLong responseBytes = new AtomicLong(0L);
@@ -264,7 +265,14 @@ final class StorageMetricsContext {
     if (metrics == null) {
       return;
     }
-    recordAttemptFailure(metrics, StorageErrorTypeMapper.mapThrowable(e), e, HTTP_STATUS_UNSET);
+    String errorType = StorageErrorTypeMapper.mapThrowable(e);
+    recordAttemptFailure(metrics, errorType, e, HTTP_STATUS_UNSET);
+    if ("http".equals(baseAttributes.get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME))
+        && !httpResponseReceived.get()
+        && StorageErrorTypeMapper.isPreServerErrorType(errorType)
+        && StorageErrorTypeMapper.extractHttpStatusCode(e) == null) {
+      metrics.recordServerUnreached(otelContext, operationName, resolveNetworkPath(), errorType);
+    }
   }
 
   /**
@@ -314,7 +322,9 @@ final class StorageMetricsContext {
       return;
     }
     Throwable coalesced = StorageException.coalesce(error);
-    recordAttemptFailure(metrics, coalesced);
+    // The stream was already open, so a mid-stream failure never counts as server.unreached.
+    recordAttemptFailure(
+        metrics, StorageErrorTypeMapper.mapThrowable(coalesced), coalesced, HTTP_STATUS_UNSET);
     if (retried) {
       recordRetry(metrics, coalesced);
     }
@@ -446,6 +456,14 @@ final class StorageMetricsContext {
   GrpcCallContext attach(@Nullable GrpcCallContext context) {
     GrpcCallContext callContext = context != null ? context : GrpcCallContext.createDefault();
     return callContext.withCallOptions(attach(callContext.getCallOptions()));
+  }
+
+  void resetHttpResponseReceived() {
+    httpResponseReceived.set(false);
+  }
+
+  void markHttpResponseReceived() {
+    httpResponseReceived.set(true);
   }
 
   int incrementAttempts() {

@@ -17,6 +17,7 @@
 package com.google.cloud.storage;
 
 import static com.google.common.truth.Truth.assertThat;
+import static com.google.common.truth.Truth.assertWithMessage;
 
 import com.google.api.client.googleapis.json.GoogleJsonError;
 import com.google.api.client.googleapis.json.GoogleJsonResponseException;
@@ -28,6 +29,7 @@ import com.google.api.gax.rpc.DeadlineExceededException;
 import com.google.api.gax.rpc.StatusCode;
 import com.google.api.gax.rpc.WatchdogTimeoutException;
 import com.google.auth.ServiceAccountSigner.SigningException;
+import com.google.common.collect.ImmutableMap;
 import io.grpc.Status;
 import io.grpc.StatusException;
 import io.grpc.StatusRuntimeException;
@@ -148,9 +150,9 @@ public final class StorageErrorTypeMapperTest {
     assertThat(StorageErrorTypeMapper.mapHttpResponseCode(502)).isEqualTo("UNAVAILABLE");
     assertThat(StorageErrorTypeMapper.mapHttpResponseCode(503)).isEqualTo("UNAVAILABLE");
     assertThat(StorageErrorTypeMapper.mapHttpResponseCode(504)).isEqualTo("DEADLINE_EXCEEDED");
-    assertThat(StorageErrorTypeMapper.mapHttpResponseCode(505)).isEqualTo("505");
+    assertThat(StorageErrorTypeMapper.mapHttpResponseCode(505)).isEqualTo("UNKNOWN");
 
-    assertThat(StorageErrorTypeMapper.mapHttpResponseCode(418)).isEqualTo("418");
+    assertThat(StorageErrorTypeMapper.mapHttpResponseCode(418)).isEqualTo("UNKNOWN");
     assertThat(StorageErrorTypeMapper.mapHttpResponseCode(0)).isEqualTo("UNKNOWN");
     assertThat(StorageErrorTypeMapper.mapHttpResponseCode(-1)).isEqualTo("UNKNOWN");
   }
@@ -267,6 +269,8 @@ public final class StorageErrorTypeMapperTest {
   public void mapThrowable_networkAndTlsExceptions() {
     assertThat(StorageErrorTypeMapper.mapThrowable(new SocketTimeoutException("Read timed out")))
         .isEqualTo("TIMEOUT");
+    assertThat(StorageErrorTypeMapper.mapThrowable(new SocketTimeoutException()))
+        .isEqualTo("TIMEOUT");
     assertThat(StorageErrorTypeMapper.mapThrowable(new InterruptedIOException()))
         .isEqualTo("CANCELLED");
     assertThat(StorageErrorTypeMapper.mapThrowable(new TimeoutException("Operation timed out")))
@@ -289,6 +293,51 @@ public final class StorageErrorTypeMapperTest {
     assertThat(StorageErrorTypeMapper.mapThrowable(new IOException("Broken pipe")))
         .isEqualTo("CONNECTION_ERROR");
     assertThat(StorageErrorTypeMapper.mapThrowable(new CancellationException("Cancelled")))
+        .isEqualTo("CANCELLED");
+  }
+
+  @Test
+  public void mapThrowable_connectTimeoutsMapToConnectionError() {
+    ImmutableMap<String, Throwable> connectTimeouts =
+        ImmutableMap.<String, Throwable>builder()
+            .put("jdk lowercase connect timed out", new SocketTimeoutException("connect timed out"))
+            .put(
+                "jdk capitalized connect timed out",
+                new SocketTimeoutException("Connect timed out"))
+            .put("jetty connect timeout", new SocketTimeoutException("Connect timeout"))
+            .put(
+                "okhttp failed to connect",
+                new SocketTimeoutException("failed to connect to storage.googleapis.com/1.2.3.4"))
+            .put(
+                "wrapped jdk connect timed out",
+                new StorageException(
+                    0, "Connect timeout", new SocketTimeoutException("connect timed out")))
+            .put(
+                "apache hc4 ConnectTimeoutException (InterruptedIOException)",
+                new ConnectTimeoutException("Connect to storage.googleapis.com:443 timed out"))
+            .put(
+                "subclass of apache hc4 ConnectTimeoutException",
+                new CustomConnectTimeoutException("Connect to storage.googleapis.com:443 failed"))
+            .put(
+                "wrapped apache hc4 ConnectTimeoutException",
+                new StorageException(
+                    0,
+                    "Apache connect timeout",
+                    new ConnectTimeoutException("Connect to storage.googleapis.com:443 timed out")))
+            .put(
+                "apache hc5 ConnectTimeoutException (SocketTimeoutException)",
+                new ApacheHc5.ConnectTimeoutException(
+                    "Connect to storage.googleapis.com:443 [1.2.3.4] failed"))
+            .build();
+    connectTimeouts.forEach(
+        (label, throwable) ->
+            assertWithMessage(label)
+                .that(StorageErrorTypeMapper.mapThrowable(throwable))
+                .isEqualTo("CONNECTION_ERROR"));
+
+    assertThat(StorageErrorTypeMapper.mapThrowable(new SocketTimeoutException("Read timed out")))
+        .isEqualTo("TIMEOUT");
+    assertThat(StorageErrorTypeMapper.mapThrowable(new InterruptedIOException("interrupted")))
         .isEqualTo("CANCELLED");
   }
 
@@ -742,6 +791,23 @@ public final class StorageErrorTypeMapperTest {
     assertThat(StorageErrorTypeMapper.extractHttpStatusCode(deep)).isNull();
   }
 
+  @Test
+  public void extractHttpStatusCode_stopsAtAuthExceptions() {
+    HttpResponseException tokenEndpointError =
+        new HttpResponseException.Builder(503, "Token Unavailable", new HttpHeaders()).build();
+    assertThat(
+            StorageErrorTypeMapper.extractHttpStatusCode(
+                new GoogleAuthException("Token refresh failed", tokenEndpointError)))
+        .isNull();
+    assertThat(
+            StorageErrorTypeMapper.extractHttpStatusCode(
+                new StorageException(
+                    0,
+                    "Auth failed",
+                    new SigningException("Token endpoint failed", tokenEndpointError))))
+        .isNull();
+  }
+
   private static WatchdogTimeoutException createWatchdogTimeoutException() throws Exception {
     Constructor<WatchdogTimeoutException> ctor =
         WatchdogTimeoutException.class.getDeclaredConstructor(String.class, boolean.class);
@@ -780,6 +846,26 @@ public final class StorageErrorTypeMapperTest {
   private static final class AuthorNotFoundException extends RuntimeException {
     AuthorNotFoundException(String msg) {
       super(msg);
+    }
+  }
+
+  private static class ConnectTimeoutException extends InterruptedIOException {
+    ConnectTimeoutException(String msg) {
+      super(msg);
+    }
+  }
+
+  private static final class CustomConnectTimeoutException extends ConnectTimeoutException {
+    CustomConnectTimeoutException(String msg) {
+      super(msg);
+    }
+  }
+
+  private static final class ApacheHc5 {
+    private static final class ConnectTimeoutException extends SocketTimeoutException {
+      ConnectTimeoutException(String msg) {
+        super(msg);
+      }
     }
   }
 }

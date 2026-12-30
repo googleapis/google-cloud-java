@@ -84,10 +84,16 @@ import org.jspecify.annotations.Nullable;
  * {@link HttpTransport} layer: it increments before request execution and decrements once when the
  * request fails, the response is not a 2xx, the response has no body ({@code 204}, {@code HEAD}, or
  * {@code Content-Length: 0}), or the 2xx body stream reaches EOF, closes, disconnects, or errors.
+ *
+ * <p>{@code gcp.storage.client.server.unreached} is recorded when an HTTP response arrives without
+ * GFE reachability headers (pre-server transport/auth failures are recorded by {@link
+ * StorageMetricsContext}).
  */
 @NullMarked
 final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
 
+  @VisibleForTesting static final String HEADER_UPLOADER_UPLOAD_ID = "X-GUploader-UploadID";
+  @VisibleForTesting static final String HEADER_GFE_SERVICE_TIME = "X-Goog-Gfe-Service-Time";
   private static final long STATUS_CODE_NO_RESPONSE = 0L;
   private static final long NO_PENDING_RETRY = -1L;
   private static final ImmutableSet<String> OBJECT_SUB_RESOURCES =
@@ -158,6 +164,10 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
 
   @Override
   public void initialize(HttpRequest request) throws IOException {
+    StorageMetricsContext initCtx = StorageMetricsContext.fromContext(Context.current());
+    if (initCtx != null) {
+      initCtx.resetHttpResponseReceived();
+    }
     if (delegate != null) {
       delegate.initialize(request);
     }
@@ -181,6 +191,10 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
           long priorStatusCode = pendingRetryStatusCode.getAndSet(NO_PENDING_RETRY);
           if (priorStatusCode != NO_PENDING_RETRY) {
             recordInternalRetry(req, priorStatusCode);
+          }
+          StorageMetricsContext ctx = StorageMetricsContext.fromContext(Context.current());
+          if (ctx != null) {
+            ctx.resetHttpResponseReceived();
           }
           if (existingExec != null) {
             existingExec.intercept(req);
@@ -247,7 +261,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
                     startTimeNanos.get(),
                     ttfbStartNanos.get(),
                     endNanos,
-                    response.getStatusCode());
+                    response);
               }
             }
           }
@@ -273,7 +287,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
                     startTimeNanos.get(),
                     ttfbStartNanos.get(),
                     endNanos,
-                    response.getStatusCode());
+                    response);
               }
             } catch (RuntimeException | Error e) {
               if (primary == null) {
@@ -298,8 +312,10 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
         });
 
     // HttpIOExceptionHandler does not receive the thrown IOException instance from
-    // google-http-client, so transport-level IOExceptions default to STATUS_CONNECTION_ERROR here
-    // (specific subtypes like TIMEOUT, DNS_FAILURE, and TLS_FAILURE are mapped in Retrying).
+    // google-http-client and also fires on SocketTimeoutException read timeouts, so
+    // server.unreached is NOT recorded here; HTTP pre-server IOExceptions (DNS_FAILURE,
+    // TLS_FAILURE, CONNECTION_ERROR, AUTHENTICATION_ERROR) are recorded with the actual
+    // exception in StorageMetricsContext#recordAttemptFailure.
     request.setIOExceptionHandler(
         (req, supportsRetry) -> {
           if (recorded.compareAndSet(false, true)) {
@@ -351,7 +367,8 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
       long startNanos,
       long ttfbStartNanos,
       long endNanos,
-      int statusCode) {
+      HttpResponse response) {
+    int statusCode = response.getStatusCode();
     double durationSeconds = (endNanos - startNanos) / 1_000_000_000.0;
     String urlTemplate = extractUrlTemplate(request.getUrl());
     String errorType =
@@ -360,17 +377,24 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
             : StorageErrorTypeMapper.STATUS_OK;
     metrics.recordHttpRequestDuration(
         durationSeconds, request.getRequestMethod(), statusCode, urlTemplate, errorType);
-    if (skipTtfb) {
-      return;
-    }
-    double ttfbSeconds = Math.max(0L, endNanos - ttfbStartNanos) / 1_000_000_000.0;
     Context otelContext = Context.current();
     StorageMetricsContext ctx = StorageMetricsContext.fromContext(otelContext);
-    metrics.recordTtfb(
-        otelContext,
-        resolveOperationName(request, urlTemplate, ctx),
-        ttfbSeconds,
-        StorageClientMetrics.NETWORK_PATH_CLOUDPATH);
+    if (ctx != null) {
+      ctx.markHttpResponseReceived();
+    }
+    String operationName = resolveOperationName(request, urlTemplate, ctx);
+    if (!skipTtfb) {
+      double ttfbSeconds = Math.max(0L, endNanos - ttfbStartNanos) / 1_000_000_000.0;
+      metrics.recordTtfb(
+          otelContext, operationName, ttfbSeconds, StorageClientMetrics.NETWORK_PATH_CLOUDPATH);
+    }
+    boolean reached =
+        hasNonEmptyHeader(response, HEADER_UPLOADER_UPLOAD_ID)
+            || hasNonEmptyHeader(response, HEADER_GFE_SERVICE_TIME);
+    if (!reached) {
+      metrics.recordServerUnreached(
+          otelContext, operationName, StorageClientMetrics.NETWORK_PATH_CLOUDPATH, errorType);
+    }
   }
 
   static HttpTransport decorateTransport(HttpTransport transport, StorageClientMetrics metrics) {
@@ -667,6 +691,26 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
     return "/storage/v1/b/{bucket}/o/{object}";
   }
 
+  private static boolean hasNonEmptyHeader(HttpResponse response, String headerName) {
+    String value = response.getHeaders().getFirstHeaderStringValue(headerName);
+    return value != null && !value.isEmpty();
+  }
+
+  private static boolean hasReachabilityHeader(LowLevelHttpResponse response) throws IOException {
+    int count = response.getHeaderCount();
+    for (int i = 0; i < count; i++) {
+      String name = response.getHeaderName(i);
+      if (HEADER_UPLOADER_UPLOAD_ID.equalsIgnoreCase(name)
+          || HEADER_GFE_SERVICE_TIME.equalsIgnoreCase(name)) {
+        String value = response.getHeaderValue(i);
+        if (value != null && !value.isEmpty()) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
   private static final class ActiveRequestHttpTransport extends HttpTransport {
     private static final @Nullable Method BUILD_REQUEST = initBuildRequestMethod();
     private final HttpTransport delegate;
@@ -814,6 +858,15 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
           return response;
         } catch (Throwable t) {
           if (response != null) {
+            if (ctx != null) {
+              try {
+                if (hasReachabilityHeader(response)) {
+                  ctx.markHttpResponseReceived();
+                }
+              } catch (Throwable suppressed) {
+                t.addSuppressed(suppressed);
+              }
+            }
             try {
               response.disconnect();
             } catch (Throwable suppressed) {
