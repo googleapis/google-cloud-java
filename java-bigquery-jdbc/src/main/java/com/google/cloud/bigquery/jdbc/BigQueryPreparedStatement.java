@@ -433,14 +433,13 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
                   com.google.cloud.bigquery.jdbc.telemetry.v1.QueryApiType
                       .QUERY_API_TYPE_WRITE_API);
       try {
-        int[] insertArray;
-        try (BigQueryWriteClient writeClient = this.connection.getBigQueryWriteClient()) {
-          LOG.info("Using Write API for bulk INSERT operation.");
+        // Owned and closed by BigQueryConnection#closeImpl(), not per batch.
+        BigQueryWriteClient writeClient = this.connection.getBigQueryWriteClient();
+        LOG.info("Using Write API for bulk INSERT operation.");
 
-          long rowCount = bulkInsertWithWriteAPI(writeClient);
-          insertArray = new int[Math.toIntExact(rowCount)];
-          Arrays.fill(insertArray, 1);
-        }
+        long rowCount = bulkInsertWithWriteAPI(writeClient);
+        int[] insertArray = new int[Math.toIntExact(rowCount)];
+        Arrays.fill(insertArray, 1);
         writeApiExecutionBuilder.setStatus(Status.STATUS_SUCCESS);
         // Success-only, matching BigQueryStatement.executeBatch; failures are already captured
         // by the StatementExecution status recorded in the finally block.
@@ -468,6 +467,7 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
             .setErrorCode(TelemetryManager.extractErrorCode(e));
         throw new BigQueryJdbcException("Failed to execute batch with Write API", e);
       } finally {
+        this.batchParameters.clear();
         if (writeApiExecutionBuilder.getStatus() == Status.STATUS_UNSPECIFIED) {
           writeApiExecutionBuilder.setStatus(Status.STATUS_ERROR).setErrorCode(1000);
         }
@@ -514,10 +514,11 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
     LOG.finer("++enter++");
     RetrySettings retrySettings = this.connection.getRetrySettings();
 
-    BigQueryJdbcBulkInsertWriter bulkInsertWriter = new BigQueryJdbcBulkInsertWriter();
-    bulkInsertWriter.initialize(this.insertTableName, bigQueryWriteClient, retrySettings);
+    long rowCount;
+    String streamName;
+    try (BigQueryJdbcBulkInsertWriter bulkInsertWriter = new BigQueryJdbcBulkInsertWriter()) {
+      bulkInsertWriter.initialize(this.insertTableName, bigQueryWriteClient, retrySettings);
 
-    try {
       long offset = 0;
       JsonArray jsonArray = new JsonArray();
       Gson gson = new Gson();
@@ -542,16 +543,17 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
           throw new BigQueryJdbcException("Mismatch between field count and parameter count.");
         }
       }
+
+      rowCount = bulkInsertWriter.cleanup(bigQueryWriteClient);
+      streamName = bulkInsertWriter.getStreamName();
     } catch (BigQueryJdbcException e) {
       throw new BigQueryJdbcException("BigQueryJdbcException during bulkInsertWithWriteAPI", e);
     }
 
-    long rowCount = bulkInsertWriter.cleanup(bigQueryWriteClient);
-
     BatchCommitWriteStreamsRequest commitRequest =
         BatchCommitWriteStreamsRequest.newBuilder()
             .setParent(this.insertTableName.toString())
-            .addWriteStreams(bulkInsertWriter.getStreamName())
+            .addWriteStreams(streamName)
             .build();
     BatchCommitWriteStreamsResponse commitResponse =
         bigQueryWriteClient.batchCommitWriteStreams(commitRequest);

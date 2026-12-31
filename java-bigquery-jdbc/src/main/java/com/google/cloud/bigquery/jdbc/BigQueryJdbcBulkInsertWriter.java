@@ -37,10 +37,10 @@ import java.util.concurrent.Phaser;
 import java.util.logging.Level;
 import javax.annotation.concurrent.GuardedBy;
 
-class BigQueryJdbcBulkInsertWriter {
+class BigQueryJdbcBulkInsertWriter implements AutoCloseable {
   private static final BigQueryJdbcCustomLogger LOG =
       new BigQueryJdbcCustomLogger(BigQueryJdbcBulkInsertWriter.class.getName());
-  private JsonStreamWriter jsonStreamWriter;
+  JsonStreamWriter jsonStreamWriter;
   private final Phaser openRequestCount = new Phaser(1);
   private final Object streamLock = new Object();
 
@@ -90,7 +90,7 @@ class BigQueryJdbcBulkInsertWriter {
     LOG.finer("++enter++");
     LOG.fine("Cleaning up bulk insert writer for stream: %s", jsonStreamWriter.getStreamName());
     openRequestCount.arriveAndAwaitAdvance();
-    jsonStreamWriter.close();
+    close();
 
     synchronized (this.streamLock) {
       if (this.error != null) {
@@ -107,6 +107,14 @@ class BigQueryJdbcBulkInsertWriter {
 
   String getStreamName() {
     return jsonStreamWriter.getStreamName();
+  }
+
+  @Override
+  public void close() {
+    // StreamWriter#close() does not short-circuit on userClosed; guard avoids duplicate teardown.
+    if (this.jsonStreamWriter != null && !this.jsonStreamWriter.isUserClosed()) {
+      this.jsonStreamWriter.close();
+    }
   }
 
   static class AppendCompleteCallback implements ApiFutureCallback<AppendRowsResponse> {

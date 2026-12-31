@@ -574,15 +574,18 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
     return this.bigQueryReadClient;
   }
 
-  BigQueryWriteClient getBigQueryWriteClient() {
-    try {
+  BigQueryWriteClient getBigQueryWriteClient() throws BigQueryJdbcException {
+    synchronized (this.lifecycleLock) {
+      checkClosed();
       if (this.bigQueryWriteClient == null) {
-        this.bigQueryWriteClient = getBigQueryWriteClientConnection();
+        try {
+          this.bigQueryWriteClient = getBigQueryWriteClientConnection();
+        } catch (IOException e) {
+          throw new BigQueryJdbcException("Failed to initialize BigQueryWriteClient", e);
+        }
       }
-    } catch (IOException e) {
-      throw new BigQueryJdbcRuntimeException("Failed to initialize BigQueryWriteClient", e);
+      return this.bigQueryWriteClient;
     }
-    return this.bigQueryWriteClient;
   }
 
   BigQuery getBigQuery() {
