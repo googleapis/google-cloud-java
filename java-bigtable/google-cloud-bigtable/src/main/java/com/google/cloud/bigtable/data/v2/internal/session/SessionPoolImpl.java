@@ -509,7 +509,8 @@ public class SessionPoolImpl<OpenReqT extends Message> implements SessionPool<Op
         localMd.merge(openParams.metadata());
 
         SessionStream stream = factory.createNew();
-        Session session = new SessionImpl(metrics, info, sessionNum++, stream, timer);
+        Session session =
+            new SessionImpl(metrics, info, sessionNum++, stream, timer, backgroundExecutor);
         handle = sessions.newHandle(session);
         // Bind the budget reservation made by tryReserveSession() above to this handle so it is
         // released exactly once when the session becomes READY or terminates.
