@@ -160,7 +160,9 @@ public class StreamWriter implements AutoCloseable {
   /**
    * Connection pool with different key will be split.
    *
-   * <p>Shard based only on location right now.
+   * <p>The default missing value interpretation is part of the key because it is sticky on a
+   * connection: a writer that does not set it would otherwise inherit the value another writer
+   * sent on a shared connection, and there is no value it can send to reset it.
    */
   @AutoValue
   abstract static class ConnectionPoolKey {
@@ -172,14 +174,28 @@ public class StreamWriter implements AutoCloseable {
 
     abstract String universeDomain();
 
-    /** Creates a connection pool key scoped by location, credentials, endpoint, and universe. */
+    abstract MissingValueInterpretation defaultMissingValueInterpretation();
+
+    /**
+     * Creates a connection pool key scoped by location, credentials, endpoint, universe, and
+     * the default missing value interpretation.
+     */
     public static ConnectionPoolKey create(
         String location,
         @Nullable Credentials credentials,
         String endpoint,
-        String universeDomain) {
+        String universeDomain,
+        MissingValueInterpretation defaultMissingValueInterpretation) {
+      if (defaultMissingValueInterpretation == null) {
+        defaultMissingValueInterpretation =
+            MissingValueInterpretation.MISSING_VALUE_INTERPRETATION_UNSPECIFIED;
+      }
       return new AutoValue_StreamWriter_ConnectionPoolKey(
-          location, credentials != null ? credentials.hashCode() : 0, endpoint, universeDomain);
+          location,
+          credentials != null ? credentials.hashCode() : 0,
+          endpoint,
+          universeDomain,
+          defaultMissingValueInterpretation);
     }
   }
 
@@ -359,7 +375,8 @@ public class StreamWriter implements AutoCloseable {
                       location,
                       credentialsProvider != null ? credentialsProvider.getCredentials() : null,
                       client.getSettings().getEndpoint(),
-                      client.getSettings().getUniverseDomain()),
+                      client.getSettings().getUniverseDomain(),
+                        builder.defaultMissingValueInterpretation),
                   (key) -> {
                     return new ConnectionWorkerPool(
                         builder.maxInflightRequest,
