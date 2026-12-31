@@ -52,7 +52,7 @@ public final class ResumableMediaTest {
   private static final String SIGNED_URL_VALID =
       "http://localhost/test-bucket/test1.txt?GoogleAccessId=testClient-test@test.com&Expires=1553839761&Signature=MJUBXAZ7";
   private static final String SIGNED_URL_V4_VALID =
-      "http://localhost/test-bucket/test1.txt?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=c&X-Goog-Date=20260101T000000Z&X-Goog-Expires=60&X-Goog-SignedHeaders=host&X-Goog-Signature=MJUBXAZ7";
+      "http://localhost/test-bucket/test%211.txt?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=sa%40proj%2F20260101&X-Goog-Date=20260101T000000Z&X-Goog-Expires=60&X-Goog-SignedHeaders=host%3Bx-goog-resumable&X-Goog-Signature=MJUBXAZ7";
 
   @Test
   public void startUploadForSignedUrl_expectStorageException_whenUrlInvalid() throws Exception {
@@ -90,6 +90,7 @@ public final class ResumableMediaTest {
     }
 
     assertThat(transport.methods).containsExactly("POST", "PUT").inOrder();
+    assertThat(transport.urls.get(0)).contains("uploadType=resumable");
     assertSignedUrlHeaders(transport);
   }
 
@@ -101,6 +102,7 @@ public final class ResumableMediaTest {
     }
 
     assertThat(transport.methods).containsExactly("POST", "PUT").inOrder();
+    assertThat(transport.urls.get(0)).isEqualTo(SIGNED_URL_V4_VALID);
     assertSignedUrlHeaders(transport);
   }
 
@@ -183,6 +185,7 @@ public final class ResumableMediaTest {
 
   private static final class RecordingTransport extends HttpTransport {
     private final List<String> methods = Collections.synchronizedList(new ArrayList<>());
+    private final List<String> urls = Collections.synchronizedList(new ArrayList<>());
     private final List<Map<String, List<String>>> headers =
         Collections.synchronizedList(new ArrayList<>());
 
@@ -192,6 +195,7 @@ public final class ResumableMediaTest {
         @Override
         public MockLowLevelHttpResponse execute() {
           methods.add(method);
+          urls.add(url);
           headers.add(getHeaders());
           if (method.equals("POST")) {
             return new MockLowLevelHttpResponse()

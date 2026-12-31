@@ -42,8 +42,7 @@ public class CanonicalExtensionHeadersSerializer {
   }
 
   public CanonicalExtensionHeadersSerializer() {
-    // TODO switch this when V4 becomes default
-    this.signatureVersion = Storage.SignUrlOption.SignatureVersion.V2;
+    this.signatureVersion = Storage.SignUrlOption.SignatureVersion.V4;
   }
 
   public StringBuilder serialize(Map<String, String> canonicalizedExtensionHeaders) {
