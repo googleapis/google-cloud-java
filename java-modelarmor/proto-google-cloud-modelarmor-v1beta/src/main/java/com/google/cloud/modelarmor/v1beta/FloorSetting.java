@@ -293,6 +293,40 @@ public final class FloorSetting extends com.google.protobuf.GeneratedMessage
     com.google.cloud.modelarmor.v1beta.FloorSetting.FloorSettingMetadata
             .MultiLanguageDetectionOrBuilder
         getMultiLanguageDetectionOrBuilder();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. If false, enable cross-jurisdiction fallback to an available
+     * Model Armor location to apply Model Armor policies when Model Armor isn't
+     * available in the requested jurisdiction. If true (default), strict data
+     * residency is enforced.
+     * </pre>
+     *
+     * <code>optional bool data_residency_compliant = 3 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return Whether the dataResidencyCompliant field is set.
+     */
+    boolean hasDataResidencyCompliant();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. If false, enable cross-jurisdiction fallback to an available
+     * Model Armor location to apply Model Armor policies when Model Armor isn't
+     * available in the requested jurisdiction. If true (default), strict data
+     * residency is enforced.
+     * </pre>
+     *
+     * <code>optional bool data_residency_compliant = 3 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The dataResidencyCompliant.
+     */
+    boolean getDataResidencyCompliant();
   }
 
   /**
@@ -993,6 +1027,49 @@ public final class FloorSetting extends com.google.protobuf.GeneratedMessage
           : multiLanguageDetection_;
     }
 
+    public static final int DATA_RESIDENCY_COMPLIANT_FIELD_NUMBER = 3;
+    private boolean dataResidencyCompliant_ = false;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. If false, enable cross-jurisdiction fallback to an available
+     * Model Armor location to apply Model Armor policies when Model Armor isn't
+     * available in the requested jurisdiction. If true (default), strict data
+     * residency is enforced.
+     * </pre>
+     *
+     * <code>optional bool data_residency_compliant = 3 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return Whether the dataResidencyCompliant field is set.
+     */
+    @java.lang.Override
+    public boolean hasDataResidencyCompliant() {
+      return ((bitField0_ & 0x00000002) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. If false, enable cross-jurisdiction fallback to an available
+     * Model Armor location to apply Model Armor policies when Model Armor isn't
+     * available in the requested jurisdiction. If true (default), strict data
+     * residency is enforced.
+     * </pre>
+     *
+     * <code>optional bool data_residency_compliant = 3 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The dataResidencyCompliant.
+     */
+    @java.lang.Override
+    public boolean getDataResidencyCompliant() {
+      return dataResidencyCompliant_;
+    }
+
     private byte memoizedIsInitialized = -1;
 
     @java.lang.Override
@@ -1010,6 +1087,9 @@ public final class FloorSetting extends com.google.protobuf.GeneratedMessage
       if (((bitField0_ & 0x00000001) != 0)) {
         output.writeMessage(1, getMultiLanguageDetection());
       }
+      if (((bitField0_ & 0x00000002) != 0)) {
+        output.writeBool(3, dataResidencyCompliant_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -1023,6 +1103,9 @@ public final class FloorSetting extends com.google.protobuf.GeneratedMessage
         size +=
             com.google.protobuf.CodedOutputStream.computeMessageSize(
                 1, getMultiLanguageDetection());
+      }
+      if (((bitField0_ & 0x00000002) != 0)) {
+        size += com.google.protobuf.CodedOutputStream.computeBoolSize(3, dataResidencyCompliant_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
@@ -1044,6 +1127,10 @@ public final class FloorSetting extends com.google.protobuf.GeneratedMessage
       if (hasMultiLanguageDetection()) {
         if (!getMultiLanguageDetection().equals(other.getMultiLanguageDetection())) return false;
       }
+      if (hasDataResidencyCompliant() != other.hasDataResidencyCompliant()) return false;
+      if (hasDataResidencyCompliant()) {
+        if (getDataResidencyCompliant() != other.getDataResidencyCompliant()) return false;
+      }
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -1058,6 +1145,10 @@ public final class FloorSetting extends com.google.protobuf.GeneratedMessage
       if (hasMultiLanguageDetection()) {
         hash = (37 * hash) + MULTI_LANGUAGE_DETECTION_FIELD_NUMBER;
         hash = (53 * hash) + getMultiLanguageDetection().hashCode();
+      }
+      if (hasDataResidencyCompliant()) {
+        hash = (37 * hash) + DATA_RESIDENCY_COMPLIANT_FIELD_NUMBER;
+        hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(getDataResidencyCompliant());
       }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
@@ -1216,6 +1307,7 @@ public final class FloorSetting extends com.google.protobuf.GeneratedMessage
           multiLanguageDetectionBuilder_.dispose();
           multiLanguageDetectionBuilder_ = null;
         }
+        dataResidencyCompliant_ = false;
         return this;
       }
 
@@ -1264,6 +1356,10 @@ public final class FloorSetting extends com.google.protobuf.GeneratedMessage
                   : multiLanguageDetectionBuilder_.build();
           to_bitField0_ |= 0x00000001;
         }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.dataResidencyCompliant_ = dataResidencyCompliant_;
+          to_bitField0_ |= 0x00000002;
+        }
         result.bitField0_ |= to_bitField0_;
       }
 
@@ -1285,6 +1381,9 @@ public final class FloorSetting extends com.google.protobuf.GeneratedMessage
                 .getDefaultInstance()) return this;
         if (other.hasMultiLanguageDetection()) {
           mergeMultiLanguageDetection(other.getMultiLanguageDetection());
+        }
+        if (other.hasDataResidencyCompliant()) {
+          setDataResidencyCompliant(other.getDataResidencyCompliant());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -1320,6 +1419,12 @@ public final class FloorSetting extends com.google.protobuf.GeneratedMessage
                   bitField0_ |= 0x00000001;
                   break;
                 } // case 10
+              case 24:
+                {
+                  dataResidencyCompliant_ = input.readBool();
+                  bitField0_ |= 0x00000002;
+                  break;
+                } // case 24
               default:
                 {
                   if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -1579,6 +1684,94 @@ public final class FloorSetting extends com.google.protobuf.GeneratedMessage
           multiLanguageDetection_ = null;
         }
         return multiLanguageDetectionBuilder_;
+      }
+
+      private boolean dataResidencyCompliant_;
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. If false, enable cross-jurisdiction fallback to an available
+       * Model Armor location to apply Model Armor policies when Model Armor isn't
+       * available in the requested jurisdiction. If true (default), strict data
+       * residency is enforced.
+       * </pre>
+       *
+       * <code>optional bool data_residency_compliant = 3 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return Whether the dataResidencyCompliant field is set.
+       */
+      @java.lang.Override
+      public boolean hasDataResidencyCompliant() {
+        return ((bitField0_ & 0x00000002) != 0);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. If false, enable cross-jurisdiction fallback to an available
+       * Model Armor location to apply Model Armor policies when Model Armor isn't
+       * available in the requested jurisdiction. If true (default), strict data
+       * residency is enforced.
+       * </pre>
+       *
+       * <code>optional bool data_residency_compliant = 3 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return The dataResidencyCompliant.
+       */
+      @java.lang.Override
+      public boolean getDataResidencyCompliant() {
+        return dataResidencyCompliant_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. If false, enable cross-jurisdiction fallback to an available
+       * Model Armor location to apply Model Armor policies when Model Armor isn't
+       * available in the requested jurisdiction. If true (default), strict data
+       * residency is enforced.
+       * </pre>
+       *
+       * <code>optional bool data_residency_compliant = 3 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @param value The dataResidencyCompliant to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDataResidencyCompliant(boolean value) {
+
+        dataResidencyCompliant_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. If false, enable cross-jurisdiction fallback to an available
+       * Model Armor location to apply Model Armor policies when Model Armor isn't
+       * available in the requested jurisdiction. If true (default), strict data
+       * residency is enforced.
+       * </pre>
+       *
+       * <code>optional bool data_residency_compliant = 3 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return This builder for chaining.
+       */
+      public Builder clearDataResidencyCompliant() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        dataResidencyCompliant_ = false;
+        onChanged();
+        return this;
       }
 
       // @@protoc_insertion_point(builder_scope:google.cloud.modelarmor.v1beta.FloorSetting.FloorSettingMetadata)

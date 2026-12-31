@@ -298,6 +298,175 @@ public final class Template extends com.google.protobuf.GeneratedMessage
      */
     com.google.cloud.modelarmor.v1beta.Template.TemplateMetadata.MultiLanguageDetectionOrBuilder
         getMultiLanguageDetectionOrBuilder();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Specifies the configuration for the Filter version to be used.
+     * If this field is populated, it takes precedence over any values set in
+     * the deprecated `filter_version` fields within `RaiFilterSettings`,
+     * `PiAndJailbreakFilterSettings`.
+     * </pre>
+     *
+     * <code>
+     * optional .google.cloud.modelarmor.v1beta.FilterVersionSelector filter_version_selector = 10 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return Whether the filterVersionSelector field is set.
+     */
+    boolean hasFilterVersionSelector();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Specifies the configuration for the Filter version to be used.
+     * If this field is populated, it takes precedence over any values set in
+     * the deprecated `filter_version` fields within `RaiFilterSettings`,
+     * `PiAndJailbreakFilterSettings`.
+     * </pre>
+     *
+     * <code>
+     * optional .google.cloud.modelarmor.v1beta.FilterVersionSelector filter_version_selector = 10 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The filterVersionSelector.
+     */
+    com.google.cloud.modelarmor.v1beta.FilterVersionSelector getFilterVersionSelector();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Specifies the configuration for the Filter version to be used.
+     * If this field is populated, it takes precedence over any values set in
+     * the deprecated `filter_version` fields within `RaiFilterSettings`,
+     * `PiAndJailbreakFilterSettings`.
+     * </pre>
+     *
+     * <code>
+     * optional .google.cloud.modelarmor.v1beta.FilterVersionSelector filter_version_selector = 10 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    com.google.cloud.modelarmor.v1beta.FilterVersionSelectorOrBuilder
+        getFilterVersionSelectorOrBuilder();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Specifies the modalities to scan.
+     * If not specified or empty, only text modality will be scanned.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.modelarmor.v1beta.Modality modalities = 11 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return A list containing the modalities.
+     */
+    java.util.List<com.google.cloud.modelarmor.v1beta.Modality> getModalitiesList();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Specifies the modalities to scan.
+     * If not specified or empty, only text modality will be scanned.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.modelarmor.v1beta.Modality modalities = 11 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The count of modalities.
+     */
+    int getModalitiesCount();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Specifies the modalities to scan.
+     * If not specified or empty, only text modality will be scanned.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.modelarmor.v1beta.Modality modalities = 11 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @param index The index of the element to return.
+     * @return The modalities at the given index.
+     */
+    com.google.cloud.modelarmor.v1beta.Modality getModalities(int index);
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Specifies the modalities to scan.
+     * If not specified or empty, only text modality will be scanned.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.modelarmor.v1beta.Modality modalities = 11 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return A list containing the enum numeric values on the wire for modalities.
+     */
+    java.util.List<java.lang.Integer> getModalitiesValueList();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Specifies the modalities to scan.
+     * If not specified or empty, only text modality will be scanned.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.modelarmor.v1beta.Modality modalities = 11 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @param index The index of the value to return.
+     * @return The enum numeric value on the wire of modalities at the given index.
+     */
+    int getModalitiesValue(int index);
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Indicates whether the template is subject to data residency
+     * compliance. If true (default for new templates), the template is subject
+     * to data residency compliance. If false, the template bypasses data
+     * residency compliance checks.
+     * </pre>
+     *
+     * <code>optional bool data_residency_compliant = 12 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return Whether the dataResidencyCompliant field is set.
+     */
+    boolean hasDataResidencyCompliant();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Indicates whether the template is subject to data residency
+     * compliance. If true (default for new templates), the template is subject
+     * to data residency compliance. If false, the template bypasses data
+     * residency compliance checks.
+     * </pre>
+     *
+     * <code>optional bool data_residency_compliant = 12 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The dataResidencyCompliant.
+     */
+    boolean getDataResidencyCompliant();
   }
 
   /**
@@ -334,6 +503,7 @@ public final class Template extends com.google.protobuf.GeneratedMessage
       customPromptSafetyErrorMessage_ = "";
       customLlmResponseSafetyErrorMessage_ = "";
       enforcementType_ = 0;
+      modalities_ = emptyIntList();
     }
 
     public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
@@ -1432,6 +1602,237 @@ public final class Template extends com.google.protobuf.GeneratedMessage
           : multiLanguageDetection_;
     }
 
+    public static final int FILTER_VERSION_SELECTOR_FIELD_NUMBER = 10;
+    private com.google.cloud.modelarmor.v1beta.FilterVersionSelector filterVersionSelector_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Specifies the configuration for the Filter version to be used.
+     * If this field is populated, it takes precedence over any values set in
+     * the deprecated `filter_version` fields within `RaiFilterSettings`,
+     * `PiAndJailbreakFilterSettings`.
+     * </pre>
+     *
+     * <code>
+     * optional .google.cloud.modelarmor.v1beta.FilterVersionSelector filter_version_selector = 10 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return Whether the filterVersionSelector field is set.
+     */
+    @java.lang.Override
+    public boolean hasFilterVersionSelector() {
+      return ((bitField0_ & 0x00000002) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Specifies the configuration for the Filter version to be used.
+     * If this field is populated, it takes precedence over any values set in
+     * the deprecated `filter_version` fields within `RaiFilterSettings`,
+     * `PiAndJailbreakFilterSettings`.
+     * </pre>
+     *
+     * <code>
+     * optional .google.cloud.modelarmor.v1beta.FilterVersionSelector filter_version_selector = 10 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The filterVersionSelector.
+     */
+    @java.lang.Override
+    public com.google.cloud.modelarmor.v1beta.FilterVersionSelector getFilterVersionSelector() {
+      return filterVersionSelector_ == null
+          ? com.google.cloud.modelarmor.v1beta.FilterVersionSelector.getDefaultInstance()
+          : filterVersionSelector_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Specifies the configuration for the Filter version to be used.
+     * If this field is populated, it takes precedence over any values set in
+     * the deprecated `filter_version` fields within `RaiFilterSettings`,
+     * `PiAndJailbreakFilterSettings`.
+     * </pre>
+     *
+     * <code>
+     * optional .google.cloud.modelarmor.v1beta.FilterVersionSelector filter_version_selector = 10 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    @java.lang.Override
+    public com.google.cloud.modelarmor.v1beta.FilterVersionSelectorOrBuilder
+        getFilterVersionSelectorOrBuilder() {
+      return filterVersionSelector_ == null
+          ? com.google.cloud.modelarmor.v1beta.FilterVersionSelector.getDefaultInstance()
+          : filterVersionSelector_;
+    }
+
+    public static final int MODALITIES_FIELD_NUMBER = 11;
+
+    @SuppressWarnings("serial")
+    private com.google.protobuf.Internal.IntList modalities_ = emptyIntList();
+
+    private static final com.google.protobuf.Internal.IntListAdapter.IntConverter<
+            com.google.cloud.modelarmor.v1beta.Modality>
+        modalities_converter_ =
+            new com.google.protobuf.Internal.IntListAdapter.IntConverter<
+                com.google.cloud.modelarmor.v1beta.Modality>() {
+              public com.google.cloud.modelarmor.v1beta.Modality convert(int from) {
+                com.google.cloud.modelarmor.v1beta.Modality result =
+                    com.google.cloud.modelarmor.v1beta.Modality.forNumber(from);
+                return result == null
+                    ? com.google.cloud.modelarmor.v1beta.Modality.UNRECOGNIZED
+                    : result;
+              }
+            };
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Specifies the modalities to scan.
+     * If not specified or empty, only text modality will be scanned.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.modelarmor.v1beta.Modality modalities = 11 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return A list containing the modalities.
+     */
+    @java.lang.Override
+    public java.util.List<com.google.cloud.modelarmor.v1beta.Modality> getModalitiesList() {
+      return new com.google.protobuf.Internal.IntListAdapter<
+          com.google.cloud.modelarmor.v1beta.Modality>(modalities_, modalities_converter_);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Specifies the modalities to scan.
+     * If not specified or empty, only text modality will be scanned.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.modelarmor.v1beta.Modality modalities = 11 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The count of modalities.
+     */
+    @java.lang.Override
+    public int getModalitiesCount() {
+      return modalities_.size();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Specifies the modalities to scan.
+     * If not specified or empty, only text modality will be scanned.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.modelarmor.v1beta.Modality modalities = 11 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @param index The index of the element to return.
+     * @return The modalities at the given index.
+     */
+    @java.lang.Override
+    public com.google.cloud.modelarmor.v1beta.Modality getModalities(int index) {
+      return modalities_converter_.convert(modalities_.getInt(index));
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Specifies the modalities to scan.
+     * If not specified or empty, only text modality will be scanned.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.modelarmor.v1beta.Modality modalities = 11 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return A list containing the enum numeric values on the wire for modalities.
+     */
+    @java.lang.Override
+    public java.util.List<java.lang.Integer> getModalitiesValueList() {
+      return modalities_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Specifies the modalities to scan.
+     * If not specified or empty, only text modality will be scanned.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.modelarmor.v1beta.Modality modalities = 11 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @param index The index of the value to return.
+     * @return The enum numeric value on the wire of modalities at the given index.
+     */
+    @java.lang.Override
+    public int getModalitiesValue(int index) {
+      return modalities_.getInt(index);
+    }
+
+    private int modalitiesMemoizedSerializedSize;
+
+    public static final int DATA_RESIDENCY_COMPLIANT_FIELD_NUMBER = 12;
+    private boolean dataResidencyCompliant_ = false;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Indicates whether the template is subject to data residency
+     * compliance. If true (default for new templates), the template is subject
+     * to data residency compliance. If false, the template bypasses data
+     * residency compliance checks.
+     * </pre>
+     *
+     * <code>optional bool data_residency_compliant = 12 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return Whether the dataResidencyCompliant field is set.
+     */
+    @java.lang.Override
+    public boolean hasDataResidencyCompliant() {
+      return ((bitField0_ & 0x00000004) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Indicates whether the template is subject to data residency
+     * compliance. If true (default for new templates), the template is subject
+     * to data residency compliance. If false, the template bypasses data
+     * residency compliance checks.
+     * </pre>
+     *
+     * <code>optional bool data_residency_compliant = 12 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The dataResidencyCompliant.
+     */
+    @java.lang.Override
+    public boolean getDataResidencyCompliant() {
+      return dataResidencyCompliant_;
+    }
+
     private byte memoizedIsInitialized = -1;
 
     @java.lang.Override
@@ -1446,6 +1847,7 @@ public final class Template extends com.google.protobuf.GeneratedMessage
 
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output) throws java.io.IOException {
+      getSerializedSize();
       if (ignorePartialInvocationFailures_ != false) {
         output.writeBool(1, ignorePartialInvocationFailures_);
       }
@@ -1478,6 +1880,19 @@ public final class Template extends com.google.protobuf.GeneratedMessage
       }
       if (((bitField0_ & 0x00000001) != 0)) {
         output.writeMessage(9, getMultiLanguageDetection());
+      }
+      if (((bitField0_ & 0x00000002) != 0)) {
+        output.writeMessage(10, getFilterVersionSelector());
+      }
+      if (getModalitiesList().size() > 0) {
+        output.writeUInt32NoTag(90);
+        output.writeUInt32NoTag(modalitiesMemoizedSerializedSize);
+      }
+      for (int i = 0; i < modalities_.size(); i++) {
+        output.writeEnumNoTag(modalities_.getInt(i));
+      }
+      if (((bitField0_ & 0x00000004) != 0)) {
+        output.writeBool(12, dataResidencyCompliant_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -1530,6 +1945,27 @@ public final class Template extends com.google.protobuf.GeneratedMessage
             com.google.protobuf.CodedOutputStream.computeMessageSize(
                 9, getMultiLanguageDetection());
       }
+      if (((bitField0_ & 0x00000002) != 0)) {
+        size +=
+            com.google.protobuf.CodedOutputStream.computeMessageSize(
+                10, getFilterVersionSelector());
+      }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < modalities_.size(); i++) {
+          dataSize +=
+              com.google.protobuf.CodedOutputStream.computeEnumSizeNoTag(modalities_.getInt(i));
+        }
+        size += dataSize;
+        if (!getModalitiesList().isEmpty()) {
+          size += 1;
+          size += com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(dataSize);
+        }
+        modalitiesMemoizedSerializedSize = dataSize;
+      }
+      if (((bitField0_ & 0x00000004) != 0)) {
+        size += com.google.protobuf.CodedOutputStream.computeBoolSize(12, dataResidencyCompliant_);
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -1561,6 +1997,15 @@ public final class Template extends com.google.protobuf.GeneratedMessage
       if (hasMultiLanguageDetection() != other.hasMultiLanguageDetection()) return false;
       if (hasMultiLanguageDetection()) {
         if (!getMultiLanguageDetection().equals(other.getMultiLanguageDetection())) return false;
+      }
+      if (hasFilterVersionSelector() != other.hasFilterVersionSelector()) return false;
+      if (hasFilterVersionSelector()) {
+        if (!getFilterVersionSelector().equals(other.getFilterVersionSelector())) return false;
+      }
+      if (!modalities_.equals(other.modalities_)) return false;
+      if (hasDataResidencyCompliant() != other.hasDataResidencyCompliant()) return false;
+      if (hasDataResidencyCompliant()) {
+        if (getDataResidencyCompliant() != other.getDataResidencyCompliant()) return false;
       }
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
@@ -1594,6 +2039,18 @@ public final class Template extends com.google.protobuf.GeneratedMessage
       if (hasMultiLanguageDetection()) {
         hash = (37 * hash) + MULTI_LANGUAGE_DETECTION_FIELD_NUMBER;
         hash = (53 * hash) + getMultiLanguageDetection().hashCode();
+      }
+      if (hasFilterVersionSelector()) {
+        hash = (37 * hash) + FILTER_VERSION_SELECTOR_FIELD_NUMBER;
+        hash = (53 * hash) + getFilterVersionSelector().hashCode();
+      }
+      if (getModalitiesCount() > 0) {
+        hash = (37 * hash) + MODALITIES_FIELD_NUMBER;
+        hash = (53 * hash) + modalities_.hashCode();
+      }
+      if (hasDataResidencyCompliant()) {
+        hash = (37 * hash) + DATA_RESIDENCY_COMPLIANT_FIELD_NUMBER;
+        hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(getDataResidencyCompliant());
       }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
@@ -1738,6 +2195,7 @@ public final class Template extends com.google.protobuf.GeneratedMessage
       private void maybeForceBuilderInitialization() {
         if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
           internalGetMultiLanguageDetectionFieldBuilder();
+          internalGetFilterVersionSelectorFieldBuilder();
         }
       }
 
@@ -1758,6 +2216,13 @@ public final class Template extends com.google.protobuf.GeneratedMessage
           multiLanguageDetectionBuilder_.dispose();
           multiLanguageDetectionBuilder_ = null;
         }
+        filterVersionSelector_ = null;
+        if (filterVersionSelectorBuilder_ != null) {
+          filterVersionSelectorBuilder_.dispose();
+          filterVersionSelectorBuilder_ = null;
+        }
+        modalities_ = emptyIntList();
+        dataResidencyCompliant_ = false;
         return this;
       }
 
@@ -1828,6 +2293,21 @@ public final class Template extends com.google.protobuf.GeneratedMessage
                   : multiLanguageDetectionBuilder_.build();
           to_bitField0_ |= 0x00000001;
         }
+        if (((from_bitField0_ & 0x00000200) != 0)) {
+          result.filterVersionSelector_ =
+              filterVersionSelectorBuilder_ == null
+                  ? filterVersionSelector_
+                  : filterVersionSelectorBuilder_.build();
+          to_bitField0_ |= 0x00000002;
+        }
+        if (((from_bitField0_ & 0x00000400) != 0)) {
+          modalities_.makeImmutable();
+          result.modalities_ = modalities_;
+        }
+        if (((from_bitField0_ & 0x00000800) != 0)) {
+          result.dataResidencyCompliant_ = dataResidencyCompliant_;
+          to_bitField0_ |= 0x00000004;
+        }
         result.bitField0_ |= to_bitField0_;
       }
 
@@ -1875,6 +2355,23 @@ public final class Template extends com.google.protobuf.GeneratedMessage
         }
         if (other.hasMultiLanguageDetection()) {
           mergeMultiLanguageDetection(other.getMultiLanguageDetection());
+        }
+        if (other.hasFilterVersionSelector()) {
+          mergeFilterVersionSelector(other.getFilterVersionSelector());
+        }
+        if (!other.modalities_.isEmpty()) {
+          if (modalities_.isEmpty()) {
+            modalities_ = other.modalities_;
+            modalities_.makeImmutable();
+            bitField0_ |= 0x00000400;
+          } else {
+            ensureModalitiesIsMutable();
+            modalities_.addAll(other.modalities_);
+          }
+          onChanged();
+        }
+        if (other.hasDataResidencyCompliant()) {
+          setDataResidencyCompliant(other.getDataResidencyCompliant());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -1958,6 +2455,38 @@ public final class Template extends com.google.protobuf.GeneratedMessage
                   bitField0_ |= 0x00000100;
                   break;
                 } // case 74
+              case 82:
+                {
+                  input.readMessage(
+                      internalGetFilterVersionSelectorFieldBuilder().getBuilder(),
+                      extensionRegistry);
+                  bitField0_ |= 0x00000200;
+                  break;
+                } // case 82
+              case 88:
+                {
+                  int tmpRaw = input.readEnum();
+                  ensureModalitiesIsMutable();
+                  modalities_.addInt(tmpRaw);
+                  break;
+                } // case 88
+              case 90:
+                {
+                  int length = input.readRawVarint32();
+                  int limit = input.pushLimit(length);
+                  ensureModalitiesIsMutable();
+                  while (input.getBytesUntilLimit() > 0) {
+                    modalities_.addInt(input.readEnum());
+                  }
+                  input.popLimit(limit);
+                  break;
+                } // case 90
+              case 96:
+                {
+                  dataResidencyCompliant_ = input.readBool();
+                  bitField0_ |= 0x00000800;
+                  break;
+                } // case 96
               default:
                 {
                   if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -2880,6 +3409,613 @@ public final class Template extends com.google.protobuf.GeneratedMessage
           multiLanguageDetection_ = null;
         }
         return multiLanguageDetectionBuilder_;
+      }
+
+      private com.google.cloud.modelarmor.v1beta.FilterVersionSelector filterVersionSelector_;
+      private com.google.protobuf.SingleFieldBuilder<
+              com.google.cloud.modelarmor.v1beta.FilterVersionSelector,
+              com.google.cloud.modelarmor.v1beta.FilterVersionSelector.Builder,
+              com.google.cloud.modelarmor.v1beta.FilterVersionSelectorOrBuilder>
+          filterVersionSelectorBuilder_;
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Specifies the configuration for the Filter version to be used.
+       * If this field is populated, it takes precedence over any values set in
+       * the deprecated `filter_version` fields within `RaiFilterSettings`,
+       * `PiAndJailbreakFilterSettings`.
+       * </pre>
+       *
+       * <code>
+       * optional .google.cloud.modelarmor.v1beta.FilterVersionSelector filter_version_selector = 10 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return Whether the filterVersionSelector field is set.
+       */
+      public boolean hasFilterVersionSelector() {
+        return ((bitField0_ & 0x00000200) != 0);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Specifies the configuration for the Filter version to be used.
+       * If this field is populated, it takes precedence over any values set in
+       * the deprecated `filter_version` fields within `RaiFilterSettings`,
+       * `PiAndJailbreakFilterSettings`.
+       * </pre>
+       *
+       * <code>
+       * optional .google.cloud.modelarmor.v1beta.FilterVersionSelector filter_version_selector = 10 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return The filterVersionSelector.
+       */
+      public com.google.cloud.modelarmor.v1beta.FilterVersionSelector getFilterVersionSelector() {
+        if (filterVersionSelectorBuilder_ == null) {
+          return filterVersionSelector_ == null
+              ? com.google.cloud.modelarmor.v1beta.FilterVersionSelector.getDefaultInstance()
+              : filterVersionSelector_;
+        } else {
+          return filterVersionSelectorBuilder_.getMessage();
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Specifies the configuration for the Filter version to be used.
+       * If this field is populated, it takes precedence over any values set in
+       * the deprecated `filter_version` fields within `RaiFilterSettings`,
+       * `PiAndJailbreakFilterSettings`.
+       * </pre>
+       *
+       * <code>
+       * optional .google.cloud.modelarmor.v1beta.FilterVersionSelector filter_version_selector = 10 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public Builder setFilterVersionSelector(
+          com.google.cloud.modelarmor.v1beta.FilterVersionSelector value) {
+        if (filterVersionSelectorBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          filterVersionSelector_ = value;
+        } else {
+          filterVersionSelectorBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000200;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Specifies the configuration for the Filter version to be used.
+       * If this field is populated, it takes precedence over any values set in
+       * the deprecated `filter_version` fields within `RaiFilterSettings`,
+       * `PiAndJailbreakFilterSettings`.
+       * </pre>
+       *
+       * <code>
+       * optional .google.cloud.modelarmor.v1beta.FilterVersionSelector filter_version_selector = 10 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public Builder setFilterVersionSelector(
+          com.google.cloud.modelarmor.v1beta.FilterVersionSelector.Builder builderForValue) {
+        if (filterVersionSelectorBuilder_ == null) {
+          filterVersionSelector_ = builderForValue.build();
+        } else {
+          filterVersionSelectorBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000200;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Specifies the configuration for the Filter version to be used.
+       * If this field is populated, it takes precedence over any values set in
+       * the deprecated `filter_version` fields within `RaiFilterSettings`,
+       * `PiAndJailbreakFilterSettings`.
+       * </pre>
+       *
+       * <code>
+       * optional .google.cloud.modelarmor.v1beta.FilterVersionSelector filter_version_selector = 10 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public Builder mergeFilterVersionSelector(
+          com.google.cloud.modelarmor.v1beta.FilterVersionSelector value) {
+        if (filterVersionSelectorBuilder_ == null) {
+          if (((bitField0_ & 0x00000200) != 0)
+              && filterVersionSelector_ != null
+              && filterVersionSelector_
+                  != com.google.cloud.modelarmor.v1beta.FilterVersionSelector
+                      .getDefaultInstance()) {
+            getFilterVersionSelectorBuilder().mergeFrom(value);
+          } else {
+            filterVersionSelector_ = value;
+          }
+        } else {
+          filterVersionSelectorBuilder_.mergeFrom(value);
+        }
+        if (filterVersionSelector_ != null) {
+          bitField0_ |= 0x00000200;
+          onChanged();
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Specifies the configuration for the Filter version to be used.
+       * If this field is populated, it takes precedence over any values set in
+       * the deprecated `filter_version` fields within `RaiFilterSettings`,
+       * `PiAndJailbreakFilterSettings`.
+       * </pre>
+       *
+       * <code>
+       * optional .google.cloud.modelarmor.v1beta.FilterVersionSelector filter_version_selector = 10 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public Builder clearFilterVersionSelector() {
+        bitField0_ = (bitField0_ & ~0x00000200);
+        filterVersionSelector_ = null;
+        if (filterVersionSelectorBuilder_ != null) {
+          filterVersionSelectorBuilder_.dispose();
+          filterVersionSelectorBuilder_ = null;
+        }
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Specifies the configuration for the Filter version to be used.
+       * If this field is populated, it takes precedence over any values set in
+       * the deprecated `filter_version` fields within `RaiFilterSettings`,
+       * `PiAndJailbreakFilterSettings`.
+       * </pre>
+       *
+       * <code>
+       * optional .google.cloud.modelarmor.v1beta.FilterVersionSelector filter_version_selector = 10 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public com.google.cloud.modelarmor.v1beta.FilterVersionSelector.Builder
+          getFilterVersionSelectorBuilder() {
+        bitField0_ |= 0x00000200;
+        onChanged();
+        return internalGetFilterVersionSelectorFieldBuilder().getBuilder();
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Specifies the configuration for the Filter version to be used.
+       * If this field is populated, it takes precedence over any values set in
+       * the deprecated `filter_version` fields within `RaiFilterSettings`,
+       * `PiAndJailbreakFilterSettings`.
+       * </pre>
+       *
+       * <code>
+       * optional .google.cloud.modelarmor.v1beta.FilterVersionSelector filter_version_selector = 10 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public com.google.cloud.modelarmor.v1beta.FilterVersionSelectorOrBuilder
+          getFilterVersionSelectorOrBuilder() {
+        if (filterVersionSelectorBuilder_ != null) {
+          return filterVersionSelectorBuilder_.getMessageOrBuilder();
+        } else {
+          return filterVersionSelector_ == null
+              ? com.google.cloud.modelarmor.v1beta.FilterVersionSelector.getDefaultInstance()
+              : filterVersionSelector_;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Specifies the configuration for the Filter version to be used.
+       * If this field is populated, it takes precedence over any values set in
+       * the deprecated `filter_version` fields within `RaiFilterSettings`,
+       * `PiAndJailbreakFilterSettings`.
+       * </pre>
+       *
+       * <code>
+       * optional .google.cloud.modelarmor.v1beta.FilterVersionSelector filter_version_selector = 10 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+              com.google.cloud.modelarmor.v1beta.FilterVersionSelector,
+              com.google.cloud.modelarmor.v1beta.FilterVersionSelector.Builder,
+              com.google.cloud.modelarmor.v1beta.FilterVersionSelectorOrBuilder>
+          internalGetFilterVersionSelectorFieldBuilder() {
+        if (filterVersionSelectorBuilder_ == null) {
+          filterVersionSelectorBuilder_ =
+              new com.google.protobuf.SingleFieldBuilder<
+                  com.google.cloud.modelarmor.v1beta.FilterVersionSelector,
+                  com.google.cloud.modelarmor.v1beta.FilterVersionSelector.Builder,
+                  com.google.cloud.modelarmor.v1beta.FilterVersionSelectorOrBuilder>(
+                  getFilterVersionSelector(), getParentForChildren(), isClean());
+          filterVersionSelector_ = null;
+        }
+        return filterVersionSelectorBuilder_;
+      }
+
+      private com.google.protobuf.Internal.IntList modalities_ = emptyIntList();
+
+      private void ensureModalitiesIsMutable() {
+        if (!modalities_.isModifiable()) {
+          modalities_ = makeMutableCopy(modalities_);
+        }
+        bitField0_ |= 0x00000400;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Specifies the modalities to scan.
+       * If not specified or empty, only text modality will be scanned.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.modelarmor.v1beta.Modality modalities = 11 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return A list containing the modalities.
+       */
+      public java.util.List<com.google.cloud.modelarmor.v1beta.Modality> getModalitiesList() {
+        return new com.google.protobuf.Internal.IntListAdapter<
+            com.google.cloud.modelarmor.v1beta.Modality>(modalities_, modalities_converter_);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Specifies the modalities to scan.
+       * If not specified or empty, only text modality will be scanned.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.modelarmor.v1beta.Modality modalities = 11 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return The count of modalities.
+       */
+      public int getModalitiesCount() {
+        return modalities_.size();
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Specifies the modalities to scan.
+       * If not specified or empty, only text modality will be scanned.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.modelarmor.v1beta.Modality modalities = 11 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @param index The index of the element to return.
+       * @return The modalities at the given index.
+       */
+      public com.google.cloud.modelarmor.v1beta.Modality getModalities(int index) {
+        return modalities_converter_.convert(modalities_.getInt(index));
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Specifies the modalities to scan.
+       * If not specified or empty, only text modality will be scanned.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.modelarmor.v1beta.Modality modalities = 11 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @param index The index to set the value at.
+       * @param value The modalities to set.
+       * @return This builder for chaining.
+       */
+      public Builder setModalities(int index, com.google.cloud.modelarmor.v1beta.Modality value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureModalitiesIsMutable();
+        modalities_.setInt(index, value.getNumber());
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Specifies the modalities to scan.
+       * If not specified or empty, only text modality will be scanned.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.modelarmor.v1beta.Modality modalities = 11 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @param value The modalities to add.
+       * @return This builder for chaining.
+       */
+      public Builder addModalities(com.google.cloud.modelarmor.v1beta.Modality value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureModalitiesIsMutable();
+        modalities_.addInt(value.getNumber());
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Specifies the modalities to scan.
+       * If not specified or empty, only text modality will be scanned.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.modelarmor.v1beta.Modality modalities = 11 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @param values The modalities to add.
+       * @return This builder for chaining.
+       */
+      public Builder addAllModalities(
+          java.lang.Iterable<? extends com.google.cloud.modelarmor.v1beta.Modality> values) {
+        ensureModalitiesIsMutable();
+        for (com.google.cloud.modelarmor.v1beta.Modality value : values) {
+          modalities_.addInt(value.getNumber());
+        }
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Specifies the modalities to scan.
+       * If not specified or empty, only text modality will be scanned.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.modelarmor.v1beta.Modality modalities = 11 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return This builder for chaining.
+       */
+      public Builder clearModalities() {
+        modalities_ = emptyIntList();
+        bitField0_ = (bitField0_ & ~0x00000400);
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Specifies the modalities to scan.
+       * If not specified or empty, only text modality will be scanned.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.modelarmor.v1beta.Modality modalities = 11 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return A list containing the enum numeric values on the wire for modalities.
+       */
+      public java.util.List<java.lang.Integer> getModalitiesValueList() {
+        modalities_.makeImmutable();
+        return modalities_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Specifies the modalities to scan.
+       * If not specified or empty, only text modality will be scanned.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.modelarmor.v1beta.Modality modalities = 11 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @param index The index of the value to return.
+       * @return The enum numeric value on the wire of modalities at the given index.
+       */
+      public int getModalitiesValue(int index) {
+        return modalities_.getInt(index);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Specifies the modalities to scan.
+       * If not specified or empty, only text modality will be scanned.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.modelarmor.v1beta.Modality modalities = 11 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @param index The index to set the value at.
+       * @param value The enum numeric value on the wire for modalities to set.
+       * @return This builder for chaining.
+       */
+      public Builder setModalitiesValue(int index, int value) {
+        ensureModalitiesIsMutable();
+        modalities_.setInt(index, value);
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Specifies the modalities to scan.
+       * If not specified or empty, only text modality will be scanned.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.modelarmor.v1beta.Modality modalities = 11 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @param value The enum numeric value on the wire for modalities to add.
+       * @return This builder for chaining.
+       */
+      public Builder addModalitiesValue(int value) {
+        ensureModalitiesIsMutable();
+        modalities_.addInt(value);
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Specifies the modalities to scan.
+       * If not specified or empty, only text modality will be scanned.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.modelarmor.v1beta.Modality modalities = 11 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @param values The enum numeric values on the wire for modalities to add.
+       * @return This builder for chaining.
+       */
+      public Builder addAllModalitiesValue(java.lang.Iterable<java.lang.Integer> values) {
+        ensureModalitiesIsMutable();
+        for (int value : values) {
+          modalities_.addInt(value);
+        }
+        onChanged();
+        return this;
+      }
+
+      private boolean dataResidencyCompliant_;
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Indicates whether the template is subject to data residency
+       * compliance. If true (default for new templates), the template is subject
+       * to data residency compliance. If false, the template bypasses data
+       * residency compliance checks.
+       * </pre>
+       *
+       * <code>
+       * optional bool data_residency_compliant = 12 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return Whether the dataResidencyCompliant field is set.
+       */
+      @java.lang.Override
+      public boolean hasDataResidencyCompliant() {
+        return ((bitField0_ & 0x00000800) != 0);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Indicates whether the template is subject to data residency
+       * compliance. If true (default for new templates), the template is subject
+       * to data residency compliance. If false, the template bypasses data
+       * residency compliance checks.
+       * </pre>
+       *
+       * <code>
+       * optional bool data_residency_compliant = 12 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return The dataResidencyCompliant.
+       */
+      @java.lang.Override
+      public boolean getDataResidencyCompliant() {
+        return dataResidencyCompliant_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Indicates whether the template is subject to data residency
+       * compliance. If true (default for new templates), the template is subject
+       * to data residency compliance. If false, the template bypasses data
+       * residency compliance checks.
+       * </pre>
+       *
+       * <code>
+       * optional bool data_residency_compliant = 12 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @param value The dataResidencyCompliant to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDataResidencyCompliant(boolean value) {
+
+        dataResidencyCompliant_ = value;
+        bitField0_ |= 0x00000800;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Indicates whether the template is subject to data residency
+       * compliance. If true (default for new templates), the template is subject
+       * to data residency compliance. If false, the template bypasses data
+       * residency compliance checks.
+       * </pre>
+       *
+       * <code>
+       * optional bool data_residency_compliant = 12 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return This builder for chaining.
+       */
+      public Builder clearDataResidencyCompliant() {
+        bitField0_ = (bitField0_ & ~0x00000800);
+        dataResidencyCompliant_ = false;
+        onChanged();
+        return this;
       }
 
       // @@protoc_insertion_point(builder_scope:google.cloud.modelarmor.v1beta.Template.TemplateMetadata)

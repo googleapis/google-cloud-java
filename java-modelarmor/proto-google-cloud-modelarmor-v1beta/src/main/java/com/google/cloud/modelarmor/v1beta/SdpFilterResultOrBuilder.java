@@ -103,5 +103,45 @@ public interface SdpFilterResultOrBuilder
    */
   com.google.cloud.modelarmor.v1beta.SdpDeidentifyResultOrBuilder getDeidentifyResultOrBuilder();
 
+  /**
+   *
+   *
+   * <pre>
+   * Sensitive Data Protection Redaction result if redaction is performed.
+   * This is primarily used for image redaction.
+   * </pre>
+   *
+   * <code>.google.cloud.modelarmor.v1beta.SdpRedactResult redact_result = 3;</code>
+   *
+   * @return Whether the redactResult field is set.
+   */
+  boolean hasRedactResult();
+
+  /**
+   *
+   *
+   * <pre>
+   * Sensitive Data Protection Redaction result if redaction is performed.
+   * This is primarily used for image redaction.
+   * </pre>
+   *
+   * <code>.google.cloud.modelarmor.v1beta.SdpRedactResult redact_result = 3;</code>
+   *
+   * @return The redactResult.
+   */
+  com.google.cloud.modelarmor.v1beta.SdpRedactResult getRedactResult();
+
+  /**
+   *
+   *
+   * <pre>
+   * Sensitive Data Protection Redaction result if redaction is performed.
+   * This is primarily used for image redaction.
+   * </pre>
+   *
+   * <code>.google.cloud.modelarmor.v1beta.SdpRedactResult redact_result = 3;</code>
+   */
+  com.google.cloud.modelarmor.v1beta.SdpRedactResultOrBuilder getRedactResultOrBuilder();
+
   com.google.cloud.modelarmor.v1beta.SdpFilterResult.ResultCase getResultCase();
 }

@@ -41,6 +41,10 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
   }
 
   static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_modelarmor_v1beta_FilterVersionSelector_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_modelarmor_v1beta_FilterVersionSelector_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_modelarmor_v1beta_Template_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_modelarmor_v1beta_Template_fieldAccessorTable;
@@ -113,6 +117,10 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_modelarmor_v1beta_FilterConfig_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_modelarmor_v1beta_CsamFilterSettings_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_modelarmor_v1beta_CsamFilterSettings_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_modelarmor_v1beta_PiAndJailbreakFilterSettings_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_modelarmor_v1beta_PiAndJailbreakFilterSettings_fieldAccessorTable;
@@ -156,6 +164,10 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
       internal_static_google_cloud_modelarmor_v1beta_SanitizeModelResponseResponse_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_modelarmor_v1beta_SanitizeModelResponseResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_modelarmor_v1beta_FilterVersionConfig_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_modelarmor_v1beta_FilterVersionConfig_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_modelarmor_v1beta_SanitizationResult_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -209,6 +221,18 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_modelarmor_v1beta_SdpDeidentifyResult_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_modelarmor_v1beta_SdpImageFindingLocation_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_modelarmor_v1beta_SdpImageFindingLocation_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_modelarmor_v1beta_SdpImageFindingLocation_SdpBoundingBox_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_modelarmor_v1beta_SdpImageFindingLocation_SdpBoundingBox_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_modelarmor_v1beta_SdpContentLocation_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_modelarmor_v1beta_SdpContentLocation_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_modelarmor_v1beta_SdpFinding_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_modelarmor_v1beta_SdpFinding_fieldAccessorTable;
@@ -216,6 +240,38 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
       internal_static_google_cloud_modelarmor_v1beta_SdpFinding_SdpFindingLocation_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_modelarmor_v1beta_SdpFinding_SdpFindingLocation_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_modelarmor_v1beta_SdpRedactResult_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_modelarmor_v1beta_SdpRedactResult_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_modelarmor_v1beta_WordList_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_modelarmor_v1beta_WordList_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_modelarmor_v1beta_Dictionary_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_modelarmor_v1beta_Dictionary_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_modelarmor_v1beta_Regex_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_modelarmor_v1beta_Regex_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_modelarmor_v1beta_ExclusionRule_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_modelarmor_v1beta_ExclusionRule_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_modelarmor_v1beta_FilterRule_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_modelarmor_v1beta_FilterRule_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_modelarmor_v1beta_FilterRuleSet_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_modelarmor_v1beta_FilterRuleSet_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_modelarmor_v1beta_FilterRuleSettings_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_modelarmor_v1beta_FilterRuleSettings_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_modelarmor_v1beta_PiAndJailbreakFilterResult_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -264,19 +320,25 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
           + "/client.proto\032\037google/api/field_behavior"
           + ".proto\032\033google/api/field_info.proto\032\031goo"
           + "gle/api/resource.proto\032\033google/protobuf/empty.proto\032"
-          + " google/protobuf/field_mask.proto\032\037google/protobuf/timestamp.proto\"\231\n\n"
+          + " google/protobuf/field_mask."
+          + "proto\032\037google/protobuf/timestamp.proto\032\026google/type/date.proto\"\177\n"
+          + "\025FilterVersionSelector\022\021\n"
+          + "\007version\030\001 \001(\tH\000\022C\n"
+          + "\005alias\030\002 \001("
+          + "\01622.google.cloud.modelarmor.v1beta.FilterVersionAliasH\000B\016\n"
+          + "\014version_spec\"\246\014\n"
           + "\010Template\022\022\n"
           + "\004name\030\001 \001(\tB\004\342A\001\010\0225\n"
           + "\013create_time\030\002"
           + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0225\n"
           + "\013update_time\030\003"
           + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022J\n"
-          + "\006labels\030\004 \003(\01324."
-          + "google.cloud.modelarmor.v1beta.Template.LabelsEntryB\004\342A\001\001\022I\n\r"
-          + "filter_config\030\005 \001(\013"
-          + "2,.google.cloud.modelarmor.v1beta.FilterConfigB\004\342A\001\002\022Z\n"
-          + "\021template_metadata\030\006 \001(\0132"
-          + "9.google.cloud.modelarmor.v1beta.Template.TemplateMetadataB\004\342A\001\001\032\354\005\n"
+          + "\006labels\030\004 \003(\01324.google."
+          + "cloud.modelarmor.v1beta.Template.LabelsEntryB\004\342A\001\001\022I\n\r"
+          + "filter_config\030\005 \001(\0132,.goog"
+          + "le.cloud.modelarmor.v1beta.FilterConfigB\004\342A\001\002\022Z\n"
+          + "\021template_metadata\030\006 \001(\01329.googl"
+          + "e.cloud.modelarmor.v1beta.Template.TemplateMetadataB\004\342A\001\001\032\371\007\n"
           + "\020TemplateMetadata\0220\n"
           + "\"ignore_partial_invocation_failures\030\001 \001(\010B\004\342A\001\001\022-\n"
           + "\037custom_prompt_safety_error_code\030\002 \001(\005B\004\342A\001\001\0220\n"
@@ -285,60 +347,74 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
           + "(custom_llm_response_safety_error_message\030\005 \001(\tB\004\342A\001\001\022%\n"
           + "\027log_template_operations\030\006 \001(\010B\004\342A\001\001\022%\n"
           + "\027log_sanitize_operations\030\007 \001(\010B\004\342A\001\001\022i\n"
-          + "\020enforcement_type\030\010 \001(\0162I.google.cloud.modelarmor.v1beta.T"
-          + "emplate.TemplateMetadata.EnforcementTypeB\004\342A\001\001\022x\n"
-          + "\030multi_language_detection\030\t \001(\0132P.google.cloud.modelarmor.v1beta.Templa"
-          + "te.TemplateMetadata.MultiLanguageDetectionB\004\342A\001\001\032G\n"
+          + "\020enforcement_type\030\010 \001(\0162I.google.cloud.modelarmor.v1beta.Template"
+          + ".TemplateMetadata.EnforcementTypeB\004\342A\001\001\022x\n"
+          + "\030multi_language_detection\030\t \001(\0132P.goog"
+          + "le.cloud.modelarmor.v1beta.Template.Temp"
+          + "lateMetadata.MultiLanguageDetectionB\004\342A\001\001\022a\n"
+          + "\027filter_version_selector\030\n"
+          + " \001(\01325.goo"
+          + "gle.cloud.modelarmor.v1beta.FilterVersionSelectorB\004\342A\001\001H\000\210\001\001\022B\n\n"
+          + "modalities\030\013 \003(\016"
+          + "2(.google.cloud.modelarmor.v1beta.ModalityB\004\342A\001\001\022+\n"
+          + "\030data_residency_compliant\030\014"
+          + " \001(\010B\004\342A\001\001H\001\210\001\001\032G\n"
           + "\026MultiLanguageDetection\022-\n"
           + "\037enable_multi_language_detection\030\001 \001(\010B\004\342A\001\002\"\\\n"
           + "\017EnforcementType\022 \n"
           + "\034ENFORCEMENT_TYPE_UNSPECIFIED\020\000\022\020\n"
           + "\014INSPECT_ONLY\020\001\022\025\n"
-          + "\021INSPECT_AND_BLOCK\020\002\032-\n"
+          + "\021INSPECT_AND_BLOCK\020\002B\032\n"
+          + "\030_filter_version_selectorB\033\n"
+          + "\031_data_residency_compliant\032-\n"
           + "\013LabelsEntry\022\013\n"
           + "\003key\030\001 \001(\t\022\r\n"
           + "\005value\030\002 \001(\t:\0028\001:z\352Aw\n"
-          + "\"modelarmor.googleapis.com/Template\022<projects/{proje"
-          + "ct}/locations/{location}/templates/{template}*\ttemplates2\010template\"\320\n\n"
+          + "\"modelarmor.googleapis.com/Tem"
+          + "plate\022<projects/{project}/locations/{location}/templates/{template}*"
+          + "\ttemplates2\010template\"\232\013\n"
           + "\014FloorSetting\022\022\n"
           + "\004name\030\001 \001(\tB\004\342A\001\010\0225\n"
           + "\013create_time\030\002"
           + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0225\n"
           + "\013update_time\030\003"
           + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022I\n\r"
-          + "filter_config\030\004 \001(\0132,.g"
-          + "oogle.cloud.modelarmor.v1beta.FilterConfigB\004\342A\001\002\0223\n"
+          + "filter_config\030\004"
+          + " \001(\0132,.google.cloud.modelarmor.v1beta.FilterConfigB\004\342A\001\002\0223\n"
           + " enable_floor_setting_enforcement\030\005"
           + " \001(\010B\004\342A\001\001H\000\210\001\001\022a\n"
-          + "\023integrated_services\030\006 \003(\0162>.google.cloud.modelarmor.v1b"
-          + "eta.FloorSetting.IntegratedServiceB\004\342A\001\001\022d\n"
-          + "\031ai_platform_floor_setting\030\007 \001(\01326.go"
-          + "ogle.cloud.modelarmor.v1beta.AiPlatformFloorSettingB\004\342A\001\001H\001\210\001\001\022g\n"
-          + "\026floor_setting_metadata\030\010 \001(\0132A.google.cloud.modelarmor"
-          + ".v1beta.FloorSetting.FloorSettingMetadataB\004\342A\001\001\022i\n"
-          + "\037google_mcp_server_floor_setting\030\t"
-          + " \001(\01325.google.cloud.modelarmor.v1beta.McpServerFloorSettingB\004\342A\001\001H\002\210\001\001\032\342\001\n"
+          + "\023integrated_services\030\006 \003(\0162>.googl"
+          + "e.cloud.modelarmor.v1beta.FloorSetting.IntegratedServiceB\004\342A\001\001\022d\n"
+          + "\031ai_platform_floor_setting\030\007 \001(\01326.google.cloud.modelar"
+          + "mor.v1beta.AiPlatformFloorSettingB\004\342A\001\001H\001\210\001\001\022g\n"
+          + "\026floor_setting_metadata\030\010 \001(\0132A.g"
+          + "oogle.cloud.modelarmor.v1beta.FloorSetting.FloorSettingMetadataB\004\342A\001\001\022i\n"
+          + "\037google_mcp_server_floor_setting\030\t \001(\01325.google."
+          + "cloud.modelarmor.v1beta.McpServerFloorSettingB\004\342A\001\001H\002\210\001\001\032\254\002\n"
           + "\024FloorSettingMetadata\022\200\001\n"
-          + "\030multi_language_detection\030\001 \001(\0132X.google.cloud.modelarmor"
-          + ".v1beta.FloorSetting.FloorSettingMetadata.MultiLanguageDetectionB\004\342A\001\001\032G\n"
+          + "\030multi_language_detection\030\001 \001(\0132X.g"
+          + "oogle.cloud.modelarmor.v1beta.FloorSetti"
+          + "ng.FloorSettingMetadata.MultiLanguageDetectionB\004\342A\001\001\022+\n"
+          + "\030data_residency_compliant\030\003"
+          + " \001(\010B\004\342A\001\001H\000\210\001\001\032G\n"
           + "\026MultiLanguageDetection\022-\n"
-          + "\037enable_multi_language_detection\030\001 \001(\010B\004\342A\001\002\"_\n"
+          + "\037enable_multi_language_detection\030\001 \001(\010B\004\342A\001\002B\033\n"
+          + "\031_data_residency_compliant\"_\n"
           + "\021IntegratedService\022\"\n"
           + "\036INTEGRATED_SERVICE_UNSPECIFIED\020\000\022\017\n"
           + "\013AI_PLATFORM\020\001\022\025\n"
           + "\021GOOGLE_MCP_SERVER\020\002:\363\001\352A\357\001\n"
-          + "&modelarmor.googleapis.com/FloorSetting\0224projects/{project}/locations/{l"
-          + "ocation}/floorSetting\0222folders/{folder}/locations/{location}/floorSetting\022>organ"
-          + "izations/{organization}/locations/{location}/floorSetting*\r"
+          + "&modelarmor.googleapis.com/FloorSetting\0224projects/{proje"
+          + "ct}/locations/{location}/floorSetting\0222folders/{folder}/locations/{location}/flo"
+          + "orSetting\022>organizations/{organization}/locations/{location}/floorSetting*\r"
           + "floorSettings2\014floorSettingB#\n"
           + "!_enable_floor_setting_enforcementB\034\n"
           + "\032_ai_platform_floor_settingB\"\n"
-          + " _google_mcp_server_floor_setting\"\244\001\n"
+          + " _google_mcp_server_floor_setting\"\220\001\n"
           + "\025McpServerFloorSetting\022\034\n"
           + "\014inspect_only\030\001 \001(\010B\004\342A\001\001H\000\022!\n"
           + "\021inspect_and_block\030\002 \001(\010B\004\342A\001\001H\000\022\"\n"
-          + "\024enable_cloud_logging\030\003 \001(\010B\004\342A\001\001\022\022\n"
-          + "\004apis\030\004 \003(\tB\004\342A\001\001B\022\n"
+          + "\024enable_cloud_logging\030\003 \001(\010B\004\342A\001\001B\022\n"
           + "\020enforcement_type\"\221\001\n"
           + "\026AiPlatformFloorSetting\022\034\n"
           + "\014inspect_only\030\001 \001(\010B\004\342A\001\001H\000\022!\n"
@@ -363,8 +439,9 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
           + "\006parent\030\001 \001("
           + "\tB+\342A\001\002\372A$\022\"modelarmor.googleapis.com/Template\022\031\n"
           + "\013template_id\030\002 \001(\tB\004\342A\001\002\022@\n"
-          + "\010template\030\003 \001(\0132(.goog"
-          + "le.cloud.modelarmor.v1beta.TemplateB\004\342A\001\002\022 \n\n"
+          + "\010template\030\003"
+          + " \001(\0132(.google.cloud.modelarmor.v1beta.TemplateB\004\342A\001\002\022 \n"
+          + "\n"
           + "request_id\030\004 \001("
           + "\tB\014\342A\001\001\342\214\317\327\010\002\010\001\"\262\001\n"
           + "\025UpdateTemplateRequest\0225\n"
@@ -381,53 +458,65 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
           + "\004name\030\001 \001(\tB/\342A\001\002\372A(\n"
           + "&modelarmor.googleapis.com/FloorSetting\"\235\001\n"
           + "\031UpdateFloorSettingRequest\022I\n\r"
-          + "floor_setting\030\001 \001(\0132,.g"
-          + "oogle.cloud.modelarmor.v1beta.FloorSettingB\004\342A\001\002\0225\n"
+          + "floor_setting\030\001 \001(\0132,.googl"
+          + "e.cloud.modelarmor.v1beta.FloorSettingB\004\342A\001\002\0225\n"
           + "\013update_mask\030\002"
-          + " \001(\0132\032.google.protobuf.FieldMaskB\004\342A\001\001\"\203\003\n"
+          + " \001(\0132\032.google.protobuf.FieldMaskB\004\342A\001\001\"\263\004\n"
           + "\014FilterConfig\022M\n"
-          + "\014rai_settings\030\001 \001(\01321.google.cloud.mo"
-          + "delarmor.v1beta.RaiFilterSettingsB\004\342A\001\001\022M\n"
-          + "\014sdp_settings\030\002 \001(\01321.google.cloud.mod"
-          + "elarmor.v1beta.SdpFilterSettingsB\004\342A\001\001\022l\n"
-          + " pi_and_jailbreak_filter_settings\030\003 \001(\013"
-          + "2<.google.cloud.modelarmor.v1beta.PiAndJailbreakFilterSettingsB\004\342A\001\001\022g\n"
-          + "\035malicious_uri_filter_settings\030\004 \001(\0132:.google.clo"
-          + "ud.modelarmor.v1beta.MaliciousUriFilterSettingsB\004\342A\001\001\"\353\002\n"
+          + "\014rai_settings\030\001"
+          + " \001(\01321.google.cloud.modelarmor.v1beta.RaiFilterSettingsB\004\342A\001\001\022M\n"
+          + "\014sdp_settings\030\002"
+          + " \001(\01321.google.cloud.modelarmor.v1beta.SdpFilterSettingsB\004\342A\001\001\022l\n"
+          + " pi_and_jailbreak_filter_settings\030\003 \001(\0132<.g"
+          + "oogle.cloud.modelarmor.v1beta.PiAndJailbreakFilterSettingsB\004\342A\001\001\022g\n"
+          + "\035malicious_uri_filter_settings\030\004 \001(\0132:.google.cloud.m"
+          + "odelarmor.v1beta.MaliciousUriFilterSettingsB\004\342A\001\001\022V\n"
+          + "\024filter_rule_settings\030\007 \001(\0132"
+          + "2.google.cloud.modelarmor.v1beta.FilterRuleSettingsB\004\342A\001\001\022V\n"
+          + "\024csam_filter_settings\030\t"
+          + " \001(\01322.google.cloud.modelarmor.v1beta.CsamFilterSettingsB\004\342A\001\001\"\267\002\n"
+          + "\022CsamFilterSettings\022j\n"
+          + "\022filter_enforcement\030\001 \001(\0162H.g"
+          + "oogle.cloud.modelarmor.v1beta.CsamFilterSettings.CsamFilterEnforcementB\004\342A\001\001\022X\n"
+          + "\020confidence_level\030\002 \001(\01628.google.cloud.mo"
+          + "delarmor.v1beta.DetectionConfidenceLevelB\004\342A\001\001\"[\n"
+          + "\025CsamFilterEnforcement\022\'\n"
+          + "#CSAM_FILTER_ENFORCEMENT_UNSPECIFIED\020\000\022\013\n"
+          + "\007ENABLED\020\001\022\014\n"
+          + "\010DISABLED\020\002\"\353\002\n"
           + "\034PiAndJailbreakFilterSettings\022~\n"
-          + "\022filter_enforcement\030\001 \001(\0162\\.goo"
-          + "gle.cloud.modelarmor.v1beta.PiAndJailbre"
-          + "akFilterSettings.PiAndJailbreakFilterEnforcementB\004\342A\001\001\022X\n"
-          + "\020confidence_level\030\003 \001(\016"
-          + "28.google.cloud.modelarmor.v1beta.DetectionConfidenceLevelB\004\342A\001\001\"q\n"
+          + "\022filter_enforcement\030\001 \001(\0162\\.google.cloud.modelarmor.v1beta.PiAndJ"
+          + "ailbreakFilterSettings.PiAndJailbreakFilterEnforcementB\004\342A\001\001\022X\n"
+          + "\020confidence_level\030\003"
+          + " \001(\01628.google.cloud.modelarmor.v1beta.DetectionConfidenceLevelB\004\342A\001\001\"q\n"
           + "\037PiAndJailbreakFilterEnforcement\0223\n"
           + "/PI_AND_JAILBREAK_FILTER_ENFORCEMENT_UNSPECIFIED\020\000\022\013\n"
           + "\007ENABLED\020\001\022\014\n"
           + "\010DISABLED\020\002\"\206\002\n"
           + "\032MaliciousUriFilterSettings\022z\n"
-          + "\022filter_enforcement\030\001 \001(\0162X.google.cloud.modelarmor.v1beta.Maliciou"
-          + "sUriFilterSettings.MaliciousUriFilterEnforcementB\004\342A\001\001\"l\n"
+          + "\022filter_enforcement\030\001 \001(\0162X.google.cloud.modelarmor.v1beta.Ma"
+          + "liciousUriFilterSettings.MaliciousUriFilterEnforcementB\004\342A\001\001\"l\n"
           + "\035MaliciousUriFilterEnforcement\0220\n"
           + ",MALICIOUS_URI_FILTER_ENFORCEMENT_UNSPECIFIED\020\000\022\013\n"
           + "\007ENABLED\020\001\022\014\n"
           + "\010DISABLED\020\002\"\235\002\n"
           + "\021RaiFilterSettings\022V\n"
-          + "\013rai_filters\030\001"
-          + " \003(\0132;.google.cloud.modelarmor.v1beta.RaiFilterSettings.RaiFilterB\004\342A\001\002\032\257\001\n"
+          + "\013rai_filters\030\001 \003(\0132;.google.cloud.modelarmor."
+          + "v1beta.RaiFilterSettings.RaiFilterB\004\342A\001\002\032\257\001\n"
           + "\tRaiFilter\022H\n"
-          + "\013filter_type\030\001 \001(\0162-.google.c"
-          + "loud.modelarmor.v1beta.RaiFilterTypeB\004\342A\001\002\022X\n"
-          + "\020confidence_level\030\002 \001(\01628.google.cl"
-          + "oud.modelarmor.v1beta.DetectionConfidenceLevelB\004\342A\001\001\"\312\001\n"
+          + "\013filter_type\030\001 \001(\0162-.go"
+          + "ogle.cloud.modelarmor.v1beta.RaiFilterTypeB\004\342A\001\002\022X\n"
+          + "\020confidence_level\030\002 \001(\01628.goo"
+          + "gle.cloud.modelarmor.v1beta.DetectionConfidenceLevelB\004\342A\001\001\"\312\001\n"
           + "\021SdpFilterSettings\022L\n"
-          + "\014basic_config\030\001"
-          + " \001(\0132..google.cloud.modelarmor.v1beta.SdpBasicConfigB\004\342A\001\001H\000\022R\n"
-          + "\017advanced_config\030\002"
-          + " \001(\01321.google.cloud.modelarmor.v1beta.SdpAdvancedConfigB\004\342A\001\001H\000B\023\n"
+          + "\014basic_config\030\001 \001(\0132..google.cloud.mo"
+          + "delarmor.v1beta.SdpBasicConfigB\004\342A\001\001H\000\022R\n"
+          + "\017advanced_config\030\002 \001(\01321.google.cloud.m"
+          + "odelarmor.v1beta.SdpAdvancedConfigB\004\342A\001\001H\000B\023\n"
           + "\021sdp_configuration\"\342\001\n"
           + "\016SdpBasicConfig\022j\n"
-          + "\022filter_enforcement\030\003 \001(\0162H.google.cloud."
-          + "modelarmor.v1beta.SdpBasicConfig.SdpBasicConfigEnforcementB\004\342A\001\001\"d\n"
+          + "\022filter_enforcement\030\003 \001(\0162H.google."
+          + "cloud.modelarmor.v1beta.SdpBasicConfig.SdpBasicConfigEnforcementB\004\342A\001\001\"d\n"
           + "\031SdpBasicConfigEnforcement\022,\n"
           + "(SDP_BASIC_CONFIG_ENFORCEMENT_UNSPECIFIED\020\000\022\013\n"
           + "\007ENABLED\020\001\022\014\n"
@@ -440,105 +529,125 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
           + "\"modelarmor.googleapis.com/Template\022H\n"
           + "\020user_prompt_data\030\002"
           + " \001(\0132(.google.cloud.modelarmor.v1beta.DataItemB\004\342A\001\002\022o\n"
-          + "!multi_language_detection_metadata\030\006 \001(\0132>.google.cloud.mode"
-          + "larmor.v1beta.MultiLanguageDetectionMetadataB\004\342A\001\001\022P\n"
-          + "\016streaming_mode\030\007 \001(\0162-.goo"
-          + "gle.cloud.modelarmor.v1beta.StreamingModeB\004\342A\001\001H\000\210\001\001B\021\n"
+          + "!multi_language_detection_metadata\030\006 \001(\0132>.google.clou"
+          + "d.modelarmor.v1beta.MultiLanguageDetectionMetadataB\004\342A\001\001\022P\n"
+          + "\016streaming_mode\030\007 \001(\016"
+          + "2-.google.cloud.modelarmor.v1beta.StreamingModeB\004\342A\001\001H\000\210\001\001B\021\n"
           + "\017_streaming_mode\"\227\003\n"
           + "\034SanitizeModelResponseRequest\0229\n"
           + "\004name\030\001 \001(\tB+\342A\001\002\372A$\n"
           + "\"modelarmor.googleapis.com/Template\022K\n"
-          + "\023model_response_data\030\002 \001(\0132(.googl"
-          + "e.cloud.modelarmor.v1beta.DataItemB\004\342A\001\002\022\031\n"
+          + "\023model_response_data\030\002 \001(\0132("
+          + ".google.cloud.modelarmor.v1beta.DataItemB\004\342A\001\002\022\031\n"
           + "\013user_prompt\030\004 \001(\tB\004\342A\001\001\022o\n"
-          + "!multi_language_detection_metadata\030\007 \001(\0132>.google."
-          + "cloud.modelarmor.v1beta.MultiLanguageDetectionMetadataB\004\342A\001\001\022P\n"
+          + "!multi_language_detection_metadata\030\007 \001(\0132>.g"
+          + "oogle.cloud.modelarmor.v1beta.MultiLanguageDetectionMetadataB\004\342A\001\001\022P\n"
           + "\016streaming_mode\030\010"
           + " \001(\0162-.google.cloud.modelarmor.v1beta.StreamingModeB\004\342A\001\001H\000\210\001\001B\021\n"
           + "\017_streaming_mode\"s\n"
           + "\032SanitizeUserPromptResponse\022U\n"
-          + "\023sanitization_result\030\001 \001(\01322.google.cloud.mode"
-          + "larmor.v1beta.SanitizationResultB\004\342A\001\003\"v\n"
+          + "\023sanitization_result\030\001 \001(\01322.google.clou"
+          + "d.modelarmor.v1beta.SanitizationResultB\004\342A\001\003\"v\n"
           + "\035SanitizeModelResponseResponse\022U\n"
-          + "\023sanitization_result\030\001 \001(\01322.google.cloud.mode"
-          + "larmor.v1beta.SanitizationResultB\004\342A\001\003\"\341\004\n"
+          + "\023sanitization_result\030\001 \001(\01322.google.clou"
+          + "d.modelarmor.v1beta.SanitizationResultB\004\342A\001\003\"\231\003\n"
+          + "\023FilterVersionConfig\022\034\n"
+          + "\016filter_version\030\001 \001(\tB\004\342A\001\003\022[\n"
+          + "\024filter_version_alias\030\002"
+          + " \001(\01622.google.cloud.modelarmor.v1beta.FilterVersionAliasB\004\342A\001\003H\000\210\001\001\0222\n"
+          + "\014release_date\030\003"
+          + " \001(\0132\021.google.type.DateB\004\342A\001\003H\001\210\001\001\022@\n"
+          + "\032projected_deprecation_date\030\004"
+          + " \001(\0132\021.google.type.DateB\004\342A\001\003H\002\210\001\001\022H\n\r"
+          + "message_items\030\005"
+          + " \003(\0132+.google.cloud.modelarmor.v1beta.MessageItemB\004\342A\001\003B\027\n"
+          + "\025_filter_version_aliasB\017\n\r"
+          + "_release_dateB\035\n"
+          + "\033_projected_deprecation_date\"\214\006\n"
           + "\022SanitizationResult\022R\n"
-          + "\022filter_match_state\030\001"
-          + " \001(\01620.google.cloud.modelarmor.v1beta.FilterMatchStateB\004\342A\001\003\022c\n"
-          + "\016filter_results\030\002 \003(\0132E.google.cloud.modelarmor.v1be"
-          + "ta.SanitizationResult.FilterResultsEntryB\004\342A\001\003\022Q\n"
-          + "\021invocation_result\030\004 \001(\01620.goog"
-          + "le.cloud.modelarmor.v1beta.InvocationResultB\004\342A\001\003\022l\n"
-          + "\025sanitization_metadata\030\003 \001(\0132G.google.cloud.modelarmor.v1beta.Saniti"
-          + "zationResult.SanitizationMetadataB\004\342A\001\003\032m\n"
+          + "\022filter_match_state\030\001 \001(\01620.google.clo"
+          + "ud.modelarmor.v1beta.FilterMatchStateB\004\342A\001\003\022c\n"
+          + "\016filter_results\030\002 \003(\0132E.google.clo"
+          + "ud.modelarmor.v1beta.SanitizationResult.FilterResultsEntryB\004\342A\001\003\022Q\n"
+          + "\021invocation_result\030\004"
+          + " \001(\01620.google.cloud.modelarmor.v1beta.InvocationResultB\004\342A\001\003\022l\n"
+          + "\025sanitization_metadata\030\003 \001(\0132G.google.cloud.modela"
+          + "rmor.v1beta.SanitizationResult.SanitizationMetadataB\004\342A\001\003\032\227\002\n"
           + "\024SanitizationMetadata\022\022\n\n"
           + "error_code\030\001 \001(\003\022\025\n\r"
           + "error_message\030\002 \001(\t\022*\n"
-          + "\"ignore_partial_invocation_failures\030\003 \001(\010\032b\n"
+          + "\"ignore_partial_invocation_failures\030\003 \001(\010\022N\n"
+          + "\026stream_chunk_processed\030\004 \001("
+          + "\0132(.google.cloud.modelarmor.v1beta.DataItemB\004\342A\001\003\022X\n"
+          + "\025filter_version_config\030\006 \001(\013"
+          + "23.google.cloud.modelarmor.v1beta.FilterVersionConfigB\004\342A\001\003\032b\n"
           + "\022FilterResultsEntry\022\013\n"
           + "\003key\030\001 \001(\t\022;\n"
-          + "\005value\030\002 \001(\013"
-          + "2,.google.cloud.modelarmor.v1beta.FilterResult:\0028\001\"n\n"
+          + "\005value\030\002 \001(\0132,.google.c"
+          + "loud.modelarmor.v1beta.FilterResult:\0028\001\"n\n"
           + "\036MultiLanguageDetectionMetadata\022\035\n"
           + "\017source_language\030\001 \001(\tB\004\342A\001\001\022-\n"
           + "\037enable_multi_language_detection\030\002 \001(\010B\004\342A\001\001\"\264\004\n"
           + "\014FilterResult\022L\n"
-          + "\021rai_filter_result\030\001"
-          + " \001(\0132/.google.cloud.modelarmor.v1beta.RaiFilterResultH\000\022L\n"
-          + "\021sdp_filter_result\030\002"
-          + " \001(\0132/.google.cloud.modelarmor.v1beta.SdpFilterResultH\000\022d\n"
+          + "\021rai_filter_result\030\001 \001(\0132/.go"
+          + "ogle.cloud.modelarmor.v1beta.RaiFilterResultH\000\022L\n"
+          + "\021sdp_filter_result\030\002 \001(\0132/.goog"
+          + "le.cloud.modelarmor.v1beta.SdpFilterResultH\000\022d\n"
           + "\036pi_and_jailbreak_filter_result\030\003"
           + " \001(\0132:.google.cloud.modelarmor.v1beta.PiAndJailbreakFilterResultH\000\022_\n"
-          + "\033malicious_uri_filter_result\030\004 \001(\01328.goo"
-          + "gle.cloud.modelarmor.v1beta.MaliciousUriFilterResultH\000\022U\n"
-          + "\031csam_filter_filter_result\030\005"
-          + " \001(\01320.google.cloud.modelarmor.v1beta.CsamFilterResultH\000\022Y\n"
+          + "\033malicious_uri_filter_result\030\004 \001(\01328.google.cloud.m"
+          + "odelarmor.v1beta.MaliciousUriFilterResultH\000\022U\n"
+          + "\031csam_filter_filter_result\030\005 \001(\01320"
+          + ".google.cloud.modelarmor.v1beta.CsamFilterResultH\000\022Y\n"
           + "\030virus_scan_filter_result\030\006"
           + " \001(\01325.google.cloud.modelarmor.v1beta.VirusScanFilterResultH\000B\017\n\r"
           + "filter_result\"\343\005\n"
           + "\017RaiFilterResult\022S\n"
+          + "\017execution_state\030\001 "
+          + "\001(\01624.google.cloud.modelarmor.v1beta.FilterExecutionStateB\004\342A\001\003\022B\n\r"
+          + "message_items\030\002 \003(\0132+.google.cloud.modelarmor.v1beta.MessageItem\022K\n"
+          + "\013match_state\030\003 \001(\01620.googl"
+          + "e.cloud.modelarmor.v1beta.FilterMatchStateB\004\342A\001\003\022j\n"
+          + "\027rai_filter_type_results\030\004 \003("
+          + "\0132I.google.cloud.modelarmor.v1beta.RaiFilterResult.RaiFilterTypeResultsEntry\032\372\001\n"
+          + "\023RaiFilterTypeResult\022B\n"
+          + "\013filter_type\030\001 \001("
+          + "\0162-.google.cloud.modelarmor.v1beta.RaiFilterType\022R\n"
+          + "\020confidence_level\030\002 \001(\01628.goo"
+          + "gle.cloud.modelarmor.v1beta.DetectionConfidenceLevel\022K\n"
+          + "\013match_state\030\003 \001(\01620.goog"
+          + "le.cloud.modelarmor.v1beta.FilterMatchStateB\004\342A\001\003\032\200\001\n"
+          + "\031RaiFilterTypeResultsEntry\022\013\n"
+          + "\003key\030\001 \001(\t\022R\n"
+          + "\005value\030\002 \001(\0132C.google.clo"
+          + "ud.modelarmor.v1beta.RaiFilterResult.RaiFilterTypeResult:\0028\001\"\203\002\n"
+          + "\017SdpFilterResult\022J\n"
+          + "\016inspect_result\030\001"
+          + " \001(\01320.google.cloud.modelarmor.v1beta.SdpInspectResultH\000\022P\n"
+          + "\021deidentify_result\030\002 \001(\01323.google.cloud.m"
+          + "odelarmor.v1beta.SdpDeidentifyResultH\000\022H\n\r"
+          + "redact_result\030\003"
+          + " \001(\0132/.google.cloud.modelarmor.v1beta.SdpRedactResultH\000B\010\n"
+          + "\006result\"\360\002\n"
+          + "\020SdpInspectResult\022S\n"
           + "\017execution_state\030\001"
           + " \001(\01624.google.cloud.modelarmor.v1beta.FilterExecutionStateB\004\342A\001\003\022B\n\r"
           + "message_items\030\002 \003(\0132+.google.cloud.modelarmor.v1beta.MessageItem\022K\n"
-          + "\013match_state\030\003 "
-          + "\001(\01620.google.cloud.modelarmor.v1beta.FilterMatchStateB\004\342A\001\003\022j\n"
-          + "\027rai_filter_type_results\030\004 \003(\0132I.google.cloud.modelarmor.v"
-          + "1beta.RaiFilterResult.RaiFilterTypeResultsEntry\032\372\001\n"
-          + "\023RaiFilterTypeResult\022B\n"
-          + "\013filter_type\030\001"
-          + " \001(\0162-.google.cloud.modelarmor.v1beta.RaiFilterType\022R\n"
-          + "\020confidence_level\030\002"
-          + " \001(\01628.google.cloud.modelarmor.v1beta.DetectionConfidenceLevel\022K\n"
-          + "\013match_state\030\003"
-          + " \001(\01620.google.cloud.modelarmor.v1beta.FilterMatchStateB\004\342A\001\003\032\200\001\n"
-          + "\031RaiFilterTypeResultsEntry\022\013\n"
-          + "\003key\030\001 \001(\t\022R\n"
-          + "\005value\030\002 \001(\0132C"
-          + ".google.cloud.modelarmor.v1beta.RaiFilterResult.RaiFilterTypeResult:\0028\001\"\271\001\n"
-          + "\017SdpFilterResult\022J\n"
-          + "\016inspect_result\030\001 \001(\01320.go"
-          + "ogle.cloud.modelarmor.v1beta.SdpInspectResultH\000\022P\n"
-          + "\021deidentify_result\030\002 \001(\01323.goo"
-          + "gle.cloud.modelarmor.v1beta.SdpDeidentifyResultH\000B\010\n"
-          + "\006result\"\322\002\n"
-          + "\020SdpInspectResult\022S\n"
-          + "\017execution_state\030\001 \001(\01624.google.cloud"
-          + ".modelarmor.v1beta.FilterExecutionStateB\004\342A\001\003\022B\n\r"
-          + "message_items\030\002 \003(\0132+.google.cloud.modelarmor.v1beta.MessageItem\022K\n"
-          + "\013match_state\030\003"
-          + " \001(\01620.google.cloud.modelarmor.v1beta.FilterMatchStateB\004\342A\001\003\022<\n"
+          + "\013match_state\030\003 \001(\01620."
+          + "google.cloud.modelarmor.v1beta.FilterMatchStateB\004\342A\001\003\022<\n"
           + "\010findings\030\004 \003(\0132*.google.cloud.modelarmor.v1beta.SdpFinding\022\032\n"
-          + "\022findings_truncated\030\005 \001(\010\"j\n"
+          + "\022findings_truncated\030\005 \001(\010\022\034\n"
+          + "\024extracted_image_text\030\006 \001(\t\"j\n"
           + "\010DataItem\022\016\n"
           + "\004text\030\001 \001(\tH\000\022A\n"
           + "\tbyte_item\030\002"
           + " \001(\0132,.google.cloud.modelarmor.v1beta.ByteDataItemH\000B\013\n"
-          + "\tdata_item\"\303\002\n"
+          + "\tdata_item\"\316\002\n"
           + "\014ByteDataItem\022W\n"
-          + "\016byte_data_type\030\001 \001(\01629.google.c"
-          + "loud.modelarmor.v1beta.ByteDataItem.ByteItemTypeB\004\342A\001\002\022\027\n"
+          + "\016byte_data_type\030\001 \001"
+          + "(\01629.google.cloud.modelarmor.v1beta.ByteDataItem.ByteItemTypeB\004\342A\001\002\022\027\n"
           + "\tbyte_data\030\002 \001(\014B\004\342A\001\002\022\030\n\n"
-          + "file_label\030\003 \001(\tB\004\342A\001\001\"\246\001\n"
+          + "file_label\030\003 \001(\tB\004\342A\001\001\"\261\001\n"
           + "\014ByteItemType\022\036\n"
           + "\032BYTE_ITEM_TYPE_UNSPECIFIED\020\000\022\022\n"
           + "\016PLAINTEXT_UTF8\020\001\022\007\n"
@@ -547,54 +656,108 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
           + "\016EXCEL_DOCUMENT\020\004\022\027\n"
           + "\023POWERPOINT_DOCUMENT\020\005\022\007\n"
           + "\003TXT\020\006\022\007\n"
-          + "\003CSV\020\007\022\007\n"
+          + "\003CSV\020\007\022\t\n"
+          + "\005IMAGE\020\010\022\007\n"
           + "\003ZIP\020\t\"\342\002\n"
           + "\023SdpDeidentifyResult\022S\n"
-          + "\017execution_state\030\001 "
-          + "\001(\01624.google.cloud.modelarmor.v1beta.FilterExecutionStateB\004\342A\001\003\022B\n\r"
+          + "\017execution_state\030\001 \001(\01624.google.clo"
+          + "ud.modelarmor.v1beta.FilterExecutionStateB\004\342A\001\003\022B\n\r"
           + "message_items\030\002 \003(\0132+.google.cloud.modelarmor.v1beta.MessageItem\022K\n"
-          + "\013match_state\030\003 \001(\01620.googl"
-          + "e.cloud.modelarmor.v1beta.FilterMatchStateB\004\342A\001\003\0226\n"
+          + "\013match_state\030\003"
+          + " \001(\01620.google.cloud.modelarmor.v1beta.FilterMatchStateB\004\342A\001\003\0226\n"
           + "\004data\030\004 \001(\0132(.google.cloud.modelarmor.v1beta.DataItem\022\031\n"
           + "\021transformed_bytes\030\005 \001(\003\022\022\n\n"
-          + "info_types\030\006 \003(\t\"\324\002\n\n"
+          + "info_types\030\006 \003(\t\"\305\001\n"
+          + "\027SdpImageFindingLocation\022^\n"
+          + "\016bounding_boxes\030\001 \003(\0132F.google.clo"
+          + "ud.modelarmor.v1beta.SdpImageFindingLocation.SdpBoundingBox\032J\n"
+          + "\016SdpBoundingBox\022\013\n"
+          + "\003top\030\001 \001(\005\022\014\n"
+          + "\004left\030\002 \001(\005\022\r\n"
+          + "\005width\030\003 \001(\005\022\016\n"
+          + "\006height\030\004 \001(\005\"\223\001\n"
+          + "\022SdpContentLocation\022Y\n"
+          + "\026image_finding_location\030\002 \001(\01327.google."
+          + "cloud.modelarmor.v1beta.SdpImageFindingLocationH\000\022\026\n"
+          + "\016container_name\030\001 \001(\tB\n\n"
+          + "\010location\"\243\003\n\n"
           + "SdpFinding\022\021\n"
           + "\tinfo_type\030\001 \001(\t\022H\n\n"
           + "likelihood\030\002"
           + " \001(\01624.google.cloud.modelarmor.v1beta.SdpFindingLikelihood\022O\n"
-          + "\010location\030\003 \001(\0132=."
-          + "google.cloud.modelarmor.v1beta.SdpFinding.SdpFindingLocation\032\227\001\n"
+          + "\010location\030\003"
+          + " \001(\0132=.google.cloud.modelarmor.v1beta.SdpFinding.SdpFindingLocation\032\346\001\n"
           + "\022SdpFindingLocation\022=\n\n"
           + "byte_range\030\001 \001(\0132).google.cloud.modelarmor.v1beta.RangeInfo\022B\n"
           + "\017codepoint_range\030\002"
-          + " \001(\0132).google.cloud.modelarmor.v1beta.RangeInfo\"\326\002\n"
+          + " \001(\0132).google.cloud.modelarmor.v1beta.RangeInfo\022M\n"
+          + "\021content_locations\030\003"
+          + " \003(\01322.google.cloud.modelarmor.v1beta.SdpContentLocation\"\375\002\n"
+          + "\017SdpRedactResult\022S\n"
+          + "\017execution_state\030\001 \001(\01624.googl"
+          + "e.cloud.modelarmor.v1beta.FilterExecutionStateB\004\342A\001\003\022H\n\r"
+          + "message_items\030\002 \003(\0132+.go"
+          + "ogle.cloud.modelarmor.v1beta.MessageItemB\004\342A\001\003\022K\n"
+          + "\013match_state\030\003 \001(\01620.google.clo"
+          + "ud.modelarmor.v1beta.FilterMatchStateB\004\342A\001\003\022\034\n"
+          + "\016redacted_image\030\004 \001(\014B\004\342A\001\003\022B\n"
+          + "\010findings\030\005"
+          + " \003(\0132*.google.cloud.modelarmor.v1beta.SdpFindingB\004\342A\001\003\022\034\n"
+          + "\024extracted_image_text\030\006 \001(\t\"\037\n"
+          + "\010WordList\022\023\n"
+          + "\005words\030\001 \003(\tB\004\342A\001\002\"U\n\n"
+          + "Dictionary\022=\n"
+          + "\tword_list\030\001 \001(\0132(.google.cloud.modelarmor.v1beta.WordListH\000B\010\n"
+          + "\006source\"\036\n"
+          + "\005Regex\022\025\n"
+          + "\007pattern\030\001 \001(\tB\004\342A\001\002\"\366\001\n\r"
+          + "ExclusionRule\022@\n\n"
+          + "dictionary\030\001 \001(\0132*.google.cloud.modelarmor.v1beta.DictionaryH\000\0226\n"
+          + "\005regex\030\002 \001(\0132%.google.cloud.modelarmor.v1beta.RegexH\000\022P\n"
+          + "\016matching_scope\030\003"
+          + " \001(\0162-.google.cloud.modelarmor.v1beta.MatchingScopeB\004\342A\001\001H\001\210\001\001B\006\n"
+          + "\004typeB\021\n"
+          + "\017_matching_scope\"]\n\n"
+          + "FilterRule\022G\n"
+          + "\016exclusion_rule\030\001"
+          + " \001(\0132-.google.cloud.modelarmor.v1beta.ExclusionRuleH\000B\006\n"
+          + "\004type\"\234\001\n\r"
+          + "FilterRuleSet\022J\n"
+          + "\014filter_types\030\001 \003(\0162..google.clo"
+          + "ud.modelarmor.v1beta.RuleFilterTypeB\004\342A\001\002\022?\n"
+          + "\005rules\030\002"
+          + " \003(\0132*.google.cloud.modelarmor.v1beta.FilterRuleB\004\342A\001\002\"\\\n"
+          + "\022FilterRuleSettings\022F\n"
+          + "\trule_sets\030\001 \003(\0132-.google.clo"
+          + "ud.modelarmor.v1beta.FilterRuleSetB\004\342A\001\001\"\326\002\n"
           + "\032PiAndJailbreakFilterResult\022S\n"
-          + "\017execution_state\030\001 \001(\01624.google."
-          + "cloud.modelarmor.v1beta.FilterExecutionStateB\004\342A\001\003\022B\n\r"
-          + "message_items\030\002 \003(\0132+.google.cloud.modelarmor.v1beta.MessageItem\022K\n"
-          + "\013match_state\030\003"
-          + " \001(\01620.google.cloud.modelarmor.v1beta.FilterMatchStateB\004\342A\001\003\022R\n"
-          + "\020confidence_level\030\005 \001(\01628.google.cloud.mod"
-          + "elarmor.v1beta.DetectionConfidenceLevel\"\335\003\n"
-          + "\030MaliciousUriFilterResult\022S\n"
           + "\017execution_state\030\001"
           + " \001(\01624.google.cloud.modelarmor.v1beta.FilterExecutionStateB\004\342A\001\003\022B\n\r"
           + "message_items\030\002 \003(\0132+.google.cloud.modelarmor.v1beta.MessageItem\022K\n"
-          + "\013match_state\030\003 \001"
-          + "(\01620.google.cloud.modelarmor.v1beta.FilterMatchStateB\004\342A\001\003\022u\n"
-          + "\033malicious_uri_matched_items\030\004 \003(\0132P.google.cloud.modelarmo"
-          + "r.v1beta.MaliciousUriFilterResult.MaliciousUriMatchedItem\032d\n"
+          + "\013match_state\030\003"
+          + " \001(\01620.google.cloud.modelarmor.v1beta.FilterMatchStateB\004\342A\001\003\022R\n"
+          + "\020confidence_level\030\005"
+          + " \001(\01628.google.cloud.modelarmor.v1beta.DetectionConfidenceLevel\"\335\003\n"
+          + "\030MaliciousUriFilterResult\022S\n"
+          + "\017execution_state\030\001 \001(\0162"
+          + "4.google.cloud.modelarmor.v1beta.FilterExecutionStateB\004\342A\001\003\022B\n\r"
+          + "message_items\030\002 \003(\0132+.google.cloud.modelarmor.v1beta.MessageItem\022K\n"
+          + "\013match_state\030\003 \001(\01620.google.cl"
+          + "oud.modelarmor.v1beta.FilterMatchStateB\004\342A\001\003\022u\n"
+          + "\033malicious_uri_matched_items\030\004 \003("
+          + "\0132P.google.cloud.modelarmor.v1beta.Malic"
+          + "iousUriFilterResult.MaliciousUriMatchedItem\032d\n"
           + "\027MaliciousUriMatchedItem\022\013\n"
           + "\003uri\030\001 \001(\t\022<\n"
           + "\tlocations\030\002 \003(\0132).google.cloud.modelarmor.v1beta.RangeInfo\"\266\004\n"
           + "\025VirusScanFilterResult\022S\n"
-          + "\017execution_state\030\001"
-          + " \001(\01624.google.cloud.modelarmor.v1beta.FilterExecutionStateB\004\342A\001\003\022B\n\r"
+          + "\017execution_state\030\001 \001(\01624.g"
+          + "oogle.cloud.modelarmor.v1beta.FilterExecutionStateB\004\342A\001\003\022B\n\r"
           + "message_items\030\002 \003(\0132+.google.cloud.modelarmor.v1beta.MessageItem\022K\n"
-          + "\013match_state\030\003 \001(\0162"
-          + "0.google.cloud.modelarmor.v1beta.FilterMatchStateB\004\342A\001\003\022f\n"
-          + "\024scanned_content_type\030\004 \001(\0162H.google.cloud.modelarmor.v1beta.V"
-          + "irusScanFilterResult.ScannedContentType\022\031\n"
+          + "\013match_state\030\003 \001(\01620.google.cloud"
+          + ".modelarmor.v1beta.FilterMatchStateB\004\342A\001\003\022f\n"
+          + "\024scanned_content_type\030\004 \001(\0162H.google"
+          + ".cloud.modelarmor.v1beta.VirusScanFilterResult.ScannedContentType\022\031\n"
           + "\014scanned_size\030\005 \001(\003H\000\210\001\001\022B\n\r"
           + "virus_details\030\006 \003(\0132+.google.cloud.modelarmor.v1beta.VirusDetail\"_\n"
           + "\022ScannedContentType\022$\n"
@@ -606,8 +769,8 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
           + "\013VirusDetail\022\016\n"
           + "\006vendor\030\001 \001(\t\022\r\n"
           + "\005names\030\002 \003(\t\022K\n"
-          + "\013threat_type\030\003 \001(\01626.g"
-          + "oogle.cloud.modelarmor.v1beta.VirusDetail.ThreatType\"\243\001\n\n"
+          + "\013threat_type\030\003 \001(\01626.google.cloud.mo"
+          + "delarmor.v1beta.VirusDetail.ThreatType\"\243\001\n\n"
           + "ThreatType\022\033\n"
           + "\027THREAT_TYPE_UNSPECIFIED\020\000\022\013\n"
           + "\007UNKNOWN\020\001\022\021\n\r"
@@ -616,14 +779,14 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
           + "\033POTENTIALLY_HARMFUL_CONTENT\020\004\022 \n"
           + "\034POTENTIALLY_UNWANTED_CONTENT\020\005\"\370\001\n"
           + "\020CsamFilterResult\022S\n"
-          + "\017execution_state\030\001 \001(\01624.google.cloud."
-          + "modelarmor.v1beta.FilterExecutionStateB\004\342A\001\003\022B\n\r"
+          + "\017execution_state\030\001 \001(\01624.google.cloud.modelarmor.v1b",
+      "eta.FilterExecutionStateB\004\342A\001\003\022B\n\r"
           + "message_items\030\002 \003(\0132+.google.cloud.modelarmor.v1beta.MessageItem\022K\n"
-          + "\013match_state\030\003"
-          + " \001(\01620.google.cloud.modelarmor.v1beta.FilterMatchStateB\004\342A\001\003\"\274\001\n"
+          + "\013match_state\030\003 \001(\0162"
+          + "0.google.cloud.modelarmor.v1beta.FilterMatchStateB\004\342A\001\003\"\274\001\n"
           + "\013MessageItem\022M\n"
-          + "\014message_type\030\001 \001(\01627.google.clo"
-          + "ud.modelarmor.v1beta.MessageItem.MessageType\022\017\n"
+          + "\014message_type\030\001"
+          + " \001(\01627.google.cloud.modelarmor.v1beta.MessageItem.MessageType\022\017\n"
           + "\007message\030\002 \001(\t\"M\n"
           + "\013MessageType\022\034\n"
           + "\030MESSAGE_TYPE_UNSPECIFIED\020\000\022\010\n"
@@ -647,8 +810,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
           + "\033RAI_FILTER_TYPE_UNSPECIFIED\020\000\022\025\n"
           + "\021SEXUALLY_EXPLICIT\020\002\022\017\n"
           + "\013HATE_SPEECH\020\003\022\016\n\n"
-          + "HARASSMENT\020\006\022\r"
-          + "\n"
+          + "HARASSMENT\020\006\022\r\n"
           + "\tDANGEROUS\020\021*y\n"
           + "\030DetectionConfidenceLevel\022*\n"
           + "&DETECTION_CONFIDENCE_LEVEL_UNSPECIFIED\020\000\022\021\n\r"
@@ -666,69 +828,84 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
           + "\035INVOCATION_RESULT_UNSPECIFIED\020\000\022\013\n"
           + "\007SUCCESS\020\001\022\013\n"
           + "\007PARTIAL\020\002\022\013\n"
-          + "\007FAILURE\020\003*i\n\r"
+          + "\007FAILURE\020\003*i\n"
+          + "\r"
           + "StreamingMode\022\036\n"
           + "\032STREAMING_MODE_UNSPECIFIED\020\000\022\033\n"
           + "\027STREAMING_MODE_BUFFERED\020\001\022\033\n"
-          + "\027STREAMING_MODE_REALTIME\020\0022\371\023\n\n"
+          + "\027STREAMING_MODE_REALTIME\020\002*K\n"
+          + "\010Modality\022\030\n"
+          + "\024MODALITY_UNSPECIFIED\020\000\022\021\n\r"
+          + "MODALITY_TEXT\020\001\022\022\n"
+          + "\016MODALITY_IMAGE\020\002*\277\001\n"
+          + "\022FilterVersionAlias\022$\n"
+          + " FILTER_VERSION_ALIAS_UNSPECIFIED\020\000\022\037\n"
+          + "\033FILTER_VERSION_ALIAS_STABLE\020\001\022\037\n"
+          + "\033FILTER_VERSION_ALIAS_LATEST\020\002\022\037\n"
+          + "\033FILTER_VERSION_ALIAS_LEGACY\020\003\022 \n"
+          + "\034FILTER_VERSION_ALIAS_RETIRED\020\004*p\n\r"
+          + "MatchingScope\022\036\n"
+          + "\032MATCHING_SCOPE_UNSPECIFIED\020\000\022\035\n"
+          + "\031MATCHING_SCOPE_FULL_MATCH\020\001\022 \n"
+          + "\034MATCHING_SCOPE_PARTIAL_MATCH\020\002*j\n"
+          + "\016RuleFilterType\022 \n"
+          + "\034RULE_FILTER_TYPE_UNSPECIFIED\020\000\022\"\n"
+          + "\036PROMPT_INJECTION_AND_JAILBREAK\020\001\022\022\n"
+          + "\016RESPONSIBLE_AI\020\0022\371\023\n\n"
           + "ModelArmor\022\300\001\n\r"
-          + "ListTemplates\0224.google.cloud.modelarmor.v1beta.ListTemplatesRe"
-          + "quest\0325.google.cloud.modelarmor.v1beta.L"
-          + "istTemplatesResponse\"B\332A\006parent\202\323\344\223\0023\0221/"
-          + "v1beta/{parent=projects/*/locations/*}/templates\022\255\001\n"
-          + "\013GetTemplate\0222.google.cloud.modelarmor.v1beta.GetTemplateRequest\032(.g"
-          + "oogle.cloud.modelarmor.v1beta.Template\"@"
-          + "\332A\004name\202\323\344\223\0023\0221/v1beta/{name=projects/*/locations/*/templates/*}\022\324\001\n"
-          + "\016CreateTemplate\0225.google.cloud.modelarmor.v1beta.Cre"
-          + "ateTemplateRequest\032(.google.cloud.modela"
-          + "rmor.v1beta.Template\"a\332A\033parent,template"
-          + ",template_id\202\323\344\223\002=\"1/v1beta/{parent=proj"
-          + "ects/*/locations/*}/templates:\010template\022\326\001\n"
-          + "\016UpdateTemplate\0225.google.cloud.modelarmor.v1beta.UpdateTemplateRequest\032(.goog"
-          + "le.cloud.modelarmor.v1beta.Template\"c\332A\024"
-          + "template,update_mask\202\323\344\223\002F2:/v1beta/{tem"
-          + "plate.name=projects/*/locations/*/templates/*}:\010template\022\241\001\n"
-          + "\016DeleteTemplate\0225.google.cloud.modelarmor.v1beta.DeleteTempl"
-          + "ateRequest\032\026.google.protobuf.Empty\"@\332A\004n"
-          + "ame\202\323\344\223\0023*1/v1beta/{name=projects/*/locations/*/templates/*}\022\254\002\n"
-          + "\017GetFloorSetting\0226.google.cloud.modelarmor.v1beta.GetFlo"
-          + "orSettingRequest\032,.google.cloud.modelarm"
-          + "or.v1beta.FloorSetting\"\262\001\332A\004name\202\323\344\223\002\244\001\022"
-          + "2/v1beta/{name=projects/*/locations/*/floorSetting}Z3\0221/v1beta/{name=folders/*/l"
-          + "ocations/*/floorSetting}Z9\0227/v1beta/{nam"
-          + "e=organizations/*/locations/*/floorSetting}\022\236\003\n"
-          + "\022UpdateFloorSetting\0229.google.cloud.modelarmor.v1beta.UpdateFloorSettingRe"
-          + "quest\032,.google.cloud.modelarmor.v1beta.F"
-          + "loorSetting\"\236\002\332A\031floor_setting,update_ma"
-          + "sk\202\323\344\223\002\373\0012@/v1beta/{floor_setting.name=projects/*/locations/*/floorSetting}:\r"
+          + "ListTemplates\0224.google.cloud.modelarmor.v1beta.ListTemplatesReq"
+          + "uest\0325.google.cloud.modelarmor.v1beta.Li"
+          + "stTemplatesResponse\"B\332A\006parent\202\323\344\223\0023\0221/v"
+          + "1beta/{parent=projects/*/locations/*}/templates\022\255\001\n"
+          + "\013GetTemplate\0222.google.cloud.modelarmor.v1beta.GetTemplateRequest\032(.go"
+          + "ogle.cloud.modelarmor.v1beta.Template\"@\332"
+          + "A\004name\202\323\344\223\0023\0221/v1beta/{name=projects/*/locations/*/templates/*}\022\324\001\n"
+          + "\016CreateTemplate\0225.google.cloud.modelarmor.v1beta.Crea"
+          + "teTemplateRequest\032(.google.cloud.modelar"
+          + "mor.v1beta.Template\"a\332A\033parent,template,"
+          + "template_id\202\323\344\223\002=\"1/v1beta/{parent=proje"
+          + "cts/*/locations/*}/templates:\010template\022\326\001\n"
+          + "\016UpdateTemplate\0225.google.cloud.modelar"
+          + "mor.v1beta.UpdateTemplateRequest\032(.googl"
+          + "e.cloud.modelarmor.v1beta.Template\"c\332A\024t"
+          + "emplate,update_mask\202\323\344\223\002F2:/v1beta/{temp"
+          + "late.name=projects/*/locations/*/templates/*}:\010template\022\241\001\n"
+          + "\016DeleteTemplate\0225.google.cloud.modelarmor.v1beta.DeleteTempla"
+          + "teRequest\032\026.google.protobuf.Empty\"@\332A\004na"
+          + "me\202\323\344\223\0023*1/v1beta/{name=projects/*/locations/*/templates/*}\022\254\002\n"
+          + "\017GetFloorSetting\0226.google.cloud.modelarmor.v1beta.GetFloo"
+          + "rSettingRequest\032,.google.cloud.modelarmo"
+          + "r.v1beta.FloorSetting\"\262\001\332A\004name\202\323\344\223\002\244\001\0222"
+          + "/v1beta/{name=projects/*/locations/*/floorSetting}Z3\0221/v1beta/{name=folders/*/lo"
+          + "cations/*/floorSetting}Z9\0227/v1beta/{name"
+          + "=organizations/*/locations/*/floorSetting}\022\236\003\n"
+          + "\022UpdateFloorSetting\0229.google.cloud.modelarmor.v1beta.UpdateFloorSettingReq"
+          + "uest\032,.google.cloud.modelarmor.v1beta.Fl"
+          + "oorSetting\"\236\002\332A\031floor_setting,update_mas"
+          + "k\202\323\344\223\002\373\0012@/v1beta/{floor_setting.name=projects/*/locations/*/floorSetting}:\r"
           + "floor_settingZP2?/v1beta/{floor_setting.name=folders/*/locations/*/floorSetting}:\r"
-          + "floor_settingZV2E/v1beta/{floor_setting.n"
-          + "ame=organizations/*/locations/*/floorSetting}:\r"
+          + "floor_settingZV2E/v1beta/{floor_setting.na"
+          + "me=organizations/*/locations/*/floorSetting}:\r"
           + "floor_setting\022\334\001\n"
-          + "\022SanitizeUserPrompt\0229.google.cloud.modelarmor.v1beta.San"
-          + "itizeUserPromptRequest\032:.google.cloud.modelarmor.v1beta.SanitizeUserPromptRespon"
-          + "se\"O\202\323\344\223\002I\"D/v1beta/{name=projects/*/loc"
-          + "ations/*/templates/*}:sanitizeUserPrompt:\001*\022\350\001\n"
-          + "\025SanitizeModelResponse\022<.google.cloud.modelarmor.v1beta.SanitizeModelResp",
-      "onseRequest\032=.google.cloud.modelarmor.v1"
-          + "beta.SanitizeModelResponseResponse\"R\202\323\344\223"
-          + "\002L\"G/v1beta/{name=projects/*/locations/*"
-          + "/templates/*}:sanitizeModelResponse:\001*\022\227"
-          + "\001\n\030StreamSanitizeUserPrompt\0229.google.clo"
-          + "ud.modelarmor.v1beta.SanitizeUserPromptR"
-          + "equest\032:.google.cloud.modelarmor.v1beta."
-          + "SanitizeUserPromptResponse\"\000(\0010\001\022\240\001\n\033Str"
-          + "eamSanitizeModelResponse\022<.google.cloud."
-          + "modelarmor.v1beta.SanitizeModelResponseR"
-          + "equest\032=.google.cloud.modelarmor.v1beta."
-          + "SanitizeModelResponseResponse\"\000(\0010\001\032M\312A\031"
-          + "modelarmor.googleapis.com\322A.https://www."
-          + "googleapis.com/auth/cloud-platformB\271\001\n\"c"
-          + "om.google.cloud.modelarmor.v1betaB\013V1mai"
-          + "nProtoP\001ZBcloud.google.com/go/modelarmor"
-          + "/apiv1beta/modelarmorpb;modelarmorpb\252\002\036G"
-          + "oogle.Cloud.ModelArmor.V1Beta\312\002\036Google\\C"
-          + "loud\\ModelArmor\\V1betab\006proto3"
+          + "\022SanitizeUserPrompt\0229.google.cloud.modelarmor.v1beta.Sani"
+          + "tizeUserPromptRequest\032:.google.cloud.modelarmor.v1beta.SanitizeUserPromptRespons"
+          + "e\"O\202\323\344\223\002I\"D/v1beta/{name=projects/*/loca"
+          + "tions/*/templates/*}:sanitizeUserPrompt:\001*\022\350\001\n"
+          + "\025SanitizeModelResponse\022<.google.cloud.modelarmor.v1beta.SanitizeModelRespo"
+          + "nseRequest\032=.google.cloud.modelarmor.v1b"
+          + "eta.SanitizeModelResponseResponse\"R\202\323\344\223\002"
+          + "L\"G/v1beta/{name=projects/*/locations/*/"
+          + "templates/*}:sanitizeModelResponse:\001*\022\227\001\n"
+          + "\030StreamSanitizeUserPrompt\0229.google.cloud.modelarmor.v1beta.SanitizeUserPromptRe"
+          + "quest\032:.google.cloud.modelarmor.v1beta.SanitizeUserPromptResponse\"\000(\0010\001\022\240\001\n"
+          + "\033StreamSanitizeModelResponse\022<.google.cloud.m"
+          + "odelarmor.v1beta.SanitizeModelResponseRequest\032=.google.cloud.modelarmor.v1beta.S"
+          + "anitizeModelResponseResponse\"\000(\0010\001\032M\312A\031m"
+          + "odelarmor.googleapis.com\322A.https://www.googleapis.com/auth/cloud-platformB\271\001\n"
+          + "\"com.google.cloud.modelarmor.v1betaB\013V1main"
+          + "ProtoP\001ZBcloud.google.com/go/modelarmor/"
+          + "apiv1beta/modelarmorpb;modelarmorpb\252\002\036Go"
+          + "ogle.Cloud.ModelArmor.V1Beta\312\002\036Google\\Cloud\\ModelArmor\\V1betab\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -742,9 +919,18 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               com.google.protobuf.EmptyProto.getDescriptor(),
               com.google.protobuf.FieldMaskProto.getDescriptor(),
               com.google.protobuf.TimestampProto.getDescriptor(),
+              com.google.type.DateProto.getDescriptor(),
+            });
+    internal_static_google_cloud_modelarmor_v1beta_FilterVersionSelector_descriptor =
+        getDescriptor().getMessageType(0);
+    internal_static_google_cloud_modelarmor_v1beta_FilterVersionSelector_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_modelarmor_v1beta_FilterVersionSelector_descriptor,
+            new java.lang.String[] {
+              "Version", "Alias", "VersionSpec",
             });
     internal_static_google_cloud_modelarmor_v1beta_Template_descriptor =
-        getDescriptor().getMessageType(0);
+        getDescriptor().getMessageType(1);
     internal_static_google_cloud_modelarmor_v1beta_Template_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_Template_descriptor,
@@ -766,6 +952,9 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "LogSanitizeOperations",
               "EnforcementType",
               "MultiLanguageDetection",
+              "FilterVersionSelector",
+              "Modalities",
+              "DataResidencyCompliant",
             });
     internal_static_google_cloud_modelarmor_v1beta_Template_TemplateMetadata_MultiLanguageDetection_descriptor =
         internal_static_google_cloud_modelarmor_v1beta_Template_TemplateMetadata_descriptor
@@ -785,7 +974,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Key", "Value",
             });
     internal_static_google_cloud_modelarmor_v1beta_FloorSetting_descriptor =
-        getDescriptor().getMessageType(1);
+        getDescriptor().getMessageType(2);
     internal_static_google_cloud_modelarmor_v1beta_FloorSetting_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_FloorSetting_descriptor,
@@ -806,7 +995,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_FloorSetting_FloorSettingMetadata_descriptor,
             new java.lang.String[] {
-              "MultiLanguageDetection",
+              "MultiLanguageDetection", "DataResidencyCompliant",
             });
     internal_static_google_cloud_modelarmor_v1beta_FloorSetting_FloorSettingMetadata_MultiLanguageDetection_descriptor =
         internal_static_google_cloud_modelarmor_v1beta_FloorSetting_FloorSettingMetadata_descriptor
@@ -818,15 +1007,15 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "EnableMultiLanguageDetection",
             });
     internal_static_google_cloud_modelarmor_v1beta_McpServerFloorSetting_descriptor =
-        getDescriptor().getMessageType(2);
+        getDescriptor().getMessageType(3);
     internal_static_google_cloud_modelarmor_v1beta_McpServerFloorSetting_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_McpServerFloorSetting_descriptor,
             new java.lang.String[] {
-              "InspectOnly", "InspectAndBlock", "EnableCloudLogging", "Apis", "EnforcementType",
+              "InspectOnly", "InspectAndBlock", "EnableCloudLogging", "EnforcementType",
             });
     internal_static_google_cloud_modelarmor_v1beta_AiPlatformFloorSetting_descriptor =
-        getDescriptor().getMessageType(3);
+        getDescriptor().getMessageType(4);
     internal_static_google_cloud_modelarmor_v1beta_AiPlatformFloorSetting_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_AiPlatformFloorSetting_descriptor,
@@ -834,7 +1023,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "InspectOnly", "InspectAndBlock", "EnableCloudLogging", "EnforcementType",
             });
     internal_static_google_cloud_modelarmor_v1beta_ListTemplatesRequest_descriptor =
-        getDescriptor().getMessageType(4);
+        getDescriptor().getMessageType(5);
     internal_static_google_cloud_modelarmor_v1beta_ListTemplatesRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_ListTemplatesRequest_descriptor,
@@ -842,7 +1031,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Parent", "PageSize", "PageToken", "Filter", "OrderBy",
             });
     internal_static_google_cloud_modelarmor_v1beta_ListTemplatesResponse_descriptor =
-        getDescriptor().getMessageType(5);
+        getDescriptor().getMessageType(6);
     internal_static_google_cloud_modelarmor_v1beta_ListTemplatesResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_ListTemplatesResponse_descriptor,
@@ -850,7 +1039,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Templates", "NextPageToken", "Unreachable",
             });
     internal_static_google_cloud_modelarmor_v1beta_GetTemplateRequest_descriptor =
-        getDescriptor().getMessageType(6);
+        getDescriptor().getMessageType(7);
     internal_static_google_cloud_modelarmor_v1beta_GetTemplateRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_GetTemplateRequest_descriptor,
@@ -858,7 +1047,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Name",
             });
     internal_static_google_cloud_modelarmor_v1beta_CreateTemplateRequest_descriptor =
-        getDescriptor().getMessageType(7);
+        getDescriptor().getMessageType(8);
     internal_static_google_cloud_modelarmor_v1beta_CreateTemplateRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_CreateTemplateRequest_descriptor,
@@ -866,7 +1055,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Parent", "TemplateId", "Template", "RequestId",
             });
     internal_static_google_cloud_modelarmor_v1beta_UpdateTemplateRequest_descriptor =
-        getDescriptor().getMessageType(8);
+        getDescriptor().getMessageType(9);
     internal_static_google_cloud_modelarmor_v1beta_UpdateTemplateRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_UpdateTemplateRequest_descriptor,
@@ -874,7 +1063,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "UpdateMask", "Template", "RequestId",
             });
     internal_static_google_cloud_modelarmor_v1beta_DeleteTemplateRequest_descriptor =
-        getDescriptor().getMessageType(9);
+        getDescriptor().getMessageType(10);
     internal_static_google_cloud_modelarmor_v1beta_DeleteTemplateRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_DeleteTemplateRequest_descriptor,
@@ -882,7 +1071,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Name", "RequestId",
             });
     internal_static_google_cloud_modelarmor_v1beta_GetFloorSettingRequest_descriptor =
-        getDescriptor().getMessageType(10);
+        getDescriptor().getMessageType(11);
     internal_static_google_cloud_modelarmor_v1beta_GetFloorSettingRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_GetFloorSettingRequest_descriptor,
@@ -890,7 +1079,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Name",
             });
     internal_static_google_cloud_modelarmor_v1beta_UpdateFloorSettingRequest_descriptor =
-        getDescriptor().getMessageType(11);
+        getDescriptor().getMessageType(12);
     internal_static_google_cloud_modelarmor_v1beta_UpdateFloorSettingRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_UpdateFloorSettingRequest_descriptor,
@@ -898,7 +1087,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "FloorSetting", "UpdateMask",
             });
     internal_static_google_cloud_modelarmor_v1beta_FilterConfig_descriptor =
-        getDescriptor().getMessageType(12);
+        getDescriptor().getMessageType(13);
     internal_static_google_cloud_modelarmor_v1beta_FilterConfig_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_FilterConfig_descriptor,
@@ -907,9 +1096,19 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "SdpSettings",
               "PiAndJailbreakFilterSettings",
               "MaliciousUriFilterSettings",
+              "FilterRuleSettings",
+              "CsamFilterSettings",
+            });
+    internal_static_google_cloud_modelarmor_v1beta_CsamFilterSettings_descriptor =
+        getDescriptor().getMessageType(14);
+    internal_static_google_cloud_modelarmor_v1beta_CsamFilterSettings_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_modelarmor_v1beta_CsamFilterSettings_descriptor,
+            new java.lang.String[] {
+              "FilterEnforcement", "ConfidenceLevel",
             });
     internal_static_google_cloud_modelarmor_v1beta_PiAndJailbreakFilterSettings_descriptor =
-        getDescriptor().getMessageType(13);
+        getDescriptor().getMessageType(15);
     internal_static_google_cloud_modelarmor_v1beta_PiAndJailbreakFilterSettings_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_PiAndJailbreakFilterSettings_descriptor,
@@ -917,7 +1116,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "FilterEnforcement", "ConfidenceLevel",
             });
     internal_static_google_cloud_modelarmor_v1beta_MaliciousUriFilterSettings_descriptor =
-        getDescriptor().getMessageType(14);
+        getDescriptor().getMessageType(16);
     internal_static_google_cloud_modelarmor_v1beta_MaliciousUriFilterSettings_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_MaliciousUriFilterSettings_descriptor,
@@ -925,7 +1124,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "FilterEnforcement",
             });
     internal_static_google_cloud_modelarmor_v1beta_RaiFilterSettings_descriptor =
-        getDescriptor().getMessageType(15);
+        getDescriptor().getMessageType(17);
     internal_static_google_cloud_modelarmor_v1beta_RaiFilterSettings_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_RaiFilterSettings_descriptor,
@@ -942,7 +1141,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "FilterType", "ConfidenceLevel",
             });
     internal_static_google_cloud_modelarmor_v1beta_SdpFilterSettings_descriptor =
-        getDescriptor().getMessageType(16);
+        getDescriptor().getMessageType(18);
     internal_static_google_cloud_modelarmor_v1beta_SdpFilterSettings_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_SdpFilterSettings_descriptor,
@@ -950,7 +1149,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "BasicConfig", "AdvancedConfig", "SdpConfiguration",
             });
     internal_static_google_cloud_modelarmor_v1beta_SdpBasicConfig_descriptor =
-        getDescriptor().getMessageType(17);
+        getDescriptor().getMessageType(19);
     internal_static_google_cloud_modelarmor_v1beta_SdpBasicConfig_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_SdpBasicConfig_descriptor,
@@ -958,7 +1157,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "FilterEnforcement",
             });
     internal_static_google_cloud_modelarmor_v1beta_SdpAdvancedConfig_descriptor =
-        getDescriptor().getMessageType(18);
+        getDescriptor().getMessageType(20);
     internal_static_google_cloud_modelarmor_v1beta_SdpAdvancedConfig_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_SdpAdvancedConfig_descriptor,
@@ -966,7 +1165,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "InspectTemplate", "DeidentifyTemplate",
             });
     internal_static_google_cloud_modelarmor_v1beta_SanitizeUserPromptRequest_descriptor =
-        getDescriptor().getMessageType(19);
+        getDescriptor().getMessageType(21);
     internal_static_google_cloud_modelarmor_v1beta_SanitizeUserPromptRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_SanitizeUserPromptRequest_descriptor,
@@ -974,7 +1173,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Name", "UserPromptData", "MultiLanguageDetectionMetadata", "StreamingMode",
             });
     internal_static_google_cloud_modelarmor_v1beta_SanitizeModelResponseRequest_descriptor =
-        getDescriptor().getMessageType(20);
+        getDescriptor().getMessageType(22);
     internal_static_google_cloud_modelarmor_v1beta_SanitizeModelResponseRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_SanitizeModelResponseRequest_descriptor,
@@ -986,7 +1185,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "StreamingMode",
             });
     internal_static_google_cloud_modelarmor_v1beta_SanitizeUserPromptResponse_descriptor =
-        getDescriptor().getMessageType(21);
+        getDescriptor().getMessageType(23);
     internal_static_google_cloud_modelarmor_v1beta_SanitizeUserPromptResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_SanitizeUserPromptResponse_descriptor,
@@ -994,15 +1193,27 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "SanitizationResult",
             });
     internal_static_google_cloud_modelarmor_v1beta_SanitizeModelResponseResponse_descriptor =
-        getDescriptor().getMessageType(22);
+        getDescriptor().getMessageType(24);
     internal_static_google_cloud_modelarmor_v1beta_SanitizeModelResponseResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_SanitizeModelResponseResponse_descriptor,
             new java.lang.String[] {
               "SanitizationResult",
             });
+    internal_static_google_cloud_modelarmor_v1beta_FilterVersionConfig_descriptor =
+        getDescriptor().getMessageType(25);
+    internal_static_google_cloud_modelarmor_v1beta_FilterVersionConfig_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_modelarmor_v1beta_FilterVersionConfig_descriptor,
+            new java.lang.String[] {
+              "FilterVersion",
+              "FilterVersionAlias",
+              "ReleaseDate",
+              "ProjectedDeprecationDate",
+              "MessageItems",
+            });
     internal_static_google_cloud_modelarmor_v1beta_SanitizationResult_descriptor =
-        getDescriptor().getMessageType(23);
+        getDescriptor().getMessageType(26);
     internal_static_google_cloud_modelarmor_v1beta_SanitizationResult_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_SanitizationResult_descriptor,
@@ -1016,7 +1227,11 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_SanitizationResult_SanitizationMetadata_descriptor,
             new java.lang.String[] {
-              "ErrorCode", "ErrorMessage", "IgnorePartialInvocationFailures",
+              "ErrorCode",
+              "ErrorMessage",
+              "IgnorePartialInvocationFailures",
+              "StreamChunkProcessed",
+              "FilterVersionConfig",
             });
     internal_static_google_cloud_modelarmor_v1beta_SanitizationResult_FilterResultsEntry_descriptor =
         internal_static_google_cloud_modelarmor_v1beta_SanitizationResult_descriptor.getNestedType(
@@ -1028,7 +1243,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Key", "Value",
             });
     internal_static_google_cloud_modelarmor_v1beta_MultiLanguageDetectionMetadata_descriptor =
-        getDescriptor().getMessageType(24);
+        getDescriptor().getMessageType(27);
     internal_static_google_cloud_modelarmor_v1beta_MultiLanguageDetectionMetadata_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_MultiLanguageDetectionMetadata_descriptor,
@@ -1036,7 +1251,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "SourceLanguage", "EnableMultiLanguageDetection",
             });
     internal_static_google_cloud_modelarmor_v1beta_FilterResult_descriptor =
-        getDescriptor().getMessageType(25);
+        getDescriptor().getMessageType(28);
     internal_static_google_cloud_modelarmor_v1beta_FilterResult_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_FilterResult_descriptor,
@@ -1050,7 +1265,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "FilterResult",
             });
     internal_static_google_cloud_modelarmor_v1beta_RaiFilterResult_descriptor =
-        getDescriptor().getMessageType(26);
+        getDescriptor().getMessageType(29);
     internal_static_google_cloud_modelarmor_v1beta_RaiFilterResult_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_RaiFilterResult_descriptor,
@@ -1074,23 +1289,28 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Key", "Value",
             });
     internal_static_google_cloud_modelarmor_v1beta_SdpFilterResult_descriptor =
-        getDescriptor().getMessageType(27);
+        getDescriptor().getMessageType(30);
     internal_static_google_cloud_modelarmor_v1beta_SdpFilterResult_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_SdpFilterResult_descriptor,
             new java.lang.String[] {
-              "InspectResult", "DeidentifyResult", "Result",
+              "InspectResult", "DeidentifyResult", "RedactResult", "Result",
             });
     internal_static_google_cloud_modelarmor_v1beta_SdpInspectResult_descriptor =
-        getDescriptor().getMessageType(28);
+        getDescriptor().getMessageType(31);
     internal_static_google_cloud_modelarmor_v1beta_SdpInspectResult_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_SdpInspectResult_descriptor,
             new java.lang.String[] {
-              "ExecutionState", "MessageItems", "MatchState", "Findings", "FindingsTruncated",
+              "ExecutionState",
+              "MessageItems",
+              "MatchState",
+              "Findings",
+              "FindingsTruncated",
+              "ExtractedImageText",
             });
     internal_static_google_cloud_modelarmor_v1beta_DataItem_descriptor =
-        getDescriptor().getMessageType(29);
+        getDescriptor().getMessageType(32);
     internal_static_google_cloud_modelarmor_v1beta_DataItem_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_DataItem_descriptor,
@@ -1098,7 +1318,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Text", "ByteItem", "DataItem",
             });
     internal_static_google_cloud_modelarmor_v1beta_ByteDataItem_descriptor =
-        getDescriptor().getMessageType(30);
+        getDescriptor().getMessageType(33);
     internal_static_google_cloud_modelarmor_v1beta_ByteDataItem_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_ByteDataItem_descriptor,
@@ -1106,7 +1326,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "ByteDataType", "ByteData", "FileLabel",
             });
     internal_static_google_cloud_modelarmor_v1beta_SdpDeidentifyResult_descriptor =
-        getDescriptor().getMessageType(31);
+        getDescriptor().getMessageType(34);
     internal_static_google_cloud_modelarmor_v1beta_SdpDeidentifyResult_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_SdpDeidentifyResult_descriptor,
@@ -1118,8 +1338,33 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "TransformedBytes",
               "InfoTypes",
             });
+    internal_static_google_cloud_modelarmor_v1beta_SdpImageFindingLocation_descriptor =
+        getDescriptor().getMessageType(35);
+    internal_static_google_cloud_modelarmor_v1beta_SdpImageFindingLocation_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_modelarmor_v1beta_SdpImageFindingLocation_descriptor,
+            new java.lang.String[] {
+              "BoundingBoxes",
+            });
+    internal_static_google_cloud_modelarmor_v1beta_SdpImageFindingLocation_SdpBoundingBox_descriptor =
+        internal_static_google_cloud_modelarmor_v1beta_SdpImageFindingLocation_descriptor
+            .getNestedType(0);
+    internal_static_google_cloud_modelarmor_v1beta_SdpImageFindingLocation_SdpBoundingBox_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_modelarmor_v1beta_SdpImageFindingLocation_SdpBoundingBox_descriptor,
+            new java.lang.String[] {
+              "Top", "Left", "Width", "Height",
+            });
+    internal_static_google_cloud_modelarmor_v1beta_SdpContentLocation_descriptor =
+        getDescriptor().getMessageType(36);
+    internal_static_google_cloud_modelarmor_v1beta_SdpContentLocation_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_modelarmor_v1beta_SdpContentLocation_descriptor,
+            new java.lang.String[] {
+              "ImageFindingLocation", "ContainerName", "Location",
+            });
     internal_static_google_cloud_modelarmor_v1beta_SdpFinding_descriptor =
-        getDescriptor().getMessageType(32);
+        getDescriptor().getMessageType(37);
     internal_static_google_cloud_modelarmor_v1beta_SdpFinding_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_SdpFinding_descriptor,
@@ -1132,10 +1377,79 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_SdpFinding_SdpFindingLocation_descriptor,
             new java.lang.String[] {
-              "ByteRange", "CodepointRange",
+              "ByteRange", "CodepointRange", "ContentLocations",
+            });
+    internal_static_google_cloud_modelarmor_v1beta_SdpRedactResult_descriptor =
+        getDescriptor().getMessageType(38);
+    internal_static_google_cloud_modelarmor_v1beta_SdpRedactResult_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_modelarmor_v1beta_SdpRedactResult_descriptor,
+            new java.lang.String[] {
+              "ExecutionState",
+              "MessageItems",
+              "MatchState",
+              "RedactedImage",
+              "Findings",
+              "ExtractedImageText",
+            });
+    internal_static_google_cloud_modelarmor_v1beta_WordList_descriptor =
+        getDescriptor().getMessageType(39);
+    internal_static_google_cloud_modelarmor_v1beta_WordList_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_modelarmor_v1beta_WordList_descriptor,
+            new java.lang.String[] {
+              "Words",
+            });
+    internal_static_google_cloud_modelarmor_v1beta_Dictionary_descriptor =
+        getDescriptor().getMessageType(40);
+    internal_static_google_cloud_modelarmor_v1beta_Dictionary_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_modelarmor_v1beta_Dictionary_descriptor,
+            new java.lang.String[] {
+              "WordList", "Source",
+            });
+    internal_static_google_cloud_modelarmor_v1beta_Regex_descriptor =
+        getDescriptor().getMessageType(41);
+    internal_static_google_cloud_modelarmor_v1beta_Regex_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_modelarmor_v1beta_Regex_descriptor,
+            new java.lang.String[] {
+              "Pattern",
+            });
+    internal_static_google_cloud_modelarmor_v1beta_ExclusionRule_descriptor =
+        getDescriptor().getMessageType(42);
+    internal_static_google_cloud_modelarmor_v1beta_ExclusionRule_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_modelarmor_v1beta_ExclusionRule_descriptor,
+            new java.lang.String[] {
+              "Dictionary", "Regex", "MatchingScope", "Type",
+            });
+    internal_static_google_cloud_modelarmor_v1beta_FilterRule_descriptor =
+        getDescriptor().getMessageType(43);
+    internal_static_google_cloud_modelarmor_v1beta_FilterRule_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_modelarmor_v1beta_FilterRule_descriptor,
+            new java.lang.String[] {
+              "ExclusionRule", "Type",
+            });
+    internal_static_google_cloud_modelarmor_v1beta_FilterRuleSet_descriptor =
+        getDescriptor().getMessageType(44);
+    internal_static_google_cloud_modelarmor_v1beta_FilterRuleSet_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_modelarmor_v1beta_FilterRuleSet_descriptor,
+            new java.lang.String[] {
+              "FilterTypes", "Rules",
+            });
+    internal_static_google_cloud_modelarmor_v1beta_FilterRuleSettings_descriptor =
+        getDescriptor().getMessageType(45);
+    internal_static_google_cloud_modelarmor_v1beta_FilterRuleSettings_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_modelarmor_v1beta_FilterRuleSettings_descriptor,
+            new java.lang.String[] {
+              "RuleSets",
             });
     internal_static_google_cloud_modelarmor_v1beta_PiAndJailbreakFilterResult_descriptor =
-        getDescriptor().getMessageType(33);
+        getDescriptor().getMessageType(46);
     internal_static_google_cloud_modelarmor_v1beta_PiAndJailbreakFilterResult_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_PiAndJailbreakFilterResult_descriptor,
@@ -1143,7 +1457,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "ExecutionState", "MessageItems", "MatchState", "ConfidenceLevel",
             });
     internal_static_google_cloud_modelarmor_v1beta_MaliciousUriFilterResult_descriptor =
-        getDescriptor().getMessageType(34);
+        getDescriptor().getMessageType(47);
     internal_static_google_cloud_modelarmor_v1beta_MaliciousUriFilterResult_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_MaliciousUriFilterResult_descriptor,
@@ -1160,7 +1474,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Uri", "Locations",
             });
     internal_static_google_cloud_modelarmor_v1beta_VirusScanFilterResult_descriptor =
-        getDescriptor().getMessageType(35);
+        getDescriptor().getMessageType(48);
     internal_static_google_cloud_modelarmor_v1beta_VirusScanFilterResult_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_VirusScanFilterResult_descriptor,
@@ -1173,7 +1487,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "VirusDetails",
             });
     internal_static_google_cloud_modelarmor_v1beta_VirusDetail_descriptor =
-        getDescriptor().getMessageType(36);
+        getDescriptor().getMessageType(49);
     internal_static_google_cloud_modelarmor_v1beta_VirusDetail_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_VirusDetail_descriptor,
@@ -1181,7 +1495,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Vendor", "Names", "ThreatType",
             });
     internal_static_google_cloud_modelarmor_v1beta_CsamFilterResult_descriptor =
-        getDescriptor().getMessageType(37);
+        getDescriptor().getMessageType(50);
     internal_static_google_cloud_modelarmor_v1beta_CsamFilterResult_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_CsamFilterResult_descriptor,
@@ -1189,7 +1503,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "ExecutionState", "MessageItems", "MatchState",
             });
     internal_static_google_cloud_modelarmor_v1beta_MessageItem_descriptor =
-        getDescriptor().getMessageType(38);
+        getDescriptor().getMessageType(51);
     internal_static_google_cloud_modelarmor_v1beta_MessageItem_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_MessageItem_descriptor,
@@ -1197,7 +1511,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "MessageType", "Message",
             });
     internal_static_google_cloud_modelarmor_v1beta_RangeInfo_descriptor =
-        getDescriptor().getMessageType(39);
+        getDescriptor().getMessageType(52);
     internal_static_google_cloud_modelarmor_v1beta_RangeInfo_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_modelarmor_v1beta_RangeInfo_descriptor,
@@ -1213,6 +1527,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
     com.google.protobuf.EmptyProto.getDescriptor();
     com.google.protobuf.FieldMaskProto.getDescriptor();
     com.google.protobuf.TimestampProto.getDescriptor();
+    com.google.type.DateProto.getDescriptor();
     com.google.protobuf.ExtensionRegistry registry =
         com.google.protobuf.ExtensionRegistry.newInstance();
     registry.add(com.google.api.ClientProto.defaultHost);

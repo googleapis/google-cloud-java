@@ -430,4 +430,24 @@ public interface SemanticGovernancePolicyOrBuilder
    */
   com.google.cloud.aiplatform.v1.AgentResponseCustomizationOrBuilder
       getAgentResponseCustomizationOrBuilder();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. If true, this policy is evaluated and its result is reported,
+   * but the policy is not enforced: a violation does not block the agent's
+   * action. Use this to validate a policy against real traffic before turning
+   * enforcement on. Defaults to `false`, meaning the policy is enforced.
+   *
+   * This setting applies only to this policy. If the
+   * SemanticGovernancePolicyEngine for the project is itself in dry run, every
+   * policy behaves as dry run regardless of this field.
+   * </pre>
+   *
+   * <code>bool dry_run = 13 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return The dryRun.
+   */
+  boolean getDryRun();
 }

@@ -166,6 +166,16 @@ public final class ByteDataItem extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
+     * IMAGE
+     * </pre>
+     *
+     * <code>IMAGE = 8;</code>
+     */
+    IMAGE(8),
+    /**
+     *
+     *
+     * <pre>
      * ZIP
      * </pre>
      *
@@ -277,6 +287,17 @@ public final class ByteDataItem extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
+     * IMAGE
+     * </pre>
+     *
+     * <code>IMAGE = 8;</code>
+     */
+    public static final int IMAGE_VALUE = 8;
+
+    /**
+     *
+     *
+     * <pre>
      * ZIP
      * </pre>
      *
@@ -324,6 +345,8 @@ public final class ByteDataItem extends com.google.protobuf.GeneratedMessage
           return TXT;
         case 7:
           return CSV;
+        case 8:
+          return IMAGE;
         case 9:
           return ZIP;
         default:

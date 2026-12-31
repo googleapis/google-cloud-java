@@ -125,6 +125,7 @@ public class SemanticGovernancePolicyServiceClientTest {
             .addAllMcpTools(new ArrayList<SemanticGovernancePolicy.McpTool>())
             .setAgentIdentity("agentIdentity1487749859")
             .setAgentResponseCustomization(AgentResponseCustomization.newBuilder().build())
+            .setDryRun(true)
             .build();
     Operation resultOperation =
         Operation.newBuilder()
@@ -200,6 +201,7 @@ public class SemanticGovernancePolicyServiceClientTest {
             .addAllMcpTools(new ArrayList<SemanticGovernancePolicy.McpTool>())
             .setAgentIdentity("agentIdentity1487749859")
             .setAgentResponseCustomization(AgentResponseCustomization.newBuilder().build())
+            .setDryRun(true)
             .build();
     Operation resultOperation =
         Operation.newBuilder()
@@ -275,6 +277,7 @@ public class SemanticGovernancePolicyServiceClientTest {
             .addAllMcpTools(new ArrayList<SemanticGovernancePolicy.McpTool>())
             .setAgentIdentity("agentIdentity1487749859")
             .setAgentResponseCustomization(AgentResponseCustomization.newBuilder().build())
+            .setDryRun(true)
             .build();
     mockSemanticGovernancePolicyService.addResponse(expectedResponse);
 
@@ -330,6 +333,7 @@ public class SemanticGovernancePolicyServiceClientTest {
             .addAllMcpTools(new ArrayList<SemanticGovernancePolicy.McpTool>())
             .setAgentIdentity("agentIdentity1487749859")
             .setAgentResponseCustomization(AgentResponseCustomization.newBuilder().build())
+            .setDryRun(true)
             .build();
     mockSemanticGovernancePolicyService.addResponse(expectedResponse);
 
@@ -476,6 +480,7 @@ public class SemanticGovernancePolicyServiceClientTest {
             .addAllMcpTools(new ArrayList<SemanticGovernancePolicy.McpTool>())
             .setAgentIdentity("agentIdentity1487749859")
             .setAgentResponseCustomization(AgentResponseCustomization.newBuilder().build())
+            .setDryRun(true)
             .build();
     Operation resultOperation =
         Operation.newBuilder()
