@@ -39,6 +39,13 @@ class SessionReference {
   @Nullable private final Instant createTime;
   private final boolean isMultiplexed;
 
+  /**
+   * The database options that are used to resolve the effective isolation level and read lock mode
+   * of read/write transactions on this session. This is set in the background after a multiplexed
+   * session has been created, and is null until the metadata has been read.
+   */
+  private volatile @Nullable DatabaseMetadata databaseMetadata;
+
   SessionReference(String name, @Nullable String databaseRole, Map<SpannerRpc.Option, ?> options) {
     this.options = options;
     this.name = checkNotNull(name);
@@ -90,6 +97,15 @@ class SessionReference {
 
   boolean getIsMultiplexed() {
     return isMultiplexed;
+  }
+
+  @Nullable
+  DatabaseMetadata getDatabaseMetadata() {
+    return databaseMetadata;
+  }
+
+  void setDatabaseMetadata(DatabaseMetadata databaseMetadata) {
+    this.databaseMetadata = databaseMetadata;
   }
 
   void markUsed(Instant instant) {

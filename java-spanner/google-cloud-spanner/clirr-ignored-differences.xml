@@ -1172,6 +1172,11 @@
     <className>com/google/cloud/spanner/DatabaseClient</className>
     <method>java.lang.String getDatabaseDefaultIsolationLevelValue()</method>
   </difference>
+  <difference>
+    <differenceType>7012</differenceType>
+    <className>com/google/cloud/spanner/DatabaseClient</className>
+    <method>com.google.spanner.v1.TransactionOptions$ReadWrite$ReadLockMode getDatabaseDefaultReadLockMode()</method>
+  </difference>
 
   <!-- Added universe domain environment option -->
   <difference>
