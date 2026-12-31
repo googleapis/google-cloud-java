@@ -610,14 +610,13 @@ public class BigQueryPreparedStatementSettersTest {
     // the StatementExecution status, so recording the feature here would double-report it.
     BigQueryPreparedStatement spy = spy(preparedStatement);
     doReturn(null).when(spy).getStandardBatchJobConfiguration(anyString());
-    doThrow(new BigQueryJdbcException("simulated batch failure"))
-        .when(spy)
-        .runQuery(anyString(), any());
+    BigQueryJdbcException failure = new BigQueryJdbcException("simulated batch failure");
+    doThrow(failure).when(spy).runQuery(anyString(), any());
     spy.setInt(1, 1);
     spy.addBatch();
 
     try (MockedStatic<TelemetryManager> telemetry = mockStatic(TelemetryManager.class)) {
-      assertThrows(BigQueryJdbcException.class, spy::executeBatch);
+      assertSame(failure, assertThrows(BigQueryJdbcException.class, spy::executeBatch));
       telemetry.verify(
           () -> TelemetryManager.recordFeatureUsage(DriverFeature.DRIVER_FEATURE_BATCH_OPERATIONS),
           never());
@@ -874,5 +873,75 @@ public class BigQueryPreparedStatementSettersTest {
 
     new BigQueryPreparedStatement(connection, "SELECT ?", false);
     verify(mockBigQuery).create(any(JobInfo.class));
+  }
+
+  @Test
+  public void testConstructor_dryRunPreservesMetadataAndCountsNonLiteralPlaceholders()
+      throws SQLException {
+    BigQuery mockBigQuery = mock(BigQuery.class);
+    Job dryRunJob = mock(Job.class);
+    QueryStatistics stats = mock(QueryStatistics.class);
+    when(stats.getStatementType()).thenReturn(StatementType.SELECT);
+    when(stats.getSchema()).thenReturn(Schema.of(Field.of("marker", StandardSQLTypeName.STRING)));
+    when(stats.getQueryParameters()).thenReturn(Collections.emptyList());
+    when(dryRunJob.getStatistics()).thenReturn(stats);
+    when(mockBigQuery.create(any(JobInfo.class))).thenReturn(dryRunJob);
+    when(connection.getBigQuery()).thenReturn(mockBigQuery);
+
+    try (BigQueryPreparedStatement selectLiteralQuestionMark =
+        new BigQueryPreparedStatement(connection, "SELECT '?' AS marker", false)) {
+      assertEquals(0, selectLiteralQuestionMark.getParameterMetaData().getParameterCount());
+      assertEquals(1, selectLiteralQuestionMark.getMetaData().getColumnCount());
+      verify(mockBigQuery, times(1)).create(any(JobInfo.class));
+    }
+
+    when(mockBigQuery.create(any(JobInfo.class))).thenThrow(new RuntimeException("dry run failed"));
+    try (BigQueryPreparedStatement oneParam =
+            new BigQueryPreparedStatement(connection, "SELECT '?', ? -- ?", false);
+        BigQueryPreparedStatement literalOnly =
+            new BigQueryPreparedStatement(connection, "SELECT '?' -- ?", false)) {
+      assertEquals(1, oneParam.getParameterMetaData().getParameterCount());
+      assertEquals(0, literalOnly.getParameterMetaData().getParameterCount());
+    }
+  }
+
+  @Test
+  public void testExecuteBatch_sqlPath_terminatesStatementsAndAssertsJobConfig()
+      throws SQLException {
+    String sqlWithComment = "INSERT INTO ds.t VALUES (?) -- tail";
+    try (BigQueryPreparedStatement stmt =
+        spy(new BigQueryPreparedStatement(connection, sqlWithComment, true))) {
+      doNothing().when(stmt).runQuery(anyString(), any());
+      doReturn(-1).when(stmt).getUpdateCount();
+      stmt.setInt(1, 1);
+      stmt.addBatch();
+      stmt.setInt(1, 2);
+      stmt.addBatch();
+      stmt.executeBatch();
+
+      ArgumentCaptor<QueryJobConfiguration> configCaptor =
+          ArgumentCaptor.forClass(QueryJobConfiguration.class);
+      verify(stmt).runQuery(anyString(), configCaptor.capture());
+      assertEquals(
+          sqlWithComment + "\n;" + sqlWithComment + "\n;", configCaptor.getValue().getQuery());
+      assertEquals(2, configCaptor.getValue().getPositionalParameters().size());
+    }
+  }
+
+  @Test
+  public void testExecuteBatch_sqlPath_rejectsUnterminatedLiteralAndSizeOverflow()
+      throws SQLException {
+    try (BigQueryPreparedStatement unterminated =
+        spy(new BigQueryPreparedStatement(connection, "INSERT INTO ds.t SELECT '", true))) {
+      unterminated.addBatch();
+      unterminated.addBatch();
+      assertThrows(BigQueryJdbcException.class, unterminated::executeBatch);
+      verify(unterminated, never()).runQuery(anyString(), any());
+      assertArrayEquals(new int[0], unterminated.executeBatch());
+    }
+
+    assertThrows(
+        BigQueryJdbcException.class,
+        () -> BigQueryPreparedStatement.formatSqlBatch("SELECT 1", Integer.MAX_VALUE));
   }
 }

@@ -52,6 +52,7 @@ public class ITCallableStatementTest extends ITBase {
   private static final Random random = new Random();
   private static String DATASET;
   private static final String CALLABLE_STMT_PROC_NAME = "IT_CALLABLE_STMT_PROC_TEST";
+  private static final String POSITIONAL_PROC_SQL = "call testProc(?)";
   private static final String CALLABLE_STMT_TABLE_NAME = "IT_CALLABLE_STMT_PROC_TABLE";
   private static final String CALLABLE_STMT_PARAM_KEY = "CALL_STMT_PARAM_KEY";
   private static final String CALLABLE_STMT_DML_INSERT_PROC_NAME =
@@ -90,7 +91,7 @@ public class ITCallableStatementTest extends ITBase {
 
   @Test
   public void testRegisterOutParamIndex() throws SQLException {
-    CallableStatement callableStatement = this.bigQueryConnection.prepareCall("call testProc('?')");
+    CallableStatement callableStatement = this.bigQueryConnection.prepareCall(POSITIONAL_PROC_SQL);
     assertNotNull(callableStatement);
     callableStatement.registerOutParameter(1, Types.VARCHAR);
     callableStatement.close();
@@ -106,7 +107,7 @@ public class ITCallableStatementTest extends ITBase {
 
   @Test
   public void testRegisterOutParamIndexScale() throws SQLException {
-    CallableStatement callableStatement = this.bigQueryConnection.prepareCall("call testProc('?')");
+    CallableStatement callableStatement = this.bigQueryConnection.prepareCall(POSITIONAL_PROC_SQL);
     assertNotNull(callableStatement);
     callableStatement.registerOutParameter(1, Types.NUMERIC, 2);
     callableStatement.close();
@@ -133,7 +134,7 @@ public class ITCallableStatementTest extends ITBase {
   public void testPrepareCallConcurrencyRegisterOutParamIndex() throws SQLException {
     CallableStatement callableStatement =
         this.bigQueryConnection.prepareCall(
-            "call testProc('?')", ResultSet.TYPE_FORWARD_ONLY, ResultSet.CONCUR_READ_ONLY);
+            POSITIONAL_PROC_SQL, ResultSet.TYPE_FORWARD_ONLY, ResultSet.CONCUR_READ_ONLY);
     assertNotNull(callableStatement);
     callableStatement.registerOutParameter(1, Types.VARCHAR);
     callableStatement.close();
@@ -153,7 +154,7 @@ public class ITCallableStatementTest extends ITBase {
   public void testPrepareCallConcurrencyRegisterOutParamIndexScale() throws SQLException {
     CallableStatement callableStatement =
         this.bigQueryConnection.prepareCall(
-            "call testProc('?')", ResultSet.TYPE_FORWARD_ONLY, ResultSet.CONCUR_READ_ONLY);
+            POSITIONAL_PROC_SQL, ResultSet.TYPE_FORWARD_ONLY, ResultSet.CONCUR_READ_ONLY);
     assertNotNull(callableStatement);
     callableStatement.registerOutParameter(1, Types.NUMERIC, 2);
     callableStatement.close();
@@ -185,7 +186,7 @@ public class ITCallableStatementTest extends ITBase {
   public void testPrepareCallHoldabilityRegisterOutParamIndex() throws SQLException {
     CallableStatement callableStatement =
         this.bigQueryConnection.prepareCall(
-            "call testProc('?')",
+            POSITIONAL_PROC_SQL,
             ResultSet.TYPE_FORWARD_ONLY,
             ResultSet.CONCUR_READ_ONLY,
             ResultSet.CLOSE_CURSORS_AT_COMMIT);

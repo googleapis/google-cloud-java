@@ -37,6 +37,7 @@ import com.google.cloud.bigquery.storage.v1.BatchCommitWriteStreamsRequest;
 import com.google.cloud.bigquery.storage.v1.BatchCommitWriteStreamsResponse;
 import com.google.cloud.bigquery.storage.v1.BigQueryWriteClient;
 import com.google.cloud.bigquery.storage.v1.TableName;
+import com.google.common.base.Strings;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonNull;
@@ -118,7 +119,7 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
           ? 0
           : queryStatistics.getQueryParameters().size();
     }
-    return (int) query.chars().filter(ch -> ch == POSITIONAL_PARAMETER_CHAR).count();
+    return SqlTextUtility.countPositionalPlaceholders(query);
   }
 
   /**
@@ -477,21 +478,12 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
 
     } else {
       try {
-        LOG.info("Using individual INSERT query runs.");
         int count = this.batchParameters.size();
-        StringBuilder combinedQuery = new StringBuilder();
-        for (int i = 0; i < count; i++) {
-
-          if (this.currentQuery.trim().endsWith(";")) {
-            combinedQuery.append(this.currentQuery);
-          } else {
-            combinedQuery.append(this.currentQuery).append(";");
-          }
-        }
+        String combinedSql = formatSqlBatch(this.currentQuery, count);
+        LOG.info("Using individual INSERT query runs.");
         // executeBatch in PreparedStatement is used for BulkInsert/DML.
         // If not correct Type, fails later.
-        runQuery(
-            combinedQuery.toString(), getStandardBatchJobConfiguration(combinedQuery.toString()));
+        runQuery(combinedSql, getStandardBatchJobConfiguration(combinedSql));
         int i = 0;
         while (getUpdateCount() != -1 && i < count) {
           result[i] = getUpdateCount();
@@ -500,10 +492,24 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
         }
         recordFeature(DriverFeature.DRIVER_FEATURE_BATCH_OPERATIONS);
         return result;
+      } catch (BigQueryJdbcException e) {
+        throw e;
       } catch (SQLException e) {
         throw new BigQueryJdbcException("SQL error during individual INSERT batch", e);
+      } finally {
+        this.batchParameters.clear();
       }
     }
+  }
+
+  static String formatSqlBatch(String sql, int count) throws BigQueryJdbcException {
+    String terminated = SqlTextUtility.terminateStatement(sql);
+    if ((long) terminated.length() * count > Integer.MAX_VALUE) {
+      throw new BigQueryJdbcException(
+          String.format(
+              "Combined SQL batch length exceeds maximum string capacity (%d rows).", count));
+    }
+    return Strings.repeat(terminated, count);
   }
 
   private long bulkInsertWithWriteAPI(BigQueryWriteClient bigQueryWriteClient)

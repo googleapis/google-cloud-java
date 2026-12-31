@@ -48,6 +48,7 @@ public class BigQueryCallableStatementTest {
   private BigQueryConnection bigQueryConnection;
   private static final String GET_PARAM_KEY = "ParamKey";
   private static final String PARAM_KEY = GET_PARAM_KEY;
+  private static final String POSITIONAL_PROC_SQL = "call testProc(?)";
 
   @BeforeEach
   public void setUp() throws IOException, SQLException {
@@ -270,7 +271,7 @@ public class BigQueryCallableStatementTest {
   @Test
   public void testGetArrayParamByIndex() throws SQLException {
     BigQueryCallableStatement statement =
-        new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
+        new BigQueryCallableStatement(bigQueryConnection, POSITIONAL_PROC_SQL);
     assertNotNull(statement);
     Array expected = mock(Array.class);
 
@@ -296,7 +297,7 @@ public class BigQueryCallableStatementTest {
   @Test
   public void testGetBigDecimalParamByIndex() throws SQLException {
     BigQueryCallableStatement statement =
-        new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
+        new BigQueryCallableStatement(bigQueryConnection, POSITIONAL_PROC_SQL);
     assertNotNull(statement);
     BigDecimal expected = new BigDecimal("123.456");
 
@@ -323,7 +324,7 @@ public class BigQueryCallableStatementTest {
   @Test
   public void testGetBooleanParamByIndex() throws SQLException {
     BigQueryCallableStatement statement =
-        new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
+        new BigQueryCallableStatement(bigQueryConnection, POSITIONAL_PROC_SQL);
     assertNotNull(statement);
     Boolean expected = true;
 
@@ -349,7 +350,7 @@ public class BigQueryCallableStatementTest {
   @Test
   public void testGetByteParamByIndex() throws SQLException {
     BigQueryCallableStatement statement =
-        new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
+        new BigQueryCallableStatement(bigQueryConnection, POSITIONAL_PROC_SQL);
     assertNotNull(statement);
     Byte expected = "hello".getBytes()[0];
 
@@ -375,7 +376,7 @@ public class BigQueryCallableStatementTest {
   @Test
   public void testGetBytesParamByIndex() throws SQLException {
     BigQueryCallableStatement statement =
-        new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
+        new BigQueryCallableStatement(bigQueryConnection, POSITIONAL_PROC_SQL);
     assertNotNull(statement);
     byte[] expected = "hello".getBytes();
 
@@ -401,7 +402,7 @@ public class BigQueryCallableStatementTest {
   @Test
   public void testGetCharacterStreamParamByIndex() throws SQLException {
     BigQueryCallableStatement statement =
-        new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
+        new BigQueryCallableStatement(bigQueryConnection, POSITIONAL_PROC_SQL);
     assertNotNull(statement);
     String expected = "hello";
 
@@ -429,7 +430,7 @@ public class BigQueryCallableStatementTest {
   @Test
   public void testGetDateParamByIndex() throws SQLException {
     BigQueryCallableStatement statement =
-        new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
+        new BigQueryCallableStatement(bigQueryConnection, POSITIONAL_PROC_SQL);
     assertNotNull(statement);
     Date expected = mock(Date.class);
 
@@ -455,7 +456,7 @@ public class BigQueryCallableStatementTest {
   @Test
   public void testGetDateParamWithCalByIndex() throws SQLException {
     BigQueryCallableStatement statement =
-        new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
+        new BigQueryCallableStatement(bigQueryConnection, POSITIONAL_PROC_SQL);
     assertNotNull(statement);
     Calendar cal = Calendar.getInstance();
     Date expected = Date.valueOf("2026-07-17");
@@ -483,7 +484,7 @@ public class BigQueryCallableStatementTest {
   @Test
   public void testGetDoubleParamByIndex() throws SQLException {
     BigQueryCallableStatement statement =
-        new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
+        new BigQueryCallableStatement(bigQueryConnection, POSITIONAL_PROC_SQL);
     assertNotNull(statement);
     Double expected = 10.123;
 
@@ -509,7 +510,7 @@ public class BigQueryCallableStatementTest {
   @Test
   public void testGetFloatParamByIndex() throws SQLException {
     BigQueryCallableStatement statement =
-        new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
+        new BigQueryCallableStatement(bigQueryConnection, POSITIONAL_PROC_SQL);
     assertNotNull(statement);
     Float expected = 10.123F;
 
@@ -535,7 +536,7 @@ public class BigQueryCallableStatementTest {
   @Test
   public void testGetIntegerParamByIndex() throws SQLException {
     BigQueryCallableStatement statement =
-        new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
+        new BigQueryCallableStatement(bigQueryConnection, POSITIONAL_PROC_SQL);
     assertNotNull(statement);
     Integer expected = 10;
 
@@ -561,7 +562,7 @@ public class BigQueryCallableStatementTest {
   @Test
   public void testGetLongParamByIndex() throws SQLException {
     BigQueryCallableStatement statement =
-        new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
+        new BigQueryCallableStatement(bigQueryConnection, POSITIONAL_PROC_SQL);
     assertNotNull(statement);
     Long expected = 10L;
 
@@ -587,7 +588,7 @@ public class BigQueryCallableStatementTest {
   @Test
   public void testGetNCharacterStreamParamByIndex() throws SQLException {
     BigQueryCallableStatement statement =
-        new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
+        new BigQueryCallableStatement(bigQueryConnection, POSITIONAL_PROC_SQL);
     assertNotNull(statement);
     String expected = "hello";
 
@@ -615,7 +616,7 @@ public class BigQueryCallableStatementTest {
   @Test
   public void testGetNStringParamByIndex() throws SQLException {
     BigQueryCallableStatement statement =
-        new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
+        new BigQueryCallableStatement(bigQueryConnection, POSITIONAL_PROC_SQL);
     assertNotNull(statement);
     String expected = "hello";
 
@@ -641,7 +642,7 @@ public class BigQueryCallableStatementTest {
   @Test
   public void testGetObjectParamByIndex() throws SQLException {
     BigQueryCallableStatement statement =
-        new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
+        new BigQueryCallableStatement(bigQueryConnection, POSITIONAL_PROC_SQL);
     assertNotNull(statement);
     String expected = "hello";
 
@@ -667,7 +668,7 @@ public class BigQueryCallableStatementTest {
   @Test
   public void testGetObjectParamWithMapByIndex() throws SQLException {
     BigQueryCallableStatement statement =
-        new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
+        new BigQueryCallableStatement(bigQueryConnection, POSITIONAL_PROC_SQL);
     assertNotNull(statement);
     Map<String, Class<?>> map = new HashMap<>();
     map.putIfAbsent(StandardSQLTypeName.STRING.name(), String.class);
@@ -697,7 +698,7 @@ public class BigQueryCallableStatementTest {
   @Test
   public void testGetObjectParamWithClassByIndex() throws SQLException {
     BigQueryCallableStatement statement =
-        new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
+        new BigQueryCallableStatement(bigQueryConnection, POSITIONAL_PROC_SQL);
     assertNotNull(statement);
     String expected = "hello";
 
@@ -723,7 +724,7 @@ public class BigQueryCallableStatementTest {
   @Test
   public void testGetStringParamByIndex() throws SQLException {
     BigQueryCallableStatement statement =
-        new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
+        new BigQueryCallableStatement(bigQueryConnection, POSITIONAL_PROC_SQL);
     assertNotNull(statement);
     String expected = "test";
 
@@ -749,7 +750,7 @@ public class BigQueryCallableStatementTest {
   @Test
   public void testGetTimeParamByIndex() throws SQLException {
     BigQueryCallableStatement statement =
-        new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
+        new BigQueryCallableStatement(bigQueryConnection, POSITIONAL_PROC_SQL);
     assertNotNull(statement);
     Time expected = mock(Time.class);
 
@@ -775,7 +776,7 @@ public class BigQueryCallableStatementTest {
   @Test
   public void testGetTimeParamWithCalByIndex() throws SQLException {
     BigQueryCallableStatement statement =
-        new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
+        new BigQueryCallableStatement(bigQueryConnection, POSITIONAL_PROC_SQL);
     assertNotNull(statement);
     Calendar cal = Calendar.getInstance();
     Time expected = new Time(cal.getTimeInMillis());
@@ -803,7 +804,7 @@ public class BigQueryCallableStatementTest {
   @Test
   public void testGetTimestampParamByIndex() throws SQLException {
     BigQueryCallableStatement statement =
-        new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
+        new BigQueryCallableStatement(bigQueryConnection, POSITIONAL_PROC_SQL);
     assertNotNull(statement);
     Timestamp expected = mock(Timestamp.class);
 
@@ -831,7 +832,7 @@ public class BigQueryCallableStatementTest {
   @ValueSource(strings = {"America/New_York", "Asia/Tokyo"})
   public void testGetTimestampParamWithCalByIndex(String zoneId) throws SQLException {
     BigQueryCallableStatement statement =
-        new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
+        new BigQueryCallableStatement(bigQueryConnection, POSITIONAL_PROC_SQL);
     assertNotNull(statement);
     Calendar cal = Calendar.getInstance(TimeZone.getTimeZone(zoneId));
     Timestamp expected = new Timestamp(1700000000000L);
@@ -1108,7 +1109,7 @@ public class BigQueryCallableStatementTest {
       int paramIndex, int javaSqlType, Class<?> javaType, StandardSQLTypeName sqlType, int scale)
       throws SQLException {
     BigQueryCallableStatement statement =
-        new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
+        new BigQueryCallableStatement(bigQueryConnection, POSITIONAL_PROC_SQL);
     assertNotNull(statement);
 
     if (scale >= 0) {
