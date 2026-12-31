@@ -17,6 +17,7 @@
     <site.installationModule>google-cloud-bigquery</site.installationModule>
     <bigquery.endpoint>https://us-east7-bigquery.googleapis.com</bigquery.endpoint>
     <bigquery.storage.endpoint>us-east7-bigquerystorage.googleapis.com:443</bigquery.storage.endpoint>
+    <netty.version>4.1.142.Final</netty.version>
   </properties>
   <dependencies>
     <dependency>
@@ -116,6 +117,35 @@
     <dependency>
       <groupId>org.apache.arrow</groupId>
       <artifactId>arrow-memory-netty</artifactId>
+      <!--
+      Due to JDK 8 requirement, we are pinned to Arrow 17.0.0 whose transitive
+      io.netty:netty-common (4.1.110.Final) has known CVEs (CVE-2024-47535, CVE-2025-25193).
+      Keep compile scope so GraalVM native-image builds retain Arrow's allocator on classpath.
+      -->
+      <exclusions>
+        <exclusion>
+          <groupId>io.netty</groupId>
+          <artifactId>netty-common</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>io.netty</groupId>
+          <artifactId>netty-buffer</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+    <!--
+    Override org.apache.arrow:arrow-memory-netty's vulnerable transitive Netty 4.1.110.Final
+    dependencies with a patched JDK 8-compatible Netty 4.1.x release.
+    -->
+    <dependency>
+      <groupId>io.netty</groupId>
+      <artifactId>netty-common</artifactId>
+      <version>${netty.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>io.netty</groupId>
+      <artifactId>netty-buffer</artifactId>
+      <version>${netty.version}</version>
     </dependency>
 
 
