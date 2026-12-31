@@ -21,8 +21,6 @@ import static com.google.common.truth.Truth.assertWithMessage;
 import static com.google.common.truth.TruthJUnit.assume;
 import static org.junit.Assert.fail;
 
-import com.google.api.core.ApiFuture;
-import com.google.api.gax.batching.Batcher;
 import com.google.api.gax.rpc.FailedPreconditionException;
 import com.google.api.gax.rpc.NotFoundException;
 import com.google.cloud.Policy;
@@ -34,16 +32,12 @@ import com.google.cloud.bigtable.admin.v2.models.FamilySubsets;
 import com.google.cloud.bigtable.admin.v2.models.SubsetView;
 import com.google.cloud.bigtable.admin.v2.models.Table;
 import com.google.cloud.bigtable.admin.v2.models.UpdateAuthorizedViewRequest;
-import com.google.cloud.bigtable.data.v2.BigtableDataClient;
-import com.google.cloud.bigtable.data.v2.models.RowMutationEntry;
-import com.google.cloud.bigtable.data.v2.models.TableId;
 import com.google.cloud.bigtable.test_helpers.env.EmulatorEnv;
 import com.google.cloud.bigtable.test_helpers.env.PrefixGenerator;
 import com.google.cloud.bigtable.test_helpers.env.TestEnvRule;
 import com.google.protobuf.ByteString;
 import io.grpc.StatusRuntimeException;
 import java.util.List;
-import java.util.Random;
 import java.util.logging.Logger;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
@@ -65,20 +59,17 @@ public class BigtableAuthorizedViewIT {
   private static final int DELETE_POLL_ATTEMPTS = 60;
 
   private static BigtableTableAdminClient tableAdmin;
-  private static BigtableDataClient dataClient;
   private static Table testTable;
 
   @BeforeClass
-  public static void setUpClass() throws InterruptedException {
+  public static void setUpClass() {
     assume()
         .withMessage("BigtableInstanceAdminClient is not supported on Emulator")
         .that(testEnvRule.env())
         .isNotInstanceOf(EmulatorEnv.class);
 
     tableAdmin = testEnvRule.env().getTableAdminClient();
-    dataClient = testEnvRule.env().getDataClient();
-
-    testTable = createAndPopulateTestTable(tableAdmin, dataClient);
+    testTable = createTestTable(tableAdmin);
   }
 
   @AfterClass
@@ -253,28 +244,8 @@ public class BigtableAuthorizedViewIT {
         .setAuthorizedViewType(SubsetView.create());
   }
 
-  private static Table createAndPopulateTestTable(
-      BigtableTableAdminClient tableAdmin, BigtableDataClient dataClient)
-      throws InterruptedException {
-    TableId tableId =
-        TableId.of(
-            PrefixGenerator.newPrefix("BigtableAuthorizedViewIT#createAndPopulateTestTable"));
-    Table testTable =
-        tableAdmin.createTable(CreateTableRequest.of(tableId.getTableId()).addFamily("cf1"));
-
-    // Populate test data.
-    byte[] rowBytes = new byte[1024];
-    Random random = new Random();
-    random.nextBytes(rowBytes);
-
-    try (Batcher<RowMutationEntry, Void> batcher = dataClient.newBulkMutationBatcher(tableId)) {
-      for (int i = 0; i < 10; i++) {
-        ApiFuture<Void> ignored =
-            batcher.add(
-                RowMutationEntry.create("test-row-" + i)
-                    .setCell("cf1", ByteString.EMPTY, ByteString.copyFrom(rowBytes)));
-      }
-    }
-    return testTable;
+  private static Table createTestTable(BigtableTableAdminClient tableAdmin) {
+    String tableId = PrefixGenerator.newPrefix("BigtableAuthorizedViewIT#createTestTable");
+    return tableAdmin.createTable(CreateTableRequest.of(tableId).addFamily("cf1"));
   }
 }

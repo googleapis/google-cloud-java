@@ -20,8 +20,6 @@ import static com.google.common.truth.Truth.assertWithMessage;
 import static com.google.common.truth.TruthJUnit.assume;
 import static org.junit.Assert.fail;
 
-import com.google.api.core.ApiFuture;
-import com.google.api.gax.batching.Batcher;
 import com.google.api.gax.rpc.NotFoundException;
 import com.google.cloud.bigtable.admin.v2.BigtableTableAdminClient;
 import com.google.cloud.bigtable.admin.v2.models.CreateSchemaBundleRequest;
@@ -29,9 +27,6 @@ import com.google.cloud.bigtable.admin.v2.models.CreateTableRequest;
 import com.google.cloud.bigtable.admin.v2.models.SchemaBundle;
 import com.google.cloud.bigtable.admin.v2.models.Table;
 import com.google.cloud.bigtable.admin.v2.models.UpdateSchemaBundleRequest;
-import com.google.cloud.bigtable.data.v2.BigtableDataClient;
-import com.google.cloud.bigtable.data.v2.models.RowMutationEntry;
-import com.google.cloud.bigtable.data.v2.models.TableId;
 import com.google.cloud.bigtable.test_helpers.env.EmulatorEnv;
 import com.google.cloud.bigtable.test_helpers.env.PrefixGenerator;
 import com.google.cloud.bigtable.test_helpers.env.TestEnvRule;
@@ -43,7 +38,6 @@ import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.List;
-import java.util.Random;
 import java.util.logging.Logger;
 import org.junit.After;
 import org.junit.Before;
@@ -71,23 +65,21 @@ public class BigtableSchemaBundleIT {
   private static final String TEST_UPDATED_PROTO_SCHEMA_BUNDLE = "updated_proto_schema_bundle.pb";
 
   private static BigtableTableAdminClient tableAdmin;
-  private static BigtableDataClient dataClient;
   private Table testTable;
 
   @BeforeClass
-  public static void setUpClass() throws InterruptedException {
+  public static void setUpClass() {
     assume()
         .withMessage("BigtableInstanceAdminClient is not supported on Emulator")
         .that(testEnvRule.env())
         .isNotInstanceOf(EmulatorEnv.class);
 
     tableAdmin = testEnvRule.env().getTableAdminClient();
-    dataClient = testEnvRule.env().getDataClient();
   }
 
   @Before
-  public void setUp() throws InterruptedException {
-    testTable = createAndPopulateTestTable(tableAdmin, dataClient);
+  public void setUp() {
+    testTable = createTestTable(tableAdmin);
   }
 
   @After
@@ -194,28 +186,9 @@ public class BigtableSchemaBundleIT {
         .setProtoSchemaFile(getResourceFilePath(TEST_PROTO_SCHEMA_BUNDLE));
   }
 
-  private static Table createAndPopulateTestTable(
-      BigtableTableAdminClient tableAdmin, BigtableDataClient dataClient)
-      throws InterruptedException {
-    TableId tableId =
-        TableId.of(PrefixGenerator.newPrefix("BigtableSchemaBundleIT#createAndPopulateTestTable"));
-    Table testTable =
-        tableAdmin.createTable(CreateTableRequest.of(tableId.getTableId()).addFamily("cf1"));
-
-    // Populate test data.
-    byte[] rowBytes = new byte[1024];
-    Random random = new Random();
-    random.nextBytes(rowBytes);
-
-    try (Batcher<RowMutationEntry, Void> batcher = dataClient.newBulkMutationBatcher(tableId)) {
-      for (int i = 0; i < 10; i++) {
-        ApiFuture<Void> ignored =
-            batcher.add(
-                RowMutationEntry.create("test-row-" + i)
-                    .setCell("cf1", ByteString.EMPTY, ByteString.copyFrom(rowBytes)));
-      }
-    }
-    return testTable;
+  private static Table createTestTable(BigtableTableAdminClient tableAdmin) {
+    String tableId = PrefixGenerator.newPrefix("BigtableSchemaBundleIT#createTestTable");
+    return tableAdmin.createTable(CreateTableRequest.of(tableId).addFamily("cf1"));
   }
 
   private String getResourceFilePath(String filePath) throws URISyntaxException {
