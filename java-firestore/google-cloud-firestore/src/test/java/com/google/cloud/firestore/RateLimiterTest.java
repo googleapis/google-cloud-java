@@ -113,4 +113,29 @@ public class RateLimiterTest {
     // Check that maximum rate limit is enforced.
     assertEquals(1000000, limiter.calculateCapacity(new Date(1000 * 60 * 1000).getTime()));
   }
+
+  @Test
+  public void refillsAfterLongIdlePeriods() {
+    int fiveMinutes = 5 * 60 * 1000;
+    long hour = 60 * 60 * 1000;
+
+    // 60 hours idle with maxOpsPerSecond set to 10,000.
+    RateLimiter capped = new RateLimiter(500, 1.5, fiveMinutes, 10000, 0);
+    assertTrue(capped.tryMakeRequest(500, 0));
+    assertTrue(capped.tryMakeRequest(10000, 60 * hour));
+
+    // 1.5 hours idle without maxOpsPerSecond.
+    RateLimiter uncapped = new RateLimiter(500, 1.5, fiveMinutes, Integer.MAX_VALUE, 0);
+    assertTrue(uncapped.tryMakeRequest(500, 0));
+    assertTrue(uncapped.tryMakeRequest(500, 3 * hour / 2));
+  }
+
+  @Test
+  public void refillDoesNotOverflowWithoutThrottling() {
+    RateLimiter unlimited =
+        new RateLimiter(
+            Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, 0);
+    assertTrue(unlimited.tryMakeRequest(20, 0));
+    assertTrue(unlimited.tryMakeRequest(20, 500));
+  }
 }
