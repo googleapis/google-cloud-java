@@ -417,7 +417,8 @@ public class GcpManagedChannel extends ManagedChannel {
     return drainTasks.size();
   }
 
-  private static ScheduledThreadPoolExecutor createSharedBackgroundService() {
+  @VisibleForTesting
+  static ScheduledThreadPoolExecutor createSharedBackgroundService() {
     ScheduledThreadPoolExecutor executor =
         new ScheduledThreadPoolExecutor(
             Math.max(2, Math.min(4, Runtime.getRuntime().availableProcessors() / 2)),
@@ -425,6 +426,10 @@ public class GcpManagedChannel extends ManagedChannel {
     executor.setRemoveOnCancelPolicy(true);
     executor.setExecuteExistingDelayedTasksAfterShutdownPolicy(false);
     executor.setContinueExistingPeriodicTasksAfterShutdownPolicy(false);
+    // The executor is shared and never shut down. Let idle threads exit, so that after every
+    // channel is closed they don't keep the class loader which loaded this class reachable.
+    executor.setKeepAliveTime(60, TimeUnit.SECONDS);
+    executor.allowCoreThreadTimeOut(true);
     return executor;
   }
 
