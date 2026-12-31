@@ -22,8 +22,10 @@ import com.google.api.core.ApiFunction;
 import com.google.api.gax.core.CredentialsProvider;
 import com.google.api.gax.core.FixedCredentialsProvider;
 import com.google.api.gax.core.NoCredentialsProvider;
+import com.google.api.gax.grpc.GrpcCallContext;
 import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
 import com.google.api.gax.retrying.RetrySettings;
+import com.google.api.gax.rpc.ApiCallContext;
 import com.google.api.gax.rpc.ApiException;
 import com.google.api.gax.rpc.ServerStream;
 import com.google.auth.oauth2.AccessToken;
@@ -43,6 +45,7 @@ import com.google.cloud.bigtable.data.v2.models.Query;
 import com.google.cloud.bigtable.data.v2.models.ReadModifyWriteRow;
 import com.google.cloud.bigtable.data.v2.models.RowCell;
 import com.google.cloud.bigtable.data.v2.models.RowMutation;
+import com.google.cloud.bigtable.data.v2.models.TableId;
 import com.google.cloud.bigtable.data.v2.models.sql.PreparedStatement;
 import com.google.cloud.bigtable.data.v2.models.sql.ResultSet;
 import com.google.cloud.bigtable.data.v2.models.sql.SqlType;
@@ -71,6 +74,7 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutionException;
 import java.util.logging.Logger;
@@ -88,12 +92,21 @@ public class CbtTestProxy extends CloudBigtableV2TestProxyImplBase implements Cl
   @AutoValue
   abstract static class CbtClient {
     static CbtClient create(BigtableDataSettings settings, BigtableDataClient dataClient) {
-      return new AutoValue_CbtTestProxy_CbtClient(settings, dataClient);
+      return create(settings, dataClient, Optional.empty());
+    }
+
+    static CbtClient create(
+        BigtableDataSettings settings,
+        BigtableDataClient dataClient,
+        Optional<Duration> perOperationTimeout) {
+      return new AutoValue_CbtTestProxy_CbtClient(settings, dataClient, perOperationTimeout);
     }
 
     abstract BigtableDataSettings settings();
 
     abstract BigtableDataClient dataClient();
+
+    abstract Optional<Duration> perOperationTimeout();
   }
 
   private static final Logger logger = Logger.getLogger(CbtTestProxy.class.getName());
@@ -107,45 +120,37 @@ public class CbtTestProxy extends CloudBigtableV2TestProxyImplBase implements Cl
     return new CbtTestProxy();
   }
 
-  /**
-   * Helper method to override the timeout settings of data APIs. TODO(developer): per-attempt
-   * timeout may also be overridden, which will involve test harness update.
-   *
-   * @param settingsBuilder The Builder object of BigtableDataSettings.
-   * @param newTimeout The value that is used to set the timeout.
-   */
-  private static BigtableDataSettings.Builder overrideTimeoutSetting(
-      Duration newTimeout, BigtableDataSettings.Builder settingsBuilder) {
-
-    updateTimeout(
-        settingsBuilder.stubSettings().bulkMutateRowsSettings().retrySettings(), newTimeout);
-    updateTimeout(settingsBuilder.stubSettings().mutateRowSettings().retrySettings(), newTimeout);
-    updateTimeout(settingsBuilder.stubSettings().readRowSettings().retrySettings(), newTimeout);
-    updateTimeout(settingsBuilder.stubSettings().readRowsSettings().retrySettings(), newTimeout);
-    updateTimeout(
-        settingsBuilder.stubSettings().checkAndMutateRowSettings().retrySettings(), newTimeout);
-    updateTimeout(
-        settingsBuilder.stubSettings().readModifyWriteRowSettings().retrySettings(), newTimeout);
-    updateTimeout(
-        settingsBuilder.stubSettings().sampleRowKeysSettings().retrySettings(), newTimeout);
-    updateTimeout(
-        settingsBuilder.stubSettings().executeQuerySettings().retrySettings(), newTimeout);
-    updateTimeout(
-        settingsBuilder.stubSettings().prepareQuerySettings().retrySettings(), newTimeout);
-
-    return settingsBuilder;
+  private static Optional<Duration> resolveTimeout(
+      CbtClient client, com.google.protobuf.Duration requestTimeout) {
+    if (Durations.compare(requestTimeout, Durations.ZERO) > 0) {
+      return Optional.of(
+          Duration.ofSeconds(requestTimeout.getSeconds(), requestTimeout.getNanos()));
+    }
+    return client.perOperationTimeout();
   }
 
   private static void updateTimeout(RetrySettings.Builder settings, Duration newTimeout) {
-    Duration rpcTimeout = settings.getInitialRpcTimeoutDuration();
-
     // TODO: this should happen in gax
-    // Clamp the rpcTimeout to the overall timeout
-    if (rpcTimeout != null && rpcTimeout.compareTo(newTimeout) > 0) {
-      settings.setInitialRpcTimeoutDuration(newTimeout).setMaxRpcTimeoutDuration(newTimeout);
+    // Clamp rpcTimeout fields to the overall timeout
+    Duration initialRpcTimeout = settings.getInitialRpcTimeoutDuration();
+    if (initialRpcTimeout != null && initialRpcTimeout.compareTo(newTimeout) > 0) {
+      settings.setInitialRpcTimeoutDuration(newTimeout);
     }
-
+    Duration maxRpcTimeout = settings.getMaxRpcTimeoutDuration();
+    if (maxRpcTimeout != null && maxRpcTimeout.compareTo(newTimeout) > 0) {
+      settings.setMaxRpcTimeoutDuration(newTimeout);
+    }
     settings.setTotalTimeoutDuration(newTimeout);
+  }
+
+  private static ApiCallContext createCallContext(
+      RetrySettings defaultRetrySettings, Optional<Duration> timeout) {
+    if (!timeout.isPresent()) {
+      return GrpcCallContext.createDefault();
+    }
+    RetrySettings.Builder builder = defaultRetrySettings.toBuilder();
+    updateTimeout(builder, timeout.get());
+    return GrpcCallContext.createDefault().withRetrySettings(builder.build());
   }
 
   /** Helper method to get a client object by its id. */
@@ -187,9 +192,14 @@ public class CbtTestProxy extends CloudBigtableV2TestProxyImplBase implements Cl
             .setInstanceId(request.getInstanceId())
             .setAppProfileId(request.getAppProfileId());
 
+    Optional<Duration> perOperationTimeout = Optional.empty();
     if (request.hasPerOperationTimeout()) {
       Duration newTimeout = Duration.ofMillis(Durations.toMillis(request.getPerOperationTimeout()));
-      settingsBuilder = overrideTimeoutSetting(newTimeout, settingsBuilder);
+      perOperationTimeout = Optional.of(newTimeout);
+      updateTimeout(
+          settingsBuilder.stubSettings().executeQuerySettings().retrySettings(), newTimeout);
+      updateTimeout(
+          settingsBuilder.stubSettings().prepareQuerySettings().retrySettings(), newTimeout);
       logger.info(
           String.format(
               "Total timeout is set to %s for all the methods",
@@ -230,7 +240,7 @@ public class CbtTestProxy extends CloudBigtableV2TestProxyImplBase implements Cl
       }
       BigtableDataSettings settings = settingsBuilder.build();
       BigtableDataClient client = BigtableDataClient.create(settings);
-      CbtClient cbtClient = CbtClient.create(settings, client);
+      CbtClient cbtClient = CbtClient.create(settings, client, perOperationTimeout);
       idClientMap.put(request.getClientId(), cbtClient);
     } catch (IOException e) {
       responseObserver.onError(Status.INTERNAL.withDescription(e.getMessage()).asException());
@@ -288,7 +298,11 @@ public class CbtTestProxy extends CloudBigtableV2TestProxyImplBase implements Cl
     RowMutation mutation = RowMutation.fromProto(request.getRequest());
     try {
       // This response is empty.
-      client.dataClient().mutateRow(mutation);
+      ApiCallContext callContext =
+          createCallContext(
+              client.settings().getStubSettings().mutateRowSettings().getRetrySettings(),
+              resolveTimeout(client, request.getPerOperationTimeout()));
+      client.dataClient().mutateRowCallable().call(mutation, callContext);
     } catch (ApiException e) {
       responseObserver.onNext(MutateRowResult.newBuilder().setStatus(convertStatus(e)).build());
       responseObserver.onCompleted();
@@ -318,7 +332,11 @@ public class CbtTestProxy extends CloudBigtableV2TestProxyImplBase implements Cl
 
     BulkMutation batch = BulkMutation.fromProto(request.getRequest());
     try {
-      client.dataClient().bulkMutateRows(batch);
+      ApiCallContext callContext =
+          createCallContext(
+              client.settings().getStubSettings().bulkMutateRowsSettings().getRetrySettings(),
+              resolveTimeout(client, request.getPerOperationTimeout()));
+      client.dataClient().bulkMutationCallable().call(batch, callContext);
     } catch (MutateRowsException e) {
       MutateRowsResult.Builder resultBuilder = MutateRowsResult.newBuilder();
       com.google.rpc.Status topLevelStatus =
@@ -385,10 +403,15 @@ public class CbtTestProxy extends CloudBigtableV2TestProxyImplBase implements Cl
 
     com.google.cloud.bigtable.data.v2.models.Row row;
     try {
-      row =
-          client
-              .dataClient()
-              .readRow(tableId, request.getRowKey(), FILTERS.fromProto(request.getFilter()));
+      Query query =
+          Query.create(TableId.of(tableId))
+              .rowKey(request.getRowKey())
+              .filter(FILTERS.fromProto(request.getFilter()));
+      ApiCallContext callContext =
+          createCallContext(
+              client.settings().getStubSettings().readRowSettings().getRetrySettings(),
+              resolveTimeout(client, request.getPerOperationTimeout()));
+      row = client.dataClient().readRowCallable().call(query, callContext);
       if (row != null) {
         RowResult.Builder resultBuilder = convertRowResult(row);
         responseObserver.onNext(
@@ -438,7 +461,11 @@ public class CbtTestProxy extends CloudBigtableV2TestProxyImplBase implements Cl
     ServerStream<com.google.cloud.bigtable.data.v2.models.Row> rows;
     Query query = Query.fromProto(request.getRequest());
     try {
-      rows = client.dataClient().readRows(query);
+      ApiCallContext callContext =
+          createCallContext(
+              client.settings().getStubSettings().readRowsSettings().getRetrySettings(),
+              resolveTimeout(client, request.getPerOperationTimeout()));
+      rows = client.dataClient().readRowsCallable().call(query, callContext);
       int cancelAfterRows = request.getCancelAfterRows();
       RowsResult.Builder resultBuilder = convertRowsResult(rows, cancelAfterRows);
       responseObserver.onNext(
@@ -560,7 +587,11 @@ public class CbtTestProxy extends CloudBigtableV2TestProxyImplBase implements Cl
 
     List<KeyOffset> keyOffsets;
     try {
-      keyOffsets = client.dataClient().sampleRowKeys(tableId);
+      ApiCallContext callContext =
+          createCallContext(
+              client.settings().getStubSettings().sampleRowKeysSettings().getRetrySettings(),
+              resolveTimeout(client, request.getPerOperationTimeout()));
+      keyOffsets = client.dataClient().sampleRowKeysCallable().call(tableId, callContext);
     } catch (ApiException e) {
       responseObserver.onNext(SampleRowKeysResult.newBuilder().setStatus(convertStatus(e)).build());
       responseObserver.onCompleted();
@@ -599,7 +630,11 @@ public class CbtTestProxy extends CloudBigtableV2TestProxyImplBase implements Cl
     ConditionalRowMutation mutation = ConditionalRowMutation.fromProto(request.getRequest());
     Boolean matched;
     try {
-      matched = client.dataClient().checkAndMutateRow(mutation);
+      ApiCallContext callContext =
+          createCallContext(
+              client.settings().getStubSettings().checkAndMutateRowSettings().getRetrySettings(),
+              resolveTimeout(client, request.getPerOperationTimeout()));
+      matched = client.dataClient().checkAndMutateRowCallable().call(mutation, callContext);
     } catch (ApiException e) {
       responseObserver.onNext(
           CheckAndMutateRowResult.newBuilder().setStatus(convertStatus(e)).build());
@@ -634,7 +669,11 @@ public class CbtTestProxy extends CloudBigtableV2TestProxyImplBase implements Cl
     com.google.cloud.bigtable.data.v2.models.Row row;
     ReadModifyWriteRow mutation = ReadModifyWriteRow.fromProto(request.getRequest());
     try {
-      row = client.dataClient().readModifyWriteRow(mutation);
+      ApiCallContext callContext =
+          createCallContext(
+              client.settings().getStubSettings().readModifyWriteRowSettings().getRetrySettings(),
+              resolveTimeout(client, request.getPerOperationTimeout()));
+      row = client.dataClient().readModifyWriteRowCallable().call(mutation, callContext);
       if (row != null) {
         RowResult.Builder resultBuilder = convertRowResult(row);
         responseObserver.onNext(
