@@ -209,6 +209,7 @@ import io.grpc.auth.MoreCallCredentials;
 import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.api.metrics.Meter;
+import io.opentelemetry.sdk.trace.samplers.Sampler;
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
@@ -328,6 +329,7 @@ public class GapicSpannerRpc implements SpannerRpc {
       new ConcurrentHashMap<>();
   private final boolean leaderAwareRoutingEnabled;
   private final boolean endToEndTracingEnabled;
+  private final boolean endToEndTracingForAllRequests;
   private final int numChannels;
   private final boolean isGrpcGcpExtensionEnabled;
   private final boolean isDynamicChannelPoolEnabled;
@@ -392,6 +394,7 @@ public class GapicSpannerRpc implements SpannerRpc {
     // Built-in tracing is created first, so that end-to-end tracing is not enabled if that fails.
     options.getTracingOpenTelemetry();
     this.endToEndTracingEnabled = options.isEndToEndTracingEnabled();
+    this.endToEndTracingForAllRequests = options.isEndToEndTracingEnabledForAllRequests();
     this.numChannels = options.getNumChannels();
     this.isGrpcGcpExtensionEnabled = options.isGrpcGcpExtensionEnabled();
     this.isDynamicChannelPoolEnabled = options.isDynamicChannelPoolEnabled();
@@ -1001,7 +1004,12 @@ public class GapicSpannerRpc implements SpannerRpc {
                             options.getInterceptorProvider(),
                             SpannerInterceptorProvider.createDefault(options.getOpenTelemetry())))
                     // This sets the trace context headers.
-                    .withTraceContext(endToEndTracingEnabled, options.getTracingOpenTelemetry())
+                    .withTraceContext(
+                        endToEndTracingEnabled,
+                        options.getTracingOpenTelemetry(),
+                        endToEndTracingForAllRequests
+                            ? null
+                            : Sampler.traceIdRatioBased(options.getBuiltInTracingSamplingRate()))
                     // This sets the response compressor (Server -> Client).
                     .withEncoding(compressorName))
             .setHeaderProvider(headerProviderWithUserAgent)
@@ -2653,7 +2661,7 @@ public class GapicSpannerRpc implements SpannerRpc {
       // This sets the compressor for Client -> Server.
       context = context.withCallOptions(context.getCallOptions().withCompression(compressorName));
     }
-    if (endToEndTracingEnabled) {
+    if (endToEndTracingForAllRequests) {
       context = context.withExtraHeaders(metadataProvider.newEndToEndTracingHeader());
     }
     if (isEnableAFEServerTiming()) {

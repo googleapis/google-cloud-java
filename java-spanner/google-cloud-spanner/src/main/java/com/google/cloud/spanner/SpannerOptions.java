@@ -2885,6 +2885,12 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
      * Sets the fraction of requests that are traced by built-in tracing. The value must be between
      * 0.0 and 1.0. The default is the value of the environment variable
      * SPANNER_BUILTIN_TRACING_SAMPLING_RATE if that is set, and otherwise 0.01.
+     *
+     * <p>The rate is an upper limit: built-in tracing does not trace more requests than this, also
+     * not when a request is part of an operation that is already traced. If OpenTelemetry tracing
+     * has already been configured for the client or the application, then that configuration
+     * decides which client spans are recorded, and Spanner only requests server-side spans for
+     * traced requests up to this rate.
      */
     public Builder setBuiltInTracingSamplingRate(double builtInTracingSamplingRate) {
       Preconditions.checkArgument(
@@ -3840,6 +3846,17 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     synchronized (builtInTracingLock) {
       return builtInTracingState != BuiltInTracingState.FAILED;
     }
+  }
+
+  /**
+   * Returns whether end to end tracing was enabled with {@link
+   * Builder#setEnableEndToEndTracing(boolean)} or the environment. Server-side spans are then
+   * requested for every request, and not only for requests within the built-in tracing sampling
+   * rate.
+   */
+  @InternalApi
+  public boolean isEndToEndTracingEnabledForAllRequests() {
+    return enableEndToEndTracing;
   }
 
   /** Returns whether built-in tracing is enabled. */

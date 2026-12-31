@@ -25,10 +25,12 @@ import com.google.common.collect.ImmutableList;
 import io.grpc.ClientInterceptor;
 import io.opentelemetry.api.GlobalOpenTelemetry;
 import io.opentelemetry.api.OpenTelemetry;
+import io.opentelemetry.sdk.trace.samplers.Sampler;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.jspecify.annotations.Nullable;
 
 /**
  * For internal use only. An interceptor provider that provides a list of grpc interceptors for
@@ -89,9 +91,11 @@ public class SpannerInterceptorProvider implements GrpcInterceptorProvider {
   }
 
   SpannerInterceptorProvider withTraceContext(
-      boolean endToEndTracingEnabled, OpenTelemetry openTelemetry) {
+      boolean endToEndTracingEnabled,
+      OpenTelemetry openTelemetry,
+      @Nullable Sampler endToEndTracingSampler) {
     if (endToEndTracingEnabled) {
-      return with(new TraceContextInterceptor(openTelemetry));
+      return with(new TraceContextInterceptor(openTelemetry, endToEndTracingSampler));
     }
     return this;
   }
