@@ -150,9 +150,10 @@ public class SessionImplTest {
         CommitResponse.newBuilder()
             .setCommitTimestamp(com.google.protobuf.Timestamp.getDefaultInstance())
             .build();
-    Mockito.when(rpc.commitAsync(Mockito.any(CommitRequest.class), Mockito.any(Map.class)))
+    Mockito.when(
+            rpc.commitAsync(Mockito.any(CommitRequest.class), Mockito.any(Map.class), eq(true)))
         .thenReturn(ApiFutures.immediateFuture(commitResponse));
-    Mockito.when(rpc.rollbackAsync(Mockito.any(RollbackRequest.class), Mockito.anyMap()))
+    Mockito.when(rpc.rollbackAsync(Mockito.any(RollbackRequest.class), Mockito.anyMap(), eq(true)))
         .thenReturn(ApiFutures.immediateFuture(Empty.getDefaultInstance()));
     when(rpc.getReadRetrySettings())
         .thenReturn(SpannerStubSettings.newBuilder().streamingReadSettings().getRetrySettings());
@@ -286,7 +287,7 @@ public class SessionImplTest {
     ArgumentCaptor<CommitRequest> commit = ArgumentCaptor.forClass(CommitRequest.class);
     CommitResponse response =
         CommitResponse.newBuilder().setCommitTimestamp(Timestamps.parse(timestampString)).build();
-    Mockito.when(rpc.commit(commit.capture(), anyMap())).thenReturn(response);
+    Mockito.when(rpc.commit(commit.capture(), anyMap(), eq(true))).thenReturn(response);
 
     Timestamp timestamp =
         session.writeAtLeastOnce(
@@ -318,7 +319,7 @@ public class SessionImplTest {
     ArgumentCaptor<CommitRequest> commit = ArgumentCaptor.forClass(CommitRequest.class);
     CommitResponse response =
         CommitResponse.newBuilder().setCommitTimestamp(Timestamps.parse(timestampString)).build();
-    Mockito.when(rpc.commit(commit.capture(), anyMap())).thenReturn(response);
+    Mockito.when(rpc.commit(commit.capture(), anyMap(), eq(true))).thenReturn(response);
     session.writeAtLeastOnceWithOptions(
         Collections.singletonList(Mutation.newInsertBuilder("T").set("C").to("x").build()),
         Options.tag(tag));
@@ -460,7 +461,8 @@ public class SessionImplTest {
         CommitResponse.newBuilder()
             .setCommitTimestamp(Timestamps.parse("2015-10-01T10:54:20.021Z"))
             .build();
-    Mockito.when(rpc.commit(Mockito.any(), commitOptionsCaptor.capture())).thenReturn(response);
+    Mockito.when(rpc.commit(Mockito.any(), commitOptionsCaptor.capture(), eq(true)))
+        .thenReturn(response);
 
     session.writeAtLeastOnce(
         Collections.singletonList(Mutation.newInsertBuilder("T").set("C").to("x").build()));
@@ -535,7 +537,7 @@ public class SessionImplTest {
   public void writeClosesOldSingleUseContext() throws ParseException {
     ReadContext ctx = session.singleUse(TimestampBound.strong());
 
-    Mockito.when(rpc.commit(Mockito.any(), anyMap()))
+    Mockito.when(rpc.commit(Mockito.any(), anyMap(), eq(true)))
         .thenReturn(
             CommitResponse.newBuilder()
                 .setCommitTimestamp(Timestamps.parse("2015-10-01T10:54:20.021Z"))

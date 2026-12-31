@@ -117,6 +117,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.stream.Collectors;
 import java.util.stream.LongStream;
+import javax.annotation.Nullable;
 
 /**
  * In-process mock implementation of a Cloud Spanner server. The user must specify the results the
@@ -366,6 +367,28 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
       options.put(DatabaseMetadata.DATABASE_DIALECT_OPTION, resultDialect.toString());
       options.put(
           DatabaseMetadata.DEFAULT_TRANSACTION_ISOLATION_OPTION, defaultIsolationLevelValue);
+      return detectDatabaseMetadataResult(options);
+    }
+
+    /**
+     * Creates a result for the query that detects the dialect, default transaction isolation level
+     * and default read lock mode of the database, with the given option values in the format that
+     * Spanner returns them, for example {@link DatabaseMetadata#REPEATABLE_READ_VALUE} and {@link
+     * DatabaseMetadata#OPTIMISTIC_VALUE}. A null value means that the option has not been set.
+     */
+    public static StatementResult detectDialectResult(
+        Dialect resultDialect,
+        @Nullable String defaultIsolationLevelValue,
+        @Nullable String defaultReadLockModeValue) {
+      Map<String, String> options = new LinkedHashMap<>();
+      options.put(DatabaseMetadata.DATABASE_DIALECT_OPTION, resultDialect.toString());
+      if (defaultIsolationLevelValue != null) {
+        options.put(
+            DatabaseMetadata.DEFAULT_TRANSACTION_ISOLATION_OPTION, defaultIsolationLevelValue);
+      }
+      if (defaultReadLockModeValue != null) {
+        options.put(DatabaseMetadata.DEFAULT_READ_LOCK_MODE_OPTION, defaultReadLockModeValue);
+      }
       return detectDatabaseMetadataResult(options);
     }
 

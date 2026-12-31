@@ -117,7 +117,7 @@ public class TransactionContextImplTest {
   @Before
   public void setup() {
     MockitoAnnotations.initMocks(this);
-    when(rpc.commitAsync(any(CommitRequest.class), anyMap()))
+    when(rpc.commitAsync(any(CommitRequest.class), anyMap(), eq(true)))
         .thenReturn(
             ApiFutures.immediateFuture(
                 com.google.spanner.v1.CommitResponse.newBuilder()
@@ -284,7 +284,7 @@ public class TransactionContextImplTest {
               .setSession(session.getName())
               .setTransactionId(transactionId)
               .build();
-      verify(rpc).commitAsync(eq(request), anyMap());
+      verify(rpc).commitAsync(eq(request), anyMap(), eq(true));
     }
   }
 
@@ -304,7 +304,7 @@ public class TransactionContextImplTest {
             .build();
     Statement statement = Statement.of("UPDATE FOO SET BAR=1");
 
-    when(rpc.executeBatchDml(Mockito.any(ExecuteBatchDmlRequest.class), Mockito.anyMap()))
+    when(rpc.executeBatchDml(Mockito.any(ExecuteBatchDmlRequest.class), Mockito.anyMap(), eq(true)))
         .thenReturn(response);
     try (TransactionContextImpl impl =
         TransactionContextImpl.newBuilder()
@@ -834,7 +834,7 @@ public class TransactionContextImplTest {
           () -> transaction.executeUpdate(Statement.of("UPDATE FOO SET BAR = 1")));
       assertTrue(abortedContext.isAborted());
     }
-    verify(rpc, never()).rollbackAsync(any(), anyMap());
+    verify(rpc, never()).rollbackAsync(any(), anyMap(), anyBoolean());
   }
 
   @Test
@@ -854,14 +854,14 @@ public class TransactionContextImplTest {
 
       assertThrows(AbortedException.class, manager::commit);
       assertEquals(TransactionState.ABORTED, manager.getState());
-      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap());
+      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap(), anyBoolean());
 
       assertEquals(retryContext, manager.resetForRetry());
       assertEquals(TransactionState.STARTED, manager.getState());
       manager.commit();
       assertEquals(TransactionState.COMMITTED, manager.getState());
     }
-    verify(rpc, never()).rollbackAsync(any(), anyMap());
+    verify(rpc, never()).rollbackAsync(any(), anyMap(), anyBoolean());
   }
 
   @Test(timeout = 10_000L)
@@ -1092,7 +1092,7 @@ public class TransactionContextImplTest {
   public void testBatchUpdateAsyncSiblingSuspendsUntilTransactionIdResolves() throws Exception {
     ByteString expectedTransactionId = ByteString.copyFromUtf8("tx-batch-dml-1");
     SettableApiFuture<ExecuteBatchDmlResponse> rpcFuture = SettableApiFuture.create();
-    when(rpc.executeBatchDmlAsync(any(ExecuteBatchDmlRequest.class), anyMap()))
+    when(rpc.executeBatchDmlAsync(any(ExecuteBatchDmlRequest.class), anyMap(), eq(true)))
         .thenReturn(rpcFuture);
     try (CloseableExecutorProvider provider =
             SpannerOptions.createAsyncExecutorProvider(1, 60L, TimeUnit.SECONDS);
@@ -1105,7 +1105,8 @@ public class TransactionContextImplTest {
               Collections.singletonList(Statement.of("UPDATE FOO SET BAR = 1")));
       assertFalse(batchFuture.isDone());
       assertEquals(1, scheduler.getQueue().size());
-      verify(rpc, never()).executeBatchDmlAsync(any(ExecuteBatchDmlRequest.class), anyMap());
+      verify(rpc, never())
+          .executeBatchDmlAsync(any(ExecuteBatchDmlRequest.class), anyMap(), anyBoolean());
 
       context.onTransactionMetadata(
           Transaction.newBuilder().setId(expectedTransactionId).build(),
@@ -1114,7 +1115,7 @@ public class TransactionContextImplTest {
 
       ArgumentCaptor<ExecuteBatchDmlRequest> requestCaptor =
           ArgumentCaptor.forClass(ExecuteBatchDmlRequest.class);
-      verify(rpc).executeBatchDmlAsync(requestCaptor.capture(), anyMap());
+      verify(rpc).executeBatchDmlAsync(requestCaptor.capture(), anyMap(), eq(true));
       assertEquals(expectedTransactionId, requestCaptor.getValue().getTransaction().getId());
       assertFalse(requestCaptor.getValue().getTransaction().hasBegin());
 
@@ -1370,7 +1371,7 @@ public class TransactionContextImplTest {
     AtomicReference<String> rpcContextValue = new AtomicReference<>();
     AtomicReference<Thread> rpcThread = new AtomicReference<>();
     AtomicReference<Thread> resolvingThread = new AtomicReference<>();
-    when(rpc.commitAsync(any(CommitRequest.class), anyMap()))
+    when(rpc.commitAsync(any(CommitRequest.class), anyMap(), eq(true)))
         .thenAnswer(
             invocation -> {
               rpcThread.set(Thread.currentThread());
@@ -1392,7 +1393,7 @@ public class TransactionContextImplTest {
       ApiFuture<CommitResponse> commitFuture = commitFutureReference.get();
       assertFalse(commitFuture.isDone());
       assertEquals(1, observingScheduler.getQueue().size());
-      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap());
+      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap(), anyBoolean());
 
       claimantContext.run(
           () -> {
@@ -1407,7 +1408,7 @@ public class TransactionContextImplTest {
       CommitResponse response = commitFuture.get(5, TimeUnit.SECONDS);
       assertEquals(123L, response.getCommitTimestamp().getSeconds());
       ArgumentCaptor<CommitRequest> requestCaptor = ArgumentCaptor.forClass(CommitRequest.class);
-      verify(rpc).commitAsync(requestCaptor.capture(), anyMap());
+      verify(rpc).commitAsync(requestCaptor.capture(), anyMap(), eq(true));
       assertEquals(expectedTransactionId, requestCaptor.getValue().getTransactionId());
       assertSame(resolvingThread.get(), rpcThread.get());
       assertTrue(observingScheduler.submitContextValues.isEmpty());
@@ -1440,7 +1441,7 @@ public class TransactionContextImplTest {
       context.onTransactionMetadata(
           Transaction.newBuilder().setId(ByteString.copyFromUtf8("tx-commit-cancelled")).build(),
           /* shouldIncludeId= */ true);
-      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap());
+      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap(), anyBoolean());
     } finally {
       autoCloseScheduler.shutdownNow();
     }
@@ -1463,7 +1464,7 @@ public class TransactionContextImplTest {
 
       assertTrue(commitFuture.isDone());
       assertEquals(99L, commitFuture.get(1, TimeUnit.SECONDS).getCommitTimestamp().getSeconds());
-      verify(rpc).commitAsync(any(CommitRequest.class), anyMap());
+      verify(rpc).commitAsync(any(CommitRequest.class), anyMap(), eq(true));
     } finally {
       scheduler.shutdownNow();
     }
@@ -1485,7 +1486,7 @@ public class TransactionContextImplTest {
       assertEquals(
           ErrorCode.FAILED_PRECONDITION,
           ((SpannerException) executionException.getCause()).getErrorCode());
-      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap());
+      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap(), anyBoolean());
     }
     assertEquals(0, providerCalls.get());
   }
@@ -1682,7 +1683,7 @@ public class TransactionContextImplTest {
                 dispatchActive.set(false);
               }
             });
-    when(rpc.executeBatchDmlAsync(any(ExecuteBatchDmlRequest.class), anyMap()))
+    when(rpc.executeBatchDmlAsync(any(ExecuteBatchDmlRequest.class), anyMap(), eq(true)))
         .thenAnswer(
             invocation -> {
               assertTrue(dispatchActive.compareAndSet(false, true));
@@ -1923,7 +1924,7 @@ public class TransactionContextImplTest {
       ApiFuture<Long> secondUpdate = context.executeUpdateAsync(Statement.of("U3"));
       ApiFuture<CommitResponse> commitFuture = context.commitAsync();
       assertFalse(commitFuture.isDone());
-      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap());
+      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap(), anyBoolean());
 
       secondRpcFuture.set(updateResult(1L));
       assertEquals(Long.valueOf(1L), secondUpdate.get(5, TimeUnit.SECONDS));
@@ -1952,7 +1953,7 @@ public class TransactionContextImplTest {
       ApiFuture<Long> secondUpdate = context.executeUpdateAsync(Statement.of("U2"));
       ApiFuture<CommitResponse> commitFuture = context.commitAsync();
       assertFalse(commitFuture.isDone());
-      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap());
+      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap(), anyBoolean());
 
       secondRpcFuture.set(updateResult(1L));
       assertEquals(Long.valueOf(1L), secondUpdate.get(5, TimeUnit.SECONDS));
@@ -2020,7 +2021,7 @@ public class TransactionContextImplTest {
 
       ApiFuture<CommitResponse> commitFuture = context.commitAsync();
       assertFalse(commitFuture.isDone());
-      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap());
+      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap(), anyBoolean());
 
       rpcFuture.set(updateResult(1L));
       assertEquals(Long.valueOf(1L), updateFuture.get(5, TimeUnit.SECONDS));
@@ -2085,7 +2086,7 @@ public class TransactionContextImplTest {
           ErrorCode.DEADLINE_EXCEEDED,
           ((SpannerException) executionException.getCause()).getErrorCode());
       assertFalse(context.isAborted());
-      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap());
+      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap(), anyBoolean());
     }
   }
 
@@ -2105,7 +2106,7 @@ public class TransactionContextImplTest {
       assertEquals(
           ErrorCode.FAILED_PRECONDITION,
           ((SpannerException) executionException.getCause()).getErrorCode());
-      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap());
+      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap(), anyBoolean());
     }
   }
 
@@ -2120,7 +2121,7 @@ public class TransactionContextImplTest {
           assertThrows(ExecutionException.class, () -> commitFuture.get(1, TimeUnit.SECONDS));
       assertTrue(executionException.getCause() instanceof SpannerException);
       assertTrue(executionException.getCause().getCause() instanceof IllegalStateException);
-      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap());
+      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap(), anyBoolean());
     }
   }
 
@@ -2137,7 +2138,7 @@ public class TransactionContextImplTest {
 
       context.decreaseAsyncOperations();
       assertFalse(context.transactionIdFuture.isDone());
-      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap());
+      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap(), anyBoolean());
     }
     assertEquals(0, providerCalls.get());
   }
@@ -2228,7 +2229,8 @@ public class TransactionContextImplTest {
           Transaction.newBuilder().setId(ByteString.copyFromUtf8("tx-batch-cancel")).build(),
           /* shouldIncludeId= */ true);
       assertTrue(scheduler.submit(() -> true).get(5, TimeUnit.SECONDS));
-      verify(rpc, never()).executeBatchDmlAsync(any(ExecuteBatchDmlRequest.class), anyMap());
+      verify(rpc, never())
+          .executeBatchDmlAsync(any(ExecuteBatchDmlRequest.class), anyMap(), anyBoolean());
       assertEquals(
           99L, context.commitAsync().get(5, TimeUnit.SECONDS).getCommitTimestamp().getSeconds());
     }
@@ -2246,7 +2248,7 @@ public class TransactionContextImplTest {
     when(tracer.spanBuilderWithExplicitParent(
             eq(SpannerImpl.BATCH_UPDATE), eq(span), any(Attributes.class)))
         .thenReturn(batchSpan);
-    when(rpc.rollbackAsync(any(RollbackRequest.class), anyMap()))
+    when(rpc.rollbackAsync(any(RollbackRequest.class), anyMap(), eq(true)))
         .thenReturn(ApiFutures.immediateFuture(Empty.getDefaultInstance()));
     ScheduledThreadPoolExecutor autoCloseScheduler = new ScheduledThreadPoolExecutor(1);
     autoCloseScheduler.setRemoveOnCancelPolicy(true);
@@ -2271,9 +2273,10 @@ public class TransactionContextImplTest {
           Transaction.newBuilder().setId(ByteString.copyFromUtf8("tx-rollback")).build(),
           /* shouldIncludeId= */ true);
       rollbackFuture.get(5, TimeUnit.SECONDS);
-      verify(rpc).rollbackAsync(any(RollbackRequest.class), anyMap());
+      verify(rpc).rollbackAsync(any(RollbackRequest.class), anyMap(), eq(true));
       verify(rpc, never()).executeQueryAsync(any(ExecuteSqlRequest.class), anyMap(), anyBoolean());
-      verify(rpc, never()).executeBatchDmlAsync(any(ExecuteBatchDmlRequest.class), anyMap());
+      verify(rpc, never())
+          .executeBatchDmlAsync(any(ExecuteBatchDmlRequest.class), anyMap(), anyBoolean());
     } finally {
       autoCloseScheduler.shutdownNow();
     }
@@ -2288,7 +2291,7 @@ public class TransactionContextImplTest {
     when(tracer.spanBuilderWithExplicitParent(
             eq(SpannerImpl.UPDATE), eq(span), any(Attributes.class)))
         .thenReturn(operationSpan);
-    when(rpc.rollbackAsync(any(RollbackRequest.class), anyMap()))
+    when(rpc.rollbackAsync(any(RollbackRequest.class), anyMap(), eq(true)))
         .thenReturn(ApiFutures.immediateFuture(Empty.getDefaultInstance()));
     ScheduledThreadPoolExecutor autoCloseScheduler = new ScheduledThreadPoolExecutor(1);
     autoCloseScheduler.setRemoveOnCancelPolicy(true);
@@ -2334,7 +2337,7 @@ public class TransactionContextImplTest {
       assertTrue(executionException.getCause() instanceof SpannerException);
       assertTrue(executionException.getCause().getCause() instanceof RejectedExecutionException);
       verify(scheduler, times(1)).shutdown();
-      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap());
+      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap(), anyBoolean());
     }
   }
 
@@ -2445,7 +2448,7 @@ public class TransactionContextImplTest {
             eq(SpannerImpl.BATCH_UPDATE), eq(span), any(Attributes.class)))
         .thenReturn(operationSpan);
     RuntimeException expectedFailure = new IllegalStateException("batch start failed");
-    when(rpc.executeBatchDmlAsync(any(ExecuteBatchDmlRequest.class), anyMap()))
+    when(rpc.executeBatchDmlAsync(any(ExecuteBatchDmlRequest.class), anyMap(), eq(true)))
         .thenThrow(expectedFailure);
     try (TransactionContextImpl context = createInlineBeginContext()) {
       IllegalStateException thrown =
@@ -2487,7 +2490,7 @@ public class TransactionContextImplTest {
       context.onTransactionMetadata(
           Transaction.newBuilder().setId(ByteString.copyFromUtf8("tx-sync-interrupt")).build(),
           /* shouldIncludeId= */ true);
-      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap());
+      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap(), anyBoolean());
     } finally {
       autoCloseScheduler.shutdownNow();
     }
@@ -2590,7 +2593,7 @@ public class TransactionContextImplTest {
     when(tracer.spanBuilderWithExplicitParent(
             eq(SpannerImpl.UPDATE), eq(span), any(Attributes.class)))
         .thenReturn(firstSpan, secondSpan);
-    when(rpc.rollbackAsync(any(RollbackRequest.class), anyMap()))
+    when(rpc.rollbackAsync(any(RollbackRequest.class), anyMap(), eq(true)))
         .thenReturn(ApiFutures.immediateFuture(Empty.getDefaultInstance()));
     ScheduledThreadPoolExecutor autoCloseScheduler = new ScheduledThreadPoolExecutor(1);
     autoCloseScheduler.setRemoveOnCancelPolicy(true);
@@ -2616,7 +2619,7 @@ public class TransactionContextImplTest {
       assertEquals(Empty.getDefaultInstance(), rollbackFuture.get(1, TimeUnit.SECONDS));
       ArgumentCaptor<RollbackRequest> rollbackCaptor =
           ArgumentCaptor.forClass(RollbackRequest.class);
-      verify(rpc).rollbackAsync(rollbackCaptor.capture(), anyMap());
+      verify(rpc).rollbackAsync(rollbackCaptor.capture(), anyMap(), eq(true));
       assertEquals(expectedTransactionId, rollbackCaptor.getValue().getTransactionId());
       verify(rpc, never()).executeQueryAsync(any(ExecuteSqlRequest.class), anyMap(), anyBoolean());
     } finally {
@@ -2632,7 +2635,7 @@ public class TransactionContextImplTest {
     Context commitContext = Context.ROOT.withValue(contextKey, "commit");
     Context workerContext = Context.ROOT.withValue(contextKey, "worker");
     AtomicReference<String> rpcContextValue = new AtomicReference<>();
-    when(rpc.commitAsync(any(CommitRequest.class), anyMap()))
+    when(rpc.commitAsync(any(CommitRequest.class), anyMap(), eq(true)))
         .thenAnswer(
             invocation -> {
               rpcContextValue.set(contextKey.get());
@@ -2744,7 +2747,7 @@ public class TransactionContextImplTest {
     List<Runnable> queuedDrainTasks = new ArrayList<>();
     ScheduledExecutorService scheduler =
         createCapturingScheduler(new ArrayList<>(), queuedDrainTasks);
-    when(rpc.executeBatchDmlAsync(any(ExecuteBatchDmlRequest.class), anyMap()))
+    when(rpc.executeBatchDmlAsync(any(ExecuteBatchDmlRequest.class), anyMap(), eq(true)))
         .thenReturn(
             ApiFutures.immediateFuture(
                 ExecuteBatchDmlResponse.newBuilder()
@@ -2767,7 +2770,7 @@ public class TransactionContextImplTest {
 
       ArgumentCaptor<ExecuteBatchDmlRequest> batchCaptor =
           ArgumentCaptor.forClass(ExecuteBatchDmlRequest.class);
-      verify(rpc).executeBatchDmlAsync(batchCaptor.capture(), anyMap());
+      verify(rpc).executeBatchDmlAsync(batchCaptor.capture(), anyMap(), eq(true));
       assertEquals(1L, batchCaptor.getValue().getSeqno());
       verify(rpc, never()).executeQueryAsync(any(ExecuteSqlRequest.class), anyMap(), anyBoolean());
     }
@@ -2926,7 +2929,7 @@ public class TransactionContextImplTest {
               .contains("DML statement was cancelled before a transaction id was returned"));
       assertFalse(context.isAborted());
       verify(rpc, times(1)).executeQueryAsync(any(ExecuteSqlRequest.class), anyMap(), anyBoolean());
-      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap());
+      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap(), anyBoolean());
     }
   }
 
@@ -2935,7 +2938,7 @@ public class TransactionContextImplTest {
   public void
       testBatchUpdateAsyncClaimantDerivedCancelFailsTransactionIdFutureWithFailedPrecondition() {
     SettableApiFuture<ExecuteBatchDmlResponse> claimantRpcFuture = SettableApiFuture.create();
-    when(rpc.executeBatchDmlAsync(any(ExecuteBatchDmlRequest.class), anyMap()))
+    when(rpc.executeBatchDmlAsync(any(ExecuteBatchDmlRequest.class), anyMap(), eq(true)))
         .thenReturn(claimantRpcFuture);
     AtomicInteger providerCalls = new AtomicInteger();
     ExecutorProvider provider = unusedExecutorProvider(providerCalls);
@@ -2962,7 +2965,7 @@ public class TransactionContextImplTest {
               .getMessage()
               .contains("DML statement was cancelled before a transaction id was returned"));
       assertFalse(context.isAborted());
-      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap());
+      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap(), anyBoolean());
     }
     assertEquals(0, providerCalls.get());
   }
@@ -3126,7 +3129,7 @@ public class TransactionContextImplTest {
       assertEquals(99L, commitFuture.get(5, TimeUnit.SECONDS).getCommitTimestamp().getSeconds());
 
       ArgumentCaptor<CommitRequest> commitCaptor = ArgumentCaptor.forClass(CommitRequest.class);
-      verify(rpc).commitAsync(commitCaptor.capture(), anyMap());
+      verify(rpc).commitAsync(commitCaptor.capture(), anyMap(), eq(true));
       assertTrue(commitCaptor.getValue().hasPrecommitToken());
       assertEquals(expectedToken, commitCaptor.getValue().getPrecommitToken());
     } finally {
@@ -3147,7 +3150,7 @@ public class TransactionContextImplTest {
             .build();
     CountDownLatch batchStartedLatch = new CountDownLatch(1);
     CountDownLatch releaseBatchLatch = new CountDownLatch(1);
-    when(rpc.executeBatchDml(any(ExecuteBatchDmlRequest.class), anyMap()))
+    when(rpc.executeBatchDml(any(ExecuteBatchDmlRequest.class), anyMap(), eq(true)))
         .thenAnswer(
             invocation -> {
               batchStartedLatch.countDown();
@@ -3188,7 +3191,7 @@ public class TransactionContextImplTest {
       assertEquals(99L, commitFuture.get(5, TimeUnit.SECONDS).getCommitTimestamp().getSeconds());
 
       ArgumentCaptor<CommitRequest> commitCaptor = ArgumentCaptor.forClass(CommitRequest.class);
-      verify(rpc).commitAsync(commitCaptor.capture(), anyMap());
+      verify(rpc).commitAsync(commitCaptor.capture(), anyMap(), eq(true));
       assertTrue(commitCaptor.getValue().hasPrecommitToken());
       assertEquals(expectedToken, commitCaptor.getValue().getPrecommitToken());
     } finally {
@@ -3246,7 +3249,7 @@ public class TransactionContextImplTest {
               dispatched.add(request.getSql() + ":" + request.getSeqno());
               return ApiFutures.immediateFuture(updateResult(2L));
             });
-    when(rpc.executeBatchDml(any(ExecuteBatchDmlRequest.class), anyMap()))
+    when(rpc.executeBatchDml(any(ExecuteBatchDmlRequest.class), anyMap(), eq(true)))
         .thenAnswer(
             invocation -> {
               ExecuteBatchDmlRequest request =
@@ -3590,7 +3593,7 @@ public class TransactionContextImplTest {
       assertTrue(commitFuture.cancel(true));
 
       context.decreaseAsyncOperations();
-      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap());
+      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap(), anyBoolean());
     }
   }
 
@@ -3600,10 +3603,10 @@ public class TransactionContextImplTest {
     when(session.getIsMultiplexed()).thenReturn(true);
     SettableApiFuture<com.google.spanner.v1.CommitResponse> firstRpcFuture =
         SettableApiFuture.create();
-    when(rpc.commitAsync(any(CommitRequest.class), anyMap())).thenReturn(firstRpcFuture);
+    when(rpc.commitAsync(any(CommitRequest.class), anyMap(), eq(true))).thenReturn(firstRpcFuture);
     try (TransactionContextImpl context = createContext()) {
       ApiFuture<CommitResponse> commitFuture = context.commitAsync();
-      verify(rpc, times(1)).commitAsync(any(CommitRequest.class), anyMap());
+      verify(rpc, times(1)).commitAsync(any(CommitRequest.class), anyMap(), eq(true));
       assertTrue(commitFuture.cancel(true));
 
       firstRpcFuture.set(
@@ -3614,7 +3617,7 @@ public class TransactionContextImplTest {
                       .setPrecommitToken(ByteString.copyFromUtf8("retry-token"))
                       .build())
               .build());
-      verify(rpc, times(1)).commitAsync(any(CommitRequest.class), anyMap());
+      verify(rpc, times(1)).commitAsync(any(CommitRequest.class), anyMap(), eq(true));
     }
   }
 
@@ -3642,7 +3645,7 @@ public class TransactionContextImplTest {
       ApiFuture<CommitResponse> commitFuture = context.commitAsync();
       assertEquals(99L, commitFuture.get(5, TimeUnit.SECONDS).getCommitTimestamp().getSeconds());
       verify(scheduler, times(1)).shutdown();
-      verify(rpc, times(1)).commitAsync(any(CommitRequest.class), anyMap());
+      verify(rpc, times(1)).commitAsync(any(CommitRequest.class), anyMap(), eq(true));
     }
   }
 
@@ -3662,7 +3665,7 @@ public class TransactionContextImplTest {
       assertTrue(executionException.getCause() instanceof SpannerException);
       assertTrue(executionException.getCause().getMessage().contains("schedule failed"));
       verify(scheduler, times(1)).shutdown();
-      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap());
+      verify(rpc, never()).commitAsync(any(CommitRequest.class), anyMap(), anyBoolean());
     }
   }
 }
