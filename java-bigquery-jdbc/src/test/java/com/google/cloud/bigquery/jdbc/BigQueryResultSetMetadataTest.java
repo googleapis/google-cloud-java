@@ -16,25 +16,31 @@
 
 package com.google.cloud.bigquery.jdbc;
 
+import static com.google.cloud.bigquery.jdbc.utils.TestUtilities.arraySchemaAndValue;
+import static com.google.cloud.bigquery.jdbc.utils.TestUtilities.arrowArraySchemaAndValue;
 import static com.google.common.truth.Truth.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.params.provider.Arguments.arguments;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+import com.google.cloud.Tuple;
 import com.google.cloud.bigquery.Field;
 import com.google.cloud.bigquery.FieldList;
+import com.google.cloud.bigquery.FieldValue;
 import com.google.cloud.bigquery.LegacySQLTypeName;
 import com.google.cloud.bigquery.Schema;
 import com.google.cloud.bigquery.StandardSQLTypeName;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import java.sql.Array;
+import java.sql.ResultSet;
 import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.sql.Types;
 import java.util.concurrent.Future;
 import java.util.stream.Stream;
+import org.apache.arrow.vector.util.JsonStringArrayList;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -203,57 +209,125 @@ public class BigQueryResultSetMetadataTest {
 
   // Nested Types
 
+  private static Stream<Arguments> timestampArrays() {
+    Tuple<Field, FieldValue> json = arraySchemaAndValue(StandardSQLTypeName.TIMESTAMP, "1", "2");
+    Tuple<Field, JsonStringArrayList<Long>> arrow =
+        arrowArraySchemaAndValue(StandardSQLTypeName.TIMESTAMP, 1_000_000L, 2_000_000L);
+    Field samples = json.x().toBuilder().setName("samples").build();
+    Field dottedIndex = json.x().toBuilder().setName("İndex").build();
+    Field value = json.x().toBuilder().setName("value").build();
+    return Stream.of(
+        arguments(new BigQueryJsonArray(samples, json.y()), "samples", 1),
+        arguments(new BigQueryArrowArray(samples, arrow.y()), "samples", 1),
+        arguments(new BigQueryJsonArray(dottedIndex, json.y()), "İndex", 1),
+        arguments(new BigQueryArrowArray(dottedIndex, arrow.y()), "İndex", 1),
+        arguments(new BigQueryJsonArray(value, json.y()), "value", 2),
+        arguments(new BigQueryArrowArray(value, arrow.y()), "value", 2));
+  }
+
+  @ParameterizedTest
+  @MethodSource("timestampArrays")
+  void arrayResultSetMetadata(Array array, String sourceName, int expectedColumn)
+      throws SQLException {
+    try (ResultSet full = array.getResultSet();
+        ResultSet slice = array.getResultSet(2, 1)) {
+      assertTimestampArrayColumns(full, 1);
+      assertTimestampArrayColumns(slice, 2);
+      assertThat(full.findColumn(sourceName)).isEqualTo(expectedColumn);
+    }
+  }
+
+  private static void assertTimestampArrayColumns(ResultSet rows, int index) throws SQLException {
+    assertThat(rows.next()).isTrue();
+    assertThat(rows.getLong(1)).isEqualTo(index);
+    assertThat(rows.getTimestamp(2)).isEqualTo(new Timestamp(index * 1000L));
+    ResultSetMetaData metadata = rows.getMetaData();
+    assertThat(metadata.getColumnCount()).isEqualTo(2);
+    assertThat(metadata.getColumnClassName(1)).isEqualTo(rows.getObject(1).getClass().getName());
+    assertThat(metadata.getColumnName(1)).isEqualTo("INDEX");
+    assertThat(metadata.getColumnType(1)).isEqualTo(Types.BIGINT);
+    assertThat(metadata.getColumnTypeName(1)).isEqualTo("INT64");
+    assertThat(metadata.getColumnClassName(2)).isEqualTo(rows.getObject(2).getClass().getName());
+    assertThat(metadata.getColumnName(2)).isEqualTo("VALUE");
+    assertThat(metadata.getColumnType(2)).isEqualTo(Types.TIMESTAMP);
+    assertThat(metadata.getColumnTypeName(2)).isEqualTo("TIMESTAMP");
+    assertThat(rows.findColumn(metadata.getColumnLabel(1))).isEqualTo(1);
+    assertThat(rows.findColumn(metadata.getColumnLabel(2))).isEqualTo(2);
+  }
+
+  private static Stream<Array> emptyDecimalArrays() {
+    Field field = tenthField.toBuilder().setMode(Field.Mode.REPEATED).build();
+    return Stream.of(
+        new BigQueryJsonArray(field, arraySchemaAndValue(StandardSQLTypeName.NUMERIC).y()),
+        new BigQueryJsonArray(field, null),
+        new BigQueryArrowArray(field, new JsonStringArrayList<>()),
+        new BigQueryArrowArray(field, null));
+  }
+
+  @ParameterizedTest
+  @MethodSource("emptyDecimalArrays")
+  void emptyArrayRetainsElementPrecisionAndScale(Array array) throws SQLException {
+    try (ResultSet rows = array.getResultSet()) {
+      ResultSetMetaData metadata = rows.getMetaData();
+      assertThat(metadata.getColumnCount()).isEqualTo(2);
+      assertThat(metadata.getColumnType(2)).isEqualTo(Types.NUMERIC);
+      assertThat(metadata.getPrecision(2)).isEqualTo(12);
+      assertThat(metadata.getScale(2)).isEqualTo(9);
+      assertThat(rows.next()).isFalse();
+    }
+  }
+
   @Test
   public void testResultSetMetaDataNestedColType() throws SQLException {
     assertThat(resultSetMetaDataNested).isNotNull();
-    assertThat(resultSetMetaDataNested.getColumnType(1)).isEqualTo(Types.NVARCHAR);
-    assertThat(resultSetMetaDataNested.getColumnClassName(1)).isEqualTo("java.lang.String");
+    assertThat(resultSetMetaDataNested.getColumnType(2)).isEqualTo(Types.NVARCHAR);
+    assertThat(resultSetMetaDataNested.getColumnClassName(2)).isEqualTo("java.lang.String");
   }
 
   @Test
   public void testNestedresultSetMetaDataNestedProperties() throws SQLException {
-    assertThat(resultSetMetaDataNested.getColumnCount()).isEqualTo(1);
-    assertThat(resultSetMetaDataNested.isAutoIncrement(1)).isFalse();
-    assertThat(resultSetMetaDataNested.isSearchable(1)).isTrue();
-    assertThat(resultSetMetaDataNested.isCurrency(1)).isFalse();
-    assertThat(resultSetMetaDataNested.isReadOnly(1)).isFalse();
-    assertThat(resultSetMetaDataNested.isDefinitelyWritable(1)).isFalse();
-    assertThat(resultSetMetaDataNested.isWritable(1)).isTrue();
-    assertThat(resultSetMetaDataNested.isNullable(1)).isEqualTo(ResultSetMetaData.columnNullable);
+    assertThat(resultSetMetaDataNested.getColumnCount()).isEqualTo(2);
+    assertThat(resultSetMetaDataNested.isAutoIncrement(2)).isFalse();
+    assertThat(resultSetMetaDataNested.isSearchable(2)).isTrue();
+    assertThat(resultSetMetaDataNested.isCurrency(2)).isFalse();
+    assertThat(resultSetMetaDataNested.isReadOnly(2)).isFalse();
+    assertThat(resultSetMetaDataNested.isDefinitelyWritable(2)).isFalse();
+    assertThat(resultSetMetaDataNested.isWritable(2)).isTrue();
+    assertThat(resultSetMetaDataNested.isNullable(2)).isEqualTo(ResultSetMetaData.columnNullable);
   }
 
   @Test
   public void testNestedPrecision() throws SQLException {
-    assertThat(resultSetMetaDataNested.getPrecision(1))
+    assertThat(resultSetMetaDataNested.getPrecision(2))
         .isEqualTo(0); // schema doesn't have this info, should be defaulted to 0
   }
 
   @Test
   public void testNestedSigned() throws SQLException {
-    assertThat(resultSetMetaDataNested.isSigned(1)).isFalse();
+    assertThat(resultSetMetaDataNested.isSigned(2)).isFalse();
   }
 
   @Test
   public void testNestedCheckNameLabelCatalog() throws SQLException {
-    assertThat(resultSetMetaDataNested.getColumnLabel(1)).isEqualTo("eight");
-    assertThat(resultSetMetaDataNested.getColumnName(1)).isEqualTo("eight");
-    assertThat(resultSetMetaDataNested.getSchemaName(1)).isEqualTo("");
-    assertThat(resultSetMetaDataNested.getCatalogName(1)).isEqualTo("");
+    assertThat(resultSetMetaDataNested.getColumnLabel(2)).isEqualTo("VALUE");
+    assertThat(resultSetMetaDataNested.getColumnName(2)).isEqualTo("VALUE");
+    assertThat(resultSetMetaDataNested.getSchemaName(2)).isEqualTo("");
+    assertThat(resultSetMetaDataNested.getCatalogName(2)).isEqualTo("");
   }
 
   @Test
   public void testNestedCheckCaseSensitive() throws SQLException {
-    assertThat(resultSetMetaDataNested.isCaseSensitive(1)).isTrue();
+    assertThat(resultSetMetaDataNested.isCaseSensitive(2)).isTrue();
   }
 
   @Test
   public void testNestedScale() throws SQLException {
-    assertThat(resultSetMetaDataNested.getScale(1)).isEqualTo(0L);
+    assertThat(resultSetMetaDataNested.getScale(2)).isEqualTo(0L);
   }
 
   @Test
   public void testNestedColumnDisplaySize() throws SQLException {
-    assertThat(resultSetMetaDataNested.getColumnDisplaySize(1)).isEqualTo(50);
+    assertThat(resultSetMetaDataNested.getColumnDisplaySize(2)).isEqualTo(50);
   }
 
   @Test

@@ -34,19 +34,34 @@ public class BigQueryResultSetMetadata implements ResultSetMetaData {
   private final BigQueryStatement statement;
   private final int columnCount;
   private final boolean enableTimestampPicos;
+  private final boolean isArrayResultSet;
 
   private static final int DEFAULT_DISPLAY_SIZE = 50;
 
-  private BigQueryResultSetMetadata(FieldList schemaFieldList, BigQueryStatement statement) {
+  private BigQueryResultSetMetadata(
+      FieldList schemaFieldList,
+      BigQueryStatement statement,
+      boolean enableTimestampPicos,
+      boolean isArrayResultSet) {
     LOG.finestTrace("<init>");
     this.schemaFieldList = schemaFieldList;
     this.columnCount = schemaFieldList.size();
     this.statement = statement;
-    this.enableTimestampPicos = statement != null && statement.isEnableTimestampPicos();
+    this.enableTimestampPicos = enableTimestampPicos;
+    this.isArrayResultSet = isArrayResultSet;
   }
 
   static BigQueryResultSetMetadata of(FieldList schemaFieldList, BigQueryStatement statement) {
-    return new BigQueryResultSetMetadata(schemaFieldList, statement);
+    return new BigQueryResultSetMetadata(
+        schemaFieldList, statement, statement != null && statement.isEnableTimestampPicos(), false);
+  }
+
+  static BigQueryResultSetMetadata of(BigQueryBaseResultSet resultSet) {
+    return new BigQueryResultSetMetadata(
+        resultSet.schemaFieldList,
+        resultSet.statement,
+        resultSet.enableTimestampPicos,
+        resultSet.isNested);
   }
 
   BigQueryStatement getStatement() {
@@ -247,6 +262,10 @@ public class BigQueryResultSetMetadata implements ResultSetMetaData {
 
   @Override
   public String getColumnClassName(int column) throws SQLException {
+    if (isArrayResultSet && column == 1) {
+      // Both array readers return an Integer from getObject for the index.
+      return Integer.class.getName();
+    }
     if (isPicosecondTimestampColumn(column)) {
       return String.class.getName();
     }
