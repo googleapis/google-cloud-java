@@ -65,6 +65,11 @@ public class BigQueryJdbcException extends SQLException {
         BigQueryJdbcExceptionUtils.formatMessage(message, cause),
         BigQueryJdbcExceptionUtils.sqlStateForCause(cause),
         cause);
+    if (cause instanceof BigQueryJdbcException) {
+      this.bigQueryException = ((BigQueryJdbcException) cause).bigQueryException;
+    } else if (cause instanceof BigQueryException) {
+      this.bigQueryException = (BigQueryException) cause;
+    }
   }
 
   /**

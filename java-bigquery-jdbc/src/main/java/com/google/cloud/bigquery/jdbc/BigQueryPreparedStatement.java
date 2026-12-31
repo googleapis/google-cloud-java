@@ -19,6 +19,7 @@ package com.google.cloud.bigquery.jdbc;
 import com.google.api.gax.retrying.RetrySettings;
 import com.google.api.services.bigquery.model.QueryParameter;
 import com.google.cloud.Tuple;
+import com.google.cloud.bigquery.BigQueryException;
 import com.google.cloud.bigquery.FieldList;
 import com.google.cloud.bigquery.JobStatistics.QueryStatistics;
 import com.google.cloud.bigquery.JobStatistics.QueryStatistics.StatementType;
@@ -48,6 +49,7 @@ import java.io.InputStream;
 import java.io.Reader;
 import java.math.BigDecimal;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.sql.Array;
 import java.sql.Blob;
 import java.sql.Clob;
@@ -75,6 +77,13 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
   private static final BigQueryJdbcCustomLogger LOG =
       new BigQueryJdbcCustomLogger(BigQueryPreparedStatement.class.getName());
   private static final char POSITIONAL_PARAMETER_CHAR = '?';
+  private static final long MAX_SQL_BATCH_RAW_BYTES_SOFT = 1_000_000L;
+  private static final long MAX_SQL_BATCH_RAW_BYTES_HARD = 1_048_576L;
+  private static final long MAX_SQL_BATCH_PARAMS = 10_000L;
+  // Conservative estimate for the JSON jobs.insert request; extra labels/properties add overhead.
+  private static final long MAX_SQL_BATCH_REQUEST_BYTES_SOFT = 8_000_000L;
+  private static final long MAX_SQL_BATCH_REQUEST_BYTES_HARD = 10_000_000L;
+  private static final long SQL_BATCH_CONFIG_OVERHEAD_BYTES = 4_096L;
   // parameterHandler is inherited from BigQueryStatement
   protected final int parameterCount;
   protected String currentQuery;
@@ -477,39 +486,180 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
       }
 
     } else {
-      try {
-        int count = this.batchParameters.size();
-        String combinedSql = formatSqlBatch(this.currentQuery, count);
-        LOG.info("Using individual INSERT query runs.");
-        // executeBatch in PreparedStatement is used for BulkInsert/DML.
-        // If not correct Type, fails later.
-        runQuery(combinedSql, getStandardBatchJobConfiguration(combinedSql));
-        int i = 0;
-        while (getUpdateCount() != -1 && i < count) {
-          result[i] = getUpdateCount();
-          getMoreResults();
-          i++;
+      List<ArrayList<BigQueryJdbcParameter>> rows = new ArrayList<>(this.batchParameters);
+      this.batchParameters.clear();
+      int totalRows = rows.size();
+      List<SqlChunk> chunks = planSqlChunks(this.currentQuery, rows, this.isEnableTimestampPicos());
+      LOG.info("Using individual INSERT query runs.");
+      // executeBatch in PreparedStatement is used for BulkInsert/DML.
+      // If not correct Type, fails later.
+      // Materialize chunk SQL lazily (at most one active script <= 1 MB) to avoid OOM on large
+      // multi-chunk batches, reusing the last string when consecutive chunks have equal row count.
+      String terminated = null;
+      int lastSqlRows = 0;
+      String lastChunkSql = null;
+      for (SqlChunk chunk : chunks) {
+        try {
+          if (chunk.rowCount != lastSqlRows) {
+            if (chunk.rowCount == 1) {
+              lastChunkSql = this.currentQuery;
+            } else {
+              if (terminated == null) {
+                terminated = SqlTextUtility.terminateStatement(this.currentQuery);
+              }
+              lastChunkSql = Strings.repeat(terminated, chunk.rowCount);
+            }
+            lastSqlRows = chunk.rowCount;
+          }
+          QueryJobConfiguration config =
+              getStandardBatchJobConfiguration(lastChunkSql, chunk.parameters);
+          runQuery(lastChunkSql, config);
+          int i = 0;
+          while (getUpdateCount() != -1 && i < chunk.rowCount) {
+            result[chunk.startRow + i] = getUpdateCount();
+            getMoreResults();
+            i++;
+          }
+        } catch (SQLException | BigQueryException ex) {
+          throw new BigQueryJdbcException(
+              String.format(
+                  "SQL error during batch execution (first %d of %d rows executed in prior chunks;"
+                      + " up to %d more in the failing chunk may have executed; executed rows are"
+                      + " committed unless a transaction is active).",
+                  chunk.startRow, totalRows, chunk.rowCount),
+              ex);
         }
-        recordFeature(DriverFeature.DRIVER_FEATURE_BATCH_OPERATIONS);
-        return result;
-      } catch (BigQueryJdbcException e) {
-        throw e;
-      } catch (SQLException e) {
-        throw new BigQueryJdbcException("SQL error during individual INSERT batch", e);
-      } finally {
-        this.batchParameters.clear();
       }
+      recordFeature(DriverFeature.DRIVER_FEATURE_BATCH_OPERATIONS);
+      return result;
     }
   }
 
-  static String formatSqlBatch(String sql, int count) throws BigQueryJdbcException {
-    String terminated = SqlTextUtility.terminateStatement(sql);
-    if ((long) terminated.length() * count > Integer.MAX_VALUE) {
+  static final class SqlChunk {
+    final List<QueryParameterValue> parameters;
+    final int startRow;
+    final int rowCount;
+
+    SqlChunk(List<QueryParameterValue> parameters, int startRow, int rowCount) {
+      this.parameters = parameters;
+      this.startRow = startRow;
+      this.rowCount = rowCount;
+    }
+  }
+
+  static List<SqlChunk> planSqlChunks(
+      String sql, List<ArrayList<BigQueryJdbcParameter>> rows, boolean enableTimestampPicos)
+      throws BigQueryJdbcException {
+    if (sql.isEmpty()) {
+      throw new BigQueryJdbcException("SQL batch statement cannot be empty.");
+    }
+    long singleRawBytes = sql.getBytes(StandardCharsets.UTF_8).length;
+    if (singleRawBytes > MAX_SQL_BATCH_RAW_BYTES_HARD) {
       throw new BigQueryJdbcException(
           String.format(
-              "Combined SQL batch length exceeds maximum string capacity (%d rows).", count));
+              "Batch row 1 SQL length exceeds maximum %d UTF-8 bytes (%d bytes).",
+              MAX_SQL_BATCH_RAW_BYTES_HARD, singleRawBytes));
     }
-    return Strings.repeat(terminated, count);
+    long singleJsonBytes = jsonEscapedUtf8Bytes(sql);
+    boolean multiRow = rows.size() > 1;
+    String terminated = multiRow ? SqlTextUtility.terminateStatement(sql) : sql;
+    long terminatedRawBytes =
+        multiRow ? terminated.getBytes(StandardCharsets.UTF_8).length : singleRawBytes;
+    long terminatedJsonBytes = multiRow ? jsonEscapedUtf8Bytes(terminated) : singleJsonBytes;
+
+    List<SqlChunk> chunks = new ArrayList<>();
+    List<QueryParameterValue> chunkParams = new ArrayList<>();
+    int chunkStart = 0;
+    int chunkRows = 0;
+    long chunkParamBytes = 0L;
+
+    for (int rowIndex = 0; rowIndex < rows.size(); rowIndex++) {
+      ArrayList<BigQueryJdbcParameter> row = rows.get(rowIndex);
+      if (row.size() > MAX_SQL_BATCH_PARAMS) {
+        throw new BigQueryJdbcException(
+            String.format(
+                "Batch row %d parameter count exceeds maximum %d (%d parameters).",
+                rowIndex + 1, MAX_SQL_BATCH_PARAMS, row.size()));
+      }
+      List<QueryParameterValue> rowParams = new ArrayList<>(row.size());
+      long rowParamBytes = 0L;
+      for (BigQueryJdbcParameter parameter : row) {
+        Object formatted =
+            BigQueryParameterHandler.formatValueForQueryParameter(
+                parameter.getValue(), parameter.getSqlType(), enableTimestampPicos);
+        QueryParameterValue paramValue = QueryParameterValue.of(formatted, parameter.getSqlType());
+        String wire = paramValue.getValue();
+        rowParamBytes += wire == null ? 64L : jsonEscapedUtf8Bytes(wire) + 128L;
+        long singleRequestBytes = SQL_BATCH_CONFIG_OVERHEAD_BYTES + singleJsonBytes + rowParamBytes;
+        if (singleRequestBytes > MAX_SQL_BATCH_REQUEST_BYTES_HARD) {
+          throw new BigQueryJdbcException(
+              String.format(
+                  "Batch row %d estimated request size exceeds maximum %d bytes (at least %d"
+                      + " bytes).",
+                  rowIndex + 1, MAX_SQL_BATCH_REQUEST_BYTES_HARD, singleRequestBytes));
+        }
+        rowParams.add(paramValue);
+      }
+
+      if (chunkRows > 0) {
+        int nextRows = chunkRows + 1;
+        long nextRawBytes = terminatedRawBytes * nextRows;
+        long nextParamCount = (long) chunkParams.size() + rowParams.size();
+        long nextRequestBytes =
+            SQL_BATCH_CONFIG_OVERHEAD_BYTES
+                + (terminatedJsonBytes * nextRows)
+                + chunkParamBytes
+                + rowParamBytes;
+        if (nextRawBytes > MAX_SQL_BATCH_RAW_BYTES_SOFT
+            || nextParamCount > MAX_SQL_BATCH_PARAMS
+            || nextRequestBytes > MAX_SQL_BATCH_REQUEST_BYTES_SOFT) {
+          chunks.add(new SqlChunk(chunkParams, chunkStart, chunkRows));
+          chunkParams = new ArrayList<>();
+          chunkStart = rowIndex;
+          chunkRows = 0;
+          chunkParamBytes = 0L;
+        }
+      }
+
+      chunkParams.addAll(rowParams);
+      chunkRows++;
+      chunkParamBytes += rowParamBytes;
+    }
+
+    if (chunkRows > 0) {
+      chunks.add(new SqlChunk(chunkParams, chunkStart, chunkRows));
+    }
+    return chunks;
+  }
+
+  private static long jsonEscapedUtf8Bytes(String value) {
+    long bytes = 0L;
+    int len = value.length();
+    for (int i = 0; i < len; i++) {
+      char c = value.charAt(i);
+      if (c < 0x80) {
+        if (c == '"' || c == '\\' || c == '\b' || c == '\f' || c == '\n' || c == '\r'
+            || c == '\t') {
+          bytes += 2L;
+        } else if (c < 0x20) {
+          bytes += 6L;
+        } else {
+          bytes += 1L;
+        }
+      } else if (c < 0x800) {
+        bytes += 2L;
+      } else if (c == '\u2028' || c == '\u2029') {
+        bytes += 6L;
+      } else if (Character.isHighSurrogate(c)
+          && i + 1 < len
+          && Character.isLowSurrogate(value.charAt(i + 1))) {
+        bytes += 4L;
+        i++;
+      } else {
+        bytes += 3L;
+      }
+    }
+    return bytes;
   }
 
   private long bulkInsertWithWriteAPI(BigQueryWriteClient bigQueryWriteClient)
@@ -598,26 +748,13 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
     return jobConfiguration.build();
   }
 
-  QueryJobConfiguration getStandardBatchJobConfiguration(String query) throws SQLException {
+  QueryJobConfiguration getStandardBatchJobConfiguration(
+      String query, List<QueryParameterValue> parameters) {
     LOG.finer("++enter++");
     QueryJobConfiguration.Builder jobConfiguration = getJobConfig(query);
     jobConfiguration.setParameterMode("POSITIONAL");
     jobConfiguration.setPriority(QueryJobConfiguration.Priority.BATCH);
-    int index = 0;
-    while (!this.batchParameters.isEmpty()) {
-      ArrayList<BigQueryJdbcParameter> parameterList = this.batchParameters.poll();
-
-      for (BigQueryJdbcParameter parameter : parameterList) {
-        Object parameterValue =
-            BigQueryParameterHandler.formatValueForQueryParameter(
-                parameter.getValue(), parameter.getSqlType(), this.isEnableTimestampPicos());
-        StandardSQLTypeName sqlType = parameter.getSqlType();
-        LOG.finer(
-            "Parameter %s of type %s at index %s added to QueryJobConfiguration",
-            parameterValue, sqlType, index++);
-        jobConfiguration.addPositionalParameter(QueryParameterValue.of(parameterValue, sqlType));
-      }
-    }
+    jobConfiguration.setPositionalParameters(parameters);
     return jobConfiguration.build();
   }
 
