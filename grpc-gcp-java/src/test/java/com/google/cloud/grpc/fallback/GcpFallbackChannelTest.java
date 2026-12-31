@@ -2611,6 +2611,42 @@ public class GcpFallbackChannelTest {
   }
 
   @Test
+  @SuppressWarnings({"unchecked", "rawtypes"})
+  public void testSharedState_shutdownDuringInitCancelsProbesWithExternalExecutor() {
+    ScheduledExecutorService externalExec = mock(ScheduledExecutorService.class);
+    ScheduledFuture<?> primaryFuture = mock(ScheduledFuture.class);
+    ScheduledFuture<?> fallbackFuture = mock(ScheduledFuture.class);
+    GcpFallbackState sharedState = new GcpFallbackState();
+    when(externalExec.scheduleWithFixedDelay(
+            any(Runnable.class), anyLong(), eq(5_000L), eq(MILLISECONDS)))
+        .thenReturn((ScheduledFuture) primaryFuture);
+    when(externalExec.scheduleWithFixedDelay(
+            any(Runnable.class), anyLong(), eq(10_000L), eq(MILLISECONDS)))
+        .thenAnswer(
+            invocation -> {
+              // Simulate sharedState shutting down before registerChannel(this) runs.
+              sharedState.shutdown();
+              return fallbackFuture;
+            });
+
+    GcpFallbackChannelOptions options =
+        getDefaultOptionsBuilder()
+            .setSharedState(sharedState)
+            .setSharedExecutorService(externalExec)
+            .setPrimaryProbingFunction(channel -> "")
+            .setPrimaryProbingInterval(Duration.ofSeconds(5))
+            .setFallbackProbingFunction(channel -> "")
+            .setFallbackProbingInterval(Duration.ofSeconds(10))
+            .build();
+    newChannel(options);
+
+    assertEquals(0, sharedState.getRegisteredChannelCount());
+    verify(primaryFuture).cancel(false);
+    verify(fallbackFuture).cancel(false);
+    verify(externalExec, never()).shutdown();
+  }
+
+  @Test
   public void
       testSharedState_fallbackLessChannelDoesNotIncrementPrimaryCountersDuringPoolFallback() {
     ScheduledExecutorService mockExec = mock(ScheduledExecutorService.class);

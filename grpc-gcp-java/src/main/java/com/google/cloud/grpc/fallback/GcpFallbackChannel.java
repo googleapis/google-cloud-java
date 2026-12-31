@@ -435,7 +435,9 @@ public class GcpFallbackChannel extends ManagedChannel {
 
       // Register last so this channel is not published to fallbackState until scheduling succeeds.
       if (this.fallbackChannel != null && this.primaryChannel != null) {
-        fallbackState.registerChannel(this);
+        if (!fallbackState.registerChannel(this)) {
+          cancelProbes(false);
+        }
       }
     } catch (RuntimeException e) {
       synchronized (this) {
