@@ -331,9 +331,11 @@ public class GapicSpannerRpc implements SpannerRpc {
   private final int numChannels;
   private final boolean isGrpcGcpExtensionEnabled;
   private final boolean isDynamicChannelPoolEnabled;
+  private final SessionSourceRegistry sessionRegistry = new SessionSourceRegistry();
   @Nullable private final KeyAwareChannel keyAwareChannel;
   @Nullable private final GcpManagedChannel grpcGcpChannel;
   @Nullable private final DynamicChannelPoolPrimer channelPrimer;
+  @Nullable private final GcpFallbackProber fallbackProber;
   @Nullable private final BuiltInChannelPoolMetrics builtInChannelPoolMetrics;
 
   private final GrpcCallContext baseGrpcCallContext;
@@ -405,6 +407,8 @@ public class GapicSpannerRpc implements SpannerRpc {
       CredentialsProvider credentialsProvider =
           GrpcTransportOptions.setUpCredentialsProvider(options);
       this.channelPrimer = createChannelPrimer(options, credentialsProvider);
+      this.fallbackProber =
+          createFallbackProber(options, isGcpFallbackEnabled(options, isEnableDirectAccess));
 
       TransportChannelProvider channelProvider =
           createTransportChannelProvider(
@@ -412,16 +416,18 @@ public class GapicSpannerRpc implements SpannerRpc {
               headerProviderWithUserAgent,
               credentialsProvider,
               isEnableDirectAccess,
-              builtInChannelPoolMetrics);
+              builtInChannelPoolMetrics,
+              /* enableRecoveryProbing= */ fallbackProber != null);
       TransportChannelProvider adminChannelProvider =
-          builtInChannelPoolMetrics == null
+          builtInChannelPoolMetrics == null && fallbackProber == null
               ? channelProvider
               : createTransportChannelProvider(
                   options,
                   headerProviderWithUserAgent,
                   credentialsProvider,
                   isEnableDirectAccess,
-                  /* builtInChannelPoolMetrics= */ null);
+                  /* builtInChannelPoolMetrics= */ null,
+                  /* enableRecoveryProbing= */ false);
       boolean enableLocationApi = options.isEnableLocationApi();
 
       spannerWatchdog =
@@ -596,12 +602,14 @@ public class GapicSpannerRpc implements SpannerRpc {
         // is actually running.
         checkEmulatorConnection(options, channelProvider, credentialsProvider, emulatorHost);
       } catch (Exception e) {
+        this.fallbackStates.forEach(GcpFallbackState::shutdownNow);
         throw asSpannerException(e);
       }
     } else {
       this.keyAwareChannel = null;
       this.grpcGcpChannel = null;
       this.channelPrimer = null;
+      this.fallbackProber = null;
       this.databaseAdminStub = null;
       this.instanceAdminStub = null;
       this.spannerStub = null;
@@ -619,21 +627,26 @@ public class GapicSpannerRpc implements SpannerRpc {
     }
   }
 
+  private static boolean isGcpFallbackEnabled(
+      SpannerOptions options, boolean isEnableDirectAccess) {
+    return options.getChannelProvider() == null
+        && isEnableDirectAccess
+        && options.isEnableGcpFallback();
+  }
+
   private TransportChannelProvider createTransportChannelProvider(
       SpannerOptions options,
       HeaderProvider headerProviderWithUserAgent,
       CredentialsProvider credentialsProvider,
       boolean isEnableDirectAccess,
-      @Nullable BuiltInChannelPoolMetrics builtInChannelPoolMetrics) {
+      @Nullable BuiltInChannelPoolMetrics builtInChannelPoolMetrics,
+      boolean enableRecoveryProbing) {
     InstantiatingGrpcChannelProvider.Builder defaultChannelProviderBuilder =
         createBaseChannelProviderBuilder(
             options, headerProviderWithUserAgent, isEnableDirectAccess);
     GrpcGcpEndpointChannelConfigurator endpointChannelConfigurator =
         createGrpcGcpEndpointChannelConfigurator(defaultChannelProviderBuilder, options);
-    boolean useGcpFallback =
-        options.getChannelProvider() == null
-            && isEnableDirectAccess
-            && options.isEnableGcpFallback();
+    boolean useGcpFallback = isGcpFallbackEnabled(options, isEnableDirectAccess);
     if (useGcpFallback) {
       setupGcpFallback(
           defaultChannelProviderBuilder,
@@ -641,7 +654,8 @@ public class GapicSpannerRpc implements SpannerRpc {
           headerProviderWithUserAgent,
           credentialsProvider,
           channelPrimer,
-          builtInChannelPoolMetrics);
+          builtInChannelPoolMetrics,
+          enableRecoveryProbing);
     } else {
       maybeEnableGrpcGcpExtension(
           defaultChannelProviderBuilder,
@@ -718,13 +732,28 @@ public class GapicSpannerRpc implements SpannerRpc {
   GcpFallbackChannelOptions createFallbackChannelOptions(
       GcpFallbackOpenTelemetry fallbackTelemetry,
       int minFailedCalls,
-      @Nullable GcpFallbackState fallbackState) {
-    return GcpFallbackChannelOptions.newBuilder()
-        .setSharedState(fallbackState)
-        .setMinFailedCalls(minFailedCalls)
-        .setPeriod(Duration.ofMinutes(3))
-        .setGcpFallbackOpenTelemetry(fallbackTelemetry)
-        .build();
+      @Nullable GcpFallbackState fallbackState,
+      boolean enableRecoveryProbing) {
+    boolean useProber = enableRecoveryProbing && fallbackProber != null;
+    GcpFallbackChannelOptions.Builder builder =
+        GcpFallbackChannelOptions.newBuilder()
+            .setSharedState(fallbackState)
+            .setMinFailedCalls(minFailedCalls)
+            // Use a shorter 1m evaluation window when recovery is enabled for faster
+            // failover/re-failover detection.
+            .setPeriod(useProber ? Duration.ofMinutes(1) : Duration.ofMinutes(3))
+            .setGcpFallbackOpenTelemetry(fallbackTelemetry);
+    if (useProber) {
+      builder
+          .setPrimaryProbingFunction(fallbackProber)
+          .setPrimaryProbingInterval(Duration.ofMinutes(1))
+          .setMinPrimaryProbeSuccessCount(10)
+          // Disable the separate duration floor (builder defaults to 3m) so recovery triggers on
+          // the 10th consecutive passing probe at a 1m interval.
+          .setMinPrimaryProbeSuccessDuration(Duration.ZERO)
+          .setEnableRecovery(true);
+    }
+    return builder.build();
   }
 
   @VisibleForTesting
@@ -790,7 +819,8 @@ public class GapicSpannerRpc implements SpannerRpc {
       final HeaderProvider headerProviderWithUserAgent,
       final CredentialsProvider credentialsProvider,
       @Nullable final DynamicChannelPoolPrimer channelPrimer,
-      @Nullable final BuiltInChannelPoolMetrics builtInChannelPoolMetrics) {
+      @Nullable final BuiltInChannelPoolMetrics builtInChannelPoolMetrics,
+      final boolean enableRecoveryProbing) {
     InstantiatingGrpcChannelProvider.Builder cloudPathProviderBuilder =
         createBaseChannelProviderBuilder(
             options, headerProviderWithUserAgent, /* isEnableDirectAccess= */ false);
@@ -845,7 +875,8 @@ public class GapicSpannerRpc implements SpannerRpc {
                   cloudPathBuilder,
                   fallbackTelemetry,
                   channelPrimer,
-                  builtInChannelPoolMetrics)
+                  builtInChannelPoolMetrics,
+                  enableRecoveryProbing)
               : wrapGrpcGcpPoolsInFallbackChannel(
                   options,
                   builder,
@@ -894,14 +925,15 @@ public class GapicSpannerRpc implements SpannerRpc {
       ManagedChannelBuilder<?> cloudPathBuilder,
       GcpFallbackOpenTelemetry fallbackTelemetry,
       @Nullable DynamicChannelPoolPrimer channelPrimer,
-      @Nullable BuiltInChannelPoolMetrics builtInChannelPoolMetrics) {
+      @Nullable BuiltInChannelPoolMetrics builtInChannelPoolMetrics,
+      boolean enableRecoveryProbing) {
     boolean usePool = options.isGrpcGcpExtensionEnabled();
     ManagedChannelBuilder<?> fallbackChannelBuilder =
         new FallbackChannelBuilder(
             directPathBuilder,
             cloudPathBuilder,
             createFallbackChannelOptions(
-                fallbackTelemetry, 1, usePool ? newFallbackState() : null));
+                fallbackTelemetry, 1, usePool ? newFallbackState() : null, enableRecoveryProbing));
     return usePool
         ? wrapInGrpcGcpPool(
             fallbackChannelBuilder,
@@ -944,7 +976,8 @@ public class GapicSpannerRpc implements SpannerRpc {
     return new FallbackChannelBuilder(
         primaryBuilder,
         fallbackBuilder,
-        createFallbackChannelOptions(fallbackTelemetry, 1, /* fallbackState= */ null));
+        createFallbackChannelOptions(
+            fallbackTelemetry, 1, /* fallbackState= */ null, /* enableRecoveryProbing= */ false));
   }
 
   private static ManagedChannelBuilder<?> wrapInGrpcGcpPool(
@@ -976,7 +1009,8 @@ public class GapicSpannerRpc implements SpannerRpc {
     return defaultChannelProviderBuilder;
   }
 
-  private InstantiatingGrpcChannelProvider.Builder createBaseChannelProviderBuilder(
+  @VisibleForTesting
+  InstantiatingGrpcChannelProvider.Builder createBaseChannelProviderBuilder(
       final SpannerOptions options,
       final HeaderProvider headerProviderWithUserAgent,
       boolean isEnableDirectAccess) {
@@ -1047,6 +1081,7 @@ public class GapicSpannerRpc implements SpannerRpc {
       return null;
     }
     return new DynamicChannelPoolPrimer(
+        sessionRegistry,
         metadataProvider,
         projectName,
         requestIdCreator,
@@ -1054,6 +1089,23 @@ public class GapicSpannerRpc implements SpannerRpc {
         // The options already contain the merged prime timeout, including a user-provided one.
         DynamicChannelPoolPrimer.rpcDeadlineFor(
             options.getGcpChannelPoolOptions().getChannelPrimeTimeout()));
+  }
+
+  @Nullable
+  private GcpFallbackProber createFallbackProber(SpannerOptions options, boolean useGcpFallback) {
+    if (!useGcpFallback
+        || !options.isGrpcGcpExtensionEnabled()
+        || !options.isEnableGcpFallbackRecovery()) {
+      return null;
+    }
+    return new GcpFallbackProber(
+        sessionRegistry,
+        metadataProvider,
+        projectName,
+        requestIdCreator,
+        callCredentialsProvider,
+        leaderAwareRoutingEnabled,
+        GcpFallbackProber.DEFAULT_PROBE_DEADLINE);
   }
 
   @VisibleForTesting
@@ -1082,6 +1134,17 @@ public class GapicSpannerRpc implements SpannerRpc {
   @Nullable
   DynamicChannelPoolPrimer getChannelPrimer() {
     return channelPrimer;
+  }
+
+  @VisibleForTesting
+  @Nullable
+  GcpFallbackProber getFallbackProber() {
+    return fallbackProber;
+  }
+
+  @VisibleForTesting
+  SessionSourceRegistry getSessionRegistry() {
+    return sessionRegistry;
   }
 
   // Enhance gRPC-GCP options with metrics and dynamic channel pool configuration.
@@ -2319,15 +2382,15 @@ public class GapicSpannerRpc implements SpannerRpc {
 
   @Override
   public void registerChannelPrimeSessionSource(ChannelPrimeSessionSource source) {
-    if (channelPrimer != null) {
-      channelPrimer.registerPrimeSessionSource(source);
+    if (channelPrimer != null || fallbackProber != null) {
+      sessionRegistry.register(source);
     }
   }
 
   @Override
   public void unregisterChannelPrimeSessionSource(ChannelPrimeSessionSource source) {
-    if (channelPrimer != null) {
-      channelPrimer.unregisterPrimeSessionSource(source);
+    if (channelPrimer != null || fallbackProber != null) {
+      sessionRegistry.unregister(source);
     }
   }
 
@@ -2891,7 +2954,8 @@ public class GapicSpannerRpc implements SpannerRpc {
       this.instanceAdminStub.close();
       this.databaseAdminStub.close();
       this.spannerWatchdog.shutdown();
-      this.fallbackStates.forEach(GcpFallbackState::shutdown);
+      // Interrupt in-flight probes so graceful shutdown does not wait on a probe deadline.
+      this.fallbackStates.forEach(GcpFallbackState::shutdownNow);
 
       try {
         this.spannerStub.awaitTermination(10L, TimeUnit.SECONDS);
