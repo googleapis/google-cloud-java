@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Google LLC
+ * Copyright 2027 Google LLC
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -304,7 +304,7 @@ public enum OperationState implements com.google.protobuf.ProtocolMessageEnum {
   }
 
   public static com.google.protobuf.Descriptors.EnumDescriptor getDescriptor() {
-    return com.google.cloud.auditmanager.v1.V1mainProto.getDescriptor().getEnumTypes().get(0);
+    return com.google.cloud.auditmanager.v1.V1mainProto.getDescriptor().getEnumTypes().get(2);
   }
 
   private static final OperationState[] VALUES = values();

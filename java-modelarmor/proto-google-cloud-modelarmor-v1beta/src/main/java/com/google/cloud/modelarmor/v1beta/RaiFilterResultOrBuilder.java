@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Google LLC
+ * Copyright 2027 Google LLC
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -167,9 +167,9 @@ public interface RaiFilterResultOrBuilder
    *
    *
    * <pre>
-   * The map of RAI filter results where key is RAI filter type - either of
-   * "sexually_explicit", "hate_speech", "harassment", "dangerous", "violence",
-   * "sexually_suggestive".
+   * The map of RAI filter results where the key is the RAI filter type and the
+   * value is the RAI filter's result. Allowed keys are "sexually_explicit",
+   * "hate_speech", "harassment", and "dangerous".
    * </pre>
    *
    * <code>
@@ -182,9 +182,9 @@ public interface RaiFilterResultOrBuilder
    *
    *
    * <pre>
-   * The map of RAI filter results where key is RAI filter type - either of
-   * "sexually_explicit", "hate_speech", "harassment", "dangerous", "violence",
-   * "sexually_suggestive".
+   * The map of RAI filter results where the key is the RAI filter type and the
+   * value is the RAI filter's result. Allowed keys are "sexually_explicit",
+   * "hate_speech", "harassment", and "dangerous".
    * </pre>
    *
    * <code>
@@ -203,9 +203,9 @@ public interface RaiFilterResultOrBuilder
    *
    *
    * <pre>
-   * The map of RAI filter results where key is RAI filter type - either of
-   * "sexually_explicit", "hate_speech", "harassment", "dangerous", "violence",
-   * "sexually_suggestive".
+   * The map of RAI filter results where the key is the RAI filter type and the
+   * value is the RAI filter's result. Allowed keys are "sexually_explicit",
+   * "hate_speech", "harassment", and "dangerous".
    * </pre>
    *
    * <code>
@@ -220,9 +220,9 @@ public interface RaiFilterResultOrBuilder
    *
    *
    * <pre>
-   * The map of RAI filter results where key is RAI filter type - either of
-   * "sexually_explicit", "hate_speech", "harassment", "dangerous", "violence",
-   * "sexually_suggestive".
+   * The map of RAI filter results where the key is the RAI filter type and the
+   * value is the RAI filter's result. Allowed keys are "sexually_explicit",
+   * "hate_speech", "harassment", and "dangerous".
    * </pre>
    *
    * <code>
@@ -240,9 +240,9 @@ public interface RaiFilterResultOrBuilder
    *
    *
    * <pre>
-   * The map of RAI filter results where key is RAI filter type - either of
-   * "sexually_explicit", "hate_speech", "harassment", "dangerous", "violence",
-   * "sexually_suggestive".
+   * The map of RAI filter results where the key is the RAI filter type and the
+   * value is the RAI filter's result. Allowed keys are "sexually_explicit",
+   * "hate_speech", "harassment", and "dangerous".
    * </pre>
    *
    * <code>

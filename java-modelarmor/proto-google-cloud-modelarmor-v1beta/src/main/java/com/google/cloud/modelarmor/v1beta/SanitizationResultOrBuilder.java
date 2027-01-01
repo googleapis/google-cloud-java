@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Google LLC
+ * Copyright 2027 Google LLC
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -75,7 +75,7 @@ public interface SanitizationResultOrBuilder
    *
    * <pre>
    * Output only. Results for all filters where the key is the filter name -
-   * either of "csam", "malicious_uris", "rai", "pi_and_jailbreak" ,"sdp".
+   * either of "csam", "malicious_uris", "rai", "pi_and_jailbreak", "sdp".
    * </pre>
    *
    * <code>
@@ -89,7 +89,7 @@ public interface SanitizationResultOrBuilder
    *
    * <pre>
    * Output only. Results for all filters where the key is the filter name -
-   * either of "csam", "malicious_uris", "rai", "pi_and_jailbreak" ,"sdp".
+   * either of "csam", "malicious_uris", "rai", "pi_and_jailbreak", "sdp".
    * </pre>
    *
    * <code>
@@ -108,7 +108,7 @@ public interface SanitizationResultOrBuilder
    *
    * <pre>
    * Output only. Results for all filters where the key is the filter name -
-   * either of "csam", "malicious_uris", "rai", "pi_and_jailbreak" ,"sdp".
+   * either of "csam", "malicious_uris", "rai", "pi_and_jailbreak", "sdp".
    * </pre>
    *
    * <code>
@@ -123,7 +123,7 @@ public interface SanitizationResultOrBuilder
    *
    * <pre>
    * Output only. Results for all filters where the key is the filter name -
-   * either of "csam", "malicious_uris", "rai", "pi_and_jailbreak" ,"sdp".
+   * either of "csam", "malicious_uris", "rai", "pi_and_jailbreak", "sdp".
    * </pre>
    *
    * <code>
@@ -141,7 +141,7 @@ public interface SanitizationResultOrBuilder
    *
    * <pre>
    * Output only. Results for all filters where the key is the filter name -
-   * either of "csam", "malicious_uris", "rai", "pi_and_jailbreak" ,"sdp".
+   * either of "csam", "malicious_uris", "rai", "pi_and_jailbreak", "sdp".
    * </pre>
    *
    * <code>

@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Google LLC
+ * Copyright 2027 Google LLC
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -235,4 +235,30 @@ public interface SdpInspectResultOrBuilder
    * @return The findingsTruncated.
    */
   boolean getFindingsTruncated();
+
+  /**
+   *
+   *
+   * <pre>
+   * Contains text extracted from the image, if applicable.
+   * </pre>
+   *
+   * <code>string extracted_image_text = 6;</code>
+   *
+   * @return The extractedImageText.
+   */
+  java.lang.String getExtractedImageText();
+
+  /**
+   *
+   *
+   * <pre>
+   * Contains text extracted from the image, if applicable.
+   * </pre>
+   *
+   * <code>string extracted_image_text = 6;</code>
+   *
+   * @return The bytes for extractedImageText.
+   */
+  com.google.protobuf.ByteString getExtractedImageTextBytes();
 }

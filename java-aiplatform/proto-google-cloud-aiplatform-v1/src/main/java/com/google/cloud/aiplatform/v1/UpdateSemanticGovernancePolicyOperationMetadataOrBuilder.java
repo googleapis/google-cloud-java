@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Google LLC
+ * Copyright 2027 Google LLC
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -71,7 +71,8 @@ public interface UpdateSemanticGovernancePolicyOperationMetadataOrBuilder
    * Not set if the check isn't enabled for the project. `state` is SKIPPED
    * when the request set `ignore_conflicts`, the policy isn't one the check
    * compares, or the update didn't change `natural_language_constraint`,
-   * `mcp_tools` or `agent`.
+   * `mcp_tools` or `agent`. For example, switching the policy between dry run
+   * and enforced doesn't run the check.
    * </pre>
    *
    * <code>
@@ -90,7 +91,8 @@ public interface UpdateSemanticGovernancePolicyOperationMetadataOrBuilder
    * Not set if the check isn't enabled for the project. `state` is SKIPPED
    * when the request set `ignore_conflicts`, the policy isn't one the check
    * compares, or the update didn't change `natural_language_constraint`,
-   * `mcp_tools` or `agent`.
+   * `mcp_tools` or `agent`. For example, switching the policy between dry run
+   * and enforced doesn't run the check.
    * </pre>
    *
    * <code>
@@ -109,7 +111,8 @@ public interface UpdateSemanticGovernancePolicyOperationMetadataOrBuilder
    * Not set if the check isn't enabled for the project. `state` is SKIPPED
    * when the request set `ignore_conflicts`, the policy isn't one the check
    * compares, or the update didn't change `natural_language_constraint`,
-   * `mcp_tools` or `agent`.
+   * `mcp_tools` or `agent`. For example, switching the policy between dry run
+   * and enforced doesn't run the check.
    * </pre>
    *
    * <code>

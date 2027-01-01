@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Google LLC
+ * Copyright 2027 Google LLC
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -199,4 +199,93 @@ public interface FilterConfigOrBuilder
    */
   com.google.cloud.modelarmor.v1beta.MaliciousUriFilterSettingsOrBuilder
       getMaliciousUriFilterSettingsOrBuilder();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Settings for customizing filter rules.
+   * Note: This field is not supported in FloorSetting.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.modelarmor.v1beta.FilterRuleSettings filter_rule_settings = 7 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the filterRuleSettings field is set.
+   */
+  boolean hasFilterRuleSettings();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Settings for customizing filter rules.
+   * Note: This field is not supported in FloorSetting.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.modelarmor.v1beta.FilterRuleSettings filter_rule_settings = 7 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The filterRuleSettings.
+   */
+  com.google.cloud.modelarmor.v1beta.FilterRuleSettings getFilterRuleSettings();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Settings for customizing filter rules.
+   * Note: This field is not supported in FloorSetting.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.modelarmor.v1beta.FilterRuleSettings filter_rule_settings = 7 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  com.google.cloud.modelarmor.v1beta.FilterRuleSettingsOrBuilder getFilterRuleSettingsOrBuilder();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Child sexual abuse material (CSAM) filter settings.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.modelarmor.v1beta.CsamFilterSettings csam_filter_settings = 9 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the csamFilterSettings field is set.
+   */
+  boolean hasCsamFilterSettings();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Child sexual abuse material (CSAM) filter settings.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.modelarmor.v1beta.CsamFilterSettings csam_filter_settings = 9 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The csamFilterSettings.
+   */
+  com.google.cloud.modelarmor.v1beta.CsamFilterSettings getCsamFilterSettings();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Child sexual abuse material (CSAM) filter settings.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.modelarmor.v1beta.CsamFilterSettings csam_filter_settings = 9 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  com.google.cloud.modelarmor.v1beta.CsamFilterSettingsOrBuilder getCsamFilterSettingsOrBuilder();
 }

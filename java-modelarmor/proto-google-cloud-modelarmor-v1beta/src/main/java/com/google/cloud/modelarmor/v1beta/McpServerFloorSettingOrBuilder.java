@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Google LLC
+ * Copyright 2027 Google LLC
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -94,72 +94,6 @@ public interface McpServerFloorSettingOrBuilder
    * @return The enableCloudLogging.
    */
   boolean getEnableCloudLogging();
-
-  /**
-   *
-   *
-   * <pre>
-   * Optional. List of MCP servers for which the MCP floor setting is
-   * applicable. Examples: "bigquery.googleapis.com/mcp",
-   * "run.googleapis.com/mcp" Empty list denotes that the floor setting is
-   * applicable to all MCP servers.
-   * </pre>
-   *
-   * <code>repeated string apis = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
-   *
-   * @return A list containing the apis.
-   */
-  java.util.List<java.lang.String> getApisList();
-
-  /**
-   *
-   *
-   * <pre>
-   * Optional. List of MCP servers for which the MCP floor setting is
-   * applicable. Examples: "bigquery.googleapis.com/mcp",
-   * "run.googleapis.com/mcp" Empty list denotes that the floor setting is
-   * applicable to all MCP servers.
-   * </pre>
-   *
-   * <code>repeated string apis = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
-   *
-   * @return The count of apis.
-   */
-  int getApisCount();
-
-  /**
-   *
-   *
-   * <pre>
-   * Optional. List of MCP servers for which the MCP floor setting is
-   * applicable. Examples: "bigquery.googleapis.com/mcp",
-   * "run.googleapis.com/mcp" Empty list denotes that the floor setting is
-   * applicable to all MCP servers.
-   * </pre>
-   *
-   * <code>repeated string apis = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
-   *
-   * @param index The index of the element to return.
-   * @return The apis at the given index.
-   */
-  java.lang.String getApis(int index);
-
-  /**
-   *
-   *
-   * <pre>
-   * Optional. List of MCP servers for which the MCP floor setting is
-   * applicable. Examples: "bigquery.googleapis.com/mcp",
-   * "run.googleapis.com/mcp" Empty list denotes that the floor setting is
-   * applicable to all MCP servers.
-   * </pre>
-   *
-   * <code>repeated string apis = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
-   *
-   * @param index The index of the value to return.
-   * @return The bytes of the apis at the given index.
-   */
-  com.google.protobuf.ByteString getApisBytes(int index);
 
   com.google.cloud.modelarmor.v1beta.McpServerFloorSetting.EnforcementTypeCase
       getEnforcementTypeCase();
