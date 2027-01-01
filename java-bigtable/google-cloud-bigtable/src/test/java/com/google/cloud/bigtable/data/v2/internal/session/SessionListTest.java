@@ -34,7 +34,14 @@ import com.google.protobuf.Message;
 import com.google.protobuf.util.Durations;
 import io.grpc.Metadata;
 import java.time.Duration;
-import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.Test;
 
 class SessionListTest {
@@ -539,6 +546,65 @@ class SessionListTest {
     assertThat(stats.getExpectedCapacity()).isEqualTo(0);
   }
 
+  @Test
+  void concurrentIterationOfAllSessionsDoesNotThrowCme() throws Exception {
+    SessionList list = new SessionList();
+    List<SessionHandle> initial = new ArrayList<>();
+    for (int i = 0; i < 10; i++) {
+      FakeSession s = new FakeSession();
+      s.state = SessionState.STARTING;
+      initial.add(list.newHandle(s));
+    }
+
+    // Mutate while iterating directly (simulating lock-free scanner with interleaved pool updates).
+    int added = 0;
+    for (SessionHandle handle : list.getAllSessions()) {
+      if (added < 10) {
+        FakeSession extra = new FakeSession();
+        extra.state = SessionState.STARTING;
+        list.newHandle(extra);
+        added++;
+      }
+      if (initial.remove(handle)) {
+        handle.onSessionClosed(SessionState.STARTING);
+      }
+    }
+
+    // Concurrent reader iterating while writer adds and removes under an external lock.
+    AtomicBoolean done = new AtomicBoolean(false);
+    AtomicReference<Throwable> readerError = new AtomicReference<>();
+    CountDownLatch readerStarted = new CountDownLatch(1);
+    ExecutorService reader = Executors.newSingleThreadExecutor();
+    try {
+      reader.execute(
+          () -> {
+            readerStarted.countDown();
+            try {
+              while (!done.get()) {
+                for (SessionHandle handle : list.getAllSessions()) {
+                  assertThat(handle.getSession()).isNotNull();
+                }
+              }
+            } catch (Throwable t) {
+              readerError.set(t);
+            }
+          });
+      assertThat(readerStarted.await(5, TimeUnit.SECONDS)).isTrue();
+      for (int i = 0; i < 500; i++) {
+        FakeSession s = new FakeSession();
+        s.state = SessionState.STARTING;
+        SessionHandle h = list.newHandle(s);
+        h.onSessionClosed(SessionState.STARTING);
+      }
+      done.set(true);
+    } finally {
+      done.set(true);
+      reader.shutdown();
+      assertThat(reader.awaitTermination(5, TimeUnit.SECONDS)).isTrue();
+    }
+    assertThat(readerError.get()).isNull();
+  }
+
   // Minimal impl of Session that only exposes state to test SessionList
   private static class FakeSession implements Session {
     private SessionState state = SessionState.NEW;
@@ -574,9 +640,12 @@ class SessionListTest {
     }
 
     @Override
-    public Instant getNextHeartbeat() {
-      return Instant.now().plus(Duration.ofMinutes(5));
+    public boolean isHeartbeatExpired(long nowNanos) {
+      return false;
     }
+
+    @Override
+    public void checkHeartbeatIfExpired() {}
 
     @Override
     public void start(OpenSessionRequest req, Metadata headers, Listener sessionListener) {
