@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Google LLC
+ * Copyright 2027 Google LLC
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -2372,8 +2372,6 @@ public final class AgentRegistryGrpc {
      *
      *
      * <pre>
-     * =========================================================================
-     * # Skills Collection APIs
      * Creates a Skill resource container, optionally publishing the initial
      * SkillRevision inline in a single, atomic CRUD roundtrip.
      * </pre>
@@ -2697,8 +2695,6 @@ public final class AgentRegistryGrpc {
      *
      *
      * <pre>
-     * =========================================================================
-     * # Skill Encryption Spec Service Methods
      * Gets the customer-managed encryption key (CMEK) configuration for Skills in
      * a specific project and location.
      * </pre>
@@ -3073,8 +3069,6 @@ public final class AgentRegistryGrpc {
      *
      *
      * <pre>
-     * =========================================================================
-     * # Skills Collection APIs
      * Creates a Skill resource container, optionally publishing the initial
      * SkillRevision inline in a single, atomic CRUD roundtrip.
      * </pre>
@@ -3439,8 +3433,6 @@ public final class AgentRegistryGrpc {
      *
      *
      * <pre>
-     * =========================================================================
-     * # Skill Encryption Spec Service Methods
      * Gets the customer-managed encryption key (CMEK) configuration for Skills in
      * a specific project and location.
      * </pre>
@@ -3764,8 +3756,6 @@ public final class AgentRegistryGrpc {
      *
      *
      * <pre>
-     * =========================================================================
-     * # Skills Collection APIs
      * Creates a Skill resource container, optionally publishing the initial
      * SkillRevision inline in a single, atomic CRUD roundtrip.
      * </pre>
@@ -4080,8 +4070,6 @@ public final class AgentRegistryGrpc {
      *
      *
      * <pre>
-     * =========================================================================
-     * # Skill Encryption Spec Service Methods
      * Gets the customer-managed encryption key (CMEK) configuration for Skills in
      * a specific project and location.
      * </pre>
@@ -4382,8 +4370,6 @@ public final class AgentRegistryGrpc {
      *
      *
      * <pre>
-     * =========================================================================
-     * # Skills Collection APIs
      * Creates a Skill resource container, optionally publishing the initial
      * SkillRevision inline in a single, atomic CRUD roundtrip.
      * </pre>
@@ -4677,8 +4663,6 @@ public final class AgentRegistryGrpc {
      *
      *
      * <pre>
-     * =========================================================================
-     * # Skill Encryption Spec Service Methods
      * Gets the customer-managed encryption key (CMEK) configuration for Skills in
      * a specific project and location.
      * </pre>
@@ -4991,8 +4975,6 @@ public final class AgentRegistryGrpc {
      *
      *
      * <pre>
-     * =========================================================================
-     * # Skills Collection APIs
      * Creates a Skill resource container, optionally publishing the initial
      * SkillRevision inline in a single, atomic CRUD roundtrip.
      * </pre>
@@ -5306,8 +5288,6 @@ public final class AgentRegistryGrpc {
      *
      *
      * <pre>
-     * =========================================================================
-     * # Skill Encryption Spec Service Methods
      * Gets the customer-managed encryption key (CMEK) configuration for Skills in
      * a specific project and location.
      * </pre>

@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Google LLC
+ * Copyright 2027 Google LLC
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -119,7 +119,7 @@ public interface ResourceEnrollmentStatusOrBuilder
    * <code>bool enrolled = 3 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];</code>
    *
    * @deprecated google.cloud.auditmanager.v1.ResourceEnrollmentStatus.enrolled is deprecated. See
-   *     google/cloud/auditmanager/v1/auditmanager.proto;l=861
+   *     google/cloud/auditmanager/v1/auditmanager.proto;l=902
    * @return The enrolled.
    */
   @java.lang.Deprecated

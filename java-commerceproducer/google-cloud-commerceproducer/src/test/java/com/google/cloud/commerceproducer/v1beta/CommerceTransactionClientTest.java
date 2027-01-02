@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Google LLC
+ * Copyright 2027 Google LLC
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -366,6 +366,7 @@ public class CommerceTransactionClientTest {
             .setPublishTime(Timestamp.newBuilder().build())
             .setAcceptTime(Timestamp.newBuilder().build())
             .setCancelTime(Timestamp.newBuilder().build())
+            .setStartTime(Timestamp.newBuilder().build())
             .setEndTime(Timestamp.newBuilder().build())
             .setCancellationNote("cancellationNote806581141")
             .setResellerContact(PrivateOffer.ResellerContact.newBuilder().build())
@@ -421,6 +422,7 @@ public class CommerceTransactionClientTest {
             .setPublishTime(Timestamp.newBuilder().build())
             .setAcceptTime(Timestamp.newBuilder().build())
             .setCancelTime(Timestamp.newBuilder().build())
+            .setStartTime(Timestamp.newBuilder().build())
             .setEndTime(Timestamp.newBuilder().build())
             .setCancellationNote("cancellationNote806581141")
             .setResellerContact(PrivateOffer.ResellerContact.newBuilder().build())
@@ -836,6 +838,7 @@ public class CommerceTransactionClientTest {
             .setPublishTime(Timestamp.newBuilder().build())
             .setAcceptTime(Timestamp.newBuilder().build())
             .setCancelTime(Timestamp.newBuilder().build())
+            .setStartTime(Timestamp.newBuilder().build())
             .setEndTime(Timestamp.newBuilder().build())
             .setCancellationNote("cancellationNote806581141")
             .setResellerContact(PrivateOffer.ResellerContact.newBuilder().build())
@@ -900,6 +903,7 @@ public class CommerceTransactionClientTest {
             .setPublishTime(Timestamp.newBuilder().build())
             .setAcceptTime(Timestamp.newBuilder().build())
             .setCancelTime(Timestamp.newBuilder().build())
+            .setStartTime(Timestamp.newBuilder().build())
             .setEndTime(Timestamp.newBuilder().build())
             .setCancellationNote("cancellationNote806581141")
             .setResellerContact(PrivateOffer.ResellerContact.newBuilder().build())
@@ -958,6 +962,7 @@ public class CommerceTransactionClientTest {
             .setPublishTime(Timestamp.newBuilder().build())
             .setAcceptTime(Timestamp.newBuilder().build())
             .setCancelTime(Timestamp.newBuilder().build())
+            .setStartTime(Timestamp.newBuilder().build())
             .setEndTime(Timestamp.newBuilder().build())
             .setCancellationNote("cancellationNote806581141")
             .setResellerContact(PrivateOffer.ResellerContact.newBuilder().build())
@@ -1013,6 +1018,7 @@ public class CommerceTransactionClientTest {
             .setPublishTime(Timestamp.newBuilder().build())
             .setAcceptTime(Timestamp.newBuilder().build())
             .setCancelTime(Timestamp.newBuilder().build())
+            .setStartTime(Timestamp.newBuilder().build())
             .setEndTime(Timestamp.newBuilder().build())
             .setCancellationNote("cancellationNote806581141")
             .setResellerContact(PrivateOffer.ResellerContact.newBuilder().build())
@@ -1068,6 +1074,7 @@ public class CommerceTransactionClientTest {
             .setPublishTime(Timestamp.newBuilder().build())
             .setAcceptTime(Timestamp.newBuilder().build())
             .setCancelTime(Timestamp.newBuilder().build())
+            .setStartTime(Timestamp.newBuilder().build())
             .setEndTime(Timestamp.newBuilder().build())
             .setCancellationNote("cancellationNote806581141")
             .setResellerContact(PrivateOffer.ResellerContact.newBuilder().build())
@@ -1123,6 +1130,7 @@ public class CommerceTransactionClientTest {
             .setPublishTime(Timestamp.newBuilder().build())
             .setAcceptTime(Timestamp.newBuilder().build())
             .setCancelTime(Timestamp.newBuilder().build())
+            .setStartTime(Timestamp.newBuilder().build())
             .setEndTime(Timestamp.newBuilder().build())
             .setCancellationNote("cancellationNote806581141")
             .setResellerContact(PrivateOffer.ResellerContact.newBuilder().build())

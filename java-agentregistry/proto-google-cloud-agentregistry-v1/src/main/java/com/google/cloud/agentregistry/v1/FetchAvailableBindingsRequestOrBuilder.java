@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Google LLC
+ * Copyright 2027 Google LLC
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -165,7 +165,7 @@ public interface FetchAvailableBindingsRequestOrBuilder
    *
    * <pre>
    * Optional. Requested page size. Server may return fewer items than
-   * requested. Page size is 500 if unspecified and is capped at `500` even if a
+   * requested. Page size is 25 if unspecified and is capped at `25` even if a
    * larger value is given.
    * </pre>
    *

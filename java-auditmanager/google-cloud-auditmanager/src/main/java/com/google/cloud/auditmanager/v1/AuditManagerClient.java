@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Google LLC
+ * Copyright 2027 Google LLC
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -2568,8 +2568,14 @@ public class AuditManagerClient implements BackgroundResource {
    *     `organizations/{organization}/locations/global` `folders/{folder}/locations/global`
    *     `projects/{project}/locations/global`
    * @param certificationFramework Required. The certification framework to download. Supported
-   *     values: `fedramp-20x-class-b`. Values are case-insensitive. Unsupported values return an
-   *     `INVALID_ARGUMENT` error.
+   *     values:
+   *     <ul>
+   *       <li>`fedramp-20x-class-b`
+   *       <li>`fedramp-cr26-google-services-certification-data`
+   *       <li>`fedramp-cr26-workspace-certification-data`
+   *       <li>`fedramp-cr26-emergency-test-files`
+   *     </ul>
+   *     <p>Values are case-insensitive. Unsupported values return an `INVALID_ARGUMENT` error.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final DownloadCertificationsResponse downloadCertifications(
