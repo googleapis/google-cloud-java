@@ -125,6 +125,8 @@ public class HttpStorageOptions extends StorageOptions {
         retryAlgorithmManager,
         blobWriteSessionConfig,
         openTelemetry,
+        isCustomOpenTelemetryConfigured(),
+        isTraceContextPropagationDisabled(),
         isEnableOtelMetrics(),
         isEnableOtelDebugMetrics(),
         getMeterProvider(),
@@ -144,6 +146,8 @@ public class HttpStorageOptions extends StorageOptions {
     return Objects.equals(retryAlgorithmManager, that.retryAlgorithmManager)
         && Objects.equals(blobWriteSessionConfig, that.blobWriteSessionConfig)
         && Objects.equals(openTelemetry, that.openTelemetry)
+        && isCustomOpenTelemetryConfigured() == that.isCustomOpenTelemetryConfigured()
+        && isTraceContextPropagationDisabled() == that.isTraceContextPropagationDisabled()
         && isEnableOtelMetrics() == that.isEnableOtelMetrics()
         && isEnableOtelDebugMetrics() == that.isEnableOtelDebugMetrics()
         && Objects.equals(getMeterProvider(), that.getMeterProvider())
@@ -359,6 +363,14 @@ public class HttpStorageOptions extends StorageOptions {
     /**
      * Enable OpenTelemetry Tracing and provide an instance for the client to use.
      *
+     * <p>By default, active OpenTelemetry span contexts (including unsampled spans) are propagated
+     * on outbound requests using W3C Trace Context headers ({@code traceparent} and, when present,
+     * {@code tracestate}) unless {@code traceparent} is already set on the request. Passing {@link
+     * OpenTelemetry#noop()} explicitly disables outbound trace context propagation; when {@link
+     * #setEnableOtelMetrics(boolean)} is enabled without an explicit {@link
+     * #setMeterProvider(MeterProvider)}, passing {@link OpenTelemetry#noop()} also supplies {@link
+     * MeterProvider#noop()} instead of the default Cloud Monitoring exporter.
+     *
      * @param openTelemetry User defined instance of OpenTelemetry to be used by the library
      * @since 2.47.0 This new api is in preview and is subject to breaking changes.
      */
@@ -367,6 +379,8 @@ public class HttpStorageOptions extends StorageOptions {
       requireNonNull(openTelemetry, "openTelemetry must be non null");
       this.openTelemetry = openTelemetry;
       setCustomOpenTelemetryConfigured(true);
+      setTraceContextPropagationDisabled(
+          TraceContextPropagation.isNoopOpenTelemetry(openTelemetry));
       return this;
     }
 
