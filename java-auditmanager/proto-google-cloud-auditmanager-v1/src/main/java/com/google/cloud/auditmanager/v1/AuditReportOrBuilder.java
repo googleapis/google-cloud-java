@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Google LLC
+ * Copyright 2027 Google LLC
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -189,7 +189,7 @@ public interface AuditReportOrBuilder
    * </code>
    *
    * @deprecated google.cloud.auditmanager.v1.AuditReport.compliance_standard is deprecated. See
-   *     google/cloud/auditmanager/v1/auditmanager.proto;l=931
+   *     google/cloud/auditmanager/v1/auditmanager.proto;l=972
    * @return The complianceStandard.
    */
   @java.lang.Deprecated
@@ -209,7 +209,7 @@ public interface AuditReportOrBuilder
    * </code>
    *
    * @deprecated google.cloud.auditmanager.v1.AuditReport.compliance_standard is deprecated. See
-   *     google/cloud/auditmanager/v1/auditmanager.proto;l=931
+   *     google/cloud/auditmanager/v1/auditmanager.proto;l=972
    * @return The bytes for complianceStandard.
    */
   @java.lang.Deprecated

@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Google LLC
+ * Copyright 2027 Google LLC
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -65,8 +65,14 @@ public interface DownloadCertificationsRequestOrBuilder
    *
    * <pre>
    * Required. The certification framework to download. Supported values:
-   * `fedramp-20x-class-b`. Values are case-insensitive. Unsupported values
-   * return an `INVALID_ARGUMENT` error.
+   *
+   * * `fedramp-20x-class-b`
+   * * `fedramp-cr26-google-services-certification-data`
+   * * `fedramp-cr26-workspace-certification-data`
+   * * `fedramp-cr26-emergency-test-files`
+   *
+   * Values are case-insensitive. Unsupported values return an
+   * `INVALID_ARGUMENT` error.
    * </pre>
    *
    * <code>string certification_framework = 3 [(.google.api.field_behavior) = REQUIRED];</code>
@@ -80,8 +86,14 @@ public interface DownloadCertificationsRequestOrBuilder
    *
    * <pre>
    * Required. The certification framework to download. Supported values:
-   * `fedramp-20x-class-b`. Values are case-insensitive. Unsupported values
-   * return an `INVALID_ARGUMENT` error.
+   *
+   * * `fedramp-20x-class-b`
+   * * `fedramp-cr26-google-services-certification-data`
+   * * `fedramp-cr26-workspace-certification-data`
+   * * `fedramp-cr26-emergency-test-files`
+   *
+   * Values are case-insensitive. Unsupported values return an
+   * `INVALID_ARGUMENT` error.
    * </pre>
    *
    * <code>string certification_framework = 3 [(.google.api.field_behavior) = REQUIRED];</code>

@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Google LLC
+ * Copyright 2027 Google LLC
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -51,9 +51,7 @@ public final class McpServerFloorSetting extends com.google.protobuf.GeneratedMe
     super(builder);
   }
 
-  private McpServerFloorSetting() {
-    apis_ = com.google.protobuf.LazyStringArrayList.emptyList();
-  }
+  private McpServerFloorSetting() {}
 
   public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
     return com.google.cloud.modelarmor.v1beta.V1mainProto
@@ -217,86 +215,6 @@ public final class McpServerFloorSetting extends com.google.protobuf.GeneratedMe
     return enableCloudLogging_;
   }
 
-  public static final int APIS_FIELD_NUMBER = 4;
-
-  @SuppressWarnings("serial")
-  private com.google.protobuf.LazyStringArrayList apis_ =
-      com.google.protobuf.LazyStringArrayList.emptyList();
-
-  /**
-   *
-   *
-   * <pre>
-   * Optional. List of MCP servers for which the MCP floor setting is
-   * applicable. Examples: "bigquery.googleapis.com/mcp",
-   * "run.googleapis.com/mcp" Empty list denotes that the floor setting is
-   * applicable to all MCP servers.
-   * </pre>
-   *
-   * <code>repeated string apis = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
-   *
-   * @return A list containing the apis.
-   */
-  public com.google.protobuf.ProtocolStringList getApisList() {
-    return apis_;
-  }
-
-  /**
-   *
-   *
-   * <pre>
-   * Optional. List of MCP servers for which the MCP floor setting is
-   * applicable. Examples: "bigquery.googleapis.com/mcp",
-   * "run.googleapis.com/mcp" Empty list denotes that the floor setting is
-   * applicable to all MCP servers.
-   * </pre>
-   *
-   * <code>repeated string apis = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
-   *
-   * @return The count of apis.
-   */
-  public int getApisCount() {
-    return apis_.size();
-  }
-
-  /**
-   *
-   *
-   * <pre>
-   * Optional. List of MCP servers for which the MCP floor setting is
-   * applicable. Examples: "bigquery.googleapis.com/mcp",
-   * "run.googleapis.com/mcp" Empty list denotes that the floor setting is
-   * applicable to all MCP servers.
-   * </pre>
-   *
-   * <code>repeated string apis = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
-   *
-   * @param index The index of the element to return.
-   * @return The apis at the given index.
-   */
-  public java.lang.String getApis(int index) {
-    return apis_.get(index);
-  }
-
-  /**
-   *
-   *
-   * <pre>
-   * Optional. List of MCP servers for which the MCP floor setting is
-   * applicable. Examples: "bigquery.googleapis.com/mcp",
-   * "run.googleapis.com/mcp" Empty list denotes that the floor setting is
-   * applicable to all MCP servers.
-   * </pre>
-   *
-   * <code>repeated string apis = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
-   *
-   * @param index The index of the value to return.
-   * @return The bytes of the apis at the given index.
-   */
-  public com.google.protobuf.ByteString getApisBytes(int index) {
-    return apis_.getByteString(index);
-  }
-
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -320,9 +238,6 @@ public final class McpServerFloorSetting extends com.google.protobuf.GeneratedMe
     if (enableCloudLogging_ != false) {
       output.writeBool(3, enableCloudLogging_);
     }
-    for (int i = 0; i < apis_.size(); i++) {
-      com.google.protobuf.GeneratedMessage.writeString(output, 4, apis_.getRaw(i));
-    }
     getUnknownFields().writeTo(output);
   }
 
@@ -345,14 +260,6 @@ public final class McpServerFloorSetting extends com.google.protobuf.GeneratedMe
     if (enableCloudLogging_ != false) {
       size += com.google.protobuf.CodedOutputStream.computeBoolSize(3, enableCloudLogging_);
     }
-    {
-      int dataSize = 0;
-      for (int i = 0; i < apis_.size(); i++) {
-        dataSize += computeStringSizeNoTag(apis_.getRaw(i));
-      }
-      size += dataSize;
-      size += 1 * getApisList().size();
-    }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
     return size;
@@ -370,7 +277,6 @@ public final class McpServerFloorSetting extends com.google.protobuf.GeneratedMe
         (com.google.cloud.modelarmor.v1beta.McpServerFloorSetting) obj;
 
     if (getEnableCloudLogging() != other.getEnableCloudLogging()) return false;
-    if (!getApisList().equals(other.getApisList())) return false;
     if (!getEnforcementTypeCase().equals(other.getEnforcementTypeCase())) return false;
     switch (enforcementTypeCase_) {
       case 1:
@@ -395,10 +301,6 @@ public final class McpServerFloorSetting extends com.google.protobuf.GeneratedMe
     hash = (19 * hash) + getDescriptor().hashCode();
     hash = (37 * hash) + ENABLE_CLOUD_LOGGING_FIELD_NUMBER;
     hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(getEnableCloudLogging());
-    if (getApisCount() > 0) {
-      hash = (37 * hash) + APIS_FIELD_NUMBER;
-      hash = (53 * hash) + getApisList().hashCode();
-    }
     switch (enforcementTypeCase_) {
       case 1:
         hash = (37 * hash) + INSPECT_ONLY_FIELD_NUMBER;
@@ -553,7 +455,6 @@ public final class McpServerFloorSetting extends com.google.protobuf.GeneratedMe
       super.clear();
       bitField0_ = 0;
       enableCloudLogging_ = false;
-      apis_ = com.google.protobuf.LazyStringArrayList.emptyList();
       enforcementTypeCase_ = 0;
       enforcementType_ = null;
       return this;
@@ -596,10 +497,6 @@ public final class McpServerFloorSetting extends com.google.protobuf.GeneratedMe
       if (((from_bitField0_ & 0x00000004) != 0)) {
         result.enableCloudLogging_ = enableCloudLogging_;
       }
-      if (((from_bitField0_ & 0x00000008) != 0)) {
-        apis_.makeImmutable();
-        result.apis_ = apis_;
-      }
     }
 
     private void buildPartialOneofs(
@@ -623,16 +520,6 @@ public final class McpServerFloorSetting extends com.google.protobuf.GeneratedMe
         return this;
       if (other.getEnableCloudLogging() != false) {
         setEnableCloudLogging(other.getEnableCloudLogging());
-      }
-      if (!other.apis_.isEmpty()) {
-        if (apis_.isEmpty()) {
-          apis_ = other.apis_;
-          bitField0_ |= 0x00000008;
-        } else {
-          ensureApisIsMutable();
-          apis_.addAll(other.apis_);
-        }
-        onChanged();
       }
       switch (other.getEnforcementTypeCase()) {
         case INSPECT_ONLY:
@@ -694,13 +581,6 @@ public final class McpServerFloorSetting extends com.google.protobuf.GeneratedMe
                 bitField0_ |= 0x00000004;
                 break;
               } // case 24
-            case 34:
-              {
-                java.lang.String s = input.readStringRequireUtf8();
-                ensureApisIsMutable();
-                apis_.add(s);
-                break;
-              } // case 34
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -940,216 +820,6 @@ public final class McpServerFloorSetting extends com.google.protobuf.GeneratedMe
     public Builder clearEnableCloudLogging() {
       bitField0_ = (bitField0_ & ~0x00000004);
       enableCloudLogging_ = false;
-      onChanged();
-      return this;
-    }
-
-    private com.google.protobuf.LazyStringArrayList apis_ =
-        com.google.protobuf.LazyStringArrayList.emptyList();
-
-    private void ensureApisIsMutable() {
-      if (!apis_.isModifiable()) {
-        apis_ = new com.google.protobuf.LazyStringArrayList(apis_);
-      }
-      bitField0_ |= 0x00000008;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Optional. List of MCP servers for which the MCP floor setting is
-     * applicable. Examples: "bigquery.googleapis.com/mcp",
-     * "run.googleapis.com/mcp" Empty list denotes that the floor setting is
-     * applicable to all MCP servers.
-     * </pre>
-     *
-     * <code>repeated string apis = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
-     *
-     * @return A list containing the apis.
-     */
-    public com.google.protobuf.ProtocolStringList getApisList() {
-      apis_.makeImmutable();
-      return apis_;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Optional. List of MCP servers for which the MCP floor setting is
-     * applicable. Examples: "bigquery.googleapis.com/mcp",
-     * "run.googleapis.com/mcp" Empty list denotes that the floor setting is
-     * applicable to all MCP servers.
-     * </pre>
-     *
-     * <code>repeated string apis = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
-     *
-     * @return The count of apis.
-     */
-    public int getApisCount() {
-      return apis_.size();
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Optional. List of MCP servers for which the MCP floor setting is
-     * applicable. Examples: "bigquery.googleapis.com/mcp",
-     * "run.googleapis.com/mcp" Empty list denotes that the floor setting is
-     * applicable to all MCP servers.
-     * </pre>
-     *
-     * <code>repeated string apis = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
-     *
-     * @param index The index of the element to return.
-     * @return The apis at the given index.
-     */
-    public java.lang.String getApis(int index) {
-      return apis_.get(index);
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Optional. List of MCP servers for which the MCP floor setting is
-     * applicable. Examples: "bigquery.googleapis.com/mcp",
-     * "run.googleapis.com/mcp" Empty list denotes that the floor setting is
-     * applicable to all MCP servers.
-     * </pre>
-     *
-     * <code>repeated string apis = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
-     *
-     * @param index The index of the value to return.
-     * @return The bytes of the apis at the given index.
-     */
-    public com.google.protobuf.ByteString getApisBytes(int index) {
-      return apis_.getByteString(index);
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Optional. List of MCP servers for which the MCP floor setting is
-     * applicable. Examples: "bigquery.googleapis.com/mcp",
-     * "run.googleapis.com/mcp" Empty list denotes that the floor setting is
-     * applicable to all MCP servers.
-     * </pre>
-     *
-     * <code>repeated string apis = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
-     *
-     * @param index The index to set the value at.
-     * @param value The apis to set.
-     * @return This builder for chaining.
-     */
-    public Builder setApis(int index, java.lang.String value) {
-      if (value == null) {
-        throw new NullPointerException();
-      }
-      ensureApisIsMutable();
-      apis_.set(index, value);
-      bitField0_ |= 0x00000008;
-      onChanged();
-      return this;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Optional. List of MCP servers for which the MCP floor setting is
-     * applicable. Examples: "bigquery.googleapis.com/mcp",
-     * "run.googleapis.com/mcp" Empty list denotes that the floor setting is
-     * applicable to all MCP servers.
-     * </pre>
-     *
-     * <code>repeated string apis = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
-     *
-     * @param value The apis to add.
-     * @return This builder for chaining.
-     */
-    public Builder addApis(java.lang.String value) {
-      if (value == null) {
-        throw new NullPointerException();
-      }
-      ensureApisIsMutable();
-      apis_.add(value);
-      bitField0_ |= 0x00000008;
-      onChanged();
-      return this;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Optional. List of MCP servers for which the MCP floor setting is
-     * applicable. Examples: "bigquery.googleapis.com/mcp",
-     * "run.googleapis.com/mcp" Empty list denotes that the floor setting is
-     * applicable to all MCP servers.
-     * </pre>
-     *
-     * <code>repeated string apis = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
-     *
-     * @param values The apis to add.
-     * @return This builder for chaining.
-     */
-    public Builder addAllApis(java.lang.Iterable<java.lang.String> values) {
-      ensureApisIsMutable();
-      com.google.protobuf.AbstractMessageLite.Builder.addAll(values, apis_);
-      bitField0_ |= 0x00000008;
-      onChanged();
-      return this;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Optional. List of MCP servers for which the MCP floor setting is
-     * applicable. Examples: "bigquery.googleapis.com/mcp",
-     * "run.googleapis.com/mcp" Empty list denotes that the floor setting is
-     * applicable to all MCP servers.
-     * </pre>
-     *
-     * <code>repeated string apis = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
-     *
-     * @return This builder for chaining.
-     */
-    public Builder clearApis() {
-      apis_ = com.google.protobuf.LazyStringArrayList.emptyList();
-      bitField0_ = (bitField0_ & ~0x00000008);
-      ;
-      onChanged();
-      return this;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Optional. List of MCP servers for which the MCP floor setting is
-     * applicable. Examples: "bigquery.googleapis.com/mcp",
-     * "run.googleapis.com/mcp" Empty list denotes that the floor setting is
-     * applicable to all MCP servers.
-     * </pre>
-     *
-     * <code>repeated string apis = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
-     *
-     * @param value The bytes of the apis to add.
-     * @return This builder for chaining.
-     */
-    public Builder addApisBytes(com.google.protobuf.ByteString value) {
-      if (value == null) {
-        throw new NullPointerException();
-      }
-      checkByteStringIsUtf8(value);
-      ensureApisIsMutable();
-      apis_.add(value);
-      bitField0_ |= 0x00000008;
       onChanged();
       return this;
     }
